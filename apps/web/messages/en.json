@@ -262,5 +262,28 @@
     "xpTotal": "Total XP",
     "retake": "Retake the diagnostic",
     "mockCta": "SAT mock test"
+  },
+  "board": {
+    "title": "Whiteboard",
+    "new": "New board",
+    "untitled": "Untitled board",
+    "page": "Page {n}",
+    "addPage": "Add page",
+    "formula": "Formula",
+    "insert": "Insert",
+    "showAi": "Show AI",
+    "aiThinking": "AI is reading your solution…",
+    "aiTitle": "AI feedback",
+    "errorLine": "Error on line {n}",
+    "noError": "No errors found",
+    "exportPng": "PNG",
+    "exportPdf": "PDF",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "measure": "Length: {len} units",
+    "measureHint": "Select a line to see its length",
+    "task": "Task",
+    "solveOnBoard": "Solve on the whiteboard",
+    "empty": "No boards yet"
   }
 }

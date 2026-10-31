@@ -380,6 +380,8 @@ model Whiteboard {
   title     String   @default("Untitled")
   /// Excalidraw scene: { pages: [{ elements, appState }] }
   scene     Json
+  /// optional task context, e.g. { questionId, stem }
+  context   Json?
   liveRoomId String? @map("live_room_id")
   updatedAt DateTime @updatedAt @map("updated_at")
   createdAt DateTime @default(now()) @map("created_at")

@@ -10,6 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { MathText } from '@/components/math/math-text';
 import { QuestionView } from './question-view';
 import { SocraticTutor } from './socratic-tutor';
+import { createBoardAction } from '@/app/[locale]/(app)/board/actions';
 import {
   hintAction,
   nextQuestionAction,
@@ -37,6 +38,7 @@ export function PracticeSession({
   tutor?: boolean;
 }) {
   const t = useTranslations('practice');
+  const tb = useTranslations('board');
   const [q, setQ] = useState<PublicQuestion | null>(initial);
   const [value, setValue] = useState('');
   const [hints, setHints] = useState<string[]>([]);
@@ -180,6 +182,13 @@ export function PracticeSession({
               >
                 {t('showSolution')}
               </Button>
+              <form action={createBoardAction}>
+                <input type="hidden" name="questionId" value={q.id} />
+                <input type="hidden" name="title" value={tb('solveOnBoard')} />
+                <Button variant="ghost" type="submit" data-testid="solve-on-board">
+                  {tb('solveOnBoard')}
+                </Button>
+              </form>
             </>
           )}
           {done && (

@@ -262,5 +262,28 @@
     "xpTotal": "Jami XP",
     "retake": "Diagnostikani qayta topshirish",
     "mockCta": "SAT mock test"
+  },
+  "board": {
+    "title": "Elektron doska",
+    "new": "Yangi doska",
+    "untitled": "Nomsiz doska",
+    "page": "{n}-sahifa",
+    "addPage": "Sahifa qo'shish",
+    "formula": "Formula",
+    "insert": "Qo'shish",
+    "showAi": "AI'ga ko'rsat",
+    "aiThinking": "AI yechimni o'qiyapti…",
+    "aiTitle": "AI izohi",
+    "errorLine": "{n}-qatorda xato bor",
+    "noError": "Xato topilmadi",
+    "exportPng": "PNG",
+    "exportPdf": "PDF",
+    "saved": "Saqlandi",
+    "saving": "Saqlanmoqda…",
+    "measure": "O'lchov: {len} birlik",
+    "measureHint": "Uzunlikni ko'rish uchun chiziqni tanlang",
+    "task": "Masala",
+    "solveOnBoard": "Doskada yechish",
+    "empty": "Hali doskalar yo'q"
   }
 }

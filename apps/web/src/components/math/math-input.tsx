@@ -15,11 +15,14 @@ export function MathInput({
   onChange,
   label,
   disabled,
+  format = 'ascii-math',
 }: {
   value: string;
   onChange: (v: string) => void;
   label: string;
   disabled?: boolean;
+  /** Output format of the formula editor: ascii-math (answers) or latex (whiteboard formulas). */
+  format?: 'ascii-math' | 'latex';
 }) {
   const ref = useRef<MathFieldEl | null>(null);
   const [ready, setReady] = useState(false);
@@ -42,10 +45,10 @@ export function MathInput({
   useEffect(() => {
     const el = ref.current;
     if (!el || plain) return;
-    const handler = () => onChange(el.getValue('ascii-math'));
+    const handler = () => onChange(el.getValue(format));
     el.addEventListener('input', handler);
     return () => el.removeEventListener('input', handler);
-  }, [ready, plain, onChange]);
+  }, [ready, plain, onChange, format]);
 
   return (
     <div className="flex items-start gap-2">

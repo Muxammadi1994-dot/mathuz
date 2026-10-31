@@ -6,3 +6,4 @@ export { AiRefusalError, sanitizeSchema } from './claude-provider';
 export * from './features/content';
 export * from './features/tutor';
 export * from './pricing';
+export * from './features/whiteboard';
