@@ -134,3 +134,25 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — Sinxron ajratib ko'rsatish.** Dars segmentlarga (kirish, har bir qadam, har bir misol, xulosa)
   bo'linadi va har biri alohida o'qiladi; o'qilayotgan segment `tts-active` bilan ajratiladi va ekranga suriladi.
   So'z darajasidagi sinxronlash (Azure word boundary) keyinroq — hozirgi daraja SPEC'dagi "tegishli qator" talabini qondiradi.
+
+## 5-bosqich — Moslashuv va testlar
+
+- **2026-10-31 — Mahorat modeli: BKT** (2-bosqichdan), qo'shimcha ravishda o'zlashtirilgan (pKnown ≥ 0.85) skill'lar
+  uchun **SM-2** oraliqli takrorlash: sifat = 5 (maslahatsiz to'g'ri), 3 (maslahat bilan to'g'ri), 1 (xato);
+  `skill_mastery.due_at` keyingi takrorlash sanasi.
+- **2026-10-31 — Diagnostika.** Trekdagi har bir kontentli skill'dan bitta o'rta (3) qiyinlikdagi savol + oson/qiyin
+  savollar bilan 22 tagacha (SAT: 19 skill → 22 savol; chegaralar 20–25). Test davomida to'g'ri/noto'g'ri, maslahat
+  va AI yordam ko'rsatilmaydi; har bir javob BKT'ni yangilaydi. Yakunda kunlik reja qayta tuziladi.
+- **2026-10-31 — Kunlik reja.** Standart 15 daqiqa, 2 ta fokus skill (eng past mahoratli diagnostika qilinganlar,
+  so'ng o'quv dasturi tartibidagi yangi skill'lar) + muddati kelgan takrorlashlar (2 tagacha, 3 daqiqadan). Yangi yoki
+  juda zaif skill uchun — AI dars, qolganlariga — mashq. Reja kuniga bir marta `study_plans` ga yoziladi.
+- **2026-10-31 — SAT mock test formati.** Digital SAT Math: 2 modul × 22 savol × 35 daqiqa; 2-modul 1-modulda
+  ≥14 to'g'ri bo'lsa qiyin, aks holda oson. Domen taqsimoti modulda: Algebra 8, Advanced 7, PSDA 4, Geometriya 3.
+  Mock testlar savollar bankidan deterministik yig'iladi (bitta test ichida takror yo'q). Mashqdagi savollar bilan
+  kesishishi mumkin — kontent hajmi oshgach alohida "faqat mock" savollar ajratiladi.
+- **2026-10-31 — Taxminiy ball.** Rasmiy SAT konversiya jadvallari ommaviy emas va testga bog'liq; shuning uchun
+  shaffof formula: `200 + (top−200) × (raw/44)^0.9`, `top` = 800 (qiyin marshrut) yoki 650 (oson marshrut),
+  10 ga yaxlitlanadi. UI'da "taxminiy ball" deb belgilanadi.
+- **2026-10-31 — Vaqt nazorati.** Modul muddati server tomonda (`moduleStartedAt + 35 min + 30 s`) tekshiriladi;
+  mijozda taymer tugaganda modul avtomatik topshiriladi. Javoblar har o'zgarishda/o'tishda saqlanadi.
+- **2026-10-31 — Mock test limiti.** Tarif bo'yicha oyiga: free 1, plus 4, pro/center 20 (admin cheksiz).

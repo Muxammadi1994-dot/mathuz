@@ -18,7 +18,7 @@ test('wrong password shows an error', async ({ page }) => {
   await page.goto('/en/login');
   await page.locator('#login').fill('student@mathuz.dev');
   await page.locator('#password').fill('nope-nope');
-  await page.locator('form button[type=submit]').click();
+  await page.locator('main form button[type=submit]').click();
   await expect(page.locator('form [role=alert]')).toBeVisible();
 });
 
@@ -28,7 +28,7 @@ test('student under 13 cannot self-register', async ({ page }) => {
   await page.locator('#birthYear').fill(String(new Date().getFullYear() - 9));
   await page.locator('#email').fill(`kid${Date.now()}@example.com`);
   await page.locator('#password').fill('password123');
-  await page.locator('form button[type=submit]').click();
+  await page.locator('main form button[type=submit]').click();
   await expect(page.locator('form [role=alert]')).toContainText('under 13');
 });
 

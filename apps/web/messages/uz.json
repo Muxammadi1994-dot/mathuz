@@ -208,5 +208,59 @@
     "mic": "Ovoz bilan so'rash",
     "micUnavailable": "Brauzeringiz ovozni tanimaydi",
     "provider": "Ovoz: {name}"
+  },
+  "diagnostic": {
+    "title": "Diagnostik test",
+    "intro": "{count} ta savol orqali kuchli va zaif tomonlaringizni aniqlaymiz. Maslahat va javoblar test oxirida. Taxminan 25 daqiqa.",
+    "start": "Testni boshlash",
+    "progress": "{n} / {total}",
+    "next": "Keyingi",
+    "finish": "Testni yakunlash",
+    "resultTitle": "Natija",
+    "score": "{correct} / {total} to'g'ri",
+    "weak": "Ustida ishlash kerak",
+    "strong": "Yaxshi biladi",
+    "toPlan": "Shaxsiy rejaga o'tish",
+    "skip": "O'tkazib yuborish"
+  },
+  "mock": {
+    "title": "Mock testlar",
+    "desc": "Rasmiy formatga mos: 2 modul × 22 savol, har biri 35 daqiqa. 2-modul qiyinligi 1-modul natijasiga bog'liq.",
+    "start": "Boshlash",
+    "continue": "Davom ettirish",
+    "module": "{n}-modul",
+    "timeLeft": "Qolgan vaqt",
+    "submitModule": "Modulni yakunlash",
+    "finish": "Testni yakunlash",
+    "score": "Taxminiy ball",
+    "raw": "To'g'ri javoblar: {raw} / 44",
+    "route": "2-modul: {route}",
+    "hard": "qiyin",
+    "easy": "oson",
+    "breakdown": "Bo'limlar bo'yicha",
+    "history": "Oldingi natijalar",
+    "limit": "Bu oy uchun mock test limiti tugadi.",
+    "estimateNote": "Ball taxminiy — rasmiy SAT shkalasi emas.",
+    "answered": "{n} / {total} javob berildi",
+    "question": "{n}-savol",
+    "view": "Natijani ko'rish",
+    "domains": {
+      "sat-alg": "Algebra",
+      "sat-adv": "Yuqori matematika",
+      "sat-psda": "Ma'lumotlar tahlili",
+      "sat-geo": "Geometriya va trigonometriya"
+    }
+  },
+  "plan": {
+    "title": "Bugun: {minutes} daqiqa, {count} mavzu",
+    "lesson": "Dars",
+    "practice": "Mashq",
+    "review": "Takrorlash",
+    "empty": "Bugungi reja bajarildi! Xohlasangiz, mavzular xaritasidan davom eting.",
+    "reviewsDue": "Takrorlash vaqti kelgan: {count}",
+    "domainProgress": "Bo'limlar bo'yicha progress",
+    "xpTotal": "Jami XP",
+    "retake": "Diagnostikani qayta topshirish",
+    "mockCta": "SAT mock test"
   }
 }

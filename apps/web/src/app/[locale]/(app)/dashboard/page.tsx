@@ -1,26 +1,174 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+import { BookOpen, Dumbbell, Flame, RotateCcw, Star } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
+import { getTodayPlan, skillInfos } from '@/lib/services/plan';
+import { MASTERY_THRESHOLD } from '@/lib/mastery';
+import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
+import { Progress } from '@/components/ui/progress';
+
+const icons = { lesson: BookOpen, practice: Dumbbell, review: RotateCcw } as const;
 
 export default async function Dashboard({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   if (!user.onboarded) redirect(`/${locale}/onboarding`);
-  const t = await getTranslations('dashboard');
+  const t = await getTranslations();
+  const track = user.trackSlug ?? 'sat';
+  const [diag, plan, skills] = await Promise.all([
+    db.diagnosticSession.findFirst({ where: { userId: user.id, completedAt: { not: null } } }),
+    getTodayPlan(user.id, track),
+    skillInfos(user.id, track),
+  ]);
+  const titles = new Map(skills.map((s) => [s.skillId, s.title]));
+  const done = new Set(
+    (
+      await db.attempt.findMany({
+        where: {
+          userId: user.id,
+          createdAt: { gte: new Date(new Date().setUTCHours(0, 0, 0, 0)) },
+        },
+        select: { question: { select: { skillId: true } } },
+      })
+    ).map((a) => a.question.skillId),
+  );
+  const domains = new Map<string, { title: unknown; sum: number; n: number }>();
+  for (const s of skills) {
+    const key = JSON.stringify(s.unitTitle);
+    const d = domains.get(key) ?? { title: s.unitTitle, sum: 0, n: 0 };
+    d.sum += s.pKnown ?? 0;
+    d.n++;
+    domains.set(key, d);
+  }
+  const weakest = skills
+    .filter((s) => (s.attempts ?? 0) > 0 && (s.pKnown ?? 0) < MASTERY_THRESHOLD)
+    .sort((a, b) => (a.pKnown ?? 0) - (b.pKnown ?? 0))
+    .slice(0, 3);
+  const mastered = skills.filter((s) => (s.pKnown ?? 0) >= MASTERY_THRESHOLD).length;
+  const due = skills.filter(
+    (s) => (s.pKnown ?? 0) >= MASTERY_THRESHOLD && s.dueAt && s.dueAt <= new Date(),
+  ).length;
+
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('hello', { name: user.displayName })}</h1>
-      <Card>
-        <CardTitle>{t('todayPlan')}</CardTitle>
-        <p className="text-sm text-muted-foreground">{t('noPlan')}</p>
-        <Button asChild className="mt-3">
-          <Link href="/map">{t('continueLearning')}</Link>
-        </Button>
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">{t('dashboard.hello', { name: user.displayName })}</h1>
+      <div className="grid grid-cols-3 gap-3">
+        <Card className="text-center">
+          <Flame className="mx-auto h-5 w-5 text-warning" aria-hidden />
+          <p className="text-xl font-semibold" data-testid="streak">
+            {user.streak}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {t('common.streak', { count: user.streak })}
+          </p>
+        </Card>
+        <Card className="text-center">
+          <Star className="mx-auto h-5 w-5 text-primary" aria-hidden />
+          <p className="text-xl font-semibold">{user.xp}</p>
+          <p className="text-xs text-muted-foreground">{t('plan.xpTotal')}</p>
+        </Card>
+        <Card className="text-center">
+          <p className="text-xl font-semibold">
+            {mastered}/{skills.length}
+          </p>
+          <p className="text-xs text-muted-foreground">{t('dashboard.mastered')}</p>
+        </Card>
+      </div>
+
+      <Card className="space-y-3" data-testid="today-plan">
+        {!diag ? (
+          <>
+            <CardTitle>{t('dashboard.todayPlan')}</CardTitle>
+            <p className="text-sm text-muted-foreground">{t('dashboard.noPlan')}</p>
+            <Button asChild data-testid="start-diagnostic">
+              <Link href="/diagnostic">{t('dashboard.startDiagnostic')}</Link>
+            </Button>
+          </>
+        ) : (
+          <CardTitle>
+            {t('plan.title', { minutes: plan.minutes, count: plan.items.length })}
+          </CardTitle>
+        )}
+        {plan.items.length === 0 && diag && (
+          <p className="text-sm text-muted-foreground">{t('plan.empty')}</p>
+        )}
+        <ul className="space-y-2">
+          {plan.items.map((it) => {
+            const Icon = icons[it.kind];
+            const href = it.kind === 'lesson' ? `/learn/${it.topicId}` : `/practice/${it.skillId}`;
+            return (
+              <li key={`${it.kind}-${it.skillId}`}>
+                <Link
+                  href={href}
+                  className="flex items-center gap-3 rounded-lg border border-border p-3 hover:bg-muted"
+                  data-testid="plan-item"
+                >
+                  <Icon className="h-5 w-5 text-primary" aria-hidden />
+                  <span className="flex-1">
+                    <span className="block text-xs text-muted-foreground">
+                      {t(`plan.${it.kind}`)}
+                    </span>
+                    {loc(titles.get(it.skillId), locale)}
+                  </span>
+                  <span
+                    className={`text-sm tabular-nums ${done.has(it.skillId) ? 'text-success' : 'text-muted-foreground'}`}
+                  >
+                    {done.has(it.skillId) ? '✓ ' : ''}
+                    {t('common.minutes', { count: it.minutes })}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {due > 0 && (
+          <p className="text-xs text-muted-foreground">{t('plan.reviewsDue', { count: due })}</p>
+        )}
       </Card>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card className="space-y-3">
+          <CardTitle className="text-base">{t('plan.domainProgress')}</CardTitle>
+          {[...domains.values()].map((d) => (
+            <div key={JSON.stringify(d.title)} className="space-y-1">
+              <div className="flex justify-between text-sm">
+                <span>{loc(d.title, locale)}</span>
+                <span className="tabular-nums">{Math.round((d.sum / d.n) * 100)}%</span>
+              </div>
+              <Progress value={d.sum / d.n} />
+            </div>
+          ))}
+        </Card>
+        <Card className="space-y-3">
+          <CardTitle className="text-base">{t('dashboard.weakest')}</CardTitle>
+          {weakest.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
+          {weakest.map((s) => (
+            <Link
+              key={s.skillId}
+              href={`/practice/${s.skillId}`}
+              className="flex justify-between text-sm hover:text-primary"
+            >
+              <span>{loc(s.title, locale)}</span>
+              <span className="tabular-nums">{Math.round((s.pKnown ?? 0) * 100)}%</span>
+            </Link>
+          ))}
+          <div className="flex flex-wrap gap-2 pt-2">
+            <Button asChild variant="outline" size="sm">
+              <Link href="/mock">{t('plan.mockCta')}</Link>
+            </Button>
+            {diag && (
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/diagnostic">{t('plan.retake')}</Link>
+              </Button>
+            )}
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

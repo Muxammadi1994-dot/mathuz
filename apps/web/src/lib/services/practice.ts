@@ -4,6 +4,8 @@ import type { AnswerCheck } from '@mathuz/content';
 import { db } from '../db';
 import { bktUpdate, DEFAULT_BKT, MC_BKT, targetDifficulty } from '../mastery';
 import { nextStreak, xpForAnswer } from '../gamification';
+import { addDays, qualityFor, sm2 } from '../spaced-repetition';
+import { MASTERY_THRESHOLD } from '../mastery';
 import { verifyAnswer } from '../verifier';
 import { loc, locList, todayUtc } from '../utils';
 
@@ -124,6 +126,7 @@ export async function submitAnswer(opts: {
     correct: result.correct && opts.hintsUsed === 0,
     firstAttempt: attemptNo === 1,
     mc: q.type === 'multiple_choice',
+    quality: qualityFor(result.correct, opts.hintsUsed),
   });
   const xp = xpForAnswer({
     correct: result.correct,
@@ -161,18 +164,32 @@ export function displayAnswer(q: Question, locale: string): string {
 export async function updateMastery(
   userId: string,
   skillId: string,
-  o: { correct: boolean; firstAttempt: boolean; mc: boolean },
+  o: { correct: boolean; firstAttempt: boolean; mc: boolean; quality?: number },
 ) {
   const cur = await db.skillMastery.findUnique({ where: { userId_skillId: { userId, skillId } } });
   const prev = cur?.pKnown ?? DEFAULT_BKT.pInit;
   const pKnown = o.firstAttempt ? bktUpdate(prev, o.correct, o.mc ? MC_BKT : DEFAULT_BKT) : prev;
+  // Spaced repetition only for mastered skills: schedule the next review (SM-2).
+  let sr = {};
+  if (o.firstAttempt && pKnown >= MASTERY_THRESHOLD) {
+    const next = sm2(
+      {
+        easiness: cur?.easiness ?? 2.5,
+        intervalDays: cur?.intervalDays ?? 0,
+        repetitions: cur?.repetitions ?? 0,
+      },
+      o.quality ?? (o.correct ? 5 : 1),
+    );
+    sr = { ...next, dueAt: addDays(new Date(), next.intervalDays) };
+  }
   await db.skillMastery.upsert({
     where: { userId_skillId: { userId, skillId } },
-    create: { userId, skillId, pKnown, attempts: 1, correct: o.correct ? 1 : 0 },
+    create: { userId, skillId, pKnown, attempts: 1, correct: o.correct ? 1 : 0, ...sr },
     update: {
       pKnown,
       attempts: { increment: o.firstAttempt ? 1 : 0 },
       correct: { increment: o.firstAttempt && o.correct ? 1 : 0 },
+      ...sr,
     },
   });
   return pKnown;

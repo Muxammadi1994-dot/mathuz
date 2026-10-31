@@ -6,6 +6,22 @@ export async function login(page: Page, email: string, locale = 'uz') {
   await page.goto(`/${locale}/login`);
   await page.locator('#login').fill(email);
   await page.locator('#password').fill(DEMO_PASSWORD);
-  await page.locator('form button[type=submit]').click();
+  await page.locator('main form button[type=submit]').click();
   await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+}
+
+/** Registers a fresh 16-year-old SAT student and completes onboarding. */
+export async function registerStudent(page: Page, locale = 'en') {
+  const email = `s${Date.now()}${Math.floor(Math.random() * 1000)}@example.com`;
+  await page.goto(`/${locale}/register`);
+  await page.locator('#displayName').fill('Test Student');
+  await page.locator('#birthYear').fill(String(new Date().getFullYear() - 16));
+  await page.locator('#email').fill(email);
+  await page.locator('#password').fill('password123');
+  await page.locator('main form button[type=submit]').click();
+  await page.waitForURL(/onboarding/);
+  await page.locator('#trackSlug').selectOption('sat');
+  await page.locator('main form button[type=submit]').click();
+  await page.waitForURL(/dashboard/);
+  return email;
 }

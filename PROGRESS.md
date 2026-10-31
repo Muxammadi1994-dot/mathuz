@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 5–8-bosqichlar.
+**Qoldi** — 6–8-bosqichlar.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -63,3 +63,13 @@
 
 **Ma'lum muammolar**
 - Azure bilan haqiqiy sinov kalit yo'qligi sababli o'tkazilmagan; Safari'da MediaRecorder OGG yo'q — u yerda Web Speech ishlatiladi.
+
+## 5-bosqich — Moslashuv va testlar ✅
+
+**Qilindi**
+- Diagnostik test (20–25 savol) → per-skill natija → shaxsiy kunlik reja ("Bugun: 15 daqiqa, 2 mavzu").
+- BKT mahorat + SM-2 oraliqli takrorlash; rejada takrorlashlar.
+- SAT mock test: 2 modul, adaptiv yo'naltirish, taymer (server nazorati), avtomatik topshirish, taxminiy ball 200–800,
+  domenlar bo'yicha tahlil, natijalar tarixi, tarif limiti.
+- Bosh sahifa: reja, streak, XP, o'zlashtirilgan skill'lar, domenlar progressi, eng zaif skill'lar.
+- Testlar: content (18), web unit (36), e2e (13) — shu jumladan yangi o'quvchi uchun ro'yxatdan o'tish → diagnostika → reja va to'liq mock test oqimi.

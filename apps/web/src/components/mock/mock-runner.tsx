@@ -1,0 +1,145 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
+import { Clock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { QuestionView } from '@/components/practice/question-view';
+import { cn } from '@/lib/utils';
+import type { PublicQuestion } from '@/lib/services/practice';
+import { saveMockAnswerAction, submitMockModuleAction } from '@/app/[locale]/(app)/mock/actions';
+
+function fmt(ms: number) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export function MockRunner({
+  resultId,
+  moduleNo,
+  questions,
+  initialResponses,
+  deadline,
+}: {
+  resultId: string;
+  moduleNo: 1 | 2;
+  questions: PublicQuestion[];
+  initialResponses: Record<string, string>;
+  deadline: number;
+}) {
+  const t = useTranslations('mock');
+  const router = useRouter();
+  const [i, setI] = useState(0);
+  const [responses, setResponses] = useState(initialResponses);
+  const [left, setLeft] = useState(deadline - Date.now());
+  const [pending, start] = useTransition();
+  const submitted = useRef(false);
+  const q = questions[i]!;
+
+  const save = useCallback(
+    (qid: string, v: string) => void saveMockAnswerAction(resultId, qid, v).catch(() => {}),
+    [resultId],
+  );
+
+  const submit = useCallback(() => {
+    if (submitted.current) return;
+    submitted.current = true;
+    start(async () => {
+      const mod = await submitMockModuleAction(resultId);
+      if (mod === 'done') router.push(`/mock/result/${resultId}`);
+      else router.refresh();
+    });
+  }, [resultId, router]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      const l = deadline - Date.now();
+      setLeft(l);
+      if (l <= 0) submit(); // time is up: auto-submit the module
+    }, 1000);
+    return () => clearInterval(id);
+  }, [deadline, submit]);
+
+  const setAnswer = (v: string) => {
+    setResponses((r) => ({ ...r, [q.id]: v }));
+    if (q.type === 'multiple_choice') save(q.id, v);
+  };
+  const go = (n: number) => {
+    if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
+    setI(n);
+  };
+  const answered = questions.filter((x) => (responses[x.id] ?? '').trim()).length;
+
+  return (
+    <div className="space-y-4" data-testid={`mock-module-${moduleNo}`}>
+      <div className="sticky top-14 z-20 flex items-center gap-3 rounded-xl border border-border bg-card/95 p-2 backdrop-blur">
+        <span className="font-semibold">{t('module', { n: moduleNo })}</span>
+        <span
+          className={cn('flex items-center gap-1 tabular-nums', left < 5 * 60_000 && 'text-danger')}
+          aria-label={t('timeLeft')}
+        >
+          <Clock className="h-4 w-4" aria-hidden /> {fmt(left)}
+        </span>
+        <span className="ml-auto text-sm text-muted-foreground">
+          {t('answered', { n: answered, total: questions.length })}
+        </span>
+      </div>
+      <nav className="flex flex-wrap gap-1" aria-label="questions">
+        {questions.map((x, n) => (
+          <button
+            key={x.id}
+            onClick={() => go(n)}
+            aria-label={t('question', { n: n + 1 })}
+            aria-current={n === i ? 'step' : undefined}
+            className={cn(
+              'h-8 w-8 rounded-md border text-xs',
+              n === i
+                ? 'border-primary bg-primary text-primary-foreground'
+                : (responses[x.id] ?? '').trim()
+                  ? 'border-primary/40 bg-accent'
+                  : 'border-border',
+            )}
+          >
+            {n + 1}
+          </button>
+        ))}
+      </nav>
+      <Card className="space-y-4">
+        <p className="text-sm text-muted-foreground">{t('question', { n: i + 1 })}</p>
+        <QuestionView
+          key={q.id}
+          q={q}
+          value={responses[q.id] ?? ''}
+          onChange={setAnswer}
+          disabled={pending}
+        />
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => go(Math.max(0, i - 1))} disabled={i === 0}>
+            ←
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => go(Math.min(questions.length - 1, i + 1))}
+            disabled={i === questions.length - 1}
+            data-testid="mock-next"
+          >
+            →
+          </Button>
+          <Button
+            className="ml-auto"
+            onClick={() => {
+              if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
+              submit();
+            }}
+            disabled={pending}
+            data-testid="mock-submit"
+          >
+            {moduleNo === 1 ? t('submitModule') : t('finish')}
+          </Button>
+        </div>
+      </Card>
+    </div>
+  );
+}

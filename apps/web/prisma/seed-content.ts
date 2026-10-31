@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Prisma, PrismaClient } from '@prisma/client';
-import { buildCurriculum, type Question } from '@mathuz/content';
+import { buildCurriculum, buildSatMockTests, type Question } from '@mathuz/content';
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 
@@ -73,6 +73,11 @@ export async function seedContent(db: PrismaClient) {
       update: questionData(q),
       create: { id: q.id, ...questionData(q), reviewStatus: q.reviewStatus },
     });
+  }
+
+  for (const m of buildSatMockTests(questions)) {
+    const data = { trackSlug: m.trackSlug, title: m.title, sections: json(m.sections) };
+    await db.mockTest.upsert({ where: { id: m.id }, update: data, create: { id: m.id, ...data } });
   }
 
   // AI-generated questions from `pnpm --filter @mathuz/content generate` (go to the admin review queue).

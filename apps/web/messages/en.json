@@ -208,5 +208,59 @@
     "mic": "Ask by voice",
     "micUnavailable": "Your browser does not support speech recognition",
     "provider": "Voice: {name}"
+  },
+  "diagnostic": {
+    "title": "Diagnostic test",
+    "intro": "{count} questions to find your strengths and weak spots. Hints and answers come after the test. About 25 minutes.",
+    "start": "Start the test",
+    "progress": "{n} / {total}",
+    "next": "Next",
+    "finish": "Finish test",
+    "resultTitle": "Result",
+    "score": "{correct} of {total} correct",
+    "weak": "Needs work",
+    "strong": "Strong",
+    "toPlan": "Go to my plan",
+    "skip": "Skip"
+  },
+  "mock": {
+    "title": "Mock tests",
+    "desc": "Official-style format: 2 modules × 22 questions, 35 minutes each. Module 2 difficulty depends on your module 1 result.",
+    "start": "Start",
+    "continue": "Continue",
+    "module": "Module {n}",
+    "timeLeft": "Time left",
+    "submitModule": "Submit module",
+    "finish": "Finish test",
+    "score": "Estimated score",
+    "raw": "Correct answers: {raw} / 44",
+    "route": "Module 2: {route}",
+    "hard": "harder",
+    "easy": "easier",
+    "breakdown": "By domain",
+    "history": "Previous results",
+    "limit": "You have used all mock tests for this month.",
+    "estimateNote": "The score is an estimate, not the official SAT scale.",
+    "answered": "{n} of {total} answered",
+    "question": "Question {n}",
+    "view": "View result",
+    "domains": {
+      "sat-alg": "Algebra",
+      "sat-adv": "Advanced Math",
+      "sat-psda": "Problem-Solving & Data Analysis",
+      "sat-geo": "Geometry & Trigonometry"
+    }
+  },
+  "plan": {
+    "title": "Today: {minutes} min, {count} topics",
+    "lesson": "Lesson",
+    "practice": "Practice",
+    "review": "Review",
+    "empty": "Today's plan is done! Continue from the topic map if you like.",
+    "reviewsDue": "Due for review: {count}",
+    "domainProgress": "Progress by domain",
+    "xpTotal": "Total XP",
+    "retake": "Retake the diagnostic",
+    "mockCta": "SAT mock test"
   }
 }

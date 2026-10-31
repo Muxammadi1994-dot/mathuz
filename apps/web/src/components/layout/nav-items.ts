@@ -24,6 +24,7 @@ export function navForRole(role: string): NavItem[] {
       return [
         { href: '/dashboard', key: 'dashboard' },
         { href: '/map', key: 'map' },
+        { href: '/diagnostic', key: 'diagnostic' },
         { href: '/mock', key: 'mock' },
         { href: '/board', key: 'board' },
       ];
