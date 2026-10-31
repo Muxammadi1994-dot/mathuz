@@ -1,0 +1,31 @@
+export interface NavItem {
+  href: string;
+  key: string;
+}
+
+/** Navigation items per role. Keys are message ids under `nav`. */
+export function navForRole(role: string): NavItem[] {
+  switch (role) {
+    case 'parent':
+      return [{ href: '/parent', key: 'children' }];
+    case 'teacher':
+    case 'center_admin':
+      return [
+        { href: '/teacher', key: 'groups' },
+        { href: '/board', key: 'board' },
+      ];
+    case 'admin':
+      return [
+        { href: '/admin', key: 'content' },
+        { href: '/admin/usage', key: 'usage' },
+        { href: '/admin/users', key: 'users' },
+      ];
+    default:
+      return [
+        { href: '/dashboard', key: 'dashboard' },
+        { href: '/map', key: 'map' },
+        { href: '/mock', key: 'mock' },
+        { href: '/board', key: 'board' },
+      ];
+  }
+}

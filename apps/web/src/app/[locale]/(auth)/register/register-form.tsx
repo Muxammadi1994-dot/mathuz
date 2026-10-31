@@ -1,0 +1,71 @@
+'use client';
+
+import { useActionState, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
+import { Input, Label, Select } from '@/components/ui/input';
+import { registerAction, type FormState } from '../actions';
+
+const roles = ['student', 'parent', 'teacher', 'center_admin'] as const;
+
+export function RegisterForm() {
+  const t = useTranslations();
+  const [role, setRole] = useState<string>('student');
+  const [state, action, pending] = useActionState<FormState, FormData>(registerAction, {});
+  return (
+    <form action={action} className="space-y-4">
+      <div>
+        <Label htmlFor="role">{t('auth.role')}</Label>
+        <Select id="role" name="role" value={role} onChange={(e) => setRole(e.target.value)}>
+          {roles.map((r) => (
+            <option key={r} value={r}>
+              {t(`roles.${r}`)}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor="displayName">{t('auth.name')}</Label>
+        <Input id="displayName" name="displayName" autoComplete="given-name" required />
+      </div>
+      {role === 'student' && (
+        <div>
+          <Label htmlFor="birthYear">{t('auth.birthYear')}</Label>
+          <Input
+            id="birthYear"
+            name="birthYear"
+            type="number"
+            inputMode="numeric"
+            min={1950}
+            max={2030}
+            required
+          />
+          <p className="mt-1 text-xs text-muted-foreground">{t('auth.under13')}</p>
+        </div>
+      )}
+      <div>
+        <Label htmlFor="email">{t('auth.email')}</Label>
+        <Input id="email" name="email" type="email" autoComplete="email" required />
+      </div>
+      <div>
+        <Label htmlFor="password">{t('auth.password')}</Label>
+        <Input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          minLength={8}
+          required
+        />
+      </div>
+      {state.error && (
+        <p role="alert" className="text-sm text-danger">
+          {t(`auth.${state.error}` as 'auth.invalid')}
+        </p>
+      )}
+      <Button type="submit" className="w-full" disabled={pending}>
+        {t('auth.register')}
+      </Button>
+    </form>
+  );
+}

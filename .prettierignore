@@ -1,0 +1,9 @@
+node_modules
+.next
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+*.md
+packages/content/data/generated
+services/verifier/.venv

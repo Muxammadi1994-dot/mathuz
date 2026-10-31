@@ -1,0 +1,59 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { TRACK_SLUGS } from '@mathuz/content';
+import { requireUser } from '@/lib/auth/guard';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input, Label, Select } from '@/components/ui/input';
+import { completeOnboarding } from './actions';
+
+export default async function Onboarding({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(['student']);
+  const t = await getTranslations();
+  return (
+    <Card className="mx-auto max-w-md space-y-4">
+      <CardTitle>{t('onboarding.title')}</CardTitle>
+      <form action={completeOnboarding} className="space-y-4">
+        <div>
+          <Label htmlFor="locale">{t('onboarding.language')}</Label>
+          <Select id="locale" name="locale" defaultValue={user.locale}>
+            <option value="uz">O&apos;zbek</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="trackSlug">{t('onboarding.track')}</Label>
+          <Select id="trackSlug" name="trackSlug" defaultValue={user.trackSlug ?? 'sat'}>
+            {TRACK_SLUGS.map((s) => (
+              <option key={s} value={s}>
+                {t(`tracks.${s}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="grade">{t('onboarding.grade')}</Label>
+            <Input
+              id="grade"
+              name="grade"
+              type="number"
+              min={1}
+              max={11}
+              defaultValue={user.grade ?? undefined}
+            />
+          </div>
+          <div>
+            <Label htmlFor="target">{t('onboarding.target')}</Label>
+            <Input id="target" name="target" placeholder="750" />
+          </div>
+        </div>
+        <Button type="submit" className="w-full">
+          {t('onboarding.finish')}
+        </Button>
+      </form>
+    </Card>
+  );
+}

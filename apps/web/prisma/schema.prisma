@@ -1,0 +1,472 @@
+// MathUz data model. PostgreSQL (Supabase in production, local Postgres in dev/CI).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  student
+  parent
+  teacher
+  center_admin
+  admin
+}
+
+enum QuestionType {
+  multiple_choice
+  numeric
+  expression
+  stepwise
+}
+
+enum QuestionSource {
+  generated
+  manual
+}
+
+enum ReviewStatus {
+  draft
+  auto_verified
+  approved
+  rejected
+}
+
+enum GroupRole {
+  student
+  teacher
+}
+
+enum PlanTier {
+  free
+  plus
+  pro
+  center
+}
+
+model User {
+  id           String    @id @default(cuid())
+  /// Supabase auth user id (null in AUTH_PROVIDER=local mode)
+  authId       String?   @unique @map("auth_id")
+  email        String?   @unique
+  /// scrypt hash, only used in AUTH_PROVIDER=local mode or for child accounts
+  passwordHash String?   @map("password_hash")
+  /// login name for child accounts created by parent/teacher (no email needed)
+  username     String?   @unique
+  createdAt    DateTime  @default(now()) @map("created_at")
+  profile      Profile?
+
+  parentLinks       ParentChild[]          @relation("parent")
+  childLinks        ParentChild[]          @relation("child")
+  groupMemberships  GroupMember[]
+  ownedGroups       Group[]                @relation("groupOwner")
+  attempts          Attempt[]
+  mastery           SkillMastery[]
+  studyPlans        StudyPlan[]
+  submissions       AssignmentSubmission[]
+  mockResults       MockTestResult[]
+  whiteboards       Whiteboard[]
+  conversations     AiConversation[]
+  aiUsage           AiUsage[]
+  subscription      Subscription?
+  createdAssignments Assignment[]
+  orgMemberships    OrganizationMember[]
+  liveRoomsHosted   LiveRoom[]
+  diagnostics       DiagnosticSession[]
+
+  @@map("users")
+}
+
+model Profile {
+  userId      String   @id @map("user_id")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName String   @map("display_name")
+  role        Role     @default(student)
+  locale      String   @default("uz")
+  /// 1..11 school grade; null for exam-prep students
+  grade       Int?
+  /// e.g. track slug + target, "sat:750"
+  goal        String?
+  trackSlug   String?  @map("track_slug")
+  birthYear   Int?     @map("birth_year")
+  xp          Int      @default(0)
+  streak      Int      @default(0)
+  lastActiveOn DateTime? @map("last_active_on") @db.Date
+  onboarded   Boolean  @default(false)
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("profiles")
+}
+
+model ParentChild {
+  parentId String @map("parent_id")
+  childId  String @map("child_id")
+  parent   User   @relation("parent", fields: [parentId], references: [id], onDelete: Cascade)
+  child    User   @relation("child", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, childId])
+  @@map("parent_children")
+}
+
+model Organization {
+  id        String               @id @default(cuid())
+  name      String
+  createdAt DateTime             @default(now()) @map("created_at")
+  groups    Group[]
+  members   OrganizationMember[]
+
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  orgId  String       @map("org_id")
+  userId String       @map("user_id")
+  role   Role
+  org    Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([orgId, userId])
+  @@map("organization_members")
+}
+
+model Group {
+  id          String        @id @default(cuid())
+  name        String
+  orgId       String?       @map("org_id")
+  org         Organization? @relation(fields: [orgId], references: [id], onDelete: SetNull)
+  ownerId     String        @map("owner_id")
+  owner       User          @relation("groupOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  inviteCode  String        @unique @map("invite_code")
+  trackSlug   String?       @map("track_slug")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  members     GroupMember[]
+  assignments Assignment[]
+  liveRooms   LiveRoom[]
+
+  @@map("groups")
+}
+
+model GroupMember {
+  groupId  String    @map("group_id")
+  userId   String    @map("user_id")
+  role     GroupRole @default(student)
+  joinedAt DateTime  @default(now()) @map("joined_at")
+  group    Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@map("group_members")
+}
+
+model Track {
+  id          String @id
+  slug        String @unique
+  order       Int
+  title       Json
+  description Json
+  units       Unit[]
+
+  @@map("tracks")
+}
+
+model Unit {
+  id      String  @id
+  trackId String  @map("track_id")
+  order   Int
+  title   Json
+  track   Track   @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  topics  Topic[]
+
+  @@map("units")
+}
+
+model Topic {
+  id      String   @id
+  unitId  String   @map("unit_id")
+  order   Int
+  title   Json
+  unit    Unit     @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  skills  Skill[]
+  lessons Lesson[]
+
+  @@map("topics")
+}
+
+model Skill {
+  id        String         @id
+  topicId   String         @map("topic_id")
+  order     Int
+  title     Json
+  /// short theory {uz,ru,en}
+  theory    Json?
+  /// worked examples
+  examples  Json?
+  topic     Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  questions Question[]
+  mastery   SkillMastery[]
+
+  @@map("skills")
+}
+
+/// Cached AI lessons: one per (topic, locale, level, variant).
+model Lesson {
+  id          String   @id @default(cuid())
+  topicId     String   @map("topic_id")
+  locale      String
+  level       String   @default("standard")
+  /// 0 = default lesson, >0 = "explain differently" variants
+  variant     Int      @default(0)
+  contentJson Json     @map("content_json")
+  audioRefs   Json?    @map("audio_refs")
+  createdAt   DateTime @default(now()) @map("created_at")
+  topic       Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([topicId, locale, level, variant])
+  @@map("lessons")
+}
+
+model Question {
+  id            String         @id
+  skillId       String         @map("skill_id")
+  difficulty    Int
+  type          QuestionType
+  stem          Json
+  choices       Json?
+  answer        String
+  answerCheck   Json           @map("answer_check")
+  solutionSteps Json           @map("solution_steps")
+  hints         Json
+  tags          String[]
+  source        QuestionSource
+  reviewStatus  ReviewStatus   @map("review_status")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  skill         Skill          @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  attempts      Attempt[]
+
+  @@index([skillId, difficulty])
+  @@index([reviewStatus])
+  @@map("questions")
+}
+
+model Attempt {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  questionId   String   @map("question_id")
+  response     String
+  correct      Boolean
+  hintsUsed    Int      @default(0) @map("hints_used")
+  attemptNo    Int      @default(1) @map("attempt_no")
+  /// practice | diagnostic | mock | assignment | review
+  context      String   @default("practice")
+  contextId    String?  @map("context_id")
+  durationMs   Int?     @map("duration_ms")
+  createdAt    DateTime @default(now()) @map("created_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question     Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("attempts")
+}
+
+model SkillMastery {
+  userId       String    @map("user_id")
+  skillId      String    @map("skill_id")
+  /// probability of mastery (BKT), 0..1
+  pKnown       Float     @default(0.2) @map("p_known")
+  attempts     Int       @default(0)
+  correct      Int       @default(0)
+  /// spaced repetition (SM-2 style)
+  easiness     Float     @default(2.5)
+  intervalDays Int       @default(0) @map("interval_days")
+  repetitions  Int       @default(0)
+  dueAt        DateTime? @map("due_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill        Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([userId, skillId])
+  @@map("skill_mastery")
+}
+
+model DiagnosticSession {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  trackSlug   String    @map("track_slug")
+  questionIds String[]  @map("question_ids")
+  completedAt DateTime? @map("completed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("diagnostic_sessions")
+}
+
+model StudyPlan {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  /// local date the plan is for
+  date      DateTime @db.Date
+  items     Json
+  minutes   Int
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("study_plans")
+}
+
+model Assignment {
+  id          String                 @id @default(cuid())
+  groupId     String                 @map("group_id")
+  createdById String                 @map("created_by_id")
+  title       String
+  questionIds String[]               @map("question_ids")
+  dueAt       DateTime?              @map("due_at")
+  createdAt   DateTime               @default(now()) @map("created_at")
+  group       Group                  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdBy   User                   @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  submissions AssignmentSubmission[]
+
+  @@map("assignments")
+}
+
+model AssignmentSubmission {
+  id           String     @id @default(cuid())
+  assignmentId String     @map("assignment_id")
+  userId       String     @map("user_id")
+  answers      Json
+  score        Float
+  submittedAt  DateTime   @default(now()) @map("submitted_at")
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, userId])
+  @@map("assignment_submissions")
+}
+
+model MockTest {
+  id        String           @id
+  trackSlug String           @map("track_slug")
+  title     String
+  /// sections: [{ id, title, minutes, questionIds[] }]
+  sections  Json
+  createdAt DateTime         @default(now()) @map("created_at")
+  results   MockTestResult[]
+
+  @@map("mock_tests")
+}
+
+model MockTestResult {
+  id            String    @id @default(cuid())
+  mockTestId    String    @map("mock_test_id")
+  userId        String    @map("user_id")
+  answers       Json
+  rawScore      Int?      @map("raw_score")
+  scaledScore   Int?      @map("scaled_score")
+  startedAt     DateTime  @default(now()) @map("started_at")
+  finishedAt    DateTime? @map("finished_at")
+  mockTest      MockTest  @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("mock_test_results")
+}
+
+model Whiteboard {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  title     String   @default("Untitled")
+  /// Excalidraw scene: { pages: [{ elements, appState }] }
+  scene     Json
+  liveRoomId String? @map("live_room_id")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("whiteboards")
+}
+
+model AiConversation {
+  id        String      @id @default(cuid())
+  userId    String      @map("user_id")
+  /// lesson | practice | whiteboard | live
+  kind      String
+  contextId String?     @map("context_id")
+  createdAt DateTime    @default(now()) @map("created_at")
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  AiMessage[]
+
+  @@index([userId, kind, contextId])
+  @@map("ai_conversations")
+}
+
+model AiMessage {
+  id             String         @id @default(cuid())
+  conversationId String         @map("conversation_id")
+  role           String
+  content        String
+  createdAt      DateTime       @default(now()) @map("created_at")
+  conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("ai_messages")
+}
+
+model AiUsage {
+  id               String   @id @default(cuid())
+  userId           String?  @map("user_id")
+  feature          String
+  model            String
+  inputTokens      Int      @map("input_tokens")
+  outputTokens     Int      @map("output_tokens")
+  cacheReadTokens  Int      @default(0) @map("cache_read_tokens")
+  cacheWriteTokens Int      @default(0) @map("cache_write_tokens")
+  costUsd          Float    @default(0) @map("cost_usd")
+  mock             Boolean  @default(false)
+  createdAt        DateTime @default(now()) @map("created_at")
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("ai_usage")
+}
+
+model Subscription {
+  userId    String    @id @map("user_id")
+  tier      PlanTier  @default(free)
+  /// payme | click | stub
+  provider  String    @default("stub")
+  externalId String?  @map("external_id")
+  validUntil DateTime? @map("valid_until")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model LiveRoom {
+  id         String    @id @default(cuid())
+  groupId    String    @map("group_id")
+  hostId     String    @map("host_id")
+  title      String
+  startedAt  DateTime  @default(now()) @map("started_at")
+  endedAt    DateTime? @map("ended_at")
+  recording  Boolean   @default(false)
+  group      Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  host       User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
+
+  @@map("live_rooms")
+}
+
+/// Cached TTS audio clips (key = hash of provider+voice+text).
+model AudioClip {
+  key       String   @id
+  locale    String
+  provider  String
+  url       String
+  marks     Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("audio_clips")
+}

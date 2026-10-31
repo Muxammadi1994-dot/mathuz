@@ -1,0 +1,35 @@
+import { z } from 'zod';
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  NEXT_PUBLIC_APP_URL: z.string().default('http://localhost:3000'),
+  AUTH_SECRET: z.string().default('dev-only-insecure-secret-change-me-please-32+'),
+  AUTH_PROVIDER: z.enum(['local', 'supabase']).default('local'),
+  NEXT_PUBLIC_SUPABASE_URL: z.string().optional(),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().optional(),
+  VERIFIER_URL: z.string().optional(),
+  TTS_PROVIDER: z.enum(['azure', 'web', 'mock']).default('web'),
+  AZURE_SPEECH_KEY: z.string().optional(),
+  AZURE_SPEECH_REGION: z.string().optional(),
+  AUDIO_STORAGE: z.enum(['local', 'supabase']).default('local'),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
+  LIVEKIT_URL: z.string().optional(),
+  LIVEKIT_API_KEY: z.string().optional(),
+  LIVEKIT_API_SECRET: z.string().optional(),
+  PAYMENT_PROVIDER: z.enum(['stub', 'payme', 'click']).default('stub'),
+});
+
+export type Env = z.infer<typeof schema>;
+
+const emptyToUndefined = (e: Record<string, string | undefined>) =>
+  Object.fromEntries(Object.entries(e).map(([k, v]) => [k, v === '' ? undefined : v]));
+
+let cached: Env | undefined;
+export function env(): Env {
+  cached ??= schema.parse(emptyToUndefined(process.env));
+  return cached;
+}
+
+export function resetEnvCache() {
+  cached = undefined;
+}
