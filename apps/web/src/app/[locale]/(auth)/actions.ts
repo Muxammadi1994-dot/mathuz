@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { AuthError, createAccount, signIn, signOut } from '@/lib/auth/session';
+import { rateLimit } from '@/lib/rate-limit';
 import {
   canSelfRegister,
   homePathForRole,
@@ -49,6 +50,10 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
 
 export async function loginAction(_prev: FormState, form: FormData): Promise<FormState> {
   const locale = await getLocale();
+  const login = String(form.get('login') ?? '')
+    .trim()
+    .toLowerCase();
+  if (!rateLimit(`login:${login}`, 10, 60_000)) return { error: 'tooMany' };
   let role: string;
   try {
     role = await signIn(String(form.get('login') ?? ''), String(form.get('password') ?? ''));

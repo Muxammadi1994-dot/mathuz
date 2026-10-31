@@ -50,7 +50,8 @@ async function main() {
   console.log(
     `Content: ${c.tracks} tracks, ${c.questions} questions, ${c.aiQuestions} AI questions`,
   );
-  await seedUsers();
+  if (process.env.SEED_DEMO_USERS !== 'false') await seedUsers();
+  else console.log('Skipping demo users (SEED_DEMO_USERS=false)');
   console.log('Seed complete');
 }
 

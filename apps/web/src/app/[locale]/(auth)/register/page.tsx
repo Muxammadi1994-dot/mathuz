@@ -13,7 +13,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
       <RegisterForm />
       <p className="text-sm text-muted-foreground">
         {t('haveAccount')}{' '}
-        <Link href="/login" className="text-primary hover:underline">
+        <Link href="/login" className="text-primary underline underline-offset-2">
           {t('login')}
         </Link>
       </p>

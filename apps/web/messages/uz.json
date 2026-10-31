@@ -20,7 +20,11 @@
     "streak": "{count} kunlik seriya",
     "forbidden": "Bu sahifaga kirish huquqingiz yo'q.",
     "home": "Bosh sahifa",
-    "mockMode": "Demo rejim: AI javoblari oldindan yozilgan"
+    "mockMode": "Demo rejim: AI javoblari oldindan yozilgan",
+    "notFound": "Sahifa topilmadi",
+    "errorTitle": "Nimadir noto'g'ri ketdi",
+    "retry": "Qayta urinish",
+    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining."
   },
   "nav": {
     "dashboard": "Bosh sahifa",
@@ -76,7 +80,8 @@
     "exists": "Bu email allaqachon ro'yxatdan o'tgan",
     "under13": "13 yoshgacha bo'lgan o'quvchilarni ota-ona yoki o'qituvchi ro'yxatdan o'tkazadi.",
     "weakPassword": "Parol kamida 8 belgidan iborat bo'lsin",
-    "demo": "Demo hisoblar: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — parol: demo12345"
+    "demo": "Demo hisoblar: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — parol: demo12345",
+    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining."
   },
   "onboarding": {
     "title": "Keling, tanishamiz",
@@ -404,5 +409,19 @@
     "synced": "Sinxron",
     "connecting": "Ulanmoqda…",
     "joinVideo": "Video/audioga ulanish"
+  },
+  "profile": {
+    "title": "Profil",
+    "plan": "Tarif",
+    "usage": "Bugungi AI so'rovlar: {used} / {limit}",
+    "mocks": "Oyiga mock testlar: {n}",
+    "upgrade": "Tanlash",
+    "current": "Joriy tarif",
+    "validUntil": "Amal qiladi: {date}",
+    "stubNote": "To'lov tizimi (Payme / Click) tez orada. Hozircha demo rejimda tarif darhol yoqiladi.",
+    "perMonth": "{price} so'm / oy",
+    "free": "Bepul",
+    "unlimited": "cheksiz",
+    "settings": "Sozlamalar"
   }
 }

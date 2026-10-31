@@ -25,7 +25,7 @@ export default async function PracticePage({
   });
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <Link href="/map" className="text-sm text-primary hover:underline">
+      <Link href="/map" className="text-sm text-primary underline underline-offset-2">
         ← {t('back')}
       </Link>
       <h1 className="text-xl font-bold">

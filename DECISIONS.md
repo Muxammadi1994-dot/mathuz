@@ -206,3 +206,22 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — AI yordamchi o'qituvchiga.** "Tezkor misol" — `fast` model (Haiku), tanlangan skill va qiyinlik
   bo'yicha bitta original misol + yechim; "Doskaga qo'yish" bilan umumiy doskaga matn sifatida tushadi.
   MOCK rejimda shablon generatoridan olinadi.
+
+## 8-bosqich — Sayqal va deploy
+
+- **2026-10-31 — Kirish imkoniyati.** Playwright + axe-core (WCAG 2 A/AA) asosiy sahifalarda; "serious/critical"
+  buzilishlar CI'da xato hisoblanadi. Topilganlar tuzatildi: matn ichidagi havolalar tagiga chiziladi, progress
+  bar'larga nom, yorug' rejimda `warning/success/danger` ranglari kontrast ≥4.5:1 ga to'q qilindi. Excalidraw
+  canvas'i (uchinchi tomon) auditdan chiqarildi. Skip-link, `aria-live` fikr-mulohazalar, `prefers-reduced-motion`.
+- **2026-10-31 — Unumdorlik.** Og'ir kutubxonalar (Excalidraw, MathLive, LiveKit, jsPDF) faqat kerakli sahifada
+  dinamik yuklanadi; `lucide-react` uchun `optimizePackageImports`; KaTeX server tomonda render qilinadi; darslar
+  va audio keshlanadi; DB indekslari (`attempts(user_id, created_at)`, `questions(skill_id, difficulty)`, `ai_usage`).
+- **2026-10-31 — Migratsiyalar.** `prisma/migrations/0001_init` (sxemadan yasalgan); production'da
+  `prisma migrate deploy` (Vercel build). Lokal ishlab chiqishda `db push` qoladi.
+- **2026-10-31 — Deploy.** Vercel: Root Directory = `apps/web`, `apps/web/vercel.json` (region `fra1` — O'zbekistonga
+  yaqin Yevropa). Verifier — Docker konteyner, faqat ichki tarmoq.
+- **2026-10-31 — To'lovlar (SPEC 9).** `PaymentProvider` interfeysi; `StubPaymentProvider` tarifni darhol 30 kunga
+  yoqadi (faqat demo); Payme/Click — `NotImplemented` (keyingi bosqich). Narxlar (taklif): plus 49 000, pro 99 000 so'm/oy.
+- **2026-10-31 — Login cheklovi.** Bitta login uchun daqiqasiga 10 urinish (in-memory, instansiya bo'yicha); ko'p
+  instansiyali muhitda umumiy limiter (Redis/Upstash) tavsiya etiladi.
+- **2026-10-31 — Demo hisoblar.** `SEED_DEMO_USERS=false` bo'lsa seed faqat kontentni yuklaydi.

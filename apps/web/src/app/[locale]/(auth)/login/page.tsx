@@ -14,7 +14,7 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
         <LoginForm />
         <p className="text-sm text-muted-foreground">
           {t('noAccount')}{' '}
-          <Link href="/register" className="text-primary hover:underline">
+          <Link href="/register" className="text-primary underline underline-offset-2">
             {t('register')}
           </Link>
         </p>

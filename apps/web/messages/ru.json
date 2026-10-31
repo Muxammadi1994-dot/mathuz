@@ -20,7 +20,11 @@
     "streak": "Серия: {count} дн.",
     "forbidden": "У вас нет доступа к этой странице.",
     "home": "Главная",
-    "mockMode": "Демо-режим: ответы AI заранее подготовлены"
+    "mockMode": "Демо-режим: ответы AI заранее подготовлены",
+    "notFound": "Страница не найдена",
+    "errorTitle": "Что-то пошло не так",
+    "retry": "Повторить",
+    "tooMany": "Слишком много попыток. Попробуйте через минуту."
   },
   "nav": {
     "dashboard": "Главная",
@@ -76,7 +80,8 @@
     "exists": "Этот email уже зарегистрирован",
     "under13": "Учеников младше 13 лет регистрирует родитель или учитель.",
     "weakPassword": "Пароль должен содержать не менее 8 символов",
-    "demo": "Демо-аккаунты: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — пароль: demo12345"
+    "demo": "Демо-аккаунты: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — пароль: demo12345",
+    "tooMany": "Слишком много попыток. Попробуйте через минуту."
   },
   "onboarding": {
     "title": "Давайте познакомимся",
@@ -404,5 +409,19 @@
     "synced": "Синхронизировано",
     "connecting": "Подключение…",
     "joinVideo": "Подключить видео/аудио"
+  },
+  "profile": {
+    "title": "Профиль",
+    "plan": "Тариф",
+    "usage": "AI-запросы сегодня: {used} / {limit}",
+    "mocks": "Пробных тестов в месяц: {n}",
+    "upgrade": "Выбрать",
+    "current": "Текущий тариф",
+    "validUntil": "Действует до: {date}",
+    "stubNote": "Оплата (Payme / Click) появится скоро. Сейчас в демо-режиме тариф включается сразу.",
+    "perMonth": "{price} сум / мес",
+    "free": "Бесплатно",
+    "unlimited": "без лимита",
+    "settings": "Настройки"
   }
 }

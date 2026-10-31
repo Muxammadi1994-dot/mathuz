@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 8-bosqich.
+**Qoldi** — hammasi bajarildi (pastdagi yakuniy holatga qarang).
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -101,3 +101,36 @@
 
 **Ma'lum muammolar**
 - LiveKit va Egress kalitlarsiz sinovdan o'tkazilmagan (faqat type-check); doska sinxronizatsiyasi polling (~1 s).
+
+## 8-bosqich — Sayqal va deploy ✅
+
+**Qilindi**
+- E2E: asosiy oqimlar (auth, mashq, AI dars, ovoz, diagnostika → reja, mock test, doska, o'qituvchi → uy vazifasi,
+  ota-ona, admin, jonli dars) + axe-core a11y tekshiruvlari.
+- A11y tuzatishlari (kontrast, havolalar, progress nomlari), xato/404 sahifalari, xavfsizlik sarlavhalari, login cheklovi.
+- Profil sahifasi: tarif, bugungi AI sarfi; `PaymentProvider` + stub (SPEC 9).
+- Prisma migratsiyasi, Vercel konfiguratsiyasi, verifier Dockerfile, README (15 daqiqada ishga tushirish), arxitektura hujjati.
+
+## Yakuniy holat (SPEC 11 — tayyorlik mezonlari)
+
+| Mezon | Holat |
+|---|---|
+| `MOCK_AI=true` bilan kalitlarsiz ishga tushadi, barcha asosiy ekranlar ishlaydi | ✅ (e2e shu rejimda) |
+| Kalitlar qo'shilganda haqiqiy Claude va TTS | ✅ kod tayyor (Claude: structured output, streaming, caching, fallback; Azure TTS/STT) — kalitlar yo'qligi sababli jonli sinov o'tkazilmagan |
+| SAT: diagnostika → AI dars (ovoz) → mashq (hint'lar) → mock test → ball | ✅ e2e bilan |
+| O'qituvchi guruh ochib, uy vazifasi berib, natijani ko'radi | ✅ e2e bilan |
+| Barcha testlar o'tadi; README bo'yicha 15 daqiqada ishga tushadi | ✅ |
+
+**Raqamlar:** 7 trek, 330 original savol (22 skill × 15), 66 yechilgan misol; testlar: ai 12, content 18, web 45,
+verifier 285, e2e 21.
+
+## Ma'lum muammolar va keyingi qadamlar
+
+- Haqiqiy kalitlar bilan integratsiya sinovi: Anthropic, Azure Speech, LiveKit/Egress, Supabase Auth/Storage.
+- Payme / Click integratsiyasi (`PaymentProvider` tayyor).
+- Boshqa treklar uchun kontent (hozir faqat sarlavhalar + 6-sinf unit) — `generate.ts` orqali to'ldiriladi.
+- Jonli doska polling (~1 s) — kerak bo'lsa LiveKit data channel'ga o'tkazish.
+- So'z darajasida TTS sinxronizatsiyasi (hozir segment/qator darajasida).
+- Rasmiy SAT ball konversiyasi o'rniga taxminiy formula (UI'da belgilangan).
+- Excalidraw/LiveKit React 19 peer-dependency ogohlantirishlari.
+- Telefon OTP orqali kirish (SPEC: "keyinroq").

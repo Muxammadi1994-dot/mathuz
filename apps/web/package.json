@@ -14,7 +14,8 @@
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "db:rls": "psql \"$DIRECT_URL\" -f prisma/rls.sql",
-    "postinstall": "prisma generate && node scripts/copy-assets.mjs"
+    "postinstall": "prisma generate && node scripts/copy-assets.mjs",
+    "db:migrate": "prisma migrate deploy"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.0",
@@ -45,6 +46,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "^4.1.16",
     "@types/katex": "^0.16.7",

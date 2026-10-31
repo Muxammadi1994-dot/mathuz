@@ -31,7 +31,10 @@ export default async function ParentHome({ params }: { params: Promise<{ locale:
                 {t('parent.questions')}: {r.questions} · {t('parent.accuracy')}:{' '}
                 {Math.round(r.accuracy * 100)}%
               </p>
-              <Link href={`/parent/child/${c.id}`} className="text-sm text-primary hover:underline">
+              <Link
+                href={`/parent/child/${c.id}`}
+                className="text-sm text-primary underline underline-offset-2"
+              >
                 {t('parent.report')} →
               </Link>
             </Card>
