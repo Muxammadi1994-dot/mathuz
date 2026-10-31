@@ -175,3 +175,16 @@ verifier 285, e2e 21.
 | Admin faqat mavzular kiritadi, AI darslik yozadi | ✅ |
 | Arzon sifatli ovoz, o'z GPU'mizda, klonlash | ✅ servis tayyor; o'zbek klonlash — fine-tune orqali (README) |
 | Turli tillarda | ✅ uz/ru/en (kontent har til uchun alohida yoziladi va keshlanadi) |
+
+# SPEC-3 bosqichlari
+
+## 14-bosqich — Bilim bazasi modeli ✅
+- Tushuncha grafigi (bog'liqliklar, sikl himoyasi), baza elementlari (umumiy / dastur qatlami), dasturlar bazadan
+  tushunchalarni qayta ishlatadi; admin "Bilim bazasi" (qidirish, tahrirlash, bog'liqliklar, elementlar, dasturga ulash).
+- Testlar: graf algoritmlari (4), baza boshqaruvi e2e.
+
+## 15-bosqich — Bazani kengaytirish ✅
+- 1–11-sinf skeleti (90 tushuncha + qayta ishlatilganlar, 148 bog'liqlik), fon vazifalari navbati va worker,
+  AI kontent yozish / mavzuni kengaytirish / dasturni to'ldirish, takrorni aniqlash, admin vazifalar sahifasi.
+- Testlar: takror aniqlash (4), o'quv dasturi (19), vazifa navbati e2e.
+- Cheklov: AI kaliti yo'q — haqiqiy kontent kalit ulangach `kb.fill_track` bilan yaratiladi.

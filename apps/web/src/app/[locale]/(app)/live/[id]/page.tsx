@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Circle } from 'lucide-react';
 import { requireUser } from '@/lib/auth/guard';
-import { db } from '@/lib/db';
+import { trackSkillsOrdered } from '@/lib/services/curriculum';
 import { getRoomForUser } from '@/lib/services/live';
 import { livekitConfigured } from '@/lib/live/livekit';
 import { loc } from '@/lib/utils';
@@ -29,13 +29,9 @@ export default async function LivePage({
       </p>
     );
   const skills = isHost
-    ? await db.skill.findMany({
-        where: {
-          topic: { unit: { track: { slug: room.group.trackSlug ?? 'sat' } } },
-          questions: { some: {} },
-        },
-        orderBy: [{ topic: { unit: { order: 'asc' } } }, { topic: { order: 'asc' } }],
-      })
+    ? (await trackSkillsOrdered(room.group.trackSlug ?? 'sat', { withQuestions: true })).map(
+        (x) => x.skill,
+      )
     : [];
   const video = livekitConfigured();
   return (

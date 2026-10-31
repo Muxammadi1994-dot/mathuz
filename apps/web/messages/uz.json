@@ -42,7 +42,9 @@
     "live": "Jonli dars",
     "homework": "Uy vazifasi",
     "courses": "Kurslar",
-    "books": "Kitoblar"
+    "books": "Kitoblar",
+    "kb": "Baza",
+    "jobs": "Vazifalar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -292,7 +294,8 @@
     "measureHint": "Uzunlikni ko'rish uchun chiziqni tanlang",
     "task": "Masala",
     "solveOnBoard": "Doskada yechish",
-    "empty": "Hali doskalar yo'q"
+    "empty": "Hali doskalar yo'q",
+    "aiError": "AI hozir javob bera olmadi. Keyinroq urinib ko'ring."
   },
   "teacher": {
     "title": "Guruhlar",
@@ -532,5 +535,74 @@
     "error": "Xatolik: {error}",
     "empty": "Hali kitob yuklanmagan",
     "scannedNote": "Skanerlangan kitoblar AI (Claude) orqali o'qiladi — buning uchun API kaliti kerak."
+  },
+  "kb": {
+    "title": "Bilim bazasi",
+    "stats": "Tushunchalar: {concepts} (nashr: {published}, ko'rib chiqishda: {drafts}) · bog'liqliklar: {edges} · elementlar: {items} · savollar: {questions}",
+    "search": "Qidirish (nom yoki id)",
+    "area": "Soha",
+    "grade": "Sinf",
+    "status": "Holat",
+    "any": "Hammasi",
+    "filter": "Filtrlash",
+    "concept": "Tushuncha",
+    "grades": "Sinflar",
+    "questions": "Savollar",
+    "prereqs": "Talab qiladi",
+    "items": "Elementlar",
+    "edit": "Tahrirlash",
+    "save": "Saqlash",
+    "aliases": "Muqobil nomlar (vergul bilan)",
+    "requires": "Oldin o'rganilishi kerak",
+    "unlocks": "Undan keyin",
+    "addPrereq": "Talab qo'shish (tushuncha id)",
+    "add": "Qo'shish",
+    "remove": "O'chirish",
+    "programs": "Dasturlarda",
+    "home": "asosiy joyi",
+    "linkTopic": "Dastur mavzusiga ulash (mavzu id)",
+    "link": "Ulash",
+    "addItem": "Element qo'shish",
+    "type": "Turi",
+    "types": {
+      "theory": "Nazariya",
+      "example": "Misol",
+      "method": "Usul",
+      "strategy": "Strategiya",
+      "note": "Eslatma"
+    },
+    "programLayer": "Dastur qatlami",
+    "base": "Umumiy baza",
+    "promote": "Bazaga ko'chirish",
+    "books": "Kitoblarda",
+    "cycle": "Bu bog'liqlik sikl hosil qiladi",
+    "statuses": {
+      "draft": "Qoralama",
+      "review": "Ko'rib chiqishda",
+      "published": "Nashr qilingan"
+    },
+    "seedTheory": "Asosiy nazariya (seed)",
+    "aiFill": "AI bilan to'ldirish (nazariya, misollar, mashqlar)",
+    "aiExpand": "Mavzuni kengaytirish (yetishmayotgan tushunchalar)",
+    "fillTrack": "Dasturni AI bilan to'ldirish",
+    "track": "Dastur"
+  },
+  "jobs": {
+    "title": "Fon vazifalari",
+    "processNow": "Hozir bajarish",
+    "retry": "Qayta",
+    "empty": "Vazifalar yo'q",
+    "type": "Turi",
+    "status": "Holat",
+    "created": "Yaratilgan",
+    "result": "Natija",
+    "statuses": {
+      "queued": "Navbatda",
+      "running": "Bajarilmoqda",
+      "done": "Bajarildi",
+      "failed": "Xato"
+    },
+    "workerHint": "Serverda `pnpm worker` doimiy ishlaydi; bu tugma navbatni shu yerning o'zida qayta ishlaydi.",
+    "queuedMsg": "Vazifa navbatga qo'yildi"
   }
 }

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
+import { trackSkillsOrdered } from '@/lib/services/curriculum';
 import { env } from '@/lib/env';
 import { getTeacherGroup, groupAnalytics } from '@/lib/services/groups';
 import { loc } from '@/lib/utils';
@@ -26,13 +27,9 @@ export default async function GroupPage({
   const t = await getTranslations('teacher');
   const { members, assignments, hardest } = await groupAnalytics(group.id);
   const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
-  const skills = await db.skill.findMany({
-    where: {
-      topic: { unit: { track: { slug: group.trackSlug ?? 'sat' } } },
-      questions: { some: {} },
-    },
-    orderBy: [{ topic: { unit: { order: 'asc' } } }, { topic: { order: 'asc' } }],
-  });
+  const skills = (await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true })).map(
+    (x) => x.skill,
+  );
   const link = `${env().NEXT_PUBLIC_APP_URL}/${locale}/join/${group.inviteCode}`;
   return (
     <div className="space-y-5">

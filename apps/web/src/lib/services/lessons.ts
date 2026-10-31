@@ -5,6 +5,7 @@ import { db } from '../db';
 import { recordUsage, assertWithinLimit } from '../ai/usage';
 import { loc, locList } from '../utils';
 import { PUBLISHED } from './practice';
+import { topicSkills } from './curriculum';
 
 export const MAX_VARIANTS = 3;
 
@@ -16,10 +17,10 @@ interface StoredExample {
 }
 
 async function buildInput(topicId: string, locale: Locale, level: string, variant: number) {
-  const topic = await db.topic.findUniqueOrThrow({
-    where: { id: topicId },
-    include: { skills: { orderBy: { order: 'asc' } } },
-  });
+  const topic = {
+    ...(await db.topic.findUniqueOrThrow({ where: { id: topicId } })),
+    skills: await topicSkills(topicId),
+  };
   const skillIds = topic.skills.map((s) => s.id);
   const mc = await db.question.findMany({
     where: {

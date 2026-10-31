@@ -1,9 +1,11 @@
 import { buildUnits, toTrackTree, type GeneratedQuestion } from '../gen/build';
 import { L } from '../gen/text';
-import type { Track, TrackSlug } from '../schema';
+import type { SkillDef } from '../gen/types';
+import type { Skill, Track, TrackSlug, Unit } from '../schema';
 import { satUnits } from '../sat';
 import { grade6Unit } from './grade6';
 import { OUTLINES, outline } from './outlines';
+import { SCHOOL, SCHOOL_TRACKS, sectionTopicId } from '../base/school';
 
 const META: Record<TrackSlug, { title: Track['title']; description: Track['description'] }> = {
   primary: {
@@ -78,24 +80,77 @@ export const TRACK_ORDER: TrackSlug[] = [
   'gmat',
 ];
 
+export interface ConceptInfo {
+  area: string;
+  gradeFrom: number;
+  gradeTo: number;
+}
+
 export interface Curriculum {
   tracks: Track[];
   questions: GeneratedQuestion[];
+  /** Knowledge-base metadata for skeleton concepts. */
+  concepts: Record<string, ConceptInfo>;
+  /** Prerequisite edges [from, to]. */
+  edges: [string, string][];
+  /** Base concepts reused by a program topic (home is elsewhere). */
+  shared: { topicId: string; skillId: string; order: number }[];
 }
 
-/** Builds the full curriculum: SAT + grade-6 unit with generated content, other tracks as outlines. */
+const GRADE_TITLE = (g: number) => L(`${g}-sinf`, `${g} класс`, `Grade ${g}`);
+
+/** School tracks from the knowledge-base skeleton; grade-6 content skills keep their full content. */
+function schoolUnits(
+  grades: number[],
+  contentSkills: Map<string, Skill>,
+  out: Pick<Curriculum, 'concepts' | 'edges' | 'shared'>,
+): Unit[] {
+  return grades.map((g) => ({
+    id: `school-g${g}`,
+    title: GRADE_TITLE(g),
+    topics: SCHOOL[g]!.map((sec, i) => {
+      const topicId = sectionTopicId(g, i);
+      const skills: Skill[] = [];
+      sec.concepts.forEach(([rawId, uz, ru, en, area, pre], order) => {
+        const same = rawId.startsWith('same:');
+        const id = same ? rawId.slice(5) : rawId;
+        for (const p of pre ?? []) out.edges.push([p, id]);
+        if (same) {
+          const own = contentSkills.get(id);
+          if (own)
+            skills.push(own); // content concept homed in the school program
+          else out.shared.push({ topicId, skillId: id, order });
+          return;
+        }
+        out.concepts[id] = { area, gradeFrom: g, gradeTo: g };
+        skills.push({ id, title: L(uz, ru, en), examples: [] });
+      });
+      return { id: topicId, title: L(...sec.title), skills };
+    }),
+  }));
+}
+
+/** Builds the full curriculum: school skeleton (1–11) + SAT content + other programs. */
 export function buildCurriculum(): Curriculum {
   const sat = buildUnits(satUnits);
   const g6 = buildUnits([grade6Unit]);
+  const g6Tree = toTrackTree({ slug: 'middle', ...META.middle }, [grade6Unit], g6.examples);
+  const contentSkills = new Map(
+    g6Tree.units.flatMap((u) => u.topics.flatMap((t) => t.skills)).map((s) => [s.id, s]),
+  );
+  const extra: Pick<Curriculum, 'concepts' | 'edges' | 'shared'> = {
+    concepts: {},
+    edges: [],
+    shared: [],
+  };
   const tracks = TRACK_ORDER.map((slug): Track => {
     const base = { slug, ...META[slug] };
     if (slug === 'sat') return toTrackTree(base, satUnits, sat.examples);
-    if (slug === 'middle') {
-      const [first, ...rest] = outline('middle', OUTLINES.middle);
-      const g6Tree = toTrackTree(base, [grade6Unit], g6.examples).units;
-      return { ...base, units: [first!, ...g6Tree, ...rest] };
-    }
+    if (slug === 'primary' || slug === 'middle' || slug === 'high')
+      return { ...base, units: schoolUnits(SCHOOL_TRACKS[slug], contentSkills, extra) };
     return { ...base, units: outline(slug, OUTLINES[slug]) };
   });
-  return { tracks, questions: [...sat.questions, ...g6.questions] };
+  return { tracks, questions: [...sat.questions, ...g6.questions], ...extra };
 }
+
+export type { SkillDef };

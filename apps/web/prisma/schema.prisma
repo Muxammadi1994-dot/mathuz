@@ -162,13 +162,22 @@ model GroupMember {
   @@map("group_members")
 }
 
+/// A program ("yo'nalish"): school grades, national certificate, entrance exam, EGE, SAT … (SPEC-3 §2).
 model Track {
-  id          String @id
-  slug        String @unique
+  id          String   @id
+  slug        String   @unique
   order       Int
   title       Json
   description Json
+  /// school | exam | international | base
+  kind        String   @default("school")
+  startGrade  Int?     @map("start_grade")
+  endGrade    Int?     @map("end_grade")
+  /// exam blueprint (tasks, timing, scoring) for exam programs
+  examFormat  Json?    @map("exam_format")
+  status      String   @default("published")
   units       Unit[]
+  items       KbItem[]
 
   @@map("tracks")
 }
@@ -191,11 +200,14 @@ model Topic {
   title   Json
   unit    Unit     @relation(fields: [unitId], references: [id], onDelete: Cascade)
   skills  Skill[]
+  shared  TopicSkill[]
   lessons Lesson[]
 
   @@map("topics")
 }
 
+/// A concept / skill of the common knowledge base (SPEC-3 §1). `topicId` is its "home" topic; other programs
+/// include it through `topic_skills`.
 model Skill {
   id        String         @id
   topicId   String         @map("topic_id")
@@ -205,11 +217,112 @@ model Skill {
   theory    Json?
   /// worked examples
   examples  Json?
+  /// concept | skill | method | theorem | definition
+  kind      String         @default("skill")
+  /// arithmetic | algebra | geometry | functions | trigonometry | calculus | probability | statistics | logic | sets | combinatorics
+  area      String?
+  gradeFrom Int?           @map("grade_from")
+  gradeTo   Int?           @map("grade_to")
+  /// draft | review | published
+  status    String         @default("published")
+  /// seed | ai | book | program | manual
+  source    String         @default("seed")
+  sourceRef String?        @map("source_ref")
+  summary   Json?
+  /// alternative names (all languages) used for de-duplication
+  aliases   String[]
+  updatedAt DateTime       @default(now()) @updatedAt @map("updated_at")
   topic     Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
   questions Question[]
   mastery   SkillMastery[]
+  prereqOf  SkillEdge[]    @relation("edgeFrom")
+  requires  SkillEdge[]    @relation("edgeTo")
+  inTopics  TopicSkill[]
+  items     KbItem[]
+  bookLinks BookSkill[]
 
+  @@index([status])
   @@map("skills")
+}
+
+/// Knowledge graph edge: `from` is a prerequisite of `to` (kind = prerequisite) or just related.
+model SkillEdge {
+  fromId String @map("from_id")
+  toId   String @map("to_id")
+  kind   String @default("prerequisite")
+  from   Skill  @relation("edgeFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to     Skill  @relation("edgeTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@id([fromId, toId, kind])
+  @@index([toId])
+  @@map("skill_edges")
+}
+
+/// A program topic that reuses a base concept whose home is elsewhere.
+model TopicSkill {
+  topicId String @map("topic_id")
+  skillId String @map("skill_id")
+  order   Int    @default(0)
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, skillId])
+  @@map("topic_skills")
+}
+
+/// Base content element attached to a concept: theory, worked example, method, exam strategy, note.
+/// `trackId` set = program-specific layer; null = part of the common base.
+model KbItem {
+  id        String   @id @default(cuid())
+  skillId   String   @map("skill_id")
+  trackId   String?  @map("track_id")
+  /// theory | example | method | strategy | note
+  type      String
+  /// {uz,ru,en} text with LaTeX, or structured content
+  content   Json
+  status    String   @default("published")
+  source    String   @default("ai")
+  sourceRef String?  @map("source_ref")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+  skill     Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  track     Track?   @relation(fields: [trackId], references: [id], onDelete: SetNull)
+
+  @@index([skillId, type])
+  @@map("kb_items")
+}
+
+/// Which concepts a book teaches and where (SPEC-3 §3).
+model BookSkill {
+  bookId   String @map("book_id")
+  skillId  String @map("skill_id")
+  pageFrom Int    @map("page_from")
+  pageTo   Int    @map("page_to")
+  book     Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  skill    Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, skillId])
+  @@map("book_skills")
+}
+
+/// Background job queue (book ingestion, base expansion, mass generation). Processed by `pnpm worker`.
+model Job {
+  id        String    @id @default(cuid())
+  type      String
+  payload   Json
+  /// queued | running | done | failed
+  status    String    @default("queued")
+  attempts  Int       @default(0)
+  runAt     DateTime  @default(now()) @map("run_at")
+  result    Json?
+  error     String?
+  createdBy String?   @map("created_by")
+  createdAt DateTime  @default(now()) @map("created_at")
+  startedAt DateTime? @map("started_at")
+  endedAt   DateTime? @map("ended_at")
+
+  @@index([status, runAt])
+  @@map("jobs")
 }
 
 /// Cached AI lessons: one per (topic, locale, level, variant).
@@ -508,6 +621,7 @@ model Book {
   createdAt   DateTime   @default(now()) @map("created_at")
   pages       BookPage[]
   courses     Course[]
+  skills      BookSkill[]
 
   @@map("books")
 }
@@ -548,6 +662,8 @@ model CourseLesson {
   objectives String[]
   pageFrom   Int?                   @map("page_from")
   pageTo     Int?                   @map("page_to")
+  /// base concepts this lesson teaches
+  skillIds   String[]               @map("skill_ids")
   course     Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
   contents   CourseLessonContent[]
 

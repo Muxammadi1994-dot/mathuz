@@ -49,6 +49,7 @@ export function BoardEditor({
   onSceneChange?: (elements: Elements) => void;
 }) {
   const t = useTranslations('board');
+  const tl = useTranslations('lesson');
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [pages, setPages] = useState(
     initialScene.pages.length ? initialScene.pages : [{ id: 'p1', elements: [] }],
@@ -306,7 +307,9 @@ export function BoardEditor({
         >
           <p className="mb-1 font-medium">{t('aiTitle')}</p>
           {aiError ? (
-            <p className="text-warning">{aiError}</p>
+            <p className="text-warning">
+              {aiError === 'limit' ? tl('limit', { limit: '' }) : t('aiError')}
+            </p>
           ) : (
             <>
               <p className="mb-2">

@@ -1,7 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Prisma, PrismaClient } from '@prisma/client';
-import { buildCurriculum, buildSatMockTests, type Question } from '@mathuz/content';
+import {
+  buildCurriculum,
+  buildSatMockTests,
+  CONTENT_EDGES,
+  CONTENT_META,
+  type Question,
+} from '@mathuz/content';
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 
@@ -23,7 +29,7 @@ function questionData(q: Question) {
 
 /** Upserts the full curriculum tree and the question bank. Idempotent. */
 export async function seedContent(db: PrismaClient) {
-  const { tracks, questions } = buildCurriculum();
+  const { tracks, questions, concepts, edges, shared } = buildCurriculum();
   for (const [ti, t] of tracks.entries()) {
     await db.track.upsert({
       where: { id: t.slug },
@@ -49,12 +55,19 @@ export async function seedContent(db: PrismaClient) {
           create: { id: tp.id, unitId: u.id, order: pi, title: json(tp.title) },
         });
         for (const [si, s] of tp.skills.entries()) {
+          const meta = CONTENT_META[s.id] ?? concepts[s.id];
           const data = {
             topicId: tp.id,
             order: si,
             title: json(s.title),
             theory: s.theory ? json(s.theory) : undefined,
             examples: json(s.examples),
+            kind: 'skill',
+            area: meta?.area,
+            gradeFrom: meta?.gradeFrom,
+            gradeTo: meta?.gradeTo,
+            source: 'seed',
+            aliases: [s.title.uz, s.title.ru, s.title.en],
           };
           await db.skill.upsert({
             where: { id: s.id },
@@ -72,6 +85,35 @@ export async function seedContent(db: PrismaClient) {
       where: { id: q.id },
       update: questionData(q),
       create: { id: q.id, ...questionData(q), reviewStatus: q.reviewStatus },
+    });
+  }
+
+  // Remove topics/units that are no longer part of a program tree (e.g. after restructuring the school skeleton).
+  const keepSkills = tracks.flatMap((t) =>
+    t.units.flatMap((u) => u.topics.flatMap((tp) => tp.skills.map((sk) => sk.id))),
+  );
+  // only title-only seed concepts that disappeared from the skeleton (never AI/book/manual ones or ones with questions)
+  await db.skill.deleteMany({
+    where: { id: { notIn: keepSkills }, source: 'seed', questions: { none: {} } },
+  });
+  const keepTopics = tracks.flatMap((t) => t.units.flatMap((u) => u.topics.map((tp) => tp.id)));
+  const keepUnits = tracks.flatMap((t) => t.units.map((u) => u.id));
+  await db.topic.deleteMany({ where: { id: { notIn: keepTopics }, skills: { none: {} } } });
+  await db.unit.deleteMany({ where: { id: { notIn: keepUnits }, topics: { none: {} } } });
+
+  for (const x of shared) {
+    await db.topicSkill.upsert({
+      where: { topicId_skillId: { topicId: x.topicId, skillId: x.skillId } },
+      update: { order: x.order },
+      create: x,
+    });
+  }
+
+  for (const [fromId, toId] of [...CONTENT_EDGES, ...edges]) {
+    await db.skillEdge.upsert({
+      where: { fromId_toId_kind: { fromId, toId, kind: 'prerequisite' } },
+      update: {},
+      create: { fromId, toId, kind: 'prerequisite' },
     });
   }
 

@@ -22,10 +22,30 @@ describe('curriculum tree', () => {
       expect(s.examples, s.id).toHaveLength(3);
     }
   });
-  it('middle track contains the full grade-6 unit', () => {
-    const middle = cur.tracks.find((t) => t.slug === 'middle')!;
-    const g6 = middle.units.find((u) => u.id === 'middle-g6-fractions')!;
-    expect(g6.topics.flatMap((t) => t.skills).every((s) => s.examples.length === 3)).toBe(true);
+  it('school tracks cover grades 1–11 and keep the full grade-6 content', () => {
+    const units = ['primary', 'middle', 'high'].flatMap(
+      (s) => cur.tracks.find((t) => t.slug === s)!.units,
+    );
+    expect(units.map((u) => u.id)).toEqual(
+      Array.from({ length: 11 }, (_, i) => `school-g${i + 1}`),
+    );
+    const skills = units.flatMap((u) => u.topics.flatMap((t) => t.skills));
+    for (const id of ['g6-frac-add', 'g6-frac-mul', 'g6-ratio'])
+      expect(skills.find((s) => s.id === id)?.examples).toHaveLength(3);
+    expect(skills.length).toBeGreaterThanOrEqual(85);
+  });
+  it('knowledge-base edges only reference existing concepts and reuse SAT concepts instead of duplicating', () => {
+    const all = new Set(
+      cur.tracks.flatMap((t) =>
+        t.units.flatMap((u) => u.topics.flatMap((tp) => tp.skills.map((s) => s.id))),
+      ),
+    );
+    for (const [a, b] of cur.edges) {
+      expect(all.has(a), a).toBe(true);
+      expect(all.has(b), b).toBe(true);
+    }
+    expect(cur.shared.some((x) => x.skillId === 'sat-alg-linear-eq-1')).toBe(true);
+    for (const x of cur.shared) expect(all.has(x.skillId)).toBe(true);
   });
   it('ids are unique', () => {
     const ids = cur.tracks.flatMap((t) =>

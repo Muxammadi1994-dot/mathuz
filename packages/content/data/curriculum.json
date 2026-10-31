@@ -14,84 +14,120 @@
    },
    "units": [
     {
-     "id": "primary-u1",
+     "id": "school-g1",
      "title": {
-      "uz": "Sonlar va hisoblash",
-      "ru": "Числа и счёт",
-      "en": "Numbers and counting"
+      "uz": "1-sinf",
+      "ru": "1 класс",
+      "en": "Grade 1"
      },
      "topics": [
       {
-       "id": "primary-u1-t1",
+       "id": "school-g1-s1",
        "title": {
-        "uz": "1000 gacha sonlar",
-        "ru": "Числа до 1000",
-        "en": "Numbers to 1000"
+        "uz": "10 gacha sonlar",
+        "ru": "Числа до 10",
+        "en": "Numbers to 10"
        },
        "skills": [
         {
-         "id": "primary-u1-t1-s1",
+         "id": "g1-count-10",
          "title": {
-          "uz": "1000 gacha sonlar",
-          "ru": "Числа до 1000",
-          "en": "Numbers to 1000"
+          "uz": "10 gacha sanash",
+          "ru": "Счёт до 10",
+          "en": "Counting to 10"
+         },
+         "examples": []
+        },
+        {
+         "id": "g1-compare",
+         "title": {
+          "uz": "Sonlarni taqqoslash",
+          "ru": "Сравнение чисел",
+          "en": "Comparing numbers"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "primary-u1-t2",
+       "id": "school-g1-s2",
        "title": {
-        "uz": "Qo'shish va ayirish",
-        "ru": "Сложение и вычитание",
-        "en": "Addition and subtraction"
+        "uz": "10 ichida qo'shish va ayirish",
+        "ru": "Сложение и вычитание в пределах 10",
+        "en": "Adding and subtracting within 10"
        },
        "skills": [
         {
-         "id": "primary-u1-t2-s1",
+         "id": "g1-add-10",
          "title": {
-          "uz": "Qo'shish va ayirish",
-          "ru": "Сложение и вычитание",
-          "en": "Addition and subtraction"
+          "uz": "10 ichida qo'shish",
+          "ru": "Сложение в пределах 10",
+          "en": "Addition within 10"
+         },
+         "examples": []
+        },
+        {
+         "id": "g1-sub-10",
+         "title": {
+          "uz": "10 ichida ayirish",
+          "ru": "Вычитание в пределах 10",
+          "en": "Subtraction within 10"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "primary-u1-t3",
+       "id": "school-g1-s3",
        "title": {
-        "uz": "Ko'paytirish jadvali",
-        "ru": "Таблица умножения",
-        "en": "Multiplication table"
+        "uz": "20 gacha sonlar",
+        "ru": "Числа до 20",
+        "en": "Numbers to 20"
        },
        "skills": [
         {
-         "id": "primary-u1-t3-s1",
+         "id": "g1-numbers-20",
          "title": {
-          "uz": "Ko'paytirish jadvali",
-          "ru": "Таблица умножения",
-          "en": "Multiplication table"
+          "uz": "20 gacha sonlar",
+          "ru": "Числа до 20",
+          "en": "Numbers to 20"
+         },
+         "examples": []
+        },
+        {
+         "id": "g1-add-sub-20",
+         "title": {
+          "uz": "20 ichida o'tish bilan qo'shish va ayirish",
+          "ru": "Сложение и вычитание с переходом через десяток",
+          "en": "Adding and subtracting across ten"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "primary-u1-t4",
+       "id": "school-g1-s4",
        "title": {
-        "uz": "Bo'lish",
-        "ru": "Деление",
-        "en": "Division"
+        "uz": "Shakllar va o'lchash",
+        "ru": "Фигуры и измерения",
+        "en": "Shapes and measuring"
        },
        "skills": [
         {
-         "id": "primary-u1-t4-s1",
+         "id": "g1-shapes",
          "title": {
-          "uz": "Bo'lish",
-          "ru": "Деление",
-          "en": "Division"
+          "uz": "Geometrik shakllar",
+          "ru": "Геометрические фигуры",
+          "en": "Geometric shapes"
+         },
+         "examples": []
+        },
+        {
+         "id": "g1-length",
+         "title": {
+          "uz": "Uzunlik, santimetr",
+          "ru": "Длина, сантиметр",
+          "en": "Length in centimetres"
          },
          "examples": []
         }
@@ -100,109 +136,97 @@
      ]
     },
     {
-     "id": "primary-u2",
+     "id": "school-g2",
      "title": {
-      "uz": "Kattaliklar",
-      "ru": "Величины",
-      "en": "Measurement"
+      "uz": "2-sinf",
+      "ru": "2 класс",
+      "en": "Grade 2"
      },
      "topics": [
       {
-       "id": "primary-u2-t1",
+       "id": "school-g2-s1",
        "title": {
-        "uz": "Uzunlik va massa",
-        "ru": "Длина и масса",
-        "en": "Length and mass"
+        "uz": "100 gacha sonlar",
+        "ru": "Числа до 100",
+        "en": "Numbers to 100"
        },
        "skills": [
         {
-         "id": "primary-u2-t1-s1",
+         "id": "g2-numbers-100",
          "title": {
-          "uz": "Uzunlik va massa",
-          "ru": "Длина и масса",
-          "en": "Length and mass"
+          "uz": "100 gacha sonlar",
+          "ru": "Числа до 100",
+          "en": "Numbers to 100"
+         },
+         "examples": []
+        },
+        {
+         "id": "g2-place-value",
+         "title": {
+          "uz": "Xona birliklari: o'nlik va birlik",
+          "ru": "Разряды: десятки и единицы",
+          "en": "Place value: tens and ones"
+         },
+         "examples": []
+        },
+        {
+         "id": "g2-add-sub-100",
+         "title": {
+          "uz": "100 ichida qo'shish va ayirish",
+          "ru": "Сложение и вычитание в пределах 100",
+          "en": "Adding and subtracting within 100"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "primary-u2-t2",
+       "id": "school-g2-s2",
        "title": {
-        "uz": "Vaqt va soat",
-        "ru": "Время и часы",
-        "en": "Time and clocks"
+        "uz": "Ko'paytirish va bo'lish",
+        "ru": "Умножение и деление",
+        "en": "Multiplication and division"
        },
        "skills": [
         {
-         "id": "primary-u2-t2-s1",
+         "id": "g2-mult-meaning",
+         "title": {
+          "uz": "Ko'paytirish va bo'lish ma'nosi",
+          "ru": "Смысл умножения и деления",
+          "en": "Meaning of multiplication and division"
+         },
+         "examples": []
+        },
+        {
+         "id": "g2-times-2-5",
+         "title": {
+          "uz": "2–5 ga ko'paytirish jadvali",
+          "ru": "Таблица умножения на 2–5",
+          "en": "Times tables 2–5"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g2-s3",
+       "title": {
+        "uz": "Kattaliklar",
+        "ru": "Величины",
+        "en": "Measurement"
+       },
+       "skills": [
+        {
+         "id": "g2-time",
          "title": {
           "uz": "Vaqt va soat",
           "ru": "Время и часы",
           "en": "Time and clocks"
          },
          "examples": []
-        }
-       ]
-      },
-      {
-       "id": "primary-u2-t3",
-       "title": {
-        "uz": "Pul",
-        "ru": "Деньги",
-        "en": "Money"
-       },
-       "skills": [
+        },
         {
-         "id": "primary-u2-t3-s1",
-         "title": {
-          "uz": "Pul",
-          "ru": "Деньги",
-          "en": "Money"
-         },
-         "examples": []
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "primary-u3",
-     "title": {
-      "uz": "Geometriya asoslari",
-      "ru": "Основы геометрии",
-      "en": "Geometry basics"
-     },
-     "topics": [
-      {
-       "id": "primary-u3-t1",
-       "title": {
-        "uz": "Shakllar",
-        "ru": "Фигуры",
-        "en": "Shapes"
-       },
-       "skills": [
-        {
-         "id": "primary-u3-t1-s1",
-         "title": {
-          "uz": "Shakllar",
-          "ru": "Фигуры",
-          "en": "Shapes"
-         },
-         "examples": []
-        }
-       ]
-      },
-      {
-       "id": "primary-u3-t2",
-       "title": {
-        "uz": "Perimetr",
-        "ru": "Периметр",
-        "en": "Perimeter"
-       },
-       "skills": [
-        {
-         "id": "primary-u3-t2-s1",
+         "id": "g2-perimeter",
          "title": {
           "uz": "Perimetr",
           "ru": "Периметр",
@@ -215,46 +239,195 @@
      ]
     },
     {
-     "id": "primary-u4",
+     "id": "school-g3",
      "title": {
-      "uz": "Matnli masalalar",
-      "ru": "Текстовые задачи",
-      "en": "Word problems"
+      "uz": "3-sinf",
+      "ru": "3 класс",
+      "en": "Grade 3"
      },
      "topics": [
       {
-       "id": "primary-u4-t1",
+       "id": "school-g3-s1",
        "title": {
-        "uz": "Bir amalli masalalar",
-        "ru": "Задачи в одно действие",
-        "en": "One-step problems"
+        "uz": "1000 gacha sonlar",
+        "ru": "Числа до 1000",
+        "en": "Numbers to 1000"
        },
        "skills": [
         {
-         "id": "primary-u4-t1-s1",
+         "id": "g3-numbers-1000",
          "title": {
-          "uz": "Bir amalli masalalar",
-          "ru": "Задачи в одно действие",
-          "en": "One-step problems"
+          "uz": "1000 gacha sonlar",
+          "ru": "Числа до 1000",
+          "en": "Numbers to 1000"
+         },
+         "examples": []
+        },
+        {
+         "id": "g3-column-add-sub",
+         "title": {
+          "uz": "Yozma qo'shish va ayirish",
+          "ru": "Письменное сложение и вычитание",
+          "en": "Column addition and subtraction"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "primary-u4-t2",
+       "id": "school-g3-s2",
        "title": {
-        "uz": "Ikki amalli masalalar",
-        "ru": "Задачи в два действия",
-        "en": "Two-step problems"
+        "uz": "Ko'paytirish jadvali va bo'lish",
+        "ru": "Таблица умножения и деление",
+        "en": "Times tables and division"
        },
        "skills": [
         {
-         "id": "primary-u4-t2-s1",
+         "id": "g3-times-table",
          "title": {
-          "uz": "Ikki amalli masalalar",
-          "ru": "Задачи в два действия",
-          "en": "Two-step problems"
+          "uz": "To'liq ko'paytirish jadvali",
+          "ru": "Полная таблица умножения",
+          "en": "Full times table"
+         },
+         "examples": []
+        },
+        {
+         "id": "g3-division-remainder",
+         "title": {
+          "uz": "Qoldiqli bo'lish",
+          "ru": "Деление с остатком",
+          "en": "Division with remainder"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g3-s3",
+       "title": {
+        "uz": "Ulush va yuza",
+        "ru": "Доли и площадь",
+        "en": "Fractions and area"
+       },
+       "skills": [
+        {
+         "id": "g3-fraction-intro",
+         "title": {
+          "uz": "Ulush (kasr) tushunchasi",
+          "ru": "Понятие доли",
+          "en": "Unit fractions"
+         },
+         "examples": []
+        },
+        {
+         "id": "g3-area-rect",
+         "title": {
+          "uz": "To'g'ri to'rtburchak yuzasi",
+          "ru": "Площадь прямоугольника",
+          "en": "Area of a rectangle"
+         },
+         "examples": []
+        },
+        {
+         "id": "g3-units",
+         "title": {
+          "uz": "Massa, sig'im va uzunlik birliklari",
+          "ru": "Единицы массы, ёмкости и длины",
+          "en": "Units of mass, capacity and length"
+         },
+         "examples": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "school-g4",
+     "title": {
+      "uz": "4-sinf",
+      "ru": "4 класс",
+      "en": "Grade 4"
+     },
+     "topics": [
+      {
+       "id": "school-g4-s1",
+       "title": {
+        "uz": "Ko'p xonali sonlar",
+        "ru": "Многозначные числа",
+        "en": "Multi-digit numbers"
+       },
+       "skills": [
+        {
+         "id": "g4-multi-digit",
+         "title": {
+          "uz": "Ko'p xonali sonlar",
+          "ru": "Многозначные числа",
+          "en": "Multi-digit numbers"
+         },
+         "examples": []
+        },
+        {
+         "id": "g4-long-mult-div",
+         "title": {
+          "uz": "Yozma ko'paytirish va bo'lish",
+          "ru": "Письменное умножение и деление",
+          "en": "Long multiplication and division"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g4-s2",
+       "title": {
+        "uz": "Masalalar",
+        "ru": "Задачи",
+        "en": "Word problems"
+       },
+       "skills": [
+        {
+         "id": "g4-speed",
+         "title": {
+          "uz": "Tezlik, vaqt, masofa",
+          "ru": "Скорость, время, расстояние",
+          "en": "Speed, time and distance"
+         },
+         "examples": []
+        },
+        {
+         "id": "g4-simple-equations",
+         "title": {
+          "uz": "Oddiy tenglamalar",
+          "ru": "Простые уравнения",
+          "en": "Simple equations"
+         },
+         "examples": []
+        },
+        {
+         "id": "g4-fraction-of",
+         "title": {
+          "uz": "Sonning ulushini topish",
+          "ru": "Нахождение доли числа",
+          "en": "Finding a fraction of a number"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g4-s3",
+       "title": {
+        "uz": "Burchaklar va shakllar",
+        "ru": "Углы и фигуры",
+        "en": "Angles and shapes"
+       },
+       "skills": [
+        {
+         "id": "g4-angles",
+         "title": {
+          "uz": "Burchak turlari",
+          "ru": "Виды углов",
+          "en": "Types of angles"
          },
          "examples": []
         }
@@ -278,42 +451,87 @@
    },
    "units": [
     {
-     "id": "middle-u1",
+     "id": "school-g5",
      "title": {
-      "uz": "5-sinf: Natural sonlar",
-      "ru": "5 класс: Натуральные числа",
-      "en": "Grade 5: Natural numbers"
+      "uz": "5-sinf",
+      "ru": "5 класс",
+      "en": "Grade 5"
      },
      "topics": [
       {
-       "id": "middle-u1-t1",
+       "id": "school-g5-s1",
        "title": {
-        "uz": "Bo'linish belgilari",
-        "ru": "Признаки делимости",
-        "en": "Divisibility rules"
+        "uz": "Natural sonlar",
+        "ru": "Натуральные числа",
+        "en": "Natural numbers"
        },
        "skills": [
         {
-         "id": "middle-u1-t1-s1",
+         "id": "g5-natural-ops",
          "title": {
-          "uz": "Bo'linish belgilari",
-          "ru": "Признаки делимости",
-          "en": "Divisibility rules"
+          "uz": "Natural sonlar ustida amallar",
+          "ru": "Действия с натуральными числами",
+          "en": "Operations with natural numbers"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-powers",
+         "title": {
+          "uz": "Sonning darajasi",
+          "ru": "Степень числа",
+          "en": "Powers of a number"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-order-ops",
+         "title": {
+          "uz": "Amallar tartibi",
+          "ru": "Порядок действий",
+          "en": "Order of operations"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-number-ray",
+         "title": {
+          "uz": "Koordinata nuri",
+          "ru": "Координатный луч",
+          "en": "The number ray"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "middle-u1-t2",
+       "id": "school-g5-s2",
        "title": {
-        "uz": "EKUB va EKUK",
-        "ru": "НОД и НОК",
-        "en": "GCD and LCM"
+        "uz": "Bo'linuvchanlik",
+        "ru": "Делимость",
+        "en": "Divisibility"
        },
        "skills": [
         {
-         "id": "middle-u1-t2-s1",
+         "id": "g5-divisibility",
+         "title": {
+          "uz": "Bo'linish belgilari",
+          "ru": "Признаки делимости",
+          "en": "Divisibility rules"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-primes",
+         "title": {
+          "uz": "Tub va murakkab sonlar",
+          "ru": "Простые и составные числа",
+          "en": "Prime and composite numbers"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-gcd-lcm",
          "title": {
           "uz": "EKUB va EKUK",
           "ru": "НОД и НОК",
@@ -324,42 +542,31 @@
        ]
       },
       {
-       "id": "middle-u1-t3",
+       "id": "school-g5-s3",
        "title": {
-        "uz": "O'nli kasrlar",
-        "ru": "Десятичные дроби",
-        "en": "Decimals"
+        "uz": "Oddiy kasrlar",
+        "ru": "Обыкновенные дроби",
+        "en": "Common fractions"
        },
        "skills": [
         {
-         "id": "middle-u1-t3-s1",
+         "id": "g5-fraction-reduce",
          "title": {
-          "uz": "O'nli kasrlar",
-          "ru": "Десятичные дроби",
-          "en": "Decimals"
+          "uz": "Kasrlarni qisqartirish",
+          "ru": "Сокращение дробей",
+          "en": "Simplifying fractions"
          },
          "examples": []
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "middle-g6-fractions",
-     "title": {
-      "uz": "6-sinf: Kasrlar va nisbatlar",
-      "ru": "6 класс: Дроби и отношения",
-      "en": "Grade 6: Fractions and ratios"
-     },
-     "topics": [
-      {
-       "id": "g6-fractions-t",
-       "title": {
-        "uz": "Oddiy kasrlar ustida amallar",
-        "ru": "Действия с обыкновенными дробями",
-        "en": "Operations with fractions"
-       },
-       "skills": [
+        },
+        {
+         "id": "g5-fraction-compare",
+         "title": {
+          "uz": "Kasrlarni taqqoslash",
+          "ru": "Сравнение дробей",
+          "en": "Comparing fractions"
+         },
+         "examples": []
+        },
         {
          "id": "g6-frac-add",
          "title": {
@@ -440,7 +647,83 @@
            "answer": "7/4"
           }
          ]
+        }
+       ]
+      },
+      {
+       "id": "school-g5-s4",
+       "title": {
+        "uz": "O'nli kasrlar va foiz",
+        "ru": "Десятичные дроби и проценты",
+        "en": "Decimals and percent"
+       },
+       "skills": [
+        {
+         "id": "g5-decimals",
+         "title": {
+          "uz": "O'nli kasrlar",
+          "ru": "Десятичные дроби",
+          "en": "Decimals"
+         },
+         "examples": []
         },
+        {
+         "id": "g5-decimal-ops",
+         "title": {
+          "uz": "O'nli kasrlar ustida amallar",
+          "ru": "Действия с десятичными дробями",
+          "en": "Operations with decimals"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g5-s5",
+       "title": {
+        "uz": "Geometriya",
+        "ru": "Геометрия",
+        "en": "Geometry"
+       },
+       "skills": [
+        {
+         "id": "g5-volume-box",
+         "title": {
+          "uz": "To'g'ri burchakli parallelepiped hajmi",
+          "ru": "Объём прямоугольного параллелепипеда",
+          "en": "Volume of a rectangular box"
+         },
+         "examples": []
+        },
+        {
+         "id": "g5-angles-measure",
+         "title": {
+          "uz": "Burchakni o'lchash, transportir",
+          "ru": "Измерение углов, транспортир",
+          "en": "Measuring angles with a protractor"
+         },
+         "examples": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "school-g6",
+     "title": {
+      "uz": "6-sinf",
+      "ru": "6 класс",
+      "en": "Grade 6"
+     },
+     "topics": [
+      {
+       "id": "school-g6-s1",
+       "title": {
+        "uz": "Kasrlar ustida amallar",
+        "ru": "Действия с дробями",
+        "en": "Operations with fractions"
+       },
+       "skills": [
         {
          "id": "g6-frac-mul",
          "title": {
@@ -518,14 +801,23 @@
            "answer": "30"
           }
          ]
+        },
+        {
+         "id": "g6-mixed-numbers",
+         "title": {
+          "uz": "Aralash sonlar",
+          "ru": "Смешанные числа",
+          "en": "Mixed numbers"
+         },
+         "examples": []
         }
        ]
       },
       {
-       "id": "g6-ratio-t",
+       "id": "school-g6-s2",
        "title": {
         "uz": "Nisbat va proporsiya",
-        "ru": "Отношение и пропорция",
+        "ru": "Отношения и пропорции",
         "en": "Ratio and proportion"
        },
        "skills": [
@@ -606,80 +898,216 @@
            "answer": "50"
           }
          ]
+        },
+        {
+         "id": "g6-proportionality",
+         "title": {
+          "uz": "To'g'ri va teskari proporsionallik",
+          "ru": "Прямая и обратная пропорциональность",
+          "en": "Direct and inverse proportion"
+         },
+         "examples": []
+        },
+        {
+         "id": "g6-scale",
+         "title": {
+          "uz": "Masshtab",
+          "ru": "Масштаб",
+          "en": "Scale drawings"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g6-s3",
+       "title": {
+        "uz": "Ratsional sonlar",
+        "ru": "Рациональные числа",
+        "en": "Rational numbers"
+       },
+       "skills": [
+        {
+         "id": "g6-integers",
+         "title": {
+          "uz": "Musbat va manfiy sonlar",
+          "ru": "Положительные и отрицательные числа",
+          "en": "Positive and negative numbers"
+         },
+         "examples": []
+        },
+        {
+         "id": "g6-absolute",
+         "title": {
+          "uz": "Sonning moduli",
+          "ru": "Модуль числа",
+          "en": "Absolute value"
+         },
+         "examples": []
+        },
+        {
+         "id": "g6-rational-ops",
+         "title": {
+          "uz": "Ratsional sonlar ustida amallar",
+          "ru": "Действия с рациональными числами",
+          "en": "Operations with rational numbers"
+         },
+         "examples": []
+        },
+        {
+         "id": "g6-equations",
+         "title": {
+          "uz": "Tenglamalar yechish",
+          "ru": "Решение уравнений",
+          "en": "Solving equations"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g6-s4",
+       "title": {
+        "uz": "Geometriya",
+        "ru": "Геометрия",
+        "en": "Geometry"
+       },
+       "skills": [
+        {
+         "id": "g6-coord-plane",
+         "title": {
+          "uz": "Koordinata tekisligi",
+          "ru": "Координатная плоскость",
+          "en": "The coordinate plane"
+         },
+         "examples": []
+        },
+        {
+         "id": "g6-circle-intro",
+         "title": {
+          "uz": "Aylana va doira",
+          "ru": "Окружность и круг",
+          "en": "Circle and disc"
+         },
+         "examples": []
         }
        ]
       }
      ]
     },
     {
-     "id": "middle-u2",
+     "id": "school-g7",
      "title": {
-      "uz": "7-sinf: Algebra boshlanishi",
-      "ru": "7 класс: Начала алгебры",
-      "en": "Grade 7: Intro to algebra"
+      "uz": "7-sinf",
+      "ru": "7 класс",
+      "en": "Grade 7"
      },
      "topics": [
       {
-       "id": "middle-u2-t1",
+       "id": "school-g7-s1",
        "title": {
-        "uz": "Algebraik ifodalar",
-        "ru": "Алгебраические выражения",
-        "en": "Algebraic expressions"
+        "uz": "Algebraik ifodalar va tenglamalar",
+        "ru": "Выражения и уравнения",
+        "en": "Expressions and equations"
        },
-       "skills": [
-        {
-         "id": "middle-u2-t1-s1",
-         "title": {
-          "uz": "Algebraik ifodalar",
-          "ru": "Алгебраические выражения",
-          "en": "Algebraic expressions"
-         },
-         "examples": []
-        }
-       ]
+       "skills": []
       },
       {
-       "id": "middle-u2-t2",
+       "id": "school-g7-s2",
        "title": {
-        "uz": "Chiziqli tenglamalar",
-        "ru": "Линейные уравнения",
-        "en": "Linear equations"
-       },
-       "skills": [
-        {
-         "id": "middle-u2-t2-s1",
-         "title": {
-          "uz": "Chiziqli tenglamalar",
-          "ru": "Линейные уравнения",
-          "en": "Linear equations"
-         },
-         "examples": []
-        }
-       ]
-      },
-      {
-       "id": "middle-u2-t3",
-       "title": {
-        "uz": "Birhadlar va ko'phadlar",
+        "uz": "Birhad va ko'phadlar",
         "ru": "Одночлены и многочлены",
         "en": "Monomials and polynomials"
        },
        "skills": [
         {
-         "id": "middle-u2-t3-s1",
+         "id": "g7-polynomials",
          "title": {
-          "uz": "Birhadlar va ko'phadlar",
+          "uz": "Birhad va ko'phadlar",
           "ru": "Одночлены и многочлены",
           "en": "Monomials and polynomials"
          },
          "examples": []
+        },
+        {
+         "id": "g7-special-products",
+         "title": {
+          "uz": "Qisqa ko'paytirish formulalari",
+          "ru": "Формулы сокращённого умножения",
+          "en": "Special products"
+         },
+         "examples": []
+        },
+        {
+         "id": "g7-factoring",
+         "title": {
+          "uz": "Ko'paytuvchilarga ajratish",
+          "ru": "Разложение на множители",
+          "en": "Factoring"
+         },
+         "examples": []
         }
        ]
+      },
+      {
+       "id": "school-g7-s3",
+       "title": {
+        "uz": "Chiziqli funksiya va sistemalar",
+        "ru": "Линейная функция и системы",
+        "en": "Linear functions and systems"
+       },
+       "skills": []
+      },
+      {
+       "id": "school-g7-s4",
+       "title": {
+        "uz": "Geometriya asoslari",
+        "ru": "Начала геометрии",
+        "en": "Foundations of geometry"
+       },
+       "skills": [
+        {
+         "id": "g7-geom-basics",
+         "title": {
+          "uz": "Nuqta, to'g'ri chiziq, kesma, burchak",
+          "ru": "Точка, прямая, отрезок, угол",
+          "en": "Points, lines, segments, angles"
+         },
+         "examples": []
+        },
+        {
+         "id": "g7-triangle-congruence",
+         "title": {
+          "uz": "Uchburchaklar tengligi alomatlari",
+          "ru": "Признаки равенства треугольников",
+          "en": "Triangle congruence"
+         },
+         "examples": []
+        },
+        {
+         "id": "g7-triangle-angle-sum",
+         "title": {
+          "uz": "Uchburchak burchaklari yig'indisi",
+          "ru": "Сумма углов треугольника",
+          "en": "Angle sum of a triangle"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g7-s5",
+       "title": {
+        "uz": "Statistika",
+        "ru": "Статистика",
+        "en": "Statistics"
+       },
+       "skills": []
       }
      ]
     },
     {
-     "id": "middle-u3",
+     "id": "school-g8",
      "title": {
       "uz": "8-sinf",
       "ru": "8 класс",
@@ -687,18 +1115,27 @@
      },
      "topics": [
       {
-       "id": "middle-u3-t1",
+       "id": "school-g8-s1",
        "title": {
-        "uz": "Kvadrat ildizlar",
-        "ru": "Квадратные корни",
-        "en": "Square roots"
+        "uz": "Algebraik kasrlar va ildizlar",
+        "ru": "Алгебраические дроби и корни",
+        "en": "Rational expressions and roots"
        },
        "skills": [
         {
-         "id": "middle-u3-t1-s1",
+         "id": "g8-rational-expr",
          "title": {
-          "uz": "Kvadrat ildizlar",
-          "ru": "Квадратные корни",
+          "uz": "Algebraik kasrlar",
+          "ru": "Алгебраические дроби",
+          "en": "Rational expressions"
+         },
+         "examples": []
+        },
+        {
+         "id": "g8-square-roots",
+         "title": {
+          "uz": "Kvadrat ildiz",
+          "ru": "Квадратный корень",
           "en": "Square roots"
          },
          "examples": []
@@ -706,7 +1143,7 @@
        ]
       },
       {
-       "id": "middle-u3-t2",
+       "id": "school-g8-s2",
        "title": {
         "uz": "Kvadrat tenglamalar",
         "ru": "Квадратные уравнения",
@@ -714,30 +1151,67 @@
        },
        "skills": [
         {
-         "id": "middle-u3-t2-s1",
+         "id": "g8-vieta",
          "title": {
-          "uz": "Kvadrat tenglamalar",
-          "ru": "Квадратные уравнения",
-          "en": "Quadratic equations"
+          "uz": "Viet teoremasi",
+          "ru": "Теорема Виета",
+          "en": "Vieta's formulas"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "middle-u3-t3",
+       "id": "school-g8-s3",
        "title": {
-        "uz": "To'rtburchaklar",
-        "ru": "Четырёхугольники",
-        "en": "Quadrilaterals"
+        "uz": "To'rtburchaklar va yuzalar",
+        "ru": "Четырёхугольники и площади",
+        "en": "Quadrilaterals and areas"
        },
        "skills": [
         {
-         "id": "middle-u3-t3-s1",
+         "id": "g8-quadrilaterals",
          "title": {
           "uz": "To'rtburchaklar",
           "ru": "Четырёхугольники",
           "en": "Quadrilaterals"
+         },
+         "examples": []
+        },
+        {
+         "id": "g8-areas",
+         "title": {
+          "uz": "Ko'pburchaklar yuzalari",
+          "ru": "Площади многоугольников",
+          "en": "Areas of polygons"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g8-s4",
+       "title": {
+        "uz": "Pifagor teoremasi va o'xshashlik",
+        "ru": "Теорема Пифагора и подобие",
+        "en": "Pythagoras and similarity"
+       },
+       "skills": [
+        {
+         "id": "g8-pythagoras",
+         "title": {
+          "uz": "Pifagor teoremasi",
+          "ru": "Теорема Пифагора",
+          "en": "Pythagorean theorem"
+         },
+         "examples": []
+        },
+        {
+         "id": "g8-similarity",
+         "title": {
+          "uz": "O'xshash uchburchaklar",
+          "ru": "Подобные треугольники",
+          "en": "Similar triangles"
          },
          "examples": []
         }
@@ -746,7 +1220,7 @@
      ]
     },
     {
-     "id": "middle-u4",
+     "id": "school-g9",
      "title": {
       "uz": "9-sinf",
       "ru": "9 класс",
@@ -754,26 +1228,35 @@
      },
      "topics": [
       {
-       "id": "middle-u4-t1",
+       "id": "school-g9-s1",
        "title": {
-        "uz": "Tengsizliklar sistemasi",
-        "ru": "Системы неравенств",
-        "en": "Systems of inequalities"
+        "uz": "Kvadrat funksiya",
+        "ru": "Квадратичная функция",
+        "en": "Quadratic functions"
        },
        "skills": [
         {
-         "id": "middle-u4-t1-s1",
+         "id": "g9-quadratic-ineq",
          "title": {
-          "uz": "Tengsizliklar sistemasi",
-          "ru": "Системы неравенств",
-          "en": "Systems of inequalities"
+          "uz": "Kvadrat tengsizliklar",
+          "ru": "Квадратные неравенства",
+          "en": "Quadratic inequalities"
+         },
+         "examples": []
+        },
+        {
+         "id": "g9-nonlinear-systems",
+         "title": {
+          "uz": "Nochiziqli tenglamalar sistemalari",
+          "ru": "Системы нелинейных уравнений",
+          "en": "Non-linear systems"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "middle-u4-t2",
+       "id": "school-g9-s2",
        "title": {
         "uz": "Progressiyalar",
         "ru": "Прогрессии",
@@ -781,30 +1264,76 @@
        },
        "skills": [
         {
-         "id": "middle-u4-t2-s1",
+         "id": "g9-arith-prog",
          "title": {
-          "uz": "Progressiyalar",
-          "ru": "Прогрессии",
-          "en": "Sequences"
+          "uz": "Arifmetik progressiya",
+          "ru": "Арифметическая прогрессия",
+          "en": "Arithmetic sequences"
+         },
+         "examples": []
+        },
+        {
+         "id": "g9-geom-prog",
+         "title": {
+          "uz": "Geometrik progressiya",
+          "ru": "Геометрическая прогрессия",
+          "en": "Geometric sequences"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "middle-u4-t3",
+       "id": "school-g9-s3",
        "title": {
-        "uz": "O'xshashlik",
-        "ru": "Подобие",
-        "en": "Similarity"
+        "uz": "Ehtimollik va kombinatorika",
+        "ru": "Вероятность и комбинаторика",
+        "en": "Probability and combinatorics"
        },
        "skills": [
         {
-         "id": "middle-u4-t3-s1",
+         "id": "g9-combinatorics",
          "title": {
-          "uz": "O'xshashlik",
-          "ru": "Подобие",
-          "en": "Similarity"
+          "uz": "Kombinatorika asoslari",
+          "ru": "Основы комбинаторики",
+          "en": "Counting principles"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g9-s4",
+       "title": {
+        "uz": "Vektorlar va uchburchaklarni yechish",
+        "ru": "Векторы и решение треугольников",
+        "en": "Vectors and solving triangles"
+       },
+       "skills": [
+        {
+         "id": "g9-vectors",
+         "title": {
+          "uz": "Vektorlar",
+          "ru": "Векторы",
+          "en": "Vectors"
+         },
+         "examples": []
+        },
+        {
+         "id": "g9-sine-cosine-law",
+         "title": {
+          "uz": "Sinuslar va kosinuslar teoremasi",
+          "ru": "Теоремы синусов и косинусов",
+          "en": "Laws of sines and cosines"
+         },
+         "examples": []
+        },
+        {
+         "id": "g9-regular-polygons",
+         "title": {
+          "uz": "Muntazam ko'pburchaklar",
+          "ru": "Правильные многоугольники",
+          "en": "Regular polygons"
          },
          "examples": []
         }
@@ -828,34 +1357,52 @@
    },
    "units": [
     {
-     "id": "high-u1",
+     "id": "school-g10",
      "title": {
-      "uz": "Algebra va analiz",
-      "ru": "Алгебра и начала анализа",
-      "en": "Algebra and calculus basics"
+      "uz": "10-sinf",
+      "ru": "10 класс",
+      "en": "Grade 10"
      },
      "topics": [
       {
-       "id": "high-u1-t1",
+       "id": "school-g10-s1",
        "title": {
-        "uz": "Trigonometrik funksiyalar",
-        "ru": "Тригонометрические функции",
-        "en": "Trigonometric functions"
+        "uz": "Trigonometriya",
+        "ru": "Тригонометрия",
+        "en": "Trigonometry"
        },
        "skills": [
         {
-         "id": "high-u1-t1-s1",
+         "id": "g10-trig-functions",
          "title": {
           "uz": "Trigonometrik funksiyalar",
           "ru": "Тригонометрические функции",
           "en": "Trigonometric functions"
          },
          "examples": []
+        },
+        {
+         "id": "g10-trig-identities",
+         "title": {
+          "uz": "Trigonometrik formulalar",
+          "ru": "Тригонометрические формулы",
+          "en": "Trigonometric identities"
+         },
+         "examples": []
+        },
+        {
+         "id": "g10-trig-equations",
+         "title": {
+          "uz": "Trigonometrik tenglamalar",
+          "ru": "Тригонометрические уравнения",
+          "en": "Trigonometric equations"
+         },
+         "examples": []
         }
        ]
       },
       {
-       "id": "high-u1-t2",
+       "id": "school-g10-s2",
        "title": {
         "uz": "Ko'rsatkichli va logarifmik funksiyalar",
         "ru": "Показательная и логарифмическая функции",
@@ -863,18 +1410,92 @@
        },
        "skills": [
         {
-         "id": "high-u1-t2-s1",
+         "id": "g10-powers-roots",
          "title": {
-          "uz": "Ko'rsatkichli va logarifmik funksiyalar",
-          "ru": "Показательная и логарифмическая функции",
-          "en": "Exponential and logarithmic functions"
+          "uz": "Ratsional ko'rsatkichli daraja, n-darajali ildiz",
+          "ru": "Степень с рациональным показателем, корень n-й степени",
+          "en": "Rational exponents and nth roots"
+         },
+         "examples": []
+        },
+        {
+         "id": "g10-exponential",
+         "title": {
+          "uz": "Ko'rsatkichli funksiya va tenglamalar",
+          "ru": "Показательная функция и уравнения",
+          "en": "Exponential functions and equations"
+         },
+         "examples": []
+        },
+        {
+         "id": "g10-logarithms",
+         "title": {
+          "uz": "Logarifm va uning xossalari",
+          "ru": "Логарифм и его свойства",
+          "en": "Logarithms"
+         },
+         "examples": []
+        },
+        {
+         "id": "g10-log-equations",
+         "title": {
+          "uz": "Logarifmik tenglama va tengsizliklar",
+          "ru": "Логарифмические уравнения и неравенства",
+          "en": "Logarithmic equations and inequalities"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "high-u1-t3",
+       "id": "school-g10-s3",
+       "title": {
+        "uz": "Stereometriya",
+        "ru": "Стереометрия",
+        "en": "Solid geometry"
+       },
+       "skills": [
+        {
+         "id": "g10-space-parallel",
+         "title": {
+          "uz": "Fazoda to'g'ri chiziq va tekisliklar parallelligi",
+          "ru": "Параллельность прямых и плоскостей",
+          "en": "Parallel lines and planes in space"
+         },
+         "examples": []
+        },
+        {
+         "id": "g10-space-perpendicular",
+         "title": {
+          "uz": "Fazoda perpendikulyarlik",
+          "ru": "Перпендикулярность в пространстве",
+          "en": "Perpendicularity in space"
+         },
+         "examples": []
+        }
+       ]
+      },
+      {
+       "id": "school-g10-s4",
+       "title": {
+        "uz": "Ikki o'zgaruvchili ma'lumotlar",
+        "ru": "Двумерные данные",
+        "en": "Two-variable data"
+       },
+       "skills": []
+      }
+     ]
+    },
+    {
+     "id": "school-g11",
+     "title": {
+      "uz": "11-sinf",
+      "ru": "11 класс",
+      "en": "Grade 11"
+     },
+     "topics": [
+      {
+       "id": "school-g11-s1",
        "title": {
         "uz": "Hosila",
         "ru": "Производная",
@@ -882,26 +1503,35 @@
        },
        "skills": [
         {
-         "id": "high-u1-t3-s1",
+         "id": "g11-derivative",
          "title": {
-          "uz": "Hosila",
-          "ru": "Производная",
-          "en": "Derivatives"
+          "uz": "Hosila va uni hisoblash",
+          "ru": "Производная и её вычисление",
+          "en": "Derivatives and differentiation rules"
+         },
+         "examples": []
+        },
+        {
+         "id": "g11-derivative-apps",
+         "title": {
+          "uz": "Hosilaning tatbiqlari",
+          "ru": "Применение производной",
+          "en": "Applications of derivatives"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "high-u1-t4",
+       "id": "school-g11-s2",
        "title": {
-        "uz": "Boshlang'ich funksiya va integral",
-        "ru": "Первообразная и интеграл",
-        "en": "Antiderivatives and integrals"
+        "uz": "Integral",
+        "ru": "Интеграл",
+        "en": "Integrals"
        },
        "skills": [
         {
-         "id": "high-u1-t4-s1",
+         "id": "g11-integral",
          "title": {
           "uz": "Boshlang'ich funksiya va integral",
           "ru": "Первообразная и интеграл",
@@ -910,98 +1540,58 @@
          "examples": []
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "high-u2",
-     "title": {
-      "uz": "Stereometriya",
-      "ru": "Стереометрия",
-      "en": "Solid geometry"
-     },
-     "topics": [
-      {
-       "id": "high-u2-t1",
-       "title": {
-        "uz": "Ko'pyoqlar",
-        "ru": "Многогранники",
-        "en": "Polyhedra"
-       },
-       "skills": [
-        {
-         "id": "high-u2-t1-s1",
-         "title": {
-          "uz": "Ko'pyoqlar",
-          "ru": "Многогранники",
-          "en": "Polyhedra"
-         },
-         "examples": []
-        }
-       ]
       },
       {
-       "id": "high-u2-t2",
+       "id": "school-g11-s3",
        "title": {
-        "uz": "Aylanma jismlar",
-        "ru": "Тела вращения",
-        "en": "Solids of revolution"
+        "uz": "Jismlar",
+        "ru": "Тела",
+        "en": "Solids"
        },
        "skills": [
         {
-         "id": "high-u2-t2-s1",
+         "id": "g11-polyhedra",
+         "title": {
+          "uz": "Ko'pyoqlar: prizma, piramida",
+          "ru": "Многогранники: призма, пирамида",
+          "en": "Polyhedra: prisms and pyramids"
+         },
+         "examples": []
+        },
+        {
+         "id": "g11-solids-revolution",
          "title": {
           "uz": "Aylanma jismlar",
           "ru": "Тела вращения",
           "en": "Solids of revolution"
          },
          "examples": []
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "high-u3",
-     "title": {
-      "uz": "Ehtimollik va statistika",
-      "ru": "Вероятность и статистика",
-      "en": "Probability and statistics"
-     },
-     "topics": [
-      {
-       "id": "high-u3-t1",
-       "title": {
-        "uz": "Kombinatorika",
-        "ru": "Комбинаторика",
-        "en": "Combinatorics"
-       },
-       "skills": [
+        },
         {
-         "id": "high-u3-t1-s1",
+         "id": "g11-volumes",
          "title": {
-          "uz": "Kombinatorika",
-          "ru": "Комбинаторика",
-          "en": "Combinatorics"
+          "uz": "Jismlar hajmi va sirti",
+          "ru": "Объёмы и площади поверхностей",
+          "en": "Volume and surface area of solids"
          },
          "examples": []
         }
        ]
       },
       {
-       "id": "high-u3-t2",
+       "id": "school-g11-s4",
        "title": {
-        "uz": "Ehtimollik",
-        "ru": "Вероятность",
-        "en": "Probability"
+        "uz": "Ehtimollik va statistika",
+        "ru": "Вероятность и статистика",
+        "en": "Probability and statistics"
        },
        "skills": [
         {
-         "id": "high-u3-t2-s1",
+         "id": "g11-probability-theory",
          "title": {
-          "uz": "Ehtimollik",
-          "ru": "Вероятность",
-          "en": "Probability"
+          "uz": "Ehtimollar nazariyasi elementlari",
+          "ru": "Элементы теории вероятностей",
+          "en": "Elements of probability theory"
          },
          "examples": []
         }
@@ -22774,6 +23364,1068 @@
    "source": "generated",
    "reviewStatus": "auto_verified",
    "verify": "70*Rational(4,7)"
+  }
+ ],
+ "concepts": {
+  "g1-count-10": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-compare": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-add-10": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-sub-10": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-numbers-20": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-add-sub-20": {
+   "area": "arithmetic",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-shapes": {
+   "area": "geometry",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g1-length": {
+   "area": "geometry",
+   "gradeFrom": 1,
+   "gradeTo": 1
+  },
+  "g2-numbers-100": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-place-value": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-add-sub-100": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-mult-meaning": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-times-2-5": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-time": {
+   "area": "arithmetic",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g2-perimeter": {
+   "area": "geometry",
+   "gradeFrom": 2,
+   "gradeTo": 2
+  },
+  "g3-numbers-1000": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-column-add-sub": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-times-table": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-division-remainder": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-fraction-intro": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-area-rect": {
+   "area": "geometry",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g3-units": {
+   "area": "arithmetic",
+   "gradeFrom": 3,
+   "gradeTo": 3
+  },
+  "g4-multi-digit": {
+   "area": "arithmetic",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g4-long-mult-div": {
+   "area": "arithmetic",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g4-speed": {
+   "area": "arithmetic",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g4-simple-equations": {
+   "area": "algebra",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g4-fraction-of": {
+   "area": "arithmetic",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g4-angles": {
+   "area": "geometry",
+   "gradeFrom": 4,
+   "gradeTo": 4
+  },
+  "g5-natural-ops": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-powers": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-order-ops": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-number-ray": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-divisibility": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-primes": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-gcd-lcm": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-fraction-reduce": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-fraction-compare": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-decimals": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-decimal-ops": {
+   "area": "arithmetic",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-volume-box": {
+   "area": "geometry",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g5-angles-measure": {
+   "area": "geometry",
+   "gradeFrom": 5,
+   "gradeTo": 5
+  },
+  "g6-mixed-numbers": {
+   "area": "arithmetic",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-proportionality": {
+   "area": "arithmetic",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-scale": {
+   "area": "geometry",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-integers": {
+   "area": "arithmetic",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-absolute": {
+   "area": "arithmetic",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-rational-ops": {
+   "area": "arithmetic",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-equations": {
+   "area": "algebra",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-coord-plane": {
+   "area": "geometry",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g6-circle-intro": {
+   "area": "geometry",
+   "gradeFrom": 6,
+   "gradeTo": 6
+  },
+  "g7-polynomials": {
+   "area": "algebra",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g7-special-products": {
+   "area": "algebra",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g7-factoring": {
+   "area": "algebra",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g7-geom-basics": {
+   "area": "geometry",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g7-triangle-congruence": {
+   "area": "geometry",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g7-triangle-angle-sum": {
+   "area": "geometry",
+   "gradeFrom": 7,
+   "gradeTo": 7
+  },
+  "g8-rational-expr": {
+   "area": "algebra",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-square-roots": {
+   "area": "algebra",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-vieta": {
+   "area": "algebra",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-quadrilaterals": {
+   "area": "geometry",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-areas": {
+   "area": "geometry",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-pythagoras": {
+   "area": "geometry",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g8-similarity": {
+   "area": "geometry",
+   "gradeFrom": 8,
+   "gradeTo": 8
+  },
+  "g9-quadratic-ineq": {
+   "area": "algebra",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-nonlinear-systems": {
+   "area": "algebra",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-arith-prog": {
+   "area": "algebra",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-geom-prog": {
+   "area": "algebra",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-combinatorics": {
+   "area": "combinatorics",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-vectors": {
+   "area": "geometry",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-sine-cosine-law": {
+   "area": "trigonometry",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g9-regular-polygons": {
+   "area": "geometry",
+   "gradeFrom": 9,
+   "gradeTo": 9
+  },
+  "g10-trig-functions": {
+   "area": "trigonometry",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-trig-identities": {
+   "area": "trigonometry",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-trig-equations": {
+   "area": "trigonometry",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-powers-roots": {
+   "area": "algebra",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-exponential": {
+   "area": "functions",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-logarithms": {
+   "area": "algebra",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-log-equations": {
+   "area": "algebra",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-space-parallel": {
+   "area": "geometry",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g10-space-perpendicular": {
+   "area": "geometry",
+   "gradeFrom": 10,
+   "gradeTo": 10
+  },
+  "g11-derivative": {
+   "area": "calculus",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-derivative-apps": {
+   "area": "calculus",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-integral": {
+   "area": "calculus",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-polyhedra": {
+   "area": "geometry",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-solids-revolution": {
+   "area": "geometry",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-volumes": {
+   "area": "geometry",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  },
+  "g11-probability-theory": {
+   "area": "probability",
+   "gradeFrom": 11,
+   "gradeTo": 11
+  }
+ },
+ "edges": [
+  [
+   "g1-count-10",
+   "g1-compare"
+  ],
+  [
+   "g1-count-10",
+   "g1-add-10"
+  ],
+  [
+   "g1-add-10",
+   "g1-sub-10"
+  ],
+  [
+   "g1-compare",
+   "g1-numbers-20"
+  ],
+  [
+   "g1-sub-10",
+   "g1-add-sub-20"
+  ],
+  [
+   "g1-numbers-20",
+   "g1-add-sub-20"
+  ],
+  [
+   "g1-count-10",
+   "g1-length"
+  ],
+  [
+   "g1-numbers-20",
+   "g2-numbers-100"
+  ],
+  [
+   "g2-numbers-100",
+   "g2-place-value"
+  ],
+  [
+   "g2-place-value",
+   "g2-add-sub-100"
+  ],
+  [
+   "g1-add-sub-20",
+   "g2-add-sub-100"
+  ],
+  [
+   "g2-add-sub-100",
+   "g2-mult-meaning"
+  ],
+  [
+   "g2-mult-meaning",
+   "g2-times-2-5"
+  ],
+  [
+   "g2-numbers-100",
+   "g2-time"
+  ],
+  [
+   "g1-length",
+   "g2-perimeter"
+  ],
+  [
+   "g2-add-sub-100",
+   "g2-perimeter"
+  ],
+  [
+   "g2-place-value",
+   "g3-numbers-1000"
+  ],
+  [
+   "g3-numbers-1000",
+   "g3-column-add-sub"
+  ],
+  [
+   "g2-add-sub-100",
+   "g3-column-add-sub"
+  ],
+  [
+   "g2-times-2-5",
+   "g3-times-table"
+  ],
+  [
+   "g3-times-table",
+   "g3-division-remainder"
+  ],
+  [
+   "g2-mult-meaning",
+   "g3-fraction-intro"
+  ],
+  [
+   "g3-times-table",
+   "g3-area-rect"
+  ],
+  [
+   "g2-perimeter",
+   "g3-area-rect"
+  ],
+  [
+   "g3-numbers-1000",
+   "g3-units"
+  ],
+  [
+   "g3-numbers-1000",
+   "g4-multi-digit"
+  ],
+  [
+   "g4-multi-digit",
+   "g4-long-mult-div"
+  ],
+  [
+   "g3-division-remainder",
+   "g4-long-mult-div"
+  ],
+  [
+   "g4-long-mult-div",
+   "g4-speed"
+  ],
+  [
+   "g4-long-mult-div",
+   "g4-simple-equations"
+  ],
+  [
+   "g3-fraction-intro",
+   "g4-fraction-of"
+  ],
+  [
+   "g4-long-mult-div",
+   "g4-fraction-of"
+  ],
+  [
+   "g1-shapes",
+   "g4-angles"
+  ],
+  [
+   "g4-long-mult-div",
+   "g5-natural-ops"
+  ],
+  [
+   "g5-natural-ops",
+   "g5-powers"
+  ],
+  [
+   "g5-powers",
+   "g5-order-ops"
+  ],
+  [
+   "g4-multi-digit",
+   "g5-number-ray"
+  ],
+  [
+   "g5-natural-ops",
+   "g5-divisibility"
+  ],
+  [
+   "g5-divisibility",
+   "g5-primes"
+  ],
+  [
+   "g5-primes",
+   "g5-gcd-lcm"
+  ],
+  [
+   "g5-gcd-lcm",
+   "g5-fraction-reduce"
+  ],
+  [
+   "g4-fraction-of",
+   "g5-fraction-reduce"
+  ],
+  [
+   "g5-fraction-reduce",
+   "g5-fraction-compare"
+  ],
+  [
+   "g5-fraction-compare",
+   "g6-frac-add"
+  ],
+  [
+   "g5-fraction-reduce",
+   "g5-decimals"
+  ],
+  [
+   "g5-decimals",
+   "g5-decimal-ops"
+  ],
+  [
+   "g5-decimal-ops",
+   "sat-psda-percent"
+  ],
+  [
+   "g3-area-rect",
+   "g5-volume-box"
+  ],
+  [
+   "g4-angles",
+   "g5-angles-measure"
+  ],
+  [
+   "g6-frac-add",
+   "g6-frac-mul"
+  ],
+  [
+   "g6-frac-add",
+   "g6-mixed-numbers"
+  ],
+  [
+   "g6-frac-mul",
+   "g6-ratio"
+  ],
+  [
+   "g6-ratio",
+   "g6-proportionality"
+  ],
+  [
+   "g6-ratio",
+   "g6-scale"
+  ],
+  [
+   "g5-number-ray",
+   "g6-integers"
+  ],
+  [
+   "g6-integers",
+   "g6-absolute"
+  ],
+  [
+   "g6-absolute",
+   "g6-rational-ops"
+  ],
+  [
+   "g6-frac-mul",
+   "g6-rational-ops"
+  ],
+  [
+   "g6-rational-ops",
+   "g6-equations"
+  ],
+  [
+   "g4-simple-equations",
+   "g6-equations"
+  ],
+  [
+   "g6-integers",
+   "g6-coord-plane"
+  ],
+  [
+   "g5-decimal-ops",
+   "g6-circle-intro"
+  ],
+  [
+   "g6-rational-ops",
+   "sat-adv-equivalent"
+  ],
+  [
+   "g6-equations",
+   "sat-alg-linear-eq-1"
+  ],
+  [
+   "sat-adv-equivalent",
+   "g7-polynomials"
+  ],
+  [
+   "g5-powers",
+   "g7-polynomials"
+  ],
+  [
+   "g7-polynomials",
+   "g7-special-products"
+  ],
+  [
+   "g7-special-products",
+   "g7-factoring"
+  ],
+  [
+   "g6-coord-plane",
+   "sat-alg-linear-func"
+  ],
+  [
+   "g5-angles-measure",
+   "g7-geom-basics"
+  ],
+  [
+   "g7-geom-basics",
+   "g7-triangle-congruence"
+  ],
+  [
+   "g7-geom-basics",
+   "sat-geo-lines-angles"
+  ],
+  [
+   "sat-geo-lines-angles",
+   "g7-triangle-angle-sum"
+  ],
+  [
+   "g5-decimal-ops",
+   "sat-psda-one-var"
+  ],
+  [
+   "g7-factoring",
+   "g8-rational-expr"
+  ],
+  [
+   "g5-powers",
+   "g8-square-roots"
+  ],
+  [
+   "g7-factoring",
+   "sat-adv-nonlinear-eq"
+  ],
+  [
+   "g8-square-roots",
+   "sat-adv-nonlinear-eq"
+  ],
+  [
+   "sat-adv-nonlinear-eq",
+   "g8-vieta"
+  ],
+  [
+   "g7-triangle-angle-sum",
+   "g8-quadrilaterals"
+  ],
+  [
+   "g8-quadrilaterals",
+   "g8-areas"
+  ],
+  [
+   "g3-area-rect",
+   "g8-areas"
+  ],
+  [
+   "g8-areas",
+   "sat-geo-area-volume"
+  ],
+  [
+   "g5-volume-box",
+   "sat-geo-area-volume"
+  ],
+  [
+   "g8-square-roots",
+   "g8-pythagoras"
+  ],
+  [
+   "g8-areas",
+   "g8-pythagoras"
+  ],
+  [
+   "g7-triangle-congruence",
+   "g8-similarity"
+  ],
+  [
+   "g6-proportionality",
+   "g8-similarity"
+  ],
+  [
+   "g8-pythagoras",
+   "sat-geo-right-trig"
+  ],
+  [
+   "g8-similarity",
+   "sat-geo-right-trig"
+  ],
+  [
+   "g6-circle-intro",
+   "sat-geo-circles"
+  ],
+  [
+   "g7-geom-basics",
+   "sat-geo-circles"
+  ],
+  [
+   "sat-adv-nonlinear-eq",
+   "sat-adv-nonlinear-func"
+  ],
+  [
+   "sat-adv-nonlinear-func",
+   "g9-quadratic-ineq"
+  ],
+  [
+   "sat-alg-inequalities",
+   "g9-quadratic-ineq"
+  ],
+  [
+   "sat-alg-systems",
+   "g9-nonlinear-systems"
+  ],
+  [
+   "sat-adv-nonlinear-eq",
+   "g9-nonlinear-systems"
+  ],
+  [
+   "sat-alg-linear-func",
+   "g9-arith-prog"
+  ],
+  [
+   "g9-arith-prog",
+   "g9-geom-prog"
+  ],
+  [
+   "g5-powers",
+   "g9-geom-prog"
+  ],
+  [
+   "g5-natural-ops",
+   "g9-combinatorics"
+  ],
+  [
+   "g9-combinatorics",
+   "sat-psda-probability"
+  ],
+  [
+   "g6-coord-plane",
+   "g9-vectors"
+  ],
+  [
+   "g8-pythagoras",
+   "g9-vectors"
+  ],
+  [
+   "sat-geo-right-trig",
+   "g9-sine-cosine-law"
+  ],
+  [
+   "sat-geo-circles",
+   "g9-regular-polygons"
+  ],
+  [
+   "g8-areas",
+   "g9-regular-polygons"
+  ],
+  [
+   "sat-geo-right-trig",
+   "g10-trig-functions"
+  ],
+  [
+   "sat-adv-nonlinear-func",
+   "g10-trig-functions"
+  ],
+  [
+   "g10-trig-functions",
+   "g10-trig-identities"
+  ],
+  [
+   "g10-trig-identities",
+   "g10-trig-equations"
+  ],
+  [
+   "g8-square-roots",
+   "g10-powers-roots"
+  ],
+  [
+   "g5-powers",
+   "g10-powers-roots"
+  ],
+  [
+   "g10-powers-roots",
+   "g10-exponential"
+  ],
+  [
+   "g10-exponential",
+   "g10-logarithms"
+  ],
+  [
+   "g10-logarithms",
+   "g10-log-equations"
+  ],
+  [
+   "g7-geom-basics",
+   "g10-space-parallel"
+  ],
+  [
+   "g10-space-parallel",
+   "g10-space-perpendicular"
+  ],
+  [
+   "g8-pythagoras",
+   "g10-space-perpendicular"
+  ],
+  [
+   "sat-psda-one-var",
+   "sat-psda-two-var"
+  ],
+  [
+   "sat-alg-linear-func",
+   "sat-psda-two-var"
+  ],
+  [
+   "g10-trig-functions",
+   "g11-derivative"
+  ],
+  [
+   "g10-exponential",
+   "g11-derivative"
+  ],
+  [
+   "g11-derivative",
+   "g11-derivative-apps"
+  ],
+  [
+   "g9-quadratic-ineq",
+   "g11-derivative-apps"
+  ],
+  [
+   "g11-derivative",
+   "g11-integral"
+  ],
+  [
+   "g10-space-perpendicular",
+   "g11-polyhedra"
+  ],
+  [
+   "g8-areas",
+   "g11-polyhedra"
+  ],
+  [
+   "g11-polyhedra",
+   "g11-solids-revolution"
+  ],
+  [
+   "sat-geo-circles",
+   "g11-solids-revolution"
+  ],
+  [
+   "g11-solids-revolution",
+   "g11-volumes"
+  ],
+  [
+   "sat-geo-area-volume",
+   "g11-volumes"
+  ],
+  [
+   "sat-psda-probability",
+   "g11-probability-theory"
+  ],
+  [
+   "g11-probability-theory",
+   "sat-psda-inference"
+  ]
+ ],
+ "shared": [
+  {
+   "topicId": "school-g5-s4",
+   "skillId": "sat-psda-percent",
+   "order": 2
+  },
+  {
+   "topicId": "school-g7-s1",
+   "skillId": "sat-adv-equivalent",
+   "order": 0
+  },
+  {
+   "topicId": "school-g7-s1",
+   "skillId": "sat-alg-linear-eq-1",
+   "order": 1
+  },
+  {
+   "topicId": "school-g7-s3",
+   "skillId": "sat-alg-linear-func",
+   "order": 0
+  },
+  {
+   "topicId": "school-g7-s3",
+   "skillId": "sat-alg-linear-eq-2",
+   "order": 1
+  },
+  {
+   "topicId": "school-g7-s3",
+   "skillId": "sat-alg-systems",
+   "order": 2
+  },
+  {
+   "topicId": "school-g7-s4",
+   "skillId": "sat-geo-lines-angles",
+   "order": 2
+  },
+  {
+   "topicId": "school-g7-s5",
+   "skillId": "sat-psda-one-var",
+   "order": 0
+  },
+  {
+   "topicId": "school-g8-s2",
+   "skillId": "sat-adv-nonlinear-eq",
+   "order": 0
+  },
+  {
+   "topicId": "school-g8-s2",
+   "skillId": "sat-alg-inequalities",
+   "order": 2
+  },
+  {
+   "topicId": "school-g8-s3",
+   "skillId": "sat-geo-area-volume",
+   "order": 2
+  },
+  {
+   "topicId": "school-g8-s4",
+   "skillId": "sat-geo-right-trig",
+   "order": 2
+  },
+  {
+   "topicId": "school-g8-s4",
+   "skillId": "sat-geo-circles",
+   "order": 3
+  },
+  {
+   "topicId": "school-g9-s1",
+   "skillId": "sat-adv-nonlinear-func",
+   "order": 0
+  },
+  {
+   "topicId": "school-g9-s3",
+   "skillId": "sat-psda-probability",
+   "order": 1
+  },
+  {
+   "topicId": "school-g10-s4",
+   "skillId": "sat-psda-two-var",
+   "order": 0
+  },
+  {
+   "topicId": "school-g11-s4",
+   "skillId": "sat-psda-inference",
+   "order": 1
   }
  ]
 }

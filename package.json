@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "db:push": "pnpm --filter @mathuz/web db:push",
     "db:seed": "pnpm --filter @mathuz/web db:seed",
-    "verifier": "cd services/verifier && python3 -m uvicorn app.main:app --port 8001"
+    "verifier": "cd services/verifier && python3 -m uvicorn app.main:app --port 8001",
+    "worker": "pnpm --filter @mathuz/web worker"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

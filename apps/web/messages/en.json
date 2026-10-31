@@ -42,7 +42,9 @@
     "live": "Live lesson",
     "homework": "Homework",
     "courses": "Courses",
-    "books": "Books"
+    "books": "Books",
+    "kb": "Base",
+    "jobs": "Jobs"
   },
   "roles": {
     "student": "Student",
@@ -292,7 +294,8 @@
     "measureHint": "Select a line to see its length",
     "task": "Task",
     "solveOnBoard": "Solve on the whiteboard",
-    "empty": "No boards yet"
+    "empty": "No boards yet",
+    "aiError": "The AI could not answer right now. Please try again later."
   },
   "teacher": {
     "title": "Groups",
@@ -532,5 +535,74 @@
     "error": "Error: {error}",
     "empty": "No books yet",
     "scannedNote": "Scanned books are read by the AI (Claude) — this needs an API key."
+  },
+  "kb": {
+    "title": "Knowledge base",
+    "stats": "Concepts: {concepts} (published: {published}, in review: {drafts}) · links: {edges} · items: {items} · questions: {questions}",
+    "search": "Search (title or id)",
+    "area": "Area",
+    "grade": "Grade",
+    "status": "Status",
+    "any": "All",
+    "filter": "Filter",
+    "concept": "Concept",
+    "grades": "Grades",
+    "questions": "Questions",
+    "prereqs": "Requires",
+    "items": "Items",
+    "edit": "Edit",
+    "save": "Save",
+    "aliases": "Other names (comma separated)",
+    "requires": "Must be learned first",
+    "unlocks": "Unlocks",
+    "addPrereq": "Add prerequisite (concept id)",
+    "add": "Add",
+    "remove": "Remove",
+    "programs": "In programs",
+    "home": "home",
+    "linkTopic": "Attach to a program topic (topic id)",
+    "link": "Attach",
+    "addItem": "Add item",
+    "type": "Type",
+    "types": {
+      "theory": "Theory",
+      "example": "Example",
+      "method": "Method",
+      "strategy": "Strategy",
+      "note": "Note"
+    },
+    "programLayer": "Program layer",
+    "base": "Common base",
+    "promote": "Move to base",
+    "books": "In books",
+    "cycle": "This link would create a cycle",
+    "statuses": {
+      "draft": "Draft",
+      "review": "In review",
+      "published": "Published"
+    },
+    "seedTheory": "Core theory (seed)",
+    "aiFill": "Fill with AI (theory, examples, exercises)",
+    "aiExpand": "Expand the topic (missing concepts)",
+    "fillTrack": "Fill a program with AI",
+    "track": "Program"
+  },
+  "jobs": {
+    "title": "Background jobs",
+    "processNow": "Process now",
+    "retry": "Retry",
+    "empty": "No jobs",
+    "type": "Type",
+    "status": "Status",
+    "created": "Created",
+    "result": "Result",
+    "statuses": {
+      "queued": "Queued",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "workerHint": "On the server `pnpm worker` runs permanently; this button processes the queue right here.",
+    "queuedMsg": "Job queued"
   }
 }

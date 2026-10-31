@@ -314,3 +314,42 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   matn serverda sintez qilinadi (formula → so'z moduli orqali), WAV sifatida keshlanadi (DB + disk/Supabase), mijoz
   `playbackRate` bilan tezlikni o'zgartiradi; servis javob bermasa — brauzer ovoziga o'tiladi. Kesh kaliti
   provayder + ovoz + matn, shuning uchun ovoz almashtirilsa yangi audio yaratiladi.
+
+# SPEC-3 (3-qism)
+
+## 14-bosqich — Bilim bazasi modeli
+
+- **2026-10-31 — `skills` jadvali = bazaning tushunchasi.** Alohida jadval yaratish o'rniga mavjud `skills` kengaytirildi
+  (kind, area, gradeFrom/To, status draft/review/published, source seed/ai/book/program/manual, aliases). Sabab: mashq,
+  mahorat (BKT/SM-2), savollar, diagnostika, reja allaqachon `skillId` bilan ishlaydi — hammasi o'zgarishsiz bazaga
+  ulanadi. Har tushunchaning bitta "uy" mavzusi bor (`topicId`); boshqa dasturlar uni `topic_skills` orqali
+  qayta ishlatadi (nusxa olinmaydi).
+- **Grafik:** `skill_edges` (from → to = "from oldin o'rganiladi"); sikl yaratadigan bog'liqlik rad etiladi.
+  Algoritmlar (yopilish, o'qitish tartibi — Kahn + daraja ustuvorligi) sof funksiyalar va testlar bilan.
+- **Baza elementlari:** `kb_items` (theory/example/method/strategy/note). `trackId` bo'sh — umumiy baza; to'ldirilgan —
+  dastur qatlami. "Bazaga ko'chirish" tugmasi dastur elementini umumiy bazaga o'tkazadi (SPEC-3 §2).
+- **Dasturlar = treklar** (`tracks` ga kind, startGrade/endGrade, examFormat, status qo'shildi). Dastur daraxtidagi har
+  mavzu o'z tushunchalari + bazadan olingan tushunchalarni ko'rsatadi (`getTrackTree`, `trackSkillsOrdered`).
+- **Kitob ↔ tushuncha:** `book_skills` (sahifa oralig'i bilan), kurs darslari `skillIds` bilan (17-bosqichda to'ldiriladi).
+
+## 15-bosqich — Bazani kengaytirish mexanizmi
+
+- **1–11-sinf skeleti** (`packages/content/src/base/school.ts`): 11 sinf, 43 bo'lim, 90 o'z tushunchasi + bazadagi
+  SAT/6-sinf tushunchalari qayta ishlatiladi (masalan, 7-sinf "Chiziqli tenglama" = SAT tushunchasi, nusxa yo'q),
+  148 bog'liqlik. Boshlang'ich/o'rta/yuqori sinf treklari endi sinf → bo'lim → tushuncha. Eski kontur tushunchalari
+  (savolsiz, seed) seed paytida tozalanadi.
+- **Fon vazifalari navbati** (`jobs` jadvali, Postgres `FOR UPDATE SKIP LOCKED` — bir nechta worker xavfsiz),
+  3 urinishgacha eksponensial kutish bilan qayta urinish, osilib qolgan vazifalarni qayta navbatga qo'yish.
+  `pnpm worker` (Node `react-server` sharti bilan, server modullarini to'g'ridan-to'g'ri ishlatadi). Admin sahifasi
+  `/admin/jobs` ("Hozir bajarish" — worker'siz muhit uchun).
+- **Vazifalar:** `kb.generate_content` (nazariya + 3 misol + 15 mashq; savollar SymPy bilan qayta hisoblanadi,
+  mos kelmasa tashlanadi, verifier bo'lmasa qoralama), `kb.expand_topic` (AI yetishmayotgan tushunchalarni taklif
+  qiladi → takror tekshiruvi → mavjudiga ulash yoki `draft` holatida yaratish + bog'liqliklar + kontent vazifasi),
+  `kb.fill_track` (dasturdagi bo'sh tushunchalar uchun kontent vazifalari), `course.pregenerate`.
+- **Takrorni aniqlash:** barcha tillardagi nom va muqobil nomlar bo'yicha belgi trigrammalari (Dice) + so'z
+  Jaccard; o'zbek apostroflari, `ё`, to'xtash so'zlari normallashtiriladi. ≥ 0.80 — takror (ulanadi), 0.55–0.80 —
+  "o'xshash" belgisi bilan yangi qoralama (admin qaraydi). Embeddinglar keyinroq (kalit va hajm kerak bo'lganda).
+- **Sifat nazorati:** AI yaratgan har bir tushuncha `draft` → kontent yozilgach `review` → faqat admin `published`
+  qiladi; o'quvchilar faqat nashr qilinganlarini ko'radi. Savollar mavjud kontent navbatiga tushadi.
+- **Demo rejim:** soxta matn bazaga yozilmaydi (faqat `note` elementi, `source = mock`); shabloni bor tushunchalarga
+  haqiqiy tekshirilgan mashq savollari qo'shiladi.

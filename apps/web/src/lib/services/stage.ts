@@ -11,6 +11,7 @@ import {
 import { db } from '../db';
 import { assertWithinLimit, recordUsage } from '../ai/usage';
 import { loc, locList } from '../utils';
+import { topicSkills } from './curriculum';
 
 export const STAGE_LEVEL = 'stage';
 
@@ -27,10 +28,13 @@ export async function getOrCreateTopicStage(
   const hit = await db.lesson.findUnique({ where: key });
   if (hit) return stageLessonSchema.parse(hit.contentJson);
   await assertWithinLimit(userId);
-  const topic = await db.topic.findUniqueOrThrow({
-    where: { id: topicId },
-    include: { skills: true, unit: { include: { track: true } } },
-  });
+  const topic = {
+    ...(await db.topic.findUniqueOrThrow({
+      where: { id: topicId },
+      include: { unit: { include: { track: true } } },
+    })),
+    skills: await topicSkills(topicId),
+  };
   const sourceText = topic.skills
     .map((s) => {
       const ex = (

@@ -4,6 +4,7 @@ import { db } from '../db';
 import { verifyAnswer } from '../verifier';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { getTodayPlan } from './plan';
+import { trackSkillsOrdered } from './curriculum';
 
 export const DIAGNOSTIC_MIN = 20;
 export const DIAGNOSTIC_MAX = 25;
@@ -13,7 +14,7 @@ export async function startDiagnostic(userId: string, trackSlug: string) {
   const qs = await db.question.findMany({
     where: {
       reviewStatus: { in: [...PUBLISHED] },
-      skill: { topic: { unit: { track: { slug: trackSlug } } } },
+      skillId: { in: (await trackSkillsOrdered(trackSlug)).map((x) => x.skill.id) },
     },
     select: { id: true, skillId: true, difficulty: true },
   });
