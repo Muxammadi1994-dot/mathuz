@@ -1,0 +1,28 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { getCurrentUser } from '@/lib/auth/session';
+import { azureRecognize } from '@/lib/voice/azure-speech';
+import { voiceProvider } from '@/lib/voice/provider';
+
+/** Speech-to-text via Azure for browsers without the Web Speech recognition API. Body: raw audio (≤1 MB). */
+export async function POST(req: NextRequest) {
+  if (!(await getCurrentUser()))
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  if (voiceProvider() !== 'azure')
+    return NextResponse.json({ error: 'azure_not_configured' }, { status: 400 });
+  const locale = req.nextUrl.searchParams.get('locale');
+  if (locale !== 'uz' && locale !== 'ru' && locale !== 'en')
+    return NextResponse.json({ error: 'bad_request' }, { status: 400 });
+  const buf = Buffer.from(await req.arrayBuffer());
+  if (buf.length === 0 || buf.length > 1_000_000)
+    return NextResponse.json({ error: 'bad_audio' }, { status: 400 });
+  try {
+    const text = await azureRecognize(
+      buf,
+      req.headers.get('content-type') ?? 'audio/ogg; codecs=opus',
+      locale,
+    );
+    return NextResponse.json({ text });
+  } catch {
+    return NextResponse.json({ error: 'stt_failed' }, { status: 502 });
+  }
+}

@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 4–8-bosqichlar.
+**Qoldi** — 5–8-bosqichlar.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -50,3 +50,16 @@
 
 **Ma'lum muammolar**
 - Haqiqiy Claude API bilan integratsiya kalit yo'qligi sababli faqat type-check darajasida tekshirildi.
+
+## 4-bosqich — Ovoz ✅
+
+**Qilindi**
+- TTS/STT interfeyslari; Azure (REST, uz/ru/en neyron ovozlar), Web Speech zaxira, mock.
+- Formulani o'qish moduli (uz/ru/en) + 8 unit test.
+- Audio kesh (DB + lokal disk yoki Supabase Storage), `/api/tts`, `/api/stt`, `/api/audio/[key]`.
+- Dars pleyeri: tinglash/pauza, qayta eshitish, oldingi/keyingi, tezlik 0.75–1.5×, o'qilayotgan qator ajratiladi.
+- Ovozli savol (mikrofon tugmasi) dars ichida.
+- Testlar: web unit (28), e2e (11).
+
+**Ma'lum muammolar**
+- Azure bilan haqiqiy sinov kalit yo'qligi sababli o'tkazilmagan; Safari'da MediaRecorder OGG yo'q — u yerda Web Speech ishlatiladi.

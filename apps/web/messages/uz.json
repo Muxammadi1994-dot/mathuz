@@ -195,5 +195,18 @@
     "user": "Foydalanuvchi",
     "cachedLessons": "Keshlangan darslar",
     "mockNote": "Demo rejimdagi so'rovlar narxi 0."
+  },
+  "voice": {
+    "play": "Tinglash",
+    "pause": "Pauza",
+    "resume": "Davom ettirish",
+    "replay": "Qayta eshitish",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "speed": "Tezlik",
+    "listening": "Tinglayapman…",
+    "mic": "Ovoz bilan so'rash",
+    "micUnavailable": "Brauzeringiz ovozni tanimaydi",
+    "provider": "Ovoz: {name}"
   }
 }

@@ -112,3 +112,25 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   Maslahat tugmasi o'quvchi bosganda ishlaydi (avtomatik emas) — xarajat va chalg'itishni kamaytirish uchun.
 - **2026-10-31 — Xavfsizlik prompti.** Barcha o'quvchiga qaratilgan chaqiruvlar umumiy `tutorSystemPrompt` dan
   foydalanadi: faqat matematika/o'qish, shaxsiy ma'lumot so'ralmaydi, yoshga mos ohang, o'quvchi tilida.
+
+## 4-bosqich — Ovoz
+
+- **2026-10-31 — Provayderlar.** `TtsProvider`/`SttProvider` interfeyslari brauzer tomonida (`src/lib/voice/types.ts`);
+  `AzureTts` (server `/api/tts` orqali), `WebSpeechTts` (zaxira), `MockTts` (testlar uchun taymer); `AzureStt`
+  (MediaRecorder OGG/Opus → `/api/stt`), `WebSpeechStt`, `MockStt`. Azure kaliti server tomonida qoladi.
+  Tanlov: `TTS_PROVIDER=azure` va kalit bor → Azure; aks holda Web Speech. `TTS_PROVIDER=mock` — headless test.
+- **2026-10-31 — Azure ovozlari.** Azure'da uchala til uchun neyron ovoz mavjud: `uz-UZ-MadinaNeural`,
+  `ru-RU-SvetlanaNeural`, `en-US-JennyNeural` — zaxiraga o'tish shart emas. Lekin Azure so'rovi xato bersa
+  (tarmoq, kvota), mijoz avtomatik ravishda shu segmentni brauzer ovozida o'qiydi.
+- **2026-10-31 — Brauzerda o'zbek ovozi.** Ko'p brauzerlarda `uz` ovozi yo'q; bunday holda turkcha (`tr`) ovoz
+  tanlanadi — lotin yozuvidagi o'zbek matnini rus/ingliz ovoziga qaraganda tabiiyroq o'qiydi.
+- **2026-10-31 — Formulani o'qish.** `src/lib/voice/math-speech.ts` LaTeX'ni tilga mos so'zlarga o'giradi
+  (`x^2` → "iks kvadrat" / "икс в квадрате" / "x squared"; kasr uz: "4 dan 3", ru: "3 делить на 4", en: "3 over 4";
+  o'nli vergul uz/ru). Jadvallar "jadval" deb o'qiladi. Modul toza (server va brauzer), unit testlar bilan.
+- **2026-10-31 — Audio kesh.** Klip kaliti `sha256(provider|voice|text)`; `audio_clips` jadvalida URL. Saqlash:
+  `AUDIO_STORAGE=supabase` → Supabase Storage `audio` bucket (service role), aks holda `.data/audio-cache` va
+  `/api/audio/[key]` orqali beriladi (`public/` ga runtime'da yozish production'da ishonchsiz). Tezlik klipga
+  "pishirilmaydi" — `playbackRate` bilan beriladi, shuning uchun bitta klip 0.75–1.5× uchun yetadi.
+- **2026-10-31 — Sinxron ajratib ko'rsatish.** Dars segmentlarga (kirish, har bir qadam, har bir misol, xulosa)
+  bo'linadi va har biri alohida o'qiladi; o'qilayotgan segment `tts-active` bilan ajratiladi va ekranga suriladi.
+  So'z darajasidagi sinxronlash (Azure word boundary) keyinroq — hozirgi daraja SPEC'dagi "tegishli qator" talabini qondiradi.

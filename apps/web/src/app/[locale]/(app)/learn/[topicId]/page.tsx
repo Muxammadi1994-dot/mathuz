@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { LessonPlayer } from '@/components/lesson/lesson-player';
+import { voiceProvider } from '@/lib/voice/provider';
 
 export default async function LearnPage({
   params,
@@ -19,7 +20,12 @@ export default async function LearnPage({
   if (!topic) notFound();
   return (
     <div className="mx-auto max-w-3xl">
-      <LessonPlayer topicId={topicId} locale={locale} practiceSkillId={topic.skills[0]?.id} />
+      <LessonPlayer
+        topicId={topicId}
+        locale={locale}
+        practiceSkillId={topic.skills[0]?.id}
+        voice={voiceProvider()}
+      />
     </div>
   );
 }

@@ -195,5 +195,18 @@
     "user": "User",
     "cachedLessons": "Cached lessons",
     "mockNote": "Requests in demo mode cost 0."
+  },
+  "voice": {
+    "play": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "replay": "Replay",
+    "prev": "Previous",
+    "next": "Next",
+    "speed": "Speed",
+    "listening": "Listening…",
+    "mic": "Ask by voice",
+    "micUnavailable": "Your browser does not support speech recognition",
+    "provider": "Voice: {name}"
   }
 }

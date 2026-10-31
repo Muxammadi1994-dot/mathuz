@@ -12,27 +12,21 @@ import { cn } from '@/lib/utils';
 import { useLessonStream } from './use-lesson-stream';
 import { CheckQuestion } from './check-question';
 import { AskBox } from './ask-box';
-import { lessonSegments, type Segment } from './segments';
-
-export interface VoiceSlotProps {
-  segments: Segment[];
-  locale: string;
-  ready: boolean;
-  onActive: (id: string | null) => void;
-}
+import { lessonSegments } from './segments';
+import { VoiceControls } from '@/components/voice/voice-controls';
+import { MicButton } from '@/components/voice/mic-button';
+import type { VoiceProviderId } from '@/lib/voice/types';
 
 export function LessonPlayer({
   topicId,
   locale,
   practiceSkillId,
-  VoiceSlot,
-  AskExtra,
+  voice,
 }: {
   topicId: string;
   locale: string;
   practiceSkillId?: string;
-  VoiceSlot?: React.ComponentType<VoiceSlotProps>;
-  AskExtra?: React.ComponentType<{ setQuestion: (q: string) => void; locale: string }>;
+  voice: VoiceProviderId;
 }) {
   const t = useTranslations('lesson');
   const [variant, setVariant] = useState(0);
@@ -56,9 +50,14 @@ export function LessonPlayer({
       </div>
       {loading && !lesson.intro && <p className="text-muted-foreground">{t('generating')}</p>}
 
-      {VoiceSlot && (
-        <VoiceSlot segments={segments} locale={locale} ready={done} onActive={setActive} />
-      )}
+      <VoiceControls
+        key={variant}
+        segments={segments}
+        locale={locale}
+        ready={done}
+        provider={voice}
+        onActive={setActive}
+      />
 
       {lesson.intro && (
         <Card>
@@ -149,7 +148,7 @@ export function LessonPlayer({
           topicId={topicId}
           locale={locale}
           variant={variant}
-          extra={AskExtra ? (set) => <AskExtra setQuestion={set} locale={locale} /> : undefined}
+          extra={(set) => <MicButton locale={locale} provider={voice} onText={set} />}
         />
       </Card>
     </div>
