@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
-import { ingestBook, MAX_BOOK_BYTES } from '@/lib/services/books';
+import { createBook, MAX_BOOK_BYTES } from '@/lib/services/books';
+import { enqueueAndStart } from '@/lib/jobs/queue';
+import '@/lib/jobs/handlers';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -23,6 +25,7 @@ export async function POST(req: NextRequest) {
     : 'uz';
   const grade = Number(form.get('grade')) || undefined;
   const title = String(form.get('title') || file.name.replace(/\.pdf$/i, '')).trim() || 'Book';
-  const id = await ingestBook(user.id, { title, grade, locale }, bytes);
-  return NextResponse.json({ id });
+  const book = await createBook(user.id, { title, grade, locale }, bytes);
+  await enqueueAndStart('book.ingest', { bookId: book.id }, { createdBy: user.id });
+  return NextResponse.json({ id: book.id });
 }

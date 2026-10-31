@@ -507,7 +507,8 @@
     "generated": "Tayyor darslar: {n}",
     "preview": "Ko'rish",
     "fromBook": "Kitob asosida: {title}",
-    "allDone": "Kurs tugadi! Tabriklaymiz."
+    "allDone": "Kurs tugadi! Tabriklaymiz.",
+    "practiceConcept": "Shu tushuncha bo‘yicha mashq"
   },
   "books": {
     "title": "Kitoblar (adabiyotlar)",
@@ -535,7 +536,15 @@
     "pagesRange": "{from}–{to}-betlar",
     "error": "Xatolik: {error}",
     "empty": "Hali kitob yuklanmagan",
-    "scannedNote": "Skanerlangan kitoblar AI (Claude) orqali o'qiladi — buning uchun API kaliti kerak."
+    "scannedNote": "Skanerlangan kitoblar AI (Claude) orqali o'qiladi — buning uchun API kaliti kerak.",
+    "concepts": "Bazadagi tushunchalar",
+    "conceptsHint": "Kitob darslari bilim bazasiga bog'lanadi: mavjud tushunchalar qayta ishlatiladi, yetishmayotganlari kitob asosida bazaga qo'shiladi (admin tasdiqlaydi).",
+    "mapping": "Bazaga bog‘lanmoqda…",
+    "mapConcepts": "Bazaga qayta bog'lash",
+    "noConcepts": "Hali tushunchalar bog'lanmagan.",
+    "newInBase": "yangi (kitobdan)",
+    "inBooks": "Kitobda",
+    "inBook": "«{book}», {from}–{to}-betlar"
   },
   "kb": {
     "title": "Bilim bazasi",

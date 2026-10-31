@@ -193,3 +193,8 @@ verifier 285, e2e 21.
 - `/programs` (maktab / imtihon / xalqaro, dasturni tanlash), `/exam/[slug]` (format), mock imtihon va natija
   (birlamchi va test ballari, topshiriqlar bo'yicha, takrorlash kerak bo'lgan tushunchalar → mashq).
 - Testlar: imtihon tuzish (1), dasturlar (5), dasturlar → EGE mock e2e. Jami: web 84, content 24, ai 14, e2e 28.
+
+## 17-bosqich — Kitob ↔ baza ✅
+- Kitob yuklash fon vazifasi, darslarni bilim bazasiga bog'lash (mavjudini qayta ishlatish, yetishmayotganini kitobdan
+  qo'shish), kitob sahifalari asosida kontent, kurs darslari ↔ tushunchalar, o'quvchini kitob kursiga yo'naltirish.
+- Testlar: kitob ↔ baza moslash (3), kitob e2e (bazaga bog'lash bilan). Jami: web 87, e2e 28.

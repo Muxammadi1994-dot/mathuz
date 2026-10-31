@@ -188,12 +188,16 @@ export async function courseForStudent(userId: string, courseId: string) {
     include: {
       lessons: {
         orderBy: { order: 'asc' },
-        select: { id: true, title: true, order: true, objectives: true },
+        select: { id: true, title: true, order: true, objectives: true, skillIds: true },
       },
     },
   });
   if (!course) return null;
-  return { course, enrollment: await getEnrollment(userId, courseId) };
+  const skills = await db.skill.findMany({
+    where: { id: { in: course.lessons.flatMap((l) => l.skillIds) }, status: 'published' },
+    select: { id: true, title: true },
+  });
+  return { course, enrollment: await getEnrollment(userId, courseId), skills };
 }
 
 registerStageResolver('course', (id, locale, userId) =>

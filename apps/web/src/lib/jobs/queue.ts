@@ -40,6 +40,29 @@ export async function claimNext(): Promise<Job | null> {
   return rows[0] ?? null;
 }
 
+/** Claims a specific queued job (used to start a job right away; the worker picks it up otherwise). */
+export async function claimById(id: string): Promise<Job | null> {
+  const rows = await db.$queryRaw<Job[]>`
+    UPDATE jobs SET status = 'running', started_at = now(), attempts = attempts + 1
+    WHERE id = (SELECT id FROM jobs WHERE id = ${id} AND status = 'queued' FOR UPDATE SKIP LOCKED)
+    RETURNING id, type, payload, status, attempts, run_at AS "runAt", result, error,
+              created_by AS "createdBy", created_at AS "createdAt", started_at AS "startedAt", ended_at AS "endedAt"`;
+  return rows[0] ?? null;
+}
+
+/** Enqueues a job and starts it in this process without waiting (retries / crashes are handled by the worker). */
+export async function enqueueAndStart(
+  type: string,
+  payload: Record<string, unknown>,
+  opts: { createdBy?: string } = {},
+) {
+  const job = await enqueue(type, payload, opts);
+  void claimById(job.id)
+    .then((j) => (j ? runJob(j) : null))
+    .catch(() => {});
+  return job;
+}
+
 /** Runs one job; failures are retried with exponential back-off up to MAX_ATTEMPTS. */
 export async function runJob(job: Job): Promise<'done' | 'failed' | 'retry'> {
   const h = handlers.get(job.type);

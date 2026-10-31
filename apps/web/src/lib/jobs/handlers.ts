@@ -16,7 +16,9 @@ import { acceptGenerated, insertQuestions } from '../services/ai-questions';
 import { linkToTopic } from '../services/kb';
 import { trackSkillsOrdered } from '../services/curriculum';
 import { pregenerateCourse } from '../services/courses';
-import { enqueue, registerHandler } from './queue';
+import { processBook } from '../services/books';
+import { mapBookConcepts } from '../services/book-kb';
+import { enqueue, enqueueAndStart, registerHandler } from './queue';
 
 const L3 = (uz: string, ru: string, en: string) => ({ uz, ru, en });
 
@@ -40,9 +42,25 @@ registerHandler('kb.generate_content', async (p, job) => {
     include: {
       requires: { include: { from: { select: { title: true } } } },
       topic: { include: { unit: { include: { track: true } } } },
+      bookLinks: { take: 1 },
     },
   });
   const title = s.title as { uz: string; ru: string; en: string };
+  // Concepts found in a book are written from that book's pages (faithful to how the book teaches them).
+  const link = s.bookLinks[0];
+  const sourceText = link
+    ? (
+        await db.bookPage.findMany({
+          where: {
+            bookId: link.bookId,
+            pageNo: { gte: link.pageFrom, lte: Math.min(link.pageTo, link.pageFrom + 9) },
+          },
+          orderBy: { pageNo: 'asc' },
+        })
+      )
+        .map((x) => x.text)
+        .join('\n')
+    : undefined;
   const ai = getAiProvider();
   const res = await generateConceptContent(
     ai,
@@ -51,7 +69,11 @@ registerHandler('kb.generate_content', async (p, job) => {
       area: s.area,
       grade: s.gradeFrom,
       prerequisites: s.requires.map((e) => (e.from.title as { en: string }).en),
-      program: (s.topic.unit.track.title as { en: string }).en,
+      program:
+        s.topic.unit.track.kind === 'base'
+          ? undefined
+          : (s.topic.unit.track.title as { en: string }).en,
+      sourceText,
     },
     () => demoContent(title),
   );
@@ -204,3 +226,14 @@ registerHandler('course.pregenerate', async (p) => ({
 }));
 
 export const HANDLERS_READY = true;
+
+/** Book ingestion (extract / OCR / plan), then mapping the book onto the base. */
+registerHandler('book.ingest', async (p) => {
+  const bookId = String(p.bookId);
+  const book = await db.book.findUniqueOrThrow({ where: { id: bookId } });
+  await processBook(bookId, book.createdById);
+  await enqueueAndStart('book.map_concepts', { bookId }, { createdBy: book.createdById });
+  return { bookId };
+});
+
+registerHandler('book.map_concepts', (p, job) => mapBookConcepts(String(p.bookId), job.createdBy));

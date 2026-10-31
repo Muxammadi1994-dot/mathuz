@@ -370,3 +370,19 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   yoki 0); yechim bosqichlarini AI baholashi — keyingi ish.
 - Mock imtihon mavjud `MockRunner` komponentini qayta ishlatadi (topshiriq raqamlari, sarlavha, amallar parametr),
   oylik mock limiti umumiy (tarif bo'yicha).
+
+## 17-bosqich — Kitob ↔ baza
+
+- **Yuklash fon vazifasi:** API faqat PDF'ni saqlaydi va `book.ingest` vazifasini qo'yadi (darhol shu jarayonda
+  boshlanadi, yiqilsa worker qayta urinadi). Katta skan kitoblar (OCR) so'rov vaqtiga bog'liq emas. Sahifa ish
+  davomida o'zini yangilab turadi.
+- **Bazaga bog'lash (`book.map_concepts`):** har bir reja darsi uchun (1) mahalliy moslash — dars nomi bilan
+  o'xshashlik (≥ 0.55) yoki ko'p so'zli tushuncha nomi dars matnida uchrashi, kitob sinfi oralig'ida (sinf−2…sinf+1);
+  arxivlangan dasturlar tushunchalari hisobga olinmaydi; (2) AI kaliti bo'lsa — yetishmayotgan tushunchalar taklifi →
+  takror tekshiruvi → mavjudiga bog'lash yoki `draft`, `source = book`, `sourceRef = book:<id>:p<a>-<b>` bilan
+  yaratish. Yangi tushunchalarning "uyi" — yashirin `library` treki (kitob uchun bo'lim/mavzu).
+- **Kitob bazani kengaytiradi:** kitobdan kelgan tushunchaga kontent yozilganda (`kb.generate_content`) o'sha
+  kitobning sahifalari (≤ 10 bet) manba matn sifatida beriladi — nazariya kitobga sodiq bo'ladi; admin tasdiqlaydi.
+- **Kitobga yo'naltirish:** kitob kursining darslari o'z sahifalaridagi tushunchalarni oladi (`skillIds`, sahifalar
+  kesishishi bo'yicha) — kurs sahifasida dars ostida shu tushunchalar bo'yicha mashq. Mavzu darsida esa "Kitobda:
+  «…», 3–6-betlar" havolasi nashr qilingan kitob kursiga olib boradi.

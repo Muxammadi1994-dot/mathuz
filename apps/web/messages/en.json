@@ -507,7 +507,8 @@
     "generated": "Lessons ready: {n}",
     "preview": "Preview",
     "fromBook": "Based on the book: {title}",
-    "allDone": "Course complete! Congratulations."
+    "allDone": "Course complete! Congratulations.",
+    "practiceConcept": "Practice this concept"
   },
   "books": {
     "title": "Books (literature)",
@@ -535,7 +536,15 @@
     "pagesRange": "pp. {from}–{to}",
     "error": "Error: {error}",
     "empty": "No books yet",
-    "scannedNote": "Scanned books are read by the AI (Claude) — this needs an API key."
+    "scannedNote": "Scanned books are read by the AI (Claude) — this needs an API key.",
+    "concepts": "Concepts in the base",
+    "conceptsHint": "Book lessons are linked to the knowledge base: existing concepts are reused, missing ones are added to the base from the book (admin reviews).",
+    "mapping": "Linking to the base…",
+    "mapConcepts": "Re-link to the base",
+    "noConcepts": "No concepts linked yet.",
+    "newInBase": "new (from book)",
+    "inBooks": "In the book",
+    "inBook": "“{book}”, pp. {from}–{to}"
   },
   "kb": {
     "title": "Knowledge base",

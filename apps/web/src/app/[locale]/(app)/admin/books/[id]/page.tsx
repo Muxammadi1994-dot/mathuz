@@ -5,7 +5,11 @@ import { db } from '@/lib/db';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { createCourseFromBookAction, reanalyzeAction } from '../actions';
+import { Link } from '@/i18n/navigation';
+import { AutoRefresh } from '@/components/ui/auto-refresh';
+import { bookConcepts } from '@/lib/services/book-kb';
+import { loc } from '@/lib/utils';
+import { createCourseFromBookAction, mapConceptsAction, reanalyzeAction } from '../actions';
 
 interface StoredPlan {
   source: 'toc' | 'headings' | 'chunks';
@@ -24,8 +28,21 @@ export default async function BookPage({
   if (!book) notFound();
   const t = await getTranslations('books');
   const plan = book.plan as StoredPlan | null;
+  const [concepts, running] = await Promise.all([
+    bookConcepts(id),
+    db.job.count({
+      where: {
+        type: { in: ['book.ingest', 'book.map_concepts'] },
+        status: { in: ['queued', 'running'] },
+        payload: { path: ['bookId'], equals: id },
+      },
+    }),
+  ]);
   return (
     <div className="space-y-4">
+      <AutoRefresh
+        active={running > 0 || book.status === 'uploaded' || book.status === 'extracted'}
+      />
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">{book.title}</h1>
         <Badge
@@ -84,6 +101,40 @@ export default async function BookPage({
               </Button>
             </form>
           </div>
+        </Card>
+      )}
+      {plan && (
+        <Card className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <CardTitle className="mr-auto text-base">{t('concepts')}</CardTitle>
+            {running > 0 && <Badge tone="muted">{t('mapping')}</Badge>}
+            <form action={mapConceptsAction.bind(null, book.id)}>
+              <Button type="submit" size="sm" variant="outline" data-testid="book-map">
+                {t('mapConcepts')}
+              </Button>
+            </form>
+          </div>
+          <p className="text-sm text-muted-foreground">{t('conceptsHint')}</p>
+          {concepts.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('noConcepts')}</p>
+          ) : (
+            <ul className="space-y-1 text-sm" data-testid="book-concepts">
+              {concepts.map((c) => (
+                <li key={c.skillId} className="flex gap-2">
+                  <Link
+                    href={`/admin/kb/${c.skillId}`}
+                    className="flex-1 text-primary underline-offset-2 hover:underline"
+                  >
+                    {loc(c.skill.title, locale)}
+                  </Link>
+                  {c.skill.source === 'book' && <Badge tone="warning">{t('newInBase')}</Badge>}
+                  <span className="text-xs text-muted-foreground">
+                    {t('pagesRange', { from: c.pageFrom, to: c.pageTo })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       )}
     </div>

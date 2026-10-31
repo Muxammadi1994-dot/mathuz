@@ -7,7 +7,7 @@ import { courseForStudent } from '@/lib/services/courses';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
+import { cn, loc } from '@/lib/utils';
 
 export default async function CoursePage({
   params,
@@ -19,7 +19,8 @@ export default async function CoursePage({
   const user = await requireUser();
   const data = await courseForStudent(user.id, id);
   if (!data) notFound();
-  const { course, enrollment } = data;
+  const { course, enrollment, skills } = data;
+  const skillTitle = new Map(skills.map((s) => [s.id, s.title]));
   const t = await getTranslations('courses');
   const total = course.lessons.length;
   const current = course.lessons[enrollment.lessonIndex];
@@ -67,6 +68,22 @@ export default async function CoursePage({
                   {done && <span className="text-xs text-success">{t('completed')}</span>}
                 </Card>
               </Link>
+              {l.skillIds.some((x) => skillTitle.has(x)) && (
+                <div className="mt-1 flex flex-wrap gap-1 pl-8" data-testid="lesson-concepts">
+                  {l.skillIds
+                    .filter((x) => skillTitle.has(x))
+                    .map((x) => (
+                      <Link
+                        key={x}
+                        href={`/practice/${x}`}
+                        className="rounded-full border px-2 py-0.5 text-xs hover:bg-muted"
+                        title={t('practiceConcept')}
+                      >
+                        {loc(skillTitle.get(x), locale)}
+                      </Link>
+                    ))}
+                </div>
+              )}
             </li>
           );
         })}

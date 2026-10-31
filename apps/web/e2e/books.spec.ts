@@ -42,6 +42,10 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
   await expect(page.getByTestId('plan-source')).toContainText('mundarija');
   await expect(page.getByTestId('book-plan').locator('li')).toHaveCount(3);
   await expect(page.getByTestId('book-plan').locator('li').first()).toContainText('3–4');
+  // the book is mapped onto the knowledge base: "1. Vektorlar" → the existing grade-9 concept (no copy)
+  await expect(page.getByTestId('book-concepts')).toContainText('Vektorlar', { timeout: 30_000 });
+  // lessons 1–2 both teach vectors → one link spanning their pages
+  await expect(page.getByTestId('book-concepts').locator('a[href$="/admin/kb/g9-vectors"]')).toHaveCount(1);
 
   await page.getByTestId('book-create-course').click();
   await expect(page.getByTestId('plan-list').locator('li')).toHaveCount(3);

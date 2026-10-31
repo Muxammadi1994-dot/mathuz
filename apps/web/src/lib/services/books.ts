@@ -11,6 +11,7 @@ import { recordUsage } from '../ai/usage';
 import { extractPages } from '../books/extract';
 import { detectPlan, looksScanned } from '../books/plan';
 import { createCourse } from './courses';
+import { syncCourseSkills } from './book-kb';
 
 export const MAX_BOOK_BYTES = 80 * 1024 * 1024;
 const LOCAL_DIR = join(process.cwd(), '.data', 'books');
@@ -75,18 +76,15 @@ async function ocr(bytes: Uint8Array, pageCount: number, userId: string): Promis
   return out;
 }
 
-/**
- * Full pipeline (SPEC-2 §3): store → extract text per page (OCR if scanned) → detect the book's own plan or build one
- * (heuristics, refined by the AI when a key is configured). The admin then reviews the plan once.
- */
-export async function ingestBook(
+/** Stores the PDF and creates the book record; the heavy part runs as a background job (`book.ingest`). */
+export async function createBook(
   adminId: string,
   meta: { title: string; grade?: number; locale: string },
   bytes: Uint8Array,
 ) {
   const fileKey = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.pdf`;
   await storeFile(fileKey, bytes);
-  const book = await db.book.create({
+  return db.book.create({
     data: {
       title: meta.title.slice(0, 200),
       grade: meta.grade,
@@ -95,28 +93,35 @@ export async function ingestBook(
       createdById: adminId,
     },
   });
+}
+
+/**
+ * Full pipeline (SPEC-2 §3): extract text per page (OCR if scanned) → detect the book's own plan or build one
+ * (heuristics, refined by the AI when a key is configured). The admin then reviews the plan once.
+ * Idempotent — a retried job starts over from the stored PDF.
+ */
+export async function processBook(bookId: string, adminId: string) {
+  const book = await db.book.findUniqueOrThrow({ where: { id: bookId } });
   try {
+    const bytes = await readBookFile(book.fileKey);
     let pages = await extractPages(bytes);
     if (looksScanned(pages)) pages = await ocr(bytes, pages.length, adminId);
+    await db.bookPage.deleteMany({ where: { bookId } });
     await db.bookPage.createMany({
-      data: pages.map((text, i) => ({
-        bookId: book.id,
-        pageNo: i + 1,
-        text: text.slice(0, 20_000),
-      })),
+      data: pages.map((text, i) => ({ bookId, pageNo: i + 1, text: text.slice(0, 20_000) })),
     });
     await db.book.update({
-      where: { id: book.id },
+      where: { id: bookId },
       data: { pageCount: pages.length, status: 'extracted' },
     });
-    await analyze(book.id, adminId);
+    await analyze(bookId, adminId);
   } catch (e) {
     await db.book.update({
-      where: { id: book.id },
+      where: { id: bookId },
       data: { status: 'failed', error: e instanceof Error ? e.message.slice(0, 500) : 'error' },
     });
+    throw e;
   }
-  return book.id;
 }
 
 /** (Re-)builds the lesson plan from the stored page texts. */
@@ -171,5 +176,7 @@ export async function createCourseFromBook(adminId: string, bookId: string, loca
       } | null
     )?.lessons ?? [];
   if (plan.length === 0) throw new Error('no_plan');
-  return createCourse(adminId, { title: book.title, locales, bookId, lessons: plan });
+  const course = await createCourse(adminId, { title: book.title, locales, bookId, lessons: plan });
+  await syncCourseSkills(bookId);
+  return course;
 }
