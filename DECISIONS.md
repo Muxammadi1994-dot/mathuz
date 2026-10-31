@@ -241,3 +241,25 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **Aniqlik:** katakka yopishish (20 px = 1 birlik; Alt — o'chirish), Shift — 15° qadam. O'lchovlar birlikda
   (katak). Burchaklar matematik yo'nalishda (soat strelkasiga teskari, y yuqoriga).
 - Asboblar ham shaxsiy doskada, ham jonli darsning umumiy doskasida (chizish ruxsati bo'lsa) ishlaydi.
+
+## 10-bosqich — Dars sahnasi (material + doska, AI ustoz)
+
+- **2026-10-31 — Dars formati: "sahna ssenariysi".** AI bitta tuzilmali JSON qaytaradi: `materialLatex` (chap panel
+  uchun darslik matni) + `steps[]` (har qadamda: `say` — gapiradigan matn, `materialRef` — materialdagi `\label`,
+  `board[]` — doskadagi harakatlar, ixtiyoriy `check` savoli) + `summary`. Doska harakatlari: write, formula, line,
+  circle, polygon (harflar bilan), point, angle, axes, plot, newPage. Koordinatalar katak birligida, har qadamning
+  "rasm qutisi" (16×16, markaz — boshlang'ich nuqta, y yuqoriga) ichida — AI piksel hisoblamaydi.
+- **2026-10-31 — Doskada yozish/chizish.** `BoardRunner` harakatlarni ketma-ket bajaradi: chiziqlar qalam bilan
+  chizilgandek bosqichma-bosqich paydo bo'ladi, matn/formula asta ko'rinadi; chapda konspekt ustuni, o'ngda rasm
+  qutisi; har harakatdan keyin doska butun sahifani ko'rsatadi. Formulalar MathJax SVG. Tezlik ovoz davomiyligiga
+  moslanadi. Dars o'rtasidan davom ettirilganda oldingi qadamlar animatsiyasiz qayta chiziladi.
+- **2026-10-31 — Ovoz bilan sinxron.** Har qadamda ovoz va doska parallel ishlaydi; ikkalasi tugagach keyingi qadam.
+  Pauza ikkalasini to'xtatadi. "Savol berish" darsni to'xtatadi, savol dars konteksti bilan oqimda javoblanadi
+  (`/api/stage/ask`), "Darsga qaytish" aynan to'xtagan joydan davom ettiradi.
+- **2026-10-31 — LaTeX muhiti.** To'liq LaTeX kompilyatsiyasi (TeX Live) serverda og'ir va xavfli, shuning uchun
+  o'zimizning "LaTeX-lite" renderer (bo'limlar, `\label`, ta'rif/teorema/misol/mashq/isbot muhitlari (tilga mos
+  sarlavha va raqamlash), ro'yxatlar, jadval, `\[...\]`, `align`, KaTeX bilan formulalar; HTML xavfsiz escape).
+  Shu matnni to'liq `.tex` hujjat sifatida yuklab olish mumkin (pdflatex/xelatex bilan kompilyatsiya qilinadi).
+- **2026-10-31 — Kesh.** Kurrikulum mavzusi uchun sahna darsi `lessons` jadvalida `level = "stage"` bilan til
+  bo'yicha bir marta yaratiladi. Materialda mavzuning nazariyasi va yechilgan misollari manba sifatida beriladi.
+- **2026-10-31 — Telefon.** Kichik ekranda "Material / Doska" tablari; katta ekranda ikkiga bo'lingan sahna.

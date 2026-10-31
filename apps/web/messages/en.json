@@ -451,5 +451,26 @@
       "axes": "Click the origin.",
       "plot": "Type a function and press Draw (uses the last axes)."
     }
+  },
+  "stage": {
+    "title": "Board lesson",
+    "material": "Material",
+    "board": "Board",
+    "start": "Start lesson",
+    "pause": "Pause",
+    "resume": "Resume",
+    "prev": "Previous step",
+    "next": "Next step",
+    "step": "{n} / {total}",
+    "ask": "Ask a question",
+    "backToLesson": "Back to the lesson",
+    "check": "Question",
+    "continue": "Continue",
+    "done": "Lesson complete!",
+    "downloadTex": "Download .tex",
+    "preparing": "The AI is preparing the lesson…",
+    "restart": "Restart",
+    "open": "Board lesson (AI teacher)",
+    "resumeAt": "Resuming from step {n}"
   }
 }

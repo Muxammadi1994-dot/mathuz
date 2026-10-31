@@ -141,3 +141,9 @@ verifier 285, e2e 21.
 - Chizg'ich, sirkul (yoy/aylana), transportir, muntazam va erkin ko'pburchaklar (o'lchovlar va harflar bilan), nuqta,
   koordinata o'qlari, funksiya grafigi, ranglar, katakka yopishish, 15° qadam; jonli doskada ham.
 - Testlar: geometriya funksiyalari (11 unit), barcha asboblar bo'yicha e2e.
+
+## 10-bosqich — Dars sahnasi ✅
+- Chapda LaTeX material (faol bo'lim ajratiladi, `.tex` yuklab olish), o'ngda doska; AI ssenariy bo'yicha gapiradi,
+  yozadi, chizadi (grafik, uchburchak, burchak, aylana), tekshiruv savoli beradi; pauza, oldinga/orqaga, tezlik,
+  savol berib to'xtatish va davom ettirish; mavzu sahifasidan "Doska darsi".
+- Testlar: LaTeX renderer (8), ssenariy sxemasi (2), sahna e2e.

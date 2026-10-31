@@ -14,10 +14,12 @@ export interface AskBoxProps {
   /** Optional extra control (e.g. voice input) rendered next to the send button. */
   extra?: (setQuestion: (q: string) => void) => React.ReactNode;
   onAnswer?: (text: string) => void;
+  /** Custom endpoint (defaults to the topic lesson ask route). */
+  endpoint?: { url: string; body: (question: string) => Record<string, unknown> };
 }
 
 /** In-lesson question box: streams the tutor's answer token by token. */
-export function AskBox({ topicId, locale, variant, extra, onAnswer }: AskBoxProps) {
+export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: AskBoxProps) {
   const t = useTranslations('lesson');
   const [q, setQ] = useState('');
   const [log, setLog] = useState<{ role: 'user' | 'assistant'; text: string }[]>([]);
@@ -30,10 +32,10 @@ export function AskBox({ topicId, locale, variant, extra, onAnswer }: AskBoxProp
     setBusy(true);
     setQ('');
     setLog((l) => [...l, { role: 'user', text: question }, { role: 'assistant', text: '' }]);
-    const res = await fetch(`/api/lesson/${topicId}/ask`, {
+    const res = await fetch(endpoint?.url ?? `/api/lesson/${topicId}/ask`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ question, locale, variant }),
+      body: JSON.stringify(endpoint ? endpoint.body(question) : { question, locale, variant }),
     });
     if (res.status === 429) {
       setLimit(((await res.json()) as { limit: number }).limit);

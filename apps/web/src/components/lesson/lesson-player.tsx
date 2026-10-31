@@ -29,6 +29,7 @@ export function LessonPlayer({
   voice: VoiceProviderId;
 }) {
   const t = useTranslations('lesson');
+  const ts = useTranslations('stage');
   const [variant, setVariant] = useState(0);
   const [active, setActive] = useState<string | null>(null);
   const { lesson, cached, done, error, loading } = useLessonStream(topicId, locale, variant);
@@ -139,6 +140,11 @@ export function LessonPlayer({
               <Link href={`/practice/${practiceSkillId}`}>{t('practiceNow')}</Link>
             </Button>
           )}
+          <Button asChild variant="outline">
+            <Link href={`/stage/topic/${topicId}`} data-testid="open-stage">
+              {ts('open')}
+            </Link>
+          </Button>
         </div>
       )}
 

@@ -451,5 +451,26 @@
       "axes": "Koordinata boshini bosing.",
       "plot": "Funksiyani yozing va \"Chizish\"ni bosing (oxirgi o'qlarga chiziladi)."
     }
+  },
+  "stage": {
+    "title": "Doska darsi",
+    "material": "Material",
+    "board": "Doska",
+    "start": "Darsni boshlash",
+    "pause": "Pauza",
+    "resume": "Davom ettirish",
+    "prev": "Oldingi qadam",
+    "next": "Keyingi qadam",
+    "step": "{n} / {total}",
+    "ask": "Savol berish",
+    "backToLesson": "Darsga qaytish",
+    "check": "Savol",
+    "continue": "Davom etish",
+    "done": "Dars tugadi!",
+    "downloadTex": ".tex yuklab olish",
+    "preparing": "AI darsni tayyorlamoqda…",
+    "restart": "Boshidan",
+    "open": "Doska darsi (AI ustoz)",
+    "resumeAt": "{n}-qadamdan davom etiladi"
   }
 }
