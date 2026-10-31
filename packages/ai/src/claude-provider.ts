@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodToJsonSchema } from 'zod-to-json-schema';
 import type { AiConfig, ModelTier } from './config';
 import type {
+  AiContentPart,
   AiMessage,
   AiProvider,
   AiResult,
@@ -21,19 +22,21 @@ export class AiRefusalError extends Error {
 }
 
 function toApiMessages(messages: AiMessage[]): BetaMessageParam[] {
+  const part = (p: AiContentPart): Anthropic.Beta.BetaContentBlockParam => {
+    if (p.type === 'text') return { type: 'text', text: p.text };
+    if (p.type === 'document')
+      return {
+        type: 'document',
+        source: { type: 'base64', media_type: p.mediaType, data: p.dataBase64 },
+      };
+    return {
+      type: 'image',
+      source: { type: 'base64', media_type: p.mediaType, data: p.dataBase64 },
+    };
+  };
   return messages.map((m) => ({
     role: m.role,
-    content:
-      typeof m.content === 'string'
-        ? m.content
-        : m.content.map((p) =>
-            p.type === 'text'
-              ? { type: 'text' as const, text: p.text }
-              : {
-                  type: 'image' as const,
-                  source: { type: 'base64' as const, media_type: p.mediaType, data: p.dataBase64 },
-                },
-          ),
+    content: typeof m.content === 'string' ? m.content : m.content.map(part),
   }));
 }
 

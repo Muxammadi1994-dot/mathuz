@@ -504,5 +504,33 @@
     "preview": "Ko'rish",
     "fromBook": "Kitob asosida: {title}",
     "allDone": "Kurs tugadi! Tabriklaymiz."
+  },
+  "books": {
+    "title": "Kitoblar (adabiyotlar)",
+    "upload": "Darslik yuklash (PDF)",
+    "file": "PDF fayl",
+    "titleField": "Kitob nomi",
+    "grade": "Sinf",
+    "language": "Kitob tili",
+    "uploading": "Yuklanmoqda va tahlil qilinmoqda… (katta kitob bir necha daqiqa olishi mumkin)",
+    "pages": "{n} sahifa",
+    "status": {
+      "uploaded": "Yuklandi",
+      "extracted": "Matn ajratildi",
+      "analyzed": "Tahlil qilindi",
+      "failed": "Xato"
+    },
+    "planSource": {
+      "toc": "Kitobning o'z mundarijasi topildi va ishlatildi",
+      "headings": "Mundarija topilmadi — bo'lim sarlavhalari bo'yicha reja tuzildi",
+      "chunks": "Reja topilmadi — sahifalar bo'yicha reja tuzildi"
+    },
+    "plan": "Dars rejasi",
+    "reanalyze": "Qayta tahlil",
+    "createCourse": "Shu reja bo'yicha kurs yaratish",
+    "pagesRange": "{from}–{to}-betlar",
+    "error": "Xatolik: {error}",
+    "empty": "Hali kitob yuklanmagan",
+    "scannedNote": "Skanerlangan kitoblar AI (Claude) orqali o'qiladi — buning uchun API kaliti kerak."
   }
 }

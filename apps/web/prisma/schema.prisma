@@ -500,6 +500,8 @@ model Book {
   pageCount   Int        @default(0) @map("page_count")
   /// true if the book had its own table of contents / plan
   hasPlan     Boolean    @default(false) @map("has_plan")
+  /// detected / AI-built lesson plan: { source, lessons: [{ title, objectives, pageFrom, pageTo }] }
+  plan        Json?
   status      BookStatus @default(uploaded)
   error       String?
   createdById String     @map("created_by_id")

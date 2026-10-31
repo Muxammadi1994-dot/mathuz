@@ -5,7 +5,8 @@ export type Locale = 'uz' | 'ru' | 'en';
 
 export type AiContentPart =
   | { type: 'text'; text: string }
-  | { type: 'image'; mediaType: 'image/png' | 'image/jpeg' | 'image/webp'; dataBase64: string };
+  | { type: 'image'; mediaType: 'image/png' | 'image/jpeg' | 'image/webp'; dataBase64: string }
+  | { type: 'document'; mediaType: 'application/pdf'; dataBase64: string };
 
 export interface AiMessage {
   role: 'user' | 'assistant';

@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { login } from './helpers';
+
+async function textbook(): Promise<Buffer> {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const page = (lines: string[]) => {
+    const p = pdf.addPage([420, 595]);
+    lines.forEach((l, i) => p.drawText(l, { x: 40, y: 540 - i * 22, size: 13, font }));
+  };
+  page(['Geometriya 9', 'Darslik']);
+  page([
+    'Mundarija',
+    '1. Vektorlar ........ 1',
+    '2. Vektorlarni qo`shish ........ 3',
+    '3. Skalyar ko`paytma ........ 5',
+  ]);
+  page(['1. Vektorlar', 'Vektor - yo`nalishga ega kesma. Uning uzunligi va yo`nalishi bor.']);
+  page(['Vektorlar haqida davomi va misollar.']);
+  page(['2. Vektorlarni qo`shish', 'Uchburchak qoidasi va parallelogramm qoidasi.']);
+  page(['Qo`shishga doir mashqlar.']);
+  page(['3. Skalyar ko`paytma', 'a*b = |a||b|cos(phi) formulasi.']);
+  return Buffer.from(await pdf.save());
+}
+
+test('admin uploads a textbook: the TOC becomes the plan, a course is created and lessons use the book text', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await login(page, 'admin@mathuz.dev', 'uz');
+  await page.goto('/uz/admin/books');
+  await page
+    .getByTestId('book-file')
+    .setInputFiles({
+      name: 'geometriya-9.pdf',
+      mimeType: 'application/pdf',
+      buffer: await textbook(),
+    });
+  await page.locator('#b-title').fill(`Geometriya 9 ${Date.now()}`);
+  await page.getByTestId('book-upload').click();
+  await expect(page.getByTestId('book-status')).toHaveText('Tahlil qilindi', { timeout: 30_000 });
+  await expect(page.getByTestId('plan-source')).toContainText('mundarija');
+  await expect(page.getByTestId('book-plan').locator('li')).toHaveCount(3);
+  await expect(page.getByTestId('book-plan').locator('li').first()).toContainText('3–4');
+
+  await page.getByTestId('book-create-course').click();
+  await expect(page.getByTestId('plan-list').locator('li')).toHaveCount(3);
+  await page.getByTestId('plan-list').locator('li').first().getByRole('link').click();
+  await expect(page.getByTestId('stage-material')).toContainText('yo`nalishga ega kesma', {
+    timeout: 30_000,
+  });
+});

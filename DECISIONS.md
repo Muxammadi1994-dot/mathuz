@@ -280,3 +280,22 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   oldingi qadamlar doskaga animatsiyasiz qayta chiziladi.
 - **2026-10-31 — Mock kontent.** Demo rejimda yaratilgan dars `mock = true` bilan saqlanadi va kalit ulangach
   haqiqiy AI darsi bilan almashtiriladi.
+
+## 12-bosqich — Kitoblar (adabiyot asosida darslar)
+
+- **2026-10-31 — Quvur.** PDF yuklash → saqlash (Supabase Storage `books` yoki `.data/books`) → har sahifa matni
+  (`unpdf`, qatorlar y-koordinata bo'yicha tiklanadi) → skanerlangan bo'lsa (sahifalarning >60% i deyarli bo'sh)
+  OCR: 5 sahifalik PDF bo'laklari Claude'ga `document` bloki sifatida yuboriladi (formulalar LaTeX'da) → reja.
+  Matn sahifama-sahifa `book_pages` da saqlanadi — darslar aynan o'z sahifalari matni asosida yoziladi.
+- **2026-10-31 — Rejani aniqlash (avval evristika, so'ng AI).** 1) Mundarija (`Mundarija/Содержание/Оглавление/
+  Contents`, "Sarlavha .... 12" qatorlari); bosma bet raqami PDF sahifasiga sarlavhalarni matnda topish orqali
+  hisoblangan siljish bilan moslanadi. 2) Mundarija bo'lmasa — sahifa boshidagi sarlavhalar (`§ 5.`, `12-mavzu`,
+  `Тема 3`, `Lesson 4` …). 3) Hech narsa bo'lmasa — 4 sahifalik bo'laklar. Kalit ulanganda Claude (`content` tier)
+  evristik qoralamani, mundarija matnini va har sahifaning birinchi qatorlarini ko'rib yakuniy rejani (maqsadlar bilan)
+  tuzadi: kitobning o'z rejasi bo'lsa — aynan unga amal qiladi, bo'lmasa — 45 daqiqalik darslar rejasini o'zi tuzadi.
+- **2026-10-31 — Admin bir marta sozlaydi.** Reja ko'rib chiqiladi → "Shu reja bo'yicha kurs yaratish" (tillar
+  tanlanadi) → kurs sahifasida reja tahrirlanadi (`| p.12-18` bilan sahifa oralig'i ham) → nashr. Keyin AI har bir
+  darsni o'sha sahifalar matni asosida yozadi (manbadan tashqariga chiqmaslik ko'rsatmasi bilan) va har tilda keshlaydi.
+- **2026-10-31 — Cheklov.** Yuklash route handler orqali (80 MB gacha). Vercel serverless'da so'rov tanasi ~4.5 MB
+  bilan cheklangan — katta kitoblar uchun lokal/VPS server yoki keyinroq Supabase'ga to'g'ridan-to'g'ri (signed URL)
+  yuklash kerak. Tahlil yuklash so'rovi ichida bajariladi (katta kitob bir necha daqiqa); fon navbati — keyingi qadam.

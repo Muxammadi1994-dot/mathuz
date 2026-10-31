@@ -152,3 +152,8 @@ verifier 285, e2e 21.
 - Admin: mavzular ro'yxatidan kurs, rejani tahrirlash, nashr qilish, darslarni oldindan yozish (har til).
 - O'quvchi: kurslar ro'yxati va progress, "Davom ettirish" (joriy dars + qadam), dars tugagach keyingisiga o'tish.
 - Testlar: reja/xatcho'p (5 unit), to'liq kurs e2e.
+
+## 12-bosqich — Kitoblar ✅
+- PDF darslik yuklash, matnni sahifama-sahifa ajratish, skanerlangan kitoblar uchun Claude OCR, mundarija/sarlavha/
+  bo'lak bo'yicha reja + AI aniqlashtirish, reja asosida kurs, darslar kitob sahifalari matni asosida.
+- Testlar: reja aniqlash va PDF ajratish (6 unit), kitob → kurs → dars e2e.

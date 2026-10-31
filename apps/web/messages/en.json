@@ -504,5 +504,33 @@
     "preview": "Preview",
     "fromBook": "Based on the book: {title}",
     "allDone": "Course complete! Congratulations."
+  },
+  "books": {
+    "title": "Books (literature)",
+    "upload": "Upload a textbook (PDF)",
+    "file": "PDF file",
+    "titleField": "Book title",
+    "grade": "Grade",
+    "language": "Book language",
+    "uploading": "Uploading and analysing… (a large book may take a few minutes)",
+    "pages": "{n} pages",
+    "status": {
+      "uploaded": "Uploaded",
+      "extracted": "Text extracted",
+      "analyzed": "Analysed",
+      "failed": "Failed"
+    },
+    "planSource": {
+      "toc": "The book's own table of contents was found and used",
+      "headings": "No table of contents — the plan follows section headings",
+      "chunks": "No plan found — the plan follows page ranges"
+    },
+    "plan": "Lesson plan",
+    "reanalyze": "Re-analyse",
+    "createCourse": "Create a course from this plan",
+    "pagesRange": "pp. {from}–{to}",
+    "error": "Error: {error}",
+    "empty": "No books yet",
+    "scannedNote": "Scanned books are read by the AI (Claude) — this needs an API key."
   }
 }
