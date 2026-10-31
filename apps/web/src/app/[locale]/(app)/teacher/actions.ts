@@ -4,8 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
-import { TRACK_SLUGS } from '@mathuz/content';
 import { requireUser } from '@/lib/auth/guard';
+import { isProgram } from '@/lib/services/curriculum';
 import { db } from '@/lib/db';
 import {
   createAssignment,
@@ -22,7 +22,7 @@ export async function createGroupAction(form: FormData) {
   const d = z
     .object({
       name: z.string().trim().min(1).max(80),
-      trackSlug: z.enum(TRACK_SLUGS),
+      trackSlug: z.string().min(1).max(40),
       orgId: z.string().optional(),
     })
     .parse({
@@ -35,6 +35,7 @@ export async function createGroupAction(form: FormData) {
     !(await db.organizationMember.findFirst({ where: { orgId: d.orgId, userId: user.id } }))
   )
     throw new Error('forbidden');
+  if (!(await isProgram(d.trackSlug))) throw new Error('unknown program');
   const g = await createGroup(user.id, d.name, d.trackSlug, d.orgId);
   redirect(`/${await getLocale()}/teacher/groups/${g.id}`);
 }

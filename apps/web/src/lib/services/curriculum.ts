@@ -99,3 +99,21 @@ export async function getMasteryMap(userId: string) {
   const rows = await db.skillMastery.findMany({ where: { userId } });
   return new Map(rows.map((r) => [r.skillId, r]));
 }
+
+/** Published programs as select options (labels in the given locale). */
+export async function programOptions(locale: string) {
+  const tracks = await getTracks();
+  return tracks.map((t) => ({
+    slug: t.slug,
+    label: ((t.title as Record<string, string>)[locale] ??
+      (t.title as Record<string, string>).uz) as string,
+  }));
+}
+
+/** Validates a program slug against the database (programs are data, not a fixed enum). */
+export async function isProgram(slug: string) {
+  return !!(await db.track.findFirst({
+    where: { slug, status: 'published' },
+    select: { id: true },
+  }));
+}

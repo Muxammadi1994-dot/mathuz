@@ -4,11 +4,11 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/guard';
-import { TRACK_SLUGS } from '@mathuz/content';
+import { isProgram } from '@/lib/services/curriculum';
 
 const schema = z.object({
   locale: z.enum(['uz', 'ru', 'en']),
-  trackSlug: z.enum(TRACK_SLUGS),
+  trackSlug: z.string().min(1).max(40),
   grade: z.coerce.number().int().min(1).max(11).optional(),
   target: z.string().trim().max(20).optional(),
 });
@@ -21,6 +21,7 @@ export async function completeOnboarding(form: FormData) {
     grade: form.get('grade') || undefined,
     target: form.get('target') || undefined,
   });
+  if (!(await isProgram(d.trackSlug))) throw new Error('unknown program');
   await db.profile.update({
     where: { userId: user.id },
     data: {

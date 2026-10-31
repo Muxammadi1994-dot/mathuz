@@ -3,8 +3,8 @@
 import { getLocale } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { TRACK_SLUGS } from '@mathuz/content';
 import { requireUser } from '@/lib/auth/guard';
+import { isProgram } from '@/lib/services/curriculum';
 import { AuthError } from '@/lib/auth/session';
 import { createChildAccount } from '@/lib/services/family';
 
@@ -18,7 +18,7 @@ const schema = z.object({
   password: z.string().min(6).max(100),
   birthYear: z.coerce.number().int().min(2000).max(2030),
   grade: z.coerce.number().int().min(1).max(11).optional(),
-  trackSlug: z.enum(TRACK_SLUGS),
+  trackSlug: z.string().min(1).max(40),
 });
 
 export interface AddChildState {
@@ -32,7 +32,7 @@ export async function addChildAction(_prev: AddChildState, form: FormData): Prom
     ...Object.fromEntries(form.entries()),
     grade: form.get('grade') || undefined,
   });
-  if (!parsed.success) return { error: 'invalid' };
+  if (!parsed.success || !(await isProgram(parsed.data.trackSlug))) return { error: 'invalid' };
   try {
     await createChildAccount(user.id, { ...parsed.data, locale: await getLocale() });
   } catch (e) {

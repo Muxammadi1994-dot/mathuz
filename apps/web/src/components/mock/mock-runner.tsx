@@ -22,12 +22,25 @@ export function MockRunner({
   questions,
   initialResponses,
   deadline,
+  heading,
+  saveAction = saveMockAnswerAction,
+  submitAction = submitMockModuleAction,
+  resultPath = `/mock/result/${resultId}`,
+  taskLabels,
 }: {
   resultId: string;
   moduleNo: 1 | 2;
   questions: PublicQuestion[];
   initialResponses: Record<string, string>;
   deadline: number;
+  /** Header text (defaults to "Module N"). */
+  heading?: string;
+  /** Server actions — default to the SAT mock test; program exams pass their own. */
+  saveAction?: (resultId: string, questionId: string, response: string) => Promise<void>;
+  submitAction?: (resultId: string) => Promise<string>;
+  resultPath?: string;
+  /** Official task numbers (e.g. EGE "13") shown instead of 1..n. */
+  taskLabels?: string[];
 }) {
   const t = useTranslations('mock');
   const router = useRouter();
@@ -39,19 +52,19 @@ export function MockRunner({
   const q = questions[i]!;
 
   const save = useCallback(
-    (qid: string, v: string) => void saveMockAnswerAction(resultId, qid, v).catch(() => {}),
-    [resultId],
+    (qid: string, v: string) => void saveAction(resultId, qid, v).catch(() => {}),
+    [resultId, saveAction],
   );
 
   const submit = useCallback(() => {
     if (submitted.current) return;
     submitted.current = true;
     start(async () => {
-      const mod = await submitMockModuleAction(resultId);
-      if (mod === 'done') router.push(`/mock/result/${resultId}`);
+      const mod = await submitAction(resultId);
+      if (mod === 'done') router.push(resultPath);
       else router.refresh();
     });
-  }, [resultId, router]);
+  }, [resultId, router, submitAction, resultPath]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -75,7 +88,7 @@ export function MockRunner({
   return (
     <div className="space-y-4" data-testid={`mock-module-${moduleNo}`}>
       <div className="sticky top-14 z-20 flex items-center gap-3 rounded-xl border border-border bg-card/95 p-2 backdrop-blur">
-        <span className="font-semibold">{t('module', { n: moduleNo })}</span>
+        <span className="font-semibold">{heading ?? t('module', { n: moduleNo })}</span>
         <span
           className={cn('flex items-center gap-1 tabular-nums', left < 5 * 60_000 && 'text-danger')}
           aria-label={t('timeLeft')}
@@ -102,12 +115,14 @@ export function MockRunner({
                   : 'border-border',
             )}
           >
-            {n + 1}
+            {taskLabels?.[n] ?? n + 1}
           </button>
         ))}
       </nav>
       <Card className="space-y-4">
-        <p className="text-sm text-muted-foreground">{t('question', { n: i + 1 })}</p>
+        <p className="text-sm text-muted-foreground">
+          {t('question', { n: taskLabels?.[i] ?? i + 1 })}
+        </p>
         <QuestionView
           key={q.id}
           q={q}

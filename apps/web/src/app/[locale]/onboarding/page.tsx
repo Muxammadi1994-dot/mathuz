@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TRACK_SLUGS } from '@mathuz/content';
+import { programOptions } from '@/lib/services/curriculum';
 import { requireUser } from '@/lib/auth/guard';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,9 +26,9 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
         <div>
           <Label htmlFor="trackSlug">{t('onboarding.track')}</Label>
           <Select id="trackSlug" name="trackSlug" defaultValue={user.trackSlug ?? 'sat'}>
-            {TRACK_SLUGS.map((s) => (
-              <option key={s} value={s}>
-                {t(`tracks.${s}`)}
+            {(await programOptions(locale)).map((p) => (
+              <option key={p.slug} value={p.slug}>
+                {p.label}
               </option>
             ))}
           </Select>

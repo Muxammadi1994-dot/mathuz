@@ -44,7 +44,8 @@
     "courses": "Courses",
     "books": "Books",
     "kb": "Base",
-    "jobs": "Jobs"
+    "jobs": "Jobs",
+    "programs": "Programs"
   },
   "roles": {
     "student": "Student",
@@ -604,5 +605,35 @@
     },
     "workerHint": "On the server `pnpm worker` runs permanently; this button processes the queue right here.",
     "queuedMsg": "Job queued"
+  },
+  "programs": {
+    "title": "Programs",
+    "subtitle": "Choose your goal: the system assembles the knowledge you need from the base and builds your path",
+    "grades": "Grades {from}–{to}",
+    "path": "Learning path",
+    "exam": "Mock exam",
+    "choose": "Choose this program",
+    "current": "Your current program",
+    "kinds": {
+      "school": "School",
+      "exam": "Exams",
+      "international": "International"
+    }
+  },
+  "exam": {
+    "intro": "Exam format",
+    "minutes": "{n} minutes",
+    "tasks": "{n} tasks",
+    "maxPoints": "Maximum raw score: {n}",
+    "start": "Start the exam",
+    "finish": "Finish the exam",
+    "result": "Result",
+    "raw": "Raw score: {raw} / {max}",
+    "byTask": "By task",
+    "weak": "Needs review",
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "noQuestions": "The question bank for this program is not filled yet (the mock appears once AI content is generated).",
+    "heading": "{name}"
   }
 }

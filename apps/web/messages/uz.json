@@ -44,7 +44,8 @@
     "courses": "Kurslar",
     "books": "Kitoblar",
     "kb": "Baza",
-    "jobs": "Vazifalar"
+    "jobs": "Vazifalar",
+    "programs": "Dasturlar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -604,5 +605,35 @@
     },
     "workerHint": "Serverda `pnpm worker` doimiy ishlaydi; bu tugma navbatni shu yerning o'zida qayta ishlaydi.",
     "queuedMsg": "Vazifa navbatga qo'yildi"
+  },
+  "programs": {
+    "title": "Dasturlar",
+    "subtitle": "Maqsadingizni tanlang: tizim bazadan kerakli bilimlarni yig'ib, sizga yo'l tuzadi",
+    "grades": "{from}–{to}-sinf",
+    "path": "O'quv yo'li",
+    "exam": "Mock imtihon",
+    "choose": "Shu dasturni tanlash",
+    "current": "Joriy dasturingiz",
+    "kinds": {
+      "school": "Maktab",
+      "exam": "Imtihon",
+      "international": "Xalqaro"
+    }
+  },
+  "exam": {
+    "intro": "Imtihon formati",
+    "minutes": "{n} daqiqa",
+    "tasks": "{n} ta topshiriq",
+    "maxPoints": "Maksimal birlamchi ball: {n}",
+    "start": "Imtihonni boshlash",
+    "finish": "Imtihonni yakunlash",
+    "result": "Natija",
+    "raw": "Birlamchi ball: {raw} / {max}",
+    "byTask": "Topshiriqlar bo'yicha",
+    "weak": "Takrorlash kerak",
+    "correct": "To'g'ri",
+    "wrong": "Xato",
+    "noQuestions": "Bu dastur uchun savollar bazasi hali to'ldirilmagan (AI kontent yaratilgach mock tayyor bo'ladi).",
+    "heading": "{name}"
   }
 }

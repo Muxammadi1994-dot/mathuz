@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TRACK_SLUGS } from '@mathuz/content';
+import { programOptions } from '@/lib/services/curriculum';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { listChildren, weeklyReport } from '@/lib/services/family';
@@ -44,7 +44,7 @@ export default async function ParentHome({ params }: { params: Promise<{ locale:
       <Card className="space-y-3">
         <CardTitle className="text-base">{t('parent.addChild')}</CardTitle>
         <p className="text-sm text-muted-foreground">{t('parent.childNote')}</p>
-        <AddChildForm tracks={TRACK_SLUGS.map((s) => ({ slug: s, label: t(`tracks.${s}`) }))} />
+        <AddChildForm tracks={await programOptions(locale)} />
       </Card>
     </div>
   );

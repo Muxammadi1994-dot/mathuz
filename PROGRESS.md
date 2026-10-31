@@ -188,3 +188,8 @@ verifier 285, e2e 21.
   AI kontent yozish / mavzuni kengaytirish / dasturni to'ldirish, takrorni aniqlash, admin vazifalar sahifasi.
 - Testlar: takror aniqlash (4), o'quv dasturi (19), vazifa navbati e2e.
 - Cheklov: AI kaliti yo'q — haqiqiy kontent kalit ulangach `kb.fill_track` bilan yaratiladi.
+
+## 16-bosqich — Dasturlar va imtihon formatlari ✅
+- `/programs` (maktab / imtihon / xalqaro, dasturni tanlash), `/exam/[slug]` (format), mock imtihon va natija
+  (birlamchi va test ballari, topshiriqlar bo'yicha, takrorlash kerak bo'lgan tushunchalar → mashq).
+- Testlar: imtihon tuzish (1), dasturlar (5), dasturlar → EGE mock e2e. Jami: web 84, content 24, ai 14, e2e 28.

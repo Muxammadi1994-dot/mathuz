@@ -353,3 +353,20 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   qiladi; o'quvchilar faqat nashr qilinganlarini ko'radi. Savollar mavjud kontent navbatiga tushadi.
 - **Demo rejim:** soxta matn bazaga yozilmaydi (faqat `note` elementi, `source = mock`); shabloni bor tushunchalarga
   haqiqiy tekshirilgan mashq savollari qo'shiladi.
+
+## 16-bosqich — Dasturlar va imtihon formatlari
+
+- **Dasturlar:** Milliy sertifikat (5–11-sinf + imtihon), Abituriyent (5-sinfdan OTMgacha), EGE profil, EGE baza,
+  OGE (Rossiya), SAT/GRE/GMAT (xalqaro). Har biri o'z birliklari/tushunchalari bilan, umumiy bazadan esa
+  `grade:a-b` / `area:x` tanlovlari orqali kerakli tushunchalarni tortadi (nusxa olinmaydi).
+- **Imtihon formati** — dasturdagi `examFormat` JSON (qismlar → topshiriqlar: raqam, ball, tur mc/numeric/extended,
+  savol havzasi). Admin tahrirlay oladi; kodga qattiq yozilmagan. Tuzilma rasmiy manbalar asosida: EGE/OGE — FIPI
+  demoversiyalari va spetsifikatsiyalari (fipi.ru), Milliy sertifikat — Bilim va malakalarni baholash agentligi
+  (uzbmb.uz) e'lon qilgan test tuzilmasi.
+- **Ball tizimi:** `table` (EGE birlamchi → test ballari jadvali), `grades` (OGE baholari), `scaled-levels`
+  (Milliy sertifikat: A+/A/B+/B/C+/C darajalari), `linear` (SAT kabi). Jadvallar har yili o'zgaradi — bular
+  **taxminiy** va natija sahifasida shunday deb ko'rsatiladi; admin yangilaydi.
+- **Kengaytirilgan javobli** topshiriqlar (EGE 2-qism) hozircha yakuniy javob bo'yicha tekshiriladi (to'liq ball
+  yoki 0); yechim bosqichlarini AI baholashi — keyingi ish.
+- Mock imtihon mavjud `MockRunner` komponentini qayta ishlatadi (topshiriq raqamlari, sarlavha, amallar parametr),
+  oylik mock limiti umumiy (tarif bo'yicha).

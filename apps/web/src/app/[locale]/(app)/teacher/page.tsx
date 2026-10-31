@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TRACK_SLUGS } from '@mathuz/content';
+import { programOptions } from '@/lib/services/curriculum';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
@@ -19,6 +19,7 @@ export default async function TeacherHome({ params }: { params: Promise<{ locale
     include: { _count: { select: { members: true } }, org: true },
     orderBy: { createdAt: 'desc' },
   });
+  const programs = await programOptions(locale);
   const orgs = await db.organization.findMany({
     where: { members: { some: { userId: user.id } } },
   });
@@ -31,7 +32,7 @@ export default async function TeacherHome({ params }: { params: Promise<{ locale
             <Card className="hover:bg-muted">
               <p className="font-semibold">{g.name}</p>
               <p className="text-sm text-muted-foreground">
-                {t(`tracks.${g.trackSlug ?? 'sat'}` as 'tracks.sat')} ·{' '}
+                {programs.find((p) => p.slug === g.trackSlug)?.label ?? g.trackSlug} ·{' '}
                 {t('teacher.members', { count: g._count.members - 1 })}
                 {g.org ? ` · ${g.org.name}` : ''}
               </p>
@@ -49,9 +50,9 @@ export default async function TeacherHome({ params }: { params: Promise<{ locale
           <div>
             <Label htmlFor="g-track">{t('teacher.track')}</Label>
             <Select id="g-track" name="trackSlug" defaultValue="sat">
-              {TRACK_SLUGS.map((s) => (
-                <option key={s} value={s}>
-                  {t(`tracks.${s}`)}
+              {programs.map((p) => (
+                <option key={p.slug} value={p.slug}>
+                  {p.label}
                 </option>
               ))}
             </Select>
