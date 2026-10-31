@@ -51,13 +51,14 @@ test('parent adds a child account; the child logs in with username; weekly repor
   const parent = await pctx.newPage();
   await login(parent, 'parent@mathuz.dev', 'uz');
   const username = `kid${Date.now()}`;
-  await parent.locator('#c-name').fill('Kichkina');
+  const childName = `Kichkina ${username}`;
+  await parent.locator('#c-name').fill(childName);
   await parent.locator('#c-user').fill(username);
   await parent.locator('#c-pass').fill('secret12');
   await parent.locator('#c-by').fill(String(new Date().getFullYear() - 8));
   await parent.getByTestId('add-child').click();
-  await expect(parent.getByTestId('child-card').filter({ hasText: 'Kichkina' })).toBeVisible();
-  await parent.getByTestId('child-card').filter({ hasText: 'Kichkina' }).getByRole('link').click();
+  await expect(parent.getByTestId('child-card').filter({ hasText: childName })).toBeVisible();
+  await parent.getByTestId('child-card').filter({ hasText: childName }).getByRole('link').click();
   await expect(parent.getByTestId('report-title')).toContainText('haftalik hisobot');
   await parent.getByRole('link', { name: 'RU' }).click();
   await expect(parent.getByTestId('report-title')).toContainText('недельный отчёт');

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { joinGroupAction } from './actions';
+import { activeRoomsForStudent } from '@/lib/services/live';
 
 export default async function Homework({
   params,
@@ -19,7 +20,9 @@ export default async function Homework({
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const t = await getTranslations('homework');
+  const tl = await getTranslations('live');
   const sp = await searchParams;
+  const live = await activeRoomsForStudent(user.id);
   const assignments = await db.assignment.findMany({
     where: { group: { members: { some: { userId: user.id } } } },
     include: { group: true, submissions: { where: { userId: user.id } } },
@@ -38,6 +41,16 @@ export default async function Homework({
           {t('invalidCode')}
         </p>
       )}
+      {live.map((r) => (
+        <Link
+          key={r.id}
+          href={`/live/${r.id}`}
+          className="block rounded-lg border border-danger/40 bg-danger/5 p-3 text-sm"
+          data-testid="live-banner"
+        >
+          🔴 {tl('active', { title: r.title })} — {tl('join')}
+        </Link>
+      ))}
       <form action={joinGroupAction} className="flex max-w-sm gap-2">
         <Input
           name="code"

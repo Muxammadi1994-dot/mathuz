@@ -18,6 +18,8 @@
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.0",
+    "@livekit/components-react": "^2.9.24",
+    "@livekit/components-styles": "^1.2.0",
     "@mathuz/ai": "workspace:*",
     "@mathuz/content": "workspace:*",
     "@prisma/client": "6.19.0",
@@ -29,6 +31,8 @@
     "jose": "^6.1.0",
     "jspdf": "3.0.3",
     "katex": "^0.16.25",
+    "livekit-client": "^2.23.0",
+    "livekit-server-sdk": "^2.19.2",
     "lucide-react": "^0.548.0",
     "mathjax-full": "3.2.2",
     "mathlive": "^0.107.1",

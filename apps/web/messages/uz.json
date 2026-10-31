@@ -382,5 +382,27 @@
     "role": "Rol",
     "plan": "Tarif",
     "save": "Saqlash"
+  },
+  "live": {
+    "title": "Jonli dars",
+    "start": "Jonli darsni boshlash",
+    "lessonTitle": "Dars mavzusi",
+    "end": "Darsni yakunlash",
+    "ended": "Dars yakunlangan",
+    "studentsDraw": "O'quvchilar chizishi mumkin",
+    "studentsDrawOff": "Faqat o'qituvchi chizadi",
+    "record": "Yozib olish",
+    "stopRecord": "Yozishni to'xtatish",
+    "recording": "Yozilmoqda",
+    "videoOff": "Video/audio uchun LiveKit sozlanmagan (LIVEKIT_* env). Umumiy doska ishlayveradi.",
+    "join": "Jonli darsga qo'shilish",
+    "active": "Jonli dars davom etmoqda: {title}",
+    "assistant": "AI yordamchi",
+    "quickExample": "Tezkor misol yaratish",
+    "toBoard": "Doskaga qo'yish",
+    "readOnly": "Faqat ko'rish",
+    "synced": "Sinxron",
+    "connecting": "Ulanmoqda…",
+    "joinVideo": "Video/audioga ulanish"
   }
 }

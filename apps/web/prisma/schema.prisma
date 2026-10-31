@@ -455,6 +455,9 @@ model LiveRoom {
   startedAt  DateTime  @default(now()) @map("started_at")
   endedAt    DateTime? @map("ended_at")
   recording  Boolean   @default(false)
+  /// LiveKit egress id of an active recording
+  egressId   String?   @map("egress_id")
+  studentsCanDraw Boolean @default(false) @map("students_can_draw")
   group      Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
   host       User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
 

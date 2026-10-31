@@ -382,5 +382,27 @@
     "role": "Role",
     "plan": "Plan",
     "save": "Save"
+  },
+  "live": {
+    "title": "Live lesson",
+    "start": "Start live lesson",
+    "lessonTitle": "Lesson topic",
+    "end": "End lesson",
+    "ended": "The lesson has ended",
+    "studentsDraw": "Students can draw",
+    "studentsDrawOff": "Only the teacher draws",
+    "record": "Record",
+    "stopRecord": "Stop recording",
+    "recording": "Recording",
+    "videoOff": "LiveKit is not configured for video/audio (LIVEKIT_* env). The shared whiteboard still works.",
+    "join": "Join the live lesson",
+    "active": "Live lesson in progress: {title}",
+    "assistant": "AI assistant",
+    "quickExample": "Generate a quick example",
+    "toBoard": "Put on the board",
+    "readOnly": "View only",
+    "synced": "Synced",
+    "connecting": "Connecting…",
+    "joinVideo": "Join video/audio"
   }
 }

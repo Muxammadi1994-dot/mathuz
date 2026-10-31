@@ -25,6 +25,7 @@ export default async function GroupPage({
   if (!group) notFound();
   const t = await getTranslations('teacher');
   const { members, assignments, hardest } = await groupAnalytics(group.id);
+  const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
   const skills = await db.skill.findMany({
     where: {
       topic: { unit: { track: { slug: group.trackSlug ?? 'sat' } } },
@@ -37,9 +38,17 @@ export default async function GroupPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">{group.name}</h1>
-        <Button asChild variant="outline">
-          <Link href={`/live/new?group=${group.id}`}>{t('live')}</Link>
-        </Button>
+        {activeLive ? (
+          <Button asChild variant="danger">
+            <Link href={`/live/${activeLive.id}`}>🔴 {t('live')}</Link>
+          </Button>
+        ) : (
+          <Button asChild variant="outline">
+            <Link href={`/live/new?group=${group.id}`} data-testid="live-new">
+              {t('live')}
+            </Link>
+          </Button>
+        )}
       </div>
       <Card className="space-y-1">
         <CardTitle className="text-base">{t('invite')}</CardTitle>

@@ -7,3 +7,4 @@ export * from './features/content';
 export * from './features/tutor';
 export * from './pricing';
 export * from './features/whiteboard';
+export * from './features/live';

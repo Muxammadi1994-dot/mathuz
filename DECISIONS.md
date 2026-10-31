@@ -186,3 +186,23 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   (AI shart emas — arzon va deterministik).
 - **2026-10-31 — Admin navbati.** `source = generated` savollar holat bo'yicha (auto_verified/draft/approved/rejected);
   "rad etilgan" savollar o'quvchilarga ko'rsatilmaydi. Admin o'z rolini o'zgartira olmaydi.
+
+## 7-bosqich — Jonli darslar
+
+- **2026-10-31 — Video/audio: LiveKit.** `livekit-server-sdk` bilan server tokeni (`/api/live/[id]/token`, 4 soat,
+  o'qituvchiga `roomAdmin`/`roomRecord`), mijozda `@livekit/components-react` `VideoConference`. LIVEKIT_* sozlanmagan
+  bo'lsa, video bloki o'rniga izoh ko'rsatiladi — dars (umumiy doska + AI yordamchi) baribir ishlaydi.
+- **2026-10-31 — Umumiy doska sinxronizatsiyasi LiveKit'dan mustaqil.** Kalitsiz ham ishlashi (SPEC 11) va Vercel
+  serverless'da ham ishonchli bo'lishi uchun: mijoz o'zgargan elementlarni POST qiladi (300 ms debounce), har 1 s da
+  `?rev=` bilan so'raydi. Server element darajasida birlashtiradi (Excalidraw hamkorlik qoidasi: katta `version`
+  yutadi, teng bo'lsa kichik `versionNonce`), Serializable tranzaksiya + qayta urinish. Kechikish ~1 s — dars
+  uchun yetarli; kelajakda LiveKit data channel orqali tezlashtirish mumkin.
+- **2026-10-31 — Chizish huquqi.** Standart holatda faqat o'qituvchi chizadi; o'qituvchi bitta tugma bilan
+  o'quvchilarga ruxsat beradi. Server ham tekshiradi (ruxsatsiz POST → 403).
+- **2026-10-31 — Bitta guruhda bitta faol dars.** Yangi dars boshlanganda oldingi faol dars yopiladi.
+  O'quvchilar faol darsni "Uy vazifalari" sahifasidagi banner orqali ko'radi.
+- **2026-10-31 — Dars yozuvi (ixtiyoriy).** LiveKit Egress `RoomComposite` → MP4; fayl saqlash joyi LiveKit/Egress
+  serveri konfiguratsiyasida belgilanadi. Tugma faqat LiveKit sozlangan bo'lsa ko'rinadi; dars tugaganda yozuv to'xtatiladi.
+- **2026-10-31 — AI yordamchi o'qituvchiga.** "Tezkor misol" — `fast` model (Haiku), tanlangan skill va qiyinlik
+  bo'yicha bitta original misol + yechim; "Doskaga qo'yish" bilan umumiy doskaga matn sifatida tushadi.
+  MOCK rejimda shablon generatoridan olinadi.

@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 7–8-bosqichlar.
+**Qoldi** — 8-bosqich.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -88,3 +88,16 @@
 
 **Ma'lum muammolar**
 - Excalidraw React 19 peer-dependency ogohlantirishi (funksional muammo kuzatilmadi).
+
+## 7-bosqich — Jonli darslar ✅
+
+**Qilindi**
+- Jonli dars xonasi (guruh asosida): LiveKit video/audio (sozlanganda), real vaqtdagi umumiy Excalidraw doska
+  (element darajasida birlashtirish), o'quvchilarga chizish ruxsati, darsni yakunlash.
+- Ixtiyoriy yozib olish (LiveKit Egress).
+- O'qituvchi uchun AI yordamchi: tezkor misol yaratish va doskaga qo'yish.
+- O'quvchilarga faol dars banneri; o'qituvchi guruh sahifasidan dars boshlaydi.
+- Testlar: birlashtirish qoidasi unit testlari (3), to'liq jonli dars e2e oqimi (o'qituvchi + o'quvchi).
+
+**Ma'lum muammolar**
+- LiveKit va Egress kalitlarsiz sinovdan o'tkazilmagan (faqat type-check); doska sinxronizatsiyasi polling (~1 s).
