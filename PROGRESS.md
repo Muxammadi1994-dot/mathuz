@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 3–8-bosqichlar.
+**Qoldi** — 4–8-bosqichlar.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -36,3 +36,17 @@
 
 **Ma'lum muammolar**
 - Ifoda kiritishda MathLive virtual klaviaturasi mobil qurilmalarda qo'lda sinab ko'rilmagan.
+
+## 3-bosqich — AI o'qituvchi ✅
+
+**Qilindi**
+- AI dars: kirish → tushuntirish qadamlari → yechilgan misollar → tekshiruv savollari → xulosa; NDJSON oqimi; DB keshi.
+- "Tushunmadim, boshqacha tushuntir" (3 tagacha variant, har biri keshlanadi).
+- Dars ichida savol berish — token-oqimi, suhbat tarixi `ai_conversations/ai_messages` da.
+- Sokrat yordamchisi mashq ekranida (xato turi + yo'naltiruvchi savol, javob sizib chiqishidan himoya).
+- AI xarajat hisobi: `ai_usage` (tokenlar, kesh, USD), tarifga bog'liq kunlik limit, admin hisobot sahifasi `/admin/usage`.
+- Claude provayderi: `output_config.format` JSON schema, prompt caching, refusal fallback, effort.
+- Testlar: ai (12), web unit (17), e2e (10).
+
+**Ma'lum muammolar**
+- Haqiqiy Claude API bilan integratsiya kalit yo'qligi sababli faqat type-check darajasida tekshirildi.

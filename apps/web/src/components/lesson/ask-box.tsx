@@ -1,0 +1,105 @@
+'use client';
+
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { Send } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/input';
+import { MathText } from '@/components/math/math-text';
+
+export interface AskBoxProps {
+  topicId: string;
+  locale: string;
+  variant: number;
+  /** Optional extra control (e.g. voice input) rendered next to the send button. */
+  extra?: (setQuestion: (q: string) => void) => React.ReactNode;
+  onAnswer?: (text: string) => void;
+}
+
+/** In-lesson question box: streams the tutor's answer token by token. */
+export function AskBox({ topicId, locale, variant, extra, onAnswer }: AskBoxProps) {
+  const t = useTranslations('lesson');
+  const [q, setQ] = useState('');
+  const [log, setLog] = useState<{ role: 'user' | 'assistant'; text: string }[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [limit, setLimit] = useState<number | null>(null);
+
+  const send = async () => {
+    const question = q.trim();
+    if (!question || busy) return;
+    setBusy(true);
+    setQ('');
+    setLog((l) => [...l, { role: 'user', text: question }, { role: 'assistant', text: '' }]);
+    const res = await fetch(`/api/lesson/${topicId}/ask`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ question, locale, variant }),
+    });
+    if (res.status === 429) {
+      setLimit(((await res.json()) as { limit: number }).limit);
+      setLog((l) => l.slice(0, -1));
+      setBusy(false);
+      return;
+    }
+    const reader = res.body?.getReader();
+    const dec = new TextDecoder();
+    let full = '';
+    while (reader) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      full += dec.decode(value, { stream: true });
+      setLog((l) => [...l.slice(0, -1), { role: 'assistant', text: full }]);
+    }
+    onAnswer?.(full);
+    setBusy(false);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-2" aria-live="polite" data-testid="ask-log">
+        {log.map((m, i) => (
+          <div
+            key={i}
+            className={
+              m.role === 'user'
+                ? 'ml-8 rounded-lg bg-accent p-2 text-sm'
+                : 'mr-8 rounded-lg border border-border p-2 text-sm'
+            }
+          >
+            <span className="mb-1 block text-xs text-muted-foreground">
+              {m.role === 'user' ? t('you') : t('tutor')}
+            </span>
+            <MathText text={m.text || '…'} />
+          </div>
+        ))}
+      </div>
+      {limit !== null && <p className="text-sm text-warning">{t('limit', { limit })}</p>}
+      <div className="flex items-end gap-2">
+        <Textarea
+          rows={2}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t('askPlaceholder')}
+          aria-label={t('ask')}
+          data-testid="ask-input"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              void send();
+            }
+          }}
+        />
+        {extra?.(setQ)}
+        <Button
+          onClick={() => void send()}
+          disabled={busy || !q.trim()}
+          size="icon"
+          aria-label={t('send')}
+          data-testid="ask-send"
+        >
+          <Send className="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}

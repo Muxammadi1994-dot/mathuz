@@ -46,3 +46,24 @@ export async function solutionAction(questionId: string) {
   await requireUser();
   return getSolution(questionId, await getLocale());
 }
+
+export async function socraticAction(
+  questionId: string,
+  studentAnswer: string,
+): Promise<{ message: string } | { error: 'limit' }> {
+  const user = await requireUser();
+  const { socraticHelp } = await import('@/lib/services/tutor');
+  const { AiLimitError } = await import('@/lib/ai/usage');
+  try {
+    const r = await socraticHelp({
+      userId: user.id,
+      questionId,
+      studentAnswer: studentAnswer.slice(0, 300),
+      locale: (await getLocale()) as 'uz' | 'ru' | 'en',
+    });
+    return { message: r.message };
+  } catch (e) {
+    if (e instanceof AiLimitError) return { error: 'limit' };
+    throw e;
+  }
+}

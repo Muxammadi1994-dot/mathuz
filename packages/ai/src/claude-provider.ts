@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodToJsonSchema } from 'zod-to-json-schema';
-import type { AiConfig } from './config';
+import type { AiConfig, ModelTier } from './config';
 import type {
   AiMessage,
   AiProvider,
@@ -11,9 +11,16 @@ import type {
   StructuredRequest,
 } from './types';
 
-type ApiMessage = Anthropic.MessageParam;
+type BetaParams = Anthropic.Beta.MessageCreateParamsNonStreaming;
+type BetaMessageParam = Anthropic.Beta.BetaMessageParam;
 
-function toApiMessages(messages: AiMessage[]): ApiMessage[] {
+export class AiRefusalError extends Error {
+  constructor(public category: string | null | undefined) {
+    super(`model declined the request (${category ?? 'unknown'})`);
+  }
+}
+
+function toApiMessages(messages: AiMessage[]): BetaMessageParam[] {
   return messages.map((m) => ({
     role: m.role,
     content:
@@ -30,12 +37,39 @@ function toApiMessages(messages: AiMessage[]): ApiMessage[] {
   }));
 }
 
-/** System prompt is sent as a cacheable block (prompt caching). */
-function cachedSystem(system: string): Anthropic.TextBlockParam[] {
-  return [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }];
+/** System prompt as a cacheable block (prompt caching: stable prefix first). */
+const cachedSystem = (system: string): Anthropic.Beta.BetaTextBlockParam[] => [
+  { type: 'text', text: system, cache_control: { type: 'ephemeral' } },
+];
+
+/** Keywords Zod emits that JSON-schema structured outputs may not accept; Zod re-validates them after parsing. */
+const UNSUPPORTED = new Set([
+  'minLength',
+  'maxLength',
+  'minimum',
+  'maximum',
+  'exclusiveMinimum',
+  'exclusiveMaximum',
+  'minItems',
+  'maxItems',
+  'pattern',
+  'format',
+  'default',
+  '$schema',
+]);
+export function sanitizeSchema(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(sanitizeSchema);
+  if (!node || typeof node !== 'object') return node;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node)) if (!UNSUPPORTED.has(k)) out[k] = sanitizeSchema(v);
+  return out;
 }
 
-function usageFrom(feature: string, model: string, u: Anthropic.Usage | undefined): AiUsage {
+function usageFrom(
+  feature: string,
+  model: string,
+  u: Anthropic.Beta.BetaUsage | undefined,
+): AiUsage {
   return {
     feature,
     model,
@@ -47,6 +81,16 @@ function usageFrom(feature: string, model: string, u: Anthropic.Usage | undefine
   };
 }
 
+/** Effort per tier: chat-like tutoring stays light and fast; offline content generation thinks harder. */
+const EFFORT: Record<ModelTier, 'low' | 'medium' | 'high'> = {
+  fast: 'low',
+  tutor: 'low',
+  content: 'high',
+};
+
+/** Server-side refusal fallback is supported for Opus / Sonnet / Fable on the Claude API (not Haiku). */
+const supportsFallback = (model: string) => /opus|sonnet|fable/.test(model);
+
 export class ClaudeProvider implements AiProvider {
   readonly isMock = false;
   private readonly client: Anthropic;
@@ -55,50 +99,50 @@ export class ClaudeProvider implements AiProvider {
     this.client = new Anthropic({ apiKey: config.apiKey });
   }
 
-  async structured<T>(req: StructuredRequest<T>): Promise<AiResult<T>> {
-    const model = this.config.models[req.tier];
-    const inputSchema = zodToJsonSchema(req.schema, {
-      target: 'jsonSchema7',
-      $refStrategy: 'none',
-    }) as Record<string, unknown>;
-    delete inputSchema.$schema;
-    // Structured output is enforced via a forced tool call; the result is validated with Zod.
-    const res = await this.client.messages.create({
+  private base(tier: ModelTier, system: string, messages: AiMessage[], maxTokens: number) {
+    const model = this.config.models[tier];
+    const fallback = supportsFallback(model);
+    return {
       model,
-      max_tokens: req.maxTokens ?? 4096,
-      system: cachedSystem(req.system),
-      messages: toApiMessages(req.messages),
-      tools: [
-        {
-          name: req.schemaName,
-          description: req.schemaDescription ?? `Return the ${req.schemaName} result.`,
-          input_schema: inputSchema as Anthropic.Tool.InputSchema,
-        },
-      ],
-      tool_choice: { type: 'tool', name: req.schemaName },
-    });
-    const block = res.content.find((b) => b.type === 'tool_use');
-    if (!block || block.type !== 'tool_use') {
-      throw new Error(`AI did not return structured output for ${req.feature}`);
-    }
-    const data = req.schema.parse(block.input);
-    return { data, usage: usageFrom(req.feature, model, res.usage) };
+      params: {
+        model,
+        max_tokens: maxTokens,
+        system: cachedSystem(system),
+        messages: toApiMessages(messages),
+        ...(fallback
+          ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
+          : {}),
+      },
+    };
+  }
+
+  async structured<T>(req: StructuredRequest<T>): Promise<AiResult<T>> {
+    const { model, params } = this.base(req.tier, req.system, req.messages, req.maxTokens ?? 16000);
+    const schema = sanitizeSchema(
+      zodToJsonSchema(req.schema, { target: 'jsonSchema7', $refStrategy: 'none' }),
+    ) as Record<string, unknown>;
+    const res = await this.client.beta.messages.create({
+      ...params,
+      output_config: { effort: EFFORT[req.tier], format: { type: 'json_schema', schema } },
+    } as BetaParams);
+    if (res.stop_reason === 'refusal') throw new AiRefusalError(res.stop_details?.category);
+    const text = res.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
+    const data = req.schema.parse(JSON.parse(text));
+    return { data, usage: usageFrom(req.feature, res.model ?? model, res.usage) };
   }
 
   async *stream(req: StreamRequest): AsyncIterable<StreamEvent> {
-    const model = this.config.models[req.tier];
-    const stream = this.client.messages.stream({
-      model,
-      max_tokens: req.maxTokens ?? 2048,
-      system: cachedSystem(req.system),
-      messages: toApiMessages(req.messages),
-    });
+    const { model, params } = this.base(req.tier, req.system, req.messages, req.maxTokens ?? 4096);
+    const stream = this.client.beta.messages.stream({
+      ...params,
+      output_config: { effort: EFFORT[req.tier] },
+    } as BetaParams);
     for await (const ev of stream) {
-      if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') {
+      if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta')
         yield { type: 'text', text: ev.delta.text };
-      }
     }
     const final = await stream.finalMessage();
-    yield { type: 'done', usage: usageFrom(req.feature, model, final.usage) };
+    if (final.stop_reason === 'refusal') throw new AiRefusalError(final.stop_details?.category);
+    yield { type: 'done', usage: usageFrom(req.feature, final.model ?? model, final.usage) };
   }
 }

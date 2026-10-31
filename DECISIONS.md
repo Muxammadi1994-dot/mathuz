@@ -83,3 +83,32 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   ko'chiriladi. MathLive ASCII-math chiqaradi; matnli kiritish rejimi ham bor (zaxira va klaviatura uchun qulay).
 - **2026-10-31 — Boshqa treklar.** primary, high, uz-entrance, gre, gmat — faqat sarlavhalar daraxti
   (bir topic = bir skill). middle trekida 6-sinf "Kasrlar va nisbatlar" to'liq unit (3 skill × 15 savol + nazariya + misollar).
+
+## 3-bosqich — AI o'qituvchi
+
+- **2026-10-31 — Tuzilmali chiqish usuli o'zgartirildi.** Joriy modellarda (Claude Opus 5.5, Sonnet 5.5) majburiy
+  `tool_choice: {type: "tool"}` 400 qaytaradi. Shuning uchun `ClaudeProvider` `output_config.format`
+  (`type: "json_schema"`) dan foydalanadi; sxema Zod'dan yasaladi, qo'llab-quvvatlanmaydigan kalit so'zlar
+  (`minLength`, `minItems`, ...) olib tashlanadi va javob baribir Zod bilan to'liq tekshiriladi.
+- **2026-10-31 — Refusal fallback.** Opus/Sonnet chaqiruvlari beta endpoint orqali `fallbacks: "default"`
+  (`server-side-fallback-2026-07-01`) bilan yuboriladi. `stop_reason: "refusal"` bo'lsa `AiRefusalError` tashlanadi
+  va foydalanuvchiga xavfsiz zaxira javob (mock matn / maslahat) ko'rsatiladi. Haiku uchun fallback yo'q.
+- **2026-10-31 — Effort.** Thinking yangi modellarda doimo yoqilgan; chuqurlik `output_config.effort` bilan
+  boshqariladi: `tutor` va `fast` — `low` (tez, arzon, chatga mos), `content` — `high`.
+- **2026-10-31 — Narxlar.** `@mathuz/ai/pricing` — Anthropic'ning birinchi tomon narxlari (USD / 1M token):
+  Opus 5.5 4/20 (cache read 0.20), Sonnet 5.5 2/10 (0.20), Haiku 5.5 0.10/0.50. Cache write = 1.25 × input
+  (taxmin). `AI_PRICING_JSON` env orqali qayta belgilash mumkin. Mock so'rovlar narxi 0.
+- **2026-10-31 — Dars oqimi.** Dars bitta tuzilmali JSON sifatida yaratiladi (validatsiya va keshlash uchun) va
+  brauzerga NDJSON oqimi bilan bo'limma-bo'lim uzatiladi (`/api/lesson/[topicId]`). Dars ichidagi savollarga
+  javoblar haqiqiy token-oqimi (`messages.stream`) bilan chiqadi (`/api/lesson/[topicId]/ask`).
+  Sabab: JSON'ni qisman oqimda parse qilish mo'rt; dars bir marta yaratilib, keyin hammaga keshdan beriladi.
+- **2026-10-31 — Kesh kaliti.** `lessons (topic_id, locale, level, variant)`. "Boshqacha tushuntir" — `variant` 1..3,
+  har biri alohida keshlanadi. Mock rejimda yaratilgan darslar `level` ga `~mock` qo'shimchasi bilan saqlanadi —
+  haqiqiy kalit qo'shilganda ular ishlatilmaydi.
+- **2026-10-31 — Kunlik limitlar.** Har bir AI chaqiruv `ai_usage` ga yoziladi. Limit = shu kungi (UTC) yozuvlar
+  soni; keshdan berilgan darslar hisoblanmaydi. free 30, plus 200, pro/center 1000, admin cheksiz.
+- **2026-10-31 — Sokrat yordamchisi.** `fast` model (Haiku); javobda to'g'ri javob chiqib qolsa, server
+  `guardNoAnswer` bilan uni navbatdagi maslahat bilan almashtiradi (prompt'ga qo'shimcha himoya).
+  Maslahat tugmasi o'quvchi bosganda ishlaydi (avtomatik emas) — xarajat va chalg'itishni kamaytirish uchun.
+- **2026-10-31 — Xavfsizlik prompti.** Barcha o'quvchiga qaratilgan chaqiruvlar umumiy `tutorSystemPrompt` dan
+  foydalanadi: faqat matematika/o'qish, shaxsiy ma'lumot so'ralmaydi, yoshga mos ohang, o'quvchi tilida.

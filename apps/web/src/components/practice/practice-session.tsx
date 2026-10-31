@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { MathText } from '@/components/math/math-text';
 import { QuestionView } from './question-view';
+import { SocraticTutor } from './socratic-tutor';
 import {
   hintAction,
   nextQuestionAction,
@@ -27,12 +28,13 @@ export function PracticeSession({
   skillId,
   initial,
   initialMastery,
-  TutorSlot,
+  tutor = true,
 }: {
   skillId: string;
   initial: PublicQuestion | null;
   initialMastery: number;
-  TutorSlot?: React.ComponentType<TutorSlotProps>;
+  /** Show the Socratic AI tutor after wrong answers. */
+  tutor?: boolean;
 }) {
   const t = useTranslations('practice');
   const [q, setQ] = useState<PublicQuestion | null>(initial);
@@ -137,8 +139,8 @@ export function PracticeSession({
           </ul>
         )}
 
-        {TutorSlot && result && !result.correct && !result.invalid && !solution && (
-          <TutorSlot question={q} lastResponse={lastWrong} attemptNo={result.attemptNo} />
+        {tutor && result && !result.correct && !result.invalid && !solution && (
+          <SocraticTutor question={q} lastResponse={lastWrong} attemptNo={result.attemptNo} />
         )}
 
         {solution && (
