@@ -1,5 +1,6 @@
 import { PrismaClient, type Role } from '@prisma/client';
 import { hashPassword } from '../src/lib/auth/password';
+import { seedContent } from './seed-content';
 
 const db = new PrismaClient();
 
@@ -45,6 +46,10 @@ async function seedUsers() {
 }
 
 async function main() {
+  const c = await seedContent(db);
+  console.log(
+    `Content: ${c.tracks} tracks, ${c.questions} questions, ${c.aiQuestions} AI questions`,
+  );
   await seedUsers();
   console.log('Seed complete');
 }

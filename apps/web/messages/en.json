@@ -107,5 +107,51 @@
     "learn": "Lesson",
     "practice": "Practice",
     "weakest": "Weakest skills"
+  },
+  "map": {
+    "title": "Topic map",
+    "chooseTrack": "Track",
+    "skills": "{count} skills",
+    "questions": "{count} questions",
+    "comingSoon": "Content coming soon",
+    "levels": {
+      "new": "New",
+      "learning": "Learning",
+      "practiced": "Practiced",
+      "mastered": "Mastered"
+    }
+  },
+  "skill": {
+    "theory": "Theory",
+    "examples": "Worked examples",
+    "example": "Example {n}",
+    "answer": "Answer",
+    "practice": "Practice",
+    "lesson": "AI lesson",
+    "showSolution": "Show solution"
+  },
+  "practice": {
+    "title": "Practice",
+    "question": "Question",
+    "difficulty": "Difficulty: {level}",
+    "yourAnswer": "Your answer",
+    "check": "Check",
+    "hint": "Hint ({n}/3)",
+    "noMoreHints": "No more hints",
+    "correct": "Correct! +{xp} XP",
+    "incorrect": "Not quite yet. Try again.",
+    "invalid": "I couldn't read that answer. Enter a number, a fraction (3/4) or an expression.",
+    "attempt": "Attempt {n}",
+    "solution": "Solution",
+    "correctAnswer": "Correct answer: {answer}",
+    "next": "Next question",
+    "showSolution": "Show solution",
+    "mastery": "Mastery",
+    "empty": "There are no questions for this skill yet.",
+    "back": "Back to topics",
+    "chooseOption": "Choose an option",
+    "numberPlaceholder": "e.g. 12, -3.5 or 3/4",
+    "askTutor": "Ask the AI tutor",
+    "tutorThinking": "Thinking…"
   }
 }

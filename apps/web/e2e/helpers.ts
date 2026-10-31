@@ -7,4 +7,5 @@ export async function login(page: Page, email: string, locale = 'uz') {
   await page.locator('#login').fill(email);
   await page.locator('#password').fill(DEMO_PASSWORD);
   await page.locator('form button[type=submit]').click();
+  await page.waitForURL((url) => !url.pathname.endsWith('/login'));
 }

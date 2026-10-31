@@ -46,7 +46,7 @@ export const questionSchema = z.object({
   difficulty: z.number().int().min(1).max(5),
   type: z.enum(QUESTION_TYPES),
   stem: localized,
-  choices: z.array(z.object({ id: z.string(), text: z.string() })).optional(),
+  choices: z.array(z.object({ id: z.string(), text: z.union([z.string(), localized]) })).optional(),
   answer: z.string(),
   answerCheck,
   solutionSteps: z.object({
@@ -65,6 +65,7 @@ export const workedExampleSchema = z.object({
   problem: localized,
   steps: z.object({ uz: z.array(z.string()), ru: z.array(z.string()), en: z.array(z.string()) }),
   answer: z.string(),
+  answerLocalized: localized.optional(),
 });
 export type WorkedExample = z.infer<typeof workedExampleSchema>;
 

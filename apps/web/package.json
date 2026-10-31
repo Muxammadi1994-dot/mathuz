@@ -14,7 +14,7 @@
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "db:rls": "psql \"$DIRECT_URL\" -f prisma/rls.sql",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate && node scripts/copy-assets.mjs"
   },
   "dependencies": {
     "@mathuz/ai": "workspace:*",
@@ -28,6 +28,7 @@
     "jose": "^6.1.0",
     "katex": "^0.16.25",
     "lucide-react": "^0.548.0",
+    "mathlive": "^0.107.1",
     "next": "15.5.6",
     "next-intl": "^4.4.0",
     "react": "19.1.1",

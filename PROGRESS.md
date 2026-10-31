@@ -15,7 +15,24 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 2–8-bosqichlar.
+**Qoldi** — 3–8-bosqichlar.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
+
+## 2-bosqich — Kontent va mashq ✅
+
+**Qilindi**
+- O'quv dasturi daraxti: 7 trek (Track → Unit → Topic → Skill), SAT Math to'liq (4 domen, 19 skill), 6-sinf to'liq unit.
+- 330 ta original savol (22 skill × 15, 3 qiyinlik), har birida uch tilda shart, yechim qadamlari va 3 ta maslahat;
+  har skill uchun uch tilda nazariya va 3 ta yechilgan misol.
+- `services/verifier` (FastAPI + SymPy): `/check`, `/verify`, `/health`; pytest — 285 test, shu jumladan har bir
+  savol javobini SymPy bilan mustaqil qayta hisoblash; Dockerfile.
+- Kontent yaratish skripti `packages/content/scripts/generate.ts` (Claude → verifier → `auto_verified` → admin navbati).
+- Veb: mavzular xaritasi (mahorat darajasi bilan), skill sahifasi (nazariya + misollar, KaTeX),
+  mashq ekrani (MC / son / ifoda — MathLive), deterministik tekshiruv (SymPy yoki TS zaxira), maslahatlar,
+  yechim, XP, streak, BKT mahorat, adaptiv savol tanlash.
+- Testlar: content (15), web unit (16), verifier (285), e2e (7).
+
+**Ma'lum muammolar**
+- Ifoda kiritishda MathLive virtual klaviaturasi mobil qurilmalarda qo'lda sinab ko'rilmagan.

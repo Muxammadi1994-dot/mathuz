@@ -107,5 +107,51 @@
     "learn": "Урок",
     "practice": "Практика",
     "weakest": "Самые слабые навыки"
+  },
+  "map": {
+    "title": "Карта тем",
+    "chooseTrack": "Направление",
+    "skills": "Навыков: {count}",
+    "questions": "Вопросов: {count}",
+    "comingSoon": "Контент скоро появится",
+    "levels": {
+      "new": "Новый",
+      "learning": "Изучается",
+      "practiced": "Отработан",
+      "mastered": "Освоен"
+    }
+  },
+  "skill": {
+    "theory": "Теория",
+    "examples": "Разобранные примеры",
+    "example": "Пример {n}",
+    "answer": "Ответ",
+    "practice": "Практика",
+    "lesson": "AI-урок",
+    "showSolution": "Показать решение"
+  },
+  "practice": {
+    "title": "Практика",
+    "question": "Вопрос",
+    "difficulty": "Сложность: {level}",
+    "yourAnswer": "Ваш ответ",
+    "check": "Проверить",
+    "hint": "Подсказка ({n}/3)",
+    "noMoreHints": "Подсказки закончились",
+    "correct": "Верно! +{xp} XP",
+    "incorrect": "Пока неверно. Попробуйте ещё раз.",
+    "invalid": "Не удалось распознать ответ. Введите число, дробь (3/4) или выражение.",
+    "attempt": "Попытка {n}",
+    "solution": "Решение",
+    "correctAnswer": "Правильный ответ: {answer}",
+    "next": "Следующий вопрос",
+    "showSolution": "Показать решение",
+    "mastery": "Мастерство",
+    "empty": "Для этого навыка пока нет вопросов.",
+    "back": "Назад к темам",
+    "chooseOption": "Выберите вариант",
+    "numberPlaceholder": "Например: 12, -3.5 или 3/4",
+    "askTutor": "Помощь AI-учителя",
+    "tutorThinking": "Думаю…"
   }
 }

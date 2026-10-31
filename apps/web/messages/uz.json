@@ -107,5 +107,51 @@
     "learn": "Dars",
     "practice": "Mashq",
     "weakest": "Eng zaif ko'nikmalar"
+  },
+  "map": {
+    "title": "Mavzular xaritasi",
+    "chooseTrack": "Yo'nalish",
+    "skills": "{count} ta ko'nikma",
+    "questions": "{count} ta savol",
+    "comingSoon": "Kontent tez orada",
+    "levels": {
+      "new": "Yangi",
+      "learning": "O'rganilmoqda",
+      "practiced": "Mashq qilingan",
+      "mastered": "O'zlashtirilgan"
+    }
+  },
+  "skill": {
+    "theory": "Nazariya",
+    "examples": "Yechilgan misollar",
+    "example": "{n}-misol",
+    "answer": "Javob",
+    "practice": "Mashq qilish",
+    "lesson": "AI dars",
+    "showSolution": "Yechimni ko'rsatish"
+  },
+  "practice": {
+    "title": "Mashq",
+    "question": "Savol",
+    "difficulty": "Qiyinlik: {level}",
+    "yourAnswer": "Javobingiz",
+    "check": "Tekshirish",
+    "hint": "Maslahat ({n}/3)",
+    "noMoreHints": "Maslahatlar tugadi",
+    "correct": "To'g'ri! +{xp} XP",
+    "incorrect": "Hali to'g'ri emas. Yana urinib ko'ring.",
+    "invalid": "Javobni tushunmadim. Son, kasr (3/4) yoki ifoda kiriting.",
+    "attempt": "{n}-urinish",
+    "solution": "Yechim",
+    "correctAnswer": "To'g'ri javob: {answer}",
+    "next": "Keyingi savol",
+    "showSolution": "Yechimni ko'rsatish",
+    "mastery": "Mahorat",
+    "empty": "Bu ko'nikma uchun hali savollar yo'q.",
+    "back": "Mavzularga qaytish",
+    "chooseOption": "Variantni tanlang",
+    "numberPlaceholder": "Masalan: 12, -3.5 yoki 3/4",
+    "askTutor": "AI o'qituvchidan yordam",
+    "tutorThinking": "O'ylayapman…"
   }
 }

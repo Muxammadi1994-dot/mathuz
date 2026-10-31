@@ -1,0 +1,161 @@
+import type { Localized, Question, Track, WorkedExample } from '../schema';
+import { Rng } from './rng';
+import { LEVEL_DIFFICULTY, type Draft, type Level, type SkillDef, type UnitDef } from './types';
+
+export const LEVELS: Level[] = ['easy', 'medium', 'hard'];
+export const QUESTIONS_PER_LEVEL = 5;
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+export interface GeneratedQuestion extends Question {
+  /** Independent SymPy expression used by the verifier to re-compute the answer (not stored in DB). */
+  verify?: string;
+  /** For multiple choice: the correct option as a plain value the verify expression must equal. */
+  verifyTarget?: string;
+}
+
+/** Options are either language-neutral strings (usually LaTeX) or JSON-encoded {uz,ru,en}. */
+export function parseOption(o: string): string | Localized {
+  if (!o.startsWith('{')) return o;
+  const v = JSON.parse(o) as Localized;
+  return v;
+}
+
+function draftToQuestion(
+  d: Draft & { verify?: string; verifyTarget?: string },
+  skillId: string,
+  level: Level,
+  idx: number,
+  rng: Rng,
+): GeneratedQuestion {
+  let choices: Question['choices'];
+  let answer = d.answer;
+  let check = d.check;
+  if (d.type === 'multiple_choice' && d.options) {
+    const order = rng.shuffle(d.options.map((_, i) => i));
+    choices = order.map((oi, pos) => ({
+      id: LETTERS[pos] as string,
+      text: parseOption(d.options![oi] as string),
+    }));
+    const correctPos = order.indexOf(0);
+    answer = LETTERS[correctPos] as string;
+    check = { kind: 'choice', value: answer };
+  }
+  return {
+    id: `${skillId}-${level[0]}${idx + 1}`,
+    skillId,
+    difficulty: LEVEL_DIFFICULTY[level],
+    type: d.type,
+    stem: d.stem,
+    choices,
+    answer,
+    answerCheck: check,
+    solutionSteps: d.steps,
+    hints: d.hints,
+    tags: [level, ...(d.tags ?? [])],
+    source: 'generated',
+    reviewStatus: 'auto_verified',
+    ...(d.verify ? { verify: d.verify } : {}),
+    ...(d.verifyTarget ? { verifyTarget: d.verifyTarget } : {}),
+  };
+}
+
+/** Generates the 15 practice questions (5 per level) for a skill, deterministically. */
+export function generateSkillQuestions(skill: SkillDef): GeneratedQuestion[] {
+  const out: GeneratedQuestion[] = [];
+  const seen = new Set<string>();
+  for (const level of LEVELS) {
+    let attempt = 0;
+    let made = 0;
+    while (made < QUESTIONS_PER_LEVEL) {
+      if (attempt > 200)
+        throw new Error(`could not generate unique ${level} questions for ${skill.id}`);
+      const rng = new Rng(`${skill.id}:${level}:${attempt++}`);
+      const draft = skill.templates[level](rng, level);
+      if (seen.has(draft.stem.en)) continue;
+      seen.add(draft.stem.en);
+      out.push(draftToQuestion(draft, skill.id, level, made, rng));
+      made++;
+    }
+  }
+  return out;
+}
+
+/** Three worked examples (one per level) that do not repeat practice stems. */
+export function generateWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[] {
+  return LEVELS.map((level) => {
+    for (let i = 0; i < 100; i++) {
+      const d = skill.templates[level](new Rng(`${skill.id}:example:${level}:${i}`), level);
+      if (avoid.has(d.stem.en)) continue;
+      let answer = d.answer;
+      let problem = d.stem;
+      if (d.type === 'multiple_choice' && d.options) {
+        const correct = parseOption(d.options[0] as string);
+        answer = typeof correct === 'string' ? correct : correct.en;
+        // Worked examples show the answer choices inline in the problem text.
+        const opts = d.options.map((o, i) => ({
+          letter: LETTERS[i] as string,
+          text: parseOption(o),
+        }));
+        const list = (l: keyof Localized) =>
+          opts
+            .map((o) => `(${o.letter}) ${typeof o.text === 'string' ? o.text : o.text[l]}`)
+            .join('  ');
+        problem = {
+          uz: `${d.stem.uz} ${list('uz')}`,
+          ru: `${d.stem.ru} ${list('ru')}`,
+          en: `${d.stem.en} ${list('en')}`,
+        };
+        if (typeof correct !== 'string') {
+          return { problem, steps: d.steps, answer: `(A) ${correct.en}`, answerLocalized: correct };
+        }
+        answer = `(A) ${answer}`;
+      }
+      return { problem, steps: d.steps, answer };
+    }
+    throw new Error(`no unique example for ${skill.id}`);
+  });
+}
+
+export interface BuiltContent {
+  units: UnitDef[];
+  questions: GeneratedQuestion[];
+  examples: Record<string, WorkedExample[]>;
+}
+
+export function buildUnits(units: UnitDef[]): BuiltContent {
+  const questions: GeneratedQuestion[] = [];
+  const examples: Record<string, WorkedExample[]> = {};
+  for (const u of units)
+    for (const t of u.topics)
+      for (const s of t.skills) {
+        const qs = generateSkillQuestions(s);
+        questions.push(...qs);
+        examples[s.id] = generateWorkedExamples(s, new Set(qs.map((q) => q.stem.en)));
+      }
+  return { units, questions, examples };
+}
+
+/** Converts unit definitions into the serialisable Track tree (without templates). */
+export function toTrackTree(
+  base: Omit<Track, 'units'>,
+  units: UnitDef[],
+  examples: Record<string, WorkedExample[]> = {},
+): Track {
+  return {
+    ...base,
+    units: units.map((u) => ({
+      id: u.id,
+      title: u.title,
+      topics: u.topics.map((t) => ({
+        id: t.id,
+        title: t.title,
+        skills: t.skills.map((s) => ({
+          id: s.id,
+          title: s.title,
+          theory: s.theory,
+          examples: examples[s.id] ?? [],
+        })),
+      })),
+    })),
+  };
+}

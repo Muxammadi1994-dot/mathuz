@@ -1,0 +1,209 @@
+import 'server-only';
+import type { Question } from '@prisma/client';
+import type { AnswerCheck } from '@mathuz/content';
+import { db } from '../db';
+import { bktUpdate, DEFAULT_BKT, MC_BKT, targetDifficulty } from '../mastery';
+import { nextStreak, xpForAnswer } from '../gamification';
+import { verifyAnswer } from '../verifier';
+import { loc, locList, todayUtc } from '../utils';
+
+export const PUBLISHED = ['auto_verified', 'approved'] as const;
+const ATTEMPT_WINDOW_MS = 6 * 60 * 60 * 1000;
+export const MAX_ATTEMPTS_BEFORE_SOLUTION = 3;
+
+/** Question as sent to the browser — never includes the answer, hints or solution. */
+export interface PublicQuestion {
+  id: string;
+  skillId: string;
+  type: Question['type'];
+  difficulty: number;
+  stem: string;
+  choices?: { id: string; text: string }[];
+}
+
+export function toPublic(q: Question, locale: string): PublicQuestion {
+  const choices = (q.choices as { id: string; text: unknown }[] | null) ?? undefined;
+  return {
+    id: q.id,
+    skillId: q.skillId,
+    type: q.type,
+    difficulty: q.difficulty,
+    stem: loc(q.stem, locale),
+    choices: choices?.map((c) => ({ id: c.id, text: loc(c.text, locale) })),
+  };
+}
+
+/** Adaptive pick: target difficulty from mastery, prefer unseen, then previously wrong questions. */
+export async function pickNextQuestion(
+  userId: string,
+  skillId: string,
+  excludeId?: string,
+): Promise<Question | null> {
+  const mastery = await db.skillMastery.findUnique({
+    where: { userId_skillId: { userId, skillId } },
+  });
+  const target = targetDifficulty(mastery?.pKnown ?? DEFAULT_BKT.pInit);
+  const questions = await db.question.findMany({
+    where: { skillId, reviewStatus: { in: [...PUBLISHED] } },
+  });
+  if (questions.length === 0) return null;
+  const attempts = await db.attempt.findMany({
+    where: { userId, question: { skillId } },
+    select: { questionId: true, correct: true, createdAt: true },
+    orderBy: { createdAt: 'desc' },
+  });
+  const lastByQ = new Map<string, { correct: boolean; at: number }>();
+  for (const a of attempts)
+    if (!lastByQ.has(a.questionId))
+      lastByQ.set(a.questionId, { correct: a.correct, at: a.createdAt.getTime() });
+
+  const score = (q: Question) => {
+    const seen = lastByQ.get(q.id);
+    let s = Math.abs(q.difficulty - target) * 10;
+    if (seen?.correct)
+      s += 50; // already solved
+    else if (seen) s += 5; // retry wrong ones, but after unseen
+    if (q.id === excludeId) s += 1000;
+    return s + Math.random();
+  };
+  return [...questions].sort((a, b) => score(a) - score(b))[0] ?? null;
+}
+
+export async function attemptsSoFar(userId: string, questionId: string) {
+  return db.attempt.count({
+    where: { userId, questionId, createdAt: { gte: new Date(Date.now() - ATTEMPT_WINDOW_MS) } },
+  });
+}
+
+export interface SubmitResult {
+  correct: boolean;
+  invalid: boolean;
+  attemptNo: number;
+  xp: number;
+  pKnown: number;
+  /** Revealed when correct, or after MAX_ATTEMPTS_BEFORE_SOLUTION wrong attempts. */
+  solution?: string[];
+  correctAnswer?: string;
+}
+
+export async function submitAnswer(opts: {
+  userId: string;
+  questionId: string;
+  response: string;
+  hintsUsed: number;
+  locale: string;
+  context?: string;
+  contextId?: string;
+  durationMs?: number;
+}): Promise<SubmitResult> {
+  const q = await db.question.findUniqueOrThrow({ where: { id: opts.questionId } });
+  const check = q.answerCheck as unknown as AnswerCheck;
+  const result = await verifyAnswer(check, opts.response);
+  const prior = await attemptsSoFar(opts.userId, q.id);
+  const attemptNo = prior + 1;
+
+  if (result.invalid) {
+    return { correct: false, invalid: true, attemptNo: prior, xp: 0, pKnown: 0 };
+  }
+
+  await db.attempt.create({
+    data: {
+      userId: opts.userId,
+      questionId: q.id,
+      response: opts.response.slice(0, 300),
+      correct: result.correct,
+      hintsUsed: opts.hintsUsed,
+      attemptNo,
+      context: opts.context ?? 'practice',
+      contextId: opts.contextId,
+      durationMs: opts.durationMs,
+    },
+  });
+
+  const pKnown = await updateMastery(opts.userId, q.skillId, {
+    correct: result.correct && opts.hintsUsed === 0,
+    firstAttempt: attemptNo === 1,
+    mc: q.type === 'multiple_choice',
+  });
+  const xp = xpForAnswer({
+    correct: result.correct,
+    attemptNo,
+    difficulty: q.difficulty,
+    hintsUsed: opts.hintsUsed,
+  });
+  await touchActivity(opts.userId, xp);
+
+  const reveal = result.correct || attemptNo >= MAX_ATTEMPTS_BEFORE_SOLUTION;
+  return {
+    correct: result.correct,
+    invalid: false,
+    attemptNo,
+    xp,
+    pKnown,
+    ...(reveal
+      ? {
+          solution: locList(q.solutionSteps, opts.locale),
+          correctAnswer: displayAnswer(q, opts.locale),
+        }
+      : {}),
+  };
+}
+
+export function displayAnswer(q: Question, locale: string): string {
+  if (q.type === 'multiple_choice') {
+    const c = (q.choices as { id: string; text: unknown }[] | null)?.find((x) => x.id === q.answer);
+    return c ? `${c.id}) ${loc(c.text, locale)}` : q.answer;
+  }
+  return q.type === 'expression' ? `$${q.answer}$` : q.answer;
+}
+
+/** BKT update applied on the first attempt of a question only (later attempts are learning, not evidence). */
+export async function updateMastery(
+  userId: string,
+  skillId: string,
+  o: { correct: boolean; firstAttempt: boolean; mc: boolean },
+) {
+  const cur = await db.skillMastery.findUnique({ where: { userId_skillId: { userId, skillId } } });
+  const prev = cur?.pKnown ?? DEFAULT_BKT.pInit;
+  const pKnown = o.firstAttempt ? bktUpdate(prev, o.correct, o.mc ? MC_BKT : DEFAULT_BKT) : prev;
+  await db.skillMastery.upsert({
+    where: { userId_skillId: { userId, skillId } },
+    create: { userId, skillId, pKnown, attempts: 1, correct: o.correct ? 1 : 0 },
+    update: {
+      pKnown,
+      attempts: { increment: o.firstAttempt ? 1 : 0 },
+      correct: { increment: o.firstAttempt && o.correct ? 1 : 0 },
+    },
+  });
+  return pKnown;
+}
+
+export async function touchActivity(userId: string, xp: number) {
+  const p = await db.profile.findUnique({ where: { userId } });
+  if (!p) return;
+  const today = todayUtc();
+  await db.profile.update({
+    where: { userId },
+    data: {
+      xp: { increment: xp },
+      streak: nextStreak(p.streak, p.lastActiveOn, today),
+      lastActiveOn: today,
+    },
+  });
+}
+
+export async function getHint(
+  questionId: string,
+  index: number,
+  locale: string,
+): Promise<string | null> {
+  const q = await db.question.findUnique({ where: { id: questionId }, select: { hints: true } });
+  const hints = (q?.hints as unknown[] | null) ?? [];
+  const h = hints[index];
+  return h ? loc(h, locale) : null;
+}
+
+export async function getSolution(questionId: string, locale: string) {
+  const q = await db.question.findUniqueOrThrow({ where: { id: questionId } });
+  return { steps: locList(q.solutionSteps, locale), answer: displayAnswer(q, locale) };
+}

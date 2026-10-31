@@ -1,0 +1,41 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { Link } from '@/i18n/navigation';
+import { requireUser } from '@/lib/auth/guard';
+import { getSkill } from '@/lib/services/curriculum';
+import { pickNextQuestion, toPublic } from '@/lib/services/practice';
+import { db } from '@/lib/db';
+import { loc } from '@/lib/utils';
+import { PracticeSession } from '@/components/practice/practice-session';
+
+export default async function PracticePage({
+  params,
+}: {
+  params: Promise<{ locale: string; skillId: string }>;
+}) {
+  const { locale, skillId } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser();
+  const skill = await getSkill(skillId);
+  if (!skill) notFound();
+  const t = await getTranslations('practice');
+  const q = await pickNextQuestion(user.id, skillId);
+  const m = await db.skillMastery.findUnique({
+    where: { userId_skillId: { userId: user.id, skillId } },
+  });
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      <Link href="/map" className="text-sm text-primary hover:underline">
+        ← {t('back')}
+      </Link>
+      <h1 className="text-xl font-bold">
+        {t('title')}: {loc(skill.title, locale)}
+      </h1>
+      <PracticeSession
+        skillId={skillId}
+        initial={q ? toPublic(q, locale) : null}
+        initialMastery={m?.pKnown ?? 0}
+      />
+    </div>
+  );
+}

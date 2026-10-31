@@ -5,5 +5,5 @@ coverage
 playwright-report
 test-results
 *.md
-packages/content/data/generated
+packages/content/data
 services/verifier/.venv
