@@ -156,3 +156,33 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — Vaqt nazorati.** Modul muddati server tomonda (`moduleStartedAt + 35 min + 30 s`) tekshiriladi;
   mijozda taymer tugaganda modul avtomatik topshiriladi. Javoblar har o'zgarishda/o'tishda saqlanadi.
 - **2026-10-31 — Mock test limiti.** Tarif bo'yicha oyiga: free 1, plus 4, pro/center 20 (admin cheksiz).
+
+## 6-bosqich — Doska + AI va o'qituvchi paneli
+
+- **2026-10-31 — Next.js xavfsizlik yangilanishi.** `next@15.5.6` uchun CVE-2025-66478 ogohlantirishi chiqdi —
+  15.5 tarmog'idagi eng so'nggi patch `15.5.28` ga yangilandi.
+- **2026-10-31 — Excalidraw 0.18 + React 19.** Paketning peer-dependency'lari React ≤18 ni ko'rsatadi, lekin amalda
+  React 19 bilan ishlaydi (e2e testlar bilan tekshirildi). Faqat brauzerda yuklanadi (`next/dynamic`, `ssr:false`).
+- **2026-10-31 — Doska tuzilmasi.** Bir doska — bir nechta sahifa: `whiteboards.scene = { pages: [{id, elements}], files }`.
+  Saqlash avtomatik (1.2 s debounce), faqat elementlar haqiqatda o'zgarganda (Excalidraw `onChange` kursor
+  harakatida ham chaqiriladi). Maksimal hajm 4 MB.
+- **2026-10-31 — Koordinata to'ri va o'lchagich.** Excalidraw grid rejimi (20 px katak). "Chiziq o'lchagich" —
+  tanlangan chiziq/strelka uzunligi katak birliklarida ko'rsatiladi (alohida asbob emas, minimal yondashuv).
+- **2026-10-31 — Formula qo'shish.** MathLive'da LaTeX kiritiladi → server MathJax bilan **sof SVG** (shriftlarsiz,
+  path'lar) yasaydi (`/api/formula`) → doskaga rasm sifatida qo'yiladi. KaTeX HTML/foreignObject canvas'da ishonchsiz.
+- **2026-10-31 — Eksport.** PNG — joriy sahifa; PDF — barcha sahifalar (`jspdf`, har sahifa alohida PDF varag'i).
+- **2026-10-31 — "AI'ga ko'rsat".** Joriy sahifa PNG (≤1600 px) → Claude vision (`tutor` tier) → qator-baqator
+  o'qish, birinchi xato qatori va Sokratcha izoh. Izoh doskaga qizil matn sifatida ishning o'ng tomoniga qo'yiladi
+  va panelda ko'rsatiladi. Mashq savolidan "Doskada yechish" — savol matni doskaga kontekst sifatida biriktiriladi.
+- **2026-10-31 — Guruhlar va taklif.** 6 belgili kod (chalkash belgilarsiz alfavit), havola `/{locale}/join/{code}`.
+  O'qituvchi o'z guruhlarini, `center_admin` o'z markazidagi barcha guruhlarni ko'radi.
+- **2026-10-31 — "AI yaratadi" uy vazifasi.** Haqiqiy rejimda Claude savol yaratadi va har biri verifier `/verify`
+  bilan tekshiriladi (mos kelmagani tashlanadi); MOCK rejimda shablon generatoridan yangi savollar olinadi.
+  Yangi savollar `auto_verified` holatida admin navbatiga ham tushadi.
+- **2026-10-31 — Analitika.** Eng qiyin skill'lar — guruh o'quvchilarining so'nggi 60 kundagi barcha urinishlari
+  bo'yicha (kamida 3 urinish) eng past to'g'rilik.
+- **2026-10-31 — Bola hisoblari.** Ota-ona (yoki o'qituvchi) email'siz bola hisobi yaratadi: login + parol, `parent_children`
+  orqali bog'lanadi. Haftalik hisobot uz/ru/en tillarida (interfeys tilidan mustaqil tanlanadi), shablon matn
+  (AI shart emas — arzon va deterministik).
+- **2026-10-31 — Admin navbati.** `source = generated` savollar holat bo'yicha (auto_verified/draft/approved/rejected);
+  "rad etilgan" savollar o'quvchilarga ko'rsatilmaydi. Admin o'z rolini o'zgartira olmaydi.

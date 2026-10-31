@@ -1,10 +1,48 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { TRACK_SLUGS } from '@mathuz/content';
+import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
+import { listChildren, weeklyReport } from '@/lib/services/family';
+import { Card, CardTitle } from '@/components/ui/card';
+import { AddChildForm } from '@/components/parent/add-child-form';
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ParentHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser(['parent']);
-  const t = await getTranslations('dashboard');
-  return <h1 className="text-2xl font-bold">{t('hello', { name: user.displayName })}</h1>;
+  const t = await getTranslations();
+  const children = await listChildren(user.id);
+  const reports = await Promise.all(children.map((c) => weeklyReport(c.id)));
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">{t('parent.title')}</h1>
+      {children.length === 0 && <p className="text-muted-foreground">{t('parent.none')}</p>}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {children.map((c, i) => {
+          const r = reports[i]!;
+          return (
+            <Card key={c.id} className="space-y-2" data-testid="child-card">
+              <p className="font-semibold">{c.profile?.displayName}</p>
+              <p className="text-sm text-muted-foreground">
+                {c.username ?? c.email} · {t('common.streak', { count: r.streak })} ·{' '}
+                {t('common.xp', { count: r.xp })}
+              </p>
+              <p className="text-sm">
+                {t('parent.questions')}: {r.questions} · {t('parent.accuracy')}:{' '}
+                {Math.round(r.accuracy * 100)}%
+              </p>
+              <Link href={`/parent/child/${c.id}`} className="text-sm text-primary hover:underline">
+                {t('parent.report')} →
+              </Link>
+            </Card>
+          );
+        })}
+      </div>
+      <Card className="space-y-3">
+        <CardTitle className="text-base">{t('parent.addChild')}</CardTitle>
+        <p className="text-sm text-muted-foreground">{t('parent.childNote')}</p>
+        <AddChildForm tracks={TRACK_SLUGS.map((s) => ({ slug: s, label: t(`tracks.${s}`) }))} />
+      </Card>
+    </div>
+  );
 }

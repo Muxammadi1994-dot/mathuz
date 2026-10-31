@@ -20,7 +20,7 @@ export function parseOption(o: string): string | Localized {
   return v;
 }
 
-function draftToQuestion(
+export function draftToQuestion(
   d: Draft & { verify?: string; verifyTarget?: string },
   skillId: string,
   level: Level,

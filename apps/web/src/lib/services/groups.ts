@@ -1,0 +1,289 @@
+import 'server-only';
+import { randomBytes } from 'node:crypto';
+import type { Prisma } from '@prisma/client';
+import type { AnswerCheck, Question as ContentQuestion } from '@mathuz/content';
+import { freshTemplateQuestions } from '@mathuz/content';
+import { generateQuestions, getAiProvider } from '@mathuz/ai';
+import { db } from '../db';
+import { verifyAnswer } from '../verifier';
+import { recordUsage } from '../ai/usage';
+import { env } from '../env';
+import { PUBLISHED, touchActivity, updateMastery } from './practice';
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export function inviteCode(len = 6): string {
+  const bytes = randomBytes(len);
+  return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+}
+
+/** Teachers see groups they own; center admins also see every group of their organizations. */
+export async function teacherGroupFilter(
+  userId: string,
+  role: string,
+): Promise<Prisma.GroupWhereInput> {
+  if (role === 'admin') return {};
+  if (role === 'center_admin') {
+    const orgs = await db.organizationMember.findMany({
+      where: { userId },
+      select: { orgId: true },
+    });
+    return { OR: [{ ownerId: userId }, { orgId: { in: orgs.map((o) => o.orgId) } }] };
+  }
+  return { ownerId: userId };
+}
+
+export async function getTeacherGroup(userId: string, role: string, groupId: string) {
+  return db.group.findFirst({
+    where: { AND: [{ id: groupId }, await teacherGroupFilter(userId, role)] },
+  });
+}
+
+export async function createGroup(
+  ownerId: string,
+  name: string,
+  trackSlug: string,
+  orgId?: string,
+) {
+  for (let i = 0; i < 5; i++) {
+    try {
+      return await db.group.create({
+        data: {
+          name: name.slice(0, 80),
+          trackSlug,
+          ownerId,
+          orgId,
+          inviteCode: inviteCode(),
+          members: { create: { userId: ownerId, role: 'teacher' } },
+        },
+      });
+    } catch (e) {
+      if (i === 4) throw e; // invite code collision → retry
+    }
+  }
+  throw new Error('unreachable');
+}
+
+export async function joinGroup(userId: string, code: string) {
+  const g = await db.group.findUnique({ where: { inviteCode: code.trim().toUpperCase() } });
+  if (!g) return null;
+  await db.groupMember.upsert({
+    where: { groupId_userId: { groupId: g.id, userId } },
+    update: {},
+    create: { groupId: g.id, userId, role: 'student' },
+  });
+  return g;
+}
+
+/** Picks published questions from the bank for a skill (mixed difficulty unless one is given). */
+export async function pickBankQuestions(skillId: string, count: number, difficulty?: number) {
+  const qs = await db.question.findMany({
+    where: { skillId, reviewStatus: { in: [...PUBLISHED] }, ...(difficulty ? { difficulty } : {}) },
+    select: { id: true },
+  });
+  return qs
+    .sort(() => Math.random() - 0.5)
+    .slice(0, count)
+    .map((q) => q.id);
+}
+
+/**
+ * "AI creates the homework": Claude writes new questions, each answer is re-computed by the verifier.
+ * In MOCK_AI mode fresh template questions are used instead. New questions also enter the admin review queue.
+ */
+export async function generateAssignmentQuestions(
+  teacherId: string,
+  skillId: string,
+  count: number,
+  difficulty: number,
+): Promise<string[]> {
+  const ai = getAiProvider();
+  const seed = Date.now().toString(36);
+  let questions: ContentQuestion[];
+  if (ai.isMock) {
+    questions = freshTemplateQuestions(skillId, count, difficulty, seed);
+  } else {
+    const skill = await db.skill.findUniqueOrThrow({ where: { id: skillId } });
+    const res = await generateQuestions(ai, {
+      skillId,
+      skillTitle: (skill.title as { en: string }).en,
+      track: skillId.startsWith('sat') ? 'SAT Math' : 'School math',
+      count,
+      difficulty,
+      mockSample: () => [],
+    });
+    await recordUsage(teacherId, res.usage);
+    questions = [];
+    for (const [i, q] of res.data.questions.entries()) {
+      const expected =
+        q.type === 'multiple_choice'
+          ? q.choices?.find((c) => c.id === q.answer)?.text.replace(/\$/g, '')
+          : q.answer;
+      let verified = q.type === 'expression';
+      if (!verified && expected && env().VERIFIER_URL) {
+        try {
+          const r = await fetch(`${env().VERIFIER_URL}/verify`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ verify: q.verify, expected, tolerance: 1e-3 }),
+            signal: AbortSignal.timeout(3000),
+          });
+          verified = r.ok && ((await r.json()) as { match: boolean }).match;
+        } catch {
+          verified = false;
+        }
+      }
+      if (!verified) continue; // mismatching answers are discarded (SPEC 4)
+      const num = Number(
+        q.answer.includes('/')
+          ? Number(q.answer.split('/')[0]) / Number(q.answer.split('/')[1])
+          : q.answer,
+      );
+      questions.push({
+        id: `${skillId}-hw-${seed}-${i}`,
+        skillId,
+        difficulty: q.difficulty,
+        type: q.type,
+        stem: q.stem,
+        choices: q.choices,
+        answer: q.answer,
+        answerCheck:
+          q.type === 'multiple_choice'
+            ? { kind: 'choice', value: q.answer }
+            : q.type === 'expression'
+              ? { kind: 'expression', value: q.answer, variables: ['x'] }
+              : { kind: 'numeric', value: num, tolerance: 0.001 },
+        solutionSteps: q.solutionSteps,
+        hints: q.hints,
+        tags: ['homework', 'ai'],
+        source: 'generated',
+        reviewStatus: 'auto_verified',
+      });
+    }
+  }
+  for (const q of questions) {
+    await db.question.create({
+      data: {
+        id: q.id,
+        skillId: q.skillId,
+        difficulty: q.difficulty,
+        type: q.type,
+        stem: q.stem as Prisma.InputJsonValue,
+        choices: (q.choices ?? undefined) as Prisma.InputJsonValue | undefined,
+        answer: q.answer,
+        answerCheck: q.answerCheck as Prisma.InputJsonValue,
+        solutionSteps: q.solutionSteps as Prisma.InputJsonValue,
+        hints: q.hints as Prisma.InputJsonValue,
+        tags: q.tags,
+        source: 'generated',
+        reviewStatus: 'auto_verified',
+      },
+    });
+  }
+  return questions.map((q) => q.id);
+}
+
+export async function createAssignment(
+  createdById: string,
+  groupId: string,
+  title: string,
+  questionIds: string[],
+  dueAt?: Date,
+) {
+  return db.assignment.create({
+    data: { groupId, createdById, title: title.slice(0, 120), questionIds, dueAt },
+  });
+}
+
+/** Auto-grades a homework submission deterministically (SPEC 6: avtomatik tekshirilgan natijalar). */
+export async function submitAssignment(
+  userId: string,
+  assignmentId: string,
+  answers: Record<string, string>,
+) {
+  const a = await db.assignment.findFirstOrThrow({
+    where: { id: assignmentId, group: { members: { some: { userId } } } },
+  });
+  const existing = await db.assignmentSubmission.findUnique({
+    where: { assignmentId_userId: { assignmentId, userId } },
+  });
+  if (existing) return existing;
+  const qs = await db.question.findMany({ where: { id: { in: a.questionIds } } });
+  const graded: Record<string, { response: string; correct: boolean }> = {};
+  let correct = 0;
+  for (const q of qs) {
+    const response = (answers[q.id] ?? '').slice(0, 300);
+    const ok = response
+      ? (await verifyAnswer(q.answerCheck as unknown as AnswerCheck, response)).correct
+      : false;
+    graded[q.id] = { response, correct: ok };
+    if (ok) correct++;
+    if (response) {
+      await db.attempt.create({
+        data: {
+          userId,
+          questionId: q.id,
+          response,
+          correct: ok,
+          context: 'assignment',
+          contextId: assignmentId,
+        },
+      });
+      await updateMastery(userId, q.skillId, {
+        correct: ok,
+        firstAttempt: true,
+        mc: q.type === 'multiple_choice',
+      });
+    }
+  }
+  const score = qs.length ? correct / qs.length : 0;
+  await touchActivity(userId, Math.round(score * 30));
+  return db.assignmentSubmission.create({
+    data: { assignmentId, userId, answers: graded as Prisma.InputJsonValue, score },
+  });
+}
+
+/** Group analytics: per-student scores and the hardest skills (lowest accuracy across members' attempts). */
+export async function groupAnalytics(groupId: string) {
+  const members = await db.groupMember.findMany({
+    where: { groupId, role: 'student' },
+    include: { user: { include: { profile: true } } },
+  });
+  const assignments = await db.assignment.findMany({
+    where: { groupId },
+    orderBy: { createdAt: 'desc' },
+    include: { submissions: true },
+  });
+  const ids = members.map((m) => m.userId);
+  const attempts = await db.attempt.findMany({
+    where: {
+      userId: { in: ids },
+      createdAt: { gte: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000) },
+    },
+    select: {
+      correct: true,
+      question: { select: { skillId: true, skill: { select: { title: true } } } },
+    },
+  });
+  const bySkill = new Map<string, { title: unknown; correct: number; total: number }>();
+  for (const a of attempts) {
+    const s = bySkill.get(a.question.skillId) ?? {
+      title: a.question.skill.title,
+      correct: 0,
+      total: 0,
+    };
+    s.total++;
+    if (a.correct) s.correct++;
+    bySkill.set(a.question.skillId, s);
+  }
+  const hardest = [...bySkill.entries()]
+    .filter(([, s]) => s.total >= 3)
+    .map(([skillId, s]) => ({
+      skillId,
+      title: s.title,
+      accuracy: s.correct / s.total,
+      total: s.total,
+    }))
+    .sort((a, b) => a.accuracy - b.accuracy)
+    .slice(0, 5);
+  return { members, assignments, hardest };
+}

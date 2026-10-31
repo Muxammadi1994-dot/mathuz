@@ -1,0 +1,77 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { joinGroupAction } from './actions';
+
+export default async function Homework({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ joined?: string; invalid?: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(['student']);
+  const t = await getTranslations('homework');
+  const sp = await searchParams;
+  const assignments = await db.assignment.findMany({
+    where: { group: { members: { some: { userId: user.id } } } },
+    include: { group: true, submissions: { where: { userId: user.id } } },
+    orderBy: { createdAt: 'desc' },
+  });
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      {sp.joined && (
+        <p className="text-success" role="status">
+          {t('joined', { name: sp.joined })}
+        </p>
+      )}
+      {sp.invalid && (
+        <p className="text-danger" role="alert">
+          {t('invalidCode')}
+        </p>
+      )}
+      <form action={joinGroupAction} className="flex max-w-sm gap-2">
+        <Input
+          name="code"
+          placeholder={t('joinCode')}
+          aria-label={t('joinCode')}
+          className="uppercase"
+          data-testid="join-code"
+        />
+        <Button type="submit" data-testid="join-btn">
+          {t('join')}
+        </Button>
+      </form>
+      {assignments.length === 0 && <p className="text-muted-foreground">{t('empty')}</p>}
+      <div className="grid gap-2">
+        {assignments.map((a) => {
+          const s = a.submissions[0];
+          return (
+            <Link key={a.id} href={`/homework/${a.id}`} data-testid="homework-item">
+              <Card className="flex items-center justify-between hover:bg-muted">
+                <div>
+                  <p className="font-medium">{a.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {a.group.name}
+                    {a.dueAt ? ` · ${t('due', { date: a.dueAt.toISOString().slice(0, 10) })}` : ''}
+                  </p>
+                </div>
+                <Badge tone={s ? 'success' : 'warning'}>
+                  {s ? t('done', { score: Math.round(s.score * 100) }) : t('todo')}
+                </Badge>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -1,25 +1,24 @@
 import { expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, registerStudent } from './helpers';
 
 test('student practices a skill: wrong answer, hints, solution, next', async ({ page }) => {
-  await login(page, 'student@mathuz.dev', 'en');
+  await registerStudent(page);
   await page.goto('/en/map?track=sat');
   await expect(page.getByTestId('skill-sat-alg-linear-eq-1')).toBeVisible();
   await page.goto('/en/practice/sat-alg-linear-eq-1');
   await expect(page.getByTestId('question-stem')).toBeVisible();
 
-  // a deliberately wrong answer (choice or number)
-  const choice = page.getByTestId('choice-A');
-  if (await choice.isVisible().catch(() => false)) {
-    await choice.click();
-  } else {
-    await page.getByTestId('answer-input').fill('123456');
-  }
-  await page.getByTestId('check-btn').click();
-  await expect(page.getByTestId('feedback')).not.toBeEmpty();
-
+  // hints open one by one (before answering, so the question is still open)
   await page.getByTestId('hint-btn').click();
   await expect(page.getByTestId('hints').locator('li')).toHaveCount(1);
+
+  // a deliberately wrong numeric answer (multiple-choice keys are random, so only numeric is certain)
+  const input = page.getByTestId('answer-input');
+  if (await input.isVisible().catch(() => false)) {
+    await input.fill('123456');
+    await page.getByTestId('check-btn').click();
+    await expect(page.getByTestId('feedback')).toContainText('Not quite');
+  }
 
   await page.getByTestId('solution-btn').click();
   await expect(page.getByTestId('solution')).toBeVisible();

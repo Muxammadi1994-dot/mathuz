@@ -1,0 +1,70 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
+import { displayAnswer, toPublic } from '@/lib/services/practice';
+import { loc, locList } from '@/lib/utils';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { MathText } from '@/components/math/math-text';
+import { HomeworkRunner } from '@/components/homework/homework-runner';
+
+export default async function HomeworkPage({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(['student']);
+  const a = await db.assignment.findFirst({
+    where: { id, group: { members: { some: { userId: user.id } } } },
+  });
+  if (!a) notFound();
+  const t = await getTranslations('homework');
+  const qs = await db.question.findMany({ where: { id: { in: a.questionIds } } });
+  const order = new Map(a.questionIds.map((q, i) => [q, i]));
+  qs.sort((x, y) => order.get(x.id)! - order.get(y.id)!);
+  const sub = await db.assignmentSubmission.findUnique({
+    where: { assignmentId_userId: { assignmentId: a.id, userId: user.id } },
+  });
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      <h1 className="text-2xl font-bold">{a.title}</h1>
+      {!sub ? (
+        <HomeworkRunner assignmentId={a.id} questions={qs.map((q) => toPublic(q, locale))} />
+      ) : (
+        <>
+          <p className="text-xl font-semibold" data-testid="hw-score">
+            {t('score', { score: Math.round(sub.score * 100) })}
+          </p>
+          {qs.map((q, i) => {
+            const r = (sub.answers as Record<string, { response: string; correct: boolean }>)[q.id];
+            return (
+              <Card key={q.id} className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">{i + 1}.</span>
+                  <Badge tone={r?.correct ? 'success' : 'danger'}>
+                    {r?.correct ? t('correct') : t('wrong')}
+                  </Badge>
+                </div>
+                <MathText as="p" text={loc(q.stem, locale)} />
+                <p className="text-sm">{t('yourAnswer', { a: r?.response || '—' })}</p>
+                {!r?.correct && (
+                  <div className="text-sm text-muted-foreground">
+                    <MathText text={displayAnswer(q, locale)} />
+                    <ol className="list-decimal pl-5">
+                      {locList(q.solutionSteps, locale).map((s, k) => (
+                        <MathText key={k} as="li" text={s} />
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </Card>
+            );
+          })}
+        </>
+      )}
+    </div>
+  );
+}

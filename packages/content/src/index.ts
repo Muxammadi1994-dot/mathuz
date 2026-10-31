@@ -4,3 +4,4 @@ export type { GeneratedQuestion } from './gen/build';
 export { Rng } from './gen/rng';
 export * from './check';
 export * from './mock-tests';
+export * from './templates';

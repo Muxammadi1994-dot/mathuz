@@ -1,0 +1,171 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { Link } from '@/i18n/navigation';
+import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
+import { env } from '@/lib/env';
+import { getTeacherGroup, groupAnalytics } from '@/lib/services/groups';
+import { loc } from '@/lib/utils';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input, Label, Select } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
+import { Table, Td, Th } from '@/components/ui/table';
+import { createAssignmentAction } from '../../actions';
+
+export default async function GroupPage({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser(['teacher', 'center_admin']);
+  const group = await getTeacherGroup(user.id, user.role, id);
+  if (!group) notFound();
+  const t = await getTranslations('teacher');
+  const { members, assignments, hardest } = await groupAnalytics(group.id);
+  const skills = await db.skill.findMany({
+    where: {
+      topic: { unit: { track: { slug: group.trackSlug ?? 'sat' } } },
+      questions: { some: {} },
+    },
+    orderBy: [{ topic: { unit: { order: 'asc' } } }, { topic: { order: 'asc' } }],
+  });
+  const link = `${env().NEXT_PUBLIC_APP_URL}/${locale}/join/${group.inviteCode}`;
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <h1 className="mr-auto text-2xl font-bold">{group.name}</h1>
+        <Button asChild variant="outline">
+          <Link href={`/live/new?group=${group.id}`}>{t('live')}</Link>
+        </Button>
+      </div>
+      <Card className="space-y-1">
+        <CardTitle className="text-base">{t('invite')}</CardTitle>
+        <p className="text-sm">
+          {t('code')}:{' '}
+          <span className="font-mono text-lg font-semibold" data-testid="invite-code">
+            {group.inviteCode}
+          </span>
+        </p>
+        <p className="break-all text-sm text-muted-foreground">
+          {t('inviteLink')}: {link}
+        </p>
+      </Card>
+
+      <Card className="space-y-3">
+        <CardTitle className="text-base">{t('results')}</CardTitle>
+        {members.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t('noMembers')}</p>
+        ) : (
+          <Table data-testid="results-table">
+            <thead>
+              <tr>
+                <Th>{t('student')}</Th>
+                {assignments.map((a) => (
+                  <Th key={a.id}>{a.title}</Th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {members.map((m) => (
+                <tr key={m.userId}>
+                  <Td>{m.user.profile?.displayName}</Td>
+                  {assignments.map((a) => {
+                    const s = a.submissions.find((x) => x.userId === m.userId);
+                    return (
+                      <Td key={a.id}>{s ? `${Math.round(s.score * 100)}%` : t('notSubmitted')}</Td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </Card>
+
+      {hardest.length > 0 && (
+        <Card className="space-y-3">
+          <CardTitle className="text-base">{t('hardest')}</CardTitle>
+          {hardest.map((h) => (
+            <div key={h.skillId} className="space-y-1">
+              <div className="flex justify-between text-sm">
+                <span>{loc(h.title, locale)}</span>
+                <span className="tabular-nums">
+                  {t('accuracy')}: {Math.round(h.accuracy * 100)}%
+                </span>
+              </div>
+              <Progress value={h.accuracy} />
+            </div>
+          ))}
+        </Card>
+      )}
+
+      <Card className="space-y-3">
+        <CardTitle className="text-base">{t('newAssignment')}</CardTitle>
+        <form action={createAssignmentAction} className="grid gap-3 sm:grid-cols-2">
+          <input type="hidden" name="groupId" value={group.id} />
+          <div className="sm:col-span-2">
+            <Label htmlFor="a-title">{t('assignmentTitle')}</Label>
+            <Input id="a-title" name="title" required />
+          </div>
+          <div className="sm:col-span-2">
+            <Label htmlFor="a-skill">{t('skill')}</Label>
+            <Select id="a-skill" name="skillId">
+              {skills.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {loc(s.title, locale)}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="a-count">{t('count')}</Label>
+            <Input id="a-count" name="count" type="number" min={1} max={20} defaultValue={5} />
+          </div>
+          <div>
+            <Label htmlFor="a-diff">{t('difficulty')}</Label>
+            <Select id="a-diff" name="difficulty" defaultValue="0">
+              <option value="0">{t('any')}</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="a-src">{t('source')}</Label>
+            <Select id="a-src" name="source" defaultValue="bank">
+              <option value="bank">{t('bank')}</option>
+              <option value="ai">{t('ai')}</option>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="a-due">{t('due')}</Label>
+            <Input id="a-due" name="dueAt" type="date" />
+          </div>
+          <div className="sm:col-span-2">
+            <Button type="submit" data-testid="assign">
+              {t('assign')}
+            </Button>
+          </div>
+        </form>
+      </Card>
+
+      <Card className="space-y-2">
+        <CardTitle className="text-base">{t('assignments')}</CardTitle>
+        {assignments.length === 0 && (
+          <p className="text-sm text-muted-foreground">{t('noAssignments')}</p>
+        )}
+        {assignments.map((a) => (
+          <div key={a.id} className="flex justify-between text-sm" data-testid="assignment-row">
+            <span>{a.title}</span>
+            <span className="text-muted-foreground">
+              {a.questionIds.length} · {a.submissions.length}/{members.length}
+            </span>
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}

@@ -15,7 +15,7 @@
 - `.env.example`, `docker-compose.yml`, GitHub Actions CI (lint, prettier, type-check, unit, build, e2e).
 - Testlar: Vitest (ai, content, web) + Playwright (auth oqimlari).
 
-**Qoldi** — 6–8-bosqichlar.
+**Qoldi** — 7–8-bosqichlar.
 
 **Ma'lum muammolar**
 - Supabase Auth rejimi kalitlar yo'qligi sababli faqat type-check darajasida tekshirilgan.
@@ -73,3 +73,18 @@
   domenlar bo'yicha tahlil, natijalar tarixi, tarif limiti.
 - Bosh sahifa: reja, streak, XP, o'zlashtirilgan skill'lar, domenlar progressi, eng zaif skill'lar.
 - Testlar: content (18), web unit (36), e2e (13) — shu jumladan yangi o'quvchi uchun ro'yxatdan o'tish → diagnostika → reja va to'liq mock test oqimi.
+
+## 6-bosqich — Doska + AI va o'qituvchi paneli ✅
+
+**Qilindi**
+- Excalidraw doska: qalam/shakllar, koordinata to'ri, o'lchagich, MathLive formula (MathJax SVG), sahifalar,
+  avtosaqlash, PNG/PDF eksport, "AI'ga ko'rsat" (Claude vision) + doskaga izoh; mashqdan "Doskada yechish".
+- O'qituvchi/markaz: guruhlar, taklif kodi/havolasi, uy vazifasi (bazadan yoki AI), avtomatik baholash, natijalar
+  jadvali, eng qiyin skill'lar; markaz (organization) yaratish.
+- O'quvchi: guruhga qo'shilish, uy vazifalari ro'yxati, bajarish va natija (yechimlar bilan).
+- Ota-ona: bola hisobini yaratish (13 yoshgacha, email'siz), progress kartalari, haftalik hisobot (uz/ru/en).
+- Admin: kontent tasdiqlash navbati, foydalanuvchilar va rollar.
+- Testlar: web unit (41), e2e (+5).
+
+**Ma'lum muammolar**
+- Excalidraw React 19 peer-dependency ogohlantirishi (funksional muammo kuzatilmadi).

@@ -1,0 +1,73 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { getLocale } from 'next-intl/server';
+import { z } from 'zod';
+import { TRACK_SLUGS } from '@mathuz/content';
+import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
+import {
+  createAssignment,
+  createGroup,
+  generateAssignmentQuestions,
+  getTeacherGroup,
+  pickBankQuestions,
+} from '@/lib/services/groups';
+
+const STAFF = ['teacher', 'center_admin'] as const;
+
+export async function createGroupAction(form: FormData) {
+  const user = await requireUser([...STAFF]);
+  const d = z
+    .object({
+      name: z.string().trim().min(1).max(80),
+      trackSlug: z.enum(TRACK_SLUGS),
+      orgId: z.string().optional(),
+    })
+    .parse({
+      name: form.get('name'),
+      trackSlug: form.get('trackSlug'),
+      orgId: form.get('orgId') || undefined,
+    });
+  if (
+    d.orgId &&
+    !(await db.organizationMember.findFirst({ where: { orgId: d.orgId, userId: user.id } }))
+  )
+    throw new Error('forbidden');
+  const g = await createGroup(user.id, d.name, d.trackSlug, d.orgId);
+  redirect(`/${await getLocale()}/teacher/groups/${g.id}`);
+}
+
+export async function createOrgAction(form: FormData) {
+  const user = await requireUser(['center_admin']);
+  const name = z.string().trim().min(1).max(120).parse(form.get('name'));
+  await db.organization.create({
+    data: { name, members: { create: { userId: user.id, role: 'center_admin' } } },
+  });
+  revalidatePath(`/${await getLocale()}/teacher`);
+}
+
+const assignmentSchema = z.object({
+  groupId: z.string(),
+  title: z.string().trim().min(1).max(120),
+  skillId: z.string().min(1),
+  count: z.coerce.number().int().min(1).max(20),
+  difficulty: z.coerce.number().int().min(0).max(5),
+  source: z.enum(['bank', 'ai']),
+  dueAt: z.string().optional(),
+});
+
+export async function createAssignmentAction(form: FormData) {
+  const user = await requireUser([...STAFF]);
+  const d = assignmentSchema.parse(Object.fromEntries(form.entries()));
+  const g = await getTeacherGroup(user.id, user.role, d.groupId);
+  if (!g) throw new Error('forbidden');
+  const ids =
+    d.source === 'ai'
+      ? await generateAssignmentQuestions(user.id, d.skillId, d.count, d.difficulty || 3)
+      : await pickBankQuestions(d.skillId, d.count, d.difficulty || undefined);
+  if (ids.length > 0)
+    await createAssignment(user.id, g.id, d.title, ids, d.dueAt ? new Date(d.dueAt) : undefined);
+  revalidatePath(`/${await getLocale()}/teacher/groups/${g.id}`);
+}
