@@ -423,5 +423,33 @@
     "free": "Bepul",
     "unlimited": "cheksiz",
     "settings": "Sozlamalar"
+  },
+  "geo": {
+    "toolbar": "Geometriya asboblari",
+    "none": "Tanlash (oddiy doska)",
+    "ruler": "Chizg'ich",
+    "compass": "Sirkul",
+    "protractor": "Transportir",
+    "polygon": "Muntazam ko'pburchak",
+    "freePolygon": "Ko'pburchak / uchburchak",
+    "point": "Nuqta",
+    "axes": "Koordinata o'qlari",
+    "plot": "Funksiya grafigi",
+    "snap": "Katakka",
+    "measures": "O'lchovlar",
+    "sides": "Tomonlar",
+    "draw": "Chizish",
+    "finish": "Yakunlash",
+    "hint": {
+      "none": "Oddiy chizish rejimi. Aniq chizmalar uchun asbobni tanlang.",
+      "ruler": "Bosib torting — kesma chiziladi. Shift: 15° qadam, Alt: katakka yopishmaslik.",
+      "compass": "1) Markazdan torting — radius. 2) Qo'yib yuborib, aylantiring — yoy; to'liq aylansa aylana.",
+      "protractor": "Uchdan birinchi nurni torting, so'ng ikkinchi nur uchini bosing — burchak o'lchanadi.",
+      "polygon": "Markazdan uchgacha torting.",
+      "freePolygon": "Uchlarini bosing; birinchi nuqtani bosish yoki ikki marta bosish — yopish.",
+      "point": "Bosing — harf bilan nuqta qo'yiladi.",
+      "axes": "Koordinata boshini bosing.",
+      "plot": "Funksiyani yozing va \"Chizish\"ni bosing (oxirgi o'qlarga chiziladi)."
+    }
   }
 }

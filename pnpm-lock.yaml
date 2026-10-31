@@ -89,6 +89,9 @@ importers:
       mathjax-full:
         specifier: 3.2.2
         version: 3.2.2
+      mathjs:
+        specifier: ^14.9.1
+        version: 14.9.1
       mathlive:
         specifier: ^0.107.1
         version: 0.107.1

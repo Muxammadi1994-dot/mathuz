@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Excalidraw, convertToExcalidrawElements } from '@excalidraw/excalidraw';
 import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import { GRID } from '@/components/board/geometry';
+import { GeometryLayer } from '@/components/board/geometry-layer';
 
 type Elements = ReturnType<ExcalidrawImperativeAPI['getSceneElements']>;
 
@@ -138,23 +139,29 @@ export function LiveBoard({
       >
         {synced ? t('synced') : t('connecting')} {!canDraw && `· ${t('readOnly')}`}
       </p>
-      <div
-        className="h-[60vh] min-h-[380px] overflow-hidden rounded-xl border border-border"
-        data-testid="live-canvas"
+      <GeometryLayer
+        api={canDraw ? api : null}
+        onInserted={() => void push()}
+        className="h-[60vh] min-h-[380px]"
       >
-        <Excalidraw
-          excalidrawAPI={setApi}
-          langCode={LANG[locale] ?? 'en'}
-          viewModeEnabled={!canDraw}
-          gridModeEnabled
-          initialData={{ appState: { gridSize: GRID } }}
-          onChange={() => {
-            if (applying.current || !canDraw) return;
-            if (pushTimer.current) clearTimeout(pushTimer.current);
-            pushTimer.current = setTimeout(() => void push(), 300);
-          }}
-        />
-      </div>
+        <div
+          className="h-full overflow-hidden rounded-xl border border-border"
+          data-testid="live-canvas"
+        >
+          <Excalidraw
+            excalidrawAPI={setApi}
+            langCode={LANG[locale] ?? 'en'}
+            viewModeEnabled={!canDraw}
+            gridModeEnabled
+            initialData={{ appState: { gridSize: GRID } }}
+            onChange={() => {
+              if (applying.current || !canDraw) return;
+              if (pushTimer.current) clearTimeout(pushTimer.current);
+              pushTimer.current = setTimeout(() => void push(), 300);
+            }}
+          />
+        </div>
+      </GeometryLayer>
     </div>
   );
 }

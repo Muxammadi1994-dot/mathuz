@@ -423,5 +423,33 @@
     "free": "Free",
     "unlimited": "unlimited",
     "settings": "Settings"
+  },
+  "geo": {
+    "toolbar": "Geometry tools",
+    "none": "Select (plain board)",
+    "ruler": "Ruler",
+    "compass": "Compass",
+    "protractor": "Protractor",
+    "polygon": "Regular polygon",
+    "freePolygon": "Polygon / triangle",
+    "point": "Point",
+    "axes": "Coordinate axes",
+    "plot": "Function graph",
+    "snap": "Snap",
+    "measures": "Measures",
+    "sides": "Sides",
+    "draw": "Draw",
+    "finish": "Finish",
+    "hint": {
+      "none": "Plain drawing mode. Pick an instrument for precise constructions.",
+      "ruler": "Press and drag to draw a segment. Shift: 15° steps, Alt: no snapping.",
+      "compass": "1) Drag from the center to set the radius. 2) Release and move around — arc; a full turn makes a circle.",
+      "protractor": "Drag the first ray from the vertex, then click the end of the second ray — the angle is measured.",
+      "polygon": "Drag from the center to a vertex.",
+      "freePolygon": "Click the vertices; click the first point or double-click to close.",
+      "point": "Click to place a labelled point.",
+      "axes": "Click the origin.",
+      "plot": "Type a function and press Draw (uses the last axes)."
+    }
   }
 }

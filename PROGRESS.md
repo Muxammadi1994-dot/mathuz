@@ -134,3 +134,10 @@ verifier 285, e2e 21.
 - Rasmiy SAT ball konversiyasi o'rniga taxminiy formula (UI'da belgilangan).
 - Excalidraw/LiveKit React 19 peer-dependency ogohlantirishlari.
 - Telefon OTP orqali kirish (SPEC: "keyinroq").
+
+# SPEC-2 bosqichlari
+
+## 9-bosqich — Geometriya asboblari ✅
+- Chizg'ich, sirkul (yoy/aylana), transportir, muntazam va erkin ko'pburchaklar (o'lchovlar va harflar bilan), nuqta,
+  koordinata o'qlari, funksiya grafigi, ranglar, katakka yopishish, 15° qadam; jonli doskada ham.
+- Testlar: geometriya funksiyalari (11 unit), barcha asboblar bo'yicha e2e.

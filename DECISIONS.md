@@ -225,3 +225,19 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — Login cheklovi.** Bitta login uchun daqiqasiga 10 urinish (in-memory, instansiya bo'yicha); ko'p
   instansiyali muhitda umumiy limiter (Redis/Upstash) tavsiya etiladi.
 - **2026-10-31 — Demo hisoblar.** `SEED_DEMO_USERS=false` bo'lsa seed faqat kontentni yuklaydi.
+
+# SPEC-2 (2-qism)
+
+## 9-bosqich — Geometriya asboblari
+
+- **2026-10-31 — Excalidraw ustidagi aniq asboblar qatlami.** OpenBoard'dagi kabi aylanadigan "fizik" chizg'ich/sirkul
+  rasmlari o'rniga aniq **konstruksiya asboblari** tanlandi: asbob yoqilganda shaffof qatlam sichqoncha/barmoq
+  harakatini ushlaydi, jonli oldindan ko'rinish va o'lchov (uzunlik, radius, burchak) ko'rsatadi, natija oddiy
+  Excalidraw elementlariga aylanadi (keyin tahrirlash, eksport, AI'ga ko'rsatish, jonli sinxronizatsiya ishlaydi).
+- **Asboblar:** chizg'ich (kesma + uzunlik), sirkul (1-harakat: radius, 2-harakat: yoy; ≥355° — aylana), transportir
+  (ikki nur + yoy + gradus), muntazam n-burchak (3–12), erkin ko'pburchak/uchburchak (uchlari harflanadi, tomon
+  uzunliklari va ichki burchaklar yoziladi), harfli nuqta, koordinata o'qlari (shkala bilan), funksiya grafigi
+  (`y = f(x)`, mathjs; asimptota va aniqlanmagan nuqtalarda uziladi), 6 rang.
+- **Aniqlik:** katakka yopishish (20 px = 1 birlik; Alt — o'chirish), Shift — 15° qadam. O'lchovlar birlikda
+  (katak). Burchaklar matematik yo'nalishda (soat strelkasiga teskari, y yuqoriga).
+- Asboblar ham shaxsiy doskada, ham jonli darsning umumiy doskasida (chizish ruxsati bo'lsa) ishlaydi.

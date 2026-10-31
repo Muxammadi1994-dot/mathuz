@@ -18,6 +18,7 @@ import { reviewBoardAction, saveBoardAction } from '@/app/[locale]/(app)/board/a
 import type { BoardScene } from '@/lib/services/whiteboard';
 import type { WhiteboardReview } from '@mathuz/ai';
 import { GRID, bounds, polylineLength, wrap } from './geometry';
+import { GeometryLayer } from './geometry-layer';
 
 type Elements = ReturnType<ExcalidrawImperativeAPI['getSceneElements']>;
 type Skeleton = Parameters<typeof convertToExcalidrawElements>[0];
@@ -62,6 +63,7 @@ export function BoardEditor({
   const [pending, start] = useTransition();
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastVersion = useRef<number>(-1);
+  const [elementCount, setElementCount] = useState(0);
   const pagesRef = useRef(pages);
   pagesRef.current = pages;
   const dark =
@@ -317,38 +319,46 @@ export function BoardEditor({
           )}
         </div>
       )}
-      <div
-        className="h-[70vh] min-h-[420px] overflow-hidden rounded-xl border border-border"
-        data-testid="board-canvas"
+      <GeometryLayer
+        api={readOnly ? null : api}
+        onInserted={scheduleSave}
+        className="h-[70vh] min-h-[420px]"
       >
-        <Excalidraw
-          excalidrawAPI={setApi}
-          langCode={LANG[locale] ?? 'en'}
-          theme={dark ? 'dark' : 'light'}
-          gridModeEnabled
-          viewModeEnabled={readOnly}
-          initialData={{
-            elements: (pages[0]?.elements ?? []) as Elements,
-            files: initialScene.files as BinaryFiles,
-            appState: { gridSize: GRID, gridModeEnabled: true },
-          }}
-          onChange={(elements, appState) => {
-            const sel = Object.keys(appState.selectedElementIds ?? {});
-            const el = sel.length === 1 ? elements.find((e) => e.id === sel[0]) : undefined;
-            setMeasure(
-              el && (el.type === 'line' || el.type === 'arrow')
-                ? polylineLength((el as unknown as { points: [number, number][] }).points)
-                : null,
-            );
-            // onChange also fires for cursor/selection updates: only save when elements really changed.
-            const version = elements.reduce((acc, e) => acc + e.version, elements.length * 1e6);
-            if (version === lastVersion.current) return;
-            lastVersion.current = version;
-            onSceneChange?.(elements);
-            if (api) scheduleSave();
-          }}
-        />
-      </div>
+        <div
+          className="h-full overflow-hidden rounded-xl border border-border"
+          data-testid="board-canvas"
+          data-elements={elementCount}
+        >
+          <Excalidraw
+            excalidrawAPI={setApi}
+            langCode={LANG[locale] ?? 'en'}
+            theme={dark ? 'dark' : 'light'}
+            gridModeEnabled
+            viewModeEnabled={readOnly}
+            initialData={{
+              elements: (pages[0]?.elements ?? []) as Elements,
+              files: initialScene.files as BinaryFiles,
+              appState: { gridSize: GRID, gridModeEnabled: true },
+            }}
+            onChange={(elements, appState) => {
+              const sel = Object.keys(appState.selectedElementIds ?? {});
+              const el = sel.length === 1 ? elements.find((e) => e.id === sel[0]) : undefined;
+              setMeasure(
+                el && (el.type === 'line' || el.type === 'arrow')
+                  ? polylineLength((el as unknown as { points: [number, number][] }).points)
+                  : null,
+              );
+              // onChange also fires for cursor/selection updates: only save when elements really changed.
+              const version = elements.reduce((acc, e) => acc + e.version, elements.length * 1e6);
+              if (version === lastVersion.current) return;
+              lastVersion.current = version;
+              setElementCount(elements.filter((e) => !e.isDeleted).length);
+              onSceneChange?.(elements);
+              if (api) scheduleSave();
+            }}
+          />
+        </div>
+      </GeometryLayer>
     </div>
   );
 }
