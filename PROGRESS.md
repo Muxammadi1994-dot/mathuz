@@ -147,3 +147,8 @@ verifier 285, e2e 21.
   yozadi, chizadi (grafik, uchburchak, burchak, aylana), tekshiruv savoli beradi; pauza, oldinga/orqaga, tezlik,
   savol berib to'xtatish va davom ettirish; mavzu sahifasidan "Doska darsi".
 - Testlar: LaTeX renderer (8), ssenariy sxemasi (2), sahna e2e.
+
+## 11-bosqich — Kurslar ✅
+- Admin: mavzular ro'yxatidan kurs, rejani tahrirlash, nashr qilish, darslarni oldindan yozish (har til).
+- O'quvchi: kurslar ro'yxati va progress, "Davom ettirish" (joriy dars + qadam), dars tugagach keyingisiga o'tish.
+- Testlar: reja/xatcho'p (5 unit), to'liq kurs e2e.

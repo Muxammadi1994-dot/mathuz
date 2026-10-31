@@ -40,7 +40,9 @@
     "users": "Foydalanuvchilar",
     "diagnostic": "Diagnostika",
     "live": "Jonli dars",
-    "homework": "Uy vazifasi"
+    "homework": "Uy vazifasi",
+    "courses": "Kurslar",
+    "books": "Kitoblar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -472,5 +474,35 @@
     "restart": "Boshidan",
     "open": "Doska darsi (AI ustoz)",
     "resumeAt": "{n}-qadamdan davom etiladi"
+  },
+  "courses": {
+    "title": "Kurslar",
+    "empty": "Hozircha kurslar yo'q",
+    "continue": "Davom ettirish",
+    "start": "Boshlash",
+    "lessons": "{count} ta dars",
+    "progress": "{done} / {total} dars",
+    "lesson": "{n}-dars",
+    "current": "Shu yerdasiz",
+    "completed": "O'tildi",
+    "admin": "Kurslar (admin)",
+    "create": "Kurs yaratish",
+    "titleField": "Kurs nomi",
+    "description": "Tavsif",
+    "locales": "Tillar",
+    "topics": "Mavzular (har qatorda bitta; maqsadlar \"|\" dan keyin \";\" bilan)",
+    "topicsHint": "Masalan: 1. Kvadrat tenglama | diskriminant; Viet teoremasi",
+    "plan": "Dars rejasi",
+    "savePlan": "Rejani saqlash",
+    "publish": "Nashr qilish",
+    "unpublish": "Nashrdan olish",
+    "status": "Holat",
+    "draft": "Qoralama",
+    "published": "Nashr qilingan",
+    "pregenerate": "Darslarni oldindan yozish ({locale})",
+    "generated": "Tayyor darslar: {n}",
+    "preview": "Ko'rish",
+    "fromBook": "Kitob asosida: {title}",
+    "allDone": "Kurs tugadi! Tabriklaymiz."
   }
 }

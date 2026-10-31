@@ -17,12 +17,15 @@ export function navForRole(role: string): NavItem[] {
     case 'admin':
       return [
         { href: '/admin', key: 'content' },
+        { href: '/admin/courses', key: 'courses' },
+        { href: '/admin/books', key: 'books' },
         { href: '/admin/usage', key: 'usage' },
         { href: '/admin/users', key: 'users' },
       ];
     default:
       return [
         { href: '/dashboard', key: 'dashboard' },
+        { href: '/courses', key: 'courses' },
         { href: '/map', key: 'map' },
         { href: '/diagnostic', key: 'diagnostic' },
         { href: '/homework', key: 'homework' },

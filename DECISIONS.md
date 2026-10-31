@@ -263,3 +263,20 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — Kesh.** Kurrikulum mavzusi uchun sahna darsi `lessons` jadvalida `level = "stage"` bilan til
   bo'yicha bir marta yaratiladi. Materialda mavzuning nazariyasi va yechilgan misollari manba sifatida beriladi.
 - **2026-10-31 — Telefon.** Kichik ekranda "Material / Doska" tablari; katta ekranda ikkiga bo'lingan sahna.
+
+## 11-bosqich — Kurslar (mavzular ro'yxatidan AI darslik)
+
+- **2026-10-31 — Model.** `courses` (sarlavha, tillar, ixtiyoriy kitob, draft/published) → `course_lessons`
+  (tartib, sarlavha, maqsadlar, kitob sahifalari oralig'i) → `course_lesson_contents` (har til uchun AI yozgan
+  material + doska ssenariysi, bir marta yaratiladi) → `course_enrollments` (o'quvchi xatcho'pi: joriy dars, qadam,
+  tugatilgan darslar soni).
+- **2026-10-31 — Admin oqimi.** Admin faqat sarlavha, tillar va mavzular ro'yxatini kiritadi (har qatorda bitta;
+  ixtiyoriy maqsadlar `|` dan keyin `;` bilan). Reja matn ko'rinishida tahrirlanadi. "Darslarni oldindan yozish" —
+  barcha darslarni tanlangan tilda oldindan yaratadi (o'quvchi kutmaydi); aks holda dars birinchi ochilganda yaratiladi.
+- **2026-10-31 — Uzluksizlik.** Har dars generatsiyasida kurs nomi, dars maqsadlari va oldingi 3 dars sarlavhasi
+  beriladi ("o'tgan darsda …") — AI darslarni ketma-ket bog'lab olib boradi.
+- **2026-10-31 — "To'xtagan joydan davom".** Har qadamdan keyin progress saqlanadi; xatcho'p faqat oldinga siljiydi
+  (oldingi darsni qayta ko'rish uni orqaga qaytarmaydi); dars tugasa — keyingi darsga, 0-qadamga. Dars ochilganda
+  oldingi qadamlar doskaga animatsiyasiz qayta chiziladi.
+- **2026-10-31 — Mock kontent.** Demo rejimda yaratilgan dars `mock = true` bilan saqlanadi va kalit ulangach
+  haqiqiy AI darsi bilan almashtiriladi.

@@ -40,7 +40,9 @@
     "users": "Users",
     "diagnostic": "Diagnostic",
     "live": "Live lesson",
-    "homework": "Homework"
+    "homework": "Homework",
+    "courses": "Courses",
+    "books": "Books"
   },
   "roles": {
     "student": "Student",
@@ -472,5 +474,35 @@
     "restart": "Restart",
     "open": "Board lesson (AI teacher)",
     "resumeAt": "Resuming from step {n}"
+  },
+  "courses": {
+    "title": "Courses",
+    "empty": "No courses yet",
+    "continue": "Continue",
+    "start": "Start",
+    "lessons": "{count} lessons",
+    "progress": "{done} / {total} lessons",
+    "lesson": "Lesson {n}",
+    "current": "You are here",
+    "completed": "Done",
+    "admin": "Courses (admin)",
+    "create": "Create course",
+    "titleField": "Course title",
+    "description": "Description",
+    "locales": "Languages",
+    "topics": "Topics (one per line; objectives after \"|\" separated by \";\")",
+    "topicsHint": "e.g. 1. Quadratic equations | discriminant; Vieta's formulas",
+    "plan": "Lesson plan",
+    "savePlan": "Save plan",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "status": "Status",
+    "draft": "Draft",
+    "published": "Published",
+    "pregenerate": "Write lessons in advance ({locale})",
+    "generated": "Lessons ready: {n}",
+    "preview": "Preview",
+    "fromBook": "Based on the book: {title}",
+    "allDone": "Course complete! Congratulations."
   }
 }

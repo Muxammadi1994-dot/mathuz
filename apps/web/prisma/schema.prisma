@@ -475,3 +475,107 @@ model AudioClip {
 
   @@map("audio_clips")
 }
+
+enum CourseStatus {
+  draft
+  published
+}
+
+enum BookStatus {
+  uploaded
+  extracted
+  analyzed
+  failed
+}
+
+/// Uploaded textbook (SPEC-2 §3). Text is extracted per page; the AI builds or detects the lesson plan.
+model Book {
+  id          String     @id @default(cuid())
+  title       String
+  subject     String     @default("math")
+  grade       Int?
+  locale      String     @default("uz")
+  /// storage key of the PDF (local .data/books or Supabase Storage "books")
+  fileKey     String     @map("file_key")
+  pageCount   Int        @default(0) @map("page_count")
+  /// true if the book had its own table of contents / plan
+  hasPlan     Boolean    @default(false) @map("has_plan")
+  status      BookStatus @default(uploaded)
+  error       String?
+  createdById String     @map("created_by_id")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  pages       BookPage[]
+  courses     Course[]
+
+  @@map("books")
+}
+
+model BookPage {
+  bookId String @map("book_id")
+  pageNo Int    @map("page_no")
+  text   String
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, pageNo])
+  @@map("book_pages")
+}
+
+/// A course: an ordered list of lessons, built from a topic list or from a book.
+model Course {
+  id          String             @id @default(cuid())
+  title       String
+  description String?
+  /// languages lessons are offered in
+  locales     String[]
+  bookId      String?            @map("book_id")
+  status      CourseStatus       @default(draft)
+  createdById String             @map("created_by_id")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  book        Book?              @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  lessons     CourseLesson[]
+  enrollments CourseEnrollment[]
+
+  @@map("courses")
+}
+
+model CourseLesson {
+  id         String                 @id @default(cuid())
+  courseId   String                 @map("course_id")
+  order      Int
+  title      String
+  objectives String[]
+  pageFrom   Int?                   @map("page_from")
+  pageTo     Int?                   @map("page_to")
+  course     Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  contents   CourseLessonContent[]
+
+  @@index([courseId, order])
+  @@map("course_lessons")
+}
+
+/// AI-written material + board script per language (generated once, then reused by every student).
+model CourseLessonContent {
+  lessonId    String       @map("lesson_id")
+  locale      String
+  contentJson Json         @map("content_json")
+  mock        Boolean      @default(false)
+  createdAt   DateTime     @default(now()) @map("created_at")
+  lesson      CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, locale])
+  @@map("course_lesson_contents")
+}
+
+/// Where each student is in a course — the AI teacher continues from here.
+model CourseEnrollment {
+  userId           String   @map("user_id")
+  courseId         String   @map("course_id")
+  lessonIndex      Int      @default(0) @map("lesson_index")
+  step             Int      @default(0)
+  completedLessons Int      @default(0) @map("completed_lessons")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  course           Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId])
+  @@map("course_enrollments")
+}
