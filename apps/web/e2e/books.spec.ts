@@ -31,13 +31,11 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
   await page.setViewportSize({ width: 1366, height: 900 });
   await login(page, 'admin@mathuz.dev', 'uz');
   await page.goto('/uz/admin/books');
-  await page
-    .getByTestId('book-file')
-    .setInputFiles({
-      name: 'geometriya-9.pdf',
-      mimeType: 'application/pdf',
-      buffer: await textbook(),
-    });
+  await page.getByTestId('book-file').setInputFiles({
+    name: 'geometriya-9.pdf',
+    mimeType: 'application/pdf',
+    buffer: await textbook(),
+  });
   await page.locator('#b-title').fill(`Geometriya 9 ${Date.now()}`);
   await page.getByTestId('book-upload').click();
   await expect(page.getByTestId('book-status')).toHaveText('Tahlil qilindi', { timeout: 30_000 });

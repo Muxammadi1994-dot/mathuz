@@ -1,6 +1,6 @@
 import type { SpeechLocale } from './math-speech';
 
-export type VoiceProviderId = 'azure' | 'web' | 'mock';
+export type VoiceProviderId = 'local' | 'azure' | 'web' | 'mock';
 
 export interface SpeakOptions {
   locale: SpeechLocale;

@@ -157,3 +157,21 @@ verifier 285, e2e 21.
 - PDF darslik yuklash, matnni sahifama-sahifa ajratish, skanerlangan kitoblar uchun Claude OCR, mundarija/sarlavha/
   bo'lak bo'yicha reja + AI aniqlashtirish, reja asosida kurs, darslar kitob sahifalari matni asosida.
 - Testlar: reja aniqlash va PDF ajratish (6 unit), kitob → kurs → dars e2e.
+
+## 13-bosqich — Lokal ovoz servisi ✅
+- `services/tts`: MMS (o'zbek), XTTS-v2 (klonlash), Piper, til bo'yicha marshrut va zaxira, ovoz namunasi yuklash,
+  token, CPU/GPU Dockerfile, docker-compose `tts` profili, CI; veb'da `TTS_PROVIDER=local` + audio kesh (WAV).
+- Testlar: servis (7 pytest, dummy dvigatel), veb ↔ servis zanjiri qo'lda tekshirildi (sintez → kesh → qayta so'rov keshdan).
+- Cheklov: haqiqiy modellar (MMS/XTTS/Piper) GPU bilan bu muhitda ishga tushirilmadi.
+
+## SPEC-2 yakuniy holati
+
+| Talab | Holat |
+|---|---|
+| Doska: sirkul, chizg'ich, transportir, ko'pburchaklar, o'qlar, grafik | ✅ |
+| Ikkiga bo'lingan dars: chapda material (LaTeX), o'ngda doska, AI o'zi dars o'tadi | ✅ |
+| Darslik (PDF) yuklash, mundarijani topish yoki reja tuzish, admin bir marta tasdiqlaydi | ✅ (skan uchun OCR — kalit bilan) |
+| AI darslarni ketma-ket, to'xtagan joydan davom ettiradi | ✅ |
+| Admin faqat mavzular kiritadi, AI darslik yozadi | ✅ |
+| Arzon sifatli ovoz, o'z GPU'mizda, klonlash | ✅ servis tayyor; o'zbek klonlash — fine-tune orqali (README) |
+| Turli tillarda | ✅ uz/ru/en (kontent har til uchun alohida yoziladi va keshlanadi) |

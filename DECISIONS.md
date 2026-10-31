@@ -299,3 +299,18 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **2026-10-31 — Cheklov.** Yuklash route handler orqali (80 MB gacha). Vercel serverless'da so'rov tanasi ~4.5 MB
   bilan cheklangan — katta kitoblar uchun lokal/VPS server yoki keyinroq Supabase'ga to'g'ridan-to'g'ri (signed URL)
   yuklash kerak. Tahlil yuklash so'rovi ichida bajariladi (katta kitob bir necha daqiqa); fon navbati — keyingi qadam.
+
+## 13-bosqich — Lokal ovoz servisi (GPU, ovoz klonlash)
+
+- **2026-10-31 — Alohida servis `services/tts`.** FastAPI, dvigatellar adapter sifatida (og'ir kutubxonalar
+  dangasa import qilinadi): MMS-TTS (o'zbek lotin, ru, en), XTTS-v2 (ovozni 6–30 s namunadan klonlash; ru/en/tr …),
+  Piper (CPU'da tez; o'z yozuvlarida o'qitilgan ovozlar), dummy (testlar). Til bo'yicha marshrut `TTS_ROUTES`,
+  ishlamayotgan dvigateldan keyingisiga o'tiladi. Ixtiyoriy Bearer token. GPU Dockerfile + docker-compose `tts` profili.
+- **2026-10-31 — Halol cheklov: o'zbek tilida ovoz klonlash.** Ochiq modellarda o'zbek tilida tayyor klonlash yo'q
+  (XTTS o'zbekni qo'llamaydi), MMS va XTTS vaznlari notijorat litsenziyada. Shuning uchun standart marshrut
+  `uz=mms, ru/en=xtts` (sinov/notijorat) va tijorat uchun tavsiya — o'qituvchi ovozida Piper'ni fine-tune qilish
+  (o'z yozuvlari, MIT kodi). Bu `services/tts/README.md` da qadamlar bilan yozildi. Azure — zaxira.
+- **2026-10-31 — Veb integratsiya.** `TTS_PROVIDER=local` (+ `LOCAL_TTS_URL`, `LOCAL_TTS_TOKEN`, `LOCAL_TTS_VOICE`):
+  matn serverda sintez qilinadi (formula → so'z moduli orqali), WAV sifatida keshlanadi (DB + disk/Supabase), mijoz
+  `playbackRate` bilan tezlikni o'zgartiradi; servis javob bermasa — brauzer ovoziga o'tiladi. Kesh kaliti
+  provayder + ovoz + matn, shuning uchun ovoz almashtirilsa yangi audio yaratiladi.

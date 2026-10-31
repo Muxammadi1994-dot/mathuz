@@ -60,8 +60,9 @@ export class WebSpeechTts implements TtsProvider {
   }
 }
 
+/** Server-synthesized speech (Azure or the local GPU service) played from the audio cache. */
 export class AzureTts implements TtsProvider {
-  readonly id = 'azure' as const;
+  constructor(readonly id: 'azure' | 'local' = 'azure') {}
   private fallback = new WebSpeechTts();
   speak(text: string, o: SpeakOptions): SpeechHandle {
     const audio = new Audio();
@@ -233,7 +234,11 @@ export class MockStt implements SttProvider {
 }
 
 export function createTts(id: VoiceProviderId): TtsProvider {
-  return id === 'azure' ? new AzureTts() : id === 'mock' ? new MockTts() : new WebSpeechTts();
+  return id === 'azure' || id === 'local'
+    ? new AzureTts(id)
+    : id === 'mock'
+      ? new MockTts()
+      : new WebSpeechTts();
 }
 
 /** Azure STT when configured and the browser can record OGG; otherwise the browser recognizer. */

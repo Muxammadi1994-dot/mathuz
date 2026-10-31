@@ -36,6 +36,8 @@ yozilgan, ovoz brauzerning Web Speech API'si orqali ishlaydi.
 
 **Demo hisoblar** (parol `demo12345`): `student@mathuz.dev`, `teacher@mathuz.dev`, `parent@mathuz.dev`, `admin@mathuz.dev`.
 
+Ixtiyoriy — o'z GPU'ngizdagi ovoz servisi (ovoz klonlash bilan): [`services/tts/README.md`](services/tts/README.md).
+
 Ixtiyoriy — SymPy javob tekshiruvchi (bo'lmasa ilova TypeScript tekshiruvchisidan foydalanadi):
 
 ```bash
@@ -95,6 +97,7 @@ packages/ai         Claude provayderi (structured output, streaming, prompt cach
 packages/content    o'quv dasturi (7 trek), SAT Math (19 skill) va 6-sinf shablon generatorlari, TS javob tekshiruvchi,
                     mock test yig'uvchi, data/curriculum.json
 services/verifier   FastAPI + SymPy: /check, /verify
+services/tts        FastAPI lokal ovoz: MMS (o'zbek), XTTS-v2 (klonlash), Piper; GPU Dockerfile
 ```
 
 Asosiy oqim: brauzer → Next.js server (cookie sessiya) → Prisma/Postgres · `@mathuz/ai` (Claude yoki mock) ·
