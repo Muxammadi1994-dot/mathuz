@@ -65,8 +65,8 @@ Taqqoslash (taxminiy):
 | Oltin baza + AI tarjima | ~$10–20 (faqat tarjima) | 0 |
 
 ### 6. Bugun qilingan tayyorgarlik (oltin baza uchun poydevor)
-Bilim bazasidagi **bo'sh maktab tushunchalari** (1–11-sinf) uchun nazariya, 3 tadan ishlangan misol va 15 tadan
-darajali savol shablonlari qo'lda yozildi (uch tilda, javoblar SymPy bilan tekshiriladi). Endi:
+Bilim bazasidagi **87 ta bo'sh maktab tushunchasi** (1–11-sinf) uchun nazariya, 3 tadan ishlangan misol va 15 tadan
+darajali savol shablonlari qo'lda yozildi (+1305 savol) (uch tilda, javoblar SymPy bilan tekshiriladi). Endi:
 - Bepul tarifdagi **Asosiy dars** barcha maktab mavzularida ishlaydi (avval faqat 22 ta tushunchada bor edi);
 - AI dars yozganda shu nazariya va misollarga tayanadi → sifat oshadi, xato kamayadi.
 

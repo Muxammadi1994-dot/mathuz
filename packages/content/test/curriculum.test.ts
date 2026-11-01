@@ -47,6 +47,17 @@ describe('curriculum tree', () => {
     expect(cur.shared.some((x) => x.skillId === 'sat-alg-linear-eq-1')).toBe(true);
     for (const x of cur.shared) expect(all.has(x.skillId)).toBe(true);
   });
+  it('every school concept (grades 1–11) has theory, 3 worked examples and questions', () => {
+    const units = ['primary', 'middle', 'high'].flatMap(
+      (s) => cur.tracks.find((t) => t.slug === s)!.units,
+    );
+    const withQ = new Set(cur.questions.map((q) => q.skillId));
+    for (const sk of units.flatMap((u) => u.topics.flatMap((t) => t.skills))) {
+      expect(sk.theory?.uz, sk.id).toBeTruthy();
+      expect(sk.examples, sk.id).toHaveLength(3);
+      expect(withQ.has(sk.id), sk.id).toBe(true);
+    }
+  });
   it('ids are unique', () => {
     const ids = cur.tracks.flatMap((t) =>
       t.units.flatMap((u) => [
@@ -68,7 +79,7 @@ describe('question bank', () => {
     const bySkill = new Map<string, number[]>();
     for (const q of cur.questions)
       bySkill.set(q.skillId, [...(bySkill.get(q.skillId) ?? []), q.difficulty]);
-    expect(bySkill.size).toBe(22);
+    expect(bySkill.size).toBe(22 + 87);
     for (const [id, d] of bySkill) {
       expect(d.length, id).toBeGreaterThanOrEqual(15);
       expect(new Set(d).size, id).toBe(3);

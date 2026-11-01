@@ -243,3 +243,12 @@ verifier 285, e2e 21.
 Testlar: web 107, ai 32, content 24, e2e 37 — hammasi o'tadi.
 Cheklov: yangi dars mexanizmi demo rejimda to'liq sinalgan; haqiqiy Claude API bilan birinchi darslar serverda
 tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshiriladi).
+
+## Maktab kontenti, qo'llanmalar, dars tezligi
+
+- 1–11-sinfning **87 ta** bo'sh tushunchasiga qo'lda kontent yozildi (uch tilda): nazariya, 3 ta ishlangan misol,
+  15 tadan darajali savol (jami +1305 savol; 1290 tasi SymPy bilan qayta hisoblanadi). Endi bazadagi 141 tushunchadan
+  109 tasi to'liq (qolgan 32 tasi GRE/GMAT/abituriyent yo'nalishlarining qisqa konturlari).
+  Natija: maktab dasturlari va Milliy sertifikat yo'lida mashq, Asosiy (bepul) dars va diagnostika hamma joyda ishlaydi.
+- Har rol uchun qo'llanma (`/guide`, `docs/qollanma.md`).
+- Dars qismlari parallel yoziladi (~3 baravar tez). Boshqa takliflar: `docs/TAKLIF-dars-tezligi.md`.

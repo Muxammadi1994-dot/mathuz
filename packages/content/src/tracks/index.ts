@@ -6,6 +6,7 @@ import { satUnits } from '../sat';
 import { grade6Unit } from './grade6';
 import { OUTLINES, outline } from './outlines';
 import { SCHOOL, SCHOOL_TRACKS, sectionTopicId } from '../base/school';
+import { schoolSkills } from '../school';
 
 const META: Record<TrackSlug, { title: Track['title']; description: Track['description'] }> = {
   primary: {
@@ -123,7 +124,10 @@ function schoolUnits(
           return;
         }
         out.concepts[id] = { area, gradeFrom: g, gradeTo: g };
-        skills.push({ id, title: L(uz, ru, en), examples: [] });
+        const authored = contentSkills.get(id);
+        skills.push(
+          authored ? { ...authored, title: L(uz, ru, en) } : { id, title: L(uz, ru, en), examples: [] },
+        );
       });
       return { id: topicId, title: L(...sec.title), skills };
     }),
@@ -135,8 +139,17 @@ export function buildCurriculum(): Curriculum {
   const sat = buildUnits(satUnits);
   const g6 = buildUnits([grade6Unit]);
   const g6Tree = toTrackTree({ slug: 'middle', ...META.middle }, [grade6Unit], g6.examples);
+  const schoolUnit = {
+    id: 'school-content',
+    title: L('Maktab', 'Школа', 'School'),
+    topics: [{ id: 'school-content', title: L('Maktab', 'Школа', 'School'), skills: schoolSkills }],
+  };
+  const school = buildUnits([schoolUnit]);
+  const schoolTree = toTrackTree({ slug: 'middle', ...META.middle }, [schoolUnit], school.examples);
   const contentSkills = new Map(
-    g6Tree.units.flatMap((u) => u.topics.flatMap((t) => t.skills)).map((s) => [s.id, s]),
+    [...g6Tree.units, ...schoolTree.units]
+      .flatMap((u) => u.topics.flatMap((t) => t.skills))
+      .map((s) => [s.id, s]),
   );
   const extra: Pick<Curriculum, 'concepts' | 'edges' | 'shared'> = {
     concepts: {},
@@ -150,7 +163,7 @@ export function buildCurriculum(): Curriculum {
       return { ...base, units: schoolUnits(SCHOOL_TRACKS[slug], contentSkills, extra) };
     return { ...base, units: outline(slug, OUTLINES[slug]) };
   });
-  return { tracks, questions: [...sat.questions, ...g6.questions], ...extra };
+  return { tracks, questions: [...sat.questions, ...g6.questions, ...school.questions], ...extra };
 }
 
 export type { SkillDef };
