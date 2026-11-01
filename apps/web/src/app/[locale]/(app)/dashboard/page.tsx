@@ -10,6 +10,9 @@ import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { cookies } from 'next/headers';
+import { GettingStarted } from '@/components/dashboard/getting-started';
+import { START_HIDDEN_COOKIE, startChecklist } from '@/lib/services/onboarding';
 
 const icons = { lesson: BookOpen, practice: Dumbbell, review: RotateCcw } as const;
 
@@ -20,7 +23,9 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   if (!user.onboarded) redirect(`/${locale}/onboarding`);
   const t = await getTranslations();
   const track = user.trackSlug ?? 'sat';
-  const [diag, plan, skills] = await Promise.all([
+  const hidden = (await cookies()).get(START_HIDDEN_COOKIE)?.value === '1';
+  const [start, diag, plan, skills] = await Promise.all([
+    startChecklist(user.id),
     db.diagnosticSession.findFirst({ where: { userId: user.id, completedAt: { not: null } } }),
     getTodayPlan(user.id, track),
     skillInfos(user.id, track),
@@ -57,6 +62,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('dashboard.hello', { name: user.displayName })}</h1>
+      {!hidden && start.done < start.steps.length && <GettingStarted {...start} />}
       <div className="grid grid-cols-3 gap-3">
         <Card className="text-center">
           <Flame className="mx-auto h-5 w-5 text-warning" aria-hidden />

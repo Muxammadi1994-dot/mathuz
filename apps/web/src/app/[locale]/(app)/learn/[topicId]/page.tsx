@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { bookRefs } from '@/lib/services/book-kb';
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth/guard';
+import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { topicSkills } from '@/lib/services/curriculum';
 import { LessonPlayer } from '@/components/lesson/lesson-player';
@@ -15,7 +16,8 @@ export default async function LearnPage({
 }) {
   const { locale, topicId } = await params;
   setRequestLocale(locale);
-  await requireUser();
+  const user = await requireUser();
+  if (user.role === 'student') await markMilestone(user.id, 'lesson');
   const topic = await db.topic.findUnique({ where: { id: topicId } });
   if (!topic) notFound();
   const skills = await topicSkills(topicId);

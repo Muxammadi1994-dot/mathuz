@@ -81,6 +81,7 @@ model User {
   products           UserProduct[]
   teacherSlots       TeacherSlot[]
   bookings           Booking[]
+  milestones         UserMilestone[]
 
   @@map("users")
 }
@@ -809,4 +810,15 @@ model Booking {
 
   @@unique([slotId, studentId])
   @@map("bookings")
+}
+
+/// First-time actions of a user (e.g. "opened a lesson") for the getting-started checklist.
+model UserMilestone {
+  userId String   @map("user_id")
+  key    String
+  at     DateTime @default(now())
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+  @@map("user_milestones")
 }

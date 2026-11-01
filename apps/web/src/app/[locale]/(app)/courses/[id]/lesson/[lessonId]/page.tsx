@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Locale } from '@mathuz/ai';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
+import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { getEnrollment, getOrCreateCourseLessonStage } from '@/lib/services/courses';
 import { voiceProvider } from '@/lib/voice/provider';
@@ -17,6 +18,7 @@ export default async function CourseLessonPage({
   const { locale, id, lessonId } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
+  if (user.role === 'student') await markMilestone(user.id, 'lesson');
   const lesson = await db.courseLesson.findFirst({
     where: { id: lessonId, courseId: id },
     include: { course: true },

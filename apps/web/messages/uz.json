@@ -49,7 +49,8 @@
     "path": "Yo‘lim",
     "plans": "Obuna",
     "schedule": "Jadval",
-    "products": "Tariflar"
+    "products": "Tariflar",
+    "guide": "Qo'llanma"
   },
   "roles": {
     "student": "O'quvchi",
@@ -776,5 +777,39 @@
     "active": "Faol",
     "save": "Saqlash",
     "subscribers": "Faol obunachilar: {n}"
+  },
+  "guide": {
+    "contents": "Mundarija",
+    "howTo": "Qanday foydalaniladi:",
+    "open": "Ochish"
+  },
+  "start": {
+    "title": "Boshlash: birinchi qadamlar",
+    "lead": "Shu 5 qadamni bajaring — tizim sizni taniydi va har kuni nima qilishni aytib boradi. Hammasi qanday ishlashi qo'llanmada batafsil yozilgan.",
+    "progress": "{done} / {total} bajarildi",
+    "guide": "To'liq qo'llanma",
+    "hide": "Yashirish",
+    "steps": {
+      "program": {
+        "title": "Maqsadni tanlang",
+        "hint": "«Dasturlar»da nimaga tayyorlanayotganingizni tanlang (Milliy sertifikat, EGE, SAT, maktab …)."
+      },
+      "diagnostic": {
+        "title": "Diagnostika testini topshiring",
+        "hint": "20–25 savol: tizim nimani bilishingizni aniqlab, shaxsiy reja tuzadi."
+      },
+      "lesson": {
+        "title": "Birinchi AI darsni oching",
+        "hint": "«Mavzular»dan mavzu tanlang → «AI dars». Tushunmasangiz, savol bering yoki boshqacha tushuntirishni so'rang."
+      },
+      "practice": {
+        "title": "10 ta masala yeching",
+        "hint": "Mashqda xato qilsangiz maslahat va AI o'qituvchi yordam beradi — javobni o'zingiz topasiz."
+      },
+      "exam": {
+        "title": "Birinchi mock imtihon",
+        "hint": "«Dasturlar» → dasturingiz → «Mock imtihon»: hozirgi darajangizni imtihon formatida ko'ring."
+      }
+    }
   }
 }

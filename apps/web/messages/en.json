@@ -49,7 +49,8 @@
     "path": "My path",
     "plans": "Plans",
     "schedule": "Schedule",
-    "products": "Products"
+    "products": "Products",
+    "guide": "Guide"
   },
   "roles": {
     "student": "Student",
@@ -776,5 +777,39 @@
     "active": "Active",
     "save": "Save",
     "subscribers": "Active subscribers: {n}"
+  },
+  "guide": {
+    "contents": "Contents",
+    "howTo": "How to use it:",
+    "open": "Open"
+  },
+  "start": {
+    "title": "Getting started: first steps",
+    "lead": "Complete these 5 steps — the system gets to know you and tells you what to do every day. Everything is explained in detail in the guide.",
+    "progress": "{done} of {total} done",
+    "guide": "Full guide",
+    "hide": "Hide",
+    "steps": {
+      "program": {
+        "title": "Choose your goal",
+        "hint": "In Programs, choose what you are preparing for (National Certificate, EGE, SAT, school …)."
+      },
+      "diagnostic": {
+        "title": "Take the diagnostic test",
+        "hint": "20–25 questions: the system finds your level and builds a personal plan."
+      },
+      "lesson": {
+        "title": "Open your first AI lesson",
+        "hint": "In Topics pick a topic → “AI lesson”. Not clear? Ask, or request a different explanation."
+      },
+      "practice": {
+        "title": "Solve 10 problems",
+        "hint": "If you make a mistake, hints and the AI teacher help — you find the answer yourself."
+      },
+      "exam": {
+        "title": "Your first mock exam",
+        "hint": "Programs → your program → “Mock exam”: see your level in the exam format."
+      }
+    }
   }
 }
