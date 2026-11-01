@@ -154,7 +154,9 @@
     "planItem": "{topic} — {minutes} daqiqa",
     "learn": "Dars",
     "practice": "Mashq",
-    "weakest": "Eng zaif ko'nikmalar"
+    "weakest": "Eng zaif ko'nikmalar",
+    "resume": "Darsni davom ettirish",
+    "resumeCta": "Davom etish"
   },
   "map": {
     "title": "Mavzular xaritasi",
@@ -369,7 +371,11 @@
     "noMembers": "Hali o'quvchi yo'q. Taklif havolasini ulashing.",
     "noAssignments": "Hali uy vazifasi yo'q",
     "open": "Ochish",
-    "live": "Jonli dars"
+    "live": "Jonli dars",
+    "today": "Yaqin darslar (bugun–ertaga)",
+    "allSchedule": "To'liq jadval",
+    "noToday": "Yaqin orada dars yo'q.",
+    "students": "{n} o'quvchi"
   },
   "homework": {
     "title": "Uy vazifalari",

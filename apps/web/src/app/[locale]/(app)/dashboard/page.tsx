@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import { BookOpen, Dumbbell, Flame, RotateCcw, Star } from 'lucide-react';
+import { BookOpen, Dumbbell, Flame, PlayCircle, RotateCcw, Star } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
@@ -24,6 +24,14 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const t = await getTranslations();
   const track = user.trackSlug ?? 'sat';
   const hidden = (await cookies()).get(START_HIDDEN_COOKIE)?.value === '1';
+  const last = await db.stageProgress.findFirst({
+    where: { userId: user.id, completed: false, step: { gt: 0 } },
+    orderBy: { updatedAt: 'desc' },
+  });
+  const resumeTopic = last
+    ? await db.topic.findUnique({ where: { id: last.topicId }, select: { title: true } })
+    : null;
+  const resume = last && resumeTopic ? { topicId: last.topicId, title: resumeTopic.title } : null;
   const [start, diag, plan, skills] = await Promise.all([
     startChecklist(user.id),
     db.diagnosticSession.findFirst({ where: { userId: user.id, completedAt: { not: null } } }),
@@ -62,6 +70,22 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('dashboard.hello', { name: user.displayName })}</h1>
+      {resume && (
+        <Link
+          href={`/stage/topic/${resume.topicId}`}
+          className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 to-transparent p-4 hover:from-primary/20"
+          data-testid="resume-lesson"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <PlayCircle className="h-5 w-5" aria-hidden />
+          </span>
+          <span className="flex-1">
+            <span className="block text-xs text-muted-foreground">{t('dashboard.resume')}</span>
+            <span className="block font-semibold">{loc(resume.title, locale)}</span>
+          </span>
+          <span className="text-sm text-primary">{t('dashboard.resumeCta')} →</span>
+        </Link>
+      )}
       {!hidden && start.done < start.steps.length && <GettingStarted {...start} />}
       <div className="grid grid-cols-3 gap-3">
         <Card className="text-center">

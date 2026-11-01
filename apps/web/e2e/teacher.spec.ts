@@ -8,6 +8,7 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   const tctx = await browser.newContext();
   const teacher = await tctx.newPage();
   await login(teacher, 'teacher@onlinemath.uz', 'en');
+  await expect(teacher.getByTestId('today-lessons')).toBeVisible();
   const groupName = `Group ${Date.now()}`;
   await teacher.locator('#g-name').fill(groupName);
   await teacher.getByTestId('create-group').click();

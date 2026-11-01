@@ -154,7 +154,9 @@
     "planItem": "{topic} — {minutes} min",
     "learn": "Lesson",
     "practice": "Practice",
-    "weakest": "Weakest skills"
+    "weakest": "Weakest skills",
+    "resume": "Continue your lesson",
+    "resumeCta": "Continue"
   },
   "map": {
     "title": "Topic map",
@@ -369,7 +371,11 @@
     "noMembers": "No students yet. Share the invite link.",
     "noAssignments": "No homework yet",
     "open": "Open",
-    "live": "Live lesson"
+    "live": "Live lesson",
+    "today": "Upcoming lessons (today–tomorrow)",
+    "allSchedule": "Full schedule",
+    "noToday": "No lessons coming up.",
+    "students": "{n} students"
   },
   "homework": {
     "title": "Homework",

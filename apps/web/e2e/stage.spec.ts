@@ -72,7 +72,10 @@ test('lesson parts, "I don\'t get it" and resuming a topic lesson where the stud
   await page.waitForTimeout(1500);
   const saved = Number((await page.getByTestId('stage-step').innerText()).split('/')[0]);
   await page.goto('/en/dashboard');
-  await page.goto('/en/stage/topic/sat-geo-right-trig-t');
+  // the home page offers to continue the unfinished lesson
+  await expect(page.getByTestId('resume-lesson')).toBeVisible();
+  await page.getByTestId('resume-lesson').click();
+  await page.waitForURL(/stage\/topic\/sat-geo-right-trig-t/);
   await expect(page.getByTestId('stage-step')).toHaveText(
     new RegExp(`^(${saved}|${saved + 1}) /`),
     {

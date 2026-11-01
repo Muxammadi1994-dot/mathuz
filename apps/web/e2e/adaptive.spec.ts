@@ -12,7 +12,9 @@ test('new student: diagnostic → personal daily plan', async ({ page }) => {
   expect(total).toBeLessThanOrEqual(25);
   // answer the first question with something, skip the rest
   const choice = page.getByTestId('choice-B');
-  if (await choice.isVisible().catch(() => false)) await choice.click();
+  // wait until the question is rendered before deciding its type
+  await expect(choice.or(page.getByTestId('answer-input'))).toBeVisible();
+  if (await choice.isVisible()) await choice.click();
   else await page.getByTestId('answer-input').fill('3');
   await page.getByTestId('diag-next').click();
   for (let i = 2; i <= total; i++) {
