@@ -9,6 +9,9 @@ test('student browses programs, chooses Milliy sertifikat and takes an EGE-forma
   await expect(page.getByTestId('program-ege-profil')).toBeVisible();
   await expect(page.getByTestId('program-milliy-sertifikat')).toBeVisible();
   await page.getByTestId('choose-milliy-sertifikat').click();
+  await page.waitForURL(/\/path$/);
+  await expect(page.getByTestId('path-program')).toContainText('National Certificate');
+  await page.goto('/en/programs');
   await expect(page.getByTestId('program-milliy-sertifikat')).toContainText('Your current program');
 
   await page.goto('/en/exam/ege-profil');

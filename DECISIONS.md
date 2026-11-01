@@ -386,3 +386,17 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **Kitobga yo'naltirish:** kitob kursining darslari o'z sahifalaridagi tushunchalarni oladi (`skillIds`, sahifalar
   kesishishi bo'yicha) — kurs sahifasida dars ostida shu tushunchalar bo'yicha mashq. Mavzu darsida esa "Kitobda:
   «…», 3–6-betlar" havolasi nashr qilingan kitob kursiga olib boradi.
+
+## 18-bosqich — Maqsad → yo'l
+
+- **Maqsad** = `program_enrollments` (dastur, boshlang'ich sinf, imtihon sanasi, haftalik daqiqa). Bir vaqtda bitta
+  faol dastur; tarix saqlanadi. Onboarding va "Shu dasturni tanlash" yozuv yaratadi.
+- **Yo'l** (`lib/path.ts`, sof funksiya): dastur tushunchalari + dasturdan tashqaridagi, lekin o'quvchi bilmagan
+  zarur poydevor tushunchalar; tartib — bog'liqlik grafigi bo'yicha (sinf, keyin dastur tartibi). Holat:
+  o'zlashtirildi (p ≥ 0.85), zaif (≥ 3 urinish va p < 0.6), o'rganilmoqda, navbatda, **"bilaman deb hisoblangan"**
+  (hozirgi sinfdan oldingi material, urinish yo'q). Agar bunday tushunchaning o'z poydevori zaif bo'lsa — navbatga
+  qaytadi. 7-sinf o'quvchisi 5-sinfdan qayta boshlamaydi, lekin "Joylashtirish testi" shu taxminlarni tekshiradi
+  (diagnostika faqat shu tushunchalar bo'yicha).
+- **Sur'at:** 1 tushuncha ≈ 45 daqiqa (dars + mashq + takrorlash) — haftalik vaqtdan sig'im, imtihon sanasigacha
+  kerakli sur'at va taxminiy yakun. Yetmasa — vaqtni oshirish yoki guruh/individual darsni tavsiya qiladi.
+- **Kunlik reja** endi yo'l tartibidan foydalanadi va "bilaman deb hisoblangan"larni yangi dars sifatida bermaydi.

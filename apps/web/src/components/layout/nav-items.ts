@@ -27,6 +27,7 @@ export function navForRole(role: string): NavItem[] {
     default:
       return [
         { href: '/dashboard', key: 'dashboard' },
+        { href: '/path', key: 'path' },
         { href: '/programs', key: 'programs' },
         { href: '/courses', key: 'courses' },
         { href: '/map', key: 'map' },

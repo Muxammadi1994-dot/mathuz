@@ -49,55 +49,56 @@ enum PlanTier {
 }
 
 model User {
-  id           String    @id @default(cuid())
+  id           String   @id @default(cuid())
   /// Supabase auth user id (null in AUTH_PROVIDER=local mode)
-  authId       String?   @unique @map("auth_id")
-  email        String?   @unique
+  authId       String?  @unique @map("auth_id")
+  email        String?  @unique
   /// scrypt hash, only used in AUTH_PROVIDER=local mode or for child accounts
-  passwordHash String?   @map("password_hash")
+  passwordHash String?  @map("password_hash")
   /// login name for child accounts created by parent/teacher (no email needed)
-  username     String?   @unique
-  createdAt    DateTime  @default(now()) @map("created_at")
+  username     String?  @unique
+  createdAt    DateTime @default(now()) @map("created_at")
   profile      Profile?
 
-  parentLinks       ParentChild[]          @relation("parent")
-  childLinks        ParentChild[]          @relation("child")
-  groupMemberships  GroupMember[]
-  ownedGroups       Group[]                @relation("groupOwner")
-  attempts          Attempt[]
-  mastery           SkillMastery[]
-  studyPlans        StudyPlan[]
-  submissions       AssignmentSubmission[]
-  mockResults       MockTestResult[]
-  whiteboards       Whiteboard[]
-  conversations     AiConversation[]
-  aiUsage           AiUsage[]
-  subscription      Subscription?
+  parentLinks        ParentChild[]          @relation("parent")
+  childLinks         ParentChild[]          @relation("child")
+  groupMemberships   GroupMember[]
+  ownedGroups        Group[]                @relation("groupOwner")
+  attempts           Attempt[]
+  mastery            SkillMastery[]
+  studyPlans         StudyPlan[]
+  submissions        AssignmentSubmission[]
+  mockResults        MockTestResult[]
+  whiteboards        Whiteboard[]
+  conversations      AiConversation[]
+  aiUsage            AiUsage[]
+  subscription       Subscription?
   createdAssignments Assignment[]
-  orgMemberships    OrganizationMember[]
-  liveRoomsHosted   LiveRoom[]
-  diagnostics       DiagnosticSession[]
+  orgMemberships     OrganizationMember[]
+  liveRoomsHosted    LiveRoom[]
+  diagnostics        DiagnosticSession[]
+  enrollments        ProgramEnrollment[]
 
   @@map("users")
 }
 
 model Profile {
-  userId      String   @id @map("user_id")
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  displayName String   @map("display_name")
-  role        Role     @default(student)
-  locale      String   @default("uz")
+  userId       String    @id @map("user_id")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName  String    @map("display_name")
+  role         Role      @default(student)
+  locale       String    @default("uz")
   /// 1..11 school grade; null for exam-prep students
-  grade       Int?
+  grade        Int?
   /// e.g. track slug + target, "sat:750"
-  goal        String?
-  trackSlug   String?  @map("track_slug")
-  birthYear   Int?     @map("birth_year")
-  xp          Int      @default(0)
-  streak      Int      @default(0)
+  goal         String?
+  trackSlug    String?   @map("track_slug")
+  birthYear    Int?      @map("birth_year")
+  xp           Int       @default(0)
+  streak       Int       @default(0)
   lastActiveOn DateTime? @map("last_active_on") @db.Date
-  onboarded   Boolean  @default(false)
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  onboarded    Boolean   @default(false)
+  updatedAt    DateTime  @updatedAt @map("updated_at")
 
   @@map("profiles")
 }
@@ -194,11 +195,11 @@ model Unit {
 }
 
 model Topic {
-  id      String   @id
-  unitId  String   @map("unit_id")
+  id      String       @id
+  unitId  String       @map("unit_id")
   order   Int
   title   Json
-  unit    Unit     @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  unit    Unit         @relation(fields: [unitId], references: [id], onDelete: Cascade)
   skills  Skill[]
   shared  TopicSkill[]
   lessons Lesson[]
@@ -366,20 +367,20 @@ model Question {
 }
 
 model Attempt {
-  id           String   @id @default(cuid())
-  userId       String   @map("user_id")
-  questionId   String   @map("question_id")
-  response     String
-  correct      Boolean
-  hintsUsed    Int      @default(0) @map("hints_used")
-  attemptNo    Int      @default(1) @map("attempt_no")
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  questionId String   @map("question_id")
+  response   String
+  correct    Boolean
+  hintsUsed  Int      @default(0) @map("hints_used")
+  attemptNo  Int      @default(1) @map("attempt_no")
   /// practice | diagnostic | mock | assignment | review
-  context      String   @default("practice")
-  contextId    String?  @map("context_id")
-  durationMs   Int?     @map("duration_ms")
-  createdAt    DateTime @default(now()) @map("created_at")
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  question     Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  context    String   @default("practice")
+  contextId  String?  @map("context_id")
+  durationMs Int?     @map("duration_ms")
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@map("attempts")
@@ -473,32 +474,32 @@ model MockTest {
 }
 
 model MockTestResult {
-  id            String    @id @default(cuid())
-  mockTestId    String    @map("mock_test_id")
-  userId        String    @map("user_id")
-  answers       Json
-  rawScore      Int?      @map("raw_score")
-  scaledScore   Int?      @map("scaled_score")
-  startedAt     DateTime  @default(now()) @map("started_at")
-  finishedAt    DateTime? @map("finished_at")
-  mockTest      MockTest  @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id          String    @id @default(cuid())
+  mockTestId  String    @map("mock_test_id")
+  userId      String    @map("user_id")
+  answers     Json
+  rawScore    Int?      @map("raw_score")
+  scaledScore Int?      @map("scaled_score")
+  startedAt   DateTime  @default(now()) @map("started_at")
+  finishedAt  DateTime? @map("finished_at")
+  mockTest    MockTest  @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("mock_test_results")
 }
 
 model Whiteboard {
-  id        String   @id @default(cuid())
-  userId    String   @map("user_id")
-  title     String   @default("Untitled")
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  title      String   @default("Untitled")
   /// Excalidraw scene: { pages: [{ elements, appState }] }
-  scene     Json
+  scene      Json
   /// optional task context, e.g. { questionId, stem }
-  context   Json?
-  liveRoomId String? @map("live_room_id")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  createdAt DateTime @default(now()) @map("created_at")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  context    Json?
+  liveRoomId String?  @map("live_room_id")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("whiteboards")
 }
@@ -548,31 +549,31 @@ model AiUsage {
 }
 
 model Subscription {
-  userId    String    @id @map("user_id")
-  tier      PlanTier  @default(free)
+  userId     String    @id @map("user_id")
+  tier       PlanTier  @default(free)
   /// payme | click | stub
-  provider  String    @default("stub")
-  externalId String?  @map("external_id")
+  provider   String    @default("stub")
+  externalId String?   @map("external_id")
   validUntil DateTime? @map("valid_until")
-  createdAt DateTime  @default(now()) @map("created_at")
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("subscriptions")
 }
 
 model LiveRoom {
-  id         String    @id @default(cuid())
-  groupId    String    @map("group_id")
-  hostId     String    @map("host_id")
-  title      String
-  startedAt  DateTime  @default(now()) @map("started_at")
-  endedAt    DateTime? @map("ended_at")
-  recording  Boolean   @default(false)
+  id              String    @id @default(cuid())
+  groupId         String    @map("group_id")
+  hostId          String    @map("host_id")
+  title           String
+  startedAt       DateTime  @default(now()) @map("started_at")
+  endedAt         DateTime? @map("ended_at")
+  recording       Boolean   @default(false)
   /// LiveKit egress id of an active recording
-  egressId   String?   @map("egress_id")
-  studentsCanDraw Boolean @default(false) @map("students_can_draw")
-  group      Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  host       User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  egressId        String?   @map("egress_id")
+  studentsCanDraw Boolean   @default(false) @map("students_can_draw")
+  group           Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  host            User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
 
   @@map("live_rooms")
 }
@@ -603,22 +604,22 @@ enum BookStatus {
 
 /// Uploaded textbook (SPEC-2 §3). Text is extracted per page; the AI builds or detects the lesson plan.
 model Book {
-  id          String     @id @default(cuid())
+  id          String      @id @default(cuid())
   title       String
-  subject     String     @default("math")
+  subject     String      @default("math")
   grade       Int?
-  locale      String     @default("uz")
+  locale      String      @default("uz")
   /// storage key of the PDF (local .data/books or Supabase Storage "books")
-  fileKey     String     @map("file_key")
-  pageCount   Int        @default(0) @map("page_count")
+  fileKey     String      @map("file_key")
+  pageCount   Int         @default(0) @map("page_count")
   /// true if the book had its own table of contents / plan
-  hasPlan     Boolean    @default(false) @map("has_plan")
+  hasPlan     Boolean     @default(false) @map("has_plan")
   /// detected / AI-built lesson plan: { source, lessons: [{ title, objectives, pageFrom, pageTo }] }
   plan        Json?
-  status      BookStatus @default(uploaded)
+  status      BookStatus  @default(uploaded)
   error       String?
-  createdById String     @map("created_by_id")
-  createdAt   DateTime   @default(now()) @map("created_at")
+  createdById String      @map("created_by_id")
+  createdAt   DateTime    @default(now()) @map("created_at")
   pages       BookPage[]
   courses     Course[]
   skills      BookSkill[]
@@ -655,16 +656,16 @@ model Course {
 }
 
 model CourseLesson {
-  id         String                 @id @default(cuid())
-  courseId   String                 @map("course_id")
+  id         String                @id @default(cuid())
+  courseId   String                @map("course_id")
   order      Int
   title      String
   objectives String[]
-  pageFrom   Int?                   @map("page_from")
-  pageTo     Int?                   @map("page_to")
+  pageFrom   Int?                  @map("page_from")
+  pageTo     Int?                  @map("page_to")
   /// base concepts this lesson teaches
-  skillIds   String[]               @map("skill_ids")
-  course     Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  skillIds   String[]              @map("skill_ids")
+  course     Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
   contents   CourseLessonContent[]
 
   @@index([courseId, order])
@@ -696,4 +697,21 @@ model CourseEnrollment {
 
   @@id([userId, courseId])
   @@map("course_enrollments")
+}
+
+/// A student's goal (SPEC-3 §5): the program, where they start and the exam date; the path is built from it.
+model ProgramEnrollment {
+  userId        String    @map("user_id")
+  trackSlug     String    @map("track_slug")
+  /// school grade at enrolment (earlier grades are assumed known until placement)
+  startGrade    Int?      @map("start_grade")
+  examDate      DateTime? @map("exam_date") @db.Date
+  weeklyMinutes Int       @default(150) @map("weekly_minutes")
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, trackSlug])
+  @@map("program_enrollments")
 }

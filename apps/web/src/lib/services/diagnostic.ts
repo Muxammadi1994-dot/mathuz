@@ -10,11 +10,14 @@ export const DIAGNOSTIC_MIN = 20;
 export const DIAGNOSTIC_MAX = 25;
 
 /** One medium question per skill of the track, topped up with easy/hard questions to 20–25 (SPEC 5.3). */
-export async function startDiagnostic(userId: string, trackSlug: string) {
+/** `focus` limits the test to some concepts (placement: verify what the path assumes is known). */
+export async function startDiagnostic(userId: string, trackSlug: string, focus?: string[]) {
   const qs = await db.question.findMany({
     where: {
       reviewStatus: { in: [...PUBLISHED] },
-      skillId: { in: (await trackSkillsOrdered(trackSlug)).map((x) => x.skill.id) },
+      skillId: {
+        in: focus?.length ? focus : (await trackSkillsOrdered(trackSlug)).map((x) => x.skill.id),
+      },
     },
     select: { id: true, skillId: true, difficulty: true },
   });

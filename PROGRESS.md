@@ -198,3 +198,8 @@ verifier 285, e2e 21.
 - Kitob yuklash fon vazifasi, darslarni bilim bazasiga bog'lash (mavjudini qayta ishlatish, yetishmayotganini kitobdan
   qo'shish), kitob sahifalari asosida kontent, kurs darslari ↔ tushunchalar, o'quvchini kitob kursiga yo'naltirish.
 - Testlar: kitob ↔ baza moslash (3), kitob e2e (bazaga bog'lash bilan). Jami: web 87, e2e 28.
+
+## 18-bosqich — Maqsad → yo'l ✅
+- `/path` (Mening yo'lim): keyingi qadamlar, sinflar bo'yicha progress, sur'at va imtihon sanasi, joylashtirish testi;
+  kunlik reja yo'l tartibida.
+- Testlar: yo'l qurish (3), yo'l e2e. Jami: web 90, e2e 29.

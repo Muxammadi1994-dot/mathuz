@@ -45,7 +45,8 @@
     "books": "Books",
     "kb": "Base",
     "jobs": "Jobs",
-    "programs": "Programs"
+    "programs": "Programs",
+    "path": "My path"
   },
   "roles": {
     "student": "Student",
@@ -644,5 +645,40 @@
     "wrong": "Wrong",
     "noQuestions": "The question bank for this program is not filled yet (the mock appears once AI content is generated).",
     "heading": "{name}"
+  },
+  "path": {
+    "title": "My path",
+    "program": "Program: {name}",
+    "change": "Change program",
+    "settings": "Settings",
+    "grade": "Current grade",
+    "examDate": "Exam date",
+    "weekly": "Minutes per week",
+    "save": "Save",
+    "next": "Next steps",
+    "learn": "Learn",
+    "practice": "Practice",
+    "byGrade": "By grade",
+    "gradeN": "Grade {n}",
+    "other": "Other",
+    "remaining": "Concepts left: {n}",
+    "capacity": "Your pace: ≈{n} concepts per week",
+    "needed": "To make the exam date: {n} per week",
+    "finish": "Projected finish: {date}",
+    "onTrack": "You are on track for the exam",
+    "behind": "The pace is not enough — add weekly time or choose group/individual lessons",
+    "verify": "{n} earlier-grade concepts are assumed known",
+    "verifyBtn": "Placement test",
+    "noProgram": "Choose a program first",
+    "choose": "Browse programs",
+    "done": "Everything mastered! Take a mock exam.",
+    "foundation": "foundation",
+    "status": {
+      "mastered": "mastered",
+      "assumed": "assumed known",
+      "weak": "weak",
+      "learning": "learning",
+      "todo": "to do"
+    }
   }
 }

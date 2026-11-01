@@ -45,7 +45,8 @@
     "books": "Kitoblar",
     "kb": "Baza",
     "jobs": "Vazifalar",
-    "programs": "Dasturlar"
+    "programs": "Dasturlar",
+    "path": "Yo‘lim"
   },
   "roles": {
     "student": "O'quvchi",
@@ -644,5 +645,40 @@
     "wrong": "Xato",
     "noQuestions": "Bu dastur uchun savollar bazasi hali to'ldirilmagan (AI kontent yaratilgach mock tayyor bo'ladi).",
     "heading": "{name}"
+  },
+  "path": {
+    "title": "Mening yo‘lim",
+    "program": "Dastur: {name}",
+    "change": "Dasturni almashtirish",
+    "settings": "Sozlamalar",
+    "grade": "Hozirgi sinf",
+    "examDate": "Imtihon sanasi",
+    "weekly": "Haftasiga daqiqa",
+    "save": "Saqlash",
+    "next": "Keyingi qadamlar",
+    "learn": "O‘rganish",
+    "practice": "Mashq",
+    "byGrade": "Sinflar bo‘yicha",
+    "gradeN": "{n}-sinf",
+    "other": "Boshqa",
+    "remaining": "Qolgan tushunchalar: {n}",
+    "capacity": "Sizning sur’atingiz: haftasiga ≈{n} ta tushuncha",
+    "needed": "Imtihongacha ulgurish uchun: haftasiga {n} ta",
+    "finish": "Taxminiy yakun: {date}",
+    "onTrack": "Rejadasiz — imtihongacha ulgurasiz",
+    "behind": "Sur’at yetmaydi — haftalik vaqtni oshiring yoki guruh/individual darsni tanlang",
+    "verify": "{n} ta oldingi sinf tushunchasi “bilaman” deb hisoblangan",
+    "verifyBtn": "Joylashtirish testi",
+    "noProgram": "Avval dastur tanlang",
+    "choose": "Dasturlarni ko‘rish",
+    "done": "Hammasi o‘zlashtirildi! Mock imtihon topshiring.",
+    "foundation": "poydevor",
+    "status": {
+      "mastered": "o‘zlashtirildi",
+      "assumed": "bilaman deb hisoblangan",
+      "weak": "zaif",
+      "learning": "o‘rganilmoqda",
+      "todo": "navbatda"
+    }
   }
 }

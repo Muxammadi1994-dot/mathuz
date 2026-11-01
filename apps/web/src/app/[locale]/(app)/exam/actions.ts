@@ -2,9 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
-import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/auth/guard';
-import { db } from '@/lib/db';
+import { enroll } from '@/lib/services/path';
 import { MockLimitError } from '@/lib/services/mock';
 import { saveExamAnswer, startExam, submitExam } from '@/lib/services/exam';
 
@@ -32,10 +31,9 @@ export async function submitExamAction(resultId: string): Promise<string> {
   return 'done';
 }
 
-/** Student picks a program as their goal (used by the dashboard plan and the learning path). */
+/** Student picks a program as their goal → their personal path is built from it. */
 export async function chooseProgramAction(slug: string) {
   const user = await requireUser(['student']);
-  if (await db.track.findFirst({ where: { slug, status: 'published' } }))
-    await db.profile.update({ where: { userId: user.id }, data: { trackSlug: slug } });
-  revalidatePath(`/${await getLocale()}/programs`);
+  await enroll(user.id, slug);
+  redirect(`/${await getLocale()}/path`);
 }

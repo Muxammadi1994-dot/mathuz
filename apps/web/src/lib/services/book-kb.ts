@@ -64,7 +64,10 @@ export async function mapBookConcepts(bookId: string, userId?: string | null) {
       .map((p) => p.text)
       .join('\n');
   const all = await db.skill.findMany({
-    where: { status: { not: 'archived' }, topic: { unit: { track: { status: { not: 'archived' } } } } },
+    where: {
+      status: { not: 'archived' },
+      topic: { unit: { track: { status: { not: 'archived' } } } },
+    },
     select: { id: true, title: true, aliases: true, gradeFrom: true, gradeTo: true },
   });
   const candidates = all.map((s) => ({

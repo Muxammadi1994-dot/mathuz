@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/guard';
 import { isProgram } from '@/lib/services/curriculum';
+import { enroll } from '@/lib/services/path';
 
 const schema = z.object({
   locale: z.enum(['uz', 'ru', 'en']),
@@ -32,5 +33,6 @@ export async function completeOnboarding(form: FormData) {
       onboarded: true,
     },
   });
+  if (user.role === 'student') await enroll(user.id, d.trackSlug, { grade: d.grade ?? null });
   redirect(`/${d.locale}/dashboard`);
 }
