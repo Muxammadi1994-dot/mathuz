@@ -5,10 +5,11 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
-import { getEnrollment, getOrCreateCourseLessonStage } from '@/lib/services/courses';
+import { getEnrollment } from '@/lib/services/courses';
+import { resolveCourseStage } from '@/lib/services/lesson-engine';
+import '@/lib/jobs/handlers';
+import { StageAccess } from '@/components/stage/stage-access';
 import { voiceProvider } from '@/lib/voice/provider';
-import { AiLimitError } from '@/lib/ai/usage';
-import { LessonLocked } from '@/components/plans/lesson-locked';
 import { StagePlayerClient } from '@/components/stage/stage-loader';
 
 /** A course lesson taught on the board by the AI; resumes from the saved step (SPEC-2 §4). */
@@ -28,14 +29,7 @@ export default async function CourseLessonPage({
   if (!lesson || (lesson.course.status !== 'published' && user.role !== 'admin')) notFound();
   const t = await getTranslations('courses');
   const enrollment = await getEnrollment(user.id, id);
-  let content;
-  try {
-    content = await getOrCreateCourseLessonStage(lesson.id, locale as Locale, user.id);
-  } catch (e) {
-    if (e instanceof AiLimitError)
-      return <LessonLocked reason={e.reason} backHref={`/courses/${id}`} />;
-    throw e;
-  }
+  const r = await resolveCourseStage(lesson.id, locale as Locale, user);
   const startStep = enrollment.lessonIndex === lesson.order ? enrollment.step : 0;
   const next = await db.courseLesson.findFirst({
     where: { courseId: id, order: lesson.order + 1 },
@@ -63,14 +57,18 @@ export default async function CourseLessonPage({
           )}
         </span>
       </nav>
-      <StagePlayerClient
-        key={lesson.id}
-        source={{ kind: 'course', id: lesson.id }}
-        lesson={content}
-        locale={locale}
-        voice={voiceProvider()}
-        startStep={startStep}
-      />
+      <StageAccess r={r} backHref={`/courses/${id}`}>
+        {(content) => (
+          <StagePlayerClient
+            key={lesson.id}
+            source={{ kind: 'course', id: lesson.id }}
+            lesson={content}
+            locale={locale}
+            voice={voiceProvider()}
+            startStep={startStep}
+          />
+        )}
+      </StageAccess>
     </div>
   );
 }

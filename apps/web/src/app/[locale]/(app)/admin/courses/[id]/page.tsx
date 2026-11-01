@@ -7,6 +7,7 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/input';
+import { AutoRefresh } from '@/components/ui/auto-refresh';
 import { pregenerateAction, savePlanAction, togglePublishAction } from '../actions';
 
 export default async function AdminCourse({
@@ -32,8 +33,16 @@ export default async function AdminCourse({
         `${l.order + 1}. ${l.title}${l.objectives.length ? ` | ${l.objectives.join('; ')}` : ''}${l.pageFrom ? ` | p.${l.pageFrom}-${l.pageTo ?? l.pageFrom}` : ''}`,
     )
     .join('\n');
+  const writing = await db.job.count({
+    where: {
+      type: 'lesson.write',
+      status: { in: ['queued', 'running'] },
+      OR: course.lessons.map((l) => ({ payload: { path: ['lessonId'], equals: l.id } })),
+    },
+  });
   return (
     <div className="space-y-4">
+      <AutoRefresh active={writing > 0} ms={3000} />
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">{course.title}</h1>
         <Badge

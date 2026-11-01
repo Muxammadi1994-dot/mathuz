@@ -15,10 +15,14 @@ import { createsCycle } from '../kb/graph';
 import { acceptGenerated, insertQuestions } from '../services/ai-questions';
 import { linkToTopic } from '../services/kb';
 import { trackSkillsOrdered } from '../services/curriculum';
-import { pregenerateCourse } from '../services/courses';
 import { processBook } from '../services/books';
 import { mapBookConcepts } from '../services/book-kb';
-import { LESSON_JOB, runTopicLessonJob } from '../services/lesson-engine';
+import {
+  LESSON_JOB,
+  pregenerateCourse,
+  runCourseLessonJob,
+  runTopicLessonJob,
+} from '../services/lesson-engine';
 import { enqueue, enqueueAndStart, registerHandler } from './queue';
 
 const L3 = (uz: string, ru: string, en: string) => ({ uz, ru, en });
@@ -247,6 +251,11 @@ registerHandler('book.map_concepts', async (p, job) => {
 /** Writes a board lesson (plan → segments → check) and stores it for every student. */
 registerHandler(LESSON_JOB, async (p, job) => {
   await assertBudget();
+  if (typeof p.lessonId === 'string')
+    return runCourseLessonJob(
+      p as { lessonId: string; locale: 'uz' | 'ru' | 'en'; userId?: string },
+      job.id,
+    );
   return runTopicLessonJob(
     p as { topicId: string; locale: 'uz' | 'ru' | 'en'; depth: 'full' | 'deep'; userId?: string },
     job.id,

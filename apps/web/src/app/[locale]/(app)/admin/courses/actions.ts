@@ -8,7 +8,9 @@ import type { Locale } from '@mathuz/ai';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { parseTopicList } from '@/lib/course-plan';
-import { createCourseFromTopics, pregenerateCourse, replacePlan } from '@/lib/services/courses';
+import { createCourseFromTopics, replacePlan } from '@/lib/services/courses';
+import { pregenerateCourse } from '@/lib/services/lesson-engine';
+import '@/lib/jobs/handlers';
 
 const LOCALES = ['uz', 'ru', 'en'] as const;
 

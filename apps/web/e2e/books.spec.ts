@@ -53,6 +53,6 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
   await expect(page.getByTestId('plan-list').locator('li')).toHaveCount(3);
   await page.getByTestId('plan-list').locator('li').first().getByRole('link').click();
   await expect(page.getByTestId('stage-material')).toContainText('yo`nalishga ega kesma', {
-    timeout: 30_000,
+    timeout: 90_000,
   });
 });

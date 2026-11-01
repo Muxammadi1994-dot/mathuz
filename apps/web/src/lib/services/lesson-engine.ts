@@ -305,3 +305,144 @@ export async function storedTopicStage(
   const stored = await storedLessons(topicId, locale);
   return stored.get('deep')?.lesson ?? stored.get('full')?.lesson ?? null;
 }
+
+/* ---------------- course (book) lessons ---------------- */
+
+export async function courseEngineInput(lessonId: string, locale: Locale): Promise<EngineInput> {
+  const lesson = await db.courseLesson.findUniqueOrThrow({
+    where: { id: lessonId },
+    include: { course: { include: { book: true } } },
+  });
+  const previous = await db.courseLesson.findMany({
+    where: { courseId: lesson.courseId, order: { lt: lesson.order } },
+    orderBy: { order: 'desc' },
+    take: 4,
+    select: { title: true },
+  });
+  const { bookSource } = await import('./courses');
+  return {
+    locale,
+    depth: 'full',
+    topic: lesson.title,
+    program: lesson.course.title,
+    grade: lesson.course.book?.grade ?? null,
+    objectives: lesson.objectives,
+    prerequisites: previous.map((p) => p.title).reverse(),
+    sourceText: lesson.course.bookId
+      ? await bookSource(lesson.course.bookId, lesson.pageFrom, lesson.pageTo)
+      : undefined,
+    methodNotes: lesson.course.bookId
+      ? 'This lesson follows the textbook: keep its definitions, notation, order and exercise numbering; refer to the pages ("in the textbook, page …").'
+      : undefined,
+  };
+}
+
+export async function runCourseLessonJob(
+  payload: { lessonId: string; locale: Locale; userId?: string | null },
+  jobId: string,
+) {
+  const input = await courseEngineInput(payload.lessonId, payload.locale);
+  const lesson = await writeLesson(input, payload.userId ?? null, async (pr) => {
+    await db.job.update({ where: { id: jobId }, data: { result: pr as Prisma.InputJsonValue } });
+  });
+  const mock = getAiProvider().isMock;
+  await db.courseLessonContent.upsert({
+    where: { lessonId_locale: { lessonId: payload.lessonId, locale: payload.locale } },
+    update: { contentJson: lesson as unknown as Prisma.InputJsonValue, mock },
+    create: {
+      lessonId: payload.lessonId,
+      locale: payload.locale,
+      contentJson: lesson as unknown as Prisma.InputJsonValue,
+      mock,
+    },
+  });
+  return {
+    segments: lesson.segments?.length ?? 0,
+    steps: lesson.steps.length,
+    issues: lesson.issues?.length ?? 0,
+  };
+}
+
+function runningCourseJob(lessonId: string, locale: string) {
+  return db.job.findFirst({
+    where: {
+      type: LESSON_JOB,
+      AND: [
+        { payload: { path: ['lessonId'], equals: lessonId } },
+        { payload: { path: ['locale'], equals: locale } },
+      ],
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
+/**
+ * A course lesson for a student: free plans see showcase lessons or the first part; paid plans get the full
+ * lesson, written in the background on first visit. Lessons from the old one-shot generator (no segments) are
+ * shown meanwhile and rewritten.
+ */
+export async function resolveCourseStage(
+  lessonId: string,
+  locale: Locale,
+  user: { id: string; role: string },
+): Promise<StageResolution> {
+  const sub = await db.subscription.findUnique({ where: { userId: user.id } });
+  const paid = user.role === 'admin' || planPolicy(sub?.tier).lessonLevel !== 'basic';
+  const hit = await db.courseLessonContent.findUnique({
+    where: { lessonId_locale: { lessonId, locale } },
+  });
+  const mock = getAiProvider().isMock;
+  const usable = hit && (!hit.mock || mock) && stageLessonSchema.safeParse(hit.contentJson).success;
+  const stored = usable ? (hit.contentJson as unknown as BoardLesson) : null;
+  const current = !!stored?.segments?.length;
+  if (!paid) {
+    if (stored && hit!.showcase)
+      return { state: 'ready', lesson: stored, depth: 'full', banner: 'showcase' };
+    if (stored)
+      return {
+        state: 'ready',
+        lesson: teaserOf(stored),
+        depth: 'full',
+        banner: 'teaser',
+        teaserTier: 'plus',
+      };
+    return { state: 'locked', reason: 'plan' };
+  }
+  if (current) return { state: 'ready', lesson: stored!, depth: 'full' };
+  const job = await runningCourseJob(lessonId, locale);
+  if (job && (job.status === 'queued' || job.status === 'running'))
+    return stored
+      ? { state: 'ready', lesson: stored, depth: 'full' }
+      : { state: 'preparing', progress: (job.result as never) ?? null };
+  if (job?.status === 'failed' && Date.now() - job.createdAt.getTime() < 10 * 60_000 && !stored)
+    return { state: 'failed', error: user.role === 'admin' ? job.error : null };
+  try {
+    await assertWithinLimit(user.id, 'generate');
+    await enqueueAndStart(
+      LESSON_JOB,
+      { lessonId, locale, userId: user.id },
+      { createdBy: user.id },
+    );
+  } catch (e) {
+    if (!(e instanceof AiLimitError)) throw e;
+    if (!stored) return { state: 'locked', reason: e.reason };
+  }
+  return stored
+    ? { state: 'ready', lesson: stored, depth: 'full' }
+    : { state: 'preparing', progress: null };
+}
+
+/** Admin: queue all lessons of a course (one background job each). */
+export async function pregenerateCourse(courseId: string, locale: Locale, adminId: string) {
+  const lessons = await db.courseLesson.findMany({
+    where: { courseId },
+    orderBy: { order: 'asc' },
+  });
+  for (const l of lessons)
+    await enqueueAndStart(
+      LESSON_JOB,
+      { lessonId: l.id, locale, userId: adminId },
+      { createdBy: adminId },
+    );
+  return lessons.length;
+}
