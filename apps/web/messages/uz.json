@@ -24,7 +24,13 @@
     "notFound": "Sahifa topilmadi",
     "errorTitle": "Nimadir noto'g'ri ketdi",
     "retry": "Qayta urinish",
-    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining."
+    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining.",
+    "hello": "Salom, {name}!",
+    "menu": "Menyu",
+    "close": "Yopish",
+    "more": "Yana",
+    "collapseMenu": "Menyuni yig'ish",
+    "expandMenu": "Menyuni ochish"
   },
   "nav": {
     "dashboard": "Bosh sahifa",
@@ -485,7 +491,9 @@
     "open": "Doska darsi (AI ustoz)",
     "resumeAt": "{n}-qadamdan davom etiladi",
     "draw": "Doskada yozish",
-    "watch": "Kuzatish"
+    "watch": "Kuzatish",
+    "focus": "Fokus",
+    "exitFocus": "Fokusdan chiqish"
   },
   "courses": {
     "title": "Kurslar",
@@ -876,5 +884,14 @@
     "rewrite": "Qayta yozish",
     "delete": "O'chirish",
     "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi."
+  },
+  "navGroup": {
+    "learn": "O'qish",
+    "practice": "Mashq va imtihon",
+    "lessons": "Darslar",
+    "account": "Hisob",
+    "teach": "O'qitish",
+    "content": "Kontent",
+    "system": "Tizim"
   }
 }

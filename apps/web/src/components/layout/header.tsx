@@ -6,35 +6,34 @@ import { logoutAction } from '@/app/[locale]/(auth)/actions';
 import { Button } from '@/components/ui/button';
 import { LocaleSwitcher } from './locale-switcher';
 import { ThemeToggle } from './theme-toggle';
-import { navForRole } from './nav-items';
+import { MobileMenu } from './app-nav';
+import { navGroupsForRole } from './nav-items';
 
+/**
+ * Top bar. Signed in: menu button (phones), language, theme, streak, log out — the sections live in the sidebar.
+ * Guests: logo + language + theme + log in.
+ */
 export async function Header() {
   const user = await getCurrentUser();
   const t = await getTranslations();
-  const items = user ? navForRole(user.role) : [];
+  const appName = t('common.appName');
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-        <Link href="/" className="flex items-center gap-1.5 font-bold text-primary">
+      <div className="flex h-14 items-center gap-2 px-4">
+        {user && <MobileMenu groups={navGroupsForRole(user.role)} appName={appName} />}
+        <Link
+          href="/"
+          className={`flex items-center gap-1.5 font-bold text-primary ${user ? 'lg:hidden' : ''}`}
+        >
           <Sparkles className="h-5 w-5" aria-hidden />
-          {t('common.appName')}
+          {appName}
         </Link>
-        <nav aria-label="main" className="hidden gap-1 md:flex">
-          {items.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              className="rounded-lg px-3 py-1.5 text-sm hover:bg-muted"
-            >
-              {t(`nav.${i.key}`)}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           {user?.role === 'student' && (
             <span
-              className="hidden items-center gap-1 text-sm text-warning sm:flex"
+              className="hidden items-center gap-1 rounded-full bg-warning/10 px-2 py-1 text-sm font-medium text-warning sm:flex"
               title={t('common.streak', { count: user.streak })}
+              data-testid="streak-badge"
             >
               <Flame className="h-4 w-4" aria-hidden /> {user.streak}
             </span>
@@ -60,22 +59,6 @@ export async function Header() {
           )}
         </div>
       </div>
-      {items.length > 0 && (
-        <nav
-          aria-label="mobile"
-          className="flex gap-1 overflow-x-auto border-t border-border px-2 py-1 md:hidden"
-        >
-          {items.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              className="shrink-0 rounded-lg px-3 py-1.5 text-sm hover:bg-muted"
-            >
-              {t(`nav.${i.key}`)}
-            </Link>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }

@@ -3,7 +3,11 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { cookies } from 'next/headers';
 import { Header } from '@/components/layout/header';
+import { BottomBar, SIDEBAR_COOKIE, Sidebar } from '@/components/layout/app-nav';
+import { navGroupsForRole } from '@/components/layout/nav-items';
+import { getCurrentUser } from '@/lib/auth/session';
 import { themeInitScript } from '@/components/layout/theme-toggle';
 import { readAiConfig } from '@mathuz/ai';
 import '../globals.css';
@@ -48,6 +52,9 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const t = await getTranslations('common');
   const mock = readAiConfig().mock;
+  const user = await getCurrentUser();
+  const groups = user ? navGroupsForRole(user.role) : [];
+  const collapsed = (await cookies()).get(SIDEBAR_COOKIE)?.value === '1';
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
@@ -61,18 +68,29 @@ export default async function LocaleLayout({
           >
             Skip to content
           </a>
-          <Header />
-          {mock && (
-            <div
-              className="bg-accent px-4 py-1 text-center text-xs text-primary"
-              data-testid="mock-banner"
-            >
-              {t('mockMode')}
+          <div className="flex min-h-dvh">
+            {user && (
+              <Sidebar groups={groups} initialCollapsed={collapsed} appName={t('appName')} />
+            )}
+            <div className="flex min-w-0 flex-1 flex-col">
+              <Header />
+              {mock && (
+                <div
+                  className="bg-accent px-4 py-1 text-center text-xs text-primary"
+                  data-testid="mock-banner"
+                >
+                  {t('mockMode')}
+                </div>
+              )}
+              <main
+                id="main"
+                className={`mx-auto w-full max-w-7xl flex-1 px-4 py-6 ${user ? 'pb-24 lg:pb-8' : ''}`}
+              >
+                {children}
+              </main>
             </div>
-          )}
-          <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6">
-            {children}
-          </main>
+          </div>
+          {user && <BottomBar groups={groups} />}
         </NextIntlClientProvider>
       </body>
     </html>

@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   Download,
+  Maximize2,
+  Minimize2,
   MessageCircleQuestion,
   Pause,
   Play,
@@ -200,6 +202,20 @@ export function StagePlayer({
   };
 
   const current = lesson.steps[Math.min(step, lesson.steps.length - 1)];
+  /** Focus mode: collapse the app menu and give the lesson the whole screen. */
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const h = () => setFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', h);
+    return () => document.removeEventListener('fullscreenchange', h);
+  }, []);
+  const focus = () => {
+    window.dispatchEvent(new Event('om:sidebar-collapse'));
+    if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+    else void rootRef.current?.requestFullscreen?.().catch(() => {});
+  };
+
   const downloadTex = () => {
     const blob = new Blob(
       [toStandaloneTex(lesson.title, lesson.materialLatex, locale as MaterialLocale)],
@@ -212,9 +228,29 @@ export function StagePlayer({
   };
 
   return (
-    <div className="space-y-2" data-testid="stage" data-status={status} data-step={step}>
+    <div
+      ref={rootRef}
+      className={cn('space-y-2 bg-background', full && 'overflow-auto p-4')}
+      data-testid="stage"
+      data-status={status}
+      data-step={step}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-xl font-bold">{lesson.title}</h1>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={focus}
+          data-testid="stage-focus"
+          title={t('focus')}
+        >
+          {full ? (
+            <Minimize2 className="h-4 w-4" aria-hidden />
+          ) : (
+            <Maximize2 className="h-4 w-4" aria-hidden />
+          )}
+          <span className="hidden sm:inline">{full ? t('exitFocus') : t('focus')}</span>
+        </Button>
         <div className="flex rounded-lg border border-border p-0.5 lg:hidden" role="tablist">
           {(['material', 'board'] as const).map((x) => (
             <button
@@ -229,7 +265,12 @@ export function StagePlayer({
           ))}
         </div>
       </div>
-      <div className="grid gap-3 lg:h-[calc(100dvh-190px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div
+        className={cn(
+          'grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]',
+          full ? 'lg:h-[calc(100dvh-110px)]' : 'lg:h-[calc(100dvh-190px)]',
+        )}
+      >
         <Card className={cn('flex min-h-0 flex-col p-0', tab !== 'material' && 'hidden lg:flex')}>
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <span className="text-sm font-medium">{t('material')}</span>

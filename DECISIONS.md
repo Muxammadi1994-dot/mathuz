@@ -491,3 +491,13 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - Kamera: doska daftar sahifasi kabi — sahifa kengligiga mos o'zgarmas masshtab, yozilayotgan qator ko'rinib turadi
   (avval bitta qatorga kattalashib ketardi). Darsda asboblar paneli yashiringan; "Doskada yozish" tugmasi o'quvchiga
   asboblarni yoqadi.
+
+## 28-bosqich (1-qism) — Ilova qobig'i: yig'iladigan menyu, telefon menyusi, fokus rejimi
+
+- Kompyuter (≥1024px): chapda guruhlangan menyu ustuni (O'qish / Mashq va imtihon / Darslar / Hisob; o'qituvchi,
+  ota-ona, admin uchun o'z guruhlari), ikonka bilan; bir bosishda 72px ikonka-ustunga yig'iladi, holat cookie'da
+  (sahifa yuklanganda sakramaydi). Faol bo'lim — eng aniq mos keladigan manzil.
+- Telefon/planshet: yuqorida menyu tugmasi (chapdan chiqadigan panel, portal orqali — sticky header ichida qolib
+  ketmaydi), pastda 4 asosiy bo'lim + "Yana". Kontent pastki menyu ostida qolmaydi.
+- Dars ekrani: "Fokus" — menyu yig'iladi va dars butun ekranga ochiladi.
+- Tepadagi panelda faqat til, mavzu, seriya va chiqish; bo'limlar menyuda.

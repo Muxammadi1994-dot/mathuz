@@ -24,7 +24,13 @@
     "notFound": "Page not found",
     "errorTitle": "Something went wrong",
     "retry": "Try again",
-    "tooMany": "Too many attempts. Try again in a minute."
+    "tooMany": "Too many attempts. Try again in a minute.",
+    "hello": "Hello, {name}!",
+    "menu": "Menu",
+    "close": "Close",
+    "more": "More",
+    "collapseMenu": "Collapse menu",
+    "expandMenu": "Expand menu"
   },
   "nav": {
     "dashboard": "Home",
@@ -485,7 +491,9 @@
     "open": "Board lesson (AI teacher)",
     "resumeAt": "Resuming from step {n}",
     "draw": "Draw on the board",
-    "watch": "Watch"
+    "watch": "Watch",
+    "focus": "Focus",
+    "exitFocus": "Exit focus"
   },
   "courses": {
     "title": "Courses",
@@ -876,5 +884,14 @@
     "rewrite": "Rewrite",
     "delete": "Delete",
     "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board."
+  },
+  "navGroup": {
+    "learn": "Learn",
+    "practice": "Practice & exams",
+    "lessons": "Lessons",
+    "account": "Account",
+    "teach": "Teaching",
+    "content": "Content",
+    "system": "System"
   }
 }

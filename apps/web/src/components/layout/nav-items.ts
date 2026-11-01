@@ -1,47 +1,111 @@
 export interface NavItem {
   href: string;
+  /** message id under `nav` */
   key: string;
+  /** lucide icon name (see nav-icons.tsx) */
+  icon: string;
+  /** shown in the phone's bottom bar */
+  primary?: boolean;
 }
 
-/** Navigation items per role. Keys are message ids under `nav`. */
-export function navForRole(role: string): NavItem[] {
+export interface NavGroup {
+  /** message id under `navGroup` (empty = no heading) */
+  key: string;
+  items: NavItem[];
+}
+
+/** Navigation per role, grouped as on a school timetable: learn / practise / lessons / account. */
+export function navGroupsForRole(role: string): NavGroup[] {
   switch (role) {
     case 'parent':
-      return [{ href: '/parent', key: 'children' }];
+      return [
+        { key: '', items: [{ href: '/parent', key: 'children', icon: 'users', primary: true }] },
+        {
+          key: 'account',
+          items: [
+            { href: '/plans', key: 'plans', icon: 'card', primary: true },
+            { href: '/profile', key: 'profile', icon: 'user', primary: true },
+          ],
+        },
+      ];
     case 'teacher':
     case 'center_admin':
       return [
-        { href: '/teacher', key: 'groups' },
-        { href: '/teacher/schedule', key: 'schedule' },
-        { href: '/board', key: 'board' },
+        {
+          key: 'teach',
+          items: [
+            { href: '/teacher', key: 'groups', icon: 'users', primary: true },
+            { href: '/teacher/schedule', key: 'schedule', icon: 'calendar', primary: true },
+            { href: '/board', key: 'board', icon: 'pen', primary: true },
+          ],
+        },
+        {
+          key: 'account',
+          items: [{ href: '/profile', key: 'profile', icon: 'user', primary: true }],
+        },
       ];
     case 'admin':
       return [
-        { href: '/admin', key: 'content' },
-        { href: '/admin/kb', key: 'kb' },
-        { href: '/admin/jobs', key: 'jobs' },
-        { href: '/admin/lessons', key: 'lessons' },
-        { href: '/admin/courses', key: 'courses' },
-        { href: '/admin/books', key: 'books' },
-        { href: '/admin/usage', key: 'usage' },
-        { href: '/admin/products', key: 'products' },
-        { href: '/admin/users', key: 'users' },
+        {
+          key: 'content',
+          items: [
+            { href: '/admin', key: 'content', icon: 'file', primary: true },
+            { href: '/admin/kb', key: 'kb', icon: 'network', primary: true },
+            { href: '/admin/lessons', key: 'lessons', icon: 'presentation', primary: true },
+            { href: '/admin/courses', key: 'courses', icon: 'library' },
+            { href: '/admin/books', key: 'books', icon: 'book' },
+          ],
+        },
+        {
+          key: 'system',
+          items: [
+            { href: '/admin/jobs', key: 'jobs', icon: 'list' },
+            { href: '/admin/usage', key: 'usage', icon: 'wallet', primary: true },
+            { href: '/admin/products', key: 'products', icon: 'tags' },
+            { href: '/admin/users', key: 'users', icon: 'userCog' },
+          ],
+        },
       ];
     default:
       return [
-        { href: '/dashboard', key: 'dashboard' },
-        { href: '/path', key: 'path' },
-        { href: '/programs', key: 'programs' },
-        { href: '/courses', key: 'courses' },
-        { href: '/map', key: 'map' },
-        { href: '/diagnostic', key: 'diagnostic' },
-        { href: '/homework', key: 'homework' },
-        { href: '/mock', key: 'mock' },
-        { href: '/schedule', key: 'schedule' },
-        { href: '/plans', key: 'plans' },
-        { href: '/guide', key: 'guide' },
-        { href: '/board', key: 'board' },
-        { href: '/profile', key: 'profile' },
+        {
+          key: 'learn',
+          items: [
+            { href: '/dashboard', key: 'dashboard', icon: 'home', primary: true },
+            { href: '/path', key: 'path', icon: 'route', primary: true },
+            { href: '/map', key: 'map', icon: 'map', primary: true },
+            { href: '/courses', key: 'courses', icon: 'library' },
+            { href: '/programs', key: 'programs', icon: 'target' },
+          ],
+        },
+        {
+          key: 'practice',
+          items: [
+            { href: '/diagnostic', key: 'diagnostic', icon: 'stethoscope' },
+            { href: '/homework', key: 'homework', icon: 'clipboard' },
+            { href: '/mock', key: 'mock', icon: 'timer' },
+            { href: '/board', key: 'board', icon: 'pen' },
+          ],
+        },
+        {
+          key: 'lessons',
+          items: [
+            { href: '/schedule', key: 'schedule', icon: 'calendar', primary: true },
+            { href: '/plans', key: 'plans', icon: 'card' },
+          ],
+        },
+        {
+          key: 'account',
+          items: [
+            { href: '/guide', key: 'guide', icon: 'help' },
+            { href: '/profile', key: 'profile', icon: 'user' },
+          ],
+        },
       ];
   }
+}
+
+/** Flat list (kept for callers that only need the links). */
+export function navForRole(role: string): NavItem[] {
+  return navGroupsForRole(role).flatMap((g) => g.items);
 }
