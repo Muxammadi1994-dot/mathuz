@@ -34,7 +34,8 @@ export async function reviewBoardAction(
   id: string,
   pngBase64: string,
 ): Promise<
-  { ok: true; review: WhiteboardReview } | { ok: false; error: 'limit' | 'too_large' | 'refused' }
+  | { ok: true; review: WhiteboardReview }
+  | { ok: false; error: 'limit' | 'too_large' | 'refused'; reason?: string }
 > {
   const user = await requireUser();
   if (pngBase64.length > 5_000_000) return { ok: false, error: 'too_large' };
@@ -43,7 +44,7 @@ export async function reviewBoardAction(
   try {
     await assertWithinLimit(user.id);
   } catch (e) {
-    if (e instanceof AiLimitError) return { ok: false, error: 'limit' };
+    if (e instanceof AiLimitError) return { ok: false, error: 'limit', reason: e.reason };
     throw e;
   }
   const locale = (await getLocale()) as 'uz' | 'ru' | 'en';

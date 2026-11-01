@@ -811,5 +811,31 @@
         "hint": "Programs → your program → “Mock exam”: see your level in the exam format."
       }
     }
+  },
+  "aiLimit": {
+    "plan": "This feature (live questions to the AI teacher) comes with a subscription.",
+    "daily": "Today's AI request limit ({limit}) is used up — continue tomorrow or choose a higher plan.",
+    "monthly": "Your monthly AI allowance is used up.",
+    "budget": "AI is temporarily unavailable — please try later. Ready lessons and practice keep working.",
+    "cta": "See plans",
+    "basicTitle": "Basic level",
+    "basic": "This is the basic lesson for the topic: theory, examples and questions. The full board lesson with the AI teacher comes with the “AI lessons” plan.",
+    "basicCta": "See plans"
+  },
+  "lessonLocked": {
+    "title": "The full board lesson for this topic is not prepared yet",
+    "text": "Full lessons, where the AI teacher writes on the board and explains by voice, are prepared with the “AI lessons” plan and above. Meanwhile you can read the basic lesson and practise.",
+    "plans": "See plans",
+    "basic": "Open the basic lesson",
+    "busyTitle": "AI is temporarily busy",
+    "busy": "New lessons will be prepared later. The basic lesson and practice keep working."
+  },
+  "budget": {
+    "title": "Monthly AI budget",
+    "spent": "Spent this month: {spent} / {budget}",
+    "reached": "Budget reached: no new lessons are written and live AI is paused. Ready lessons keep working.",
+    "hint": "At the cap, new AI work stops (protects the API key). Set a limit in the Anthropic console too.",
+    "label": "Budget, $/month",
+    "save": "Save"
   }
 }

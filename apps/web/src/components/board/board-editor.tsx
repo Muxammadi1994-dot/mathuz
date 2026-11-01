@@ -1,5 +1,7 @@
 'use client';
 
+import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
+
 import '@excalidraw/excalidraw/index.css';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
@@ -49,7 +51,6 @@ export function BoardEditor({
   onSceneChange?: (elements: Elements) => void;
 }) {
   const t = useTranslations('board');
-  const tl = useTranslations('lesson');
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [pages, setPages] = useState(
     initialScene.pages.length ? initialScene.pages : [{ id: 'p1', elements: [] }],
@@ -150,7 +151,7 @@ export function BoardEditor({
       const b64 = await toBase64(await pageBlob());
       const r = await reviewBoardAction(id, b64);
       if (!r.ok) {
-        setAiError(r.error);
+        setAiError(r.error === 'limit' ? `limit:${r.reason ?? ''}` : r.error);
         return;
       }
       setReview(r.review);
@@ -307,9 +308,11 @@ export function BoardEditor({
         >
           <p className="mb-1 font-medium">{t('aiTitle')}</p>
           {aiError ? (
-            <p className="text-warning">
-              {aiError === 'limit' ? tl('limit', { limit: '' }) : t('aiError')}
-            </p>
+            aiError.startsWith('limit') ? (
+              <AiLimitNotice reason={aiError.split(':')[1]} />
+            ) : (
+              <p className="text-warning">{t('aiError')}</p>
+            )
           ) : (
             <>
               <p className="mb-2">

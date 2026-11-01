@@ -67,13 +67,13 @@ export async function quickExampleAction(
   roomId: string,
   skillId: string,
   difficulty: number,
-): Promise<QuickExample | { error: 'limit' }> {
+): Promise<QuickExample | { error: 'limit'; reason?: string }> {
   const { user } = await hostRoom(roomId);
   const locale = (await getLocale()) as 'uz' | 'ru' | 'en';
   try {
     await assertWithinLimit(user.id);
   } catch (e) {
-    if (e instanceof AiLimitError) return { error: 'limit' };
+    if (e instanceof AiLimitError) return { error: 'limit', reason: e.reason };
     throw e;
   }
   const skill = await db.skill.findUniqueOrThrow({ where: { id: skillId } });

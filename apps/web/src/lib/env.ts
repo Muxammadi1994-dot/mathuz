@@ -28,6 +28,8 @@ const schema = z.object({
   LIVEKIT_URL: z.string().optional(),
   LIVEKIT_API_KEY: z.string().optional(),
   LIVEKIT_API_SECRET: z.string().optional(),
+  /** default monthly AI budget (USD) for the whole platform; the admin can change it */
+  AI_MONTHLY_BUDGET_USD: z.coerce.number().min(0).default(40),
   PAYMENT_PROVIDER: z.enum(['stub', 'payme', 'click']).default('stub'),
 });
 

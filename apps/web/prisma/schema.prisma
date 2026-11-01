@@ -822,3 +822,12 @@ model UserMilestone {
   @@id([userId, key])
   @@map("user_milestones")
 }
+
+/// Admin-editable settings (e.g. the monthly AI budget).
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}

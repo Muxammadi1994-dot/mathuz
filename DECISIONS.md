@@ -448,3 +448,16 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - Ichki identifikatorlar (`@mathuz/*` paketlar, `mathuz_session` cookie, Docker loyiha/hajm nomlari, repo) ataylab
   o'zgartirilmadi: foydalanuvchiga ko'rinmaydi, ishlayotgan serverda hajmlarni qayta nomlash ma'lumot ko'chirishni
   talab qiladi. Keyinroq alohida, rejalashtirilgan ish sifatida.
+
+## SPEC-4 boshlanishi — obuna iqtisodi va AI byudjeti
+
+- Tarif siyosati (`lib/plans.ts`): kunlik jonli AI so'rovlari, 30 kunlik shaxsiy AI xarajati chegarasi, ochiq dars
+  darajasi, oyiga yozdirish mumkin bo'lgan yangi darslar. Bepul: 0 / $0 / asosiy / 0. AI darslar: 40 / $1.5 / to'liq /
+  10. Pro va markaz: 150 / $5 / chuqur / 30. Test: har pullik tarifning AI chegarasi narxining 30% idan past.
+- AI chaqiruvlari ikki turga bo'lindi: `live` (bitta o'quvchiga javob) va `generate` (hammaga keshlanadigan yangi dars).
+  Rad etish sababi (`plan | daily | monthly | budget`) foydalanuvchiga tushunarli matn va obunaga havola bilan ko'rsatiladi.
+- Platforma oylik byudjeti (`app_settings`, standart `AI_MONTHLY_BUDGET_USD=40`): jonli AI, dars yozish va fon
+  vazifalari oldidan tekshiriladi. API kalitda chegara yo'qligi sababli shu himoya birinchi qilindi. Admin `/admin/usage`
+  da sarf va chegarani ko'radi va o'zgartiradi.
+- Bepul o'quvchi uchun hali yozilmagan mavzu darsi — bazadan yig'ilgan asosiy dars (AI'siz, 0 xarajat); doska darsi
+  yozilmaydi, o'rniga obuna sahifasiga yo'naltiruvchi karta.

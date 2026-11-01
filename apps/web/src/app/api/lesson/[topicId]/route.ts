@@ -8,7 +8,7 @@ import { ndjsonStream } from '@/lib/ai/stream';
 export const dynamic = 'force-dynamic';
 
 export type LessonEvent =
-  | { type: 'meta'; cached: boolean; variant: number; title: string }
+  | { type: 'meta'; cached: boolean; variant: number; title: string; basic?: string }
   | { type: 'intro'; text: string }
   | { type: 'step'; index: number; heading: string; text: string }
   | { type: 'example'; index: number; example: Lesson['examples'][number] }
@@ -34,14 +34,17 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ topi
     result = await getOrCreateLesson({ topicId, locale, variant, userId: user.id });
   } catch (e) {
     if (e instanceof AiLimitError)
-      return NextResponse.json({ error: 'limit', limit: e.limit }, { status: 429 });
+      return NextResponse.json(
+        { error: 'limit', limit: e.limit, reason: e.reason },
+        { status: 429 },
+      );
     throw e;
   }
-  const { lesson, cached } = result;
+  const { lesson, cached, basic } = result;
   const pause = (ms: number) => new Promise((r) => setTimeout(r, cached ? 0 : ms));
 
   async function* events(): AsyncGenerator<LessonEvent> {
-    yield { type: 'meta', cached, variant, title: lesson.title };
+    yield { type: 'meta', cached, variant, title: lesson.title, basic };
     yield { type: 'intro', text: lesson.intro };
     for (const [index, s] of lesson.steps.entries()) {
       await pause(60);

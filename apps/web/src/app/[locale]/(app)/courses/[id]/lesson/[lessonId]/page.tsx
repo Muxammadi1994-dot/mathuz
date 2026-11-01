@@ -7,6 +7,8 @@ import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { getEnrollment, getOrCreateCourseLessonStage } from '@/lib/services/courses';
 import { voiceProvider } from '@/lib/voice/provider';
+import { AiLimitError } from '@/lib/ai/usage';
+import { LessonLocked } from '@/components/plans/lesson-locked';
 import { StagePlayerClient } from '@/components/stage/stage-loader';
 
 /** A course lesson taught on the board by the AI; resumes from the saved step (SPEC-2 §4). */
@@ -26,7 +28,14 @@ export default async function CourseLessonPage({
   if (!lesson || (lesson.course.status !== 'published' && user.role !== 'admin')) notFound();
   const t = await getTranslations('courses');
   const enrollment = await getEnrollment(user.id, id);
-  const content = await getOrCreateCourseLessonStage(lesson.id, locale as Locale, user.id);
+  let content;
+  try {
+    content = await getOrCreateCourseLessonStage(lesson.id, locale as Locale, user.id);
+  } catch (e) {
+    if (e instanceof AiLimitError)
+      return <LessonLocked reason={e.reason} backHref={`/courses/${id}`} />;
+    throw e;
+  }
   const startStep = enrollment.lessonIndex === lesson.order ? enrollment.step : 0;
   const next = await db.courseLesson.findFirst({
     where: { courseId: id, order: lesson.order + 1 },

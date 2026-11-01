@@ -27,7 +27,10 @@ export async function POST(req: NextRequest) {
     await assertWithinLimit(user.id);
   } catch (e) {
     if (e instanceof AiLimitError)
-      return NextResponse.json({ error: 'limit', limit: e.limit }, { status: 429 });
+      return NextResponse.json(
+        { error: 'limit', limit: e.limit, reason: e.reason },
+        { status: 429 },
+      );
     throw e;
   }
   const lesson = await loadStage(source, locale as Locale, user.id);

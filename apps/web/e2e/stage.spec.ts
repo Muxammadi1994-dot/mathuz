@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { registerStudent } from './helpers';
+import { registerStudent, subscribe } from './helpers';
 
 test('board lesson: material + board, AI teaches step by step, check question, interrupt with a question', async ({
   page,
@@ -7,6 +7,7 @@ test('board lesson: material + board, AI teaches step by step, check question, i
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1366, height: 900 });
   await registerStudent(page);
+  await subscribe(page);
   await page.goto('/en/stage/topic/sat-geo-right-trig-t');
   await expect(page.getByTestId('stage-material').locator('section[data-ref]')).not.toHaveCount(0);
   await expect(page.getByTestId('stage-material').locator('.katex').first()).toBeVisible();

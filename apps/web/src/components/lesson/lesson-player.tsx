@@ -1,5 +1,7 @@
 'use client';
 
+import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { RefreshCw } from 'lucide-react';
@@ -32,12 +34,12 @@ export function LessonPlayer({
   const ts = useTranslations('stage');
   const [variant, setVariant] = useState(0);
   const [active, setActive] = useState<string | null>(null);
-  const { lesson, cached, done, error, loading } = useLessonStream(topicId, locale, variant);
+  const { lesson, cached, done, error, loading, basic } = useLessonStream(topicId, locale, variant);
+  const tb = useTranslations('aiLimit');
   const segments = lessonSegments(lesson);
   const seg = (id: string) => cn('rounded-md transition-colors', active === id && 'tts-active');
 
-  if (error?.kind === 'limit')
-    return <p className="text-warning">{t('limit', { limit: error.limit })}</p>;
+  if (error?.kind === 'limit') return <AiLimitNotice reason={error.reason} limit={error.limit} />;
   if (error) return <p className="text-danger">{t('error')}</p>;
 
   return (
@@ -49,6 +51,17 @@ export function LessonPlayer({
         {variant > 0 && <Badge>{t('variant', { n: variant })}</Badge>}
         {cached && <Badge tone="muted">{t('cached')}</Badge>}
       </div>
+      {basic && (
+        <div
+          className="rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm"
+          data-testid="basic-lesson"
+        >
+          <span className="font-semibold">{tb('basicTitle')}.</span> {tb('basic')}{' '}
+          <Link href="/plans" className="font-medium text-primary underline underline-offset-2">
+            {tb('basicCta')}
+          </Link>
+        </div>
+      )}
       {loading && !lesson.intro && <p className="text-muted-foreground">{t('generating')}</p>}
 
       <VoiceControls
@@ -130,7 +143,7 @@ export function LessonPlayer({
           <Button
             variant="outline"
             onClick={() => setVariant((v) => Math.min(3, v + 1))}
-            disabled={variant >= 3}
+            disabled={variant >= 3 || !!basic}
             data-testid="reexplain-btn"
           >
             <RefreshCw className="h-4 w-4" aria-hidden /> {t('reexplain')}

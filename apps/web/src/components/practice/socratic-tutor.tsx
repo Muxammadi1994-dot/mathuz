@@ -11,7 +11,7 @@ import type { TutorSlotProps } from './practice-session';
 /** "Ask the AI tutor" after a wrong answer: a guiding question, never the answer itself. */
 export function SocraticTutor({ question, lastResponse, attemptNo }: TutorSlotProps) {
   const t = useTranslations('practice');
-  const tl = useTranslations('lesson');
+  const ta = useTranslations('aiLimit');
   const [msgs, setMsgs] = useState<{ attempt: number; text: string }[]>([]);
   const [pending, start] = useTransition();
   const asked = msgs.some((m) => m.attempt === attemptNo);
@@ -38,7 +38,13 @@ export function SocraticTutor({ question, lastResponse, attemptNo }: TutorSlotPr
               const r = await socraticAction(question.id, lastResponse);
               setMsgs((p) => [
                 ...p,
-                { attempt: attemptNo, text: 'error' in r ? tl('limit', { limit: '' }) : r.message },
+                {
+                  attempt: attemptNo,
+                  text:
+                    'error' in r
+                      ? `${ta((['plan', 'daily', 'monthly', 'budget'].includes(r.reason ?? '') ? r.reason : 'daily') as 'plan', { limit: '' })}`
+                      : r.message,
+                },
               ]);
             })
           }

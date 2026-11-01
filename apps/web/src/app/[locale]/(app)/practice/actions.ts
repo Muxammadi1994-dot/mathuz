@@ -50,7 +50,7 @@ export async function solutionAction(questionId: string) {
 export async function socraticAction(
   questionId: string,
   studentAnswer: string,
-): Promise<{ message: string } | { error: 'limit' }> {
+): Promise<{ message: string } | { error: 'limit'; reason?: string }> {
   const user = await requireUser();
   const { socraticHelp } = await import('@/lib/services/tutor');
   const { AiLimitError } = await import('@/lib/ai/usage');
@@ -63,7 +63,7 @@ export async function socraticAction(
     });
     return { message: r.message };
   } catch (e) {
-    if (e instanceof AiLimitError) return { error: 'limit' };
+    if (e instanceof AiLimitError) return { error: 'limit', reason: e.reason };
     throw e;
   }
 }

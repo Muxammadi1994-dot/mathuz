@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { login, registerStudent } from './helpers';
+import { login, registerStudent, subscribe } from './helpers';
 
 test('whiteboard: draw, insert formula, show AI, autosave', async ({ page }) => {
   await registerStudent(page);
+  await subscribe(page);
   await page.goto('/en/board');
   await page.getByTestId('new-board').click();
   await expect(page.getByTestId('board-canvas').locator('canvas').first()).toBeVisible({

@@ -811,5 +811,31 @@
         "hint": "«Dasturlar» → dasturingiz → «Mock imtihon»: hozirgi darajangizni imtihon formatida ko'ring."
       }
     }
+  },
+  "aiLimit": {
+    "plan": "Bu imkoniyat (AI o'qituvchi bilan jonli savol-javob) obuna bilan ochiladi.",
+    "daily": "Bugungi AI so'rovlar limiti ({limit}) tugadi — ertaga davom eting yoki yuqoriroq tarifni tanlang.",
+    "monthly": "Oylik AI limitingiz tugadi.",
+    "budget": "AI hozircha vaqtincha band — keyinroq urinib ko'ring. Tayyor darslar va mashqlar ishlayveradi.",
+    "cta": "Tariflarni ko'rish",
+    "basicTitle": "Asosiy daraja",
+    "basic": "Bu mavzuning asosiy darsi: nazariya, misollar va savollar. AI ustoz doskada o'tadigan to'liq dars — «AI darslar» obunasida.",
+    "basicCta": "Obunalarni ko'rish"
+  },
+  "lessonLocked": {
+    "title": "Bu mavzuning doskadagi to'liq darsi hali tayyorlanmagan",
+    "text": "AI ustoz doskada yozib, gapirib o'tadigan to'liq darslar «AI darslar» va undan yuqori obunalarda tayyorlanadi. Hozircha mavzuning asosiy darsini o'qishingiz va mashq qilishingiz mumkin.",
+    "plans": "Obunalarni ko'rish",
+    "basic": "Asosiy darsni ochish",
+    "busyTitle": "AI hozir vaqtincha band",
+    "busy": "Yangi darslar keyinroq tayyorlanadi. Asosiy dars va mashqlar ishlayveradi."
+  },
+  "budget": {
+    "title": "Oylik AI byudjeti",
+    "spent": "Bu oy sarflandi: {spent} / {budget}",
+    "reached": "Byudjet tugadi: yangi darslar yaratilmaydi va jonli AI to'xtatilgan. Tayyor darslar ishlayveradi.",
+    "hint": "Chegaraga yetganda yangi AI ishlari to'xtaydi (API kalitni himoya qiladi). Anthropic konsolida ham chegara qo'ying.",
+    "label": "Byudjet, $/oy",
+    "save": "Saqlash"
   }
 }

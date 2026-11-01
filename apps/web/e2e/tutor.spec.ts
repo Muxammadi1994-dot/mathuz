@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { login, registerStudent } from './helpers';
+import { login, registerStudent, subscribe } from './helpers';
 
 test('AI lesson streams, re-explains differently and answers a question', async ({ page }) => {
   await registerStudent(page);
+  await subscribe(page);
   await page.goto('/en/learn/sat-alg-systems-t');
   await expect(page.getByTestId('lesson-title')).toContainText('Systems');
   await expect(page.getByTestId('lesson-steps')).toBeVisible();
@@ -24,6 +25,7 @@ test('AI lesson streams, re-explains differently and answers a question', async 
 
 test('Socratic tutor gives guidance after a wrong answer', async ({ page }) => {
   await registerStudent(page);
+  await subscribe(page);
   await page.goto('/en/practice/sat-geo-lines-angles');
   await page.getByTestId('answer-input').fill('9999');
   await page.getByTestId('check-btn').click();

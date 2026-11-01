@@ -88,3 +88,16 @@ Stewart, Gelfand) asosida har bir dars quyidagi segmentlardan iborat bo'ladi (ma
 - **Ilova ichida oylik byudjet chegarasi** (masalan $40/oy): chegaraga yetganda yangi dars yaratish to'xtaydi, mavjudlari
   ishlayveradi; admin sahifasida sarf ko'rinadi. API kalitda chegara yo'qligi sababli bu birinchi bo'lib qilinadi.
 - Darslar o'quvchi birinchi ochganda yoki admin tanlagan mavzular uchun oldindan yaratiladi (hammasini birdaniga emas).
+
+## Obuna iqtisodi (tasdiqlangan)
+
+- **Bepul tarif AI'ni ishlatmaydi:** jonli AI (savol, repetitor, doska yordami) yo'q, yangi dars yozdira olmaydi. Hali
+  yozilmagan mavzuda bazadagi nazariya, misol va savollardan yig'ilgan **Asosiy dars** ko'rsatiladi (AI'siz, bepul).
+- **Arzon obunalar zarar keltirmaydi:** har tarifda kunlik so'rov soni + **oylik AI xarajati chegarasi** (narxdan ancha
+  past: AI darslar — $1.5/oy, Pro — $5/oy) va oyiga yozdirish mumkin bo'lgan yangi darslar soni.
+- **Keshdagi darsni ko'rsatish bepul.** Admin ba'zi mavzulardagi To'liq/Chuqur darslarni **namuna** deb belgilaydi —
+  ular hamma uchun ochiq (reklama). Boshqa yuqori darajali darslarda dars rejasi va birinchi segment ochiq, qolgani
+  "bu dars X obunada" chaqirig'i bilan (21–25-bosqichlarda).
+- **Platforma byudjeti:** oylik umumiy AI byudjeti (standart $40, admin o'zgartiradi). Unga yetganda yangi AI ishlari
+  (dars yozish, jonli AI, fon vazifalari) to'xtaydi, tayyor darslar ishlayveradi.
+- Modellar: reja va tekshirish — Opus, segment yozish — Sonnet; arzon tariflarda jonli savollar — tez model.

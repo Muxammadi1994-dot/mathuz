@@ -25,3 +25,10 @@ export async function registerStudent(page: Page, locale = 'en') {
   await page.waitForURL(/dashboard/);
   return email;
 }
+
+/** Subscribes the logged-in student to a product (payment stub activates it immediately). */
+export async function subscribe(page: Page, slug = 'ai', locale = 'en') {
+  await page.goto(`/${locale}/plans`);
+  await page.getByTestId(`subscribe-${slug}`).click();
+  await page.getByTestId('my-subscriptions').waitFor();
+}

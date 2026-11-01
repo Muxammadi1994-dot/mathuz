@@ -1,5 +1,7 @@
 'use client';
 
+import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Send } from 'lucide-react';
@@ -24,7 +26,7 @@ export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: 
   const [q, setQ] = useState('');
   const [log, setLog] = useState<{ role: 'user' | 'assistant'; text: string }[]>([]);
   const [busy, setBusy] = useState(false);
-  const [limit, setLimit] = useState<number | null>(null);
+  const [limit, setLimit] = useState<{ limit: number; reason?: string } | null>(null);
 
   const send = async () => {
     const question = q.trim();
@@ -38,7 +40,7 @@ export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: 
       body: JSON.stringify(endpoint ? endpoint.body(question) : { question, locale, variant }),
     });
     if (res.status === 429) {
-      setLimit(((await res.json()) as { limit: number }).limit);
+      setLimit((await res.json()) as { limit: number; reason?: string });
       setLog((l) => l.slice(0, -1));
       setBusy(false);
       return;
@@ -75,7 +77,7 @@ export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: 
           </div>
         ))}
       </div>
-      {limit !== null && <p className="text-sm text-warning">{t('limit', { limit })}</p>}
+      {limit !== null && <AiLimitNotice reason={limit.reason} limit={limit.limit} />}
       <div className="flex items-end gap-2">
         <Textarea
           rows={2}

@@ -6,6 +6,8 @@ import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { getOrCreateTopicStage } from '@/lib/services/stage';
 import { voiceProvider } from '@/lib/voice/provider';
+import { AiLimitError } from '@/lib/ai/usage';
+import { LessonLocked } from '@/components/plans/lesson-locked';
 import { StagePlayerClient as StagePlayer } from '@/components/stage/stage-loader';
 
 export default async function TopicStage({
@@ -18,7 +20,14 @@ export default async function TopicStage({
   const user = await requireUser();
   if (user.role === 'student') await markMilestone(user.id, 'lesson');
   if (!(await db.topic.findUnique({ where: { id: topicId } }))) notFound();
-  const lesson = await getOrCreateTopicStage(topicId, locale as Locale, user.id);
+  let lesson;
+  try {
+    lesson = await getOrCreateTopicStage(topicId, locale as Locale, user.id);
+  } catch (e) {
+    if (e instanceof AiLimitError)
+      return <LessonLocked reason={e.reason} backHref={`/learn/${topicId}`} />;
+    throw e;
+  }
   return (
     <StagePlayer
       source={{ kind: 'topic', id: topicId }}

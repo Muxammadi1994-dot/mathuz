@@ -27,7 +27,7 @@ export async function getOrCreateTopicStage(
   const key = { topicId_locale_level_variant: { topicId, locale, level, variant: 0 } };
   const hit = await db.lesson.findUnique({ where: key });
   if (hit) return stageLessonSchema.parse(hit.contentJson);
-  await assertWithinLimit(userId);
+  await assertWithinLimit(userId, 'generate');
   const topic = {
     ...(await db.topic.findUniqueOrThrow({
       where: { id: topicId },

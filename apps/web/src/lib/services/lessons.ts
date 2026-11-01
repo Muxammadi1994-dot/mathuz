@@ -1,8 +1,15 @@
 import 'server-only';
 import type { Prisma } from '@prisma/client';
-import { generateLesson, getAiProvider, lessonSchema, type Lesson, type Locale } from '@mathuz/ai';
+import {
+  generateLesson,
+  getAiProvider,
+  lessonSchema,
+  mockLesson,
+  type Lesson,
+  type Locale,
+} from '@mathuz/ai';
 import { db } from '../db';
-import { recordUsage, assertWithinLimit } from '../ai/usage';
+import { AiLimitError, recordUsage, assertWithinLimit, type AiLimitReason } from '../ai/usage';
 import { loc, locList } from '../utils';
 import { PUBLISHED } from './practice';
 import { topicSkills } from './curriculum';
@@ -111,7 +118,13 @@ export async function getOrCreateLesson(opts: {
   level?: string;
   variant?: number;
   userId: string;
-}): Promise<{ lesson: Lesson; cached: boolean; lessonId: string }> {
+}): Promise<{
+  lesson: Lesson;
+  cached: boolean;
+  lessonId: string;
+  /** set when the plan cannot have an AI lesson written: a basic lesson from the knowledge base is shown instead */
+  basic?: AiLimitReason;
+}> {
   // Mock lessons are cached under a separate key so they are never served once a real API key is configured.
   const level = `${opts.level ?? 'standard'}${getAiProvider().isMock ? '~mock' : ''}`;
   const variant = Math.max(0, Math.min(MAX_VARIANTS, opts.variant ?? 0));
@@ -126,8 +139,15 @@ export async function getOrCreateLesson(opts: {
       lessonId: existing.id,
     };
 
-  await assertWithinLimit(opts.userId);
   const { input } = await buildInput(opts.topicId, opts.locale, opts.level ?? 'standard', variant);
+  try {
+    await assertWithinLimit(opts.userId, 'generate');
+  } catch (e) {
+    // no AI for this plan (or budget spent): the basic lesson is assembled from the knowledge base at no cost
+    if (e instanceof AiLimitError)
+      return { lesson: mockLesson(input), cached: false, lessonId: '', basic: e.reason };
+    throw e;
+  }
   const res = await generateLesson(getAiProvider(), input);
   await recordUsage(opts.userId, res.usage);
   const saved = await db.lesson.upsert({

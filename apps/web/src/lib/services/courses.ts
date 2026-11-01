@@ -128,7 +128,7 @@ export async function getOrCreateCourseLessonStage(
     where: { lessonId_locale: { lessonId, locale } },
   });
   if (hit && (hit.mock === ai.isMock || !hit.mock)) return stageLessonSchema.parse(hit.contentJson);
-  await assertWithinLimit(userId);
+  await assertWithinLimit(userId, 'generate');
   const lesson = await db.courseLesson.findUniqueOrThrow({
     where: { id: lessonId },
     include: { course: true },

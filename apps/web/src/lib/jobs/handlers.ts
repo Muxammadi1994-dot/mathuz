@@ -9,7 +9,7 @@ import {
   type Locale,
 } from '@mathuz/ai';
 import { db } from '../db';
-import { recordUsage } from '../ai/usage';
+import { assertBudget, recordUsage } from '../ai/usage';
 import { conceptSlug, findDuplicate } from '../kb/dedup';
 import { createsCycle } from '../kb/graph';
 import { acceptGenerated, insertQuestions } from '../services/ai-questions';
@@ -36,6 +36,7 @@ function demoContent(title: { uz: string; ru: string; en: string }): ConceptCont
 
 /** Writes theory, worked examples and verified practice questions for one concept (SPEC-3 §1 expansion). */
 registerHandler('kb.generate_content', async (p, job) => {
+  await assertBudget();
   const skillId = String(p.skillId);
   const s = await db.skill.findUniqueOrThrow({
     where: { id: skillId },
@@ -132,6 +133,7 @@ registerHandler('kb.generate_content', async (p, job) => {
 
 /** Finds concepts missing from a program topic, de-duplicates them against the base, links or creates them. */
 registerHandler('kb.expand_topic', async (p, job) => {
+  await assertBudget();
   const topicId = String(p.topicId);
   const topic = await db.topic.findUniqueOrThrow({
     where: { id: topicId },
@@ -236,4 +238,7 @@ registerHandler('book.ingest', async (p) => {
   return { bookId };
 });
 
-registerHandler('book.map_concepts', (p, job) => mapBookConcepts(String(p.bookId), job.createdBy));
+registerHandler('book.map_concepts', async (p, job) => {
+  await assertBudget();
+  return mapBookConcepts(String(p.bookId), job.createdBy);
+});
