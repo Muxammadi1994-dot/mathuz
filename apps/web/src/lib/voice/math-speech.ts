@@ -5,6 +5,84 @@
  */
 export type SpeechLocale = 'uz' | 'ru' | 'en';
 
+/* ---------- Uzbek numbers in words (the Uzbek voice cannot read digits like 0,25) ---------- */
+const UZ_UNITS = [
+  'nol',
+  'bir',
+  'ikki',
+  'uch',
+  "to'rt",
+  'besh',
+  'olti',
+  'yetti',
+  'sakkiz',
+  "to'qqiz",
+];
+const UZ_TENS = [
+  '',
+  "o'n",
+  'yigirma',
+  "o'ttiz",
+  'qirq',
+  'ellik',
+  'oltmish',
+  'yetmish',
+  'sakson',
+  "to'qson",
+];
+const UZ_SCALES = ['', 'ming', 'million', 'milliard', 'trillion'];
+const UZ_DENOM = ["o'n", 'yuz', 'ming', "o'n ming", 'yuz ming', 'million'];
+
+function uzBelow1000(n: number): string[] {
+  const out: string[] = [];
+  const h = Math.floor(n / 100);
+  const t = Math.floor((n % 100) / 10);
+  const u = n % 10;
+  if (h) out.push(...(h === 1 ? ['yuz'] : [UZ_UNITS[h]!, 'yuz']));
+  if (t) out.push(UZ_TENS[t]!);
+  if (u) out.push(UZ_UNITS[u]!);
+  return out;
+}
+
+const uzDigits = (d: string) => [...d].map((c) => UZ_UNITS[Number(c)]).join(' ');
+
+/** "125" → "yuz yigirma besh", "1500" → "ming besh yuz". Very long or zero-padded numbers are read digit by digit. */
+export function uzInteger(d: string): string {
+  if (!/^\d+$/.test(d)) return d;
+  if ((d.length > 1 && d.startsWith('0')) || d.length > 15) return uzDigits(d);
+  let n = Number(d);
+  if (n === 0) return 'nol';
+  const groups: string[][] = [];
+  for (let scale = 0; n > 0; scale++, n = Math.floor(n / 1000)) {
+    const g = n % 1000;
+    if (!g) continue;
+    const words = g === 1 && scale === 1 ? [] : uzBelow1000(g);
+    groups.unshift([...words, UZ_SCALES[scale]!].filter(Boolean));
+  }
+  return groups.flat().join(' ');
+}
+
+/** "0,25" → "nol butun yuzdan yigirma besh". */
+export function uzNumber(num: string): string {
+  const m = /^(\d+)(?:[.,](\d+))?$/.exec(num);
+  if (!m) return num;
+  const int = uzInteger(m[1]!);
+  const frac = m[2];
+  if (!frac) return int;
+  if (frac.length > UZ_DENOM.length) return `${int} butun ${uzDigits(frac)}`;
+  return `${int} butun ${UZ_DENOM[frac.length - 1]}dan ${uzInteger(String(Number(frac)))}`;
+}
+
+/** "3" → "uchinchi", "2" → "ikkinchi". */
+export function uzOrdinal(d: string): string {
+  const w = uzInteger(d);
+  return /[aeiou]$/.test(w) ? `${w}nchi` : `${w}inchi`;
+}
+
+/** Attaches an Uzbek case suffix to the last word: ("iks", "ning") → "iksning". */
+const uzSuffix = (w: string, suf: string) => (w ? `${w}${suf}` : suf);
+const isPhrase = (w: string) => w.trim().includes(' ');
+
 interface Lexicon {
   letters: Record<string, string>;
   plus: string;
@@ -70,16 +148,20 @@ const LEX: Record<SpeechLocale, Lexicon> = {
     pm: 'plyus-minus',
     squared: 'kvadrat',
     cubed: 'kub',
-    power: (b, e) => `${b} ning ${e}-darajasi`,
-    frac: (n, d) => `${d} dan ${n}`,
-    sqrt: (x) => `${x} ning kvadrat ildizi`,
-    nroot: (n, x) => `${x} ning ${n}-darajali ildizi`,
+    power: (b, e) => `${uzSuffix(b, 'ning')} ${e} darajasi`,
+    frac: (n, d) =>
+      isPhrase(n) || isPhrase(d) ? `kasr: surati ${n}, maxraji ${d}` : `${uzSuffix(d, 'dan')} ${n}`,
+    sqrt: (x) => `${uzSuffix(x, 'ning')} kvadrat ildizi`,
+    nroot: (n, x) =>
+      n === 'uch'
+        ? `${uzSuffix(x, 'ning')} kub ildizi`
+        : `${uzSuffix(x, 'ning')} ${n} darajali ildizi`,
     degrees: 'gradus',
     percent: 'foiz',
     pi: 'pi',
     table: 'jadval',
     decimalSep: ',',
-    abs: (x) => `${x} ning moduli`,
+    abs: (x) => `${uzSuffix(x, 'ning')} moduli`,
     trig: { sin: 'sinus', cos: 'kosinus', tan: 'tangens', log: 'logarifm', ln: 'natural logarifm' },
     infinity: 'cheksizlik',
     colon: 'nisbatda',
@@ -198,7 +280,9 @@ function speakLetter(ch: string, L: Lexicon): string {
 export function latexToSpeech(tex: string, locale: SpeechLocale): string {
   const L = LEX[locale];
   const out: string[] = [];
-  const s = tex.replace(/\\left|\\right|\\,|\\;|\\!|\\quad|\\displaystyle/g, ' ');
+  const s = tex
+    .replace(/\\left|\\right|\\,|\\;|\\!|\\quad|\\displaystyle/g, ' ')
+    .replace(/\|([^|]+)\|/g, '\\abs{$1}');
   let i = 0;
   const pushWord = (w: string) => {
     if (w) out.push(w);
@@ -243,6 +327,12 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
             i = i2;
             pushWord(L.sqrt(latexToSpeech(x, locale)));
           }
+          break;
+        }
+        case 'abs': {
+          const [x, i2] = readGroup(s, i);
+          i = i2;
+          pushWord(L.abs(latexToSpeech(x, locale)));
           break;
         }
         case 'text':
@@ -330,6 +420,7 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
       if (e === '2') pushWord(locale === 'en' ? `${base} ${L.squared}` : `${base} ${L.squared}`);
       else if (e === '3') pushWord(`${base} ${L.cubed}`);
       else if (e === '\\circ') pushWord(`${base} ${L.degrees}`);
+      else if (locale === 'uz' && /^\d+$/.test(e)) pushWord(L.power(base, uzOrdinal(e)));
       else pushWord(L.power(base, latexToSpeech(e, locale)));
       continue;
     }
@@ -343,7 +434,7 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
     }
     if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(s[i + 1] ?? ''))) {
       const m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i))!;
-      pushWord(m[0].replace('.', L.decimalSep));
+      pushWord(locale === 'uz' ? uzNumber(m[0]) : m[0].replace('.', L.decimalSep));
       i += m[0].length;
       continue;
     }
@@ -380,9 +471,63 @@ export function toSpeech(text: string, locale: SpeechLocale): string {
       if (part.startsWith('$$')) return latexToSpeech(part.slice(2, -2), locale);
       if (part.startsWith('$') && part.endsWith('$') && part.length > 1)
         return latexToSpeech(part.slice(1, -1), locale);
-      return part.replace(/[*_#`]/g, '');
+      return proseToSpeech(part.replace(/[*_#`]/g, ''), locale);
     })
     .join('')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Unicode math in ordinary text (x², √, ≤ …) and, for Uzbek, numbers written with digits. */
+export function proseToSpeech(text: string, locale: SpeechLocale): string {
+  const L = LEX[locale];
+  let t = text
+    .replace(
+      /(^|[^A-Za-z])([a-z])\s*([²³])/g,
+      (_, pre: string, v: string, p: string) =>
+        `${pre}${speakLetter(v, L)} ${p === '²' ? L.squared : L.cubed}`,
+    )
+    .replace(/²/g, ` ${L.squared}`)
+    .replace(/³/g, ` ${L.cubed}`)
+    .replace(/\s=\s/g, ` ${L.equals} `)
+    .replace(/≤/g, ` ${L.le} `)
+    .replace(/≥/g, ` ${L.ge} `)
+    .replace(/≠/g, ` ${L.ne} `)
+    .replace(/≈/g, ` ${L.approx} `)
+    .replace(/±/g, ` ${L.pm} `)
+    .replace(/×|·/g, ` ${L.times} `)
+    .replace(/÷/g, ` ${L.divide} `)
+    .replace(/π/g, ` ${L.pi} `)
+    .replace(/∞/g, ` ${L.infinity} `)
+    .replace(/√\s*(\S+)/g, (_, x: string) => ` ${L.sqrt(x)} `);
+  if (locale !== 'uz')
+    return t
+      .replace(/°/g, ` ${L.degrees}`)
+      .replace(/(\d)\.(\d)/g, (_, a: string, b: string) => `${a}${L.decimalSep}${b}`)
+      .replace(/\s{2,}/g, ' ');
+  const num = '\\d+(?:[.,]\\d+)?';
+  t = t
+    // ordinal ranges 3–6-betlar → "uchinchidan oltinchi betlar"
+    .replace(
+      /(\d+)\s*[–—]\s*(\d+)-(?=[A-Za-zʻ'’])/g,
+      (_, a: string, b: string) => `${uzOrdinal(a)}dan ${uzOrdinal(b)} `,
+    )
+    // ranges 3–6 → "uchdan oltigacha"
+    .replace(
+      new RegExp(`(\\d+)\\s*[–—]\\s*(\\d+)`, 'g'),
+      (_, a: string, b: string) => `${uzInteger(a)}dan ${uzInteger(b)}gacha`,
+    )
+    // ordinals 3-misol → "uchinchi misol"
+    .replace(/(\d+)-(?=[A-Za-zʻ'’])/g, (_, d: string) => `${uzOrdinal(d)} `)
+    // simple fractions 3/4 → "to'rtdan uch"
+    .replace(
+      /(\d+)\s*\/\s*(\d+)/g,
+      (_, a: string, b: string) => `${uzInteger(b)}dan ${uzInteger(a)}`,
+    )
+    .replace(new RegExp(`(${num})\\s*%`, 'g'), (_, n: string) => `${uzNumber(n)} foiz`)
+    .replace(new RegExp(`(${num})\\s*°`, 'g'), (_, n: string) => `${uzNumber(n)} gradus`)
+    // −3 → "minus uch" (only a sign, not a dash between words)
+    .replace(new RegExp(`(^|[\\s(=])[-−](?=\\d)`, 'g'), '$1minus ')
+    .replace(new RegExp(num, 'g'), (n) => uzNumber(n));
+  return t.replace(/\s{2,}/g, ' ');
 }
