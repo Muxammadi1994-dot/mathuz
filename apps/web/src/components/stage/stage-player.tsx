@@ -282,7 +282,12 @@ export function StagePlayer({
           full ? 'lg:h-[calc(100dvh-110px)]' : 'lg:h-[calc(100dvh-190px)]',
         )}
       >
-        <Card className={cn('flex min-h-0 flex-col p-0', tab !== 'material' && 'hidden lg:flex')}>
+        <Card
+          className={cn(
+            'flex min-h-0 min-w-0 flex-col p-0',
+            tab !== 'material' && 'hidden lg:flex',
+          )}
+        >
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <span className="text-sm font-medium">{t('material')}</span>
             {source.kind === 'topic' && (
@@ -312,7 +317,9 @@ export function StagePlayer({
             dangerouslySetInnerHTML={{ __html: material }}
           />
         </Card>
-        <div className={cn('flex min-h-0 flex-col gap-2', tab !== 'board' && 'hidden lg:flex')}>
+        <div
+          className={cn('flex min-h-0 min-w-0 flex-col gap-2', tab !== 'board' && 'hidden lg:flex')}
+        >
           <div
             className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-card p-1.5"
             data-testid="stage-controls"

@@ -15,7 +15,13 @@ test('admin edits a lesson material in LaTeX with a live preview; the handout pr
   );
 
   await page.goto('/en/admin/lessons');
-  await page.getByTestId('lesson-row').first().getByTestId('edit-lesson').click();
+  await page
+    .getByTestId('lesson-row')
+    .filter({ hasText: 'Expressions and equations' })
+    .filter({ hasText: 'EN' })
+    .first()
+    .getByTestId('edit-lesson')
+    .click();
   const src = page.getByTestId('latex-source');
   await expect(src).not.toBeEmpty();
   const mark = `Checked ${Date.now()}`;

@@ -142,3 +142,10 @@ body {
   background: color-mix(in srgb, var(--primary) 10%, transparent);
   outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
 }
+
+/* the teacher's board: no Excalidraw main menu while watching the lesson */
+[data-testid='stage-board'] .main-menu-trigger,
+[data-testid='stage-board'] .layer-ui__wrapper__footer-left,
+[data-testid='stage-board'] .App-bottom-bar {
+  display: none;
+}
