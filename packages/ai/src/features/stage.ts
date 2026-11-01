@@ -3,7 +3,7 @@ import type { AiProvider, AiResult, Locale } from '../types';
 import { tutorSystemPrompt } from './tutor';
 
 /** Coordinates for figures are in grid units inside the step's figure box: origin at its center, y up. */
-const pt = z.tuple([z.number(), z.number()]);
+const pt = z.tuple([z.number(), z.number()]).describe('A point [x, y]: exactly two numbers');
 
 export const boardActionSchema = z.discriminatedUnion('type', [
   z.object({

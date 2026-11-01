@@ -64,7 +64,18 @@ export function sanitizeSchema(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(sanitizeSchema);
   if (!node || typeof node !== 'object') return node;
   const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(node)) if (!UNSUPPORTED.has(k)) out[k] = sanitizeSchema(v);
+  for (const [k, v] of Object.entries(node)) {
+    if (UNSUPPORTED.has(k)) continue;
+    // tuples (e.g. a point [x, y]) are not accepted: "items" must be one schema → use the common item schema
+    if (k === 'items' && Array.isArray(v)) {
+      const items = v.map(sanitizeSchema);
+      const same = items.every((x) => JSON.stringify(x) === JSON.stringify(items[0]));
+      out.items = same ? (items[0] ?? {}) : { anyOf: items };
+      continue;
+    }
+    if (k === 'additionalItems') continue;
+    out[k] = sanitizeSchema(v);
+  }
   return out;
 }
 
