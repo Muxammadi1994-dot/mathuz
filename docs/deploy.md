@@ -57,6 +57,15 @@ keyin `SEED_DEMO_USERS=false`.
 `--profile caddy` siz ishga tushiring — ilova `http://SERVER_IP:8080` da ochiladi (mikrofon va jonli video brauzerda
 faqat HTTPS bilan ishlaydi). Domen paydo bo'lgach, mavjud proksiga `reverse_proxy 127.0.0.1:3000` blokini qo'shing.
 
+### Kichik server (build serverni band qilmasin)
+
+Image'lar GitHub Actions'da yig'iladi (`.github/workflows/images.yml`). Serverda bir marta
+`docker login ghcr.io` (GitHub token, `read:packages`), `deploy/.env` da `MATHUZ_REGISTRY=ghcr.io/<owner>/`, keyin:
+
+```bash
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
+```
+
 ## 4. Yangilash
 
 ```bash

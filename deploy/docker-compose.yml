@@ -6,7 +6,8 @@
 name: mathuz
 
 x-app: &app
-  image: mathuz-web:${MATHUZ_VERSION:-latest}
+  # prebuilt on GitHub: MATHUZ_REGISTRY=ghcr.io/<owner>/ and `pull` instead of `--build`
+  image: ${MATHUZ_REGISTRY:-}mathuz-web:${MATHUZ_VERSION:-latest}
   build:
     context: ..
     dockerfile: apps/web/Dockerfile
@@ -71,7 +72,7 @@ services:
       disable: true
 
   verifier:
-    image: mathuz-verifier:${MATHUZ_VERSION:-latest}
+    image: ${MATHUZ_REGISTRY:-}mathuz-verifier:${MATHUZ_VERSION:-latest}
     build: ../services/verifier
     restart: unless-stopped
     expose: ['8001']
