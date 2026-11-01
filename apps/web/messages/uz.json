@@ -834,7 +834,15 @@
   "guide": {
     "contents": "Mundarija",
     "howTo": "Qanday foydalaniladi:",
-    "open": "Ochish"
+    "open": "Ochish",
+    "forRole": "Kim uchun",
+    "roles": {
+      "student": "O'quvchi",
+      "teacher": "O'qituvchi",
+      "center": "O'quv markazi",
+      "parent": "Ota-ona",
+      "admin": "Administrator"
+    }
   },
   "start": {
     "title": "Boshlash: birinchi qadamlar",

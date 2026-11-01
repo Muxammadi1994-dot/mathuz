@@ -18,7 +18,10 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
-import { GUIDE_INTRO, GUIDE_SECTIONS, type L, type LList } from '@/content/guide';
+import type { L, LList } from '@/content/guide';
+import { GUIDE_ROLES, ROLE_GUIDES, guideRoleFor, type GuideRole } from '@/content/guide-roles';
+import { NAV_ICONS } from '@/components/layout/nav-icons';
+import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -39,16 +42,47 @@ const ICONS: Record<string, LucideIcon> = {
   user: User,
 };
 
-export default async function GuidePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function GuidePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ role?: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requireUser();
+  const user = await requireUser();
   const t = await getTranslations('guide');
+  const own = guideRoleFor(user.role);
+  // everyone may read the other public guides; the administrator guide is for administrators only
+  const visible = GUIDE_ROLES.filter((r) => r !== 'admin' || user.role === 'admin');
+  const asked = (await searchParams).role as GuideRole | undefined;
+  const role = asked && visible.includes(asked) ? asked : own;
+  const guide = ROLE_GUIDES[role];
+  const GUIDE_INTRO = guide;
+  const GUIDE_SECTIONS = guide.sections;
   const l = (locale in GUIDE_INTRO.title ? locale : 'uz') as keyof L;
   const tx = (v: L) => v[l];
   const list = (v: LList) => v[l];
   return (
     <div className="mx-auto max-w-3xl space-y-5">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('forRole')}>
+        {visible.map((r) => (
+          <Link
+            key={r}
+            href={`/guide?role=${r}`}
+            role="tab"
+            aria-selected={r === role}
+            data-testid={`guide-role-${r}`}
+            className={cn(
+              'rounded-full border px-3 py-1 text-sm',
+              r === role ? 'border-primary bg-primary text-primary-foreground' : 'hover:bg-muted',
+            )}
+          >
+            {t(`roles.${r}` as never)}
+          </Link>
+        ))}
+      </div>
       <h1 className="text-2xl font-bold">{tx(GUIDE_INTRO.title)}</h1>
       <p className="text-muted-foreground">{tx(GUIDE_INTRO.lead)}</p>
 
@@ -74,7 +108,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
       </nav>
 
       {GUIDE_SECTIONS.map((s, i) => {
-        const Icon = ICONS[s.icon] ?? BookOpen;
+        const Icon = ICONS[s.icon] ?? NAV_ICONS[s.icon] ?? BookOpen;
         return (
           <Card
             key={s.id}

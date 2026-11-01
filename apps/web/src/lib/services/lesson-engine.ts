@@ -95,6 +95,27 @@ export async function topicEngineInput(
 type Progress = (p: { phase: 'plan' | 'segments'; done: number; total: number }) => Promise<void>;
 
 /** Plan → write every segment → check → one repair → assemble. Usage is billed to `userId`. */
+/** How many lesson segments are written at the same time (API rate limits allow a few). */
+const LESSON_CONCURRENCY = Math.max(1, Number(process.env.LESSON_CONCURRENCY ?? 3) || 3);
+
+/** Promise.all with at most `limit` tasks in flight; results keep the input order. */
+export async function mapLimit<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i] as T, i);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
 export async function writeLesson(
   input: EngineInput,
   userId: string | null,
@@ -105,10 +126,11 @@ export async function writeLesson(
   const p = await planLesson(ai, input, () => mockLessonPlan(input));
   await recordUsage(userId, p.usage);
   const plan = p.data;
-  const segments: LessonSegment[] = [];
-  const allIssues: string[] = [];
-  for (const [i, segment] of plan.segments.entries()) {
-    await progress?.({ phase: 'segments', done: i, total: plan.segments.length });
+  // Segments depend only on the plan (titles of earlier ones), so they are written in parallel.
+  const total = plan.segments.length;
+  let done = 0;
+  await progress?.({ phase: 'segments', done, total });
+  const written = await mapLimit(plan.segments, LESSON_CONCURRENCY, async (segment, i) => {
     const before = plan.segments.slice(0, i).map((s) => s.title);
     const args = { input, plan, segment, before };
     let r = await writeSegment(ai, args, () => mockLessonSegment(args));
@@ -121,9 +143,11 @@ export async function writeLesson(
       await recordUsage(userId, r.usage);
       issues = checkSegment(r.data);
     }
-    allIssues.push(...issues.map((x) => `${segment.id}: ${x}`));
-    segments.push(r.data);
-  }
+    await progress?.({ phase: 'segments', done: ++done, total });
+    return { data: r.data, issues: issues.map((x) => `${segment.id}: ${x}`) };
+  });
+  const segments: LessonSegment[] = written.map((w) => w.data);
+  const allIssues = written.flatMap((w) => w.issues);
   await progress?.({ phase: 'segments', done: plan.segments.length, total: plan.segments.length });
   return {
     ...assembleLesson(plan, segments, input.depth),

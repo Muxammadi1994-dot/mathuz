@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { registerStudent } from './helpers';
+import { login, registerStudent } from './helpers';
 
 test('new student sees the getting-started checklist and a full guide; steps tick off as they are done', async ({
   page,
@@ -26,4 +26,20 @@ test('new student sees the getting-started checklist and a full guide; steps tic
 
   await page.getByTestId('hide-start').click();
   await expect(page.getByTestId('getting-started')).toHaveCount(0);
+});
+
+test('teachers get their own guide; the admin guide is only listed for administrators', async ({
+  page,
+}) => {
+  await login(page, 'teacher@onlinemath.uz', 'en');
+  await page.goto('/en/guide');
+  await expect(page.getByRole('heading', { name: 'Teacher guide' })).toBeVisible();
+  for (const id of ['t-groups', 't-homework', 't-schedule', 't-live'])
+    await expect(page.getByTestId(`guide-${id}`)).toBeVisible();
+  await expect(page.getByTestId('guide-role-admin')).toHaveCount(0);
+  await page.getByTestId('guide-role-parent').click();
+  await expect(page.getByTestId('guide-p-report')).toBeVisible();
+  // asking for the admin guide directly falls back to the teacher's own
+  await page.goto('/en/guide?role=admin');
+  await expect(page.getByRole('heading', { name: 'Teacher guide' })).toBeVisible();
 });

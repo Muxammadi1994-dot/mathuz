@@ -24,6 +24,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
           key: 'account',
           items: [
             { href: '/plans', key: 'plans', icon: 'card', primary: true },
+            { href: '/guide', key: 'guide', icon: 'help' },
             { href: '/profile', key: 'profile', icon: 'user', primary: true },
           ],
         },
@@ -41,7 +42,10 @@ export function navGroupsForRole(role: string): NavGroup[] {
         },
         {
           key: 'account',
-          items: [{ href: '/profile', key: 'profile', icon: 'user', primary: true }],
+          items: [
+            { href: '/guide', key: 'guide', icon: 'help' },
+            { href: '/profile', key: 'profile', icon: 'user', primary: true },
+          ],
         },
       ];
     case 'admin':
@@ -71,6 +75,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/admin/usage', key: 'usage', icon: 'wallet', primary: true },
             { href: '/admin/products', key: 'products', icon: 'tags' },
             { href: '/admin/users', key: 'users', icon: 'userCog' },
+            { href: '/guide', key: 'guide', icon: 'help' },
           ],
         },
       ];

@@ -546,3 +546,15 @@ Barcha rollar sahifalari (30 ta) skrinshot bilan ko'rib chiqildi; topilganlar tu
 - Mavzu darsi sahifasi va xaritada doska darsiga ko'zga tashlanadigan tugma.
 - Bosh sahifa qayta ishlandi: doska darsining ko'rinishi, "qanday ishlaydi" (3 qadam), imkoniyatlar, dasturlar va
   ro'yxatdan o'tishga chaqiriq; telefonda bir ustunda.
+
+## Maktab kontenti, rol qo'llanmalari, dars tezligi
+
+- Bo'sh maktab tushunchalari (1–11-sinf) uchun nazariya, ishlangan misollar va savol shablonlari **qo'lda** yozildi
+  (`packages/content/src/school/*.ts`, `kit.ts` yordamchilari). Id'lar `base/school.ts` bilan bir xil; bunday
+  tushuncha maktab daraxtida to'liq kontent bilan chiqadi, savollar `curriculum.json`ga tushadi va SymPy bilan
+  qayta hisoblanadi (`services/verifier/tests/test_content.py`). Mualliflar uchun tez tekshiruv:
+  `pnpm --filter @mathuz/content exec tsx scripts/check-school.ts g7`.
+- Qo'llanma har rol uchun (o'quvchi, o'qituvchi, o'quv markazi, ota-ona, admin) — `/guide?role=…`; admin qo'llanmasi
+  faqat adminlarga. `docs/qollanma.md` shu ma'lumotdan yig'iladi (`apps/web/scripts/guide-md.ts`).
+- Dars segmentlari parallel yoziladi (`LESSON_CONCURRENCY`, standart 3): har segment faqat rejaga tayanadi, narx
+  o'zgarmaydi, vaqt ~3 baravar qisqaradi. Qolgan tezlik takliflari — `docs/TAKLIF-dars-tezligi.md` (kelishiladi).

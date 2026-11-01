@@ -834,7 +834,15 @@
   "guide": {
     "contents": "Contents",
     "howTo": "How to use it:",
-    "open": "Open"
+    "open": "Open",
+    "forRole": "Who it is for",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "center": "Learning centre",
+      "parent": "Parent",
+      "admin": "Administrator"
+    }
   },
   "start": {
     "title": "Getting started: first steps",
