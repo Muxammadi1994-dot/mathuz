@@ -528,3 +528,10 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   kompilyatsiya bo'lmaydigan formula bilan saqlanmaydi (serverda ham tekshiriladi). Doska ssenariysi o'zgarmaydi.
 - O'quvchi uchun konspekt `/stage/topic/<id>/print`: maqsadlar, material, xulosa; brauzerning "PDF sifatida saqlash"
   bilan PDF bo'ladi (ilova qobig'i chop etishda yashiriladi). `.tex` yuklab olish saqlangan.
+
+## 25-bosqich — Daraja va obuna (yakun)
+
+- Darajalar: Asosiy (bepul, bazadan matnli dars) / To'liq (AI darslar: doskada 20–30 daq) / Chuqur (Pro: 35–45 daq,
+  isbotlar, imtihon/olimpiada misollari). Obuna sahifasida darajalar jadvali va admin belgilagan namuna darslar ro'yxati.
+- Shaxsiy moslash: darslar umumiy (kesh), shuning uchun moslash dars atrofida — mavzuga kerakli, lekin o'quvchida zaif
+  (≥2 urinish, p < 0.6) oldingi tushunchalar darsdan oldin "avval takrorlang" havolalari bilan ko'rsatiladi.

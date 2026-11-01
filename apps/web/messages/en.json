@@ -870,7 +870,8 @@
     "depth": {
       "full": "full",
       "deep": "in-depth"
-    }
+    },
+    "review": "This lesson builds on topics that are still weak for you. Review them briefly first:"
   },
   "adminLessons": {
     "title": "AI teacher lessons",
@@ -916,5 +917,24 @@
     "print": "Print / PDF",
     "objectives": "Lesson objectives",
     "summary": "Summary"
+  },
+  "lessonLevels": {
+    "title": "What lessons each plan includes",
+    "showcase": "Showcase lessons — open in full even without a subscription:",
+    "basic": {
+      "name": "Basic",
+      "plan": "Free",
+      "text": "The topic’s theory, worked examples and questions as text; practice and a daily plan."
+    },
+    "full": {
+      "name": "Full",
+      "plan": "“AI lessons” and above",
+      "text": "The AI teacher writes on the board by hand and teaches by voice for 20–30 minutes: simple to complex, an example ladder, typical mistakes, questions; “I don’t get it” and live Q&A."
+    },
+    "deep": {
+      "name": "In-depth",
+      "plan": "Pro, small group, individual",
+      "text": "An extended 35–45 minute lesson: proofs, exam- and olympiad-level problems, extra strategies; more live AI."
+    }
   }
 }

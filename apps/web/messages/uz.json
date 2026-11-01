@@ -870,7 +870,8 @@
     "depth": {
       "full": "to'liq",
       "deep": "chuqur"
-    }
+    },
+    "review": "Bu dars uchun quyidagi mavzular kerak — ular sizda hali zaif. Avval qisqa takrorlab oling:"
   },
   "adminLessons": {
     "title": "AI ustoz darslari",
@@ -916,5 +917,24 @@
     "print": "Chop etish / PDF",
     "objectives": "Dars maqsadlari",
     "summary": "Xulosa"
+  },
+  "lessonLevels": {
+    "title": "Qaysi obunada qanday darslar",
+    "showcase": "Namuna darslar — obunasiz ham to'liq ko'rishingiz mumkin:",
+    "basic": {
+      "name": "Asosiy",
+      "plan": "Bepul",
+      "text": "Mavzuning nazariyasi, ishlangan misollar va savollar matn ko'rinishida; mashq va kunlik reja."
+    },
+    "full": {
+      "name": "To'liq",
+      "plan": "«AI darslar» va undan yuqori",
+      "text": "AI ustoz doskada qo'lda yozib, ovoz bilan 20–30 daqiqalik dars o'tadi: soddadan murakkabga, misollar zinapoyasi, tipik xatolar, savollar; «Tushunmadim» va jonli savol-javob."
+    },
+    "deep": {
+      "name": "Chuqur",
+      "plan": "Pro, kichik guruh, individual",
+      "text": "35–45 daqiqalik kengaytirilgan dars: isbotlar, imtihon va olimpiada darajasidagi misollar, qo'shimcha strategiyalar; ko'proq jonli AI."
+    }
   }
 }

@@ -456,3 +456,33 @@ export async function pregenerateCourse(courseId: string, locale: Locale, adminI
     );
   return lessons.length;
 }
+
+/**
+ * Personal adaptation around a shared lesson (SPEC-4 §25): prerequisites of the topic's concepts that this student
+ * has practised but not mastered (or failed), so the lesson page can suggest a quick review first.
+ */
+export async function weakPrerequisites(userId: string, topicId: string, locale: Locale) {
+  const ids = (await topicSkills(topicId)).map((s) => s.id);
+  const edges = await db.skillEdge.findMany({
+    where: { toId: { in: ids }, fromId: { notIn: ids } },
+    include: { from: { select: { id: true, title: true, topicId: true, status: true } } },
+  });
+  if (!edges.length) return [];
+  const mastery = await db.skillMastery.findMany({
+    where: { userId, skillId: { in: edges.map((e) => e.fromId) } },
+  });
+  const weak = new Set(
+    mastery.filter((m) => m.attempts >= 2 && m.pKnown < 0.6).map((m) => m.skillId),
+  );
+  const seen = new Set<string>();
+  return edges
+    .filter(
+      (e) =>
+        weak.has(e.fromId) &&
+        e.from.status === 'published' &&
+        !seen.has(e.fromId) &&
+        seen.add(e.fromId),
+    )
+    .slice(0, 3)
+    .map((e) => ({ id: e.fromId, title: loc(e.from.title, locale), topicId: e.from.topicId }));
+}

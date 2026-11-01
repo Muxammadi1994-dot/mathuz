@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
 import { activeEntitlements, listProducts } from '@/lib/services/subscriptions';
+import { db } from '@/lib/db';
+import { Link } from '@/i18n/navigation';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,7 +14,17 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const user = await requireUser();
   const t = await getTranslations('plans');
-  const [products, mine] = await Promise.all([listProducts(), activeEntitlements(user.id)]);
+  const [products, mine, showcase] = await Promise.all([
+    listProducts(),
+    activeEntitlements(user.id),
+    db.lesson.findMany({
+      where: { showcase: true, locale, level: { startsWith: 'board-' } },
+      include: { topic: { select: { title: true } } },
+      take: 6,
+      orderBy: { createdAt: 'desc' },
+    }),
+  ]);
+  const tl = await getTranslations('lessonLevels');
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   const money = new Intl.NumberFormat(locale);
   return (
@@ -67,6 +79,35 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
           );
         })}
       </div>
+      <section className="space-y-3" data-testid="lesson-levels">
+        <h2 className="text-lg font-semibold">{tl('title')}</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {(['basic', 'full', 'deep'] as const).map((lv) => (
+            <Card key={lv} className="space-y-1">
+              <p className="font-semibold">{tl(`${lv}.name`)}</p>
+              <p className="text-xs text-primary">{tl(`${lv}.plan`)}</p>
+              <p className="text-sm text-muted-foreground">{tl(`${lv}.text`)}</p>
+            </Card>
+          ))}
+        </div>
+        {showcase.length > 0 && (
+          <div className="space-y-1" data-testid="showcase-list">
+            <p className="text-sm font-medium">{tl('showcase')}</p>
+            <div className="flex flex-wrap gap-2">
+              {showcase.map((l) => (
+                <Link
+                  key={l.id}
+                  href={`/stage/topic/${l.topicId}`}
+                  className="rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-sm text-primary hover:bg-primary/10"
+                >
+                  {loc(l.topic.title, locale)} ·{' '}
+                  {tl(l.level.startsWith('board-deep') ? 'deep.name' : 'full.name')}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
       <p className="text-xs text-muted-foreground">{t('stub')}</p>
     </div>
   );

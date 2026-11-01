@@ -14,10 +14,13 @@ import { Button } from '@/components/ui/button';
 export async function StageAccess({
   r,
   backHref,
+  review = [],
   children,
 }: {
   r: StageResolution;
   backHref: string;
+  /** weak prerequisites of this student: suggest a quick review before the lesson */
+  review?: { id: string; title: string }[];
   children: (lesson: Extract<StageResolution, { state: 'ready' }>['lesson']) => ReactNode;
 }) {
   const t = await getTranslations('stageAccess');
@@ -56,6 +59,23 @@ export async function StageAccess({
             {t('cta')}
           </Link>
         </p>
+      )}
+      {review.length > 0 && (
+        <div
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm"
+          data-testid="stage-review"
+        >
+          <span>{t('review')}</span>
+          {review.map((x) => (
+            <Link
+              key={x.id}
+              href={`/practice/${x.id}`}
+              className="rounded-full border border-warning/50 bg-card px-2 py-0.5 text-xs hover:bg-muted"
+            >
+              {x.title}
+            </Link>
+          ))}
+        </div>
       )}
       {children(r.lesson)}
     </div>

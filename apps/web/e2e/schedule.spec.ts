@@ -11,15 +11,19 @@ test('subscriptions and live lessons: teacher opens a slot, student needs a plan
 
   await login(teacher, 'teacher@onlinemath.uz', 'en');
   await teacher.goto('/en/teacher/schedule');
-  // a unique free time (the teacher cannot have two lessons at once — re-runs must not collide)
-  const d = new Date(Date.now() + (2 + Math.floor(Math.random() * 25)) * 86_400_000);
-  const hh = String(8 + Math.floor(Math.random() * 12)).padStart(2, '0');
-  const mm = String(Math.floor(Math.random() * 12) * 5).padStart(2, '0');
-  const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${hh}:${mm}`;
-  await teacher.getByTestId('slot-start').fill(local);
-  await teacher.getByTestId('slot-mode').selectOption('individual');
-  await teacher.getByTestId('slot-topic').fill(topic);
-  await teacher.getByTestId('slot-create').click();
+  // a free time (the teacher cannot have two lessons at once): try random times until one is accepted
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const d = new Date(Date.now() + (2 + Math.floor(Math.random() * 25)) * 86_400_000);
+    const hh = String(8 + Math.floor(Math.random() * 12)).padStart(2, '0');
+    const mm = String(Math.floor(Math.random() * 12) * 5).padStart(2, '0');
+    const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${hh}:${mm}`;
+    await teacher.getByTestId('slot-start').fill(local);
+    await teacher.getByTestId('slot-mode').selectOption('individual');
+    await teacher.getByTestId('slot-topic').fill(topic);
+    await teacher.getByTestId('slot-create').click();
+    await teacher.waitForLoadState('networkidle');
+    if (await teacher.getByTestId('teacher-slots').getByText(topic).count()) break;
+  }
   await expect(teacher.getByTestId('teacher-slots')).toContainText(topic);
 
   await registerStudent(student);
