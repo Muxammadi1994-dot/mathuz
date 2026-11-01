@@ -18,7 +18,7 @@ export async function Header() {
   const t = await getTranslations();
   const appName = t('common.appName');
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b print:hidden border-border bg-background/85 backdrop-blur">
       <div className="flex h-14 items-center gap-2 px-4">
         {user && <MobileMenu groups={navGroupsForRole(user.role)} appName={appName} />}
         <Link

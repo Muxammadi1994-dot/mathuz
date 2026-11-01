@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   Download,
+  Printer,
   HelpCircle,
   Maximize2,
   Minimize2,
@@ -284,6 +285,18 @@ export function StagePlayer({
         <Card className={cn('flex min-h-0 flex-col p-0', tab !== 'material' && 'hidden lg:flex')}>
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <span className="text-sm font-medium">{t('material')}</span>
+            {source.kind === 'topic' && (
+              <Button asChild size="sm" variant="ghost">
+                <a
+                  href={`/${locale}/stage/topic/${source.id}/print`}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid="stage-print"
+                >
+                  <Printer className="h-4 w-4" aria-hidden /> {t('print')}
+                </a>
+              </Button>
+            )}
             <Button size="sm" variant="ghost" onClick={downloadTex}>
               <Download className="h-4 w-4" aria-hidden /> {t('downloadTex')}
             </Button>

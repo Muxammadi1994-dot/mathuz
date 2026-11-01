@@ -496,7 +496,8 @@
     "exitFocus": "Fokusdan chiqish",
     "confused": "Tushunmadim",
     "confusedQuestion": "Shu joyni tushunmadim. Iltimos, boshqacha, oddiyroq so'zlar va yangi misol bilan qadamma-qadam tushuntiring.",
-    "parts": "Dars qismlari"
+    "parts": "Dars qismlari",
+    "print": "Konspekt (PDF)"
   },
   "courses": {
     "title": "Kurslar",
@@ -887,7 +888,8 @@
     "unshowcase": "Namunadan olish",
     "rewrite": "Qayta yozish",
     "delete": "O'chirish",
-    "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi."
+    "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi.",
+    "edit": "Tahrirlash"
   },
   "navGroup": {
     "learn": "O'qish",
@@ -897,5 +899,22 @@
     "teach": "O'qitish",
     "content": "Kontent",
     "system": "Tizim"
+  },
+  "latexEditor": {
+    "title": "Dars materiali",
+    "hint": "Chapda LaTeX manba, o'ngda darslik ko'rinishi. Har bir formula yozilayotganda tekshiriladi; kompilyatsiya bo'lmaydigan formula bilan saqlanmaydi. Doska ssenariysi o'zgarmaydi.",
+    "issues": "{n} ta izoh",
+    "ok": "Xatolar yo'q",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "notSaved": "Saqlanmadi — formulalarni tuzating",
+    "source": "LaTeX manba",
+    "open": "Darsni ko'rish"
+  },
+  "print": {
+    "handout": "Konspekt",
+    "print": "Chop etish / PDF",
+    "objectives": "Dars maqsadlari",
+    "summary": "Xulosa"
   }
 }

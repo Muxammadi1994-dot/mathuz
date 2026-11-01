@@ -496,7 +496,8 @@
     "exitFocus": "Exit focus",
     "confused": "I don't get it",
     "confusedQuestion": "I didn't understand this part. Please explain it differently — in simpler words, with a new example, step by step.",
-    "parts": "Lesson parts"
+    "parts": "Lesson parts",
+    "print": "Handout (PDF)"
   },
   "courses": {
     "title": "Courses",
@@ -887,7 +888,8 @@
     "unshowcase": "Remove showcase",
     "rewrite": "Rewrite",
     "delete": "Delete",
-    "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board."
+    "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board.",
+    "edit": "Edit"
   },
   "navGroup": {
     "learn": "Learn",
@@ -897,5 +899,22 @@
     "teach": "Teaching",
     "content": "Content",
     "system": "System"
+  },
+  "latexEditor": {
+    "title": "Lesson material",
+    "hint": "LaTeX source on the left, textbook preview on the right. Every formula is checked as you type; material with a formula that does not compile is not saved. The board script is unchanged.",
+    "issues": "{n} notes",
+    "ok": "No problems",
+    "save": "Save",
+    "saved": "Saved",
+    "notSaved": "Not saved — fix the formulas",
+    "source": "LaTeX source",
+    "open": "Open the lesson"
+  },
+  "print": {
+    "handout": "Handout",
+    "print": "Print / PDF",
+    "objectives": "Lesson objectives",
+    "summary": "Summary"
   }
 }

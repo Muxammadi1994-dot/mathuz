@@ -110,3 +110,15 @@ export function checkSegment(seg: LessonSegment): string[] {
   });
   return issues;
 }
+
+/** Problems in a whole lesson material (admin LaTeX editor, before saving). */
+export function checkMaterial(latex: string): string[] {
+  const issues: string[] = [];
+  checkText('material', latex, issues);
+  if (/\\(usepackage|documentclass|includegraphics|tikz)/.test(latex))
+    issues.push('material: preamble/figures are not allowed, write body text only');
+  const opens = (latex.match(/\\begin\{/g) ?? []).length;
+  const closes = (latex.match(/\\end\{/g) ?? []).length;
+  if (opens !== closes) issues.push(`material: ${opens} \\begin vs ${closes} \\end`);
+  return issues;
+}

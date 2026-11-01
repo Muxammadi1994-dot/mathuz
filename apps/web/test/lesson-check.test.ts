@@ -71,3 +71,15 @@ describe('lesson checker', () => {
     expect(l.steps.every((s) => l.materialLatex.includes(`\\label{${s.materialRef}}`))).toBe(true);
   });
 });
+
+describe('material check (LaTeX editor)', () => {
+  it('accepts good material and reports broken environments and formulas', async () => {
+    const { checkMaterial } = await import('@/lib/lesson/check');
+    expect(
+      checkMaterial('\\section{A}\\label{sec:a}\n\\begin{definition}$x^2$\\end{definition}'),
+    ).toEqual([]);
+    const bad = checkMaterial('\\begin{theorem} $\\frac{1}{$ ').join('\n');
+    expect(bad).toContain('does not compile');
+    expect(bad).toContain('\\begin vs');
+  });
+});

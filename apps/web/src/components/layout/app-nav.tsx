@@ -117,7 +117,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-card/60 backdrop-blur transition-[width] duration-200 lg:flex',
+        'sticky top-0 hidden h-dvh shrink-0 flex-col border-r print:hidden border-border bg-card/60 backdrop-blur transition-[width] duration-200 lg:flex',
         collapsed ? 'w-[72px]' : 'w-64',
       )}
       data-testid="sidebar"
@@ -225,7 +225,7 @@ export function BottomBar({ groups }: { groups: NavGroup[] }) {
   return (
     <nav
       aria-label="tabs"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t print:hidden border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       data-testid="bottom-bar"
     >
       <ul className="mx-auto flex max-w-lg">

@@ -76,7 +76,7 @@ export default async function LocaleLayout({
               <Header />
               {mock && (
                 <div
-                  className="bg-accent px-4 py-1 text-center text-xs text-primary"
+                  className="bg-accent px-4 py-1 text-center text-xs text-primary print:hidden"
                   data-testid="mock-banner"
                 >
                   {t('mockMode')}

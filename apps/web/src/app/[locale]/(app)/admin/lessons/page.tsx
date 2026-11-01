@@ -92,6 +92,11 @@ export default async function AdminLessons({ params }: { params: Promise<{ local
                         {r.showcase ? t('unshowcase') : t('makeShowcase')}
                       </Button>
                     </form>
+                    <Button asChild size="sm" variant="ghost">
+                      <Link href={`/admin/lessons/${r.id}`} data-testid="edit-lesson">
+                        {t('edit')}
+                      </Link>
+                    </Button>
                     <form action={rewriteLessonAction.bind(null, r.id)}>
                       <Button size="sm" variant="ghost" type="submit">
                         {t('rewrite')}

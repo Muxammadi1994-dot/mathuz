@@ -519,3 +519,12 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - Natija bazada `kb_items.type = method`, `source = book`, `sourceRef = book:<id>:p<a>-<b>` (ichki ko'rsatma, o'quvchiga
   ko'rinmaydi). Dars yozuvchisi mavzu va kurs darslarida shu izohlarni `methodNotes` sifatida oladi.
 - Kitobsiz mavzular uchun umumiy metodika va sinf uslubi promptning o'zida (21-bosqich).
+
+## 26-bosqich — LaTeX muhiti
+
+- AI uchun qat'iy LaTeX qoidalari (21-bosqich promptida) + tekshiruvchi: KaTeX kompilyatsiyasi, `$` muvozanati,
+  `\begin`/`\end` soni, preambula taqiqi.
+- Admin muharriri `/admin/lessons/<id>`: chapda manba, o'ngda darslik ko'rinishi (jonli), izohlar yozish paytida;
+  kompilyatsiya bo'lmaydigan formula bilan saqlanmaydi (serverda ham tekshiriladi). Doska ssenariysi o'zgarmaydi.
+- O'quvchi uchun konspekt `/stage/topic/<id>/print`: maqsadlar, material, xulosa; brauzerning "PDF sifatida saqlash"
+  bilan PDF bo'ladi (ilova qobig'i chop etishda yashiriladi). `.tex` yuklab olish saqlangan.
