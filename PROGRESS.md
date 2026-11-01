@@ -209,3 +209,19 @@ verifier 285, e2e 21.
   davomat, jonli darsni boshlash), `/admin/products` (narx va shartlarni tahrirlash).
 - Testlar: band qilish qoidalari (4), obuna → band qilish → davomat → jonli xona e2e, tarif tahriri e2e.
   Jami: web 94, e2e 31.
+
+## 20-bosqich — O'z serverga deploy ✅
+- `deploy/docker-compose.yml` (caddy, web, worker, migrate, db, verifier, gpu tts), `apps/web/Dockerfile`,
+  `deploy/.env.example`, `deploy/backup.sh`, `docs/deploy.md`, `/api/health`, migratsiya 0002.
+- Sinov: Docker stekiga qarshi e2e 30/30, worker konteyneri vazifani bajardi, zaxira skripti ishladi.
+
+# SPEC-3 yakuni
+| Talab | Holat |
+|---|---|
+| Umumiy o'suvchi bilim bazasi (1–11-sinf + oliy ta'limga kirish), dasturlar uni to'ldiradi | ✅ |
+| AI bazani kengaytiradi (fon vazifalari, takror tekshiruvi, admin tasdig'i) | ✅ (haqiqiy kontent — AI kaliti bilan) |
+| Milliy sertifikat, abituriyent, EGE profil/baza, OGE, SAT/GRE/GMAT — o'z yo'nalishi va imtihon formati | ✅ |
+| Kitob asosidagi kurs → o'sha kitobga yo'naltirish, kitob bazani kengaytiradi | ✅ |
+| Maqsad → shaxsiy yo'l (5-sinfdan sertifikatgacha), diagnostika bilan | ✅ |
+| Obuna turlari: mustaqil, AI, guruh, kichik guruh (3–6), individual; jonli darslar jadvali | ✅ (to'lov — stub) |
+| O'z serverda ishlash | ✅ |

@@ -420,3 +420,22 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **Davomat:** o'qituvchi belgilaydi (qatnashdi/qatnashmadi), guruh a'zolari uchun ham yozuv yaratiladi.
 - **Jonli xona** darsga bog'lanadi (`live_rooms.slot_id`, `group_id` endi ixtiyoriy): band qilgan o'quvchilar yoki
   guruh a'zolari kira oladi.
+
+## 20-bosqich — O'z serverga deploy
+
+- **Docker Compose** (`deploy/`): `caddy` (avtomatik HTTPS, 100 MB yuklash), `web`, `worker` (shu image, boshqa
+  buyruq; `--scale worker=N`), bir martalik `migrate` (migratsiyalar + idempotent seed — har yangilanishda),
+  `db` (Postgres 16, port tashqariga ochilmaydi), `verifier`, `tts` (`--profile gpu`). Kitoblar va audio — web va
+  worker uchun umumiy hajmlarda.
+- **Image:** `node:22-bookworm` (to'liq) — openssl/CA sertifikatlari bor, apt kerak emas (cheklangan tarmoqlarda
+  ham quriladi). Runtime'da prisma CLI va tsx kerak (migratsiya, seed, worker), shuning uchun butun workspace
+  ko'chiriladi; Next build keshi va musl kompilyatori olib tashlanadi (4.4 → 3.2 GB). Keyinroq kichraytirish:
+  worker'ni oldindan kompilyatsiya qilish va Next `standalone` chiqishi.
+- **Proksi CA:** TLS'ni ushlab qoladigan proksi ortida `--secret id=ca,...` bilan quriladi (image ichiga yozilmaydi).
+- **Migratsiya `0002_kb_programs_books_subscriptions`:** 9–19-bosqichlardagi sxema o'zgarishlari (ilgari faqat
+  `db push` bilan sinalgan edi). Tekshirildi: bo'sh baza → `migrate deploy` → sxema bilan farq yo'q → seed.
+- **Sog'liq:** `/api/health` (bazani tekshiradi) — Docker healthcheck va Caddy uchun.
+- **Zaxira:** `deploy/backup.sh` — `pg_dump` + yuklangan fayllar, 14 kun saqlanadi (cron).
+- **Sinov:** butun stek konteynerlarda ko'tarildi, e2e testlar `E2E_BASE_URL=https://localhost` bilan Caddy orqali
+  o'tkazildi (30/30; ovoz testi mock TTS talab qiladi, shuning uchun bu rejimda chiqarildi), alohida worker
+  konteyneri navbatdagi vazifani bajardi, zaxira skripti ishladi.

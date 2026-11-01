@@ -105,6 +105,20 @@ verifier (HTTP, zaxira bilan) · Azure Speech · LiveKit. Batafsil — `docs/arc
 
 ## Deploy
 
+**O'z serveringizda (tavsiya etiladi):** bitta buyruq bilan web + worker + Postgres + verifier (+ GPU ovoz) + HTTPS:
+
+```bash
+cp deploy/.env.example deploy/.env
+```
+
+```bash
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+```
+
+To'liq qo'llanma (server talablari, domen, yangilash, worker'larni ko'paytirish, zaxira nusxa) — `docs/deploy.md`.
+
+**Muqobil — Vercel + Supabase** (fon vazifalari uchun worker alohida server/konteynerda ishlashi kerak):
+
 **Web (Vercel):** loyihani import qiling, *Root Directory* = `apps/web` (pnpm workspace avtomatik aniqlanadi).
 `apps/web/vercel.json` build vaqtida `prisma migrate deploy` ni bajaradi. Env o'zgaruvchilarini Vercel'da kiriting.
 

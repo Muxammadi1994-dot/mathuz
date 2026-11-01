@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.data
+**/test-results
+**/playwright-report
+**/__pycache__
+**/.pytest_cache
+**/.venv
+.git
+.env
+**/.env
+**/.env.local
+apps/web/public/audio-cache
+apps/web/public/mathlive

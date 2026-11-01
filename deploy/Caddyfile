@@ -1,0 +1,14 @@
+# Automatic HTTPS (Let's Encrypt) for $DOMAIN. Uploads up to 100 MB (textbook PDFs).
+{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 100MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy web:3000 {
+		health_uri /api/health
+	}
+}
