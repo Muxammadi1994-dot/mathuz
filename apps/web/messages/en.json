@@ -493,7 +493,10 @@
     "draw": "Draw on the board",
     "watch": "Watch",
     "focus": "Focus",
-    "exitFocus": "Exit focus"
+    "exitFocus": "Exit focus",
+    "confused": "I don't get it",
+    "confusedQuestion": "I didn't understand this part. Please explain it differently — in simpler words, with a new example, step by step.",
+    "parts": "Lesson parts"
   },
   "courses": {
     "title": "Courses",

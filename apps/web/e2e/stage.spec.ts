@@ -43,3 +43,40 @@ test('board lesson: material + board, AI teaches step by step, check question, i
   await page.getByTestId('stage-back').click();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-status', /playing|paused|done/);
 });
+
+test('lesson parts, "I don\'t get it" and resuming a topic lesson where the student stopped', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await registerStudent(page);
+  await subscribe(page);
+  await page.goto('/en/stage/topic/sat-geo-right-trig-t');
+  const parts = page.getByTestId('stage-segments').getByRole('button');
+  await expect(parts.first()).toBeVisible({ timeout: 90_000 });
+  expect(await parts.count()).toBeGreaterThanOrEqual(5);
+
+  // jump to the third part: the step counter moves there and the part is highlighted
+  await expect(parts.nth(2)).toBeEnabled({ timeout: 20_000 });
+  await parts.nth(2).click();
+  await expect(parts.nth(2)).toHaveAttribute('aria-current', 'step');
+  const at = Number((await page.getByTestId('stage-step').innerText()).split('/')[0]);
+  expect(at).toBeGreaterThan(1);
+
+  // "I don't get it" asks the AI teacher to explain this place again
+  await page.getByTestId('stage-confused').click();
+  await expect(page.getByTestId('ask-log')).toContainText('understand', { timeout: 30_000 });
+  await page.getByTestId('stage-back').click();
+
+  // leave and come back: the lesson continues from the saved step
+  await page.waitForTimeout(1500);
+  const saved = Number((await page.getByTestId('stage-step').innerText()).split('/')[0]);
+  await page.goto('/en/dashboard');
+  await page.goto('/en/stage/topic/sat-geo-right-trig-t');
+  await expect(page.getByTestId('stage-step')).toHaveText(
+    new RegExp(`^(${saved}|${saved + 1}) /`),
+    {
+      timeout: 30_000,
+    },
+  );
+});

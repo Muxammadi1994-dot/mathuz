@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   Download,
+  HelpCircle,
   Maximize2,
   Minimize2,
   MessageCircleQuestion,
@@ -127,6 +128,8 @@ export function StagePlayer({
         const s = lesson.steps[k]!;
         setStep(k);
         setStatus('playing');
+        // remember where the student is (they may leave in the middle of a step)
+        void saveStageProgressAction(source, k, false);
         setSubtitle(s.say);
         highlight(s.materialRef);
         const est = (toSpeech(s.say, locale as SpeechLocale).length * 65) / rateRef.current;
@@ -180,6 +183,12 @@ export function StagePlayer({
     void runFrom(target);
   };
   const restart = () => void jump(0);
+  /** "I didn't get it": opens the question box with this question already sent. */
+  const [preset, setPreset] = useState<string | undefined>(undefined);
+  /** Lesson parts (planned lessons): chips to jump between them. */
+  const segments =
+    (lesson as StageLesson & { segments?: { id: string; title: string; firstStep: number }[] })
+      .segments ?? [];
   /** Status to return to after a question; 'resume' = the teacher was talking and should continue. */
   const resumeAfterAsk = useRef<Status | 'resume'>('idle');
   const ask = () => {
@@ -192,6 +201,7 @@ export function StagePlayer({
     setStatus('asking');
   };
   const backFromAsk = () => {
+    setPreset(undefined);
     const prev = resumeAfterAsk.current;
     if (prev === 'resume') {
       // continue exactly where the teacher was interrupted
@@ -360,14 +370,54 @@ export function StagePlayer({
             </select>
             <Button
               size="sm"
-              variant="outline"
+              variant="ghost"
               className="ml-auto"
-              onClick={ask}
-              data-testid="stage-ask"
+              onClick={() => {
+                setPreset(t('confusedQuestion'));
+                ask();
+              }}
+              disabled={status === 'asking'}
+              data-testid="stage-confused"
             >
+              <HelpCircle className="h-4 w-4" aria-hidden /> {t('confused')}
+            </Button>
+            <Button size="sm" variant="outline" onClick={ask} data-testid="stage-ask">
               <MessageCircleQuestion className="h-4 w-4" aria-hidden /> {t('ask')}
             </Button>
           </div>
+          {segments.length > 1 && (
+            <nav
+              aria-label={t('parts')}
+              className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1"
+              data-testid="stage-segments"
+            >
+              {segments.map((sg, i) => {
+                const on =
+                  step >= sg.firstStep &&
+                  (i === segments.length - 1 || step < segments[i + 1]!.firstStep);
+                const passed = step >= (segments[i + 1]?.firstStep ?? lesson.steps.length);
+                return (
+                  <button
+                    key={sg.id}
+                    type="button"
+                    onClick={() => void jump(sg.firstStep)}
+                    disabled={!api}
+                    aria-current={on ? 'step' : undefined}
+                    className={cn(
+                      'shrink-0 rounded-full border px-3 py-1 text-xs transition-colors',
+                      on
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : passed
+                          ? 'border-success/40 bg-success/10 text-success'
+                          : 'border-border hover:bg-muted',
+                    )}
+                  >
+                    {i + 1}. {sg.title}
+                  </button>
+                );
+              })}
+            </nav>
+          )}
           <div
             className="relative min-h-[360px] flex-1 overflow-hidden rounded-xl border border-border max-lg:h-[55vh]"
             data-testid="stage-board"
@@ -399,6 +449,8 @@ export function StagePlayer({
                 {t('backToLesson')}
               </Button>
               <AskBox
+                key={preset ?? 'ask'}
+                autoAsk={preset}
                 topicId=""
                 locale={locale}
                 variant={0}

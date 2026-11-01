@@ -2,7 +2,7 @@
 
 import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,18 +18,28 @@ export interface AskBoxProps {
   onAnswer?: (text: string) => void;
   /** Custom endpoint (defaults to the topic lesson ask route). */
   endpoint?: { url: string; body: (question: string) => Record<string, unknown> };
+  /** sent automatically once when the box opens (e.g. "I didn't understand this part") */
+  autoAsk?: string;
 }
 
 /** In-lesson question box: streams the tutor's answer token by token. */
-export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: AskBoxProps) {
+export function AskBox({
+  topicId,
+  locale,
+  variant,
+  extra,
+  onAnswer,
+  endpoint,
+  autoAsk,
+}: AskBoxProps) {
   const t = useTranslations('lesson');
   const [q, setQ] = useState('');
   const [log, setLog] = useState<{ role: 'user' | 'assistant'; text: string }[]>([]);
   const [busy, setBusy] = useState(false);
   const [limit, setLimit] = useState<{ limit: number; reason?: string } | null>(null);
 
-  const send = async () => {
-    const question = q.trim();
+  const send = async (preset?: string) => {
+    const question = (preset ?? q).trim();
     if (!question || busy) return;
     setBusy(true);
     setQ('');
@@ -57,6 +67,15 @@ export function AskBox({ topicId, locale, variant, extra, onAnswer, endpoint }: 
     onAnswer?.(full);
     setBusy(false);
   };
+
+  const asked = useRef(false);
+  useEffect(() => {
+    if (autoAsk && !asked.current) {
+      asked.current = true;
+      void send(autoAsk);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoAsk]);
 
   return (
     <div className="space-y-3">

@@ -501,3 +501,12 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   ketmaydi), pastda 4 asosiy bo'lim + "Yana". Kontent pastki menyu ostida qolmaydi.
 - Dars ekrani: "Fokus" — menyu yig'iladi va dars butun ekranga ochiladi.
 - Tepadagi panelda faqat til, mavzu, seriya va chiqish; bo'limlar menyuda.
+
+## 24-bosqich — Interaktiv dars
+
+- Dars qismlari (reja segmentlari) dars ustida "chip"lar qatori: hozirgi qism ajratilgan, o'tilganlari yashil; bosilsa
+  shu qismning boshidan davom etadi (doska shu joygacha bir zumda tiklanadi).
+- "Tushunmadim": savol oynasi ochilib, "shu joyni boshqacha, oddiyroq va yangi misol bilan tushuntiring" so'rovi
+  avtomatik yuboriladi (jonli AI — tarif limitlari bilan).
+- Mavzu darsida ham "to'xtagan joydan davom etish" (`stage_progress`): har qadam boshlanishida saqlanadi, chunki
+  o'quvchi qadam o'rtasida chiqib ketishi mumkin.

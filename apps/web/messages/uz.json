@@ -493,7 +493,10 @@
     "draw": "Doskada yozish",
     "watch": "Kuzatish",
     "focus": "Fokus",
-    "exitFocus": "Fokusdan chiqish"
+    "exitFocus": "Fokusdan chiqish",
+    "confused": "Tushunmadim",
+    "confusedQuestion": "Shu joyni tushunmadim. Iltimos, boshqacha, oddiyroq so'zlar va yangi misol bilan qadamma-qadam tushuntiring.",
+    "parts": "Dars qismlari"
   },
   "courses": {
     "title": "Kurslar",

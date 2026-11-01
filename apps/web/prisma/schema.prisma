@@ -82,6 +82,7 @@ model User {
   teacherSlots       TeacherSlot[]
   bookings           Booking[]
   milestones         UserMilestone[]
+  stageProgress      StageProgress[]
 
   @@map("users")
 }
@@ -833,4 +834,17 @@ model AppSetting {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("app_settings")
+}
+
+/// Where a student stopped in a topic's board lesson (the AI teacher continues from there).
+model StageProgress {
+  userId    String   @map("user_id")
+  topicId   String   @map("topic_id")
+  step      Int      @default(0)
+  completed Boolean  @default(false)
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, topicId])
+  @@map("stage_progress")
 }

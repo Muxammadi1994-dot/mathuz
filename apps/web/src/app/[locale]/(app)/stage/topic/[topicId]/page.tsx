@@ -21,6 +21,9 @@ export default async function TopicStage({
   if (user.role === 'student') await markMilestone(user.id, 'lesson');
   if (!(await db.topic.findUnique({ where: { id: topicId } }))) notFound();
   const r = await resolveTopicStage(topicId, locale as Locale, user);
+  const saved = await db.stageProgress.findUnique({
+    where: { userId_topicId: { userId: user.id, topicId } },
+  });
   return (
     <StageAccess r={r} backHref={`/learn/${topicId}`}>
       {(lesson) => (
@@ -29,6 +32,7 @@ export default async function TopicStage({
           lesson={lesson}
           locale={locale}
           voice={voiceProvider()}
+          startStep={saved && !saved.completed ? Math.min(saved.step, lesson.steps.length - 1) : 0}
         />
       )}
     </StageAccess>
