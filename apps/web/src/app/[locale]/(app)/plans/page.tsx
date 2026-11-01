@@ -1,0 +1,73 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { requireUser } from '@/lib/auth/guard';
+import { activeEntitlements, listProducts } from '@/lib/services/subscriptions';
+import { loc } from '@/lib/utils';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { cancelSubscriptionAction, subscribeAction } from './actions';
+
+export default async function PlansPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser();
+  const t = await getTranslations('plans');
+  const [products, mine] = await Promise.all([listProducts(), activeEntitlements(user.id)]);
+  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const money = new Intl.NumberFormat(locale);
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <p className="text-muted-foreground">{t('subtitle')}</p>
+      {mine.length > 0 && (
+        <Card className="space-y-2" data-testid="my-subscriptions">
+          <CardTitle className="text-base">{t('active')}</CardTitle>
+          {mine.map((m) => (
+            <div key={m.id} className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="mr-auto font-medium">{loc(m.product.title, locale)}</span>
+              <span className="text-muted-foreground">
+                {t('until', { date: fmt.format(m.validUntil) })}
+              </span>
+              {m.product.lessonsPerPeriod > 0 && <Badge>{t('left', { n: m.lessonsLeft })}</Badge>}
+              {user.role === 'student' && (
+                <form action={cancelSubscriptionAction.bind(null, m.id)}>
+                  <Button type="submit" size="sm" variant="ghost">
+                    {t('cancel')}
+                  </Button>
+                </form>
+              )}
+            </div>
+          ))}
+        </Card>
+      )}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => {
+          const has = mine.some((m) => m.productId === p.id);
+          return (
+            <Card key={p.id} className="flex flex-col gap-2" data-testid={`product-${p.slug}`}>
+              <Badge tone="muted" className="self-start">
+                {t(`modes.${p.mode}` as never)}
+              </Badge>
+              <p className="text-lg font-semibold">{loc(p.title, locale)}</p>
+              <p className="flex-1 text-sm text-muted-foreground">{loc(p.description, locale)}</p>
+              <p className="font-bold">
+                {p.price ? t('perMonth', { price: money.format(p.price) }) : t('free')}
+              </p>
+              {p.lessonsPerPeriod > 0 && (
+                <p className="text-sm">{t('lessons', { n: p.lessonsPerPeriod })}</p>
+              )}
+              {user.role === 'student' && p.price > 0 && (
+                <form action={subscribeAction.bind(null, p.id)}>
+                  <Button type="submit" size="sm" data-testid={`subscribe-${p.slug}`}>
+                    {has ? t('extend') : t('subscribe')}
+                  </Button>
+                </form>
+              )}
+            </Card>
+          );
+        })}
+      </div>
+      <p className="text-xs text-muted-foreground">{t('stub')}</p>
+    </div>
+  );
+}

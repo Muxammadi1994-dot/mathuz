@@ -2,6 +2,7 @@ import { PrismaClient, type Role } from '@prisma/client';
 import { hashPassword } from '../src/lib/auth/password';
 import { seedContent } from './seed-content';
 import { seedPrograms } from './seed-programs';
+import { seedProducts } from './seed-products';
 
 const db = new PrismaClient();
 
@@ -53,6 +54,7 @@ async function main() {
   );
   const pr = await seedPrograms(db);
   console.log(`Programs: ${pr.programs}, base links: ${pr.links}`);
+  console.log(`Products: ${await seedProducts(db)}`);
   if (process.env.SEED_DEMO_USERS !== 'false') await seedUsers();
   else console.log('Skipping demo users (SEED_DEMO_USERS=false)');
   console.log('Seed complete');

@@ -29,9 +29,11 @@ export default async function LivePage({
       </p>
     );
   const skills = isHost
-    ? (await trackSkillsOrdered(room.group.trackSlug ?? 'sat', { withQuestions: true })).map(
-        (x) => x.skill,
-      )
+    ? (
+        await trackSkillsOrdered(room.group?.trackSlug ?? room.slot?.trackSlug ?? 'sat', {
+          withQuestions: true,
+        })
+      ).map((x) => x.skill)
     : [];
   const video = livekitConfigured();
   return (

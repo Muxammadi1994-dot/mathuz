@@ -203,3 +203,9 @@ verifier 285, e2e 21.
 - `/path` (Mening yo'lim): keyingi qadamlar, sinflar bo'yicha progress, sur'at va imtihon sanasi, joylashtirish testi;
   kunlik reja yo'l tartibida.
 - Testlar: yo'l qurish (3), yo'l e2e. Jami: web 90, e2e 29.
+
+## 19-bosqich — Obuna turlari va jonli darslar ✅
+- `/plans` (obuna turlari), `/schedule` (band qilish, bekor qilish, darsga kirish), `/teacher/schedule` (dars qo'yish,
+  davomat, jonli darsni boshlash), `/admin/products` (narx va shartlarni tahrirlash).
+- Testlar: band qilish qoidalari (4), obuna → band qilish → davomat → jonli xona e2e, tarif tahriri e2e.
+  Jami: web 94, e2e 31.

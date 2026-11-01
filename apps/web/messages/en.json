@@ -46,7 +46,10 @@
     "kb": "Base",
     "jobs": "Jobs",
     "programs": "Programs",
-    "path": "My path"
+    "path": "My path",
+    "plans": "Plans",
+    "schedule": "Schedule",
+    "products": "Products"
   },
   "roles": {
     "student": "Student",
@@ -680,5 +683,98 @@
       "learning": "learning",
       "todo": "to do"
     }
+  },
+  "plans": {
+    "title": "Subscription types",
+    "subtitle": "Self-study, AI lessons, group, small group (3–6) or individual — choose what fits your goal",
+    "perMonth": "{price} UZS / 30 days",
+    "free": "Free",
+    "lessons": "{n} live lessons",
+    "subscribe": "Subscribe",
+    "extend": "Extend",
+    "active": "Active subscriptions",
+    "until": "until {date}",
+    "left": "Lessons left: {n}",
+    "cancel": "Cancel",
+    "program": "Program",
+    "anyProgram": "All programs",
+    "stub": "Payments are in test mode for now (real payments once Payme/Click keys are connected).",
+    "modes": {
+      "self": "Self-study",
+      "ai": "AI lessons",
+      "group": "Group",
+      "small_group": "Small group",
+      "individual": "Individual"
+    }
+  },
+  "schedule": {
+    "title": "Lesson schedule",
+    "mine": "My lessons",
+    "none": "None yet",
+    "available": "Lessons you can book",
+    "groupClasses": "My group classes",
+    "book": "Book",
+    "cancel": "Cancel",
+    "join": "Join the lesson",
+    "seats": "{n} / {cap} seats",
+    "with": "Teacher: {name}",
+    "status": {
+      "booked": "booked",
+      "attended": "attended",
+      "missed": "missed",
+      "cancelled": "cancelled"
+    },
+    "refundNote": "Cancel at least 12 hours before the start and the lesson goes back to your balance.",
+    "errors": {
+      "closed": "Booking is closed (less than 30 minutes to the start)",
+      "full": "No seats left",
+      "cancelled": "The lesson was cancelled",
+      "no_product": "This lesson type needs a subscription",
+      "no_lessons": "No lessons left in your subscription",
+      "already_booked": "Already booked",
+      "overlap": "You already have a lesson at this time",
+      "forbidden": "Not allowed",
+      "past": "Cannot choose a time in the past",
+      "not_allowed": "Group classes need no booking"
+    },
+    "getPlan": "Choose a plan"
+  },
+  "teacherSchedule": {
+    "title": "My schedule",
+    "new": "New lesson",
+    "date": "Date and time",
+    "minutes": "Duration (min)",
+    "mode": "Type",
+    "capacity": "Seats",
+    "group": "Group",
+    "noGroup": "— open lesson —",
+    "program": "Program",
+    "topic": "Topic",
+    "create": "Add",
+    "upcoming": "Scheduled lessons",
+    "students": "Students",
+    "attendance": "Save attendance",
+    "start": "Start the live lesson",
+    "open": "Join the lesson",
+    "cancel": "Cancel the lesson",
+    "cancelled": "cancelled",
+    "created": "Lesson added"
+  },
+  "adminProducts": {
+    "title": "Products and subscriptions",
+    "new": "New product",
+    "slug": "Code",
+    "order": "Order",
+    "titleL": "Title ({l})",
+    "descL": "Description ({l})",
+    "mode": "Type",
+    "tier": "AI tier",
+    "programs": "Programs (comma-separated; empty = all)",
+    "lessons": "Lessons per period",
+    "size": "Group size",
+    "price": "Price (UZS / 30 days)",
+    "active": "Active",
+    "save": "Save",
+    "subscribers": "Active subscribers: {n}"
   }
 }

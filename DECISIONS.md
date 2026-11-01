@@ -400,3 +400,23 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **Sur'at:** 1 tushuncha ≈ 45 daqiqa (dars + mashq + takrorlash) — haftalik vaqtdan sig'im, imtihon sanasigacha
   kerakli sur'at va taxminiy yakun. Yetmasa — vaqtni oshirish yoki guruh/individual darsni tavsiya qiladi.
 - **Kunlik reja** endi yo'l tartibidan foydalanadi va "bilaman deb hisoblangan"larni yangi dars sifatida bermaydi.
+
+## 19-bosqich — Obuna turlari, jonli darslar jadvali
+
+- **Mahsulotlar** (`products`, admin `/admin/products` da tahrirlanadi, seed tahrirlarni ustidan yozmaydi):
+  mustaqil (bepul), AI darslar, guruh, kichik guruh (3–6), individual. Har birida: AI darajasi (limitlar), dasturlar
+  doirasi (bo'sh = hammasi), 30 kunlik davrdagi jonli darslar soni, narx (so'm). Boshlang'ich narxlar — taxminiy,
+  admin o'zgartiradi.
+- **Obuna** (`user_products`): 30 kunlik davr, qolgan darslar hisobi; qayta obuna — muddat uzayadi va darslar
+  qo'shiladi; yangi davrda ishlatilmagan darslar o'tmaydi. To'lov — sinov (stub), Payme/Click kalitlari bilan
+  `subscribe()` ichiga ulanadi. Eng yuqori faol mahsulot darajasi `subscriptions.tier` ga yoziladi — AI limitlari
+  avtomatik moslashadi.
+- **Jadval** (`teacher_slots`): o'qituvchi individual (1 o'rin), kichik guruh (3–6) yoki ochiq guruh darsini qo'yadi;
+  o'z guruhi uchun dars — a'zolar band qilmasdan qatnashadi. Bir vaqtda ikki dars bo'lmaydi (kesishma tekshiruvi).
+  Vaqt o'qituvchi brauzerining vaqt mintaqasida kiritiladi va UTC da saqlanadi; ko'rsatish — foydalanuvchi mintaqasida.
+- **Band qilish** (`bookings`): mos turdagi, dars vaqtida amal qiladigan, darsi qolgan obuna kerak (eng tez tugaydigani
+  ishlatiladi); slot qatori `FOR UPDATE` bilan qulflanadi — oxirgi o'rinni ikki kishi ololmaydi. Darsdan 30 daqiqa
+  oldin yopiladi. Bekor qilish: ≥ 12 soat oldin — dars hisobga qaytadi; o'qituvchi bekor qilsa — hammaga qaytadi.
+- **Davomat:** o'qituvchi belgilaydi (qatnashdi/qatnashmadi), guruh a'zolari uchun ham yozuv yaratiladi.
+- **Jonli xona** darsga bog'lanadi (`live_rooms.slot_id`, `group_id` endi ixtiyoriy): band qilgan o'quvchilar yoki
+  guruh a'zolari kira oladi.

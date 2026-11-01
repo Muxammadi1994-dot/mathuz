@@ -46,7 +46,10 @@
     "kb": "Baza",
     "jobs": "Vazifalar",
     "programs": "Dasturlar",
-    "path": "Yo‘lim"
+    "path": "Yo‘lim",
+    "plans": "Obuna",
+    "schedule": "Jadval",
+    "products": "Tariflar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -680,5 +683,98 @@
       "learning": "o‘rganilmoqda",
       "todo": "navbatda"
     }
+  },
+  "plans": {
+    "title": "Obuna turlari",
+    "subtitle": "Mustaqil, AI darslar, guruh, kichik guruh (3–6) yoki individual — maqsadingizga mos tanlang",
+    "perMonth": "{price} so'm / 30 kun",
+    "free": "Bepul",
+    "lessons": "{n} ta jonli dars",
+    "subscribe": "Obuna bo‘lish",
+    "extend": "Uzaytirish",
+    "active": "Faol obunalar",
+    "until": "{date} gacha",
+    "left": "Qolgan darslar: {n}",
+    "cancel": "Bekor qilish",
+    "program": "Dastur",
+    "anyProgram": "Barcha dasturlar",
+    "stub": "To'lov hozircha sinov rejimida (Payme/Click kalitlari ulanganda haqiqiy to'lov).",
+    "modes": {
+      "self": "Mustaqil",
+      "ai": "AI darslar",
+      "group": "Guruh",
+      "small_group": "Kichik guruh",
+      "individual": "Individual"
+    }
+  },
+  "schedule": {
+    "title": "Dars jadvali",
+    "mine": "Mening darslarim",
+    "none": "Hozircha yo'q",
+    "available": "Band qilish mumkin bo'lgan darslar",
+    "groupClasses": "Guruh darslarim",
+    "book": "Band qilish",
+    "cancel": "Bekor qilish",
+    "join": "Darsga kirish",
+    "seats": "{n} / {cap} o'rin",
+    "with": "O‘qituvchi: {name}",
+    "status": {
+      "booked": "band qilingan",
+      "attended": "qatnashdi",
+      "missed": "qatnashmadi",
+      "cancelled": "bekor qilingan"
+    },
+    "refundNote": "Dars boshlanishidan 12 soat oldin bekor qilinsa, dars hisobga qaytadi.",
+    "errors": {
+      "closed": "Band qilish yopilgan (darsga 30 daqiqadan kam qoldi)",
+      "full": "O'rin qolmagan",
+      "cancelled": "Dars bekor qilingan",
+      "no_product": "Bu dars turi uchun obuna kerak",
+      "no_lessons": "Obunadagi darslar tugagan",
+      "already_booked": "Allaqachon band qilingan",
+      "overlap": "Bu vaqtda boshqa darsingiz bor",
+      "forbidden": "Ruxsat yo‘q",
+      "past": "O'tgan vaqtni tanlab bo'lmaydi",
+      "not_allowed": "Guruh darsi band qilinmaydi"
+    },
+    "getPlan": "Obuna tanlash"
+  },
+  "teacherSchedule": {
+    "title": "Mening jadvalim",
+    "new": "Yangi dars",
+    "date": "Sana va vaqt",
+    "minutes": "Davomiyligi (daqiqa)",
+    "mode": "Turi",
+    "capacity": "O'rinlar",
+    "group": "Guruh",
+    "noGroup": "— ochiq dars —",
+    "program": "Dastur",
+    "topic": "Mavzu",
+    "create": "Qo'shish",
+    "upcoming": "Rejalashtirilgan darslar",
+    "students": "O‘quvchilar",
+    "attendance": "Davomatni saqlash",
+    "start": "Jonli darsni boshlash",
+    "open": "Darsga kirish",
+    "cancel": "Darsni bekor qilish",
+    "cancelled": "bekor qilingan",
+    "created": "Dars qo'shildi"
+  },
+  "adminProducts": {
+    "title": "Tariflar va obunalar",
+    "new": "Yangi tarif",
+    "slug": "Kod",
+    "order": "Tartib",
+    "titleL": "Nomi ({l})",
+    "descL": "Tavsif ({l})",
+    "mode": "Turi",
+    "tier": "AI darajasi",
+    "programs": "Dasturlar (vergul bilan; bo‘sh = hammasi)",
+    "lessons": "Davr uchun darslar",
+    "size": "Guruh hajmi",
+    "price": "Narx (so'm / 30 kun)",
+    "active": "Faol",
+    "save": "Saqlash",
+    "subscribers": "Faol obunachilar: {n}"
   }
 }

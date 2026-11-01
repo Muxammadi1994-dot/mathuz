@@ -12,6 +12,7 @@ export function navForRole(role: string): NavItem[] {
     case 'center_admin':
       return [
         { href: '/teacher', key: 'groups' },
+        { href: '/teacher/schedule', key: 'schedule' },
         { href: '/board', key: 'board' },
       ];
     case 'admin':
@@ -22,6 +23,7 @@ export function navForRole(role: string): NavItem[] {
         { href: '/admin/courses', key: 'courses' },
         { href: '/admin/books', key: 'books' },
         { href: '/admin/usage', key: 'usage' },
+        { href: '/admin/products', key: 'products' },
         { href: '/admin/users', key: 'users' },
       ];
     default:
@@ -34,6 +36,8 @@ export function navForRole(role: string): NavItem[] {
         { href: '/diagnostic', key: 'diagnostic' },
         { href: '/homework', key: 'homework' },
         { href: '/mock', key: 'mock' },
+        { href: '/schedule', key: 'schedule' },
+        { href: '/plans', key: 'plans' },
         { href: '/board', key: 'board' },
         { href: '/profile', key: 'profile' },
       ];

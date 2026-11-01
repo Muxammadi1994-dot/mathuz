@@ -78,6 +78,9 @@ model User {
   liveRoomsHosted    LiveRoom[]
   diagnostics        DiagnosticSession[]
   enrollments        ProgramEnrollment[]
+  products           UserProduct[]
+  teacherSlots       TeacherSlot[]
+  bookings           Booking[]
 
   @@map("users")
 }
@@ -147,6 +150,7 @@ model Group {
   members     GroupMember[]
   assignments Assignment[]
   liveRooms   LiveRoom[]
+  slots       TeacherSlot[]
 
   @@map("groups")
 }
@@ -562,18 +566,21 @@ model Subscription {
 }
 
 model LiveRoom {
-  id              String    @id @default(cuid())
-  groupId         String    @map("group_id")
-  hostId          String    @map("host_id")
+  id              String       @id @default(cuid())
+  groupId         String?      @map("group_id")
+  /// scheduled lesson this room belongs to (individual / small group / group)
+  slotId          String?      @unique @map("slot_id")
+  hostId          String       @map("host_id")
   title           String
-  startedAt       DateTime  @default(now()) @map("started_at")
-  endedAt         DateTime? @map("ended_at")
-  recording       Boolean   @default(false)
+  startedAt       DateTime     @default(now()) @map("started_at")
+  endedAt         DateTime?    @map("ended_at")
+  recording       Boolean      @default(false)
   /// LiveKit egress id of an active recording
-  egressId        String?   @map("egress_id")
-  studentsCanDraw Boolean   @default(false) @map("students_can_draw")
-  group           Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  host            User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  egressId        String?      @map("egress_id")
+  studentsCanDraw Boolean      @default(false) @map("students_can_draw")
+  group           Group?       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  slot            TeacherSlot? @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  host            User         @relation(fields: [hostId], references: [id], onDelete: Cascade)
 
   @@map("live_rooms")
 }
@@ -714,4 +721,92 @@ model ProgramEnrollment {
 
   @@id([userId, trackSlug])
   @@map("program_enrollments")
+}
+
+/// What can be bought (SPEC-3 §4): admin-editable. mode: self | ai | group | small_group | individual.
+model Product {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  order            Int           @default(0)
+  title            Json
+  description      Json
+  mode             String
+  /// AI limits level that comes with the product
+  tier             PlanTier      @default(plus)
+  /// programs it covers: track slugs, empty = all programs
+  programs         String[]
+  /// live lessons included per 30-day period (group / small group / individual)
+  lessonsPerPeriod Int           @default(0) @map("lessons_per_period")
+  /// small group size limit (3–6)
+  groupSizeMax     Int?          @map("group_size_max")
+  /// price per 30 days, UZS
+  price            Int
+  active           Boolean       @default(true)
+  createdAt        DateTime      @default(now()) @map("created_at")
+  purchases        UserProduct[]
+
+  @@map("products")
+}
+
+/// A student's subscription to a product (entitlement). Payment provider is a stub until Payme/Click keys exist.
+model UserProduct {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  productId   String    @map("product_id")
+  /// chosen program within the product's scope
+  trackSlug   String?   @map("track_slug")
+  status      String    @default("active")
+  periodStart DateTime  @default(now()) @map("period_start")
+  validUntil  DateTime  @map("valid_until")
+  /// live lessons left in the current period
+  lessonsLeft Int       @default(0) @map("lessons_left")
+  provider    String    @default("stub")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  bookings    Booking[]
+
+  @@index([userId, status])
+  @@map("user_products")
+}
+
+/// A scheduled live lesson: a teacher's open slot (individual / small group) or a group class.
+model TeacherSlot {
+  id        String    @id @default(cuid())
+  teacherId String    @map("teacher_id")
+  startsAt  DateTime  @map("starts_at")
+  endsAt    DateTime  @map("ends_at")
+  /// individual | small_group | group
+  mode      String
+  capacity  Int       @default(1)
+  trackSlug String?   @map("track_slug")
+  /// group classes: the group whose members attend (no booking needed)
+  groupId   String?   @map("group_id")
+  topic     String?
+  status    String    @default("open")
+  createdAt DateTime  @default(now()) @map("created_at")
+  teacher   User      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  group     Group?    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+  room      LiveRoom?
+
+  @@index([teacherId, startsAt])
+  @@index([startsAt, status])
+  @@map("teacher_slots")
+}
+
+/// A student's place in a slot; status booked | cancelled | attended | missed (attendance).
+model Booking {
+  id            String       @id @default(cuid())
+  slotId        String       @map("slot_id")
+  studentId     String       @map("student_id")
+  userProductId String?      @map("user_product_id")
+  status        String       @default("booked")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  slot          TeacherSlot  @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  student       User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  userProduct   UserProduct? @relation(fields: [userProductId], references: [id], onDelete: SetNull)
+
+  @@unique([slotId, studentId])
+  @@map("bookings")
 }
