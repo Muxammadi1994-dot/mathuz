@@ -225,3 +225,21 @@ verifier 285, e2e 21.
 | Maqsad → shaxsiy yo'l (5-sinfdan sertifikatgacha), diagnostika bilan | ✅ |
 | Obuna turlari: mustaqil, AI, guruh, kichik guruh (3–6), individual; jonli darslar jadvali | ✅ (to'lov — stub) |
 | O'z serverda ishlash | ✅ |
+
+# SPEC-4 — Mukammal ustoz darajasidagi darslar
+
+| Bosqich | Holat |
+|---|---|
+| Obuna iqtisodi va AI byudjeti (bepul — AI'siz, pullik — xarajat chegarasi, oylik platforma byudjeti) | ✅ |
+| 21 — Dars ustozi: reja → qismlarni yozish → tekshirish → tuzatish; fon vazifasi; mavzu va kitob kurslari | ✅ |
+| 22 — Darsliklardan metodika (kitob tushunchani qanday o'qitishi → dars yozuvchisiga ko'rsatma) | ✅ |
+| 23 — Doskada qo'lda yozish (qalam, qo'lyozma shrift, tagiga chizish/ramka, daftar sahifasi kamerasi) | ✅ |
+| 24 — Interaktiv dars (qismlar bo'yicha navigatsiya, "Tushunmadim", to'xtagan joydan davom) | ✅ |
+| 25 — Daraja va obuna (Asosiy/To'liq/Chuqur, namuna va tizer, zaif oldingi mavzularni takrorlash taklifi) | ✅ |
+| 26 — LaTeX muhiti (admin muharriri + jonli ko'rinish, konspekt/PDF) | ✅ |
+| 27 — Audit (30 sahifa ko'rib chiqildi, kamchiliklar tuzatildi) | ✅ |
+| 28 — Dizayn (yig'iladigan menyu, telefon menyusi, fokus rejimi, yangi bosh sahifa, rol bosh sahifalari) | ✅ |
+
+Testlar: web 107, ai 32, content 24, e2e 37 — hammasi o'tadi.
+Cheklov: yangi dars mexanizmi demo rejimda to'liq sinalgan; haqiqiy Claude API bilan birinchi darslar serverda
+tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshiriladi).
