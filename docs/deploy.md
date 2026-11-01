@@ -38,23 +38,29 @@ cd /opt/mathuz && cp deploy/.env.example deploy/.env
 ## 3. Ishga tushirish
 
 ```bash
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy up -d --build
 ```
 
 GPU ovoz bilan (`TTS_PROVIDER=local` qiling):
 
 ```bash
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile gpu up -d --build
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy --profile gpu up -d --build
 ```
 
 Birinchi administrator: `SEED_DEMO_USERS=true` bilan bir marta ishga tushirib `admin@mathuz.dev` / `demo12345`
 bilan kiring, parolni o'zgartiring (yoki o'z hisobingizni yaratib, bazada `profiles.role = 'admin'` qiling),
 keyin `SEED_DEMO_USERS=false`.
 
+### Domensiz yoki serverda boshqa proksi (80/443 band) bo'lsa
+
+`deploy/.env` da `WEB_BIND=0.0.0.0`, `WEB_PORT=8080`, `NEXT_PUBLIC_APP_URL=http://SERVER_IP:8080` qiling va
+`--profile caddy` siz ishga tushiring — ilova `http://SERVER_IP:8080` da ochiladi (mikrofon va jonli video brauzerda
+faqat HTTPS bilan ishlaydi). Domen paydo bo'lgach, mavjud proksiga `reverse_proxy 127.0.0.1:3000` blokini qo'shing.
+
 ## 4. Yangilash
 
 ```bash
-cd /opt/mathuz && git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+cd /opt/mathuz && git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy up -d --build
 ```
 
 `migrate` servisi yangi migratsiyalarni avtomatik qo'llaydi; seed admin tahrirlarini (narxlar, tushunchalar) ustidan

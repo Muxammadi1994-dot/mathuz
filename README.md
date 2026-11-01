@@ -112,7 +112,7 @@ cp deploy/.env.example deploy/.env
 ```
 
 ```bash
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy up -d --build
 ```
 
 To'liq qo'llanma (server talablari, domen, yangilash, worker'larni ko'paytirish, zaxira nusxa) — `docs/deploy.md`.

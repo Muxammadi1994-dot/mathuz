@@ -28,7 +28,8 @@ async function setLocalSession(uid: string, role: string) {
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: env().NODE_ENV === 'production',
+    // HTTPS-only cookie whenever the site is served over HTTPS (a plain-IP demo over HTTP still works)
+    secure: env().NEXT_PUBLIC_APP_URL.startsWith('https://'),
     path: '/',
     maxAge: SESSION_MAX_AGE,
   });
