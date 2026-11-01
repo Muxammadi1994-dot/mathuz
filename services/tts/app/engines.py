@@ -36,7 +36,7 @@ class Engine(Protocol):
 
 def pcm16_to_wav(samples: list[float] | bytes, sample_rate: int) -> bytes:
     """Encodes mono float samples (-1..1) or raw int16 PCM bytes as a WAV file."""
-    if not isinstance(samples, (bytes, bytearray)):
+    if not isinstance(samples, bytes | bytearray):
         samples = b"".join(struct.pack("<h", max(-32767, min(32767, int(s * 32767)))) for s in samples)
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:

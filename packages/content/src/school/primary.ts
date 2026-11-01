@@ -69,16 +69,40 @@ const count10: SkillDef = {
         const st = Array(n).fill('\\star').join('\\ ');
         const seq = Array.from({ length: n }, (_, i) => i + 1).join(', ');
         return num(
-          T(`Nechta yulduzcha bor: $${st}$?`, `Сколько здесь звёздочек: $${st}$?`, `How many stars are there: $${st}$?`),
+          T(
+            `Nechta yulduzcha bor: $${st}$?`,
+            `Сколько здесь звёздочек: $${st}$?`,
+            `How many stars are there: $${st}$?`,
+          ),
           n,
           [
-            T(`Yulduzchalarni bittadan sanaymiz: ${seq}.`, `Считаем звёздочки по одной: ${seq}.`, `Count the stars one by one: ${seq}.`),
-            T(`Oxirgi aytilgan son $${n}$, demak, jami $${n}$ ta yulduzcha.`, `Последнее названное число $${n}$, значит, всего звёздочек: $${n}$.`, `The last number said is $${n}$, so there are $${n}$ stars.`),
+            T(
+              `Yulduzchalarni bittadan sanaymiz: ${seq}.`,
+              `Считаем звёздочки по одной: ${seq}.`,
+              `Count the stars one by one: ${seq}.`,
+            ),
+            T(
+              `Oxirgi aytilgan son $${n}$, demak, jami $${n}$ ta yulduzcha.`,
+              `Последнее названное число $${n}$, значит, всего звёздочек: $${n}$.`,
+              `The last number said is $${n}$, so there are $${n}$ stars.`,
+            ),
           ],
           [
-            T("Har bir yulduzchani barmoq bilan ko'rsating.", 'Покажите пальцем каждую звёздочку.', 'Point at each star with your finger.'),
-            T("$1$ dan boshlab tartib bilan sanang, hech birini tashlab ketmang.", 'Считайте по порядку с $1$, ничего не пропуская.', 'Count in order from $1$ without skipping any.'),
-            T("Oxirgi yulduzchada qaysi son aytildi? O'sha — javob.", 'Какое число вы назвали на последней звёздочке? Это и есть ответ.', 'Which number did you say at the last star? That is the answer.'),
+            T(
+              "Har bir yulduzchani barmoq bilan ko'rsating.",
+              'Покажите пальцем каждую звёздочку.',
+              'Point at each star with your finger.',
+            ),
+            T(
+              '$1$ dan boshlab tartib bilan sanang, hech birini tashlab ketmang.',
+              'Считайте по порядку с $1$, ничего не пропуская.',
+              'Count in order from $1$ without skipping any.',
+            ),
+            T(
+              "Oxirgi yulduzchada qaysi son aytildi? O'sha — javob.",
+              'Какое число вы назвали на последней звёздочке? Это и есть ответ.',
+              'Which number did you say at the last star? That is the answer.',
+            ),
           ],
           `${n}`,
         );
@@ -88,20 +112,48 @@ const count10: SkillDef = {
       const ans = after ? n + 1 : n - 1;
       return num(
         after
-          ? T(`Qaysi son $${n}$ dan keyin keladi?`, `Какое число идёт сразу после $${n}$?`, `Which number comes right after $${n}$?`)
-          : T(`Qaysi son $${n}$ dan oldin keladi?`, `Какое число стоит сразу перед $${n}$?`, `Which number comes right before $${n}$?`),
+          ? T(
+              `Qaysi son $${n}$ dan keyin keladi?`,
+              `Какое число идёт сразу после $${n}$?`,
+              `Which number comes right after $${n}$?`,
+            )
+          : T(
+              `Qaysi son $${n}$ dan oldin keladi?`,
+              `Какое число стоит сразу перед $${n}$?`,
+              `Which number comes right before $${n}$?`,
+            ),
         ans,
         [
           after
-            ? T('Keyingi son $1$ ta katta bo\'ladi.', 'Следующее число на $1$ больше.', 'The next number is $1$ more.')
-            : T('Oldingi son $1$ ta kichik bo\'ladi.', 'Предыдущее число на $1$ меньше.', 'The previous number is $1$ less.'),
+            ? T(
+                "Keyingi son $1$ ta katta bo'ladi.",
+                'Следующее число на $1$ больше.',
+                'The next number is $1$ more.',
+              )
+            : T(
+                "Oldingi son $1$ ta kichik bo'ladi.",
+                'Предыдущее число на $1$ меньше.',
+                'The previous number is $1$ less.',
+              ),
           S(after ? `$${n}+1=${ans}$` : `$${n}-1=${ans}$`),
         ],
         [
-          T(`$${n}$ gacha baland ovozda sanab ko'ring.`, `Посчитайте вслух до $${n}$.`, `Count out loud up to $${n}$.`),
+          T(
+            `$${n}$ gacha baland ovozda sanab ko'ring.`,
+            `Посчитайте вслух до $${n}$.`,
+            `Count out loud up to $${n}$.`,
+          ),
           after
-            ? T('Sanashni yana bitta davom ettiring.', 'Продолжите счёт ещё на одно число.', 'Continue counting one more number.')
-            : T('Qaysi sondan keyin darhol shu son aytiladi?', 'После какого числа сразу называют это число?', 'Which number is said just before it?'),
+            ? T(
+                'Sanashni yana bitta davom ettiring.',
+                'Продолжите счёт ещё на одно число.',
+                'Continue counting one more number.',
+              )
+            : T(
+                'Qaysi sondan keyin darhol shu son aytiladi?',
+                'После какого числа сразу называют это число?',
+                'Which number is said just before it?',
+              ),
           S(after ? `$${n}+1$` : `$${n}-1$`),
         ],
         after ? `${n}+1` : `${n}-1`,
@@ -121,13 +173,29 @@ const count10: SkillDef = {
         ),
         ans,
         [
-          T('Sonlar bittadan oshib boradi.', 'Числа увеличиваются на $1$.', 'The numbers go up by $1$.'),
+          T(
+            'Sonlar bittadan oshib boradi.',
+            'Числа увеличиваются на $1$.',
+            'The numbers go up by $1$.',
+          ),
           S(`$${xs[i - 1]}+1=${ans}$`),
-          T(`Tekshirish: $${ans}+1=${xs[i + 1]}$ ✓`, `Проверка: $${ans}+1=${xs[i + 1]}$ ✓`, `Check: $${ans}+1=${xs[i + 1]}$ ✓`),
+          T(
+            `Tekshirish: $${ans}+1=${xs[i + 1]}$ ✓`,
+            `Проверка: $${ans}+1=${xs[i + 1]}$ ✓`,
+            `Check: $${ans}+1=${xs[i + 1]}$ ✓`,
+          ),
         ],
         [
-          T('Qo\'shni sonlar bir-biridan qanchaga farq qiladi?', 'На сколько отличаются соседние числа?', 'How much do neighbouring numbers differ by?'),
-          T('Bo\'sh joydan oldingi songa $1$ qo\'shing.', 'Прибавьте $1$ к числу перед пропуском.', 'Add $1$ to the number before the gap.'),
+          T(
+            "Qo'shni sonlar bir-biridan qanchaga farq qiladi?",
+            'На сколько отличаются соседние числа?',
+            'How much do neighbouring numbers differ by?',
+          ),
+          T(
+            "Bo'sh joydan oldingi songa $1$ qo'shing.",
+            'Прибавьте $1$ к числу перед пропуском.',
+            'Add $1$ to the number before the gap.',
+          ),
           S(`$${xs[i - 1]}+1$`),
         ],
         `${s}+${i}`,
@@ -151,15 +219,35 @@ const count10: SkillDef = {
         ans,
         [
           back
-            ? T('Sonlar har safar $1$ taga kamayadi (teskari sanash).', 'Числа каждый раз уменьшаются на $1$ (обратный счёт).', 'The numbers go down by $1$ each time (counting back).')
-            : T('Sonlar har safar $2$ taga oshadi (ikkitalab sanash).', 'Числа каждый раз увеличиваются на $2$ (счёт двойками).', 'The numbers go up by $2$ each time (counting in twos).'),
+            ? T(
+                'Sonlar har safar $1$ taga kamayadi (teskari sanash).',
+                'Числа каждый раз уменьшаются на $1$ (обратный счёт).',
+                'The numbers go down by $1$ each time (counting back).',
+              )
+            : T(
+                'Sonlar har safar $2$ taga oshadi (ikkitalab sanash).',
+                'Числа каждый раз увеличиваются на $2$ (счёт двойками).',
+                'The numbers go up by $2$ each time (counting in twos).',
+              ),
           S(back ? `$${xs[i - 1]}-1=${ans}$` : `$${xs[i - 1]}+2=${ans}$`),
         ],
         [
-          T('Birinchi ikki sonni solishtiring: ular qanday o\'zgaradi?', 'Сравните первые два числа: как они меняются?', 'Compare the first two numbers: how do they change?'),
+          T(
+            "Birinchi ikki sonni solishtiring: ular qanday o'zgaradi?",
+            'Сравните первые два числа: как они меняются?',
+            'Compare the first two numbers: how do they change?',
+          ),
           back
-            ? T('Har qadamda $1$ ayiriladi.', 'На каждом шаге вычитается $1$.', 'Each step subtracts $1$.')
-            : T('Har qadamda $2$ qo\'shiladi.', 'На каждом шаге прибавляется $2$.', 'Each step adds $2$.'),
+            ? T(
+                'Har qadamda $1$ ayiriladi.',
+                'На каждом шаге вычитается $1$.',
+                'Each step subtracts $1$.',
+              )
+            : T(
+                "Har qadamda $2$ qo'shiladi.",
+                'На каждом шаге прибавляется $2$.',
+                'Each step adds $2$.',
+              ),
           S(back ? `$${xs[i - 1]}-1$` : `$${xs[i - 1]}+2$`),
         ],
         back ? `${s}-${i}` : `${s}+2*${i}`,
@@ -183,8 +271,16 @@ const compare: SkillDef = {
       const ans = big ? Math.max(a, b) : Math.min(a, b);
       return num(
         big
-          ? T(`Qaysi son katta: $${a}$ yoki $${b}$?`, `Какое число больше: $${a}$ или $${b}$?`, `Which number is greater: $${a}$ or $${b}$?`)
-          : T(`Qaysi son kichik: $${a}$ yoki $${b}$?`, `Какое число меньше: $${a}$ или $${b}$?`, `Which number is less: $${a}$ or $${b}$?`),
+          ? T(
+              `Qaysi son katta: $${a}$ yoki $${b}$?`,
+              `Какое число больше: $${a}$ или $${b}$?`,
+              `Which number is greater: $${a}$ or $${b}$?`,
+            )
+          : T(
+              `Qaysi son kichik: $${a}$ yoki $${b}$?`,
+              `Какое число меньше: $${a}$ или $${b}$?`,
+              `Which number is less: $${a}$ or $${b}$?`,
+            ),
         ans,
         [
           T(
@@ -197,8 +293,16 @@ const compare: SkillDef = {
         ],
         [
           T('$0$ dan boshlab sanang.', 'Посчитайте, начиная с $0$.', 'Count starting from $0$.'),
-          T('Qaysi son sanashda keyinroq aytiladi? U katta.', 'Какое число называется при счёте позже? Оно больше.', 'Which number is said later when counting? It is greater.'),
-          T(`$${Math.max(a, b)}$ katta, $${Math.min(a, b)}$ kichik.`, `$${Math.max(a, b)}$ больше, $${Math.min(a, b)}$ меньше.`, `$${Math.max(a, b)}$ is greater, $${Math.min(a, b)}$ is less.`),
+          T(
+            'Qaysi son sanashda keyinroq aytiladi? U katta.',
+            'Какое число называется при счёте позже? Оно больше.',
+            'Which number is said later when counting? It is greater.',
+          ),
+          T(
+            `$${Math.max(a, b)}$ katta, $${Math.min(a, b)}$ kichik.`,
+            `$${Math.max(a, b)}$ больше, $${Math.min(a, b)}$ меньше.`,
+            `$${Math.max(a, b)}$ is greater, $${Math.min(a, b)}$ is less.`,
+          ),
         ],
         big ? `Max(${a}, ${b})` : `Min(${a}, ${b})`,
       );
@@ -210,22 +314,58 @@ const compare: SkillDef = {
       const sorted = [...xs].sort((p, q) => p - q);
       return mc(
         big
-          ? T(`Eng katta sonni tanlang: $${seqTex(xs)}$`, `Выберите самое большое число: $${seqTex(xs)}$`, `Choose the greatest number: $${seqTex(xs)}$`)
-          : T(`Eng kichik sonni tanlang: $${seqTex(xs)}$`, `Выберите самое маленькое число: $${seqTex(xs)}$`, `Choose the smallest number: $${seqTex(xs)}$`),
+          ? T(
+              `Eng katta sonni tanlang: $${seqTex(xs)}$`,
+              `Выберите самое большое число: $${seqTex(xs)}$`,
+              `Choose the greatest number: $${seqTex(xs)}$`,
+            )
+          : T(
+              `Eng kichik sonni tanlang: $${seqTex(xs)}$`,
+              `Выберите самое маленькое число: $${seqTex(xs)}$`,
+              `Choose the smallest number: $${seqTex(xs)}$`,
+            ),
         `$${ans}$`,
         xs.filter((x) => x !== ans).map((x) => `$${x}$`),
         [
-          T(`Sonlarni o'sish tartibida yozamiz: $${sorted.join('<')}$`, `Запишем числа по возрастанию: $${sorted.join('<')}$`, `Write the numbers in increasing order: $${sorted.join('<')}$`),
+          T(
+            `Sonlarni o'sish tartibida yozamiz: $${sorted.join('<')}$`,
+            `Запишем числа по возрастанию: $${sorted.join('<')}$`,
+            `Write the numbers in increasing order: $${sorted.join('<')}$`,
+          ),
           big
-            ? T(`Eng oxirgisi eng katta: $${ans}$.`, `Последнее — самое большое: $${ans}$.`, `The last one is the greatest: $${ans}$.`)
-            : T(`Birinchisi eng kichik: $${ans}$.`, `Первое — самое маленькое: $${ans}$.`, `The first one is the smallest: $${ans}$.`),
+            ? T(
+                `Eng oxirgisi eng katta: $${ans}$.`,
+                `Последнее — самое большое: $${ans}$.`,
+                `The last one is the greatest: $${ans}$.`,
+              )
+            : T(
+                `Birinchisi eng kichik: $${ans}$.`,
+                `Первое — самое маленькое: $${ans}$.`,
+                `The first one is the smallest: $${ans}$.`,
+              ),
         ],
         [
-          T('Sonlarni ikkitadan taqqoslang.', 'Сравнивайте числа попарно.', 'Compare the numbers two at a time.'),
-          T('Sonlarni kichigidan kattasiga qarab tartiblang.', 'Расставьте числа от меньшего к большему.', 'Arrange the numbers from smallest to greatest.'),
+          T(
+            'Sonlarni ikkitadan taqqoslang.',
+            'Сравнивайте числа попарно.',
+            'Compare the numbers two at a time.',
+          ),
+          T(
+            'Sonlarni kichigidan kattasiga qarab tartiblang.',
+            'Расставьте числа от меньшего к большему.',
+            'Arrange the numbers from smallest to greatest.',
+          ),
           big
-            ? T('Tartiblangan qatorning oxirgi soni javob.', 'Ответ — последнее число в упорядоченном ряду.', 'The answer is the last number in the ordered row.')
-            : T('Tartiblangan qatorning birinchi soni javob.', 'Ответ — первое число в упорядоченном ряду.', 'The answer is the first number in the ordered row.'),
+            ? T(
+                'Tartiblangan qatorning oxirgi soni javob.',
+                'Ответ — последнее число в упорядоченном ряду.',
+                'The answer is the last number in the ordered row.',
+              )
+            : T(
+                'Tartiblangan qatorning birinchi soni javob.',
+                'Ответ — первое число в упорядоченном ряду.',
+                'The answer is the first number in the ordered row.',
+              ),
         ],
         `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
         String(ans),
@@ -243,13 +383,33 @@ const compare: SkillDef = {
         ),
         b - a - 1,
         [
-          T(`Bunday sonlar: $${seqTex(between)}$.`, `Такие числа: $${seqTex(between)}$.`, `Such numbers are: $${seqTex(between)}$.`),
-          T(`Ularni sanaymiz: jami $${b - a - 1}$ ta ($${b}$ va $${a}$ ning o'zi kirmaydi).`, `Считаем их: всего $${b - a - 1}$ (сами $${a}$ и $${b}$ не входят).`, `Count them: $${b - a - 1}$ in all ($${a}$ and $${b}$ themselves are not included).`),
+          T(
+            `Bunday sonlar: $${seqTex(between)}$.`,
+            `Такие числа: $${seqTex(between)}$.`,
+            `Such numbers are: $${seqTex(between)}$.`,
+          ),
+          T(
+            `Ularni sanaymiz: jami $${b - a - 1}$ ta ($${b}$ va $${a}$ ning o'zi kirmaydi).`,
+            `Считаем их: всего $${b - a - 1}$ (сами $${a}$ и $${b}$ не входят).`,
+            `Count them: $${b - a - 1}$ in all ($${a}$ and $${b}$ themselves are not included).`,
+          ),
         ],
         [
-          T(`$${a}$ dan keyingi sondan boshlang.`, `Начните с числа, следующего за $${a}$.`, `Start with the number after $${a}$.`),
-          T(`$${b}$ ga yetguncha barcha sonlarni yozing, lekin $${b}$ ni yozmang.`, `Выпишите все числа до $${b}$, но само $${b}$ не пишите.`, `Write all the numbers up to $${b}$, but not $${b}$ itself.`),
-          T(`Sonlar $${a + 1}$ dan $${b - 1}$ gacha — ularni sanang.`, `Числа от $${a + 1}$ до $${b - 1}$ — посчитайте их.`, `The numbers go from $${a + 1}$ to $${b - 1}$ — count them.`),
+          T(
+            `$${a}$ dan keyingi sondan boshlang.`,
+            `Начните с числа, следующего за $${a}$.`,
+            `Start with the number after $${a}$.`,
+          ),
+          T(
+            `$${b}$ ga yetguncha barcha sonlarni yozing, lekin $${b}$ ni yozmang.`,
+            `Выпишите все числа до $${b}$, но само $${b}$ не пишите.`,
+            `Write all the numbers up to $${b}$, but not $${b}$ itself.`,
+          ),
+          T(
+            `Sonlar $${a + 1}$ dan $${b - 1}$ gacha — ularni sanang.`,
+            `Числа от $${a + 1}$ до $${b - 1}$ — посчитайте их.`,
+            `The numbers go from $${a + 1}$ to $${b - 1}$ — count them.`,
+          ),
         ],
         `${b}-${a}-1`,
       );
@@ -277,13 +437,29 @@ const add10: SkillDef = {
         T(`Hisoblang: $${a}+${b}$`, `Вычислите: $${a}+${b}$`, `Compute $${a}+${b}$.`),
         s,
         [
-          T(`Katta son $${big}$ dan boshlab $${small}$ ta sanaymiz: ${on}.`, `От большего числа $${big}$ присчитываем $${small}$: ${on}.`, `Start at the bigger number $${big}$ and count on $${small}$: ${on}.`),
+          T(
+            `Katta son $${big}$ dan boshlab $${small}$ ta sanaymiz: ${on}.`,
+            `От большего числа $${big}$ присчитываем $${small}$: ${on}.`,
+            `Start at the bigger number $${big}$ and count on $${small}$: ${on}.`,
+          ),
           S(`$${a}+${b}=${s}$`),
         ],
         [
-          T('Qaysi son katta? Undan boshlang.', 'Какое число больше? Начните с него.', 'Which number is bigger? Start from it.'),
-          T(`$${big}$ ni yodda tutib, yana $${small}$ ta barmoq bukib sanang.`, `Держите в уме $${big}$ и присчитайте ещё $${small}$ на пальцах.`, `Keep $${big}$ in your head and count on $${small}$ more on your fingers.`),
-          T(`$${big}$ dan keyingi $${small}$ ta son: oxirgisi javob.`, `Назовите $${small}$ чисел после $${big}$: последнее — ответ.`, `Say the $${small}$ numbers after $${big}$: the last one is the answer.`),
+          T(
+            'Qaysi son katta? Undan boshlang.',
+            'Какое число больше? Начните с него.',
+            'Which number is bigger? Start from it.',
+          ),
+          T(
+            `$${big}$ ni yodda tutib, yana $${small}$ ta barmoq bukib sanang.`,
+            `Держите в уме $${big}$ и присчитайте ещё $${small}$ на пальцах.`,
+            `Keep $${big}$ in your head and count on $${small}$ more on your fingers.`,
+          ),
+          T(
+            `$${big}$ dan keyingi $${small}$ ta son: oxirgisi javob.`,
+            `Назовите $${small}$ чисел после $${big}$: последнее — ответ.`,
+            `Say the $${small}$ numbers after $${big}$: the last one is the answer.`,
+          ),
         ],
         `${a}+${b}`,
       );
@@ -302,13 +478,25 @@ const add10: SkillDef = {
         ),
         s,
         [
-          T("«Yana berdi» — demak, ko'paydi, qo'shamiz.", '«Дала ещё» — стало больше, значит, складываем.', '"Gave more" means there are more now, so we add.'),
+          T(
+            "«Yana berdi» — demak, ko'paydi, qo'shamiz.",
+            '«Дала ещё» — стало больше, значит, складываем.',
+            '"Gave more" means there are more now, so we add.',
+          ),
           S(`$${a}+${b}=${s}$`),
           T(`Javob: ${s} ta ${o.uz}.`, `Ответ: ${ruN(s, o.ru)}.`, `Answer: ${enN(s, o.en)}.`),
         ],
         [
-          T("Narsalar ko'paydimi yoki kamaydimi?", 'Предметов стало больше или меньше?', 'Did the number of things grow or shrink?'),
-          T(`Bor bo'lganiga berilganini qo'shing.`, 'К тому, что было, прибавьте то, что дали.', 'Add what was given to what there was.'),
+          T(
+            "Narsalar ko'paydimi yoki kamaydimi?",
+            'Предметов стало больше или меньше?',
+            'Did the number of things grow or shrink?',
+          ),
+          T(
+            `Bor bo'lganiga berilganini qo'shing.`,
+            'К тому, что было, прибавьте то, что дали.',
+            'Add what was given to what there was.',
+          ),
           S(`$${a}+${b}$`),
         ],
         `${a}+${b}`,
@@ -326,12 +514,28 @@ const add10: SkillDef = {
         ),
         x,
         [
-          T(`Noma'lum qo'shiluvchini topish uchun yig'indidan ma'lum qo'shiluvchini ayiramiz: $${c}-${a}=${x}$.`, `Чтобы найти неизвестное слагаемое, из суммы вычитаем известное: $${c}-${a}=${x}$.`, `To find the missing addend, subtract the known addend from the sum: $${c}-${a}=${x}$.`),
-          T(`Tekshirish: $${a}+${x}=${c}$ ✓`, `Проверка: $${a}+${x}=${c}$ ✓`, `Check: $${a}+${x}=${c}$ ✓`),
+          T(
+            `Noma'lum qo'shiluvchini topish uchun yig'indidan ma'lum qo'shiluvchini ayiramiz: $${c}-${a}=${x}$.`,
+            `Чтобы найти неизвестное слагаемое, из суммы вычитаем известное: $${c}-${a}=${x}$.`,
+            `To find the missing addend, subtract the known addend from the sum: $${c}-${a}=${x}$.`,
+          ),
+          T(
+            `Tekshirish: $${a}+${x}=${c}$ ✓`,
+            `Проверка: $${a}+${x}=${c}$ ✓`,
+            `Check: $${a}+${x}=${c}$ ✓`,
+          ),
         ],
         [
-          T(`$${a}$ ga nechta qo'shsak, $${c}$ bo'ladi?`, `Сколько надо прибавить к $${a}$, чтобы получить $${c}$?`, `How many must be added to $${a}$ to get $${c}$?`),
-          T(`$${a}$ dan $${c}$ gacha sanab, nechta qadam bo'lganini hisoblang.`, `Посчитайте от $${a}$ до $${c}$ и сосчитайте шаги.`, `Count from $${a}$ up to $${c}$ and count the steps.`),
+          T(
+            `$${a}$ ga nechta qo'shsak, $${c}$ bo'ladi?`,
+            `Сколько надо прибавить к $${a}$, чтобы получить $${c}$?`,
+            `How many must be added to $${a}$ to get $${c}$?`,
+          ),
+          T(
+            `$${a}$ dan $${c}$ gacha sanab, nechta qadam bo'lganini hisoblang.`,
+            `Посчитайте от $${a}$ до $${c}$ и сосчитайте шаги.`,
+            `Count from $${a}$ up to $${c}$ and count the steps.`,
+          ),
           S(`$${c}-${a}$`),
         ],
         `${c}-${a}`,
@@ -358,13 +562,33 @@ const sub10: SkillDef = {
         T(`Hisoblang: $${a}-${b}$`, `Вычислите: $${a}-${b}$`, `Compute $${a}-${b}$.`),
         d,
         [
-          T(`$${a}$ dan orqaga $${b}$ ta sanaymiz: ${back}.`, `От $${a}$ отсчитываем назад $${b}$: ${back}.`, `Count back $${b}$ from $${a}$: ${back}.`),
-          T(`$${a}-${b}=${d}$; tekshirish: $${d}+${b}=${a}$.`, `$${a}-${b}=${d}$; проверка: $${d}+${b}=${a}$.`, `$${a}-${b}=${d}$; check: $${d}+${b}=${a}$.`),
+          T(
+            `$${a}$ dan orqaga $${b}$ ta sanaymiz: ${back}.`,
+            `От $${a}$ отсчитываем назад $${b}$: ${back}.`,
+            `Count back $${b}$ from $${a}$: ${back}.`,
+          ),
+          T(
+            `$${a}-${b}=${d}$; tekshirish: $${d}+${b}=${a}$.`,
+            `$${a}-${b}=${d}$; проверка: $${d}+${b}=${a}$.`,
+            `$${a}-${b}=${d}$; check: $${d}+${b}=${a}$.`,
+          ),
         ],
         [
-          T(`$${a}$ ta narsadan $${b}$ tasini olib tashlang.`, `Из $${a}$ предметов уберите $${b}$.`, `Take $${b}$ away from $${a}$ objects.`),
-          T(`$${a}$ dan boshlab orqaga sanang (o'zini sanamang).`, `Считайте назад от $${a}$ (само $${a}$ не считайте).`, `Count back from $${a}$ (do not count $${a}$ itself).`),
-          T(`Qaysi son bilan $${b}$ ni qo'shsak, $${a}$ bo'ladi?`, `Какое число в сумме с $${b}$ даёт $${a}$?`, `Which number plus $${b}$ makes $${a}$?`),
+          T(
+            `$${a}$ ta narsadan $${b}$ tasini olib tashlang.`,
+            `Из $${a}$ предметов уберите $${b}$.`,
+            `Take $${b}$ away from $${a}$ objects.`,
+          ),
+          T(
+            `$${a}$ dan boshlab orqaga sanang (o'zini sanamang).`,
+            `Считайте назад от $${a}$ (само $${a}$ не считайте).`,
+            `Count back from $${a}$ (do not count $${a}$ itself).`,
+          ),
+          T(
+            `Qaysi son bilan $${b}$ ni qo'shsak, $${a}$ bo'ladi?`,
+            `Какое число в сумме с $${b}$ даёт $${a}$?`,
+            `Which number plus $${b}$ makes $${a}$?`,
+          ),
         ],
         `${a}-${b}`,
       );
@@ -383,13 +607,25 @@ const sub10: SkillDef = {
         ),
         d,
         [
-          T("«Berdi» va «qoldi» — narsalar kamaydi, demak, ayiramiz.", '«Отдал» и «осталось» — предметов стало меньше, значит, вычитаем.', '"Gave" and "left" — there are fewer now, so we subtract.'),
+          T(
+            '«Berdi» va «qoldi» — narsalar kamaydi, demak, ayiramiz.',
+            '«Отдал» и «осталось» — предметов стало меньше, значит, вычитаем.',
+            '"Gave" and "left" — there are fewer now, so we subtract.',
+          ),
           S(`$${a}-${b}=${d}$`),
           T(`Javob: ${d} ta ${o.uz}.`, `Ответ: ${ruN(d, o.ru)}.`, `Answer: ${enN(d, o.en)}.`),
         ],
         [
-          T("Narsalar ko'paydimi yoki kamaydimi?", 'Предметов стало больше или меньше?', 'Did the number of things grow or shrink?'),
-          T("Bor bo'lganidan berilganini ayiring.", 'Из того, что было, вычтите то, что отдали.', 'Subtract what was given away from what there was.'),
+          T(
+            "Narsalar ko'paydimi yoki kamaydimi?",
+            'Предметов стало больше или меньше?',
+            'Did the number of things grow or shrink?',
+          ),
+          T(
+            "Bor bo'lganidan berilganini ayiring.",
+            'Из того, что было, вычтите то, что отдали.',
+            'Subtract what was given away from what there was.',
+          ),
           S(`$${a}-${b}$`),
         ],
         `${a}-${b}`,
@@ -402,25 +638,65 @@ const sub10: SkillDef = {
       const first = r.int(0, 1) === 1;
       return num(
         first
-          ? T(`Kvadrat o'rniga qaysi son yoziladi: $\\square-${x}=${c}$?`, `Какое число нужно поставить вместо квадратика: $\\square-${x}=${c}$?`, `Which number goes in the box: $\\square-${x}=${c}$?`)
-          : T(`Kvadrat o'rniga qaysi son yoziladi: $${a}-\\square=${c}$?`, `Какое число нужно поставить вместо квадратика: $${a}-\\square=${c}$?`, `Which number goes in the box: $${a}-\\square=${c}$?`),
+          ? T(
+              `Kvadrat o'rniga qaysi son yoziladi: $\\square-${x}=${c}$?`,
+              `Какое число нужно поставить вместо квадратика: $\\square-${x}=${c}$?`,
+              `Which number goes in the box: $\\square-${x}=${c}$?`,
+            )
+          : T(
+              `Kvadrat o'rniga qaysi son yoziladi: $${a}-\\square=${c}$?`,
+              `Какое число нужно поставить вместо квадратика: $${a}-\\square=${c}$?`,
+              `Which number goes in the box: $${a}-\\square=${c}$?`,
+            ),
         first ? a : x,
         first
           ? [
-              T(`Noma'lum kamayuvchini topish uchun ayirmaga ayriluvchini qo'shamiz: $${c}+${x}=${a}$.`, `Чтобы найти уменьшаемое, к разности прибавляем вычитаемое: $${c}+${x}=${a}$.`, `To find the first number, add the difference and the number taken away: $${c}+${x}=${a}$.`),
-              T(`Tekshirish: $${a}-${x}=${c}$ ✓`, `Проверка: $${a}-${x}=${c}$ ✓`, `Check: $${a}-${x}=${c}$ ✓`),
+              T(
+                `Noma'lum kamayuvchini topish uchun ayirmaga ayriluvchini qo'shamiz: $${c}+${x}=${a}$.`,
+                `Чтобы найти уменьшаемое, к разности прибавляем вычитаемое: $${c}+${x}=${a}$.`,
+                `To find the first number, add the difference and the number taken away: $${c}+${x}=${a}$.`,
+              ),
+              T(
+                `Tekshirish: $${a}-${x}=${c}$ ✓`,
+                `Проверка: $${a}-${x}=${c}$ ✓`,
+                `Check: $${a}-${x}=${c}$ ✓`,
+              ),
             ]
           : [
-              T(`Noma'lum ayriluvchini topish uchun kamayuvchidan ayirmani ayiramiz: $${a}-${c}=${x}$.`, `Чтобы найти вычитаемое, из уменьшаемого вычитаем разность: $${a}-${c}=${x}$.`, `To find the number taken away, subtract the result from the first number: $${a}-${c}=${x}$.`),
-              T(`Tekshirish: $${a}-${x}=${c}$ ✓`, `Проверка: $${a}-${x}=${c}$ ✓`, `Check: $${a}-${x}=${c}$ ✓`),
+              T(
+                `Noma'lum ayriluvchini topish uchun kamayuvchidan ayirmani ayiramiz: $${a}-${c}=${x}$.`,
+                `Чтобы найти вычитаемое, из уменьшаемого вычитаем разность: $${a}-${c}=${x}$.`,
+                `To find the number taken away, subtract the result from the first number: $${a}-${c}=${x}$.`,
+              ),
+              T(
+                `Tekshirish: $${a}-${x}=${c}$ ✓`,
+                `Проверка: $${a}-${x}=${c}$ ✓`,
+                `Check: $${a}-${x}=${c}$ ✓`,
+              ),
             ],
         [
           first
-            ? T(`Qaysi sondan $${x}$ ni olsak, $${c}$ qoladi?`, `Из какого числа вычли $${x}$ и получили $${c}$?`, `From which number do we take $${x}$ to leave $${c}$?`)
-            : T(`$${a}$ dan nechtasini olsak, $${c}$ qoladi?`, `Сколько надо убрать из $${a}$, чтобы осталось $${c}$?`, `How many must be taken from $${a}$ to leave $${c}$?`),
+            ? T(
+                `Qaysi sondan $${x}$ ni olsak, $${c}$ qoladi?`,
+                `Из какого числа вычли $${x}$ и получили $${c}$?`,
+                `From which number do we take $${x}$ to leave $${c}$?`,
+              )
+            : T(
+                `$${a}$ dan nechtasini olsak, $${c}$ qoladi?`,
+                `Сколько надо убрать из $${a}$, чтобы осталось $${c}$?`,
+                `How many must be taken from $${a}$ to leave $${c}$?`,
+              ),
           first
-            ? T("Qolgan va olinganini birlashtiring.", 'Сложите то, что осталось, и то, что убрали.', 'Put together what is left and what was taken.')
-            : T(`$${c}$ dan $${a}$ gacha sanab ko'ring.`, `Посчитайте от $${c}$ до $${a}$.`, `Count from $${c}$ up to $${a}$.`),
+            ? T(
+                'Qolgan va olinganini birlashtiring.',
+                'Сложите то, что осталось, и то, что убрали.',
+                'Put together what is left and what was taken.',
+              )
+            : T(
+                `$${c}$ dan $${a}$ gacha sanab ko'ring.`,
+                `Посчитайте от $${c}$ до $${a}$.`,
+                `Count from $${c}$ up to $${a}$.`,
+              ),
           S(first ? `$${c}+${x}$` : `$${a}-${c}$`),
         ],
         first ? `${c}+${x}` : `${a}-${c}`,
@@ -443,7 +719,11 @@ const numbers20: SkillDef = {
       const ask = r.int(0, 1) === 1;
       if (ask) {
         return num(
-          T(`$1$ o'nlik va $${n}$ ta birlikdan qaysi son hosil bo'ladi?`, `Какое число состоит из $1$ десятка и $${n}$ единиц?`, `Which number is made of $1$ ten and $${n}$ ones?`),
+          T(
+            `$1$ o'nlik va $${n}$ ta birlikdan qaysi son hosil bo'ladi?`,
+            `Какое число состоит из $1$ десятка и $${n}$ единиц?`,
+            `Which number is made of $1$ ten and $${n}$ ones?`,
+          ),
           10 + n,
           [
             T("$1$ o'nlik — bu $10$.", '$1$ десяток — это $10$.', '$1$ ten is $10$.'),
@@ -451,7 +731,11 @@ const numbers20: SkillDef = {
           ],
           [
             T("O'nlik nechaga teng?", 'Чему равен десяток?', 'How much is one ten?'),
-            T("O'nlikka birliklarni qo'shing.", 'К десятку прибавьте единицы.', 'Add the ones to the ten.'),
+            T(
+              "O'nlikka birliklarni qo'shing.",
+              'К десятку прибавьте единицы.',
+              'Add the ones to the ten.',
+            ),
             S(`$10+${n}$`),
           ],
           `10+${n}`,
@@ -459,15 +743,31 @@ const numbers20: SkillDef = {
       }
       const m = 11 + n;
       return num(
-        T(`$${m}$ sonida o'nlikdan tashqari nechta birlik bor?`, `Сколько единиц в числе $${m}$ кроме десятка?`, `How many ones does $${m}$ have besides the ten?`),
+        T(
+          `$${m}$ sonida o'nlikdan tashqari nechta birlik bor?`,
+          `Сколько единиц в числе $${m}$ кроме десятка?`,
+          `How many ones does $${m}$ have besides the ten?`,
+        ),
         m - 10,
         [
           T(`$${m}=10+${m - 10}$`, `$${m}=10+${m - 10}$`, `$${m}=10+${m - 10}$`),
-          T(`O'ng raqam birliklarni ko'rsatadi: $${m - 10}$.`, `Правая цифра показывает единицы: $${m - 10}$.`, `The right digit shows the ones: $${m - 10}$.`),
+          T(
+            `O'ng raqam birliklarni ko'rsatadi: $${m - 10}$.`,
+            `Правая цифра показывает единицы: $${m - 10}$.`,
+            `The right digit shows the ones: $${m - 10}$.`,
+          ),
         ],
         [
-          T('Sonning qaysi raqami birliklarni bildiradi?', 'Какая цифра числа обозначает единицы?', 'Which digit of the number shows the ones?'),
-          T(`$${m}$ ni $10$ va yana nimadir ko'rinishida yozing.`, `Запишите $${m}$ как $10$ и ещё сколько-то.`, `Write $${m}$ as $10$ and something more.`),
+          T(
+            'Sonning qaysi raqami birliklarni bildiradi?',
+            'Какая цифра числа обозначает единицы?',
+            'Which digit of the number shows the ones?',
+          ),
+          T(
+            `$${m}$ ni $10$ va yana nimadir ko'rinishida yozing.`,
+            `Запишите $${m}$ как $10$ и ещё сколько-то.`,
+            `Write $${m}$ as $10$ and something more.`,
+          ),
           S(`$${m}-10$`),
         ],
         `${m}-10`,
@@ -480,20 +780,48 @@ const numbers20: SkillDef = {
       const ans = more ? n + k : n - k;
       return num(
         more
-          ? T(`$${n}$ dan $${k}$ ta katta sonni toping.`, `Найдите число, которое на $${k}$ больше, чем $${n}$.`, `Find the number that is $${k}$ more than $${n}$.`)
-          : T(`$${n}$ dan $${k}$ ta kichik sonni toping.`, `Найдите число, которое на $${k}$ меньше, чем $${n}$.`, `Find the number that is $${k}$ less than $${n}$.`),
+          ? T(
+              `$${n}$ dan $${k}$ ta katta sonni toping.`,
+              `Найдите число, которое на $${k}$ больше, чем $${n}$.`,
+              `Find the number that is $${k}$ more than $${n}$.`,
+            )
+          : T(
+              `$${n}$ dan $${k}$ ta kichik sonni toping.`,
+              `Найдите число, которое на $${k}$ меньше, чем $${n}$.`,
+              `Find the number that is $${k}$ less than $${n}$.`,
+            ),
         ans,
         [
           more
-            ? T(`«$${k}$ ta katta» — qo'shamiz.`, `«На $${k}$ больше» — прибавляем.`, `"$${k}$ more" means add.`)
-            : T(`«$${k}$ ta kichik» — ayiramiz.`, `«На $${k}$ меньше» — вычитаем.`, `"$${k}$ less" means subtract.`),
+            ? T(
+                `«$${k}$ ta katta» — qo'shamiz.`,
+                `«На $${k}$ больше» — прибавляем.`,
+                `"$${k}$ more" means add.`,
+              )
+            : T(
+                `«$${k}$ ta kichik» — ayiramiz.`,
+                `«На $${k}$ меньше» — вычитаем.`,
+                `"$${k}$ less" means subtract.`,
+              ),
           S(more ? `$${n}+${k}=${ans}$` : `$${n}-${k}=${ans}$`),
         ],
         [
-          T('Son qatorida qaysi tomonga yurish kerak?', 'В какую сторону идти по числовому ряду?', 'Which way do you move on the number line?'),
+          T(
+            'Son qatorida qaysi tomonga yurish kerak?',
+            'В какую сторону идти по числовому ряду?',
+            'Which way do you move on the number line?',
+          ),
           more
-            ? T(`$${n}$ dan oldinga $${k}$ qadam sanang.`, `От $${n}$ отсчитайте вперёд $${k}$ шагов.`, `Count $${k}$ steps forward from $${n}$.`)
-            : T(`$${n}$ dan orqaga $${k}$ qadam sanang.`, `От $${n}$ отсчитайте назад $${k}$ шагов.`, `Count $${k}$ steps back from $${n}$.`),
+            ? T(
+                `$${n}$ dan oldinga $${k}$ qadam sanang.`,
+                `От $${n}$ отсчитайте вперёд $${k}$ шагов.`,
+                `Count $${k}$ steps forward from $${n}$.`,
+              )
+            : T(
+                `$${n}$ dan orqaga $${k}$ qadam sanang.`,
+                `От $${n}$ отсчитайте назад $${k}$ шагов.`,
+                `Count $${k}$ steps back from $${n}$.`,
+              ),
           S(more ? `$${n}+${k}$` : `$${n}-${k}$`),
         ],
         more ? `${n}+${k}` : `${n}-${k}`,
@@ -506,18 +834,46 @@ const numbers20: SkillDef = {
       const sorted = [...xs].sort((p, q) => p - q);
       return mc(
         big
-          ? T(`Qaysi son eng katta: $${seqTex(xs)}$?`, `Какое число самое большое: $${seqTex(xs)}$?`, `Which number is the greatest: $${seqTex(xs)}$?`)
-          : T(`Qaysi son eng kichik: $${seqTex(xs)}$?`, `Какое число самое маленькое: $${seqTex(xs)}$?`, `Which number is the smallest: $${seqTex(xs)}$?`),
+          ? T(
+              `Qaysi son eng katta: $${seqTex(xs)}$?`,
+              `Какое число самое большое: $${seqTex(xs)}$?`,
+              `Which number is the greatest: $${seqTex(xs)}$?`,
+            )
+          : T(
+              `Qaysi son eng kichik: $${seqTex(xs)}$?`,
+              `Какое число самое маленькое: $${seqTex(xs)}$?`,
+              `Which number is the smallest: $${seqTex(xs)}$?`,
+            ),
         `$${ans}$`,
         xs.filter((x) => x !== ans).map((x) => `$${x}$`),
         [
-          T("Barcha sonlarda $1$ o'nlik bor (yoki $20$ da $2$ o'nlik) — birliklarni solishtiramiz.", 'Во всех числах по $1$ десятку (в $20$ — $2$ десятка) — сравниваем единицы.', 'Each number has $1$ ten (and $20$ has $2$ tens) — compare the ones.'),
-          T(`Tartib: $${sorted.join('<')}$, javob $${ans}$.`, `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`, `Order: $${sorted.join('<')}$, answer $${ans}$.`),
+          T(
+            "Barcha sonlarda $1$ o'nlik bor (yoki $20$ da $2$ o'nlik) — birliklarni solishtiramiz.",
+            'Во всех числах по $1$ десятку (в $20$ — $2$ десятка) — сравниваем единицы.',
+            'Each number has $1$ ten (and $20$ has $2$ tens) — compare the ones.',
+          ),
+          T(
+            `Tartib: $${sorted.join('<')}$, javob $${ans}$.`,
+            `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`,
+            `Order: $${sorted.join('<')}$, answer $${ans}$.`,
+          ),
         ],
         [
-          T("Avval o'nliklarni solishtiring.", 'Сначала сравните десятки.', 'Compare the tens first.'),
-          T("O'nliklar teng bo'lsa, birliklarni solishtiring.", 'Если десятки равны, сравните единицы.', 'If the tens are equal, compare the ones.'),
-          T('Sonlarni kichigidan kattasiga tartiblang.', 'Расставьте числа от меньшего к большему.', 'Put the numbers in order from smallest to greatest.'),
+          T(
+            "Avval o'nliklarni solishtiring.",
+            'Сначала сравните десятки.',
+            'Compare the tens first.',
+          ),
+          T(
+            "O'nliklar teng bo'lsa, birliklarni solishtiring.",
+            'Если десятки равны, сравните единицы.',
+            'If the tens are equal, compare the ones.',
+          ),
+          T(
+            'Sonlarni kichigidan kattasiga tartiblang.',
+            'Расставьте числа от меньшего к большему.',
+            'Put the numbers in order from smallest to greatest.',
+          ),
         ],
         `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
         String(ans),
@@ -548,12 +904,24 @@ const addSub20: SkillDef = {
         T(`Hisoblang: $${a}+${b}$`, `Вычислите: $${a}+${b}$`, `Compute $${a}+${b}$.`),
         s,
         [
-          T(`$${b}$ ni $${f}$ va $${b - f}$ ga ajratamiz: $${a}+${f}=10$.`, `Разложим $${b}$ на $${f}$ и $${b - f}$: $${a}+${f}=10$.`, `Split $${b}$ into $${f}$ and $${b - f}$: $${a}+${f}=10$.`),
+          T(
+            `$${b}$ ni $${f}$ va $${b - f}$ ga ajratamiz: $${a}+${f}=10$.`,
+            `Разложим $${b}$ на $${f}$ и $${b - f}$: $${a}+${f}=10$.`,
+            `Split $${b}$ into $${f}$ and $${b - f}$: $${a}+${f}=10$.`,
+          ),
           S(`$10+${b - f}=${s}$`),
         ],
         [
-          T(`$${a}$ ni $10$ gacha to'ldirish uchun nechta kerak?`, `Сколько нужно добавить к $${a}$ до $10$?`, `How many does $${a}$ need to make $10$?`),
-          T(`$${a}+${f}=10$; $${b}$ dan yana qancha qoladi?`, `$${a}+${f}=10$; сколько ещё остаётся от $${b}$?`, `$${a}+${f}=10$; how much of $${b}$ is left?`),
+          T(
+            `$${a}$ ni $10$ gacha to'ldirish uchun nechta kerak?`,
+            `Сколько нужно добавить к $${a}$ до $10$?`,
+            `How many does $${a}$ need to make $10$?`,
+          ),
+          T(
+            `$${a}+${f}=10$; $${b}$ dan yana qancha qoladi?`,
+            `$${a}+${f}=10$; сколько ещё остаётся от $${b}$?`,
+            `$${a}+${f}=10$; how much of $${b}$ is left?`,
+          ),
           S(`$10+${b - f}$`),
         ],
         `${a}+${b}`,
@@ -568,13 +936,29 @@ const addSub20: SkillDef = {
         T(`Hisoblang: $${c}-${b}$`, `Вычислите: $${c}-${b}$`, `Compute $${c}-${b}$.`),
         d,
         [
-          T(`$${b}$ ni $${u}$ va $${b - u}$ ga ajratamiz: $${c}-${u}=10$.`, `Разложим $${b}$ на $${u}$ и $${b - u}$: $${c}-${u}=10$.`, `Split $${b}$ into $${u}$ and $${b - u}$: $${c}-${u}=10$.`),
+          T(
+            `$${b}$ ni $${u}$ va $${b - u}$ ga ajratamiz: $${c}-${u}=10$.`,
+            `Разложим $${b}$ на $${u}$ и $${b - u}$: $${c}-${u}=10$.`,
+            `Split $${b}$ into $${u}$ and $${b - u}$: $${c}-${u}=10$.`,
+          ),
           S(`$10-${b - u}=${d}$`),
-          T(`Tekshirish: $${d}+${b}=${c}$ ✓`, `Проверка: $${d}+${b}=${c}$ ✓`, `Check: $${d}+${b}=${c}$ ✓`),
+          T(
+            `Tekshirish: $${d}+${b}=${c}$ ✓`,
+            `Проверка: $${d}+${b}=${c}$ ✓`,
+            `Check: $${d}+${b}=${c}$ ✓`,
+          ),
         ],
         [
-          T(`Avval $${c}$ dan $10$ gacha tushing.`, `Сначала спуститесь от $${c}$ до $10$.`, `First go down from $${c}$ to $10$.`),
-          T(`$${c}-${u}=10$; yana nechta ayirish kerak?`, `$${c}-${u}=10$; сколько ещё надо вычесть?`, `$${c}-${u}=10$; how many more must you take away?`),
+          T(
+            `Avval $${c}$ dan $10$ gacha tushing.`,
+            `Сначала спуститесь от $${c}$ до $10$.`,
+            `First go down from $${c}$ to $10$.`,
+          ),
+          T(
+            `$${c}-${u}=10$; yana nechta ayirish kerak?`,
+            `$${c}-${u}=10$; сколько ещё надо вычесть?`,
+            `$${c}-${u}=10$; how many more must you take away?`,
+          ),
           S(`$10-${b - u}$`),
         ],
         `${c}-${b}`,
@@ -595,12 +979,28 @@ const addSub20: SkillDef = {
         ),
         res,
         [
-          T(`Avval nechta bo'ldi: $${a}+${b}=${a + b}$.`, `Сначала сколько стало: $${a}+${b}=${a + b}$.`, `First, how many there were: $${a}+${b}=${a + b}$.`),
-          T(`Keyin berilganini ayiramiz: $${a + b}-${c}=${res}$.`, `Потом вычитаем отданное: $${a + b}-${c}=${res}$.`, `Then subtract the ones given away: $${a + b}-${c}=${res}$.`),
+          T(
+            `Avval nechta bo'ldi: $${a}+${b}=${a + b}$.`,
+            `Сначала сколько стало: $${a}+${b}=${a + b}$.`,
+            `First, how many there were: $${a}+${b}=${a + b}$.`,
+          ),
+          T(
+            `Keyin berilganini ayiramiz: $${a + b}-${c}=${res}$.`,
+            `Потом вычитаем отданное: $${a + b}-${c}=${res}$.`,
+            `Then subtract the ones given away: $${a + b}-${c}=${res}$.`,
+          ),
         ],
         [
-          T('Masala ikki qadamda yechiladi.', 'Задача решается в два действия.', 'This problem takes two steps.'),
-          T("Avval qo'shing (yana oldi), keyin ayiring (berdi).", 'Сначала сложите (получил), потом вычтите (отдал).', 'First add (got more), then subtract (gave away).'),
+          T(
+            'Masala ikki qadamda yechiladi.',
+            'Задача решается в два действия.',
+            'This problem takes two steps.',
+          ),
+          T(
+            "Avval qo'shing (yana oldi), keyin ayiring (berdi).",
+            'Сначала сложите (получил), потом вычтите (отдал).',
+            'First add (got more), then subtract (gave away).',
+          ),
           S(`$${a + b}-${c}$`),
         ],
         `${a}+${b}-${c}`,
@@ -609,13 +1009,61 @@ const addSub20: SkillDef = {
   },
 };
 
-type Shape = { uz: string; ru: string; ruGenPl: string; ruF: Forms3; en: string; enPl: string; n: number };
+type Shape = {
+  uz: string;
+  ru: string;
+  ruGenPl: string;
+  ruF: Forms3;
+  en: string;
+  enPl: string;
+  n: number;
+};
 const SHAPES: Shape[] = [
-  { uz: 'uchburchak', ru: 'треугольника', ruGenPl: 'треугольников', ruF: ['треугольник', 'треугольника', 'треугольников'], en: 'triangle', enPl: 'triangles', n: 3 },
-  { uz: 'kvadrat', ru: 'квадрата', ruGenPl: 'квадратов', ruF: ['квадрат', 'квадрата', 'квадратов'], en: 'square', enPl: 'squares', n: 4 },
-  { uz: "to'g'ri to'rtburchak", ru: 'прямоугольника', ruGenPl: 'прямоугольников', ruF: ['прямоугольник', 'прямоугольника', 'прямоугольников'], en: 'rectangle', enPl: 'rectangles', n: 4 },
-  { uz: 'beshburchak', ru: 'пятиугольника', ruGenPl: 'пятиугольников', ruF: ['пятиугольник', 'пятиугольника', 'пятиугольников'], en: 'pentagon', enPl: 'pentagons', n: 5 },
-  { uz: 'oltiburchak', ru: 'шестиугольника', ruGenPl: 'шестиугольников', ruF: ['шестиугольник', 'шестиугольника', 'шестиугольников'], en: 'hexagon', enPl: 'hexagons', n: 6 },
+  {
+    uz: 'uchburchak',
+    ru: 'треугольника',
+    ruGenPl: 'треугольников',
+    ruF: ['треугольник', 'треугольника', 'треугольников'],
+    en: 'triangle',
+    enPl: 'triangles',
+    n: 3,
+  },
+  {
+    uz: 'kvadrat',
+    ru: 'квадрата',
+    ruGenPl: 'квадратов',
+    ruF: ['квадрат', 'квадрата', 'квадратов'],
+    en: 'square',
+    enPl: 'squares',
+    n: 4,
+  },
+  {
+    uz: "to'g'ri to'rtburchak",
+    ru: 'прямоугольника',
+    ruGenPl: 'прямоугольников',
+    ruF: ['прямоугольник', 'прямоугольника', 'прямоугольников'],
+    en: 'rectangle',
+    enPl: 'rectangles',
+    n: 4,
+  },
+  {
+    uz: 'beshburchak',
+    ru: 'пятиугольника',
+    ruGenPl: 'пятиугольников',
+    ruF: ['пятиугольник', 'пятиугольника', 'пятиугольников'],
+    en: 'pentagon',
+    enPl: 'pentagons',
+    n: 5,
+  },
+  {
+    uz: 'oltiburchak',
+    ru: 'шестиугольника',
+    ruGenPl: 'шестиугольников',
+    ruF: ['шестиугольник', 'шестиугольника', 'шестиугольников'],
+    en: 'hexagon',
+    enPl: 'hexagons',
+    n: 6,
+  },
 ];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -634,17 +1082,41 @@ const shapes: SkillDef = {
         const sides = r.int(0, 1) === 1;
         return num(
           sides
-            ? T("Doiraning nechta to'g'ri tomoni bor?", 'Сколько прямых сторон у круга?', 'How many straight sides does a circle have?')
-            : T('Doiraning nechta burchagi bor?', 'Сколько углов у круга?', 'How many corners does a circle have?'),
+            ? T(
+                "Doiraning nechta to'g'ri tomoni bor?",
+                'Сколько прямых сторон у круга?',
+                'How many straight sides does a circle have?',
+              )
+            : T(
+                'Doiraning nechta burchagi bor?',
+                'Сколько углов у круга?',
+                'How many corners does a circle have?',
+              ),
           0,
           [
-            T("Doira egri chiziq bilan chegaralangan.", 'Круг ограничен кривой линией.', 'A circle is bounded by a curved line.'),
-            T("Unda to'g'ri tomonlar ham, burchaklar ham yo'q: $0$.", 'У него нет ни прямых сторон, ни углов: $0$.', 'It has no straight sides and no corners: $0$.'),
+            T(
+              'Doira egri chiziq bilan chegaralangan.',
+              'Круг ограничен кривой линией.',
+              'A circle is bounded by a curved line.',
+            ),
+            T(
+              "Unda to'g'ri tomonlar ham, burchaklar ham yo'q: $0$.",
+              'У него нет ни прямых сторон, ни углов: $0$.',
+              'It has no straight sides and no corners: $0$.',
+            ),
           ],
           [
             T('Tangani tasavvur qiling.', 'Представьте монету.', 'Picture a coin.'),
-            T("Uning chetida «sinish» joyi bormi?", 'Есть ли на его краю «изломы»?', 'Does its edge have any sharp turns?'),
-            T("Hech narsa yo'q bo'lsa, qaysi son yoziladi?", 'Какое число пишут, если ничего нет?', 'Which number do we write when there is nothing?'),
+            T(
+              'Uning chetida «sinish» joyi bormi?',
+              'Есть ли на его краю «изломы»?',
+              'Does its edge have any sharp turns?',
+            ),
+            T(
+              "Hech narsa yo'q bo'lsa, qaysi son yoziladi?",
+              'Какое число пишут, если ничего нет?',
+              'Which number do we write when there is nothing?',
+            ),
           ],
           '0',
         );
@@ -653,17 +1125,41 @@ const shapes: SkillDef = {
       const sides = r.int(0, 1) === 1;
       return num(
         sides
-          ? T(`${cap(sh.uz)}ning nechta tomoni bor?`, `Сколько сторон у ${sh.ru}?`, `How many sides does a ${sh.en} have?`)
-          : T(`${cap(sh.uz)}ning nechta burchagi bor?`, `Сколько углов у ${sh.ru}?`, `How many corners does a ${sh.en} have?`),
+          ? T(
+              `${cap(sh.uz)}ning nechta tomoni bor?`,
+              `Сколько сторон у ${sh.ru}?`,
+              `How many sides does a ${sh.en} have?`,
+            )
+          : T(
+              `${cap(sh.uz)}ning nechta burchagi bor?`,
+              `Сколько углов у ${sh.ru}?`,
+              `How many corners does a ${sh.en} have?`,
+            ),
         sh.n,
         [
-          T(`${cap(sh.uz)}ni chizib, ${sides ? 'tomonlarini' : 'burchaklarini'} bittadan sanaymiz.`, `Нарисуем ${sh.ruF[0]} и посчитаем ${sides ? 'стороны' : 'углы'} по одной.`, `Draw a ${sh.en} and count its ${sides ? 'sides' : 'corners'} one by one.`),
+          T(
+            `${cap(sh.uz)}ni chizib, ${sides ? 'tomonlarini' : 'burchaklarini'} bittadan sanaymiz.`,
+            `Нарисуем ${sh.ruF[0]} и посчитаем ${sides ? 'стороны' : 'углы'} по одной.`,
+            `Draw a ${sh.en} and count its ${sides ? 'sides' : 'corners'} one by one.`,
+          ),
           T(`Jami: $${sh.n}$.`, `Всего: $${sh.n}$.`, `In all: $${sh.n}$.`),
         ],
         [
-          T('Shaklni daftarga chizing.', 'Нарисуйте фигуру в тетради.', 'Draw the shape in your notebook.'),
-          T("Bir uchidan boshlab, aylanib chiqing.", 'Начните с одной вершины и обойдите фигуру.', 'Start at one corner and go all the way around.'),
-          T("Ko'pburchakda tomonlar va burchaklar soni teng.", 'У многоугольника сторон столько же, сколько углов.', 'A polygon has as many sides as corners.'),
+          T(
+            'Shaklni daftarga chizing.',
+            'Нарисуйте фигуру в тетради.',
+            'Draw the shape in your notebook.',
+          ),
+          T(
+            'Bir uchidan boshlab, aylanib chiqing.',
+            'Начните с одной вершины и обойдите фигуру.',
+            'Start at one corner and go all the way around.',
+          ),
+          T(
+            "Ko'pburchakda tomonlar va burchaklar soni teng.",
+            'У многоугольника сторон столько же, сколько углов.',
+            'A polygon has as many sides as corners.',
+          ),
         ],
         `${sh.n}`,
       );
@@ -681,12 +1177,24 @@ const shapes: SkillDef = {
         ),
         tot,
         [
-          T(`Bitta ${sh.uz}da $${sh.n}$ ta burchak.`, `У одного ${sh.ru} $${sh.n}$ ${ruW(sh.n, ['угол', 'угла', 'углов'])}.`, `One ${sh.en} has $${sh.n}$ corners.`),
+          T(
+            `Bitta ${sh.uz}da $${sh.n}$ ta burchak.`,
+            `У одного ${sh.ru} $${sh.n}$ ${ruW(sh.n, ['угол', 'угла', 'углов'])}.`,
+            `One ${sh.en} has $${sh.n}$ corners.`,
+          ),
           S(`$${sum}=${tot}$`),
         ],
         [
-          T(`Bitta ${sh.uz}da nechta burchak bor?`, `Сколько углов у одного ${sh.ru}?`, `How many corners does one ${sh.en} have?`),
-          T(`Har bir shakl uchun shu sonni qo'shib boring.`, 'Прибавляйте это число для каждой фигуры.', 'Add that number once for each shape.'),
+          T(
+            `Bitta ${sh.uz}da nechta burchak bor?`,
+            `Сколько углов у одного ${sh.ru}?`,
+            `How many corners does one ${sh.en} have?`,
+          ),
+          T(
+            `Har bir shakl uchun shu sonni qo'shib boring.`,
+            'Прибавляйте это число для каждой фигуры.',
+            'Add that number once for each shape.',
+          ),
           S(`$${sum}$`),
         ],
         `${sh.n}*${k}`,
@@ -705,13 +1213,29 @@ const shapes: SkillDef = {
         ),
         tot,
         [
-          T(`Uchburchaklarda: $${a}\\cdot 3=${3 * a}$ ta tomon.`, `У треугольников: $${a}\\cdot 3=${3 * a}$ ${ruW(3 * a, ['сторона', 'стороны', 'сторон'])}.`, `Triangles: $${a}\\cdot 3=${3 * a}$ sides.`),
-          T(`${cap(sq.uz)}larda: $${b}\\cdot ${sq.n}=${sq.n * b}$ ta tomon.`, `У ${sq.ruGenPl}: $${b}\\cdot ${sq.n}=${sq.n * b}$ ${ruW(sq.n * b, ['сторона', 'стороны', 'сторон'])}.`, `${cap(sq.enPl)}: $${b}\\cdot ${sq.n}=${sq.n * b}$ sides.`),
+          T(
+            `Uchburchaklarda: $${a}\\cdot 3=${3 * a}$ ta tomon.`,
+            `У треугольников: $${a}\\cdot 3=${3 * a}$ ${ruW(3 * a, ['сторона', 'стороны', 'сторон'])}.`,
+            `Triangles: $${a}\\cdot 3=${3 * a}$ sides.`,
+          ),
+          T(
+            `${cap(sq.uz)}larda: $${b}\\cdot ${sq.n}=${sq.n * b}$ ta tomon.`,
+            `У ${sq.ruGenPl}: $${b}\\cdot ${sq.n}=${sq.n * b}$ ${ruW(sq.n * b, ['сторона', 'стороны', 'сторон'])}.`,
+            `${cap(sq.enPl)}: $${b}\\cdot ${sq.n}=${sq.n * b}$ sides.`,
+          ),
           S(`$${3 * a}+${sq.n * b}=${tot}$`),
         ],
         [
-          T('Har bir shakl turida bitta shaklning tomonlari nechta?', 'Сколько сторон у одной фигуры каждого вида?', 'How many sides does one shape of each kind have?'),
-          T(`Uchburchakda $3$ ta, ${sq.uz}da $${sq.n}$ ta tomon — har birini shakllar soniga ko'paytiring.`, `У треугольника $3$ стороны, у другой фигуры $${sq.n}$ — умножьте на количество.`, `A triangle has $3$ sides, a ${sq.en} has $${sq.n}$ — multiply by how many there are.`),
+          T(
+            'Har bir shakl turida bitta shaklning tomonlari nechta?',
+            'Сколько сторон у одной фигуры каждого вида?',
+            'How many sides does one shape of each kind have?',
+          ),
+          T(
+            `Uchburchakda $3$ ta, ${sq.uz}da $${sq.n}$ ta tomon — har birini shakllar soniga ko'paytiring.`,
+            `У треугольника $3$ стороны, у другой фигуры $${sq.n}$ — умножьте на количество.`,
+            `A triangle has $3$ sides, a ${sq.en} has $${sq.n}$ — multiply by how many there are.`,
+          ),
           S(`$${3 * a}+${sq.n * b}$`),
         ],
         `3*${a}+${sq.n}*${b}`,
@@ -740,12 +1264,20 @@ const length: SkillDef = {
         ),
         a - b,
         [
-          T("«Qanchaga uzun» — kattasidan kichigini ayiramiz.", '«На сколько длиннее» — из большего вычитаем меньшее.', '"How much longer" — subtract the smaller length from the larger.'),
+          T(
+            '«Qanchaga uzun» — kattasidan kichigini ayiramiz.',
+            '«На сколько длиннее» — из большего вычитаем меньшее.',
+            '"How much longer" — subtract the smaller length from the larger.',
+          ),
           T(`$${a}-${b}=${a - b}$ sm`, `$${a}-${b}=${a - b}$ см`, `$${a}-${b}=${a - b}$ cm`),
         ],
         [
           T('Qaysi narsa uzunroq?', 'Какой предмет длиннее?', 'Which object is longer?'),
-          T('Farqni topish uchun ayirish kerak.', 'Чтобы найти разницу, нужно вычитать.', 'To find the difference, subtract.'),
+          T(
+            'Farqni topish uchun ayirish kerak.',
+            'Чтобы найти разницу, нужно вычитать.',
+            'To find the difference, subtract.',
+          ),
           S(`$${a}-${b}$`),
         ],
         `${a}-${b}`,
@@ -762,11 +1294,19 @@ const length: SkillDef = {
         ),
         a + b,
         [
-          T("Kesmalar birlashdi — uzunliklarni qo'shamiz.", 'Отрезки объединили — складываем длины.', 'The segments are joined — add the lengths.'),
+          T(
+            "Kesmalar birlashdi — uzunliklarni qo'shamiz.",
+            'Отрезки объединили — складываем длины.',
+            'The segments are joined — add the lengths.',
+          ),
           T(`$${a}+${b}=${a + b}$ sm`, `$${a}+${b}=${a + b}$ см`, `$${a}+${b}=${a + b}$ cm`),
         ],
         [
-          T('Birlashtirilganda uzunlik ortadimi yoki kamaydimi?', 'При соединении длина увеличилась или уменьшилась?', 'When joined, does the length grow or shrink?'),
+          T(
+            'Birlashtirilganda uzunlik ortadimi yoki kamaydimi?',
+            'При соединении длина увеличилась или уменьшилась?',
+            'When joined, does the length grow or shrink?',
+          ),
           T("Ikkala uzunlikni qo'shing.", 'Сложите обе длины.', 'Add both lengths.'),
           S(`$${a}+${b}$`),
         ],
@@ -786,12 +1326,28 @@ const length: SkillDef = {
         ),
         res,
         [
-          T(`Birinchi kesishdan keyin: $${a}-${b}=${a - b}$ sm.`, `После первого раза: $${a}-${b}=${a - b}$ см.`, `After the first cut: $${a}-${b}=${a - b}$ cm.`),
-          T(`Ikkinchi kesishdan keyin: $${a - b}-${c}=${res}$ sm.`, `После второго раза: $${a - b}-${c}=${res}$ см.`, `After the second cut: $${a - b}-${c}=${res}$ cm.`),
+          T(
+            `Birinchi kesishdan keyin: $${a}-${b}=${a - b}$ sm.`,
+            `После первого раза: $${a}-${b}=${a - b}$ см.`,
+            `After the first cut: $${a}-${b}=${a - b}$ cm.`,
+          ),
+          T(
+            `Ikkinchi kesishdan keyin: $${a - b}-${c}=${res}$ sm.`,
+            `После второго раза: $${a - b}-${c}=${res}$ см.`,
+            `After the second cut: $${a - b}-${c}=${res}$ cm.`,
+          ),
         ],
         [
-          T('Lenta ikki marta qisqardi.', 'Лента укорачивалась два раза.', 'The ribbon got shorter twice.'),
-          T("Har bir kesilgan bo'lakni ketma-ket ayiring.", 'Вычтите отрезанные куски по очереди.', 'Subtract the cut pieces one after another.'),
+          T(
+            'Lenta ikki marta qisqardi.',
+            'Лента укорачивалась два раза.',
+            'The ribbon got shorter twice.',
+          ),
+          T(
+            "Har bir kesilgan bo'lakni ketma-ket ayiring.",
+            'Вычтите отрезанные куски по очереди.',
+            'Subtract the cut pieces one after another.',
+          ),
           S(`$${a - b}-${c}$`),
         ],
         `${a}-${b}-${c}`,
@@ -817,20 +1373,44 @@ const numbers100: SkillDef = {
       const ans = after ? n + 1 : n - 1;
       return num(
         after
-          ? T(`$${n}$ dan keyin qaysi son keladi?`, `Какое число идёт сразу после $${n}$?`, `Which number comes right after $${n}$?`)
-          : T(`$${n}$ dan oldin qaysi son keladi?`, `Какое число стоит сразу перед $${n}$?`, `Which number comes right before $${n}$?`),
+          ? T(
+              `$${n}$ dan keyin qaysi son keladi?`,
+              `Какое число идёт сразу после $${n}$?`,
+              `Which number comes right after $${n}$?`,
+            )
+          : T(
+              `$${n}$ dan oldin qaysi son keladi?`,
+              `Какое число стоит сразу перед $${n}$?`,
+              `Which number comes right before $${n}$?`,
+            ),
         ans,
         [
           after
-            ? T('Keyingi son $1$ ta katta.', 'Следующее число на $1$ больше.', 'The next number is $1$ more.')
-            : T('Oldingi son $1$ ta kichik.', 'Предыдущее число на $1$ меньше.', 'The previous number is $1$ less.'),
+            ? T(
+                'Keyingi son $1$ ta katta.',
+                'Следующее число на $1$ больше.',
+                'The next number is $1$ more.',
+              )
+            : T(
+                'Oldingi son $1$ ta kichik.',
+                'Предыдущее число на $1$ меньше.',
+                'The previous number is $1$ less.',
+              ),
           S(after ? `$${n}+1=${ans}$` : `$${n}-1=${ans}$`),
         ],
         [
-          T("Birliklar raqamiga qarang.", 'Посмотрите на цифру единиц.', 'Look at the ones digit.'),
+          T('Birliklar raqamiga qarang.', 'Посмотрите на цифру единиц.', 'Look at the ones digit.'),
           after
-            ? T("Birliklar $9$ bo'lsa, keyingi son yangi o'nlikdan boshlanadi.", 'Если единиц $9$, следующее число начинает новый десяток.', 'If the ones digit is $9$, the next number starts a new ten.')
-            : T("Birliklar $0$ bo'lsa, oldingi son $9$ bilan tugaydi.", 'Если единиц $0$, предыдущее число оканчивается на $9$.', 'If the ones digit is $0$, the previous number ends in $9$.'),
+            ? T(
+                "Birliklar $9$ bo'lsa, keyingi son yangi o'nlikdan boshlanadi.",
+                'Если единиц $9$, следующее число начинает новый десяток.',
+                'If the ones digit is $9$, the next number starts a new ten.',
+              )
+            : T(
+                "Birliklar $0$ bo'lsa, oldingi son $9$ bilan tugaydi.",
+                'Если единиц $0$, предыдущее число оканчивается на $9$.',
+                'If the ones digit is $0$, the previous number ends in $9$.',
+              ),
           S(after ? `$${n}+1$` : `$${n}-1$`),
         ],
         after ? `${n}+1` : `${n}-1`,
@@ -842,18 +1422,38 @@ const numbers100: SkillDef = {
       const ans = more ? n + 10 : n - 10;
       return num(
         more
-          ? T(`$${n}$ dan $10$ ta katta sonni toping.`, `Найдите число на $10$ больше, чем $${n}$.`, `Find the number that is $10$ more than $${n}$.`)
-          : T(`$${n}$ dan $10$ ta kichik sonni toping.`, `Найдите число на $10$ меньше, чем $${n}$.`, `Find the number that is $10$ less than $${n}$.`),
+          ? T(
+              `$${n}$ dan $10$ ta katta sonni toping.`,
+              `Найдите число на $10$ больше, чем $${n}$.`,
+              `Find the number that is $10$ more than $${n}$.`,
+            )
+          : T(
+              `$${n}$ dan $10$ ta kichik sonni toping.`,
+              `Найдите число на $10$ меньше, чем $${n}$.`,
+              `Find the number that is $10$ less than $${n}$.`,
+            ),
         ans,
         [
           more
-            ? T(`O'nliklar bittaga ko'payadi: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, birliklar o'zgarmaydi.`, `Десятков становится на один больше: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, единицы не меняются.`, `The tens go up by one: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, the ones stay the same.`)
-            : T(`O'nliklar bittaga kamayadi: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, birliklar o'zgarmaydi.`, `Десятков становится на один меньше: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, единицы не меняются.`, `The tens go down by one: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, the ones stay the same.`),
+            ? T(
+                `O'nliklar bittaga ko'payadi: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, birliklar o'zgarmaydi.`,
+                `Десятков становится на один больше: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, единицы не меняются.`,
+                `The tens go up by one: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) + 1}$, the ones stay the same.`,
+              )
+            : T(
+                `O'nliklar bittaga kamayadi: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, birliklar o'zgarmaydi.`,
+                `Десятков становится на один меньше: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, единицы не меняются.`,
+                `The tens go down by one: $${Math.floor(n / 10)}\\to${Math.floor(n / 10) - 1}$, the ones stay the same.`,
+              ),
           S(more ? `$${n}+10=${ans}$` : `$${n}-10=${ans}$`),
         ],
         [
           T("$10$ — bu bitta o'nlik.", '$10$ — это один десяток.', '$10$ is one ten.'),
-          T("Faqat o'nliklar raqamini o'zgartiring.", 'Меняется только цифра десятков.', 'Only the tens digit changes.'),
+          T(
+            "Faqat o'nliklar raqamini o'zgartiring.",
+            'Меняется только цифра десятков.',
+            'Only the tens digit changes.',
+          ),
           S(more ? `$${n}+10$` : `$${n}-10$`),
         ],
         more ? `${n}+10` : `${n}-10`,
@@ -867,22 +1467,46 @@ const numbers100: SkillDef = {
       const sorted = [...xs].sort((p, q) => p - q);
       return mc(
         big
-          ? T(`Eng katta sonni toping: $${seqTex(xs)}$`, `Найдите самое большое число: $${seqTex(xs)}$`, `Find the greatest number: $${seqTex(xs)}$`)
-          : T(`Eng kichik sonni toping: $${seqTex(xs)}$`, `Найдите самое маленькое число: $${seqTex(xs)}$`, `Find the smallest number: $${seqTex(xs)}$`),
+          ? T(
+              `Eng katta sonni toping: $${seqTex(xs)}$`,
+              `Найдите самое большое число: $${seqTex(xs)}$`,
+              `Find the greatest number: $${seqTex(xs)}$`,
+            )
+          : T(
+              `Eng kichik sonni toping: $${seqTex(xs)}$`,
+              `Найдите самое маленькое число: $${seqTex(xs)}$`,
+              `Find the smallest number: $${seqTex(xs)}$`,
+            ),
         `$${ans}$`,
         xs.filter((x) => x !== ans).map((x) => `$${x}$`),
         [
-          T("Avval o'nliklarni, so'ng birliklarni solishtiramiz.", 'Сначала сравниваем десятки, потом единицы.', 'Compare the tens first, then the ones.'),
-          T(`Tartib: $${sorted.join('<')}$, javob $${ans}$.`, `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`, `Order: $${sorted.join('<')}$, answer $${ans}$.`),
+          T(
+            "Avval o'nliklarni, so'ng birliklarni solishtiramiz.",
+            'Сначала сравниваем десятки, потом единицы.',
+            'Compare the tens first, then the ones.',
+          ),
+          T(
+            `Tartib: $${sorted.join('<')}$, javob $${ans}$.`,
+            `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`,
+            `Order: $${sorted.join('<')}$, answer $${ans}$.`,
+          ),
         ],
         [
-          T("Raqamlar bir xil, lekin joylari har xil — o'nliklar muhimroq.", 'Цифры одни и те же, но стоят на разных местах — десятки важнее.', 'The digits are the same but in different places — the tens matter more.'),
+          T(
+            "Raqamlar bir xil, lekin joylari har xil — o'nliklar muhimroq.",
+            'Цифры одни и те же, но стоят на разных местах — десятки важнее.',
+            'The digits are the same but in different places — the tens matter more.',
+          ),
           T(
             `${big ? 'Eng katta' : 'Eng kichik'} o'nliklar raqami qaysi?`,
             `Какая цифра десятков ${big ? 'самая большая' : 'самая маленькая'}?`,
             `Which tens digit is the ${big ? 'greatest' : 'smallest'}?`,
           ),
-          T("O'nliklari teng ikki sonni birliklar bo'yicha solishtiring.", 'Два числа с одинаковыми десятками сравните по единицам.', 'Compare two numbers with the same tens by their ones.'),
+          T(
+            "O'nliklari teng ikki sonni birliklar bo'yicha solishtiring.",
+            'Два числа с одинаковыми десятками сравните по единицам.',
+            'Compare two numbers with the same tens by their ones.',
+          ),
         ],
         `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
         String(ans),
@@ -893,7 +1517,11 @@ const numbers100: SkillDef = {
 
 const placeValue: SkillDef = {
   id: 'g2-place-value',
-  title: T("Xona birliklari: o'nlik va birlik", 'Разряды: десятки и единицы', 'Place value: tens and ones'),
+  title: T(
+    "Xona birliklari: o'nlik va birlik",
+    'Разряды: десятки и единицы',
+    'Place value: tens and ones',
+  ),
   theory: T(
     "Ikki xonali sonda har bir raqamning o'z o'rni (xonasi) bor: o'ngdagi raqam — birliklar xonasi, chapdagi raqam — o'nliklar xonasi. $58$ sonida $5$ o'nlik ($50$) va $8$ birlik bor, shuning uchun $58=50+8$ — bu xona qo'shiluvchilari yig'indisi. Bir xil raqam turli xonada turli qiymatga ega: $35$ dagi $3$ — bu $30$, $53$ dagi $3$ esa — $3$. $6$ o'nlik va $0$ birlik — $60$. Tipik xato: «$4$ o'nlik $7$ birlik» ni $4+7=11$ deb hisoblash — to'g'risi $40+7=47$.",
     'В двузначном числе у каждой цифры своё место (разряд): правая цифра — разряд единиц, левая — разряд десятков. В числе $58$ есть $5$ десятков ($50$) и $8$ единиц, поэтому $58=50+8$ — это сумма разрядных слагаемых. Одна и та же цифра в разных разрядах значит разное: $3$ в числе $35$ — это $30$, а $3$ в числе $53$ — просто $3$. $6$ десятков и $0$ единиц — это $60$. Типичная ошибка: считать «$4$ десятка $7$ единиц» как $4+7=11$ — правильно $40+7=47$.',
@@ -907,18 +1535,38 @@ const placeValue: SkillDef = {
       const o = n % 10;
       return num(
         tens
-          ? T(`$${n}$ sonida nechta o'nlik bor?`, `Сколько десятков в числе $${n}$?`, `How many tens are in $${n}$?`)
-          : T(`$${n}$ sonining birliklar xonasida qaysi raqam turibdi?`, `Какая цифра стоит в разряде единиц числа $${n}$?`, `Which digit is in the ones place of $${n}$?`),
+          ? T(
+              `$${n}$ sonida nechta o'nlik bor?`,
+              `Сколько десятков в числе $${n}$?`,
+              `How many tens are in $${n}$?`,
+            )
+          : T(
+              `$${n}$ sonining birliklar xonasida qaysi raqam turibdi?`,
+              `Какая цифра стоит в разряде единиц числа $${n}$?`,
+              `Which digit is in the ones place of $${n}$?`,
+            ),
         tens ? t : o,
         [
           S(`$${n}=${10 * t}+${o}$`),
           tens
-            ? T(`$${10 * t}$ — bu $${t}$ ta o'nlik.`, `$${10 * t}$ — это $${t}$ ${ruW(t, ['десяток', 'десятка', 'десятков'])}.`, `$${10 * t}$ is $${t}$ ten${t === 1 ? '' : 's'}.`)
+            ? T(
+                `$${10 * t}$ — bu $${t}$ ta o'nlik.`,
+                `$${10 * t}$ — это $${t}$ ${ruW(t, ['десяток', 'десятка', 'десятков'])}.`,
+                `$${10 * t}$ is $${t}$ ten${t === 1 ? '' : 's'}.`,
+              )
             : T(`Birliklar: $${o}$.`, `Единиц: $${o}$.`, `Ones: $${o}$.`),
         ],
         [
-          T('Chapdagi raqam — o\'nliklar, o\'ngdagi — birliklar.', 'Левая цифра — десятки, правая — единицы.', 'The left digit is tens, the right digit is ones.'),
-          T(`$${n}$ ni xona qo'shiluvchilariga ajrating.`, `Разложите $${n}$ на разрядные слагаемые.`, `Write $${n}$ in expanded form.`),
+          T(
+            "Chapdagi raqam — o'nliklar, o'ngdagi — birliklar.",
+            'Левая цифра — десятки, правая — единицы.',
+            'The left digit is tens, the right digit is ones.',
+          ),
+          T(
+            `$${n}$ ni xona qo'shiluvchilariga ajrating.`,
+            `Разложите $${n}$ на разрядные слагаемые.`,
+            `Write $${n}$ in expanded form.`,
+          ),
           S(`$${n}=${10 * t}+${o}$`),
         ],
         tens ? `floor(${n}/10)` : `${n}-10*floor(${n}/10)`,
@@ -929,15 +1577,27 @@ const placeValue: SkillDef = {
       const o = r.int(0, 9);
       const n = 10 * t + o;
       return num(
-        T(`$${t}$ ta o'nlik va $${o}$ ta birlikdan iborat sonni yozing.`, `Запишите число, в котором $${t}$ ${ruW(t, ['десяток', 'десятка', 'десятков'])} и $${o}$ ${ruW(o, ['единица', 'единицы', 'единиц'])}.`, `Write the number that has $${t}$ tens and $${o}$ ones.`),
+        T(
+          `$${t}$ ta o'nlik va $${o}$ ta birlikdan iborat sonni yozing.`,
+          `Запишите число, в котором $${t}$ ${ruW(t, ['десяток', 'десятка', 'десятков'])} и $${o}$ ${ruW(o, ['единица', 'единицы', 'единиц'])}.`,
+          `Write the number that has $${t}$ tens and $${o}$ ones.`,
+        ),
         n,
         [
-          T(`$${t}$ o'nlik — bu $${10 * t}$.`, `$${t}$ дес. — это $${10 * t}$.`, `$${t}$ tens is $${10 * t}$.`),
+          T(
+            `$${t}$ o'nlik — bu $${10 * t}$.`,
+            `$${t}$ дес. — это $${10 * t}$.`,
+            `$${t}$ tens is $${10 * t}$.`,
+          ),
           S(`$${10 * t}+${o}=${n}$`),
         ],
         [
           T("Bitta o'nlik nechaga teng?", 'Чему равен один десяток?', 'How much is one ten?'),
-          T(`O'nliklarni $10$ ga ko'paytiring va birliklarni qo'shing.`, 'Умножьте десятки на $10$ и прибавьте единицы.', 'Multiply the tens by $10$ and add the ones.'),
+          T(
+            `O'nliklarni $10$ ga ko'paytiring va birliklarni qo'shing.`,
+            'Умножьте десятки на $10$ и прибавьте единицы.',
+            'Multiply the tens by $10$ and add the ones.',
+          ),
           S(`$${10 * t}+${o}$`),
         ],
         `10*${t}+${o}`,
@@ -957,13 +1617,29 @@ const placeValue: SkillDef = {
         ),
         ans,
         [
-          T(`$${k}$ ta o'nlik — bu $${10 * k}$.`, `$${k}$ дес. — это $${10 * k}$.`, `$${k}$ tens is $${10 * k}$.`),
-          T(`O'nliklar: $${t}+${k}=${t + k}$, birliklar o'zgarmaydi: $${o}$.`, `Десятки: $${t}+${k}=${t + k}$, единицы не меняются: $${o}$.`, `Tens: $${t}+${k}=${t + k}$, ones stay the same: $${o}$.`),
+          T(
+            `$${k}$ ta o'nlik — bu $${10 * k}$.`,
+            `$${k}$ дес. — это $${10 * k}$.`,
+            `$${k}$ tens is $${10 * k}$.`,
+          ),
+          T(
+            `O'nliklar: $${t}+${k}=${t + k}$, birliklar o'zgarmaydi: $${o}$.`,
+            `Десятки: $${t}+${k}=${t + k}$, единицы не меняются: $${o}$.`,
+            `Tens: $${t}+${k}=${t + k}$, ones stay the same: $${o}$.`,
+          ),
           S(`$${n}+${10 * k}=${ans}$`),
         ],
         [
-          T("O'nlik qo'shilganda qaysi xona o'zgaradi?", 'Какой разряд меняется, когда прибавляют десятки?', 'Which place changes when you add tens?'),
-          T(`O'nliklar raqamiga $${k}$ ni qo'shing.`, `Прибавьте $${k}$ к цифре десятков.`, `Add $${k}$ to the tens digit.`),
+          T(
+            "O'nlik qo'shilganda qaysi xona o'zgaradi?",
+            'Какой разряд меняется, когда прибавляют десятки?',
+            'Which place changes when you add tens?',
+          ),
+          T(
+            `O'nliklar raqamiga $${k}$ ni qo'shing.`,
+            `Прибавьте $${k}$ к цифре десятков.`,
+            `Add $${k}$ to the tens digit.`,
+          ),
           S(`$${n}+${10 * k}$`),
         ],
         `${n}+10*${k}`,
@@ -974,7 +1650,11 @@ const placeValue: SkillDef = {
 
 const addSub100: SkillDef = {
   id: 'g2-add-sub-100',
-  title: T("100 ichida qo'shish va ayirish", 'Сложение и вычитание в пределах 100', 'Adding and subtracting within 100'),
+  title: T(
+    "100 ichida qo'shish va ayirish",
+    'Сложение и вычитание в пределах 100',
+    'Adding and subtracting within 100',
+  ),
   theory: T(
     "Ikki xonali sonlarni qo'shishda o'nliklarni o'nliklarga, birliklarni birliklarga qo'shamiz: $34+25$: $30+20=50$, $4+5=9$, javob $59$. Agar birliklar yig'indisi $10$ dan oshsa, yangi o'nlik hosil bo'ladi: $38+27$: $8+7=15$, demak, $50+15=65$. Ayirishda birliklar yetmasa, bitta o'nlikni «maydalaymiz»: $52-17$: $52-10=42$, $42-7=35$. Javobni teskari amal bilan tekshiring: $35+17=52$. Tipik xato: birliklardan hosil bo'lgan o'nlikni o'nliklarga qo'shishni unutish ($38+27=55$ deb yozish).",
     'При сложении двузначных чисел складываем десятки с десятками, единицы с единицами: $34+25$: $30+20=50$, $4+5=9$, ответ $59$. Если единиц получилось больше $10$, образуется новый десяток: $38+27$: $8+7=15$, значит, $50+15=65$. При вычитании, если единиц не хватает, «разменяем» один десяток: $52-17$: $52-10=42$, $42-7=35$. Ответ проверяем обратным действием: $35+17=52$. Типичная ошибка: забыть добавить новый десяток ($38+27=55$).',
@@ -992,12 +1672,24 @@ const addSub100: SkillDef = {
         T(`Hisoblang: $${a}+${b}$`, `Вычислите: $${a}+${b}$`, `Compute $${a}+${b}$.`),
         s,
         [
-          T(`O'nliklar: $${ta}+${tb}=${ta + tb}$; birliklar: $${a % 10}+${b % 10}=${ones}$.`, `Десятки: $${ta}+${tb}=${ta + tb}$; единицы: $${a % 10}+${b % 10}=${ones}$.`, `Tens: $${ta}+${tb}=${ta + tb}$; ones: $${a % 10}+${b % 10}=${ones}$.`),
+          T(
+            `O'nliklar: $${ta}+${tb}=${ta + tb}$; birliklar: $${a % 10}+${b % 10}=${ones}$.`,
+            `Десятки: $${ta}+${tb}=${ta + tb}$; единицы: $${a % 10}+${b % 10}=${ones}$.`,
+            `Tens: $${ta}+${tb}=${ta + tb}$; ones: $${a % 10}+${b % 10}=${ones}$.`,
+          ),
           S(`$${ta + tb}+${ones}=${s}$`),
         ],
         [
-          T("Sonlarni o'nlik va birliklarga ajrating.", 'Разложите числа на десятки и единицы.', 'Split the numbers into tens and ones.'),
-          T("O'nliklarni alohida, birliklarni alohida qo'shing.", 'Сложите отдельно десятки и отдельно единицы.', 'Add the tens and the ones separately.'),
+          T(
+            "Sonlarni o'nlik va birliklarga ajrating.",
+            'Разложите числа на десятки и единицы.',
+            'Split the numbers into tens and ones.',
+          ),
+          T(
+            "O'nliklarni alohida, birliklarni alohida qo'shing.",
+            'Сложите отдельно десятки и отдельно единицы.',
+            'Add the tens and the ones separately.',
+          ),
           S(`$${ta + tb}+${ones}$`),
         ],
         `${a}+${b}`,
@@ -1014,13 +1706,33 @@ const addSub100: SkillDef = {
         T(`Hisoblang: $${a}-${b}$`, `Вычислите: $${a}-${b}$`, `Compute $${a}-${b}$.`),
         d,
         [
-          T(`Avval o'nliklarni ayiramiz: $${a}-${tb}=${a - tb}$.`, `Сначала вычитаем десятки: $${a}-${tb}=${a - tb}$.`, `First subtract the tens: $${a}-${tb}=${a - tb}$.`),
-          T(`Keyin birliklarni: $${a - tb}-${b % 10}=${d}$.`, `Потом единицы: $${a - tb}-${b % 10}=${d}$.`, `Then the ones: $${a - tb}-${b % 10}=${d}$.`),
-          T(`Tekshirish: $${d}+${b}=${a}$ ✓`, `Проверка: $${d}+${b}=${a}$ ✓`, `Check: $${d}+${b}=${a}$ ✓`),
+          T(
+            `Avval o'nliklarni ayiramiz: $${a}-${tb}=${a - tb}$.`,
+            `Сначала вычитаем десятки: $${a}-${tb}=${a - tb}$.`,
+            `First subtract the tens: $${a}-${tb}=${a - tb}$.`,
+          ),
+          T(
+            `Keyin birliklarni: $${a - tb}-${b % 10}=${d}$.`,
+            `Потом единицы: $${a - tb}-${b % 10}=${d}$.`,
+            `Then the ones: $${a - tb}-${b % 10}=${d}$.`,
+          ),
+          T(
+            `Tekshirish: $${d}+${b}=${a}$ ✓`,
+            `Проверка: $${d}+${b}=${a}$ ✓`,
+            `Check: $${d}+${b}=${a}$ ✓`,
+          ),
         ],
         [
-          T(`$${b}$ ni $${tb}$ va $${b % 10}$ ga ajrating.`, `Разложите $${b}$ на $${tb}$ и $${b % 10}$.`, `Split $${b}$ into $${tb}$ and $${b % 10}$.`),
-          T("Avval o'nliklarni, keyin birliklarni ayiring.", 'Вычтите сначала десятки, потом единицы.', 'Subtract the tens first, then the ones.'),
+          T(
+            `$${b}$ ni $${tb}$ va $${b % 10}$ ga ajrating.`,
+            `Разложите $${b}$ на $${tb}$ и $${b % 10}$.`,
+            `Split $${b}$ into $${tb}$ and $${b % 10}$.`,
+          ),
+          T(
+            "Avval o'nliklarni, keyin birliklarni ayiring.",
+            'Вычтите сначала десятки, потом единицы.',
+            'Subtract the tens first, then the ones.',
+          ),
           S(`$${a - tb}-${b % 10}$`),
         ],
         `${a}-${b}`,
@@ -1040,12 +1752,28 @@ const addSub100: SkillDef = {
         ),
         res,
         [
-          T(`Ikki kunda o'qigani: $${a}+${b}=${a + b}$ bet.`, `За два дня прочитано: $${a}+${b}=${a + b}$ стр.`, `Read in two days: $${a}+${b}=${a + b}$ pages.`),
-          T(`Qolgani: $${p}-${a + b}=${res}$ bet.`, `Осталось: $${p}-${a + b}=${res}$ стр.`, `Left: $${p}-${a + b}=${res}$ pages.`),
+          T(
+            `Ikki kunda o'qigani: $${a}+${b}=${a + b}$ bet.`,
+            `За два дня прочитано: $${a}+${b}=${a + b}$ стр.`,
+            `Read in two days: $${a}+${b}=${a + b}$ pages.`,
+          ),
+          T(
+            `Qolgani: $${p}-${a + b}=${res}$ bet.`,
+            `Осталось: $${p}-${a + b}=${res}$ стр.`,
+            `Left: $${p}-${a + b}=${res}$ pages.`,
+          ),
         ],
         [
-          T("Avval jami qancha o'qilganini toping.", 'Сначала найдите, сколько прочитано всего.', 'First find how many pages were read in all.'),
-          T("Keyin buni kitobdagi betlar sonidan ayiring.", 'Затем вычтите это из числа страниц в книге.', 'Then subtract that from the pages in the book.'),
+          T(
+            "Avval jami qancha o'qilganini toping.",
+            'Сначала найдите, сколько прочитано всего.',
+            'First find how many pages were read in all.',
+          ),
+          T(
+            'Keyin buni kitobdagi betlar sonidan ayiring.',
+            'Затем вычтите это из числа страниц в книге.',
+            'Then subtract that from the pages in the book.',
+          ),
           S(`$${p}-${a + b}$`),
         ],
         `${p}-${a}-${b}`,
@@ -1056,15 +1784,31 @@ const addSub100: SkillDef = {
 
 type Box = { uz: string; ru: Forms3; each: string; en: string; item: Obj };
 const BOXES: Box[] = [
-  { uz: 'quti', ru: ['коробка', 'коробки', 'коробок'], each: 'в каждой', en: 'boxes', item: OBJ[2]! },
-  { uz: 'savat', ru: ['корзина', 'корзины', 'корзин'], each: 'в каждой', en: 'baskets', item: OBJ[0]! },
+  {
+    uz: 'quti',
+    ru: ['коробка', 'коробки', 'коробок'],
+    each: 'в каждой',
+    en: 'boxes',
+    item: OBJ[2]!,
+  },
+  {
+    uz: 'savat',
+    ru: ['корзина', 'корзины', 'корзин'],
+    each: 'в каждой',
+    en: 'baskets',
+    item: OBJ[0]!,
+  },
   { uz: 'paket', ru: ['пакет', 'пакета', 'пакетов'], each: 'в каждом', en: 'bags', item: OBJ[3]! },
   { uz: 'javon', ru: ['полка', 'полки', 'полок'], each: 'на каждой', en: 'shelves', item: OBJ[1]! },
 ];
 
 const multMeaning: SkillDef = {
   id: 'g2-mult-meaning',
-  title: T("Ko'paytirish va bo'lish ma'nosi", 'Смысл умножения и деления', 'Meaning of multiplication and division'),
+  title: T(
+    "Ko'paytirish va bo'lish ma'nosi",
+    'Смысл умножения и деления',
+    'Meaning of multiplication and division',
+  ),
   theory: T(
     "Ko'paytirish — bir xil qo'shiluvchilarni qisqa yozish: $4+4+4=4\\cdot 3=12$ («$4$ ni $3$ marta olamiz»). $4$ va $3$ — ko'paytuvchilar, $12$ — ko'paytma. Masalan, $5$ ta qutining har birida $2$ tadan qalam bo'lsa, jami $2\\cdot 5=10$ ta qalam. Bo'lish — teng taqsimlash: $12$ ta konfetni $3$ bolaga teng bo'lsak, har biriga $12:3=4$ ta tegadi. Bo'lish ko'paytirishga teskari amal: $4\\cdot 3=12$ bo'lgani uchun $12:3=4$. Tipik xato: ko'paytuvchi bilan qo'shiluvchilar sonini adashtirish ($4+4+4$ ni $4\\cdot 4$ deb yozish).",
     'Умножение — это короткая запись суммы одинаковых слагаемых: $4+4+4=4\\cdot 3=12$ («$4$ взяли $3$ раза»). $4$ и $3$ — множители, $12$ — произведение. Например, если в каждой из $5$ коробок по $2$ карандаша, то всего $2\\cdot 5=10$ карандашей. Деление — это деление поровну: $12$ конфет разделили поровну между $3$ детьми — каждому по $12:3=4$. Деление обратно умножению: так как $4\\cdot 3=12$, то $12:3=4$. Типичная ошибка: путать число слагаемых с самим слагаемым ($4+4+4$ записать как $4\\cdot 4$).',
@@ -1083,12 +1827,20 @@ const multMeaning: SkillDef = {
         ),
         a * k,
         [
-          T(`$${a}$ soni $${k}$ marta qo'shilgan: $${sum}=${a}\\cdot ${k}$.`, `Число $${a}$ взято $${k}$ раз${k < 5 ? 'а' : ''}: $${sum}=${a}\\cdot ${k}$.`, `$${a}$ is added $${k}$ times: $${sum}=${a}\\cdot ${k}$.`),
+          T(
+            `$${a}$ soni $${k}$ marta qo'shilgan: $${sum}=${a}\\cdot ${k}$.`,
+            `Число $${a}$ взято $${k}$ раз${k < 5 ? 'а' : ''}: $${sum}=${a}\\cdot ${k}$.`,
+            `$${a}$ is added $${k}$ times: $${sum}=${a}\\cdot ${k}$.`,
+          ),
           S(`$${a}\\cdot ${k}=${a * k}$`),
         ],
         [
           T("Qo'shiluvchilar bir xilmi?", 'Слагаемые одинаковые?', 'Are the addends all the same?'),
-          T("Nechta qo'shiluvchi borligini sanang — bu ikkinchi ko'paytuvchi.", 'Сосчитайте слагаемые — это второй множитель.', 'Count the addends — that is the second factor.'),
+          T(
+            "Nechta qo'shiluvchi borligini sanang — bu ikkinchi ko'paytuvchi.",
+            'Сосчитайте слагаемые — это второй множитель.',
+            'Count the addends — that is the second factor.',
+          ),
           S(`$${a}\\cdot ${k}$`),
         ],
         `${a}*${k}`,
@@ -1107,12 +1859,24 @@ const multMeaning: SkillDef = {
         ),
         a * k,
         [
-          T(`${a} tadan ${k} marta: $${Array(k).fill(a).join('+')}$.`, `По ${a} взять ${k} раз: $${Array(k).fill(a).join('+')}$.`, `${a} taken ${k} times: $${Array(k).fill(a).join('+')}$.`),
+          T(
+            `${a} tadan ${k} marta: $${Array(k).fill(a).join('+')}$.`,
+            `По ${a} взять ${k} раз: $${Array(k).fill(a).join('+')}$.`,
+            `${a} taken ${k} times: $${Array(k).fill(a).join('+')}$.`,
+          ),
           S(`$${a}\\cdot ${k}=${a * k}$`),
         ],
         [
-          T("Har bir guruhda bir xil miqdor — bu ko'paytirish.", 'В каждой группе поровну — это умножение.', 'Equal groups mean multiplication.'),
-          T("Bitta guruhdagi sonni guruhlar soniga ko'paytiring.", 'Умножьте число в одной группе на число групп.', 'Multiply the number in one group by the number of groups.'),
+          T(
+            "Har bir guruhda bir xil miqdor — bu ko'paytirish.",
+            'В каждой группе поровну — это умножение.',
+            'Equal groups mean multiplication.',
+          ),
+          T(
+            "Bitta guruhdagi sonni guruhlar soniga ko'paytiring.",
+            'Умножьте число в одной группе на число групп.',
+            'Multiply the number in one group by the number of groups.',
+          ),
           S(`$${a}\\cdot ${k}$`),
         ],
         `${a}*${k}`,
@@ -1131,13 +1895,29 @@ const multMeaning: SkillDef = {
         ),
         a,
         [
-          T("«Teng bo'lib berishdi» — bo'lish amali.", '«Разделили поровну» — это деление.', '"Shared equally" means division.'),
+          T(
+            "«Teng bo'lib berishdi» — bo'lish amali.",
+            '«Разделили поровну» — это деление.',
+            '"Shared equally" means division.',
+          ),
           S(`$${n}:${k}=${a}$`),
-          T(`Tekshirish: $${a}\\cdot ${k}=${n}$ ✓`, `Проверка: $${a}\\cdot ${k}=${n}$ ✓`, `Check: $${a}\\cdot ${k}=${n}$ ✓`),
+          T(
+            `Tekshirish: $${a}\\cdot ${k}=${n}$ ✓`,
+            `Проверка: $${a}\\cdot ${k}=${n}$ ✓`,
+            `Check: $${a}\\cdot ${k}=${n}$ ✓`,
+          ),
         ],
         [
-          T('Qaysi amal teng taqsimlashni bildiradi?', 'Какое действие означает деление поровну?', 'Which operation means sharing equally?'),
-          T(`Qaysi sonni $${k}$ ga ko'paytirsak, $${n}$ chiqadi?`, `Какое число при умножении на $${k}$ даёт $${n}$?`, `Which number times $${k}$ makes $${n}$?`),
+          T(
+            'Qaysi amal teng taqsimlashni bildiradi?',
+            'Какое действие означает деление поровну?',
+            'Which operation means sharing equally?',
+          ),
+          T(
+            `Qaysi sonni $${k}$ ga ko'paytirsak, $${n}$ chiqadi?`,
+            `Какое число при умножении на $${k}$ даёт $${n}$?`,
+            `Which number times $${k}$ makes $${n}$?`,
+          ),
           S(`$${n}:${k}$`),
         ],
         `${n}/${k}`,
@@ -1160,15 +1940,31 @@ const times25: SkillDef = {
       const b = r.int(2, 10);
       const [x, y] = r.int(0, 1) ? [a, b] : [b, a];
       return num(
-        T(`Hisoblang: $${x}\\cdot ${y}$`, `Вычислите: $${x}\\cdot ${y}$`, `Compute $${x}\\cdot ${y}$.`),
+        T(
+          `Hisoblang: $${x}\\cdot ${y}$`,
+          `Вычислите: $${x}\\cdot ${y}$`,
+          `Compute $${x}\\cdot ${y}$.`,
+        ),
         a * b,
         [
-          T(`$${a}$ ni $${b}$ marta qo'shamiz: $${Array(b).fill(a).join('+')}$.`, `Складываем $${a}$ ${b} раз: $${Array(b).fill(a).join('+')}$.`, `Add $${a}$ ${b} times: $${Array(b).fill(a).join('+')}$.`),
+          T(
+            `$${a}$ ni $${b}$ marta qo'shamiz: $${Array(b).fill(a).join('+')}$.`,
+            `Складываем $${a}$ ${b} раз: $${Array(b).fill(a).join('+')}$.`,
+            `Add $${a}$ ${b} times: $${Array(b).fill(a).join('+')}$.`,
+          ),
           S(`$${x}\\cdot ${y}=${a * b}$`),
         ],
         [
-          T(`$${a}$ ga ko'paytirish jadvalini eslang.`, `Вспомните таблицу умножения на $${a}$.`, `Recall the $${a}$ times table.`),
-          T(`$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — bunga yana $${a}$ qo'shing.`, `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — прибавьте ещё $${a}$.`, `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — add one more $${a}$.`),
+          T(
+            `$${a}$ ga ko'paytirish jadvalini eslang.`,
+            `Вспомните таблицу умножения на $${a}$.`,
+            `Recall the $${a}$ times table.`,
+          ),
+          T(
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — bunga yana $${a}$ qo'shing.`,
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — прибавьте ещё $${a}$.`,
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — add one more $${a}$.`,
+          ),
           S(`$${a * (b - 1)}+${a}$`),
         ],
         `${x}*${y}`,
@@ -1179,15 +1975,35 @@ const times25: SkillDef = {
       const b = r.int(2, 10);
       const p = a * b;
       return num(
-        T(`Kvadrat o'rniga qaysi son yoziladi: $${a}\\cdot\\square=${p}$?`, `Какое число нужно поставить вместо квадратика: $${a}\\cdot\\square=${p}$?`, `Which number goes in the box: $${a}\\cdot\\square=${p}$?`),
+        T(
+          `Kvadrat o'rniga qaysi son yoziladi: $${a}\\cdot\\square=${p}$?`,
+          `Какое число нужно поставить вместо квадратика: $${a}\\cdot\\square=${p}$?`,
+          `Which number goes in the box: $${a}\\cdot\\square=${p}$?`,
+        ),
         b,
         [
-          T(`Noma'lum ko'paytuvchi = ko'paytma : ma'lum ko'paytuvchi: $${p}:${a}=${b}$.`, `Неизвестный множитель = произведение : известный множитель: $${p}:${a}=${b}$.`, `Missing factor = product ÷ known factor: $${p}:${a}=${b}$.`),
-          T(`Tekshirish: $${a}\\cdot ${b}=${p}$ ✓`, `Проверка: $${a}\\cdot ${b}=${p}$ ✓`, `Check: $${a}\\cdot ${b}=${p}$ ✓`),
+          T(
+            `Noma'lum ko'paytuvchi = ko'paytma : ma'lum ko'paytuvchi: $${p}:${a}=${b}$.`,
+            `Неизвестный множитель = произведение : известный множитель: $${p}:${a}=${b}$.`,
+            `Missing factor = product ÷ known factor: $${p}:${a}=${b}$.`,
+          ),
+          T(
+            `Tekshirish: $${a}\\cdot ${b}=${p}$ ✓`,
+            `Проверка: $${a}\\cdot ${b}=${p}$ ✓`,
+            `Check: $${a}\\cdot ${b}=${p}$ ✓`,
+          ),
         ],
         [
-          T(`$${a}$ ga ko'paytirish jadvalidan $${p}$ ni toping.`, `Найдите $${p}$ в таблице умножения на $${a}$.`, `Find $${p}$ in the $${a}$ times table.`),
-          T(`$${p}$ ni $${a}$ ga bo'ling.`, `Разделите $${p}$ на $${a}$.`, `Divide $${p}$ by $${a}$.`),
+          T(
+            `$${a}$ ga ko'paytirish jadvalidan $${p}$ ni toping.`,
+            `Найдите $${p}$ в таблице умножения на $${a}$.`,
+            `Find $${p}$ in the $${a}$ times table.`,
+          ),
+          T(
+            `$${p}$ ni $${a}$ ga bo'ling.`,
+            `Разделите $${p}$ на $${a}$.`,
+            `Divide $${p}$ by $${a}$.`,
+          ),
           S(`$${p}:${a}$`),
         ],
         `${p}/${a}`,
@@ -1195,10 +2011,58 @@ const times25: SkillDef = {
     },
     hard: (r) => {
       const ctx = r.pick([
-        { a: 2, uz: "tovuqning 2 ta oyog'i bor", ru: 'у курицы 2 ноги', en: 'a hen has 2 legs', quz: 'tovuq', qru: ['курица', 'курицы', 'куриц'] as Forms3, qen: 'hens', wuz: 'oyoq', wru: 'ног', wF: ['нога', 'ноги', 'ног'] as Forms3, wen: 'legs' },
-        { a: 3, uz: "uch g'ildirakli velosipedda 3 ta g'ildirak bor", ru: 'у трёхколёсного велосипеда 3 колеса', en: 'a tricycle has 3 wheels', quz: 'velosiped', qru: ['велосипед', 'велосипеда', 'велосипедов'] as Forms3, qen: 'tricycles', wuz: "g'ildirak", wru: 'колёс', wF: ['колесо', 'колеса', 'колёс'] as Forms3, wen: 'wheels' },
-        { a: 4, uz: "mashinada 4 ta g'ildirak bor", ru: 'у машины 4 колеса', en: 'a car has 4 wheels', quz: 'mashina', qru: ['машина', 'машины', 'машин'] as Forms3, qen: 'cars', wuz: "g'ildirak", wru: 'колёс', wF: ['колесо', 'колеса', 'колёс'] as Forms3, wen: 'wheels' },
-        { a: 5, uz: "qo'lda 5 ta barmoq bor", ru: 'на руке 5 пальцев', en: 'a hand has 5 fingers', quz: "qo'l", qru: ['рука', 'руки', 'рук'] as Forms3, qen: 'hands', wuz: 'barmoq', wru: 'пальцев', wF: ['палец', 'пальца', 'пальцев'] as Forms3, wen: 'fingers' },
+        {
+          a: 2,
+          uz: "tovuqning 2 ta oyog'i bor",
+          ru: 'у курицы 2 ноги',
+          en: 'a hen has 2 legs',
+          quz: 'tovuq',
+          qru: ['курица', 'курицы', 'куриц'] as Forms3,
+          qen: 'hens',
+          wuz: 'oyoq',
+          wru: 'ног',
+          wF: ['нога', 'ноги', 'ног'] as Forms3,
+          wen: 'legs',
+        },
+        {
+          a: 3,
+          uz: "uch g'ildirakli velosipedda 3 ta g'ildirak bor",
+          ru: 'у трёхколёсного велосипеда 3 колеса',
+          en: 'a tricycle has 3 wheels',
+          quz: 'velosiped',
+          qru: ['велосипед', 'велосипеда', 'велосипедов'] as Forms3,
+          qen: 'tricycles',
+          wuz: "g'ildirak",
+          wru: 'колёс',
+          wF: ['колесо', 'колеса', 'колёс'] as Forms3,
+          wen: 'wheels',
+        },
+        {
+          a: 4,
+          uz: "mashinada 4 ta g'ildirak bor",
+          ru: 'у машины 4 колеса',
+          en: 'a car has 4 wheels',
+          quz: 'mashina',
+          qru: ['машина', 'машины', 'машин'] as Forms3,
+          qen: 'cars',
+          wuz: "g'ildirak",
+          wru: 'колёс',
+          wF: ['колесо', 'колеса', 'колёс'] as Forms3,
+          wen: 'wheels',
+        },
+        {
+          a: 5,
+          uz: "qo'lda 5 ta barmoq bor",
+          ru: 'на руке 5 пальцев',
+          en: 'a hand has 5 fingers',
+          quz: "qo'l",
+          qru: ['рука', 'руки', 'рук'] as Forms3,
+          qen: 'hands',
+          wuz: 'barmoq',
+          wru: 'пальцев',
+          wF: ['палец', 'пальца', 'пальцев'] as Forms3,
+          wen: 'fingers',
+        },
       ]);
       const k = r.int(3, 9);
       const div = r.int(0, 1) === 1;
@@ -1212,12 +2076,24 @@ const times25: SkillDef = {
           ),
           k,
           [
-            T(`Har biriga ${ctx.a} tadan to'g'ri keladi — bo'lamiz.`, `На каждого приходится по ${ctx.a} — делим.`, `Each one has ${ctx.a} — so divide.`),
+            T(
+              `Har biriga ${ctx.a} tadan to'g'ri keladi — bo'lamiz.`,
+              `На каждого приходится по ${ctx.a} — делим.`,
+              `Each one has ${ctx.a} — so divide.`,
+            ),
             S(`$${p}:${ctx.a}=${k}$`),
           ],
           [
-            T(`Bittasida nechta ${ctx.wuz} bor?`, 'Сколько приходится на одного?', `How many ${ctx.wen} does one have?`),
-            T(`Qaysi sonni ${ctx.a} ga ko'paytirsak ${p} bo'ladi?`, `Какое число, умноженное на ${ctx.a}, даёт ${p}?`, `Which number times ${ctx.a} makes ${p}?`),
+            T(
+              `Bittasida nechta ${ctx.wuz} bor?`,
+              'Сколько приходится на одного?',
+              `How many ${ctx.wen} does one have?`,
+            ),
+            T(
+              `Qaysi sonni ${ctx.a} ga ko'paytirsak ${p} bo'ladi?`,
+              `Какое число, умноженное на ${ctx.a}, даёт ${p}?`,
+              `Which number times ${ctx.a} makes ${p}?`,
+            ),
             S(`$${p}:${ctx.a}$`),
           ],
           `${p}/${ctx.a}`,
@@ -1230,12 +2106,24 @@ const times25: SkillDef = {
         ),
         p,
         [
-          T(`${ctx.a} tadan ${k} marta olamiz.`, `По ${ctx.a} берём ${k} раз.`, `Take ${ctx.a}, ${k} times.`),
+          T(
+            `${ctx.a} tadan ${k} marta olamiz.`,
+            `По ${ctx.a} берём ${k} раз.`,
+            `Take ${ctx.a}, ${k} times.`,
+          ),
           S(`$${ctx.a}\\cdot ${k}=${p}$`),
         ],
         [
-          T('Teng guruhlar — qaysi amal?', 'Равные группы — какое действие?', 'Equal groups — which operation?'),
-          T(`Bittasidagi sonni ${k} ga ko'paytiring.`, `Умножьте количество у одного на ${k}.`, `Multiply the number for one by ${k}.`),
+          T(
+            'Teng guruhlar — qaysi amal?',
+            'Равные группы — какое действие?',
+            'Equal groups — which operation?',
+          ),
+          T(
+            `Bittasidagi sonni ${k} ga ko'paytiring.`,
+            `Умножьте количество у одного на ${k}.`,
+            `Multiply the number for one by ${k}.`,
+          ),
           S(`$${ctx.a}\\cdot ${k}$`),
         ],
         `${ctx.a}*${k}`,
@@ -1255,21 +2143,58 @@ const time: SkillDef = {
   templates: {
     easy: (r) => {
       const kind = r.pick([
-        { f: 60, uz: ['soat', 'minut'], ru: ['ч', 'минут'], ruF: ['минута', 'минуты', 'минут'] as Forms3, en: ['hours', 'minutes'], max: 5 },
-        { f: 24, uz: ['sutka', 'soat'], ru: ['сут.', 'часов'], ruF: ['час', 'часа', 'часов'] as Forms3, en: ['days', 'hours'], max: 4 },
-        { f: 7, uz: ['hafta', 'kun'], ru: ['нед.', 'дней'], ruF: ['день', 'дня', 'дней'] as Forms3, en: ['weeks', 'days'], max: 6 },
+        {
+          f: 60,
+          uz: ['soat', 'minut'],
+          ru: ['ч', 'минут'],
+          ruF: ['минута', 'минуты', 'минут'] as Forms3,
+          en: ['hours', 'minutes'],
+          max: 5,
+        },
+        {
+          f: 24,
+          uz: ['sutka', 'soat'],
+          ru: ['сут.', 'часов'],
+          ruF: ['час', 'часа', 'часов'] as Forms3,
+          en: ['days', 'hours'],
+          max: 4,
+        },
+        {
+          f: 7,
+          uz: ['hafta', 'kun'],
+          ru: ['нед.', 'дней'],
+          ruF: ['день', 'дня', 'дней'] as Forms3,
+          en: ['weeks', 'days'],
+          max: 6,
+        },
       ]);
       const k = r.int(2, kind.max);
       return num(
-        T(`$${k}$ ${kind.uz[0]} necha ${kind.uz[1]}?`, `Сколько ${kind.ru[1]} в $${k}$ ${kind.ru[0]}?`, `How many ${kind.en[1]} are in $${k}$ ${kind.en[0]}?`),
+        T(
+          `$${k}$ ${kind.uz[0]} necha ${kind.uz[1]}?`,
+          `Сколько ${kind.ru[1]} в $${k}$ ${kind.ru[0]}?`,
+          `How many ${kind.en[1]} are in $${k}$ ${kind.en[0]}?`,
+        ),
         k * kind.f,
         [
-          T(`$1$ ${kind.uz[0]} $=${kind.f}$ ${kind.uz[1]}.`, `$1$ ${kind.ru[0]} $=${kind.f}$ ${ruW(kind.f, kind.ruF)}.`, `$1$ ${String(kind.en[0]).replace(/s$/, '')} $=${kind.f}$ ${kind.en[1]}.`),
+          T(
+            `$1$ ${kind.uz[0]} $=${kind.f}$ ${kind.uz[1]}.`,
+            `$1$ ${kind.ru[0]} $=${kind.f}$ ${ruW(kind.f, kind.ruF)}.`,
+            `$1$ ${String(kind.en[0]).replace(/s$/, '')} $=${kind.f}$ ${kind.en[1]}.`,
+          ),
           S(`$${kind.f}\\cdot ${k}=${k * kind.f}$`),
         ],
         [
-          T(`$1$ ${kind.uz[0]}da nechta ${kind.uz[1]} bor?`, `Сколько ${kind.ru[1]} в $1$ ${kind.ru[0]}?`, `How many ${kind.en[1]} are in $1$ ${String(kind.en[0]).replace(/s$/, '')}?`),
-          T(`Shu sonni $${k}$ marta oling.`, `Возьмите это число $${k}$ раз${k < 5 ? 'а' : ''}.`, `Take that number $${k}$ times.`),
+          T(
+            `$1$ ${kind.uz[0]}da nechta ${kind.uz[1]} bor?`,
+            `Сколько ${kind.ru[1]} в $1$ ${kind.ru[0]}?`,
+            `How many ${kind.en[1]} are in $1$ ${String(kind.en[0]).replace(/s$/, '')}?`,
+          ),
+          T(
+            `Shu sonni $${k}$ marta oling.`,
+            `Возьмите это число $${k}$ раз${k < 5 ? 'а' : ''}.`,
+            `Take that number $${k}$ times.`,
+          ),
           S(`$${kind.f}\\cdot ${k}$`),
         ],
         `${kind.f}*${k}`,
@@ -1288,11 +2213,19 @@ const time: SkillDef = {
         ),
         d,
         [
-          T('Soat bir xil, faqat minutlar farq qiladi.', 'Час один и тот же, различаются только минуты.', 'The hour is the same; only the minutes differ.'),
+          T(
+            'Soat bir xil, faqat minutlar farq qiladi.',
+            'Час один и тот же, различаются только минуты.',
+            'The hour is the same; only the minutes differ.',
+          ),
           T(`$${m2}-${m1}=${d}$ minut.`, `$${m2}-${m1}=${d}$ мин.`, `$${m2}-${m1}=${d}$ minutes.`),
         ],
         [
-          T('Davomiylik = tugash vaqti − boshlanish vaqti.', 'Продолжительность = конец − начало.', 'Duration = end time − start time.'),
+          T(
+            'Davomiylik = tugash vaqti − boshlanish vaqti.',
+            'Продолжительность = конец − начало.',
+            'Duration = end time − start time.',
+          ),
           T('Minutlarni ayiring.', 'Вычтите минуты.', 'Subtract the minutes.'),
           S(`$${m2}-${m1}$`),
         ],
@@ -1312,13 +2245,33 @@ const time: SkillDef = {
         ),
         d,
         [
-          T(`$${clock(h, m1)}$ dan $${clock(h + 1, 0)}$ gacha: $60-${m1}=${60 - m1}$ minut.`, `От $${clock(h, m1)}$ до $${clock(h + 1, 0)}$: $60-${m1}=${60 - m1}$ мин.`, `From $${clock(h, m1)}$ to $${clock(h + 1, 0)}$: $60-${m1}=${60 - m1}$ minutes.`),
-          T(`$${clock(h + 1, 0)}$ dan $${clock(h + 1, m2)}$ gacha: $${m2}$ minut.`, `От $${clock(h + 1, 0)}$ до $${clock(h + 1, m2)}$: $${m2}$ мин.`, `From $${clock(h + 1, 0)}$ to $${clock(h + 1, m2)}$: $${m2}$ minutes.`),
-          T(`Jami: $${60 - m1}+${m2}=${d}$ minut.`, `Всего: $${60 - m1}+${m2}=${d}$ мин.`, `Total: $${60 - m1}+${m2}=${d}$ minutes.`),
+          T(
+            `$${clock(h, m1)}$ dan $${clock(h + 1, 0)}$ gacha: $60-${m1}=${60 - m1}$ minut.`,
+            `От $${clock(h, m1)}$ до $${clock(h + 1, 0)}$: $60-${m1}=${60 - m1}$ мин.`,
+            `From $${clock(h, m1)}$ to $${clock(h + 1, 0)}$: $60-${m1}=${60 - m1}$ minutes.`,
+          ),
+          T(
+            `$${clock(h + 1, 0)}$ dan $${clock(h + 1, m2)}$ gacha: $${m2}$ minut.`,
+            `От $${clock(h + 1, 0)}$ до $${clock(h + 1, m2)}$: $${m2}$ мин.`,
+            `From $${clock(h + 1, 0)}$ to $${clock(h + 1, m2)}$: $${m2}$ minutes.`,
+          ),
+          T(
+            `Jami: $${60 - m1}+${m2}=${d}$ minut.`,
+            `Всего: $${60 - m1}+${m2}=${d}$ мин.`,
+            `Total: $${60 - m1}+${m2}=${d}$ minutes.`,
+          ),
         ],
         [
-          T("Vaqt soat chegarasidan o'tadi — ikki qismga bo'ling.", 'Время переходит через целый час — разбейте на две части.', 'The time crosses a full hour — split it into two parts.'),
-          T(`Avval $${clock(h + 1, 0)}$ gacha qancha qolganini toping ($1$ soat $=60$ minut).`, `Сначала найдите, сколько минут до $${clock(h + 1, 0)}$ ($1$ ч $=60$ мин).`, `First find the minutes up to $${clock(h + 1, 0)}$ ($1$ hour $=60$ minutes).`),
+          T(
+            "Vaqt soat chegarasidan o'tadi — ikki qismga bo'ling.",
+            'Время переходит через целый час — разбейте на две части.',
+            'The time crosses a full hour — split it into two parts.',
+          ),
+          T(
+            `Avval $${clock(h + 1, 0)}$ gacha qancha qolganini toping ($1$ soat $=60$ minut).`,
+            `Сначала найдите, сколько минут до $${clock(h + 1, 0)}$ ($1$ ч $=60$ мин).`,
+            `First find the minutes up to $${clock(h + 1, 0)}$ ($1$ hour $=60$ minutes).`,
+          ),
           S(`$${60 - m1}+${m2}$`),
         ],
         `60*${h + 1}+${m2}-(60*${h}+${m1})`,
@@ -1349,11 +2302,23 @@ const perimeter: SkillDef = {
         ),
         p,
         [
-          T("Perimetr — barcha tomonlar yig'indisi.", 'Периметр — сумма всех сторон.', 'Perimeter is the sum of all sides.'),
-          T(`$P=${a}+${b}+${c}=${p}$ sm`, `$P=${a}+${b}+${c}=${p}$ см`, `$P=${a}+${b}+${c}=${p}$ cm`),
+          T(
+            "Perimetr — barcha tomonlar yig'indisi.",
+            'Периметр — сумма всех сторон.',
+            'Perimeter is the sum of all sides.',
+          ),
+          T(
+            `$P=${a}+${b}+${c}=${p}$ sm`,
+            `$P=${a}+${b}+${c}=${p}$ см`,
+            `$P=${a}+${b}+${c}=${p}$ cm`,
+          ),
         ],
         [
-          T('Perimetr nima ekanini eslang.', 'Вспомните, что такое периметр.', 'Recall what perimeter means.'),
+          T(
+            'Perimetr nima ekanini eslang.',
+            'Вспомните, что такое периметр.',
+            'Recall what perimeter means.',
+          ),
           T("Uchala tomonni qo'shing.", 'Сложите все три стороны.', 'Add all three sides.'),
           S(`$${a}+${b}+${c}$`),
         ],
@@ -1372,12 +2337,24 @@ const perimeter: SkillDef = {
         ),
         p,
         [
-          T(`Qarama-qarshi tomonlar teng: $P=${a}+${b}+${a}+${b}$.`, `Противоположные стороны равны: $P=${a}+${b}+${a}+${b}$.`, `Opposite sides are equal: $P=${a}+${b}+${a}+${b}$.`),
+          T(
+            `Qarama-qarshi tomonlar teng: $P=${a}+${b}+${a}+${b}$.`,
+            `Противоположные стороны равны: $P=${a}+${b}+${a}+${b}$.`,
+            `Opposite sides are equal: $P=${a}+${b}+${a}+${b}$.`,
+          ),
           S(`$P=(${a}+${b})\\cdot 2=${a + b}\\cdot 2=${p}$`),
         ],
         [
-          T("To'g'ri to'rtburchakning nechta tomoni bor?", 'Сколько сторон у прямоугольника?', 'How many sides does a rectangle have?'),
-          T("Bo'yi va enini qo'shib, $2$ ga ko'paytiring.", 'Сложите длину и ширину и умножьте на $2$.', 'Add the length and width, then multiply by $2$.'),
+          T(
+            "To'g'ri to'rtburchakning nechta tomoni bor?",
+            'Сколько сторон у прямоугольника?',
+            'How many sides does a rectangle have?',
+          ),
+          T(
+            "Bo'yi va enini qo'shib, $2$ ga ko'paytiring.",
+            'Сложите длину и ширину и умножьте на $2$.',
+            'Add the length and width, then multiply by $2$.',
+          ),
           S(`$(${a}+${b})\\cdot 2$`),
         ],
         `2*(${a}+${b})`,
@@ -1389,15 +2366,31 @@ const perimeter: SkillDef = {
         const a = r.int(2, 12);
         const p = 4 * a;
         return num(
-          T(`Kvadratning perimetri $${p}$ sm. Uning tomoni necha santimetr?`, `Периметр квадрата $${p}$ см. Чему равна его сторона (см)?`, `A square has a perimeter of $${p}$ cm. How long is its side (cm)?`),
+          T(
+            `Kvadratning perimetri $${p}$ sm. Uning tomoni necha santimetr?`,
+            `Периметр квадрата $${p}$ см. Чему равна его сторона (см)?`,
+            `A square has a perimeter of $${p}$ cm. How long is its side (cm)?`,
+          ),
           a,
           [
-            T("Kvadratning $4$ ta teng tomoni bor: $P=a\\cdot 4$.", 'У квадрата $4$ равные стороны: $P=a\\cdot 4$.', 'A square has $4$ equal sides: $P=a\\cdot 4$.'),
+            T(
+              'Kvadratning $4$ ta teng tomoni bor: $P=a\\cdot 4$.',
+              'У квадрата $4$ равные стороны: $P=a\\cdot 4$.',
+              'A square has $4$ equal sides: $P=a\\cdot 4$.',
+            ),
             T(`$a=${p}:4=${a}$ sm`, `$a=${p}:4=${a}$ см`, `$a=${p}:4=${a}$ cm`),
           ],
           [
-            T("Kvadratning tomonlari qanday?", 'Какие стороны у квадрата?', 'What are the sides of a square like?'),
-            T("Perimetrni teng tomonlar soniga bo'ling.", 'Разделите периметр на число равных сторон.', 'Divide the perimeter by the number of equal sides.'),
+            T(
+              'Kvadratning tomonlari qanday?',
+              'Какие стороны у квадрата?',
+              'What are the sides of a square like?',
+            ),
+            T(
+              "Perimetrni teng tomonlar soniga bo'ling.",
+              'Разделите периметр на число равных сторон.',
+              'Divide the perimeter by the number of equal sides.',
+            ),
             S(`$${p}:4$`),
           ],
           `${p}/4`,
@@ -1414,12 +2407,28 @@ const perimeter: SkillDef = {
         ),
         b,
         [
-          T(`Bo'yi va eni yig'indisi — perimetrning yarmi: $${p}:2=${a + b}$.`, `Длина и ширина вместе — половина периметра: $${p}:2=${a + b}$.`, `Length plus width is half the perimeter: $${p}:2=${a + b}$.`),
-          T(`Eni: $${a + b}-${a}=${b}$ sm.`, `Ширина: $${a + b}-${a}=${b}$ см.`, `Width: $${a + b}-${a}=${b}$ cm.`),
+          T(
+            `Bo'yi va eni yig'indisi — perimetrning yarmi: $${p}:2=${a + b}$.`,
+            `Длина и ширина вместе — половина периметра: $${p}:2=${a + b}$.`,
+            `Length plus width is half the perimeter: $${p}:2=${a + b}$.`,
+          ),
+          T(
+            `Eni: $${a + b}-${a}=${b}$ sm.`,
+            `Ширина: $${a + b}-${a}=${b}$ см.`,
+            `Width: $${a + b}-${a}=${b}$ cm.`,
+          ),
         ],
         [
-          T("$P=(a+b)\\cdot 2$ formulasini eslang.", 'Вспомните формулу $P=(a+b)\\cdot 2$.', 'Recall $P=(a+b)\\cdot 2$.'),
-          T("Avval perimetrni $2$ ga bo'ling.", 'Сначала разделите периметр на $2$.', 'First divide the perimeter by $2$.'),
+          T(
+            '$P=(a+b)\\cdot 2$ formulasini eslang.',
+            'Вспомните формулу $P=(a+b)\\cdot 2$.',
+            'Recall $P=(a+b)\\cdot 2$.',
+          ),
+          T(
+            "Avval perimetrni $2$ ga bo'ling.",
+            'Сначала разделите периметр на $2$.',
+            'First divide the perimeter by $2$.',
+          ),
           S(`$${a + b}-${a}$`),
         ],
         `${p}/2-${a}`,
@@ -1452,12 +2461,24 @@ const numbers1000: SkillDef = {
         ),
         n,
         [
-          T(`Xona qo'shiluvchilari: $${100 * h}+${10 * t}+${o}$.`, `Разрядные слагаемые: $${100 * h}+${10 * t}+${o}$.`, `Expanded form: $${100 * h}+${10 * t}+${o}$.`),
+          T(
+            `Xona qo'shiluvchilari: $${100 * h}+${10 * t}+${o}$.`,
+            `Разрядные слагаемые: $${100 * h}+${10 * t}+${o}$.`,
+            `Expanded form: $${100 * h}+${10 * t}+${o}$.`,
+          ),
           S(`$${100 * h}+${10 * t}+${o}=${n}$`),
         ],
         [
-          T('Har bir xonaning qiymatini eslang: yuzlik, o\'nlik, birlik.', 'Вспомните значение разрядов: сотни, десятки, единицы.', 'Recall the place values: hundreds, tens, ones.'),
-          T('Raqamlarni chapdan o\'ngga yozing; bo\'sh xonaga $0$ qo\'ying.', 'Пишите цифры слева направо; в пустой разряд ставьте $0$.', 'Write the digits left to right; put $0$ in an empty place.'),
+          T(
+            "Har bir xonaning qiymatini eslang: yuzlik, o'nlik, birlik.",
+            'Вспомните значение разрядов: сотни, десятки, единицы.',
+            'Recall the place values: hundreds, tens, ones.',
+          ),
+          T(
+            "Raqamlarni chapdan o'ngga yozing; bo'sh xonaga $0$ qo'ying.",
+            'Пишите цифры слева направо; в пустой разряд ставьте $0$.',
+            'Write the digits left to right; put $0$ in an empty place.',
+          ),
           S(`$${100 * h}+${10 * t}+${o}$`),
         ],
         `100*${h}+10*${t}+${o}`,
@@ -1470,20 +2491,48 @@ const numbers1000: SkillDef = {
       const ans = after ? n + 1 : n - 1;
       return num(
         after
-          ? T(`$${n}$ dan keyin keladigan sonni yozing.`, `Запишите число, которое идёт после $${n}$.`, `Write the number that comes after $${n}$.`)
-          : T(`$${n}$ dan oldin keladigan sonni yozing.`, `Запишите число, которое стоит перед $${n}$.`, `Write the number that comes before $${n}$.`),
+          ? T(
+              `$${n}$ dan keyin keladigan sonni yozing.`,
+              `Запишите число, которое идёт после $${n}$.`,
+              `Write the number that comes after $${n}$.`,
+            )
+          : T(
+              `$${n}$ dan oldin keladigan sonni yozing.`,
+              `Запишите число, которое стоит перед $${n}$.`,
+              `Write the number that comes before $${n}$.`,
+            ),
         ans,
         [
           after
-            ? T('Keyingi son $1$ ta katta.', 'Следующее число на $1$ больше.', 'The next number is $1$ more.')
-            : T('Oldingi son $1$ ta kichik.', 'Предыдущее число на $1$ меньше.', 'The previous number is $1$ less.'),
+            ? T(
+                'Keyingi son $1$ ta katta.',
+                'Следующее число на $1$ больше.',
+                'The next number is $1$ more.',
+              )
+            : T(
+                'Oldingi son $1$ ta kichik.',
+                'Предыдущее число на $1$ меньше.',
+                'The previous number is $1$ less.',
+              ),
           S(after ? `$${n}+1=${ans}$` : `$${n}-1=${ans}$`),
         ],
         [
-          T('Birliklar xonasiga qarang.', 'Посмотрите на разряд единиц.', 'Look at the ones place.'),
+          T(
+            'Birliklar xonasiga qarang.',
+            'Посмотрите на разряд единиц.',
+            'Look at the ones place.',
+          ),
           after
-            ? T("$9$ ga $1$ qo'shilsa, $10$ bo'ladi — o'nlik (yoki yuzlik) oshadi.", '$9+1=10$ — увеличивается десяток (или сотня).', '$9+1=10$ — the tens (or hundreds) go up.')
-            : T("Birliklar $0$ bo'lsa, bitta o'nlikni maydalash kerak.", 'Если единиц $0$, нужно разменять десяток.', 'If there are $0$ ones, break up a ten.'),
+            ? T(
+                "$9$ ga $1$ qo'shilsa, $10$ bo'ladi — o'nlik (yoki yuzlik) oshadi.",
+                '$9+1=10$ — увеличивается десяток (или сотня).',
+                '$9+1=10$ — the tens (or hundreds) go up.',
+              )
+            : T(
+                "Birliklar $0$ bo'lsa, bitta o'nlikni maydalash kerak.",
+                'Если единиц $0$, нужно разменять десяток.',
+                'If there are $0$ ones, break up a ten.',
+              ),
           S(after ? `$${n}+1$` : `$${n}-1$`),
         ],
         after ? `${n}+1` : `${n}-1`,
@@ -1492,7 +2541,12 @@ const numbers1000: SkillDef = {
     hard: (r) => {
       const [a, b, c] = distinct(r, 1, 9, 3) as [number, number, number];
       const perms = [
-        [a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a],
+        [a, b, c],
+        [a, c, b],
+        [b, a, c],
+        [b, c, a],
+        [c, a, b],
+        [c, b, a],
       ].map(([x, y, z]) => 100 * x! + 10 * y! + z!);
       const xs = r.shuffle(perms).slice(0, 4);
       const big = r.int(0, 1) === 1;
@@ -1500,18 +2554,46 @@ const numbers1000: SkillDef = {
       const sorted = [...xs].sort((p, q) => p - q);
       return mc(
         big
-          ? T(`Eng katta sonni toping: $${seqTex(xs)}$`, `Найдите самое большое число: $${seqTex(xs)}$`, `Find the greatest number: $${seqTex(xs)}$`)
-          : T(`Eng kichik sonni toping: $${seqTex(xs)}$`, `Найдите самое маленькое число: $${seqTex(xs)}$`, `Find the smallest number: $${seqTex(xs)}$`),
+          ? T(
+              `Eng katta sonni toping: $${seqTex(xs)}$`,
+              `Найдите самое большое число: $${seqTex(xs)}$`,
+              `Find the greatest number: $${seqTex(xs)}$`,
+            )
+          : T(
+              `Eng kichik sonni toping: $${seqTex(xs)}$`,
+              `Найдите самое маленькое число: $${seqTex(xs)}$`,
+              `Find the smallest number: $${seqTex(xs)}$`,
+            ),
         `$${ans}$`,
         xs.filter((x) => x !== ans).map((x) => `$${x}$`),
         [
-          T("Avval yuzliklarni, teng bo'lsa o'nliklarni, so'ng birliklarni solishtiramiz.", 'Сравниваем сотни, при равенстве — десятки, затем единицы.', 'Compare hundreds; if equal, tens; then ones.'),
-          T(`Tartib: $${sorted.join('<')}$, javob $${ans}$.`, `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`, `Order: $${sorted.join('<')}$, answer $${ans}$.`),
+          T(
+            "Avval yuzliklarni, teng bo'lsa o'nliklarni, so'ng birliklarni solishtiramiz.",
+            'Сравниваем сотни, при равенстве — десятки, затем единицы.',
+            'Compare hundreds; if equal, tens; then ones.',
+          ),
+          T(
+            `Tartib: $${sorted.join('<')}$, javob $${ans}$.`,
+            `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`,
+            `Order: $${sorted.join('<')}$, answer $${ans}$.`,
+          ),
         ],
         [
-          T('Hamma sonlar bir xil raqamlardan tuzilgan — xonalarga qarang.', 'Все числа из одних и тех же цифр — смотрите на разряды.', 'All numbers use the same digits — look at the places.'),
-          T("Yuzliklar raqami eng muhim.", 'Цифра сотен важнее всего.', 'The hundreds digit matters most.'),
-          T("Yuzliklari bir xil sonlarni o'nliklar bo'yicha solishtiring.", 'Числа с одинаковыми сотнями сравните по десяткам.', 'Compare numbers with equal hundreds by their tens.'),
+          T(
+            'Hamma sonlar bir xil raqamlardan tuzilgan — xonalarga qarang.',
+            'Все числа из одних и тех же цифр — смотрите на разряды.',
+            'All numbers use the same digits — look at the places.',
+          ),
+          T(
+            'Yuzliklar raqami eng muhim.',
+            'Цифра сотен важнее всего.',
+            'The hundreds digit matters most.',
+          ),
+          T(
+            "Yuzliklari bir xil sonlarni o'nliklar bo'yicha solishtiring.",
+            'Числа с одинаковыми сотнями сравните по десяткам.',
+            'Compare numbers with equal hundreds by their tens.',
+          ),
         ],
         `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
         String(ans),
@@ -1522,7 +2604,11 @@ const numbers1000: SkillDef = {
 
 const columnAddSub: SkillDef = {
   id: 'g3-column-add-sub',
-  title: T("Yozma qo'shish va ayirish", 'Письменное сложение и вычитание', 'Column addition and subtraction'),
+  title: T(
+    "Yozma qo'shish va ayirish",
+    'Письменное сложение и вычитание',
+    'Column addition and subtraction',
+  ),
   theory: T(
     "Katta sonlarni ustun shaklida qo'shamiz va ayiramiz: birliklar birliklar ostida, o'nliklar o'nliklar ostida, yuzliklar yuzliklar ostida yoziladi. Hisoblash o'ngdan, birliklardan boshlanadi. Qo'shishda xona yig'indisi $10$ dan oshsa, $1$ ni yodda saqlab, keyingi xonaga qo'shamiz: $358+267$: $8+7=15$ ($5$ yozamiz, $1$ yodda), $5+6+1=12$ ($2$ yozamiz, $1$ yodda), $3+2+1=6$ — javob $625$. Ayirishda xonada yetmasa, qo'shni xonadan $1$ ni «qarz» olamiz: $512-187=325$. Tipik xato: yodda saqlangan $1$ ni unutish yoki qarz olingan xonani kamaytirmaslik.",
     'Большие числа складываем и вычитаем столбиком: единицы пишем под единицами, десятки под десятками, сотни под сотнями. Вычисления начинаем справа, с единиц. При сложении, если в разряде получилось $10$ или больше, $1$ запоминаем и прибавляем к следующему разряду: $358+267$: $8+7=15$ (пишем $5$, $1$ в уме), $5+6+1=12$ (пишем $2$, $1$ в уме), $3+2+1=6$ — ответ $625$. При вычитании, если в разряде не хватает, «занимаем» $1$ в соседнем разряде: $512-187=325$. Типичная ошибка: забыть единицу «в уме» или не уменьшить разряд, у которого заняли.',
@@ -1535,19 +2621,39 @@ const columnAddSub: SkillDef = {
       const s = a + b;
       const o = (a % 10) + (b % 10);
       const c1 = o >= 10 ? 1 : 0;
-      const t = Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 + c1;
+      const t = (Math.floor(a / 10) % 10) + (Math.floor(b / 10) % 10) + c1;
       const c2 = t >= 10 ? 1 : 0;
       return num(
-        T(`Ustun shaklida hisoblang: $${a}+${b}$`, `Вычислите столбиком: $${a}+${b}$`, `Add in columns: $${a}+${b}$.`),
+        T(
+          `Ustun shaklida hisoblang: $${a}+${b}$`,
+          `Вычислите столбиком: $${a}+${b}$`,
+          `Add in columns: $${a}+${b}$.`,
+        ),
         s,
         [
-          T(`Birliklar: $${a % 10}+${b % 10}=${o}$${c1 ? ` — $${o % 10}$ yozamiz, $1$ yodda` : ''}.`, `Единицы: $${a % 10}+${b % 10}=${o}$${c1 ? ` — пишем $${o % 10}$, $1$ в уме` : ''}.`, `Ones: $${a % 10}+${b % 10}=${o}$${c1 ? ` — write $${o % 10}$, carry $1$` : ''}.`),
-          T(`O'nliklar: $${t}$${c2 ? ` — $${t % 10}$ yozamiz, $1$ yodda` : ''}.`, `Десятки: $${t}$${c2 ? ` — пишем $${t % 10}$, $1$ в уме` : ''}.`, `Tens: $${t}$${c2 ? ` — write $${t % 10}$, carry $1$` : ''}.`),
+          T(
+            `Birliklar: $${a % 10}+${b % 10}=${o}$${c1 ? ` — $${o % 10}$ yozamiz, $1$ yodda` : ''}.`,
+            `Единицы: $${a % 10}+${b % 10}=${o}$${c1 ? ` — пишем $${o % 10}$, $1$ в уме` : ''}.`,
+            `Ones: $${a % 10}+${b % 10}=${o}$${c1 ? ` — write $${o % 10}$, carry $1$` : ''}.`,
+          ),
+          T(
+            `O'nliklar: $${t}$${c2 ? ` — $${t % 10}$ yozamiz, $1$ yodda` : ''}.`,
+            `Десятки: $${t}$${c2 ? ` — пишем $${t % 10}$, $1$ в уме` : ''}.`,
+            `Tens: $${t}$${c2 ? ` — write $${t % 10}$, carry $1$` : ''}.`,
+          ),
           S(`$${a}+${b}=${s}$`),
         ],
         [
-          T('Sonlarni xonalari bir-birining ostida bo\'ladigan qilib yozing.', 'Запишите числа разряд под разрядом.', 'Write the numbers with places lined up.'),
-          T("Birliklardan boshlang; $10$ dan oshsa, $1$ ni keyingi xonaga o'tkazing.", 'Начните с единиц; если вышло больше $9$, перенесите $1$ в следующий разряд.', 'Start with the ones; if you get $10$ or more, carry $1$.'),
+          T(
+            "Sonlarni xonalari bir-birining ostida bo'ladigan qilib yozing.",
+            'Запишите числа разряд под разрядом.',
+            'Write the numbers with places lined up.',
+          ),
+          T(
+            "Birliklardan boshlang; $10$ dan oshsa, $1$ ni keyingi xonaga o'tkazing.",
+            'Начните с единиц; если вышло больше $9$, перенесите $1$ в следующий разряд.',
+            'Start with the ones; if you get $10$ or more, carry $1$.',
+          ),
           T(`Birliklar yig'indisi $${o}$.`, `Сумма единиц $${o}$.`, `The ones add up to $${o}$.`),
         ],
         `${a}+${b}`,
@@ -1558,17 +2664,41 @@ const columnAddSub: SkillDef = {
       const a = r.int(b + 50, 950);
       const d = a - b;
       return num(
-        T(`Ustun shaklida hisoblang: $${a}-${b}$`, `Вычислите столбиком: $${a}-${b}$`, `Subtract in columns: $${a}-${b}$.`),
+        T(
+          `Ustun shaklida hisoblang: $${a}-${b}$`,
+          `Вычислите столбиком: $${a}-${b}$`,
+          `Subtract in columns: $${a}-${b}$.`,
+        ),
         d,
         [
-          T(`Birliklardan boshlab ayiramiz; yetmasa, qo'shni xonadan $1$ qarz olamiz.`, 'Вычитаем с единиц; если не хватает, занимаем $1$ в соседнем разряде.', 'Subtract from the ones; if a column is too small, borrow $1$ from the next one.'),
+          T(
+            `Birliklardan boshlab ayiramiz; yetmasa, qo'shni xonadan $1$ qarz olamiz.`,
+            'Вычитаем с единиц; если не хватает, занимаем $1$ в соседнем разряде.',
+            'Subtract from the ones; if a column is too small, borrow $1$ from the next one.',
+          ),
           S(`$${a}-${b}=${d}$`),
-          T(`Tekshirish: $${d}+${b}=${a}$ ✓`, `Проверка: $${d}+${b}=${a}$ ✓`, `Check: $${d}+${b}=${a}$ ✓`),
+          T(
+            `Tekshirish: $${d}+${b}=${a}$ ✓`,
+            `Проверка: $${d}+${b}=${a}$ ✓`,
+            `Check: $${d}+${b}=${a}$ ✓`,
+          ),
         ],
         [
-          T('Sonlarni xonalari bir-birining ostida yozing.', 'Запишите числа разряд под разрядом.', 'Line up the places.'),
-          T(`Birliklar: $${a % 10}-${b % 10}$ — yetadimi? Yetmasa, o'nlikdan qarz oling.`, `Единицы: $${a % 10}-${b % 10}$ — хватает? Если нет, займите десяток.`, `Ones: $${a % 10}-${b % 10}$ — enough? If not, borrow a ten.`),
-          T('Javobni qo\'shish bilan tekshiring.', 'Проверьте ответ сложением.', 'Check your answer by adding.'),
+          T(
+            'Sonlarni xonalari bir-birining ostida yozing.',
+            'Запишите числа разряд под разрядом.',
+            'Line up the places.',
+          ),
+          T(
+            `Birliklar: $${a % 10}-${b % 10}$ — yetadimi? Yetmasa, o'nlikdan qarz oling.`,
+            `Единицы: $${a % 10}-${b % 10}$ — хватает? Если нет, займите десяток.`,
+            `Ones: $${a % 10}-${b % 10}$ — enough? If not, borrow a ten.`,
+          ),
+          T(
+            "Javobni qo'shish bilan tekshiring.",
+            'Проверьте ответ сложением.',
+            'Check your answer by adding.',
+          ),
         ],
         `${a}-${b}`,
       );
@@ -1586,12 +2716,28 @@ const columnAddSub: SkillDef = {
         ),
         res,
         [
-          T(`Jami o'quvchilar: $${boys}+${girls}=${boys + girls}$.`, `Всего учеников: $${boys}+${girls}=${boys + girls}$.`, `Pupils in all: $${boys}+${girls}=${boys + girls}$.`),
-          T(`Qolganlar: $${boys + girls}-${left}=${res}$.`, `Осталось: $${boys + girls}-${left}=${res}$.`, `Stayed: $${boys + girls}-${left}=${res}$.`),
+          T(
+            `Jami o'quvchilar: $${boys}+${girls}=${boys + girls}$.`,
+            `Всего учеников: $${boys}+${girls}=${boys + girls}$.`,
+            `Pupils in all: $${boys}+${girls}=${boys + girls}$.`,
+          ),
+          T(
+            `Qolganlar: $${boys + girls}-${left}=${res}$.`,
+            `Осталось: $${boys + girls}-${left}=${res}$.`,
+            `Stayed: $${boys + girls}-${left}=${res}$.`,
+          ),
         ],
         [
-          T("Avval maktabda jami nechta o'quvchi borligini toping.", 'Сначала найдите, сколько всего учеников в школе.', 'First find how many pupils there are in all.'),
-          T("So'ng ketganlarni ayiring.", 'Потом вычтите уехавших.', 'Then subtract those who left.'),
+          T(
+            "Avval maktabda jami nechta o'quvchi borligini toping.",
+            'Сначала найдите, сколько всего учеников в школе.',
+            'First find how many pupils there are in all.',
+          ),
+          T(
+            "So'ng ketganlarni ayiring.",
+            'Потом вычтите уехавших.',
+            'Then subtract those who left.',
+          ),
           S(`$${boys + girls}-${left}$`),
         ],
         `${boys}+${girls}-${left}`,
@@ -1614,15 +2760,31 @@ const timesTable: SkillDef = {
       const b = r.int(3, 9);
       const [x, y] = r.int(0, 1) ? [a, b] : [b, a];
       return num(
-        T(`Hisoblang: $${x}\\cdot ${y}$`, `Вычислите: $${x}\\cdot ${y}$`, `Compute $${x}\\cdot ${y}$.`),
+        T(
+          `Hisoblang: $${x}\\cdot ${y}$`,
+          `Вычислите: $${x}\\cdot ${y}$`,
+          `Compute $${x}\\cdot ${y}$.`,
+        ),
         a * b,
         [
-          T(`Qo'shni ko'paytmadan: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`, `Через соседнее произведение: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`, `From a neighbouring fact: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`),
+          T(
+            `Qo'shni ko'paytmadan: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`,
+            `Через соседнее произведение: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`,
+            `From a neighbouring fact: $${a}\\cdot ${b - 1}=${a * (b - 1)}$.`,
+          ),
           S(`$${a * (b - 1)}+${a}=${a * b}$`),
         ],
         [
-          T(`$${a}$ ga ko'paytirish jadvalini eslang.`, `Вспомните таблицу умножения на $${a}$.`, `Recall the $${a}$ times table.`),
-          T(`$${a}\\cdot ${b - 1}$ ni toping va yana $${a}$ qo'shing.`, `Найдите $${a}\\cdot ${b - 1}$ и прибавьте ещё $${a}$.`, `Find $${a}\\cdot ${b - 1}$ and add another $${a}$.`),
+          T(
+            `$${a}$ ga ko'paytirish jadvalini eslang.`,
+            `Вспомните таблицу умножения на $${a}$.`,
+            `Recall the $${a}$ times table.`,
+          ),
+          T(
+            `$${a}\\cdot ${b - 1}$ ni toping va yana $${a}$ qo'shing.`,
+            `Найдите $${a}\\cdot ${b - 1}$ и прибавьте ещё $${a}$.`,
+            `Find $${a}\\cdot ${b - 1}$ and add another $${a}$.`,
+          ),
           S(`$${a * (b - 1)}+${a}$`),
         ],
         `${x}*${y}`,
@@ -1636,16 +2798,36 @@ const timesTable: SkillDef = {
       return num(
         div
           ? T(`Hisoblang: $${p}:${a}$`, `Вычислите: $${p}:${a}$`, `Compute $${p}:${a}$.`)
-          : T(`Kvadrat o'rniga qaysi son yoziladi: $\\square\\cdot ${a}=${p}$?`, `Какое число нужно поставить вместо квадратика: $\\square\\cdot ${a}=${p}$?`, `Which number goes in the box: $\\square\\cdot ${a}=${p}$?`),
+          : T(
+              `Kvadrat o'rniga qaysi son yoziladi: $\\square\\cdot ${a}=${p}$?`,
+              `Какое число нужно поставить вместо квадратика: $\\square\\cdot ${a}=${p}$?`,
+              `Which number goes in the box: $\\square\\cdot ${a}=${p}$?`,
+            ),
         b,
         [
-          T(`$${a}$ ga ko'paytirish jadvalidan $${p}$ ni topamiz: $${b}\\cdot ${a}=${p}$.`, `Ищем $${p}$ в таблице на $${a}$: $${b}\\cdot ${a}=${p}$.`, `Find $${p}$ in the $${a}$ times table: $${b}\\cdot ${a}=${p}$.`),
+          T(
+            `$${a}$ ga ko'paytirish jadvalidan $${p}$ ni topamiz: $${b}\\cdot ${a}=${p}$.`,
+            `Ищем $${p}$ в таблице на $${a}$: $${b}\\cdot ${a}=${p}$.`,
+            `Find $${p}$ in the $${a}$ times table: $${b}\\cdot ${a}=${p}$.`,
+          ),
           S(`$${p}:${a}=${b}$`),
         ],
         [
-          T("Bo'lish — ko'paytirishga teskari amal.", 'Деление — действие, обратное умножению.', 'Division is the opposite of multiplication.'),
-          T(`Qaysi son $${a}$ ga ko'paytirilganda $${p}$ beradi?`, `Какое число, умноженное на $${a}$, даёт $${p}$?`, `Which number times $${a}$ gives $${p}$?`),
-          T(`$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — yaqin, yana bitta qadam.`, `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — близко, ещё один шаг.`, `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — close, one more step.`),
+          T(
+            "Bo'lish — ko'paytirishga teskari amal.",
+            'Деление — действие, обратное умножению.',
+            'Division is the opposite of multiplication.',
+          ),
+          T(
+            `Qaysi son $${a}$ ga ko'paytirilganda $${p}$ beradi?`,
+            `Какое число, умноженное на $${a}$, даёт $${p}$?`,
+            `Which number times $${a}$ gives $${p}$?`,
+          ),
+          T(
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — yaqin, yana bitta qadam.`,
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — близко, ещё один шаг.`,
+            `$${a}\\cdot ${b - 1}=${a * (b - 1)}$ — close, one more step.`,
+          ),
         ],
         `${p}/${a}`,
       );
@@ -1659,15 +2841,31 @@ const timesTable: SkillDef = {
       const v = minus ? a * b - c * d : a * b + c * d;
       const op = minus ? '-' : '+';
       return num(
-        T(`Ifodaning qiymatini toping: $${a}\\cdot ${b}${op}${c}\\cdot ${d}$`, `Найдите значение выражения: $${a}\\cdot ${b}${op}${c}\\cdot ${d}$`, `Find the value of $${a}\\cdot ${b}${op}${c}\\cdot ${d}$.`),
+        T(
+          `Ifodaning qiymatini toping: $${a}\\cdot ${b}${op}${c}\\cdot ${d}$`,
+          `Найдите значение выражения: $${a}\\cdot ${b}${op}${c}\\cdot ${d}$`,
+          `Find the value of $${a}\\cdot ${b}${op}${c}\\cdot ${d}$.`,
+        ),
         v,
         [
-          T(`Avval ko'paytirishlar: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`, `Сначала умножения: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`, `Multiplications first: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`),
+          T(
+            `Avval ko'paytirishlar: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`,
+            `Сначала умножения: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`,
+            `Multiplications first: $${a}\\cdot ${b}=${a * b}$, $${c}\\cdot ${d}=${c * d}$.`,
+          ),
           S(`$${a * b}${op}${c * d}=${v}$`),
         ],
         [
-          T('Amallar tartibini eslang.', 'Вспомните порядок действий.', 'Recall the order of operations.'),
-          T(`Ko'paytirish ${minus ? 'ayirishdan' : "qo'shishdan"} oldin bajariladi.`, `Умножение выполняется раньше ${minus ? 'вычитания' : 'сложения'}.`, `Multiplication comes before ${minus ? 'subtraction' : 'addition'}.`),
+          T(
+            'Amallar tartibini eslang.',
+            'Вспомните порядок действий.',
+            'Recall the order of operations.',
+          ),
+          T(
+            `Ko'paytirish ${minus ? 'ayirishdan' : "qo'shishdan"} oldin bajariladi.`,
+            `Умножение выполняется раньше ${minus ? 'вычитания' : 'сложения'}.`,
+            `Multiplication comes before ${minus ? 'subtraction' : 'addition'}.`,
+          ),
           S(`$${a * b}${op}${c * d}$`),
         ],
         `${a}*${b}${op}${c}*${d}`,
@@ -1691,16 +2889,40 @@ const divRem: SkillDef = {
       const rm = r.int(1, d - 1);
       const n = d * q + rm;
       return num(
-        T(`$${n}$ ni $${d}$ ga bo'lganda qoldiq nechaga teng?`, `Найдите остаток от деления $${n}$ на $${d}$.`, `Find the remainder when $${n}$ is divided by $${d}$.`),
+        T(
+          `$${n}$ ni $${d}$ ga bo'lganda qoldiq nechaga teng?`,
+          `Найдите остаток от деления $${n}$ на $${d}$.`,
+          `Find the remainder when $${n}$ is divided by $${d}$.`,
+        ),
         rm,
         [
-          T(`$${n}$ dan oshmaydigan, $${d}$ ga bo'linadigan eng katta son: $${d}\\cdot ${q}=${d * q}$.`, `Наибольшее число не больше $${n}$, делящееся на $${d}$: $${d}\\cdot ${q}=${d * q}$.`, `The largest multiple of $${d}$ not above $${n}$: $${d}\\cdot ${q}=${d * q}$.`),
-          T(`Qoldiq: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`, `Остаток: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`, `Remainder: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`),
+          T(
+            `$${n}$ dan oshmaydigan, $${d}$ ga bo'linadigan eng katta son: $${d}\\cdot ${q}=${d * q}$.`,
+            `Наибольшее число не больше $${n}$, делящееся на $${d}$: $${d}\\cdot ${q}=${d * q}$.`,
+            `The largest multiple of $${d}$ not above $${n}$: $${d}\\cdot ${q}=${d * q}$.`,
+          ),
+          T(
+            `Qoldiq: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`,
+            `Остаток: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`,
+            `Remainder: $${n}-${d * q}=${rm}$ ($${rm}<${d}$ ✓).`,
+          ),
         ],
         [
-          T(`$${d}$ ga ko'paytirish jadvalini eslang.`, `Вспомните таблицу умножения на $${d}$.`, `Recall the $${d}$ times table.`),
-          T(`$${n}$ ga eng yaqin, lekin undan katta bo'lmagan ko'paytmani toping.`, `Найдите ближайшее к $${n}$ произведение, не больше него.`, `Find the closest product that is not more than $${n}$.`),
-          T(`$${d}\\cdot ${q}=${d * q}$; $${n}$ gacha qancha yetmaydi?`, `$${d}\\cdot ${q}=${d * q}$; сколько не хватает до $${n}$?`, `$${d}\\cdot ${q}=${d * q}$; how far is it from $${n}$?`),
+          T(
+            `$${d}$ ga ko'paytirish jadvalini eslang.`,
+            `Вспомните таблицу умножения на $${d}$.`,
+            `Recall the $${d}$ times table.`,
+          ),
+          T(
+            `$${n}$ ga eng yaqin, lekin undan katta bo'lmagan ko'paytmani toping.`,
+            `Найдите ближайшее к $${n}$ произведение, не больше него.`,
+            `Find the closest product that is not more than $${n}$.`,
+          ),
+          T(
+            `$${d}\\cdot ${q}=${d * q}$; $${n}$ gacha qancha yetmaydi?`,
+            `$${d}\\cdot ${q}=${d * q}$; сколько не хватает до $${n}$?`,
+            `$${d}\\cdot ${q}=${d * q}$; how far is it from $${n}$?`,
+          ),
         ],
         `${n}-${d}*floor(${n}/${d})`,
       );
@@ -1719,13 +2941,33 @@ const divRem: SkillDef = {
         ),
         q,
         [
-          T(`$${n}:${d}=${q}$ (qoldiq $${rm}$), chunki $${d}\\cdot ${q}+${rm}=${n}$.`, `$${n}:${d}=${q}$ (ост. $${rm}$), так как $${d}\\cdot ${q}+${rm}=${n}$.`, `$${n}:${d}=${q}$ remainder $${rm}$, since $${d}\\cdot ${q}+${rm}=${n}$.`),
-          T(`To'la paketlar — bo'linma: $${q}$ ta; $${rm}$ ta ${o.uz} ortib qoladi.`, `Полных пакетов — частное: $${q}$; $${rm}$ шт. останутся.`, `Full bags are the quotient: $${q}$; $${rm}$ are left over.`),
+          T(
+            `$${n}:${d}=${q}$ (qoldiq $${rm}$), chunki $${d}\\cdot ${q}+${rm}=${n}$.`,
+            `$${n}:${d}=${q}$ (ост. $${rm}$), так как $${d}\\cdot ${q}+${rm}=${n}$.`,
+            `$${n}:${d}=${q}$ remainder $${rm}$, since $${d}\\cdot ${q}+${rm}=${n}$.`,
+          ),
+          T(
+            `To'la paketlar — bo'linma: $${q}$ ta; $${rm}$ ta ${o.uz} ortib qoladi.`,
+            `Полных пакетов — частное: $${q}$; $${rm}$ шт. останутся.`,
+            `Full bags are the quotient: $${q}$; $${rm}$ are left over.`,
+          ),
         ],
         [
-          T("Qaysi amal kerak: guruhlarga ajratish — bo'lish.", 'Раскладываем по группам — это деление.', 'Putting into equal groups is division.'),
-          T(`$${n}$ ichida nechta to'liq $${d}$ bor?`, `Сколько целых раз $${d}$ помещается в $${n}$?`, `How many whole $${d}$s fit into $${n}$?`),
-          T(`$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — qaysi biri $${n}$ dan oshmaydi?`, `$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — какое не больше $${n}$?`, `$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — which is not more than $${n}$?`),
+          T(
+            "Qaysi amal kerak: guruhlarga ajratish — bo'lish.",
+            'Раскладываем по группам — это деление.',
+            'Putting into equal groups is division.',
+          ),
+          T(
+            `$${n}$ ichida nechta to'liq $${d}$ bor?`,
+            `Сколько целых раз $${d}$ помещается в $${n}$?`,
+            `How many whole $${d}$s fit into $${n}$?`,
+          ),
+          T(
+            `$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — qaysi biri $${n}$ dan oshmaydi?`,
+            `$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — какое не больше $${n}$?`,
+            `$${d}\\cdot ${q}=${d * q}$, $${d}\\cdot ${q + 1}=${d * (q + 1)}$ — which is not more than $${n}$?`,
+          ),
         ],
         `floor(${n}/${d})`,
       );
@@ -1745,12 +2987,24 @@ const divRem: SkillDef = {
           ),
           n,
           [
-            T("Bo'linuvchi $=$ bo'luvchi $\\cdot$ bo'linma $+$ qoldiq.", 'Делимое $=$ делитель $\\cdot$ частное $+$ остаток.', 'Dividend $=$ divisor $\\cdot$ quotient $+$ remainder.'),
+            T(
+              "Bo'linuvchi $=$ bo'luvchi $\\cdot$ bo'linma $+$ qoldiq.",
+              'Делимое $=$ делитель $\\cdot$ частное $+$ остаток.',
+              'Dividend $=$ divisor $\\cdot$ quotient $+$ remainder.',
+            ),
             S(`$${d}\\cdot ${q}+${rm}=${d * q}+${rm}=${n}$`),
           ],
           [
-            T("Qoldiqli bo'lishni tekshirish formulasini eslang.", 'Вспомните, как проверяют деление с остатком.', 'Recall how division with remainder is checked.'),
-            T("Bo'luvchini bo'linmaga ko'paytirib, qoldiqni qo'shing.", 'Умножьте делитель на частное и прибавьте остаток.', 'Multiply the divisor by the quotient and add the remainder.'),
+            T(
+              "Qoldiqli bo'lishni tekshirish formulasini eslang.",
+              'Вспомните, как проверяют деление с остатком.',
+              'Recall how division with remainder is checked.',
+            ),
+            T(
+              "Bo'luvchini bo'linmaga ko'paytirib, qoldiqni qo'shing.",
+              'Умножьте делитель на частное и прибавьте остаток.',
+              'Multiply the divisor by the quotient and add the remainder.',
+            ),
             S(`$${d}\\cdot ${q}+${rm}$`),
           ],
           `${d}*${q}+${rm}`,
@@ -1764,13 +3018,33 @@ const divRem: SkillDef = {
         ),
         q + 1,
         [
-          T(`$${n}:${d}=${q}$ (qoldiq $${rm}$): $${q}$ ta qayiq to'ladi, $${rm}$ kishi qoldi.`, `$${n}:${d}=${q}$ (ост. $${rm}$): $${q}$ лодок заполнены, $${rm}$ чел. осталось.`, `$${n}:${d}=${q}$ remainder $${rm}$: $${q}$ boats are full and $${rm}$ people are left.`),
-          T(`Qolganlar uchun yana bitta qayiq kerak: $${q}+1=${q + 1}$.`, `Для оставшихся нужна ещё одна лодка: $${q}+1=${q + 1}$.`, `The rest need one more boat: $${q}+1=${q + 1}$.`),
+          T(
+            `$${n}:${d}=${q}$ (qoldiq $${rm}$): $${q}$ ta qayiq to'ladi, $${rm}$ kishi qoldi.`,
+            `$${n}:${d}=${q}$ (ост. $${rm}$): $${q}$ лодок заполнены, $${rm}$ чел. осталось.`,
+            `$${n}:${d}=${q}$ remainder $${rm}$: $${q}$ boats are full and $${rm}$ people are left.`,
+          ),
+          T(
+            `Qolganlar uchun yana bitta qayiq kerak: $${q}+1=${q + 1}$.`,
+            `Для оставшихся нужна ещё одна лодка: $${q}+1=${q + 1}$.`,
+            `The rest need one more boat: $${q}+1=${q + 1}$.`,
+          ),
         ],
         [
-          T("Avval qoldiqli bo'lishni bajaring.", 'Сначала выполните деление с остатком.', 'First do the division with remainder.'),
-          T('Qoldiq — qayiqsiz qolgan odamlar. Ular nima qiladi?', 'Остаток — это люди без лодки. Как быть с ними?', 'The remainder is people with no boat. What about them?'),
-          T(`To'la qayiqlar $${q}$ ta, qolganlarga yana bittasi.`, `Полных лодок $${q}$, оставшимся — ещё одна.`, `$${q}$ full boats, plus one more for the rest.`),
+          T(
+            "Avval qoldiqli bo'lishni bajaring.",
+            'Сначала выполните деление с остатком.',
+            'First do the division with remainder.',
+          ),
+          T(
+            'Qoldiq — qayiqsiz qolgan odamlar. Ular nima qiladi?',
+            'Остаток — это люди без лодки. Как быть с ними?',
+            'The remainder is people with no boat. What about them?',
+          ),
+          T(
+            `To'la qayiqlar $${q}$ ta, qolganlarga yana bittasi.`,
+            `Полных лодок $${q}$, оставшимся — ещё одна.`,
+            `$${q}$ full boats, plus one more for the rest.`,
+          ),
         ],
         `ceiling(Rational(${n}, ${d}))`,
       );
@@ -1806,12 +3080,28 @@ const fractionIntro: SkillDef = {
         ),
         m / k,
         [
-          T(`Butun $${k}$ ta teng bo'lak — maxraj $${k}$.`, `Целое — $${k}$ равных частей, знаменатель $${k}$.`, `The whole is $${k}$ equal parts, so the denominator is $${k}$.`),
-          T(`Yeyilgan bo'laklar $${m}$ ta — surat $${m}$: $\\frac{${m}}{${k}}$.`, `Съели $${m}$ — числитель $${m}$: $\\frac{${m}}{${k}}$.`, `$${m}$ parts were eaten, so the numerator is $${m}$: $\\frac{${m}}{${k}}$.`),
+          T(
+            `Butun $${k}$ ta teng bo'lak — maxraj $${k}$.`,
+            `Целое — $${k}$ равных частей, знаменатель $${k}$.`,
+            `The whole is $${k}$ equal parts, so the denominator is $${k}$.`,
+          ),
+          T(
+            `Yeyilgan bo'laklar $${m}$ ta — surat $${m}$: $\\frac{${m}}{${k}}$.`,
+            `Съели $${m}$ — числитель $${m}$: $\\frac{${m}}{${k}}$.`,
+            `$${m}$ parts were eaten, so the numerator is $${m}$: $\\frac{${m}}{${k}}$.`,
+          ),
         ],
         [
-          T('Butun nechta teng bo\'lakka bo\'lingan?', 'На сколько равных частей разделили целое?', 'Into how many equal parts was the whole cut?'),
-          T("Maxraj — jami bo'laklar, surat — olingan bo'laklar.", 'Знаменатель — все части, числитель — взятые части.', 'Denominator = all parts, numerator = parts taken.'),
+          T(
+            "Butun nechta teng bo'lakka bo'lingan?",
+            'На сколько равных частей разделили целое?',
+            'Into how many equal parts was the whole cut?',
+          ),
+          T(
+            "Maxraj — jami bo'laklar, surat — olingan bo'laklar.",
+            'Знаменатель — все части, числитель — взятые части.',
+            'Denominator = all parts, numerator = parts taken.',
+          ),
           S(`$\\frac{${m}}{${k}}$`),
         ],
         `Rational(${m}, ${k})`,
@@ -1825,22 +3115,58 @@ const fractionIntro: SkillDef = {
       const fr = (d: number) => `$\\frac{1}{${d}}$`;
       return mc(
         big
-          ? T(`Qaysi ulush eng katta: ${ds.map(fr).join(', ')}?`, `Какая доля самая большая: ${ds.map(fr).join(', ')}?`, `Which fraction is the greatest: ${ds.map(fr).join(', ')}?`)
-          : T(`Qaysi ulush eng kichik: ${ds.map(fr).join(', ')}?`, `Какая доля самая маленькая: ${ds.map(fr).join(', ')}?`, `Which fraction is the smallest: ${ds.map(fr).join(', ')}?`),
+          ? T(
+              `Qaysi ulush eng katta: ${ds.map(fr).join(', ')}?`,
+              `Какая доля самая большая: ${ds.map(fr).join(', ')}?`,
+              `Which fraction is the greatest: ${ds.map(fr).join(', ')}?`,
+            )
+          : T(
+              `Qaysi ulush eng kichik: ${ds.map(fr).join(', ')}?`,
+              `Какая доля самая маленькая: ${ds.map(fr).join(', ')}?`,
+              `Which fraction is the smallest: ${ds.map(fr).join(', ')}?`,
+            ),
         fr(ansD),
         ds.filter((d) => d !== ansD).map(fr),
         [
-          T("Surati $1$ bo'lgan ulushlarda maxraj katta bo'lsa, bo'lak kichik.", 'У долей с числителем $1$: чем больше знаменатель, тем меньше доля.', 'For fractions with numerator $1$: the bigger the denominator, the smaller the piece.'),
+          T(
+            "Surati $1$ bo'lgan ulushlarda maxraj katta bo'lsa, bo'lak kichik.",
+            'У долей с числителем $1$: чем больше знаменатель, тем меньше доля.',
+            'For fractions with numerator $1$: the bigger the denominator, the smaller the piece.',
+          ),
           big
-            ? T(`Eng kichik maxraj $${ansD}$, demak eng katta ulush ${fr(ansD)}.`, `Наименьший знаменатель $${ansD}$, значит, наибольшая доля ${fr(ansD)}.`, `The smallest denominator is $${ansD}$, so the greatest fraction is ${fr(ansD)}.`)
-            : T(`Eng katta maxraj $${ansD}$, demak eng kichik ulush ${fr(ansD)}.`, `Наибольший знаменатель $${ansD}$, значит, наименьшая доля ${fr(ansD)}.`, `The largest denominator is $${ansD}$, so the smallest fraction is ${fr(ansD)}.`),
+            ? T(
+                `Eng kichik maxraj $${ansD}$, demak eng katta ulush ${fr(ansD)}.`,
+                `Наименьший знаменатель $${ansD}$, значит, наибольшая доля ${fr(ansD)}.`,
+                `The smallest denominator is $${ansD}$, so the greatest fraction is ${fr(ansD)}.`,
+              )
+            : T(
+                `Eng katta maxraj $${ansD}$, demak eng kichik ulush ${fr(ansD)}.`,
+                `Наибольший знаменатель $${ansD}$, значит, наименьшая доля ${fr(ansD)}.`,
+                `The largest denominator is $${ansD}$, so the smallest fraction is ${fr(ansD)}.`,
+              ),
         ],
         [
-          T('Bir xil tortni turli sonli bo\'laklarga bo\'lishni tasavvur qiling.', 'Представьте один и тот же торт, разрезанный на разное число частей.', 'Imagine the same cake cut into different numbers of pieces.'),
-          T("Bo'laklar ko'p bo'lsa, har biri katta bo'ladimi yoki kichik?", 'Если частей больше, каждая больше или меньше?', 'With more pieces, is each piece bigger or smaller?'),
+          T(
+            "Bir xil tortni turli sonli bo'laklarga bo'lishni tasavvur qiling.",
+            'Представьте один и тот же торт, разрезанный на разное число частей.',
+            'Imagine the same cake cut into different numbers of pieces.',
+          ),
+          T(
+            "Bo'laklar ko'p bo'lsa, har biri katta bo'ladimi yoki kichik?",
+            'Если частей больше, каждая больше или меньше?',
+            'With more pieces, is each piece bigger or smaller?',
+          ),
           big
-            ? T('Eng kichik maxrajni toping.', 'Найдите наименьший знаменатель.', 'Find the smallest denominator.')
-            : T('Eng katta maxrajni toping.', 'Найдите наибольший знаменатель.', 'Find the largest denominator.'),
+            ? T(
+                'Eng kichik maxrajni toping.',
+                'Найдите наименьший знаменатель.',
+                'Find the smallest denominator.',
+              )
+            : T(
+                'Eng katta maxrajni toping.',
+                'Найдите наибольший знаменатель.',
+                'Find the largest denominator.',
+              ),
         ],
         `${big ? 'Max' : 'Min'}(${ds.map((d) => `Rational(1, ${d})`).join(', ')})`,
         `1/${ansD}`,
@@ -1860,12 +3186,24 @@ const fractionIntro: SkillDef = {
         ),
         m,
         [
-          T(`Sonning $\\frac{1}{${k}}$ qismini topish uchun uni $${k}$ ga bo'lamiz.`, `Чтобы найти $\\frac{1}{${k}}$ числа, делим его на $${k}$.`, `To find $\\frac{1}{${k}}$ of a number, divide it by $${k}$.`),
+          T(
+            `Sonning $\\frac{1}{${k}}$ qismini topish uchun uni $${k}$ ga bo'lamiz.`,
+            `Чтобы найти $\\frac{1}{${k}}$ числа, делим его на $${k}$.`,
+            `To find $\\frac{1}{${k}}$ of a number, divide it by $${k}$.`,
+          ),
           S(`$${n}:${k}=${m}$`),
         ],
         [
-          T(`$\\frac{1}{${k}}$ — butunni $${k}$ ta teng bo'lakka bo'lib, bittasini olish.`, `$\\frac{1}{${k}}$ — разделить целое на $${k}$ равных частей и взять одну.`, `$\\frac{1}{${k}}$ means split into $${k}$ equal parts and take one.`),
-          T(`$${n}$ ni $${k}$ ga bo'ling.`, `Разделите $${n}$ на $${k}$.`, `Divide $${n}$ by $${k}$.`),
+          T(
+            `$\\frac{1}{${k}}$ — butunni $${k}$ ta teng bo'lakka bo'lib, bittasini olish.`,
+            `$\\frac{1}{${k}}$ — разделить целое на $${k}$ равных частей и взять одну.`,
+            `$\\frac{1}{${k}}$ means split into $${k}$ equal parts and take one.`,
+          ),
+          T(
+            `$${n}$ ni $${k}$ ga bo'ling.`,
+            `Разделите $${n}$ на $${k}$.`,
+            `Divide $${n}$ by $${k}$.`,
+          ),
           S(`$${n}:${k}$`),
         ],
         `${n}/${k}`,
@@ -1894,12 +3232,24 @@ const areaRect: SkillDef = {
         ),
         a * b,
         [
-          T("$S=a\\cdot b$ (bo'yi $\\cdot$ eni).", '$S=a\\cdot b$ (длина $\\cdot$ ширина).', '$S=a\\cdot b$ (length $\\cdot$ width).'),
-          T(`$S=${a}\\cdot ${b}=${a * b}\\ \\text{sm}^2$`, `$S=${a}\\cdot ${b}=${a * b}\\ \\text{см}^2$`, `$S=${a}\\cdot ${b}=${a * b}\\ \\text{cm}^2$`),
+          T(
+            "$S=a\\cdot b$ (bo'yi $\\cdot$ eni).",
+            '$S=a\\cdot b$ (длина $\\cdot$ ширина).',
+            '$S=a\\cdot b$ (length $\\cdot$ width).',
+          ),
+          T(
+            `$S=${a}\\cdot ${b}=${a * b}\\ \\text{sm}^2$`,
+            `$S=${a}\\cdot ${b}=${a * b}\\ \\text{см}^2$`,
+            `$S=${a}\\cdot ${b}=${a * b}\\ \\text{cm}^2$`,
+          ),
         ],
         [
           T('Yuza formulasini eslang.', 'Вспомните формулу площади.', 'Recall the area formula.'),
-          T("Bo'yini eniga ko'paytiring (qo'shmang!).", 'Умножьте длину на ширину (не складывайте!).', 'Multiply the length by the width (do not add!).'),
+          T(
+            "Bo'yini eniga ko'paytiring (qo'shmang!).",
+            'Умножьте длину на ширину (не складывайте!).',
+            'Multiply the length by the width (do not add!).',
+          ),
           S(`$${a}\\cdot ${b}$`),
         ],
         `${a}*${b}`,
@@ -1910,15 +3260,35 @@ const areaRect: SkillDef = {
       const a = r.int(2, 10);
       if (sq)
         return num(
-          T(`Kvadratning tomoni $${a}$ sm. Uning yuzasini toping ($\\text{sm}^2$).`, `Сторона квадрата $${a}$ см. Найдите его площадь ($\\text{см}^2$).`, `A square has side $${a}$ cm. Find its area ($\\text{cm}^2$).`),
+          T(
+            `Kvadratning tomoni $${a}$ sm. Uning yuzasini toping ($\\text{sm}^2$).`,
+            `Сторона квадрата $${a}$ см. Найдите его площадь ($\\text{см}^2$).`,
+            `A square has side $${a}$ cm. Find its area ($\\text{cm}^2$).`,
+          ),
           a * a,
           [
-            T("Kvadratda bo'yi va eni teng: $S=a\\cdot a$.", 'У квадрата длина и ширина равны: $S=a\\cdot a$.', 'In a square the length equals the width: $S=a\\cdot a$.'),
-            T(`$S=${a}\\cdot ${a}=${a * a}\\ \\text{sm}^2$`, `$S=${a}\\cdot ${a}=${a * a}\\ \\text{см}^2$`, `$S=${a}\\cdot ${a}=${a * a}\\ \\text{cm}^2$`),
+            T(
+              "Kvadratda bo'yi va eni teng: $S=a\\cdot a$.",
+              'У квадрата длина и ширина равны: $S=a\\cdot a$.',
+              'In a square the length equals the width: $S=a\\cdot a$.',
+            ),
+            T(
+              `$S=${a}\\cdot ${a}=${a * a}\\ \\text{sm}^2$`,
+              `$S=${a}\\cdot ${a}=${a * a}\\ \\text{см}^2$`,
+              `$S=${a}\\cdot ${a}=${a * a}\\ \\text{cm}^2$`,
+            ),
           ],
           [
-            T('Kvadrat — tomonlari teng to\'g\'ri to\'rtburchak.', 'Квадрат — прямоугольник с равными сторонами.', 'A square is a rectangle with equal sides.'),
-            T("Tomonni o'ziga ko'paytiring.", 'Умножьте сторону саму на себя.', 'Multiply the side by itself.'),
+            T(
+              "Kvadrat — tomonlari teng to'g'ri to'rtburchak.",
+              'Квадрат — прямоугольник с равными сторонами.',
+              'A square is a rectangle with equal sides.',
+            ),
+            T(
+              "Tomonni o'ziga ko'paytiring.",
+              'Умножьте сторону саму на себя.',
+              'Multiply the side by itself.',
+            ),
             S(`$${a}\\cdot ${a}$`),
           ],
           `${a}**2`,
@@ -1933,12 +3303,24 @@ const areaRect: SkillDef = {
         ),
         a,
         [
-          T("$S=a\\cdot b$ bo'lgani uchun $a=S:b$.", 'Так как $S=a\\cdot b$, то $a=S:b$.', 'Since $S=a\\cdot b$, we get $a=S:b$.'),
+          T(
+            "$S=a\\cdot b$ bo'lgani uchun $a=S:b$.",
+            'Так как $S=a\\cdot b$, то $a=S:b$.',
+            'Since $S=a\\cdot b$, we get $a=S:b$.',
+          ),
           T(`$a=${S0}:${b}=${a}$ sm`, `$a=${S0}:${b}=${a}$ см`, `$a=${S0}:${b}=${a}$ cm`),
         ],
         [
-          T("Yuza — bo'yi va enining ko'paytmasi.", 'Площадь — произведение длины и ширины.', 'Area is length times width.'),
-          T("Noma'lum ko'paytuvchini topish uchun bo'lamiz.", 'Чтобы найти неизвестный множитель, делим.', 'To find a missing factor, divide.'),
+          T(
+            "Yuza — bo'yi va enining ko'paytmasi.",
+            'Площадь — произведение длины и ширины.',
+            'Area is length times width.',
+          ),
+          T(
+            "Noma'lum ko'paytuvchini topish uchun bo'lamiz.",
+            'Чтобы найти неизвестный множитель, делим.',
+            'To find a missing factor, divide.',
+          ),
           S(`$${S0}:${b}$`),
         ],
         `${S0}/${b}`,
@@ -1957,13 +3339,33 @@ const areaRect: SkillDef = {
         ),
         p,
         [
-          T(`Enini topamiz: $b=${S0}:${a}=${b}$ sm.`, `Находим ширину: $b=${S0}:${a}=${b}$ см.`, `Find the width: $b=${S0}:${a}=${b}$ cm.`),
-          T(`Perimetr: $P=(${a}+${b})\\cdot 2=${p}$ sm.`, `Периметр: $P=(${a}+${b})\\cdot 2=${p}$ см.`, `Perimeter: $P=(${a}+${b})\\cdot 2=${p}$ cm.`),
+          T(
+            `Enini topamiz: $b=${S0}:${a}=${b}$ sm.`,
+            `Находим ширину: $b=${S0}:${a}=${b}$ см.`,
+            `Find the width: $b=${S0}:${a}=${b}$ cm.`,
+          ),
+          T(
+            `Perimetr: $P=(${a}+${b})\\cdot 2=${p}$ sm.`,
+            `Периметр: $P=(${a}+${b})\\cdot 2=${p}$ см.`,
+            `Perimeter: $P=(${a}+${b})\\cdot 2=${p}$ cm.`,
+          ),
         ],
         [
-          T("Perimetr uchun ikkala tomon kerak — qaysi biri noma'lum?", 'Для периметра нужны обе стороны — какая неизвестна?', 'The perimeter needs both sides — which one is missing?'),
-          T("Yuzani ma'lum tomonga bo'lib, enini toping.", 'Разделите площадь на известную сторону — получите ширину.', 'Divide the area by the known side to get the width.'),
-          T(`Eni $${b}$ sm; endi $(${a}+${b})\\cdot 2$.`, `Ширина $${b}$ см; теперь $(${a}+${b})\\cdot 2$.`, `The width is $${b}$ cm; now $(${a}+${b})\\cdot 2$.`),
+          T(
+            "Perimetr uchun ikkala tomon kerak — qaysi biri noma'lum?",
+            'Для периметра нужны обе стороны — какая неизвестна?',
+            'The perimeter needs both sides — which one is missing?',
+          ),
+          T(
+            "Yuzani ma'lum tomonga bo'lib, enini toping.",
+            'Разделите площадь на известную сторону — получите ширину.',
+            'Divide the area by the known side to get the width.',
+          ),
+          T(
+            `Eni $${b}$ sm; endi $(${a}+${b})\\cdot 2$.`,
+            `Ширина $${b}$ см; теперь $(${a}+${b})\\cdot 2$.`,
+            `The width is $${b}$ cm; now $(${a}+${b})\\cdot 2$.`,
+          ),
         ],
         `2*(${a}+${S0}/${a})`,
       );
@@ -1985,7 +3387,11 @@ const tx = (s: string) => `\\text{${s}}`;
 
 const units: SkillDef = {
   id: 'g3-units',
-  title: T("Massa, sig'im va uzunlik birliklari", 'Единицы массы, ёмкости и длины', 'Units of mass, capacity and length'),
+  title: T(
+    "Massa, sig'im va uzunlik birliklari",
+    'Единицы массы, ёмкости и длины',
+    'Units of mass, capacity and length',
+  ),
   theory: T(
     "Uzunlik birliklari: $1\\ \\text{sm}=10\\ \\text{mm}$, $1\\ \\text{dm}=10\\ \\text{sm}$, $1\\ \\text{m}=100\\ \\text{sm}$, $1\\ \\text{km}=1000\\ \\text{m}$. Massa: $1\\ \\text{kg}=1000\\ \\text{g}$. Sig'im (hajm): $1\\ \\text{l}=1000\\ \\text{ml}$. Katta birlikdan kichigiga o'tishda ko'paytiramiz: $3\\ \\text{kg}=3\\cdot 1000=3000\\ \\text{g}$. Aralash yozuvni bitta birlikka keltiramiz: $2\\ \\text{m}\\ 35\\ \\text{sm}=200+35=235\\ \\text{sm}$. Kattaliklarni qo'shish yoki taqqoslashdan oldin ularni bir xil birlikka keltirish kerak. Tipik xato: $1\\ \\text{m}=10\\ \\text{sm}$ deb o'ylash — to'g'risi $100\\ \\text{sm}$.",
     'Единицы длины: $1\\ \\text{см}=10\\ \\text{мм}$, $1\\ \\text{дм}=10\\ \\text{см}$, $1\\ \\text{м}=100\\ \\text{см}$, $1\\ \\text{км}=1000\\ \\text{м}$. Масса: $1\\ \\text{кг}=1000\\ \\text{г}$. Ёмкость (объём): $1\\ \\text{л}=1000\\ \\text{мл}$. При переходе от крупной единицы к мелкой умножаем: $3\\ \\text{кг}=3\\cdot 1000=3000\\ \\text{г}$. Составную запись переводим в одну единицу: $2\\ \\text{м}\\ 35\\ \\text{см}=200+35=235\\ \\text{см}$. Прежде чем складывать или сравнивать величины, их выражают в одинаковых единицах. Типичная ошибка: думать, что $1\\ \\text{м}=10\\ \\text{см}$, — на самом деле $100\\ \\text{см}$.',
@@ -1997,12 +3403,13 @@ const units: SkillDef = {
       const k = r.int(2, 9);
       const L3 = (f: (i: 0 | 1 | 2) => string) => T(f(0), f(1), f(2));
       return num(
-        L3((i) =>
-          [
-            `$${k}\\ ${tx(u.big[0])}$ necha ${u.small[0]}?`,
-            `Сколько ${u.small[1]} в $${k}\\ ${tx(u.big[1])}$?`,
-            `How many ${u.small[2]} are in $${k}\\ ${tx(u.big[2])}$?`,
-          ][i]!,
+        L3(
+          (i) =>
+            [
+              `$${k}\\ ${tx(u.big[0])}$ necha ${u.small[0]}?`,
+              `Сколько ${u.small[1]} в $${k}\\ ${tx(u.big[1])}$?`,
+              `How many ${u.small[2]} are in $${k}\\ ${tx(u.big[2])}$?`,
+            ][i]!,
         ),
         k * u.f,
         [
@@ -2010,8 +3417,16 @@ const units: SkillDef = {
           L3((i) => `$${k}\\cdot ${u.f}=${k * u.f}\\ ${tx(u.small[i])}$`),
         ],
         [
-          T('Katta birlikda nechta kichik birlik bor?', 'Сколько мелких единиц в одной крупной?', 'How many small units are in one big unit?'),
-          T("Katta birlikdan kichigiga o'tishda ko'paytiramiz.", 'При переходе к мелкой единице умножаем.', 'Going to a smaller unit, multiply.'),
+          T(
+            'Katta birlikda nechta kichik birlik bor?',
+            'Сколько мелких единиц в одной крупной?',
+            'How many small units are in one big unit?',
+          ),
+          T(
+            "Katta birlikdan kichigiga o'tishda ko'paytiramiz.",
+            'При переходе к мелкой единице умножаем.',
+            'Going to a smaller unit, multiply.',
+          ),
           S(`$${k}\\cdot ${u.f}$`),
         ],
         `${k}*${u.f}`,
@@ -2024,12 +3439,13 @@ const units: SkillDef = {
       const L3 = (f: (i: 0 | 1 | 2) => string) => T(f(0), f(1), f(2));
       const mixed = (i: 0 | 1 | 2) => `${k}\\ ${tx(u.big[i])}\\ ${m}\\ ${tx(u.small[i])}`;
       return num(
-        L3((i) =>
-          [
-            `$${mixed(0)}$ ni ${u.small[0]} da ifodalang.`,
-            `Выразите $${mixed(1)}$ в ${u.small[1]}.`,
-            `Express $${mixed(2)}$ in ${u.small[2]}.`,
-          ][i]!,
+        L3(
+          (i) =>
+            [
+              `$${mixed(0)}$ ni ${u.small[0]} da ifodalang.`,
+              `Выразите $${mixed(1)}$ в ${u.small[1]}.`,
+              `Express $${mixed(2)}$ in ${u.small[2]}.`,
+            ][i]!,
         ),
         k * u.f + m,
         [
@@ -2037,8 +3453,16 @@ const units: SkillDef = {
           L3((i) => `$${k * u.f}+${m}=${k * u.f + m}\\ ${tx(u.small[i])}$`),
         ],
         [
-          T("Katta birlikni kichik birlikka o'tkazing.", 'Переведите крупную единицу в мелкую.', 'Convert the big unit to the small unit.'),
-          T(`$1\\ ${tx(u.big[0])}=${u.f}\\ ${tx(u.small[0])}$; keyin qolganini qo'shing.`, `$1\\ ${tx(u.big[1])}=${u.f}\\ ${tx(u.small[1])}$; потом прибавьте остаток.`, `$1\\ ${tx(u.big[2])}=${u.f}\\ ${tx(u.small[2])}$; then add the rest.`),
+          T(
+            "Katta birlikni kichik birlikka o'tkazing.",
+            'Переведите крупную единицу в мелкую.',
+            'Convert the big unit to the small unit.',
+          ),
+          T(
+            `$1\\ ${tx(u.big[0])}=${u.f}\\ ${tx(u.small[0])}$; keyin qolganini qo'shing.`,
+            `$1\\ ${tx(u.big[1])}=${u.f}\\ ${tx(u.small[1])}$; потом прибавьте остаток.`,
+            `$1\\ ${tx(u.big[2])}=${u.f}\\ ${tx(u.small[2])}$; then add the rest.`,
+          ),
           S(`$${k * u.f}+${m}$`),
         ],
         `${k}*${u.f}+${m}`,
@@ -2058,12 +3482,28 @@ const units: SkillDef = {
         ),
         tot,
         [
-          T(`Grammga o'tkazamiz: $${1000 * a + ag}\\ \\text{g}$ va $${1000 * b + bg}\\ \\text{g}$.`, `Переводим в граммы: $${1000 * a + ag}\\ \\text{г}$ и $${1000 * b + bg}\\ \\text{г}$.`, `Convert to grams: $${1000 * a + ag}\\ \\text{g}$ and $${1000 * b + bg}\\ \\text{g}$.`),
-          T(`$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{g}$`, `$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{г}$`, `$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{g}$`),
+          T(
+            `Grammga o'tkazamiz: $${1000 * a + ag}\\ \\text{g}$ va $${1000 * b + bg}\\ \\text{g}$.`,
+            `Переводим в граммы: $${1000 * a + ag}\\ \\text{г}$ и $${1000 * b + bg}\\ \\text{г}$.`,
+            `Convert to grams: $${1000 * a + ag}\\ \\text{g}$ and $${1000 * b + bg}\\ \\text{g}$.`,
+          ),
+          T(
+            `$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{g}$`,
+            `$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{г}$`,
+            `$${1000 * a + ag}+${1000 * b + bg}=${tot}\\ \\text{g}$`,
+          ),
         ],
         [
-          T("Avval hamma narsani bir xil birlikka keltiring.", 'Сначала выразите всё в одних единицах.', 'First write everything in the same unit.'),
-          T('$1\\ \\text{kg}=1000\\ \\text{g}$.', '$1\\ \\text{кг}=1000\\ \\text{г}$.', '$1\\ \\text{kg}=1000\\ \\text{g}$.'),
+          T(
+            'Avval hamma narsani bir xil birlikka keltiring.',
+            'Сначала выразите всё в одних единицах.',
+            'First write everything in the same unit.',
+          ),
+          T(
+            '$1\\ \\text{kg}=1000\\ \\text{g}$.',
+            '$1\\ \\text{кг}=1000\\ \\text{г}$.',
+            '$1\\ \\text{kg}=1000\\ \\text{g}$.',
+          ),
           S(`$${1000 * a + ag}+${1000 * b + bg}$`),
         ],
         `1000*${a}+${ag}+1000*${b}+${bg}`,
@@ -2093,16 +3533,40 @@ const multiDigit: SkillDef = {
       const dgt = Math.floor(n / place.p) % 10;
       const nTex = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,');
       return num(
-        T(`$${nTex}$ sonining ${place.uz} xonasida qaysi raqam turibdi?`, `Какая цифра стоит в разряде ${place.ru} числа $${nTex}$?`, `Which digit is in the ${place.en} place of $${nTex}$?`),
+        T(
+          `$${nTex}$ sonining ${place.uz} xonasida qaysi raqam turibdi?`,
+          `Какая цифра стоит в разряде ${place.ru} числа $${nTex}$?`,
+          `Which digit is in the ${place.en} place of $${nTex}$?`,
+        ),
         dgt,
         [
-          T("Xonalarni o'ngdan sanaymiz: birlik, o'nlik, yuzlik, ming, o'n ming, yuz ming.", 'Считаем разряды справа: единицы, десятки, сотни, тысячи, десятки тысяч, сотни тысяч.', 'Count the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands.'),
-          T(`${cap(place.uz)} xonasidagi raqam: $${dgt}$.`, `Цифра в разряде ${place.ru}: $${dgt}$.`, `The digit in the ${place.en} place: $${dgt}$.`),
+          T(
+            "Xonalarni o'ngdan sanaymiz: birlik, o'nlik, yuzlik, ming, o'n ming, yuz ming.",
+            'Считаем разряды справа: единицы, десятки, сотни, тысячи, десятки тысяч, сотни тысяч.',
+            'Count the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands.',
+          ),
+          T(
+            `${cap(place.uz)} xonasidagi raqam: $${dgt}$.`,
+            `Цифра в разряде ${place.ru}: $${dgt}$.`,
+            `The digit in the ${place.en} place: $${dgt}$.`,
+          ),
         ],
         [
-          T('Sonni sinflarga ajratib yozing.', 'Разбейте число на классы.', 'Split the number into groups of three.'),
-          T("O'ngdan boshlab xonalarni nomlang.", 'Назовите разряды, начиная справа.', 'Name the places starting from the right.'),
-          T(`${cap(place.uz)} — o'ngdan ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'}-raqam.`, `Разряд ${place.ru} — ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'}-я цифра справа.`, `The ${place.en} place is digit ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'} from the right.`),
+          T(
+            'Sonni sinflarga ajratib yozing.',
+            'Разбейте число на классы.',
+            'Split the number into groups of three.',
+          ),
+          T(
+            "O'ngdan boshlab xonalarni nomlang.",
+            'Назовите разряды, начиная справа.',
+            'Name the places starting from the right.',
+          ),
+          T(
+            `${cap(place.uz)} — o'ngdan ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'}-raqam.`,
+            `Разряд ${place.ru} — ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'}-я цифра справа.`,
+            `The ${place.en} place is digit ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'} from the right.`,
+          ),
         ],
         `floor(${n}/${place.p})-10*floor(${n}/${place.p * 10})`,
       );
@@ -2120,13 +3584,18 @@ const multiDigit: SkillDef = {
           `Write the number with $${th}$ thousands, $${h}$ hundreds, $${t}$ tens and $${o}$ ones.`,
         ),
         n,
+        [S(`$${1000 * th}+${100 * h}+${10 * t}+${o}$`), S(`$=${n}$`)],
         [
-          S(`$${1000 * th}+${100 * h}+${10 * t}+${o}$`),
-          S(`$=${n}$`),
-        ],
-        [
-          T("Har bir xona qiymatini yozing.", 'Запишите значение каждого разряда.', 'Write the value of each place.'),
-          T("Bo'sh xonaga $0$ qo'yishni unutmang.", 'Не забудьте $0$ в пустом разряде.', 'Do not forget $0$ in an empty place.'),
+          T(
+            'Har bir xona qiymatini yozing.',
+            'Запишите значение каждого разряда.',
+            'Write the value of each place.',
+          ),
+          T(
+            "Bo'sh xonaga $0$ qo'yishni unutmang.",
+            'Не забудьте $0$ в пустом разряде.',
+            'Do not forget $0$ in an empty place.',
+          ),
           S(`$${1000 * th}+${100 * h}+${10 * t}+${o}$`),
         ],
         `1000*${th}+100*${h}+10*${t}+${o}`,
@@ -2139,15 +3608,31 @@ const multiDigit: SkillDef = {
       const sp = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,');
       const hd = Math.floor(n / 100) % 10;
       return num(
-        T(`$${sp(n)}$ sonini minglargacha yaxlitlang.`, `Округлите число $${sp(n)}$ до тысяч.`, `Round $${sp(n)}$ to the nearest thousand.`),
+        T(
+          `$${sp(n)}$ sonini minglargacha yaxlitlang.`,
+          `Округлите число $${sp(n)}$ до тысяч.`,
+          `Round $${sp(n)}$ to the nearest thousand.`,
+        ),
         ans,
         [
-          T(`Yuzliklar raqami: $${hd}$ — ${up ? "$5$ dan kichik emas, yuqoriga yaxlitlaymiz" : "$5$ dan kichik, pastga yaxlitlaymiz"}.`, `Цифра сотен: $${hd}$ — ${up ? 'не меньше $5$, округляем вверх' : 'меньше $5$, округляем вниз'}.`, `The hundreds digit is $${hd}$ — ${up ? 'at least $5$, so round up' : 'less than $5$, so round down'}.`),
+          T(
+            `Yuzliklar raqami: $${hd}$ — ${up ? '$5$ dan kichik emas, yuqoriga yaxlitlaymiz' : '$5$ dan kichik, pastga yaxlitlaymiz'}.`,
+            `Цифра сотен: $${hd}$ — ${up ? 'не меньше $5$, округляем вверх' : 'меньше $5$, округляем вниз'}.`,
+            `The hundreds digit is $${hd}$ — ${up ? 'at least $5$, so round up' : 'less than $5$, so round down'}.`,
+          ),
           S(`$${sp(n)}\\approx ${sp(ans)}$`),
         ],
         [
-          T("Qaysi xonaga qarash kerak? Minglardan keyingisiga.", 'На какой разряд смотреть? На следующий после тысяч.', 'Which digit decides? The one right after the thousands.'),
-          T("$5,6,7,8,9$ — yuqoriga; $0,1,2,3,4$ — pastga.", '$5,6,7,8,9$ — вверх; $0,1,2,3,4$ — вниз.', '$5,6,7,8,9$ round up; $0,1,2,3,4$ round down.'),
+          T(
+            'Qaysi xonaga qarash kerak? Minglardan keyingisiga.',
+            'На какой разряд смотреть? На следующий после тысяч.',
+            'Which digit decides? The one right after the thousands.',
+          ),
+          T(
+            '$5,6,7,8,9$ — yuqoriga; $0,1,2,3,4$ — pastga.',
+            '$5,6,7,8,9$ — вверх; $0,1,2,3,4$ — вниз.',
+            '$5,6,7,8,9$ round up; $0,1,2,3,4$ round down.',
+          ),
           T(`Yuzliklar raqami $${hd}$.`, `Цифра сотен $${hd}$.`, `The hundreds digit is $${hd}$.`),
         ],
         `floor((${n}+500)/1000)*1000`,
@@ -2158,7 +3643,11 @@ const multiDigit: SkillDef = {
 
 const longMultDiv: SkillDef = {
   id: 'g4-long-mult-div',
-  title: T("Yozma ko'paytirish va bo'lish", 'Письменное умножение и деление', 'Long multiplication and division'),
+  title: T(
+    "Yozma ko'paytirish va bo'lish",
+    'Письменное умножение и деление',
+    'Long multiplication and division',
+  ),
   theory: T(
     "Ko'p xonali sonni bir xonali songa ko'paytirishda birliklardan boshlab har bir xonani ko'paytiramiz va o'tgan o'nliklarni keyingi xonaga qo'shamiz: $347\\cdot 6$: $7\\cdot 6=42$ ($2$ yozamiz, $4$ yodda), $4\\cdot 6+4=28$, $3\\cdot 6+2=20$ — javob $2082$. Ikki xonali songa ko'paytirishda ikkita qisman ko'paytmani qo'shamiz: $34\\cdot 25=34\\cdot 20+34\\cdot 5=680+170=850$. Burchak usulida bo'lish chapdan boshlanadi: $936:4$: $9:4=2$ (qoldiq $1$), $13:4=3$ (qoldiq $1$), $16:4=4$ — javob $234$. Tipik xato: ikkinchi qisman ko'paytmani bir xona chapga surmaslik ($34\\cdot 2$ emas, $34\\cdot 20$).",
     'При умножении многозначного числа на однозначное умножаем каждый разряд, начиная с единиц, и переносим десятки в следующий разряд: $347\\cdot 6$: $7\\cdot 6=42$ (пишем $2$, $4$ в уме), $4\\cdot 6+4=28$, $3\\cdot 6+2=20$ — ответ $2082$. При умножении на двузначное число складываем два неполных произведения: $34\\cdot 25=34\\cdot 20+34\\cdot 5=680+170=850$. Деление уголком начинаем слева: $936:4$: $9:4=2$ (ост. $1$), $13:4=3$ (ост. $1$), $16:4=4$ — ответ $234$. Типичная ошибка: не сдвинуть второе неполное произведение на разряд влево (умножить на $2$, а не на $20$).',
@@ -2172,16 +3661,36 @@ const longMultDiv: SkillDef = {
       const t = Math.floor(a / 10) % 10;
       const o = a % 10;
       return num(
-        T(`Hisoblang: $${a}\\cdot ${b}$`, `Вычислите: $${a}\\cdot ${b}$`, `Compute $${a}\\cdot ${b}$.`),
+        T(
+          `Hisoblang: $${a}\\cdot ${b}$`,
+          `Вычислите: $${a}\\cdot ${b}$`,
+          `Compute $${a}\\cdot ${b}$.`,
+        ),
         a * b,
         [
-          T(`Xonalab: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`, `По разрядам: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`, `By places: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`),
+          T(
+            `Xonalab: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`,
+            `По разрядам: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`,
+            `By places: $${100 * h}\\cdot ${b}=${100 * h * b}$, $${10 * t}\\cdot ${b}=${10 * t * b}$, $${o}\\cdot ${b}=${o * b}$.`,
+          ),
           S(`$${100 * h * b}+${10 * t * b}+${o * b}=${a * b}$`),
         ],
         [
-          T("Birliklardan boshlab har bir xonani ko'paytiring.", 'Умножайте каждый разряд, начиная с единиц.', 'Multiply each place, starting with the ones.'),
-          T("O'tgan o'nliklarni keyingi xonaga qo'shishni unutmang.", 'Не забывайте переносить десятки в следующий разряд.', 'Remember to carry into the next place.'),
-          T(`Birliklar: $${o}\\cdot ${b}=${o * b}$.`, `Единицы: $${o}\\cdot ${b}=${o * b}$.`, `Ones: $${o}\\cdot ${b}=${o * b}$.`),
+          T(
+            "Birliklardan boshlab har bir xonani ko'paytiring.",
+            'Умножайте каждый разряд, начиная с единиц.',
+            'Multiply each place, starting with the ones.',
+          ),
+          T(
+            "O'tgan o'nliklarni keyingi xonaga qo'shishni unutmang.",
+            'Не забывайте переносить десятки в следующий разряд.',
+            'Remember to carry into the next place.',
+          ),
+          T(
+            `Birliklar: $${o}\\cdot ${b}=${o * b}$.`,
+            `Единицы: $${o}\\cdot ${b}=${o * b}$.`,
+            `Ones: $${o}\\cdot ${b}=${o * b}$.`,
+          ),
         ],
         `${a}*${b}`,
       );
@@ -2192,16 +3701,32 @@ const longMultDiv: SkillDef = {
       const bt = 10 * Math.floor(b / 10);
       const bo = b % 10;
       return num(
-        T(`Hisoblang: $${a}\\cdot ${b}$`, `Вычислите: $${a}\\cdot ${b}$`, `Compute $${a}\\cdot ${b}$.`),
+        T(
+          `Hisoblang: $${a}\\cdot ${b}$`,
+          `Вычислите: $${a}\\cdot ${b}$`,
+          `Compute $${a}\\cdot ${b}$.`,
+        ),
         a * b,
         [
-          T(`$${b}=${bt}+${bo}$ ga ajratamiz.`, `Разложим $${b}=${bt}+${bo}$.`, `Split $${b}=${bt}+${bo}$.`),
+          T(
+            `$${b}=${bt}+${bo}$ ga ajratamiz.`,
+            `Разложим $${b}=${bt}+${bo}$.`,
+            `Split $${b}=${bt}+${bo}$.`,
+          ),
           S(`$${a}\\cdot ${bo}=${a * bo}$, $${a}\\cdot ${bt}=${a * bt}$`),
           S(`$${a * bo}+${a * bt}=${a * b}$`),
         ],
         [
-          T("Ikkinchi ko'paytuvchini o'nlik va birlikka ajrating.", 'Разложите второй множитель на десятки и единицы.', 'Split the second factor into tens and ones.'),
-          T("Ikki qisman ko'paytmani topib, qo'shing.", 'Найдите два неполных произведения и сложите их.', 'Find the two partial products and add them.'),
+          T(
+            "Ikkinchi ko'paytuvchini o'nlik va birlikka ajrating.",
+            'Разложите второй множитель на десятки и единицы.',
+            'Split the second factor into tens and ones.',
+          ),
+          T(
+            "Ikki qisman ko'paytmani topib, qo'shing.",
+            'Найдите два неполных произведения и сложите их.',
+            'Find the two partial products and add them.',
+          ),
           S(`$${a * bo}+${a * bt}$`),
         ],
         `${a}*${b}`,
@@ -2212,17 +3737,41 @@ const longMultDiv: SkillDef = {
       const q = r.int(112, 999);
       const n = d * q;
       return num(
-        T(`Burchak usulida bo'ling: $${n}:${d}$`, `Выполните деление уголком: $${n}:${d}$`, `Use long division: $${n}:${d}$.`),
+        T(
+          `Burchak usulida bo'ling: $${n}:${d}$`,
+          `Выполните деление уголком: $${n}:${d}$`,
+          `Use long division: $${n}:${d}$.`,
+        ),
         q,
         [
-          T("Chapdan boshlab, har bir qadamda bo'linmaning navbatdagi raqamini topamiz.", 'Начинаем слева и на каждом шаге находим очередную цифру частного.', 'Start on the left and find one digit of the quotient at each step.'),
+          T(
+            "Chapdan boshlab, har bir qadamda bo'linmaning navbatdagi raqamini topamiz.",
+            'Начинаем слева и на каждом шаге находим очередную цифру частного.',
+            'Start on the left and find one digit of the quotient at each step.',
+          ),
           S(`$${n}:${d}=${q}$`),
-          T(`Tekshirish: $${q}\\cdot ${d}=${n}$ ✓`, `Проверка: $${q}\\cdot ${d}=${n}$ ✓`, `Check: $${q}\\cdot ${d}=${n}$ ✓`),
+          T(
+            `Tekshirish: $${q}\\cdot ${d}=${n}$ ✓`,
+            `Проверка: $${q}\\cdot ${d}=${n}$ ✓`,
+            `Check: $${q}\\cdot ${d}=${n}$ ✓`,
+          ),
         ],
         [
-          T(`Birinchi to'liqsiz bo'linuvchini toping (u $${d}$ dan kichik bo'lmasin).`, `Найдите первое неполное делимое (не меньше $${d}$).`, `Find the first part of the number that is at least $${d}$.`),
-          T("Har qadamda: bo'l, ko'paytir, ayir, keyingi raqamni tushir.", 'На каждом шаге: раздели, умножь, вычти, снеси следующую цифру.', 'Each step: divide, multiply, subtract, bring down the next digit.'),
-          T(`Javob uch xonali son bo'ladi; tekshirish: javob $\\cdot ${d}=${n}$.`, `В ответе трёхзначное число; проверка: ответ $\\cdot ${d}=${n}$.`, `The answer has three digits; check: answer $\\cdot ${d}=${n}$.`),
+          T(
+            `Birinchi to'liqsiz bo'linuvchini toping (u $${d}$ dan kichik bo'lmasin).`,
+            `Найдите первое неполное делимое (не меньше $${d}$).`,
+            `Find the first part of the number that is at least $${d}$.`,
+          ),
+          T(
+            "Har qadamda: bo'l, ko'paytir, ayir, keyingi raqamni tushir.",
+            'На каждом шаге: раздели, умножь, вычти, снеси следующую цифру.',
+            'Each step: divide, multiply, subtract, bring down the next digit.',
+          ),
+          T(
+            `Javob uch xonali son bo'ladi; tekshirish: javob $\\cdot ${d}=${n}$.`,
+            `В ответе трёхзначное число; проверка: ответ $\\cdot ${d}=${n}$.`,
+            `The answer has three digits; check: answer $\\cdot ${d}=${n}$.`,
+          ),
         ],
         `${n}/${d}`,
       );
@@ -2257,11 +3806,23 @@ const speed: SkillDef = {
         vv * t,
         [
           T('$s=v\\cdot t$', '$s=v\\cdot t$', '$s=v\\cdot t$'),
-          T(`$s=${vv}\\cdot ${t}=${vv * t}$ km`, `$s=${vv}\\cdot ${t}=${vv * t}$ км`, `$s=${vv}\\cdot ${t}=${vv * t}$ km`),
+          T(
+            `$s=${vv}\\cdot ${t}=${vv * t}$ km`,
+            `$s=${vv}\\cdot ${t}=${vv * t}$ км`,
+            `$s=${vv}\\cdot ${t}=${vv * t}$ km`,
+          ),
         ],
         [
-          T(`Bir soatda necha km yuradi? ${t} soatda-chi?`, `Сколько км за один час? А за ${t} ч?`, `How many km in one hour? And in ${t} hours?`),
-          T("Masofa = tezlik × vaqt.", 'Расстояние = скорость × время.', 'Distance = speed × time.'),
+          T(
+            `Bir soatda necha km yuradi? ${t} soatda-chi?`,
+            `Сколько км за один час? А за ${t} ч?`,
+            `How many km in one hour? And in ${t} hours?`,
+          ),
+          T(
+            'Masofa = tezlik × vaqt.',
+            'Расстояние = скорость × время.',
+            'Distance = speed × time.',
+          ),
           S(`$${vv}\\cdot ${t}$`),
         ],
         `${vv}*${t}`,
@@ -2274,17 +3835,47 @@ const speed: SkillDef = {
       const findT = r.int(0, 1) === 1;
       return num(
         findT
-          ? T(`Mashina $${s}$ km yo'lni $${vv}\\ \\text{km/soat}$ tezlik bilan bosib o'tdi. Yo'lga necha soat ketdi?`, `Машина проехала $${s}$ км со скоростью $${vv}\\ \\text{км/ч}$. Сколько часов она была в пути?`, `A car drove $${s}$ km at $${vv}\\ \\text{km/h}$. How many hours did the trip take?`)
-          : T(`Mashina $${t}$ soatda $${s}$ km yo'l bosdi. Uning tezligini toping (km/soat).`, `Машина за $${t}$ ч проехала $${s}$ км. Найдите её скорость (км/ч).`, `A car covered $${s}$ km in $${t}$ hours. Find its speed (km/h).`),
+          ? T(
+              `Mashina $${s}$ km yo'lni $${vv}\\ \\text{km/soat}$ tezlik bilan bosib o'tdi. Yo'lga necha soat ketdi?`,
+              `Машина проехала $${s}$ км со скоростью $${vv}\\ \\text{км/ч}$. Сколько часов она была в пути?`,
+              `A car drove $${s}$ km at $${vv}\\ \\text{km/h}$. How many hours did the trip take?`,
+            )
+          : T(
+              `Mashina $${t}$ soatda $${s}$ km yo'l bosdi. Uning tezligini toping (km/soat).`,
+              `Машина за $${t}$ ч проехала $${s}$ км. Найдите её скорость (км/ч).`,
+              `A car covered $${s}$ km in $${t}$ hours. Find its speed (km/h).`,
+            ),
         findT ? t : vv,
         findT
-          ? [T('$t=s:v$', '$t=s:v$', '$t=s:v$'), T(`$t=${s}:${vv}=${t}$ soat`, `$t=${s}:${vv}=${t}$ ч`, `$t=${s}:${vv}=${t}$ h`)]
-          : [T('$v=s:t$', '$v=s:t$', '$v=s:t$'), T(`$v=${s}:${t}=${vv}$ km/soat`, `$v=${s}:${t}=${vv}$ км/ч`, `$v=${s}:${t}=${vv}$ km/h`)],
+          ? [
+              T('$t=s:v$', '$t=s:v$', '$t=s:v$'),
+              T(`$t=${s}:${vv}=${t}$ soat`, `$t=${s}:${vv}=${t}$ ч`, `$t=${s}:${vv}=${t}$ h`),
+            ]
+          : [
+              T('$v=s:t$', '$v=s:t$', '$v=s:t$'),
+              T(
+                `$v=${s}:${t}=${vv}$ km/soat`,
+                `$v=${s}:${t}=${vv}$ км/ч`,
+                `$v=${s}:${t}=${vv}$ km/h`,
+              ),
+            ],
         [
-          T('Uchta kattalik: masofa, tezlik, vaqt. Qaysi biri noma\'lum?', 'Три величины: расстояние, скорость, время. Какая неизвестна?', 'Three quantities: distance, speed, time. Which is unknown?'),
+          T(
+            "Uchta kattalik: masofa, tezlik, vaqt. Qaysi biri noma'lum?",
+            'Три величины: расстояние, скорость, время. Какая неизвестна?',
+            'Three quantities: distance, speed, time. Which is unknown?',
+          ),
           findT
-            ? T("Vaqt = masofa : tezlik.", 'Время = расстояние : скорость.', 'Time = distance ÷ speed.')
-            : T("Tezlik = masofa : vaqt.", 'Скорость = расстояние : время.', 'Speed = distance ÷ time.'),
+            ? T(
+                'Vaqt = masofa : tezlik.',
+                'Время = расстояние : скорость.',
+                'Time = distance ÷ speed.',
+              )
+            : T(
+                'Tezlik = masofa : vaqt.',
+                'Скорость = расстояние : время.',
+                'Speed = distance ÷ time.',
+              ),
           S(findT ? `$${s}:${vv}$` : `$${s}:${t}$`),
         ],
         findT ? `${s}/${vv}` : `${s}/${t}`,
@@ -2303,12 +3894,28 @@ const speed: SkillDef = {
         ),
         t,
         [
-          T(`Yaqinlashish tezligi: $${v1}+${v2}=${v1 + v2}$ km/soat.`, `Скорость сближения: $${v1}+${v2}=${v1 + v2}$ км/ч.`, `Closing speed: $${v1}+${v2}=${v1 + v2}$ km/h.`),
-          T(`Uchrashish vaqti: $${s}:${v1 + v2}=${t}$ soat.`, `Время до встречи: $${s}:${v1 + v2}=${t}$ ч.`, `Time to meet: $${s}:${v1 + v2}=${t}$ h.`),
+          T(
+            `Yaqinlashish tezligi: $${v1}+${v2}=${v1 + v2}$ km/soat.`,
+            `Скорость сближения: $${v1}+${v2}=${v1 + v2}$ км/ч.`,
+            `Closing speed: $${v1}+${v2}=${v1 + v2}$ km/h.`,
+          ),
+          T(
+            `Uchrashish vaqti: $${s}:${v1 + v2}=${t}$ soat.`,
+            `Время до встречи: $${s}:${v1 + v2}=${t}$ ч.`,
+            `Time to meet: $${s}:${v1 + v2}=${t}$ h.`,
+          ),
         ],
         [
-          T('Har soatda mashinalar orasidagi masofa qanchaga kamayadi?', 'На сколько км машины сближаются за каждый час?', 'By how many km do the cars get closer each hour?'),
-          T("Tezliklarni qo'shing, so'ng masofani shu songa bo'ling.", 'Сложите скорости, затем разделите расстояние на эту сумму.', 'Add the speeds, then divide the distance by that sum.'),
+          T(
+            'Har soatda mashinalar orasidagi masofa qanchaga kamayadi?',
+            'На сколько км машины сближаются за каждый час?',
+            'By how many km do the cars get closer each hour?',
+          ),
+          T(
+            "Tezliklarni qo'shing, so'ng masofani shu songa bo'ling.",
+            'Сложите скорости, затем разделите расстояние на эту сумму.',
+            'Add the speeds, then divide the distance by that sum.',
+          ),
           S(`$${s}:${v1 + v2}$`),
         ],
         `${s}/(${v1}+${v2})`,
@@ -2334,24 +3941,93 @@ const simpleEq: SkillDef = {
       if (!plus && b <= 0) {
         const bb = x + a;
         return num(
-          T(`Tenglamani yeching: $x+${a}=${bb}$`, `Решите уравнение: $x+${a}=${bb}$`, `Solve: $x+${a}=${bb}$`),
+          T(
+            `Tenglamani yeching: $x+${a}=${bb}$`,
+            `Решите уравнение: $x+${a}=${bb}$`,
+            `Solve: $x+${a}=${bb}$`,
+          ),
           x,
-          [T("Noma'lum qo'shiluvchi: $x=" + `${bb}-${a}=${x}$.`, 'Неизвестное слагаемое: $x=' + `${bb}-${a}=${x}$.`, 'Missing addend: $x=' + `${bb}-${a}=${x}$.`), T(`Tekshirish: $${x}+${a}=${bb}$ ✓`, `Проверка: $${x}+${a}=${bb}$ ✓`, `Check: $${x}+${a}=${bb}$ ✓`)],
-          [T("$x$ — qo'shiluvchi.", '$x$ — слагаемое.', '$x$ is an addend.'), T("Yig'indidan ma'lum qo'shiluvchini ayiring.", 'Из суммы вычтите известное слагаемое.', 'Subtract the known addend from the sum.'), S(`$${bb}-${a}$`)],
+          [
+            T(
+              "Noma'lum qo'shiluvchi: $x=" + `${bb}-${a}=${x}$.`,
+              'Неизвестное слагаемое: $x=' + `${bb}-${a}=${x}$.`,
+              'Missing addend: $x=' + `${bb}-${a}=${x}$.`,
+            ),
+            T(
+              `Tekshirish: $${x}+${a}=${bb}$ ✓`,
+              `Проверка: $${x}+${a}=${bb}$ ✓`,
+              `Check: $${x}+${a}=${bb}$ ✓`,
+            ),
+          ],
+          [
+            T("$x$ — qo'shiluvchi.", '$x$ — слагаемое.', '$x$ is an addend.'),
+            T(
+              "Yig'indidan ma'lum qo'shiluvchini ayiring.",
+              'Из суммы вычтите известное слагаемое.',
+              'Subtract the known addend from the sum.',
+            ),
+            S(`$${bb}-${a}$`),
+          ],
           `${bb}-${a}`,
         );
       }
       return num(
         plus
-          ? T(`Tenglamani yeching: $x+${a}=${b}$`, `Решите уравнение: $x+${a}=${b}$`, `Solve: $x+${a}=${b}$`)
-          : T(`Tenglamani yeching: $x-${a}=${b}$`, `Решите уравнение: $x-${a}=${b}$`, `Solve: $x-${a}=${b}$`),
+          ? T(
+              `Tenglamani yeching: $x+${a}=${b}$`,
+              `Решите уравнение: $x+${a}=${b}$`,
+              `Solve: $x+${a}=${b}$`,
+            )
+          : T(
+              `Tenglamani yeching: $x-${a}=${b}$`,
+              `Решите уравнение: $x-${a}=${b}$`,
+              `Solve: $x-${a}=${b}$`,
+            ),
         x,
         plus
-          ? [T(`Noma'lum qo'shiluvchi: $x=${b}-${a}=${x}$.`, `Неизвестное слагаемое: $x=${b}-${a}=${x}$.`, `Missing addend: $x=${b}-${a}=${x}$.`), T(`Tekshirish: $${x}+${a}=${b}$ ✓`, `Проверка: $${x}+${a}=${b}$ ✓`, `Check: $${x}+${a}=${b}$ ✓`)]
-          : [T(`Noma'lum kamayuvchi: $x=${b}+${a}=${x}$.`, `Неизвестное уменьшаемое: $x=${b}+${a}=${x}$.`, `Missing first number: $x=${b}+${a}=${x}$.`), T(`Tekshirish: $${x}-${a}=${b}$ ✓`, `Проверка: $${x}-${a}=${b}$ ✓`, `Check: $${x}-${a}=${b}$ ✓`)],
+          ? [
+              T(
+                `Noma'lum qo'shiluvchi: $x=${b}-${a}=${x}$.`,
+                `Неизвестное слагаемое: $x=${b}-${a}=${x}$.`,
+                `Missing addend: $x=${b}-${a}=${x}$.`,
+              ),
+              T(
+                `Tekshirish: $${x}+${a}=${b}$ ✓`,
+                `Проверка: $${x}+${a}=${b}$ ✓`,
+                `Check: $${x}+${a}=${b}$ ✓`,
+              ),
+            ]
+          : [
+              T(
+                `Noma'lum kamayuvchi: $x=${b}+${a}=${x}$.`,
+                `Неизвестное уменьшаемое: $x=${b}+${a}=${x}$.`,
+                `Missing first number: $x=${b}+${a}=${x}$.`,
+              ),
+              T(
+                `Tekshirish: $${x}-${a}=${b}$ ✓`,
+                `Проверка: $${x}-${a}=${b}$ ✓`,
+                `Check: $${x}-${a}=${b}$ ✓`,
+              ),
+            ],
         plus
-          ? [T("$x$ — qo'shiluvchi.", '$x$ — слагаемое.', '$x$ is an addend.'), T("Yig'indidan ma'lum qo'shiluvchini ayiring.", 'Из суммы вычтите известное слагаемое.', 'Subtract the known addend from the sum.'), S(`$${b}-${a}$`)]
-          : [T('$x$ — kamayuvchi.', '$x$ — уменьшаемое.', '$x$ is the number we subtract from.'), T("Ayirmaga ayriluvchini qo'shing.", 'К разности прибавьте вычитаемое.', 'Add the number subtracted to the difference.'), S(`$${b}+${a}$`)],
+          ? [
+              T("$x$ — qo'shiluvchi.", '$x$ — слагаемое.', '$x$ is an addend.'),
+              T(
+                "Yig'indidan ma'lum qo'shiluvchini ayiring.",
+                'Из суммы вычтите известное слагаемое.',
+                'Subtract the known addend from the sum.',
+              ),
+              S(`$${b}-${a}$`),
+            ]
+          : [
+              T('$x$ — kamayuvchi.', '$x$ — уменьшаемое.', '$x$ is the number we subtract from.'),
+              T(
+                "Ayirmaga ayriluvchini qo'shing.",
+                'К разности прибавьте вычитаемое.',
+                'Add the number subtracted to the difference.',
+              ),
+              S(`$${b}+${a}$`),
+            ],
         plus ? `${b}-${a}` : `${b}+${a}`,
       );
     },
@@ -2362,20 +4038,66 @@ const simpleEq: SkillDef = {
       if (mul) {
         const p = a * x;
         return num(
-          T(`Tenglamani yeching: $${a}\\cdot x=${p}$`, `Решите уравнение: $${a}\\cdot x=${p}$`, `Solve: $${a}\\cdot x=${p}$`),
+          T(
+            `Tenglamani yeching: $${a}\\cdot x=${p}$`,
+            `Решите уравнение: $${a}\\cdot x=${p}$`,
+            `Solve: $${a}\\cdot x=${p}$`,
+          ),
           x,
-          [T(`Noma'lum ko'paytuvchi: $x=${p}:${a}=${x}$.`, `Неизвестный множитель: $x=${p}:${a}=${x}$.`, `Missing factor: $x=${p}:${a}=${x}$.`), T(`Tekshirish: $${a}\\cdot ${x}=${p}$ ✓`, `Проверка: $${a}\\cdot ${x}=${p}$ ✓`, `Check: $${a}\\cdot ${x}=${p}$ ✓`)],
-          [T("$x$ — ko'paytuvchi.", '$x$ — множитель.', '$x$ is a factor.'), T("Ko'paytmani ma'lum ko'paytuvchiga bo'ling.", 'Разделите произведение на известный множитель.', 'Divide the product by the known factor.'), S(`$${p}:${a}$`)],
+          [
+            T(
+              `Noma'lum ko'paytuvchi: $x=${p}:${a}=${x}$.`,
+              `Неизвестный множитель: $x=${p}:${a}=${x}$.`,
+              `Missing factor: $x=${p}:${a}=${x}$.`,
+            ),
+            T(
+              `Tekshirish: $${a}\\cdot ${x}=${p}$ ✓`,
+              `Проверка: $${a}\\cdot ${x}=${p}$ ✓`,
+              `Check: $${a}\\cdot ${x}=${p}$ ✓`,
+            ),
+          ],
+          [
+            T("$x$ — ko'paytuvchi.", '$x$ — множитель.', '$x$ is a factor.'),
+            T(
+              "Ko'paytmani ma'lum ko'paytuvchiga bo'ling.",
+              'Разделите произведение на известный множитель.',
+              'Divide the product by the known factor.',
+            ),
+            S(`$${p}:${a}$`),
+          ],
           `${p}/${a}`,
         );
       }
       const q = x;
       const n = a * q;
       return num(
-        T(`Tenglamani yeching: $x:${a}=${q}$`, `Решите уравнение: $x:${a}=${q}$`, `Solve: $x:${a}=${q}$`),
+        T(
+          `Tenglamani yeching: $x:${a}=${q}$`,
+          `Решите уравнение: $x:${a}=${q}$`,
+          `Solve: $x:${a}=${q}$`,
+        ),
         n,
-        [T(`Noma'lum bo'linuvchi: $x=${q}\\cdot ${a}=${n}$.`, `Неизвестное делимое: $x=${q}\\cdot ${a}=${n}$.`, `Missing dividend: $x=${q}\\cdot ${a}=${n}$.`), T(`Tekshirish: $${n}:${a}=${q}$ ✓`, `Проверка: $${n}:${a}=${q}$ ✓`, `Check: $${n}:${a}=${q}$ ✓`)],
-        [T("$x$ — bo'linuvchi.", '$x$ — делимое.', '$x$ is the dividend.'), T("Bo'linmani bo'luvchiga ko'paytiring.", 'Умножьте частное на делитель.', 'Multiply the quotient by the divisor.'), S(`$${q}\\cdot ${a}$`)],
+        [
+          T(
+            `Noma'lum bo'linuvchi: $x=${q}\\cdot ${a}=${n}$.`,
+            `Неизвестное делимое: $x=${q}\\cdot ${a}=${n}$.`,
+            `Missing dividend: $x=${q}\\cdot ${a}=${n}$.`,
+          ),
+          T(
+            `Tekshirish: $${n}:${a}=${q}$ ✓`,
+            `Проверка: $${n}:${a}=${q}$ ✓`,
+            `Check: $${n}:${a}=${q}$ ✓`,
+          ),
+        ],
+        [
+          T("$x$ — bo'linuvchi.", '$x$ — делимое.', '$x$ is the dividend.'),
+          T(
+            "Bo'linmani bo'luvchiga ko'paytiring.",
+            'Умножьте частное на делитель.',
+            'Multiply the quotient by the divisor.',
+          ),
+          S(`$${q}\\cdot ${a}$`),
+        ],
         `${q}*${a}`,
       );
     },
@@ -2385,16 +4107,36 @@ const simpleEq: SkillDef = {
       const b = r.int(3, 40);
       const c = a * x + b;
       return num(
-        T(`Tenglamani yeching: $${a}\\cdot x+${b}=${c}$`, `Решите уравнение: $${a}\\cdot x+${b}=${c}$`, `Solve: $${a}\\cdot x+${b}=${c}$`),
+        T(
+          `Tenglamani yeching: $${a}\\cdot x+${b}=${c}$`,
+          `Решите уравнение: $${a}\\cdot x+${b}=${c}$`,
+          `Solve: $${a}\\cdot x+${b}=${c}$`,
+        ),
         x,
         [
-          T(`$${a}\\cdot x$ — noma'lum qo'shiluvchi: $${a}\\cdot x=${c}-${b}=${c - b}$.`, `$${a}\\cdot x$ — неизвестное слагаемое: $${a}\\cdot x=${c}-${b}=${c - b}$.`, `$${a}\\cdot x$ is the missing addend: $${a}\\cdot x=${c}-${b}=${c - b}$.`),
+          T(
+            `$${a}\\cdot x$ — noma'lum qo'shiluvchi: $${a}\\cdot x=${c}-${b}=${c - b}$.`,
+            `$${a}\\cdot x$ — неизвестное слагаемое: $${a}\\cdot x=${c}-${b}=${c - b}$.`,
+            `$${a}\\cdot x$ is the missing addend: $${a}\\cdot x=${c}-${b}=${c - b}$.`,
+          ),
           S(`$x=${c - b}:${a}=${x}$`),
-          T(`Tekshirish: $${a}\\cdot ${x}+${b}=${c}$ ✓`, `Проверка: $${a}\\cdot ${x}+${b}=${c}$ ✓`, `Check: $${a}\\cdot ${x}+${b}=${c}$ ✓`),
+          T(
+            `Tekshirish: $${a}\\cdot ${x}+${b}=${c}$ ✓`,
+            `Проверка: $${a}\\cdot ${x}+${b}=${c}$ ✓`,
+            `Check: $${a}\\cdot ${x}+${b}=${c}$ ✓`,
+          ),
         ],
         [
-          T(`$${a}\\cdot x$ ni bitta noma'lum qo'shiluvchi deb qarang.`, `Рассмотрите $${a}\\cdot x$ как одно неизвестное слагаемое.`, `Treat $${a}\\cdot x$ as one missing addend.`),
-          T(`Avval $${c}-${b}$ ni toping, keyin $${a}$ ga bo'ling.`, `Сначала найдите $${c}-${b}$, потом разделите на $${a}$.`, `First find $${c}-${b}$, then divide by $${a}$.`),
+          T(
+            `$${a}\\cdot x$ ni bitta noma'lum qo'shiluvchi deb qarang.`,
+            `Рассмотрите $${a}\\cdot x$ как одно неизвестное слагаемое.`,
+            `Treat $${a}\\cdot x$ as one missing addend.`,
+          ),
+          T(
+            `Avval $${c}-${b}$ ni toping, keyin $${a}$ ga bo'ling.`,
+            `Сначала найдите $${c}-${b}$, потом разделите на $${a}$.`,
+            `First find $${c}-${b}$, then divide by $${a}$.`,
+          ),
           S(`$${c - b}:${a}$`),
         ],
         `(${c}-${b})/${a}`,
@@ -2417,14 +4159,26 @@ const fractionOf: SkillDef = {
       const q = r.int(3, 15);
       const N = n * q;
       return num(
-        T(`$${N}$ sonining $\\frac{1}{${n}}$ qismini toping.`, `Найдите $\\frac{1}{${n}}$ от числа $${N}$.`, `Find $\\frac{1}{${n}}$ of $${N}$.`),
+        T(
+          `$${N}$ sonining $\\frac{1}{${n}}$ qismini toping.`,
+          `Найдите $\\frac{1}{${n}}$ от числа $${N}$.`,
+          `Find $\\frac{1}{${n}}$ of $${N}$.`,
+        ),
         q,
         [
-          T(`$\\frac{1}{${n}}$ qism — $${n}$ ga bo'lish.`, `$\\frac{1}{${n}}$ — значит, делим на $${n}$.`, `$\\frac{1}{${n}}$ means divide by $${n}$.`),
+          T(
+            `$\\frac{1}{${n}}$ qism — $${n}$ ga bo'lish.`,
+            `$\\frac{1}{${n}}$ — значит, делим на $${n}$.`,
+            `$\\frac{1}{${n}}$ means divide by $${n}$.`,
+          ),
           S(`$${N}:${n}=${q}$`),
         ],
         [
-          T(`Butunni $${n}$ ta teng qismga bo'ling.`, `Разделите целое на $${n}$ равных частей.`, `Split the whole into $${n}$ equal parts.`),
+          T(
+            `Butunni $${n}$ ta teng qismga bo'ling.`,
+            `Разделите целое на $${n}$ равных частей.`,
+            `Split the whole into $${n}$ equal parts.`,
+          ),
           T('Bitta qism qanchaga teng?', 'Чему равна одна часть?', 'How big is one part?'),
           S(`$${N}:${n}$`),
         ],
@@ -2432,7 +4186,23 @@ const fractionOf: SkillDef = {
       );
     },
     medium: (r) => {
-      const [m, n] = r.pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 7], [4, 7], [3, 8], [5, 8], [7, 8], [2, 9], [5, 9], [3, 10], [7, 10]] as const);
+      const [m, n] = r.pick([
+        [2, 3],
+        [3, 4],
+        [2, 5],
+        [3, 5],
+        [4, 5],
+        [5, 6],
+        [3, 7],
+        [4, 7],
+        [3, 8],
+        [5, 8],
+        [7, 8],
+        [2, 9],
+        [5, 9],
+        [3, 10],
+        [7, 10],
+      ] as const);
       const q = r.int(2, 12);
       const N = n * q;
       const k = r.pick(KIDS);
@@ -2444,19 +4214,46 @@ const fractionOf: SkillDef = {
         ),
         q * m,
         [
-          T(`$\\frac{1}{${n}}$ qism: $${N}:${n}=${q}$ sahifa.`, `$\\frac{1}{${n}}$ часть: $${N}:${n}=${q}$ стр.`, `$\\frac{1}{${n}}$ of it: $${N}:${n}=${q}$ pages.`),
-          T(`$\\frac{${m}}{${n}}$ qism: $${q}\\cdot ${m}=${q * m}$ sahifa.`, `$\\frac{${m}}{${n}}$: $${q}\\cdot ${m}=${q * m}$ стр.`, `$\\frac{${m}}{${n}}$ of it: $${q}\\cdot ${m}=${q * m}$ pages.`),
+          T(
+            `$\\frac{1}{${n}}$ qism: $${N}:${n}=${q}$ sahifa.`,
+            `$\\frac{1}{${n}}$ часть: $${N}:${n}=${q}$ стр.`,
+            `$\\frac{1}{${n}}$ of it: $${N}:${n}=${q}$ pages.`,
+          ),
+          T(
+            `$\\frac{${m}}{${n}}$ qism: $${q}\\cdot ${m}=${q * m}$ sahifa.`,
+            `$\\frac{${m}}{${n}}$: $${q}\\cdot ${m}=${q * m}$ стр.`,
+            `$\\frac{${m}}{${n}}$ of it: $${q}\\cdot ${m}=${q * m}$ pages.`,
+          ),
         ],
         [
           T('Avval bitta ulushni toping.', 'Сначала найдите одну долю.', 'First find one part.'),
-          T("Maxrajga bo'ling, suratga ko'paytiring.", 'Разделите на знаменатель, умножьте на числитель.', 'Divide by the denominator, multiply by the numerator.'),
+          T(
+            "Maxrajga bo'ling, suratga ko'paytiring.",
+            'Разделите на знаменатель, умножьте на числитель.',
+            'Divide by the denominator, multiply by the numerator.',
+          ),
           S(`$${N}:${n}\\cdot ${m}$`),
         ],
         `${N}*Rational(${m}, ${n})`,
       );
     },
     hard: (r) => {
-      const [m, n] = r.pick([[1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [2, 7], [3, 7], [3, 8], [5, 8], [2, 9], [4, 9]] as const);
+      const [m, n] = r.pick([
+        [1, 3],
+        [2, 3],
+        [1, 4],
+        [3, 4],
+        [2, 5],
+        [3, 5],
+        [4, 5],
+        [5, 6],
+        [2, 7],
+        [3, 7],
+        [3, 8],
+        [5, 8],
+        [2, 9],
+        [4, 9],
+      ] as const);
       const q = r.int(2, 12);
       const part = q * m;
       const N = q * n;
@@ -2468,12 +4265,28 @@ const fractionOf: SkillDef = {
         ),
         N,
         [
-          T(`Bitta ulush ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`, `Одна доля ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`, `One part ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`),
-          T(`Butun son: $${q}\\cdot ${n}=${N}$.`, `Всё число: $${q}\\cdot ${n}=${N}$.`, `The whole number: $${q}\\cdot ${n}=${N}$.`),
+          T(
+            `Bitta ulush ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`,
+            `Одна доля ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`,
+            `One part ($\\frac{1}{${n}}$): $${part}:${m}=${q}$.`,
+          ),
+          T(
+            `Butun son: $${q}\\cdot ${n}=${N}$.`,
+            `Всё число: $${q}\\cdot ${n}=${N}$.`,
+            `The whole number: $${q}\\cdot ${n}=${N}$.`,
+          ),
         ],
         [
-          T(`$${part}$ — bu $${m}$ ta teng ulush.`, `$${part}$ — это $${m}$ ${ruW(m, ['равная доля', 'равные доли', 'равных долей'])}.`, `$${part}$ is $${m}$ equal part${m > 1 ? 's' : ''}.`),
-          T(`Bitta ulushni toping, keyin butunda nechta ulush borligini eslang ($${n}$ ta).`, `Найдите одну долю, затем вспомните, сколько долей в целом ($${n}$).`, `Find one part, then remember how many parts make the whole ($${n}$).`),
+          T(
+            `$${part}$ — bu $${m}$ ta teng ulush.`,
+            `$${part}$ — это $${m}$ ${ruW(m, ['равная доля', 'равные доли', 'равных долей'])}.`,
+            `$${part}$ is $${m}$ equal part${m > 1 ? 's' : ''}.`,
+          ),
+          T(
+            `Bitta ulushni toping, keyin butunda nechta ulush borligini eslang ($${n}$ ta).`,
+            `Найдите одну долю, затем вспомните, сколько долей в целом ($${n}$).`,
+            `Find one part, then remember how many parts make the whole ($${n}$).`,
+          ),
           S(`$${part}:${m}\\cdot ${n}$`),
         ],
         `${part}/Rational(${m}, ${n})`,
@@ -2498,18 +4311,42 @@ const angles: SkillDef = {
       const a2 = straight ? 5 * r.int(4, 32) : a;
       return num(
         straight
-          ? T(`Yoyiq burchak ikki qismga bo'lindi. Bir qismi $${a2}^\\circ$. Ikkinchi qismi necha gradus?`, `Развёрнутый угол разделили на две части. Одна часть $${a2}^\\circ$. Сколько градусов во второй?`, `A straight angle is split into two parts. One part is $${a2}^\\circ$. How many degrees is the other part?`)
-          : T(`To'g'ri burchak ikki qismga bo'lindi. Bir qismi $${a}^\\circ$. Ikkinchi qismi necha gradus?`, `Прямой угол разделили на две части. Одна часть $${a}^\\circ$. Сколько градусов во второй?`, `A right angle is split into two parts. One part is $${a}^\\circ$. How many degrees is the other part?`),
+          ? T(
+              `Yoyiq burchak ikki qismga bo'lindi. Bir qismi $${a2}^\\circ$. Ikkinchi qismi necha gradus?`,
+              `Развёрнутый угол разделили на две части. Одна часть $${a2}^\\circ$. Сколько градусов во второй?`,
+              `A straight angle is split into two parts. One part is $${a2}^\\circ$. How many degrees is the other part?`,
+            )
+          : T(
+              `To'g'ri burchak ikki qismga bo'lindi. Bir qismi $${a}^\\circ$. Ikkinchi qismi necha gradus?`,
+              `Прямой угол разделили на две части. Одна часть $${a}^\\circ$. Сколько градусов во второй?`,
+              `A right angle is split into two parts. One part is $${a}^\\circ$. How many degrees is the other part?`,
+            ),
         tot - a2,
         [
           straight
-            ? T('Yoyiq burchak $180^\\circ$.', 'Развёрнутый угол равен $180^\\circ$.', 'A straight angle is $180^\\circ$.')
-            : T("To'g'ri burchak $90^\\circ$.", 'Прямой угол равен $90^\\circ$.', 'A right angle is $90^\\circ$.'),
+            ? T(
+                'Yoyiq burchak $180^\\circ$.',
+                'Развёрнутый угол равен $180^\\circ$.',
+                'A straight angle is $180^\\circ$.',
+              )
+            : T(
+                "To'g'ri burchak $90^\\circ$.",
+                'Прямой угол равен $90^\\circ$.',
+                'A right angle is $90^\\circ$.',
+              ),
           S(`$${tot}^\\circ-${a2}^\\circ=${tot - a2}^\\circ$`),
         ],
         [
-          T('Butun burchak necha gradus?', 'Сколько градусов во всём угле?', 'How many degrees is the whole angle?'),
-          T("Butundan ma'lum qismni ayiring.", 'Из целого вычтите известную часть.', 'Subtract the known part from the whole.'),
+          T(
+            'Butun burchak necha gradus?',
+            'Сколько градусов во всём угле?',
+            'How many degrees is the whole angle?',
+          ),
+          T(
+            "Butundan ma'lum qismni ayiring.",
+            'Из целого вычтите известную часть.',
+            'Subtract the known part from the whole.',
+          ),
           S(`$${tot}-${a2}$`),
         ],
         `${tot}-${a2}`,
@@ -2517,20 +4354,37 @@ const angles: SkillDef = {
     },
     medium: (r) => {
       const kind = r.pick(['acute', 'obtuse', 'right', 'straight'] as const);
-      const a = kind === 'acute' ? 5 * r.int(2, 17) : kind === 'obtuse' ? 5 * r.int(19, 35) : kind === 'right' ? 90 : 180;
+      const a =
+        kind === 'acute'
+          ? 5 * r.int(2, 17)
+          : kind === 'obtuse'
+            ? 5 * r.int(19, 35)
+            : kind === 'right'
+              ? 90
+              : 180;
       const O = {
         acute: opt("o'tkir", 'острый', 'acute'),
         obtuse: opt("o'tmas", 'тупой', 'obtuse'),
         right: opt("to'g'ri", 'прямой', 'right'),
         straight: opt('yoyiq', 'развёрнутый', 'straight'),
       };
-      const others = (Object.keys(O) as (keyof typeof O)[]).filter((k) => k !== kind).map((k) => O[k]);
+      const others = (Object.keys(O) as (keyof typeof O)[])
+        .filter((k) => k !== kind)
+        .map((k) => O[k]);
       return mc(
-        T(`$${a}^\\circ$ li burchak qanday burchak?`, `Определите вид угла $${a}^\\circ$.`, `What type of angle measures $${a}^\\circ$?`),
+        T(
+          `$${a}^\\circ$ li burchak qanday burchak?`,
+          `Определите вид угла $${a}^\\circ$.`,
+          `What type of angle measures $${a}^\\circ$?`,
+        ),
         O[kind],
         others,
         [
-          T("Solishtiramiz: o'tkir $<90^\\circ$, to'g'ri $=90^\\circ$, o'tmas $90^\\circ$ dan $180^\\circ$ gacha, yoyiq $=180^\\circ$.", 'Сравниваем: острый $<90^\\circ$, прямой $=90^\\circ$, тупой — от $90^\\circ$ до $180^\\circ$, развёрнутый $=180^\\circ$.', 'Compare: acute $<90^\\circ$, right $=90^\\circ$, obtuse between $90^\\circ$ and $180^\\circ$, straight $=180^\\circ$.'),
+          T(
+            "Solishtiramiz: o'tkir $<90^\\circ$, to'g'ri $=90^\\circ$, o'tmas $90^\\circ$ dan $180^\\circ$ gacha, yoyiq $=180^\\circ$.",
+            'Сравниваем: острый $<90^\\circ$, прямой $=90^\\circ$, тупой — от $90^\\circ$ до $180^\\circ$, развёрнутый $=180^\\circ$.',
+            'Compare: acute $<90^\\circ$, right $=90^\\circ$, obtuse between $90^\\circ$ and $180^\\circ$, straight $=180^\\circ$.',
+          ),
           T(
             `$${a}^\\circ$ — ${{ acute: "o'tkir", obtuse: "o'tmas", right: "to'g'ri", straight: 'yoyiq' }[kind]} burchak.`,
             `$${a}^\\circ$ — ${{ acute: 'острый', obtuse: 'тупой', right: 'прямой', straight: 'развёрнутый' }[kind]} угол.`,
@@ -2538,8 +4392,16 @@ const angles: SkillDef = {
           ),
         ],
         [
-          T("To'g'ri burchak necha gradus?", 'Сколько градусов в прямом угле?', 'How many degrees is a right angle?'),
-          T(`$${a}$ ni $90$ va $180$ bilan solishtiring.`, `Сравните $${a}$ с $90$ и $180$.`, `Compare $${a}$ with $90$ and $180$.`),
+          T(
+            "To'g'ri burchak necha gradus?",
+            'Сколько градусов в прямом угле?',
+            'How many degrees is a right angle?',
+          ),
+          T(
+            `$${a}$ ni $90$ va $180$ bilan solishtiring.`,
+            `Сравните $${a}$ с $90$ и $180$.`,
+            `Compare $${a}$ with $90$ and $180$.`,
+          ),
           T(
             `$${a}${a < 90 ? '<90' : a === 90 ? '=90' : a < 180 ? '>90' : '=180'}$`,
             `$${a}${a < 90 ? '<90' : a === 90 ? '=90' : a < 180 ? '>90' : '=180'}$`,
@@ -2560,12 +4422,24 @@ const angles: SkillDef = {
         ),
         c,
         [
-          T("Uchburchak burchaklari yig'indisi $180^\\circ$.", 'Сумма углов треугольника $180^\\circ$.', 'The angles of a triangle add up to $180^\\circ$.'),
+          T(
+            "Uchburchak burchaklari yig'indisi $180^\\circ$.",
+            'Сумма углов треугольника $180^\\circ$.',
+            'The angles of a triangle add up to $180^\\circ$.',
+          ),
           S(`$180^\\circ-${a}^\\circ-${b}^\\circ=${c}^\\circ$`),
         ],
         [
-          T("Uchburchakning uchala burchagi birgalikda necha gradus?", 'Сколько градусов в сумме трёх углов треугольника?', 'How many degrees do all three angles make together?'),
-          T("$180$ dan ma'lum burchaklarni ayiring.", 'Из $180$ вычтите известные углы.', 'Subtract the known angles from $180$.'),
+          T(
+            'Uchburchakning uchala burchagi birgalikda necha gradus?',
+            'Сколько градусов в сумме трёх углов треугольника?',
+            'How many degrees do all three angles make together?',
+          ),
+          T(
+            "$180$ dan ma'lum burchaklarni ayiring.",
+            'Из $180$ вычтите известные углы.',
+            'Subtract the known angles from $180$.',
+          ),
           S(`$180-${a + b}$`),
         ],
         `180-${a}-${b}`,

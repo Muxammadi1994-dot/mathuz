@@ -22,7 +22,11 @@ const TEACHER: GuideSection[] = [
     id: 't-groups',
     icon: 'users',
     href: '/teacher',
-    title: s("Guruhlar va o'quvchilarni qo'shish", 'Группы и добавление учеников', 'Groups and adding students'),
+    title: s(
+      "Guruhlar va o'quvchilarni qo'shish",
+      'Группы и добавление учеников',
+      'Groups and adding students',
+    ),
     what: s(
       "Guruh — sizning sinfingiz yoki o'quv guruhingiz. Har guruhning yo'nalishi (masalan, Milliy sertifikat yoki 7-sinf) va taklif kodi bor. O'quvchilar kod yoki havola orqali o'zlari qo'shiladi.",
       'Группа — ваш класс или учебная группа. У каждой группы есть направление (например, Национальный сертификат или 7 класс) и код приглашения. Ученики присоединяются сами по коду или ссылке.',
@@ -58,7 +62,11 @@ const TEACHER: GuideSection[] = [
     id: 't-homework',
     icon: 'clipboard',
     href: '/teacher',
-    title: s('Uy vazifasi berish va tekshirish', 'Домашние задания: выдача и проверка', 'Giving and checking homework'),
+    title: s(
+      'Uy vazifasi berish va tekshirish',
+      'Домашние задания: выдача и проверка',
+      'Giving and checking homework',
+    ),
     what: s(
       "Uy vazifasi bir necha bosishda beriladi va avtomatik tekshiriladi: har savolning yechimi va maslahatlari bor, javoblar SymPy bilan tekshiriladi. Siz faqat natijalarni ko'rasiz.",
       'Домашнее задание выдаётся в несколько кликов и проверяется автоматически: у каждого вопроса есть решение и подсказки, ответы проверяются SymPy. Вы видите только результаты.',
@@ -66,9 +74,9 @@ const TEACHER: GuideSection[] = [
     ),
     steps: list(
       [
-        "Guruhni oching → «Yangi uy vazifasi».",
+        'Guruhni oching → «Yangi uy vazifasi».',
         "Ko'nikmani (mavzuni), savollar sonini, qiyinlikni va muddatni tanlang.",
-        "Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).",
+        'Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).',
         "«Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.",
       ],
       [
@@ -100,7 +108,7 @@ const TEACHER: GuideSection[] = [
         "«Jadval» → «Yangi dars»: sana va vaqt, davomiyligi, turi, o'rinlar soni.",
         "Guruhni tanlasangiz — guruh darsi; «ochiq dars» qoldirsangiz — o'quvchilar band qiladi.",
         "Dastur va mavzuni ko'rsating — o'quvchi nimaga tayyorlanib kelishini biladi.",
-        "Dars vaqtida «Jonli darsni boshlash»; darsdan keyin davomatni belgilab «Davomatni saqlash».",
+        'Dars vaqtida «Jonli darsni boshlash»; darsdan keyin davomatni belgilab «Davomatni saqlash».',
       ],
       [
         '«Расписание» → «Новый урок»: дата и время, длительность, тип, число мест.',
@@ -125,7 +133,11 @@ const TEACHER: GuideSection[] = [
     id: 't-live',
     icon: 'presentation',
     href: '/live/new',
-    title: s('Jonli dars va umumiy doska', 'Живой урок и общая доска', 'Live lesson and shared board'),
+    title: s(
+      'Jonli dars va umumiy doska',
+      'Живой урок и общая доска',
+      'Live lesson and shared board',
+    ),
     what: s(
       "Jonli dars — hamma bir vaqtda ko'radigan umumiy doska (video/ovoz sozlangan bo'lsa — video ham). Siz yozasiz, o'quvchilar ko'radi; xohlasangiz ularga ham yozishga ruxsat berasiz.",
       'Живой урок — общая доска, которую все видят одновременно (и видео, если оно настроено). Вы пишете, ученики видят; при желании разрешите писать и им.',
@@ -133,10 +145,10 @@ const TEACHER: GuideSection[] = [
     ),
     steps: list(
       [
-        "Jadvaldagi darsdan «Jonli darsni boshlash» yoki «Jonli dars» → mavzu → boshlash.",
+        'Jadvaldagi darsdan «Jonli darsni boshlash» yoki «Jonli dars» → mavzu → boshlash.',
         "«O'quvchilar chizishi mumkin» — doskani o'quvchiga berish; qayta bosilsa faqat siz yozasiz.",
         "«AI yordamchi» → «Tezkor misol yaratish» → «Doskaga qo'yish»: mavzu bo'yicha tayyor misol doskaga tushadi.",
-        "«Yozib olish» — darsni saqlash; oxirida «Darsni yakunlash».",
+        '«Yozib olish» — darsni saqlash; oxirida «Darsni yakunlash».',
       ],
       [
         'Из урока в расписании — «Начать живой урок» или «Живой урок» → тема → начать.',
@@ -156,9 +168,13 @@ const TEACHER: GuideSection[] = [
     id: 't-board',
     icon: 'pen',
     href: '/board',
-    title: s('Elektron doska va AI darslar', 'Электронная доска и AI-уроки', 'Digital board and AI lessons'),
+    title: s(
+      'Elektron doska va AI darslar',
+      'Электронная доска и AI-уроки',
+      'Digital board and AI lessons',
+    ),
     what: s(
-      "Shaxsiy doskalarda dars tayyorlaysiz (sahifalar, formulalar, chizmalar, PDF/PNG eksport). Tizimdagi AI ustoz darslarini ham sinfda ekranga chiqarib ishlatishingiz mumkin.",
+      'Shaxsiy doskalarda dars tayyorlaysiz (sahifalar, formulalar, chizmalar, PDF/PNG eksport). Tizimdagi AI ustoz darslarini ham sinfda ekranga chiqarib ishlatishingiz mumkin.',
       'На личных досках вы готовите уроки (страницы, формулы, чертежи, экспорт PDF/PNG). Уроки AI-учителя из системы можно показывать классу на экране.',
       'Prepare lessons on your own boards (pages, formulas, drawings, PDF/PNG export). You can also show the system’s AI-teacher lessons to your class on screen.',
     ),
@@ -196,7 +212,7 @@ const CENTER: GuideSection[] = [
     steps: list(
       [
         "Ro'yxatdan o'tishda «O'quv markazi» rolini tanlang.",
-        "«Guruhlar» sahifasida «Markaz nomi» → «Markaz yaratish».",
+        '«Guruhlar» sahifasida «Markaz nomi» → «Markaz yaratish».',
         "Guruh yaratishda markazni tanlang — guruh markazga tegishli bo'ladi.",
         "Jadvalda markaz darslarini rejalashtiring; tariflar va to'lovlar bo'yicha administrator bilan bog'laning.",
       ],
@@ -232,7 +248,7 @@ const PARENT: GuideSection[] = [
       [
         "«Farzandlarim» → «Farzand qo'shish».",
         "Ism, login, parol, tug'ilgan yil, sinf va yo'nalishni kiriting → «Qo'shish».",
-        "Login va parolni farzandingizga bering; u «Kirish» sahifasida login bilan kiradi.",
+        'Login va parolni farzandingizga bering; u «Kirish» sahifasida login bilan kiradi.',
       ],
       [
         '«Мои дети» → «Добавить ребёнка».',
@@ -263,7 +279,7 @@ const PARENT: GuideSection[] = [
     ),
     steps: list(
       [
-        "«Farzandlarim» → farzand kartasidagi «Haftalik hisobot».",
+        '«Farzandlarim» → farzand kartasidagi «Haftalik hisobot».',
         "«E'tibor berish kerak» bo'limi — uyda birga takrorlash uchun mavzular.",
         "Hisobot tilini o'zgartirish mumkin (o'zbek, rus, ingliz).",
       ],
@@ -296,8 +312,8 @@ const PARENT: GuideSection[] = [
     ),
     steps: list(
       [
-        "«Tariflar» sahifasida tariflarni va har birida dars darajasini solishtiring.",
-        "Tarifni tanlang; individual yoki guruh darslari jadvaldan band qilinadi.",
+        '«Tariflar» sahifasida tariflarni va har birida dars darajasini solishtiring.',
+        'Tarifni tanlang; individual yoki guruh darslari jadvaldan band qilinadi.',
         "Obuna holati va qolgan darslar shu sahifada ko'rinadi.",
       ],
       [
@@ -357,7 +373,7 @@ const ADMIN: GuideSection[] = [
     href: '/admin',
     title: s('Kontentni tasdiqlash', 'Проверка контента', 'Content review'),
     what: s(
-      "AI yozgan yoki kitobdan olingan savollar avval navbatga tushadi. «Avto-tekshirilgan» — javobini SymPy qayta hisoblagan savollar.",
+      'AI yozgan yoki kitobdan olingan savollar avval navbatga tushadi. «Avto-tekshirilgan» — javobini SymPy qayta hisoblagan savollar.',
       'Вопросы, написанные AI или взятые из книг, сначала попадают в очередь. «Автопроверено» — вопросы, ответ которых пересчитал SymPy.',
       'Questions written by AI or taken from books go to a queue first. “Auto-verified” means SymPy recomputed the answer.',
     ),
@@ -419,7 +435,7 @@ const ADMIN: GuideSection[] = [
     ),
     steps: list(
       [
-        "«Kitoblar» → «Darslik yuklash»: PDF, nom, sinf, til.",
+        '«Kitoblar» → «Darslik yuklash»: PDF, nom, sinf, til.',
         "Tahlildan so'ng «Dars rejasi»ni tekshiring; kerak bo'lsa «Qayta tahlil» yoki «Bazaga qayta bog'lash».",
         "«Shu reja bo'yicha kurs yaratish» → «Kurslar»da rejani tahrirlang (har qatorda bitta dars).",
         "«Darslarni oldindan yozish» — kurs darslari oldindan tayyorlanadi; so'ng «Nashr qilish».",
@@ -478,7 +494,7 @@ const ADMIN: GuideSection[] = [
     ),
     steps: list(
       [
-        "«Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».",
+        '«Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».',
         "«Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.",
         "«O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.",
       ],
@@ -510,7 +526,7 @@ export const ROLE_GUIDES: Record<GuideRole, RoleGuide> = {
       items: list(
         [
           "Dushanba: guruh natijalari va «eng qiyin ko'nikmalar»ga qarang.",
-          'Har darsdan keyin: davomat va shu mavzu bo\'yicha uy vazifasi (5–10 savol).',
+          "Har darsdan keyin: davomat va shu mavzu bo'yicha uy vazifasi (5–10 savol).",
           "Hafta oxiri: uy vazifasi natijalari — kimga qo'shimcha dars kerak?",
         ],
         [
@@ -528,7 +544,11 @@ export const ROLE_GUIDES: Record<GuideRole, RoleGuide> = {
     sections: TEACHER,
   },
   center: {
-    title: s("O'quv markazi uchun qo'llanma", 'Справка для учебного центра', 'Learning centre guide'),
+    title: s(
+      "O'quv markazi uchun qo'llanma",
+      'Справка для учебного центра',
+      'Learning centre guide',
+    ),
     lead: s(
       "Markaz hisobi o'qituvchi imkoniyatlari ustiga markaz (tashkilot) yaratish va guruhlarni bir joyda boshqarishni qo'shadi.",
       'Аккаунт центра добавляет к возможностям учителя создание центра (организации) и управление группами в одном месте.',
@@ -537,9 +557,21 @@ export const ROLE_GUIDES: Record<GuideRole, RoleGuide> = {
     week: {
       title: s('Boshlash', 'С чего начать', 'Getting started'),
       items: list(
-        ['Markaz yarating.', "Guruhlarni markazga bog'lab yarating.", "Jadvalni to'ldiring va o'quvchilarga kodlarni yuboring."],
-        ['Создайте центр.', 'Создайте группы, привязав их к центру.', 'Заполните расписание и отправьте ученикам коды.'],
-        ['Create the centre.', 'Create groups linked to the centre.', 'Fill in the schedule and send students the codes.'],
+        [
+          'Markaz yarating.',
+          "Guruhlarni markazga bog'lab yarating.",
+          "Jadvalni to'ldiring va o'quvchilarga kodlarni yuboring.",
+        ],
+        [
+          'Создайте центр.',
+          'Создайте группы, привязав их к центру.',
+          'Заполните расписание и отправьте ученикам коды.',
+        ],
+        [
+          'Create the centre.',
+          'Create groups linked to the centre.',
+          'Fill in the schedule and send students the codes.',
+        ],
       ),
     },
     sections: CENTER,
@@ -554,9 +586,21 @@ export const ROLE_GUIDES: Record<GuideRole, RoleGuide> = {
     week: {
       title: s('Har hafta 5 daqiqa', '5 минут в неделю', '5 minutes a week'),
       items: list(
-        ['Haftalik hisobotni oching.', "Faol kunlar sonini farzand bilan muhokama qiling — maqsad haftada 5 kun.", "«E'tibor berish kerak» mavzularini birga takrorlang."],
-        ['Откройте еженедельный отчёт.', 'Обсудите с ребёнком число активных дней — цель 5 дней в неделю.', 'Повторите вместе темы из «Обратить внимание».'],
-        ['Open the weekly report.', 'Talk about the number of active days — the goal is 5 days a week.', 'Review the “Needs attention” topics together.'],
+        [
+          'Haftalik hisobotni oching.',
+          'Faol kunlar sonini farzand bilan muhokama qiling — maqsad haftada 5 kun.',
+          "«E'tibor berish kerak» mavzularini birga takrorlang.",
+        ],
+        [
+          'Откройте еженедельный отчёт.',
+          'Обсудите с ребёнком число активных дней — цель 5 дней в неделю.',
+          'Повторите вместе темы из «Обратить внимание».',
+        ],
+        [
+          'Open the weekly report.',
+          'Talk about the number of active days — the goal is 5 days a week.',
+          'Review the “Needs attention” topics together.',
+        ],
       ),
     },
     sections: PARENT,
@@ -571,9 +615,21 @@ export const ROLE_GUIDES: Record<GuideRole, RoleGuide> = {
     week: {
       title: s('Muntazam ishlar', 'Регулярные дела', 'Routine'),
       items: list(
-        ["Har kuni: «Fon vazifalari»da xato bormi; kontent navbatini tasdiqlang.", "Har hafta: yangi yozilgan darslarni ko'rib chiqing, eng yaxshilarini «namuna» qiling.", "Oy boshida: AI xarajatlari va byudjetni tekshiring."],
-        ['Каждый день: нет ли ошибок в «Фоновых задачах»; проверьте очередь контента.', 'Каждую неделю: просмотрите новые уроки, лучшие сделайте «образцом».', 'В начале месяца: проверьте расходы на AI и бюджет.'],
-        ['Daily: check “Background jobs” for failures; review the content queue.', 'Weekly: look through newly written lessons and mark the best as “showcase”.', 'Start of the month: check AI costs and the budget.'],
+        [
+          'Har kuni: «Fon vazifalari»da xato bormi; kontent navbatini tasdiqlang.',
+          "Har hafta: yangi yozilgan darslarni ko'rib chiqing, eng yaxshilarini «namuna» qiling.",
+          'Oy boshida: AI xarajatlari va byudjetni tekshiring.',
+        ],
+        [
+          'Каждый день: нет ли ошибок в «Фоновых задачах»; проверьте очередь контента.',
+          'Каждую неделю: просмотрите новые уроки, лучшие сделайте «образцом».',
+          'В начале месяца: проверьте расходы на AI и бюджет.',
+        ],
+        [
+          'Daily: check “Background jobs” for failures; review the content queue.',
+          'Weekly: look through newly written lessons and mark the best as “showcase”.',
+          'Start of the month: check AI costs and the budget.',
+        ],
       ),
     },
     sections: ADMIN,

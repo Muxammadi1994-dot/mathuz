@@ -54,7 +54,11 @@ const quadIneq: SkillDef = {
       const k = kinds[sign];
       const all = ['in', 'inC', 'out', 'outC'] as const;
       return mc(
-        T(`Tengsizlikni yeching: $${e}$`, `Решите неравенство: $${e}$`, `Solve the inequality $${e}$.`),
+        T(
+          `Tengsizlikni yeching: $${e}$`,
+          `Решите неравенство: $${e}$`,
+          `Solve the inequality $${e}$.`,
+        ),
         iv(k, p, q),
         [...all.filter((t) => t !== k).map((t) => iv(t, p, q)), iv(k, -q, -p), iv(k, p - 1, q + 1)],
         [
@@ -76,9 +80,17 @@ const quadIneq: SkillDef = {
               ),
         ],
         [
-          T('Avval mos tenglamaning ildizlarini toping.', 'Сначала найдите корни соответствующего уравнения.', 'First find the roots of the related equation.'),
+          T(
+            'Avval mos tenglamaning ildizlarini toping.',
+            'Сначала найдите корни соответствующего уравнения.',
+            'First find the roots of the related equation.',
+          ),
           T(`Ildizlar: $${p}$ va $${q}$.`, `Корни: $${p}$ и $${q}$.`, `Roots: $${p}$ and $${q}$.`),
-          T("Parabola qayerda $x$ o'qidan pastda, qayerda yuqorida?", 'Где парабола ниже оси $x$, а где выше?', 'Where is the parabola below the $x$-axis and where above?'),
+          T(
+            "Parabola qayerda $x$ o'qidan pastda, qayerda yuqorida?",
+            'Где парабола ниже оси $x$, а где выше?',
+            'Where is the parabola below the $x$-axis and where above?',
+          ),
         ],
         `Min(*solve(x**2 - (${p + q})*x + (${p * q}), x))`,
         String(p),
@@ -91,7 +103,9 @@ const quadIneq: SkillDef = {
       const ask = r.int(0, 2);
       const strict = ask === 1;
       const pos = poly([1, 'x^2'], [-(p + q), 'x'], [p * q, '']);
-      const shown = neg ? `${poly([-1, 'x^2'], [p + q, 'x'], [-p * q, ''])} ${strict ? '>' : '\\ge'} 0` : `${pos} ${strict ? '<' : '\\le'} 0`;
+      const shown = neg
+        ? `${poly([-1, 'x^2'], [p + q, 'x'], [-p * q, ''])} ${strict ? '>' : '\\ge'} 0`
+        : `${pos} ${strict ? '<' : '\\le'} 0`;
       const E = `x**2 - (${p + q})*x + (${p * q})`;
       const cnt = strict ? q - p - 1 : q - p + 1;
       const sum = ((p + q) * (q - p + 1)) / 2;
@@ -107,25 +121,55 @@ const quadIneq: SkillDef = {
         v,
         [
           neg
-            ? T(`$-1$ ga ko'paytiramiz va belgini almashtiramiz: $${pos} ${strict ? '<' : '\\le'} 0$.`, `Умножаем на $-1$ и меняем знак: $${pos} ${strict ? '<' : '\\le'} 0$.`, `Multiply by $-1$ and flip the sign: $${pos} ${strict ? '<' : '\\le'} 0$.`)
-            : T(`Ildizlar: $x_1 = ${p}$, $x_2 = ${q}$.`, `Корни: $x_1 = ${p}$, $x_2 = ${q}$.`, `Roots: $x_1 = ${p}$, $x_2 = ${q}$.`),
+            ? T(
+                `$-1$ ga ko'paytiramiz va belgini almashtiramiz: $${pos} ${strict ? '<' : '\\le'} 0$.`,
+                `Умножаем на $-1$ и меняем знак: $${pos} ${strict ? '<' : '\\le'} 0$.`,
+                `Multiply by $-1$ and flip the sign: $${pos} ${strict ? '<' : '\\le'} 0$.`,
+              )
+            : T(
+                `Ildizlar: $x_1 = ${p}$, $x_2 = ${q}$.`,
+                `Корни: $x_1 = ${p}$, $x_2 = ${q}$.`,
+                `Roots: $x_1 = ${p}$, $x_2 = ${q}$.`,
+              ),
           T(
             `Yechim: $${strict ? `(${p}; ${q})` : `[${p}; ${q}]`}$, butun yechimlar $${lo}$ dan $${hi}$ gacha.`,
             `Решение: $${strict ? `(${p}; ${q})` : `[${p}; ${q}]`}$, целые решения от $${lo}$ до $${hi}$.`,
             `Solution: $${strict ? `(${p}, ${q})` : `[${p}, ${q}]`}$; integer solutions run from $${lo}$ to $${hi}$.`,
           ),
           ask === 2
-            ? S(`$${lo} + ${par(lo + 1)} + \\dots + ${par(hi)} = \\frac{(${lo} + ${par(hi)})\\cdot ${hi - lo + 1}}{2} = ${fmt(sum)}$`)
+            ? S(
+                `$${lo} + ${par(lo + 1)} + \\dots + ${par(hi)} = \\frac{(${lo} + ${par(hi)})\\cdot ${hi - lo + 1}}{2} = ${fmt(sum)}$`,
+              )
             : S(`$${hi} - ${par(lo)} + 1 = ${cnt}$`),
         ],
         [
           neg
-            ? T("Bosh koeffitsiyent manfiy — avval $-1$ ga ko'paytiring.", 'Старший коэффициент отрицателен — сначала умножьте на $-1$.', 'The leading coefficient is negative — multiply by $-1$ first.')
-            : T('Mos tenglamaning ildizlarini toping.', 'Найдите корни соответствующего уравнения.', 'Find the roots of the related equation.'),
-          T(`Ildizlar $${p}$ va $${q}$; yechim ular orasida.`, `Корни $${p}$ и $${q}$; решение между ними.`, `The roots are $${p}$ and $${q}$; the solution lies between them.`),
+            ? T(
+                "Bosh koeffitsiyent manfiy — avval $-1$ ga ko'paytiring.",
+                'Старший коэффициент отрицателен — сначала умножьте на $-1$.',
+                'The leading coefficient is negative — multiply by $-1$ first.',
+              )
+            : T(
+                'Mos tenglamaning ildizlarini toping.',
+                'Найдите корни соответствующего уравнения.',
+                'Find the roots of the related equation.',
+              ),
+          T(
+            `Ildizlar $${p}$ va $${q}$; yechim ular orasida.`,
+            `Корни $${p}$ и $${q}$; решение между ними.`,
+            `The roots are $${p}$ and $${q}$; the solution lies between them.`,
+          ),
           strict
-            ? T("Tengsizlik qat'iy — chegaralar kirmaydi.", 'Неравенство строгое — концы не входят.', 'Strict inequality — endpoints are excluded.')
-            : T("Tengsizlik noqat'iy — chegaralar ham kiradi.", 'Неравенство нестрогое — концы входят.', 'Non-strict inequality — endpoints are included.'),
+            ? T(
+                "Tengsizlik qat'iy — chegaralar kirmaydi.",
+                'Неравенство строгое — концы не входят.',
+                'Strict inequality — endpoints are excluded.',
+              )
+            : T(
+                "Tengsizlik noqat'iy — chegaralar ham kiradi.",
+                'Неравенство нестрогое — концы входят.',
+                'Non-strict inequality — endpoints are included.',
+              ),
         ],
         ask === 2
           ? `(lambda t: (Min(*t) + Max(*t))*(Max(*t) - Min(*t) + 1)/2)(solve(${E}, x))`
@@ -157,8 +201,16 @@ const quadIneq: SkillDef = {
         cnt,
         [
           noRoots
-            ? T(`Ildiz yo'q $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`, `Корней нет $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`, `No roots $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`)
-            : T(`$a = ${a} > 0$ bo'lgani uchun shart $D < 0$: $D = m^2 - ${N}$.`, `Так как $a = ${a} > 0$, условие $D < 0$: $D = m^2 - ${N}$.`, `Since $a = ${a} > 0$, the condition is $D < 0$: $D = m^2 - ${N}$.`),
+            ? T(
+                `Ildiz yo'q $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`,
+                `Корней нет $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`,
+                `No roots $\\iff D < 0$: $D = m^2 - 4\\cdot ${a}\\cdot ${c} = m^2 - ${N}$.`,
+              )
+            : T(
+                `$a = ${a} > 0$ bo'lgani uchun shart $D < 0$: $D = m^2 - ${N}$.`,
+                `Так как $a = ${a} > 0$, условие $D < 0$: $D = m^2 - ${N}$.`,
+                `Since $a = ${a} > 0$, the condition is $D < 0$: $D = m^2 - ${N}$.`,
+              ),
           S(`$m^2 < ${N} \\iff -${bound} < m < ${bound}$`),
           T(
             `Butun $m$: $${-Math.ceil(B) + 1}$ dan $${Math.ceil(B) - 1}$ gacha, jami $${cnt}$ ta.`,
@@ -168,10 +220,22 @@ const quadIneq: SkillDef = {
         ],
         [
           noRoots
-            ? T("Kvadrat tenglama qachon ildizga ega bo'lmaydi?", 'Когда квадратное уравнение не имеет корней?', 'When does a quadratic have no real roots?')
-            : T("Parabola qachon butunlay $x$ o'qidan yuqorida bo'ladi?", 'Когда парабола целиком выше оси $x$?', 'When is a parabola entirely above the $x$-axis?'),
+            ? T(
+                "Kvadrat tenglama qachon ildizga ega bo'lmaydi?",
+                'Когда квадратное уравнение не имеет корней?',
+                'When does a quadratic have no real roots?',
+              )
+            : T(
+                "Parabola qachon butunlay $x$ o'qidan yuqorida bo'ladi?",
+                'Когда парабола целиком выше оси $x$?',
+                'When is a parabola entirely above the $x$-axis?',
+              ),
           S(`$D = m^2 - 4\\cdot ${a}\\cdot ${c} < 0$`),
-          T(`$m^2 < ${N}$ ni qanoatlantiruvchi butun sonlarni sanang.`, `Посчитайте целые $m$ с $m^2 < ${N}$.`, `Count integers with $m^2 < ${N}$.`),
+          T(
+            `$m^2 < ${N}$ ni qanoatlantiruvchi butun sonlarni sanang.`,
+            `Посчитайте целые $m$ с $m^2 < ${N}$.`,
+            `Count integers with $m^2 < ${N}$.`,
+          ),
         ],
         `(lambda t: ceiling(Max(*t)) - floor(Min(*t)) - 1)(solve(m**2 - 4*${a}*${c}, m))`,
       );
@@ -189,7 +253,11 @@ function pair(r: { nz: (a: number, b: number) => number }): [number, number] {
 
 const nonlinearSystems: SkillDef = {
   id: 'g9-nonlinear-systems',
-  title: T('Nochiziqli tenglamalar sistemalari', 'Системы нелинейных уравнений', 'Non-linear systems'),
+  title: T(
+    'Nochiziqli tenglamalar sistemalari',
+    'Системы нелинейных уравнений',
+    'Non-linear systems',
+  ),
   theory: T(
     "Nochiziqli sistemada kamida bitta tenglama ikkinchi yoki undan yuqori darajali bo'ladi. Asosiy usullar: 1) o'rniga qo'yish: chiziqli tenglamadan $y$ ni ifodalab, ikkinchisiga qo'yish; 2) Viet teoremasi: $x+y=s$, $xy=p$ bo'lsa, $x$ va $y$ — $t^2-st+p=0$ ning ildizlari; 3) qo'shish/ayirish va ko'paytuvchilarga ajratish: $x^2-y^2=(x-y)(x+y)$; 4) yangi o'zgaruvchi kiritish. Foydali ayniyat: $x^2+y^2=(x+y)^2-2xy$. Misol: $\\begin{cases}x+y=7\\\\ x^2+y^2=25\\end{cases}$ dan $xy=\\frac{49-25}{2}=12$, demak $(x,y)=(3,4)$ yoki $(4,3)$. Grafik ma'no: yechimlar — chiziqlar (aylana, parabola, to'g'ri chiziq) kesishish nuqtalari, shuning uchun bir nechta yechim bo'lishi mumkin. Tipik xatolar: simmetrik sistemaning ikkinchi yechimini ($x$ va $y$ almashgan) unutish; ikkala tomonni noma'lumli ifodaga bo'lib, yechim yo'qotish. Bu sistemalar matnli masalalarda (to'g'ri to'rtburchak yuzi va perimetri), geometriya va Milliy sertifikat testlarida uchraydi.",
     'В нелинейной системе хотя бы одно уравнение второй или более высокой степени. Основные методы: 1) подстановка: выразить $y$ из линейного уравнения и подставить во второе; 2) теорема Виета: если $x+y=s$, $xy=p$, то $x$ и $y$ — корни $t^2-st+p=0$; 3) сложение/вычитание и разложение на множители: $x^2-y^2=(x-y)(x+y)$; 4) замена переменных. Полезное тождество: $x^2+y^2=(x+y)^2-2xy$. Пример: из $\\begin{cases}x+y=7\\\\ x^2+y^2=25\\end{cases}$ получаем $xy=\\frac{49-25}{2}=12$, значит $(x,y)=(3,4)$ или $(4,3)$. Графический смысл: решения — точки пересечения линий (окружности, параболы, прямой), поэтому решений может быть несколько. Типичные ошибки: забыть второе решение симметричной системы ($x$ и $y$ меняются местами); делить на выражение с неизвестной и терять решения. Такие системы встречаются в текстовых задачах (площадь и периметр прямоугольника), геометрии и на экзамене.',
@@ -210,14 +278,34 @@ const nonlinearSystems: SkillDef = {
         ),
         big,
         [
-          T(`Viet teoremasiga ko'ra $x$ va $y$ — $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$ ning ildizlari.`, `По теореме Виета $x$ и $y$ — корни $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`, `By Vieta, $x$ and $y$ are the roots of $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`),
-          T(`$t_1 = ${u}$, $t_2 = ${v}$: $(x; y) = (${u}; ${v})$ yoki $(${v}; ${u})$.`, `$t_1 = ${u}$, $t_2 = ${v}$: $(x; y) = (${u}; ${v})$ или $(${v}; ${u})$.`, `$t_1 = ${u}$, $t_2 = ${v}$: $(x, y) = (${u}, ${v})$ or $(${v}, ${u})$.`),
-          T(`$x$ ning eng katta qiymati $${big}$.`, `Наибольшее значение $x$ равно $${big}$.`, `The largest value of $x$ is $${big}$.`),
+          T(
+            `Viet teoremasiga ko'ra $x$ va $y$ — $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$ ning ildizlari.`,
+            `По теореме Виета $x$ и $y$ — корни $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`,
+            `By Vieta, $x$ and $y$ are the roots of $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`,
+          ),
+          T(
+            `$t_1 = ${u}$, $t_2 = ${v}$: $(x; y) = (${u}; ${v})$ yoki $(${v}; ${u})$.`,
+            `$t_1 = ${u}$, $t_2 = ${v}$: $(x; y) = (${u}; ${v})$ или $(${v}; ${u})$.`,
+            `$t_1 = ${u}$, $t_2 = ${v}$: $(x, y) = (${u}, ${v})$ or $(${v}, ${u})$.`,
+          ),
+          T(
+            `$x$ ning eng katta qiymati $${big}$.`,
+            `Наибольшее значение $x$ равно $${big}$.`,
+            `The largest value of $x$ is $${big}$.`,
+          ),
         ],
         [
-          T("Yig'indi va ko'paytma berilgan — Viet teoremasini eslang.", 'Даны сумма и произведение — вспомните теорему Виета.', "Sum and product are given — think of Vieta's formulas."),
+          T(
+            "Yig'indi va ko'paytma berilgan — Viet teoremasini eslang.",
+            'Даны сумма и произведение — вспомните теорему Виета.',
+            "Sum and product are given — think of Vieta's formulas.",
+          ),
           S(`$t^2 - (${s})t + (${p}) = 0$`),
-          T("Ikkala yechimni ham yozing: $x$ va $y$ o'rin almashishi mumkin.", 'Запишите оба решения: $x$ и $y$ можно поменять местами.', 'Write both solutions: $x$ and $y$ can swap.'),
+          T(
+            "Ikkala yechimni ham yozing: $x$ va $y$ o'rin almashishi mumkin.",
+            'Запишите оба решения: $x$ и $y$ можно поменять местами.',
+            'Write both solutions: $x$ and $y$ can swap.',
+          ),
         ],
         `Max(*[t[0] for t in solve([x + y - (${s}), x*y - (${p})], [x, y])])`,
       );
@@ -240,8 +328,16 @@ const nonlinearSystems: SkillDef = {
           S(`$${par(s)}^2 = ${A} + 2xy \\Rightarrow 2xy = ${s * s - A} \\Rightarrow xy = ${p}$`),
         ],
         [
-          T("Sistemani to'liq yechish shart emas.", 'Решать систему полностью не обязательно.', "You don't need to solve the system completely."),
-          T("Ikkinchi tenglamani kvadratga ko'taring.", 'Возведите второе уравнение в квадрат.', 'Square the second equation.'),
+          T(
+            "Sistemani to'liq yechish shart emas.",
+            'Решать систему полностью не обязательно.',
+            "You don't need to solve the system completely.",
+          ),
+          T(
+            "Ikkinchi tenglamani kvadratga ko'taring.",
+            'Возведите второе уравнение в квадрат.',
+            'Square the second equation.',
+          ),
           S('$x^2 + y^2 = (x+y)^2 - 2xy$'),
         ],
         `(lambda t: t[0][0]*t[0][1])(solve([x**2 + y**2 - ${A}, x + y - (${s})], [x, y]))`,
@@ -255,17 +351,39 @@ const nonlinearSystems: SkillDef = {
         const s = u + v;
         const sys = `\\begin{cases} x^2 - y^2 = ${A} \\\\ x - y = ${d} \\end{cases}`;
         return num(
-          T(`Sistemani yeching va $xy$ ni toping: $${sys}$`, `Решите систему и найдите $xy$: $${sys}$`, `Solve the system and find $xy$: $${sys}$`),
+          T(
+            `Sistemani yeching va $xy$ ni toping: $${sys}$`,
+            `Решите систему и найдите $xy$: $${sys}$`,
+            `Solve the system and find $xy$: $${sys}$`,
+          ),
           u * v,
           [
-            T(`$x^2 - y^2 = (x - y)(x + y)$, shuning uchun $${d}(x + y) = ${A}$, $x + y = ${s}$.`, `$x^2 - y^2 = (x - y)(x + y)$, поэтому $${d}(x + y) = ${A}$, $x + y = ${s}$.`, `$x^2 - y^2 = (x - y)(x + y)$, so $${d}(x + y) = ${A}$ and $x + y = ${s}$.`),
-            S(`$\\begin{cases} x + y = ${s} \\\\ x - y = ${d} \\end{cases} \\Rightarrow x = ${u},\\ y = ${v}$`),
+            T(
+              `$x^2 - y^2 = (x - y)(x + y)$, shuning uchun $${d}(x + y) = ${A}$, $x + y = ${s}$.`,
+              `$x^2 - y^2 = (x - y)(x + y)$, поэтому $${d}(x + y) = ${A}$, $x + y = ${s}$.`,
+              `$x^2 - y^2 = (x - y)(x + y)$, so $${d}(x + y) = ${A}$ and $x + y = ${s}$.`,
+            ),
+            S(
+              `$\\begin{cases} x + y = ${s} \\\\ x - y = ${d} \\end{cases} \\Rightarrow x = ${u},\\ y = ${v}$`,
+            ),
             S(`$xy = ${u}\\cdot ${par(v)} = ${u * v}$`),
           ],
           [
-            T("Birinchi tenglamani ko'paytuvchilarga ajrating.", 'Разложите первое уравнение на множители.', 'Factor the first equation.'),
-            T(`$x - y = ${d}$ ni qo'ying va $x + y$ ni toping.`, `Подставьте $x - y = ${d}$ и найдите $x + y$.`, `Substitute $x - y = ${d}$ to get $x + y$.`),
-            T('Hosil bo\'lgan chiziqli sistemani yeching.', 'Решите полученную линейную систему.', 'Solve the resulting linear system.'),
+            T(
+              "Birinchi tenglamani ko'paytuvchilarga ajrating.",
+              'Разложите первое уравнение на множители.',
+              'Factor the first equation.',
+            ),
+            T(
+              `$x - y = ${d}$ ni qo'ying va $x + y$ ni toping.`,
+              `Подставьте $x - y = ${d}$ и найдите $x + y$.`,
+              `Substitute $x - y = ${d}$ to get $x + y$.`,
+            ),
+            T(
+              "Hosil bo'lgan chiziqli sistemani yeching.",
+              'Решите полученную линейную систему.',
+              'Solve the resulting linear system.',
+            ),
           ],
           `(lambda t: t[0][0]*t[0][1])(solve([x**2 - y**2 - (${A}), x - y - (${d})], [x, y]))`,
         );
@@ -284,12 +402,24 @@ const nonlinearSystems: SkillDef = {
         [
           S(`$(x + y)^2 = x^2 + y^2 + 2xy = ${A} + 2\\cdot ${par(p)} = ${A + 2 * p}$`),
           S(`$x + y = \\pm ${m}$`),
-          T(`Eng katta qiymat $${m}$ (masalan, $(x; y) = (${u + v >= 0 ? u : -u}; ${u + v >= 0 ? v : -v})$).`, `Наибольшее значение $${m}$ (например, $(x; y) = (${u + v >= 0 ? u : -u}; ${u + v >= 0 ? v : -v})$).`, `The largest value is $${m}$ (e.g. $(x, y) = (${u + v >= 0 ? u : -u}, ${u + v >= 0 ? v : -v})$).`),
+          T(
+            `Eng katta qiymat $${m}$ (masalan, $(x; y) = (${u + v >= 0 ? u : -u}; ${u + v >= 0 ? v : -v})$).`,
+            `Наибольшее значение $${m}$ (например, $(x; y) = (${u + v >= 0 ? u : -u}; ${u + v >= 0 ? v : -v})$).`,
+            `The largest value is $${m}$ (e.g. $(x, y) = (${u + v >= 0 ? u : -u}, ${u + v >= 0 ? v : -v})$).`,
+          ),
         ],
         [
-          T("$x + y$ ni bevosita topishga harakat qiling.", 'Попробуйте найти $x + y$ напрямую.', 'Try to find $x + y$ directly.'),
+          T(
+            '$x + y$ ni bevosita topishga harakat qiling.',
+            'Попробуйте найти $x + y$ напрямую.',
+            'Try to find $x + y$ directly.',
+          ),
           S('$(x+y)^2 = x^2 + y^2 + 2xy$'),
-          T("Kvadrat ildiz ikki ishorali qiymat beradi.", 'Корень даёт два значения с разными знаками.', 'The square root gives two values of opposite sign.'),
+          T(
+            'Kvadrat ildiz ikki ishorali qiymat beradi.',
+            'Корень даёт два значения с разными знаками.',
+            'The square root gives two values of opposite sign.',
+          ),
         ],
         `Max(*[t[0] + t[1] for t in solve([x*y - (${p}), x**2 + y**2 - ${A}], [x, y])])`,
       );
@@ -321,8 +451,16 @@ const arithProg: SkillDef = {
         v,
         [S('$a_n = a_1 + (n - 1)d$'), S(`$a_{${n}} = ${a1} + ${n - 1}\\cdot ${par(d)} = ${v}$`)],
         [
-          T('$n$-had formulasini eslang.', 'Вспомните формулу $n$-го члена.', 'Recall the $n$-th term formula.'),
-          T(`$a_1$ dan $a_{${n}}$ gacha $${n - 1}$ marta $d$ qo'shiladi.`, `От $a_1$ до $a_{${n}}$ прибавляют $d$ ровно $${n - 1}$ раз.`, `From $a_1$ to $a_{${n}}$ you add $d$ exactly $${n - 1}$ times.`),
+          T(
+            '$n$-had formulasini eslang.',
+            'Вспомните формулу $n$-го члена.',
+            'Recall the $n$-th term formula.',
+          ),
+          T(
+            `$a_1$ dan $a_{${n}}$ gacha $${n - 1}$ marta $d$ qo'shiladi.`,
+            `От $a_1$ до $a_{${n}}$ прибавляют $d$ ровно $${n - 1}$ раз.`,
+            `From $a_1$ to $a_{${n}}$ you add $d$ exactly $${n - 1}$ times.`,
+          ),
           S(`$${a1} + ${n - 1}\\cdot ${par(d)}$`),
         ],
         `${a1} + (${n} - 1)*(${d})`,
@@ -345,13 +483,23 @@ const arithProg: SkillDef = {
         ),
         v,
         [
-          S(`$a_{${k}} - a_{${m}} = ${k - m}d \\Rightarrow ${ak - am} = ${k - m}d \\Rightarrow d = ${d}$`),
+          S(
+            `$a_{${k}} - a_{${m}} = ${k - m}d \\Rightarrow ${ak - am} = ${k - m}d \\Rightarrow d = ${d}$`,
+          ),
           S(`$a_{${n}} = a_{${k}} + ${n - k}d = ${ak} + ${n - k}\\cdot ${par(d)} = ${v}$`),
         ],
         [
-          T('Ikki had orasidagi farq nechta $d$ ga teng?', 'Сколько разностей $d$ между двумя членами?', 'How many steps $d$ lie between the two given terms?'),
+          T(
+            'Ikki had orasidagi farq nechta $d$ ga teng?',
+            'Сколько разностей $d$ между двумя членами?',
+            'How many steps $d$ lie between the two given terms?',
+          ),
           S(`$a_{${k}} - a_{${m}} = (${k} - ${m})d$`),
-          T(`$d$ ni topib, $a_{${k}}$ dan $${n - k}$ qadam yuring.`, `Найдите $d$ и сделайте $${n - k}$ шагов от $a_{${k}}$.`, `Find $d$, then step $${n - k}$ times from $a_{${k}}$.`),
+          T(
+            `$d$ ni topib, $a_{${k}}$ dan $${n - k}$ qadam yuring.`,
+            `Найдите $d$ и сделайте $${n - k}$ шагов от $a_{${k}}$.`,
+            `Find $d$, then step $${n - k}$ times from $a_{${k}}$.`,
+          ),
         ],
         `(lambda t: t[x] + (${n} - 1)*t[y])(solve([x + ${m - 1}*y - (${am}), x + ${k - 1}*y - (${ak})], [x, y]))`,
       );
@@ -377,13 +525,29 @@ const arithProg: SkillDef = {
           ),
           v,
           [
-            T(`Bu sonlar $d = ${k}$ bo'lgan arifmetik progressiya: $${first}, ${first + k}, \\dots, ${last}$.`, `Эти числа образуют арифметическую прогрессию с $d = ${k}$: $${first}, ${first + k}, \\dots, ${last}$.`, `These numbers form an arithmetic sequence with $d = ${k}$: $${first}, ${first + k}, \\dots, ${last}$.`),
-            T(`Hadlar soni: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`, `Число членов: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`, `Number of terms: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`),
+            T(
+              `Bu sonlar $d = ${k}$ bo'lgan arifmetik progressiya: $${first}, ${first + k}, \\dots, ${last}$.`,
+              `Эти числа образуют арифметическую прогрессию с $d = ${k}$: $${first}, ${first + k}, \\dots, ${last}$.`,
+              `These numbers form an arithmetic sequence with $d = ${k}$: $${first}, ${first + k}, \\dots, ${last}$.`,
+            ),
+            T(
+              `Hadlar soni: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`,
+              `Число членов: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`,
+              `Number of terms: $n = \\frac{${last} - ${first}}{${k}} + 1 = ${cnt}$.`,
+            ),
             S(`$S = \\frac{${first} + ${last}}{2}\\cdot ${cnt} = ${v}$`),
           ],
           [
-            T(`Eng kichik va eng katta ${range.uz} karrali sonni toping.`, `Найдите наименьшее и наибольшее ${three ? 'трёхзначное' : 'двузначное'} кратное.`, `Find the smallest and largest ${range.en} multiples.`),
-            T(`Hadlar sonini hisoblashda $+1$ ni unutmang.`, `Считая число членов, не забудьте $+1$.`, `Don't forget the $+1$ when counting terms.`),
+            T(
+              `Eng kichik va eng katta ${range.uz} karrali sonni toping.`,
+              `Найдите наименьшее и наибольшее ${three ? 'трёхзначное' : 'двузначное'} кратное.`,
+              `Find the smallest and largest ${range.en} multiples.`,
+            ),
+            T(
+              `Hadlar sonini hisoblashda $+1$ ni unutmang.`,
+              `Считая число членов, не забудьте $+1$.`,
+              `Don't forget the $+1$ when counting terms.`,
+            ),
             S('$S_n = \\frac{a_1 + a_n}{2}\\cdot n$'),
           ],
           `(${first} + ${last})*(${last} - ${first} + ${k})/(2*${k})`,
@@ -407,12 +571,18 @@ const arithProg: SkillDef = {
         v,
         [
           S(`$${k - m}d = ${ak} - ${par(am)} = ${ak - am} \\Rightarrow d = ${d}$`),
-          S(`$a_1 = a_{${m}} - ${m - 1}d = ${a1}$, $a_{${n}} = ${a1} + ${n - 1}\\cdot ${par(d)} = ${an}$`),
+          S(
+            `$a_1 = a_{${m}} - ${m - 1}d = ${a1}$, $a_{${n}} = ${a1} + ${n - 1}\\cdot ${par(d)} = ${an}$`,
+          ),
           S(`$S_{${n}} = \\frac{${a1} + ${par(an)}}{2}\\cdot ${n} = ${v}$`),
         ],
         [
           T('Avval $d$ ni toping.', 'Сначала найдите $d$.', 'First find $d$.'),
-          T('Keyin $a_1$ va $a_n$ ni toping.', 'Затем найдите $a_1$ и $a_n$.', 'Then find $a_1$ and $a_n$.'),
+          T(
+            'Keyin $a_1$ va $a_n$ ni toping.',
+            'Затем найдите $a_1$ и $a_n$.',
+            'Then find $a_1$ and $a_n$.',
+          ),
           S('$S_n = \\frac{a_1 + a_n}{2}\\cdot n$'),
         ],
         `(lambda t: ${n}*(2*t[x] + (${n} - 1)*t[y])/2)(solve([x + ${m - 1}*y - (${am}), x + ${k - 1}*y - (${ak})], [x, y]))`,
@@ -443,12 +613,29 @@ const geomProg: SkillDef = {
           `A geometric sequence has $b_1 = ${b1}$ and $q = ${q}$. Find $b_{${n}}$.`,
         ),
         v,
-        [S('$b_n = b_1 q^{n-1}$'), S(`$b_{${n}} = ${b1}\\cdot ${par(q)}^{${n - 1}} = ${b1}\\cdot ${par(q ** (n - 1))} = ${v}$`)],
         [
-          T('$n$-had formulasini eslang.', 'Вспомните формулу $n$-го члена.', 'Recall the $n$-th term formula.'),
-          T(`Daraja ko'rsatkichi $n - 1 = ${n - 1}$.`, `Показатель степени $n - 1 = ${n - 1}$.`, `The exponent is $n - 1 = ${n - 1}$.`),
+          S('$b_n = b_1 q^{n-1}$'),
+          S(
+            `$b_{${n}} = ${b1}\\cdot ${par(q)}^{${n - 1}} = ${b1}\\cdot ${par(q ** (n - 1))} = ${v}$`,
+          ),
+        ],
+        [
+          T(
+            '$n$-had formulasini eslang.',
+            'Вспомните формулу $n$-го члена.',
+            'Recall the $n$-th term formula.',
+          ),
+          T(
+            `Daraja ko'rsatkichi $n - 1 = ${n - 1}$.`,
+            `Показатель степени $n - 1 = ${n - 1}$.`,
+            `The exponent is $n - 1 = ${n - 1}$.`,
+          ),
           q < 0
-            ? T("Manfiy sonning juft darajasi musbat, toq darajasi manfiy.", 'Чётная степень отрицательного числа положительна, нечётная — отрицательна.', 'An even power of a negative number is positive, an odd power negative.')
+            ? T(
+                'Manfiy sonning juft darajasi musbat, toq darajasi manfiy.',
+                'Чётная степень отрицательного числа положительна, нечётная — отрицательна.',
+                'An even power of a negative number is positive, an odd power negative.',
+              )
             : S(`$${q}^{${n - 1}} = ${q ** (n - 1)}$`),
         ],
         `${b1}*(${q})**(${n} - 1)`,
@@ -476,11 +663,19 @@ const geomProg: SkillDef = {
             : S(`$b_{${n}} = b_2 q^{${n - 2}} = ${b2}\\cdot ${q}^{${n - 2}} = ${v}$`),
         ],
         [
-          T('Ikki hadning nisbati maxrajning darajasi.', 'Отношение двух членов — степень знаменателя.', 'The ratio of two terms is a power of $q$.'),
+          T(
+            'Ikki hadning nisbati maxrajning darajasi.',
+            'Отношение двух членов — степень знаменателя.',
+            'The ratio of two terms is a power of $q$.',
+          ),
           S('$\\frac{b_5}{b_2} = q^{5-2} = q^3$'),
           askFirst
             ? T('$b_1 = b_2 : q$.', '$b_1 = b_2 : q$.', '$b_1 = b_2 / q$.')
-            : T(`$b_2$ dan $${n - 2}$ marta $q$ ga ko'paytiring.`, `Умножьте $b_2$ на $q$ ещё $${n - 2}$ раз.`, `Multiply $b_2$ by $q$ another $${n - 2}$ times.`),
+            : T(
+                `$b_2$ dan $${n - 2}$ marta $q$ ga ko'paytiring.`,
+                `Умножьте $b_2$ на $q$ ещё $${n - 2}$ раз.`,
+                `Multiply $b_2$ by $q$ another $${n - 2}$ times.`,
+              ),
         ],
         `${b2}*(Rational(${b5}, ${b2}))**Rational(${n - 2}, 3)`,
       );
@@ -501,12 +696,22 @@ const geomProg: SkillDef = {
           v,
           [
             S('$S_n = \\frac{b_1(q^n - 1)}{q - 1}$'),
-            S(`$S_{${n}} = \\frac{${b1}\\cdot (${par(q)}^{${n}} - 1)}{${q} - 1} = \\frac{${b1}\\cdot ${par(q ** n - 1)}}{${q - 1}} = ${v}$`),
+            S(
+              `$S_{${n}} = \\frac{${b1}\\cdot (${par(q)}^{${n}} - 1)}{${q} - 1} = \\frac{${b1}\\cdot ${par(q ** n - 1)}}{${q - 1}} = ${v}$`,
+            ),
           ],
           [
-            T("Yig'indi formulasini eslang.", 'Вспомните формулу суммы.', 'Recall the sum formula.'),
+            T(
+              "Yig'indi formulasini eslang.",
+              'Вспомните формулу суммы.',
+              'Recall the sum formula.',
+            ),
             S(`$${par(q)}^{${n}} = ${q ** n}$`),
-            T(`Maxraj: $q - 1 = ${q - 1}$.`, `Знаменатель: $q - 1 = ${q - 1}$.`, `Denominator: $q - 1 = ${q - 1}$.`),
+            T(
+              `Maxraj: $q - 1 = ${q - 1}$.`,
+              `Знаменатель: $q - 1 = ${q - 1}$.`,
+              `Denominator: $q - 1 = ${q - 1}$.`,
+            ),
           ],
           `${b1}*((${q})**${n} - 1)/(${q} - 1)`,
         );
@@ -527,10 +732,16 @@ const geomProg: SkillDef = {
           v,
           [
             S('$S = \\frac{b_1}{1 - q}$'),
-            S(`$S = \\frac{${b1}}{1 ${sgn > 0 ? '-' : '+'} \\frac{1}{${m}}} = \\frac{${b1}}{\\frac{${den}}{${m}}} = ${frac(b1 * m, den)}$`),
+            S(
+              `$S = \\frac{${b1}}{1 ${sgn > 0 ? '-' : '+'} \\frac{1}{${m}}} = \\frac{${b1}}{\\frac{${den}}{${m}}} = ${frac(b1 * m, den)}$`,
+            ),
           ],
           [
-            T(`$|q| < 1$, shuning uchun cheksiz yig'indi mavjud.`, `$|q| < 1$, поэтому бесконечная сумма существует.`, `$|q| < 1$, so the infinite sum exists.`),
+            T(
+              `$|q| < 1$, shuning uchun cheksiz yig'indi mavjud.`,
+              `$|q| < 1$, поэтому бесконечная сумма существует.`,
+              `$|q| < 1$, so the infinite sum exists.`,
+            ),
             S('$S = \\frac{b_1}{1 - q}$'),
             S(`$1 - (${qL}) = \\frac{${den}}{${m}}$`),
           ],
@@ -557,9 +768,21 @@ const geomProg: SkillDef = {
           S(`$S = \\frac{${ab}/100}{1 - 1/100} = \\frac{${ab}}{99} = ${frac(ab, 99)}$`),
         ],
         [
-          T("Davriy kasrni cheksiz yig'indi sifatida yozing.", 'Запишите дробь как бесконечную сумму.', 'Write the decimal as an infinite sum.'),
-          T(`Har bir keyingi had $100$ marta kichik: $q = \\frac{1}{100}$.`, `Каждый следующий член в $100$ раз меньше: $q = \\frac{1}{100}$.`, `Each term is $100$ times smaller: $q = \\frac{1}{100}$.`),
-          T(`Natija $\\frac{${ab}}{99}$ — uni qisqartiring.`, `Получится $\\frac{${ab}}{99}$ — сократите.`, `You get $\\frac{${ab}}{99}$ — reduce it.`),
+          T(
+            "Davriy kasrni cheksiz yig'indi sifatida yozing.",
+            'Запишите дробь как бесконечную сумму.',
+            'Write the decimal as an infinite sum.',
+          ),
+          T(
+            `Har bir keyingi had $100$ marta kichik: $q = \\frac{1}{100}$.`,
+            `Каждый следующий член в $100$ раз меньше: $q = \\frac{1}{100}$.`,
+            `Each term is $100$ times smaller: $q = \\frac{1}{100}$.`,
+          ),
+          T(
+            `Natija $\\frac{${ab}}{99}$ — uni qisqartiring.`,
+            `Получится $\\frac{${ab}}{99}$ — сократите.`,
+            `You get $\\frac{${ab}}{99}$ — reduce it.`,
+          ),
         ],
         `Rational(${ab}, 100)/(1 - Rational(1, 100))`,
         fracPlain(ab, 99),
@@ -577,7 +800,11 @@ function falling(n: number, k: number): [number, string] {
 function comb(n: number, k: number): [number, string, string] {
   const [top, topS] = falling(n, k);
   const [bot, botS] = falling(k, k);
-  return [top / bot, `\\frac{${topS}}{${botS}}`, `(${topS.replace(/\\cdot /g, '*')})/(${botS.replace(/\\cdot /g, '*')})`];
+  return [
+    top / bot,
+    `\\frac{${topS}}{${botS}}`,
+    `(${topS.replace(/\\cdot /g, '*')})/(${botS.replace(/\\cdot /g, '*')})`,
+  ];
 }
 
 const combinatorics: SkillDef = {
@@ -603,12 +830,24 @@ const combinatorics: SkillDef = {
           ),
           v,
           [
-            T("Har bir tanlov boshqalariga bog'liq emas — ko'paytirish qoidasi.", 'Выборы независимы — правило умножения.', 'The choices are independent — use the multiplication rule.'),
+            T(
+              "Har bir tanlov boshqalariga bog'liq emas — ko'paytirish qoidasi.",
+              'Выборы независимы — правило умножения.',
+              'The choices are independent — use the multiplication rule.',
+            ),
             S(`$${a}\\cdot ${b}\\cdot ${c} = ${v}$`),
           ],
           [
-            T("Bitta birinchi taom uchun nechta davom ettirish bor?", 'Сколько вариантов продолжения для одного первого блюда?', 'For one soup, how many ways can you continue?'),
-            T("Ko'paytirish qoidasini qo'llang.", 'Примените правило умножения.', 'Apply the multiplication rule.'),
+            T(
+              'Bitta birinchi taom uchun nechta davom ettirish bor?',
+              'Сколько вариантов продолжения для одного первого блюда?',
+              'For one soup, how many ways can you continue?',
+            ),
+            T(
+              "Ko'paytirish qoidasini qo'llang.",
+              'Примените правило умножения.',
+              'Apply the multiplication rule.',
+            ),
             S(`$${a}\\cdot ${b}\\cdot ${c}$`),
           ],
           `${a}*${b}*${c}`,
@@ -624,12 +863,24 @@ const combinatorics: SkillDef = {
         ),
         v,
         [
-          T(`Birinchi o'ringa $${n}$ ta, ikkinchisiga $${n - 1}$ ta, ... nomzod: $P_{${n}} = ${n}!$.`, `На первое место $${n}$ кандидатов, на второе $${n - 1}$, ...: $P_{${n}} = ${n}!$.`, `There are $${n}$ choices for the first place, $${n - 1}$ for the second, …: $P_{${n}} = ${n}!$.`),
+          T(
+            `Birinchi o'ringa $${n}$ ta, ikkinchisiga $${n - 1}$ ta, ... nomzod: $P_{${n}} = ${n}!$.`,
+            `На первое место $${n}$ кандидатов, на второе $${n - 1}$, ...: $P_{${n}} = ${n}!$.`,
+            `There are $${n}$ choices for the first place, $${n - 1}$ for the second, …: $P_{${n}} = ${n}!$.`,
+          ),
           S(`$${n}! = ${s} = ${v}$`),
         ],
         [
-          T("Birinchi o'ringa nechta o'quvchi qo'yish mumkin?", 'Сколько учеников можно поставить на первое место?', 'How many students can stand first?'),
-          T("Har safar nomzodlar bittaga kamayadi.", 'Каждый раз кандидатов становится на одного меньше.', 'Each time there is one fewer candidate.'),
+          T(
+            "Birinchi o'ringa nechta o'quvchi qo'yish mumkin?",
+            'Сколько учеников можно поставить на первое место?',
+            'How many students can stand first?',
+          ),
+          T(
+            'Har safar nomzodlar bittaga kamayadi.',
+            'Каждый раз кандидатов становится на одного меньше.',
+            'Each time there is one fewer candidate.',
+          ),
           S(`$${n}!$`),
         ],
         s.replace(/\\cdot /g, '*'),
@@ -648,12 +899,20 @@ const combinatorics: SkillDef = {
           ),
           v,
           [
-            T("Har bir o'yin — ikki o'yinchidan iborat juftlik, tartib muhim emas.", 'Каждая партия — пара игроков, порядок не важен.', 'Each game is a pair of players; order does not matter.'),
+            T(
+              "Har bir o'yin — ikki o'yinchidan iborat juftlik, tartib muhim emas.",
+              'Каждая партия — пара игроков, порядок не важен.',
+              'Each game is a pair of players; order does not matter.',
+            ),
             S(`$C_{${n}}^2 = ${sL} = ${v}$`),
           ],
           [
             T('Tartib muhimmi?', 'Важен ли порядок?', 'Does order matter?'),
-            T(`Har bir o'yinchi $${n - 1}$ ta o'yin o'ynaydi, lekin har bir o'yin ikki marta sanaladi.`, `Каждый играет $${n - 1}$ партий, но каждая партия считается дважды.`, `Each player plays $${n - 1}$ games, but each game is counted twice.`),
+            T(
+              `Har bir o'yinchi $${n - 1}$ ta o'yin o'ynaydi, lekin har bir o'yin ikki marta sanaladi.`,
+              `Каждый играет $${n - 1}$ партий, но каждая партия считается дважды.`,
+              `Each player plays $${n - 1}$ games, but each game is counted twice.`,
+            ),
             S(`$\\frac{${n}\\cdot ${n - 1}}{2}$`),
           ],
           sP,
@@ -663,9 +922,18 @@ const combinatorics: SkillDef = {
         const n = r.int(5, 15);
         const k = r.int(2, 3);
         const [v, s] = falling(n, k);
-        const roles = k === 2
-          ? T('sardor va uning o\'rinbosarini', 'старосту и его заместителя', 'a captain and a vice-captain')
-          : T('rais, o\'rinbosar va kotibni', 'председателя, заместителя и секретаря', 'a president, a vice-president and a secretary');
+        const roles =
+          k === 2
+            ? T(
+                "sardor va uning o'rinbosarini",
+                'старосту и его заместителя',
+                'a captain and a vice-captain',
+              )
+            : T(
+                "rais, o'rinbosar va kotibni",
+                'председателя, заместителя и секретаря',
+                'a president, a vice-president and a secretary',
+              );
         return num(
           T(
             `$${n}$ kishilik guruhdan ${roles.uz} necha usulda saylash mumkin?`,
@@ -674,12 +942,24 @@ const combinatorics: SkillDef = {
           ),
           v,
           [
-            T("Lavozimlar har xil — tartib muhim: o'rinlashtirish.", 'Должности разные — порядок важен: размещения.', 'The roles differ, so order matters: arrangements.'),
+            T(
+              "Lavozimlar har xil — tartib muhim: o'rinlashtirish.",
+              'Должности разные — порядок важен: размещения.',
+              'The roles differ, so order matters: arrangements.',
+            ),
             S(`$A_{${n}}^{${k}} = ${s} = ${v}$`),
           ],
           [
-            T("Birinchi lavozimga nechta nomzod bor?", 'Сколько кандидатов на первую должность?', 'How many candidates are there for the first role?'),
-            T("Keyingi lavozimga bittaga kam nomzod qoladi.", 'На следующую должность кандидатов на одного меньше.', 'The next role has one fewer candidate.'),
+            T(
+              'Birinchi lavozimga nechta nomzod bor?',
+              'Сколько кандидатов на первую должность?',
+              'How many candidates are there for the first role?',
+            ),
+            T(
+              'Keyingi lavozimga bittaga kam nomzod qoladi.',
+              'На следующую должность кандидатов на одного меньше.',
+              'The next role has one fewer candidate.',
+            ),
             S(`$${s}$`),
           ],
           s.replace(/\\cdot /g, '*'),
@@ -696,12 +976,24 @@ const combinatorics: SkillDef = {
         ),
         v,
         [
-          T(`Yuzlar xonasiga $${d}$ ta, o'nlar xonasiga $${d - 1}$ ta, birlar xonasiga $${d - 2}$ ta raqam.`, `На место сотен $${d}$ цифр, десятков — $${d - 1}$, единиц — $${d - 2}$.`, `$${d}$ choices for hundreds, $${d - 1}$ for tens, $${d - 2}$ for units.`),
+          T(
+            `Yuzlar xonasiga $${d}$ ta, o'nlar xonasiga $${d - 1}$ ta, birlar xonasiga $${d - 2}$ ta raqam.`,
+            `На место сотен $${d}$ цифр, десятков — $${d - 1}$, единиц — $${d - 2}$.`,
+            `$${d}$ choices for hundreds, $${d - 1}$ for tens, $${d - 2}$ for units.`,
+          ),
           S(`$${s} = ${v}$`),
         ],
         [
-          T("Raqamlar orasida $0$ yo'q, shuning uchun har qanday raqam birinchi tura oladi.", 'Среди цифр нет $0$, поэтому любая может стоять первой.', 'There is no $0$, so any digit may come first.'),
-          T("Har bir xona uchun nechta raqam qoladi?", 'Сколько цифр остаётся для каждого разряда?', 'How many digits remain for each place?'),
+          T(
+            "Raqamlar orasida $0$ yo'q, shuning uchun har qanday raqam birinchi tura oladi.",
+            'Среди цифр нет $0$, поэтому любая может стоять первой.',
+            'There is no $0$, so any digit may come first.',
+          ),
+          T(
+            'Har bir xona uchun nechta raqam qoladi?',
+            'Сколько цифр остаётся для каждого разряда?',
+            'How many digits remain for each place?',
+          ),
           S(`$A_{${d}}^3$`),
         ],
         s.replace(/\\cdot /g, '*'),
@@ -725,11 +1017,23 @@ const combinatorics: SkillDef = {
           v,
           [
             S(`$C_{${B}}^{${a}} = ${cbL} = ${cb}$, $C_{${G}}^{${b}} = ${cgL} = ${cg}$`),
-            T(`Ko'paytirish qoidasi: $${cb}\\cdot ${cg} = ${v}$.`, `Правило умножения: $${cb}\\cdot ${cg} = ${v}$.`, `Multiplication rule: $${cb}\\cdot ${cg} = ${v}$.`),
+            T(
+              `Ko'paytirish qoidasi: $${cb}\\cdot ${cg} = ${v}$.`,
+              `Правило умножения: $${cb}\\cdot ${cg} = ${v}$.`,
+              `Multiplication rule: $${cb}\\cdot ${cg} = ${v}$.`,
+            ),
           ],
           [
-            T("Guruh ichida tartib muhimmi?", 'Важен ли порядок внутри группы?', 'Does order matter inside the group?'),
-            T("O'g'illarni va qizlarni alohida tanlang.", 'Выберите мальчиков и девочек отдельно.', 'Choose the boys and the girls separately.'),
+            T(
+              'Guruh ichida tartib muhimmi?',
+              'Важен ли порядок внутри группы?',
+              'Does order matter inside the group?',
+            ),
+            T(
+              "O'g'illarni va qizlarni alohida tanlang.",
+              'Выберите мальчиков и девочек отдельно.',
+              'Choose the boys and the girls separately.',
+            ),
             S(`$C_{${B}}^{${a}}\\cdot C_{${G}}^{${b}}$`),
           ],
           `${cbP}*${cgP}`,
@@ -750,12 +1054,24 @@ const combinatorics: SkillDef = {
         v,
         [
           S(`$C_{${n}}^{3} = ${allL} = ${all}$`),
-          T(`A'lochisiz guruhlar: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`, `Групп без отличников: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`, `Groups with no top student: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`),
+          T(
+            `A'lochisiz guruhlar: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`,
+            `Групп без отличников: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`,
+            `Groups with no top student: $C_{${n - g}}^{3} = ${noneL} = ${none}$.`,
+          ),
           S(`$${all} - ${none} = ${v}$`),
         ],
         [
-          T("«Kamida bitta» — teskari holatni sanash qulayroq.", '«Хотя бы один» — удобнее посчитать противоположное.', '"At least one" — it is easier to count the opposite.'),
-          T("Barcha guruhlardan a'lochisiz guruhlarni ayiring.", 'Вычтите из всех групп группы без отличников.', 'Subtract the groups with no top students from all groups.'),
+          T(
+            '«Kamida bitta» — teskari holatni sanash qulayroq.',
+            '«Хотя бы один» — удобнее посчитать противоположное.',
+            '"At least one" — it is easier to count the opposite.',
+          ),
+          T(
+            "Barcha guruhlardan a'lochisiz guruhlarni ayiring.",
+            'Вычтите из всех групп группы без отличников.',
+            'Subtract the groups with no top students from all groups.',
+          ),
           S(`$C_{${n}}^3 - C_{${n - g}}^3$`),
         ],
         `${allP} - ${noneP}`,
@@ -776,7 +1092,15 @@ const vectors: SkillDef = {
   templates: {
     easy: (r) => {
       if (r.int(0, 1) === 0) {
-        const [p, q] = r.pick([[3, 4], [6, 8], [5, 12], [8, 15], [9, 12], [12, 16], [7, 24]]) as [number, number];
+        const [p, q] = r.pick([
+          [3, 4],
+          [6, 8],
+          [5, 12],
+          [8, 15],
+          [9, 12],
+          [12, 16],
+          [7, 24],
+        ]) as [number, number];
         const swap = r.int(0, 1) === 1;
         const dx = (swap ? q : p) * r.pick([1, -1]);
         const dy = (swap ? p : q) * r.pick([1, -1]);
@@ -794,10 +1118,16 @@ const vectors: SkillDef = {
           v,
           [
             S(`$\\vec{AB} = (${x2} - ${par(x1)};\\ ${y2} - ${par(y1)}) = (${dx};\\ ${dy})$`),
-            S(`$|\\vec{AB}| = \\sqrt{${par(dx)}^2 + ${par(dy)}^2} = \\sqrt{${dx * dx + dy * dy}} = ${v}$`),
+            S(
+              `$|\\vec{AB}| = \\sqrt{${par(dx)}^2 + ${par(dy)}^2} = \\sqrt{${dx * dx + dy * dy}} = ${v}$`,
+            ),
           ],
           [
-            T("Vektor koordinatalari: oxiri minus boshi.", 'Координаты вектора: конец минус начало.', 'Vector coordinates: end minus start.'),
+            T(
+              'Vektor koordinatalari: oxiri minus boshi.',
+              'Координаты вектора: конец минус начало.',
+              'Vector coordinates: end minus start.',
+            ),
             S('$|\\vec{a}| = \\sqrt{a_1^2 + a_2^2}$'),
             S(`$\\sqrt{${dx * dx} + ${dy * dy}}$`),
           ],
@@ -821,11 +1151,21 @@ const vectors: SkillDef = {
         ),
         v,
         [
-          T("Amallar koordinatalar bo'yicha bajariladi.", 'Действия выполняются покоординатно.', 'Operations are done coordinate-wise.'),
-          S(`$c_${first ? 1 : 2} = ${k}\\cdot ${par(first ? a1 : a2)} + ${par(l)}\\cdot ${par(first ? b1 : b2)} = ${v}$`),
+          T(
+            "Amallar koordinatalar bo'yicha bajariladi.",
+            'Действия выполняются покоординатно.',
+            'Operations are done coordinate-wise.',
+          ),
+          S(
+            `$c_${first ? 1 : 2} = ${k}\\cdot ${par(first ? a1 : a2)} + ${par(l)}\\cdot ${par(first ? b1 : b2)} = ${v}$`,
+          ),
         ],
         [
-          T(`Faqat ${first ? 'birinchi' : 'ikkinchi'} koordinatalar kerak.`, `Нужны только ${first ? 'первые' : 'вторые'} координаты.`, `Only the ${first ? 'first' : 'second'} coordinates matter.`),
+          T(
+            `Faqat ${first ? 'birinchi' : 'ikkinchi'} koordinatalar kerak.`,
+            `Нужны только ${first ? 'первые' : 'вторые'} координаты.`,
+            `Only the ${first ? 'first' : 'second'} coordinates matter.`,
+          ),
           S('$k\\vec{a} + l\\vec{b} = (ka_1 + lb_1;\\ ka_2 + lb_2)$'),
           S(`$${k}\\cdot ${par(first ? a1 : a2)} + ${par(l)}\\cdot ${par(first ? b1 : b2)}$`),
         ],
@@ -846,10 +1186,23 @@ const vectors: SkillDef = {
             `Find the dot product of $\\vec{a} = (${a1}, ${a2})$ and $\\vec{b} = (${b1}, ${b2})$.`,
           ),
           v,
-          [S('$\\vec{a}\\cdot\\vec{b} = a_1b_1 + a_2b_2$'), S(`$${a1}\\cdot ${par(b1)} + ${par(a2)}\\cdot ${par(b2)} = ${a1 * b1} + ${par(a2 * b2)} = ${v}$`)],
           [
-            T("Skalyar ko'paytmaning koordinatali formulasini eslang.", 'Вспомните формулу скалярного произведения в координатах.', 'Recall the coordinate formula for the dot product.'),
-            T("Mos koordinatalarni ko'paytirib, qo'shing.", 'Перемножьте соответствующие координаты и сложите.', 'Multiply matching coordinates and add.'),
+            S('$\\vec{a}\\cdot\\vec{b} = a_1b_1 + a_2b_2$'),
+            S(
+              `$${a1}\\cdot ${par(b1)} + ${par(a2)}\\cdot ${par(b2)} = ${a1 * b1} + ${par(a2 * b2)} = ${v}$`,
+            ),
+          ],
+          [
+            T(
+              "Skalyar ko'paytmaning koordinatali formulasini eslang.",
+              'Вспомните формулу скалярного произведения в координатах.',
+              'Recall the coordinate formula for the dot product.',
+            ),
+            T(
+              "Mos koordinatalarni ko'paytirib, qo'shing.",
+              'Перемножьте соответствующие координаты и сложите.',
+              'Multiply matching coordinates and add.',
+            ),
             S(`$${a1 * b1} + ${par(a2 * b2)}$`),
           ],
           `${a1}*(${b1}) + (${a2})*(${b2})`,
@@ -867,13 +1220,27 @@ const vectors: SkillDef = {
         ),
         v,
         [
-          T("Perpendikulyarlik sharti: $\\vec{a}\\cdot\\vec{b} = 0$.", 'Условие перпендикулярности: $\\vec{a}\\cdot\\vec{b} = 0$.', 'Perpendicular means $\\vec{a}\\cdot\\vec{b} = 0$.'),
-          S(`$${b1}m + ${par(a2)}\\cdot ${par(b2)} = 0 \\Rightarrow ${b1}m = ${-a2 * b2} \\Rightarrow m = ${frac(-a2 * b2, b1)}$`),
+          T(
+            'Perpendikulyarlik sharti: $\\vec{a}\\cdot\\vec{b} = 0$.',
+            'Условие перпендикулярности: $\\vec{a}\\cdot\\vec{b} = 0$.',
+            'Perpendicular means $\\vec{a}\\cdot\\vec{b} = 0$.',
+          ),
+          S(
+            `$${b1}m + ${par(a2)}\\cdot ${par(b2)} = 0 \\Rightarrow ${b1}m = ${-a2 * b2} \\Rightarrow m = ${frac(-a2 * b2, b1)}$`,
+          ),
         ],
         [
-          T("Perpendikulyar vektorlarning skalyar ko'paytmasi nimaga teng?", 'Чему равно скалярное произведение перпендикулярных векторов?', 'What is the dot product of perpendicular vectors?'),
+          T(
+            "Perpendikulyar vektorlarning skalyar ko'paytmasi nimaga teng?",
+            'Чему равно скалярное произведение перпендикулярных векторов?',
+            'What is the dot product of perpendicular vectors?',
+          ),
           S(`$m\\cdot ${par(b1)} + ${par(a2)}\\cdot ${par(b2)} = 0$`),
-          T('Hosil bo\'lgan chiziqli tenglamani yeching.', 'Решите полученное линейное уравнение.', 'Solve the resulting linear equation.'),
+          T(
+            "Hosil bo'lgan chiziqli tenglamani yeching.",
+            'Решите полученное линейное уравнение.',
+            'Solve the resulting linear equation.',
+          ),
         ],
         `solve(y*(${b1}) + (${a2})*(${b2}), y)[0]`,
         fracPlain(-a2 * b2, b1),
@@ -889,7 +1256,14 @@ const vectors: SkillDef = {
       const sg = plus ? 1 : -1;
       const N = a * a + b * b + sg * cs * a * b;
       const vec = plus ? '\\vec{a} + \\vec{b}' : '\\vec{a} - \\vec{b}';
-      const dis = [rad(1, a * a + b * b), rad(1, a * a + b * b - sg * cs * a * b), String(plus ? a + b : Math.abs(a - b)), rad(1, a * a + b * b + 2 * sg * cs * a * b) , rad(1, N + 1), `${N}`];
+      const dis = [
+        rad(1, a * a + b * b),
+        rad(1, a * a + b * b - sg * cs * a * b),
+        String(plus ? a + b : Math.abs(a - b)),
+        rad(1, a * a + b * b + 2 * sg * cs * a * b),
+        rad(1, N + 1),
+        `${N}`,
+      ];
       return mc(
         T(
           `$|\\vec{a}| = ${a}$, $|\\vec{b}| = ${b}$, vektorlar orasidagi burchak $${phi}^\\circ$. $|${vec}|$ ni toping.`,
@@ -899,13 +1273,23 @@ const vectors: SkillDef = {
         `$${rad(1, N)}$`,
         dis.map((s) => `$${s}$`),
         [
-          S(`$|${vec}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 ${plus ? '+' : '-'} 2|\\vec{a}||\\vec{b}|\\cos ${phi}^\\circ$`),
-          S(`$= ${a * a} + ${b * b} ${plus ? '+' : '-'} 2\\cdot ${a}\\cdot ${b}\\cdot \\left(${cs > 0 ? '' : '-'}\\frac{1}{2}\\right) = ${N}$`),
+          S(
+            `$|${vec}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 ${plus ? '+' : '-'} 2|\\vec{a}||\\vec{b}|\\cos ${phi}^\\circ$`,
+          ),
+          S(
+            `$= ${a * a} + ${b * b} ${plus ? '+' : '-'} 2\\cdot ${a}\\cdot ${b}\\cdot \\left(${cs > 0 ? '' : '-'}\\frac{1}{2}\\right) = ${N}$`,
+          ),
           S(`$|${vec}| = \\sqrt{${N}}${rad(1, N) === `\\sqrt{${N}}` ? '' : ` = ${rad(1, N)}`}$`),
         ],
         [
-          T("Vektorni o'ziga skalyar ko'paytiring: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.", 'Умножьте вектор скалярно сам на себя: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.', 'Dot the vector with itself: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.'),
-          S(`$\\vec{a}\\cdot\\vec{b} = ${a}\\cdot ${b}\\cdot \\cos ${phi}^\\circ = ${(cs * a * b) / 2}$`),
+          T(
+            "Vektorni o'ziga skalyar ko'paytiring: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.",
+            'Умножьте вектор скалярно сам на себя: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.',
+            'Dot the vector with itself: $|\\vec{v}|^2 = \\vec{v}\\cdot\\vec{v}$.',
+          ),
+          S(
+            `$\\vec{a}\\cdot\\vec{b} = ${a}\\cdot ${b}\\cdot \\cos ${phi}^\\circ = ${(cs * a * b) / 2}$`,
+          ),
           S(`$\\cos ${phi}^\\circ = ${cs > 0 ? '' : '-'}\\frac{1}{2}$`),
         ],
         `sqrt(${a}**2 + ${b}**2 ${plus ? '+' : '-'} 2*${a}*${b}*cos(${phi}*pi/180))`,
@@ -917,13 +1301,26 @@ const vectors: SkillDef = {
 
 // ───────────────────────────── Laws of sines and cosines ─────────────────────────────
 const COS_TRI: [number, number, 60 | 120, number][] = [
-  [3, 8, 60, 7], [5, 8, 60, 7], [5, 21, 60, 19], [7, 15, 60, 13], [8, 15, 60, 13], [16, 21, 60, 19],
-  [3, 5, 120, 7], [7, 8, 120, 13], [5, 16, 120, 19], [11, 24, 120, 31], [6, 10, 120, 14],
+  [3, 8, 60, 7],
+  [5, 8, 60, 7],
+  [5, 21, 60, 19],
+  [7, 15, 60, 13],
+  [8, 15, 60, 13],
+  [16, 21, 60, 19],
+  [3, 5, 120, 7],
+  [7, 8, 120, 13],
+  [5, 16, 120, 19],
+  [11, 24, 120, 31],
+  [6, 10, 120, 14],
 ];
 
 const sineCosineLaw: SkillDef = {
   id: 'g9-sine-cosine-law',
-  title: T('Sinuslar va kosinuslar teoremasi', 'Теоремы синусов и косинусов', 'Laws of sines and cosines'),
+  title: T(
+    'Sinuslar va kosinuslar teoremasi',
+    'Теоремы синусов и косинусов',
+    'Laws of sines and cosines',
+  ),
   theory: T(
     "Kosinuslar teoremasi: uchburchakda $c^2=a^2+b^2-2ab\\cos C$. U ikki tomon va ular orasidagi burchak bo'yicha uchinchi tomonni, uch tomon bo'yicha esa burchakni topishga imkon beradi: $\\cos C=\\frac{a^2+b^2-c^2}{2ab}$. Agar $\\cos C<0$ bo'lsa, $C$ o'tmas burchak. Sinuslar teoremasi: $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$, $R$ — tashqi chizilgan aylana radiusi. Yuza: $S=\\frac12ab\\sin C$. Muhim qiymatlar: $\\sin30^\\circ=\\frac12$, $\\sin45^\\circ=\\frac{\\sqrt2}{2}$, $\\sin60^\\circ=\\frac{\\sqrt3}{2}$, $\\cos60^\\circ=\\frac12$, $\\cos120^\\circ=-\\frac12$, $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$. Misol: $a=3$, $b=5$, $C=120^\\circ$ bo'lsa, $c^2=9+25-2\\cdot3\\cdot5\\cdot(-\\frac12)=49$, $c=7$. Tipik xatolar: $\\cos120^\\circ$ ning manfiy ishorasini unutish; sinuslar teoremasida tomonni o'zi qarshisidagi emas, boshqa burchak bilan juftlash. Bu teoremalar har qanday uchburchakni «yechish», masofani bilvosita o'lchash (geodeziya, navigatsiya) va Milliy sertifikat geometriya masalalarida qo'llaniladi.",
     'Теорема косинусов: в треугольнике $c^2=a^2+b^2-2ab\\cos C$. Она позволяет по двум сторонам и углу между ними найти третью сторону, а по трём сторонам — угол: $\\cos C=\\frac{a^2+b^2-c^2}{2ab}$. Если $\\cos C<0$, угол $C$ тупой. Теорема синусов: $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$, где $R$ — радиус описанной окружности. Площадь: $S=\\frac12ab\\sin C$. Важные значения: $\\sin30^\\circ=\\frac12$, $\\sin45^\\circ=\\frac{\\sqrt2}{2}$, $\\sin60^\\circ=\\frac{\\sqrt3}{2}$, $\\cos60^\\circ=\\frac12$, $\\cos120^\\circ=-\\frac12$, $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$. Пример: $a=3$, $b=5$, $C=120^\\circ$, тогда $c^2=9+25-2\\cdot3\\cdot5\\cdot(-\\frac12)=49$, $c=7$. Типичные ошибки: забыть знак минус у $\\cos120^\\circ$; в теореме синусов брать не противолежащий угол. Теоремы применяются для «решения» любых треугольников, косвенного измерения расстояний (геодезия, навигация) и в задачах экзамена.',
@@ -943,11 +1340,17 @@ const sineCosineLaw: SkillDef = {
         ),
         c,
         [
-          S(`$c^2 = a^2 + b^2 - 2ab\\cos C = ${a * a} + ${b * b} - 2\\cdot ${a}\\cdot ${b}\\cdot ${cos}$`),
+          S(
+            `$c^2 = a^2 + b^2 - 2ab\\cos C = ${a * a} + ${b * b} - 2\\cdot ${a}\\cdot ${b}\\cdot ${cos}$`,
+          ),
           S(`$c^2 = ${a * a + b * b} ${C === 60 ? '-' : '+'} ${a * b} = ${c * c}$, $c = ${c}$`),
         ],
         [
-          T('Kosinuslar teoremasini yozing.', 'Запишите теорему косинусов.', 'Write the law of cosines.'),
+          T(
+            'Kosinuslar teoremasini yozing.',
+            'Запишите теорему косинусов.',
+            'Write the law of cosines.',
+          ),
           S(`$\\cos ${C}^\\circ = ${C === 60 ? '\\frac{1}{2}' : '-\\frac{1}{2}'}$`),
           S(`$2ab\\cos C = ${C === 60 ? '' : '-'}${a * b}$`),
         ],
@@ -955,9 +1358,23 @@ const sineCosineLaw: SkillDef = {
       );
     },
     medium: (r) => {
-      const [A, B] = r.pick([[30, 45], [30, 60], [45, 60], [60, 45], [45, 30], [60, 30], [30, 120]]) as [number, number];
+      const [A, B] = r.pick([
+        [30, 45],
+        [30, 60],
+        [45, 60],
+        [60, 45],
+        [45, 30],
+        [60, 30],
+        [30, 120],
+      ]) as [number, number];
       const a = 6 * r.int(1, 4);
-      const sv: Record<number, [number, number, number]> = { 30: [1, 1, 2], 45: [1, 2, 2], 60: [1, 3, 2], 120: [1, 3, 2], 135: [1, 2, 2] };
+      const sv: Record<number, [number, number, number]> = {
+        30: [1, 1, 2],
+        45: [1, 2, 2],
+        60: [1, 3, 2],
+        120: [1, 3, 2],
+        135: [1, 2, 2],
+      };
       // sin x = c·√m / d ; b = a · sinB / sinA
       const [, mB, dB] = sv[B]!;
       const [, mA, dA] = sv[A]!;
@@ -967,8 +1384,23 @@ const sineCosineLaw: SkillDef = {
       const [cs, rest] = surd(mB * mA);
       const c0 = (coefNum * cs) / coefDen;
       const correct = rad(c0, rest);
-      const pool = [rad(a, 2), rad(a, 3), rad(a / 2, 6), rad(a / 3, 6), rad(a / 2, 2), rad(a / 3, 3), String(a), String(2 * a), rad(a / 2, 3)];
-      const sinT = (x: number) => (x === 30 ? '\\frac{1}{2}' : x === 45 || x === 135 ? '\\frac{\\sqrt{2}}{2}' : '\\frac{\\sqrt{3}}{2}');
+      const pool = [
+        rad(a, 2),
+        rad(a, 3),
+        rad(a / 2, 6),
+        rad(a / 3, 6),
+        rad(a / 2, 2),
+        rad(a / 3, 3),
+        String(a),
+        String(2 * a),
+        rad(a / 2, 3),
+      ];
+      const sinT = (x: number) =>
+        x === 30
+          ? '\\frac{1}{2}'
+          : x === 45 || x === 135
+            ? '\\frac{\\sqrt{2}}{2}'
+            : '\\frac{\\sqrt{3}}{2}';
       return mc(
         T(
           `$\\triangle ABC$ da $BC = ${a}$, $\\angle A = ${A}^\\circ$, $\\angle B = ${B}^\\circ$. $AC$ ni toping.`,
@@ -978,11 +1410,21 @@ const sineCosineLaw: SkillDef = {
         `$${correct}$`,
         pool.map((s) => `$${s}$`),
         [
-          T(`Sinuslar teoremasi: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ — $A$ qarshisida, $AC$ — $B$ qarshisida).`, `Теорема синусов: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ лежит против $A$, $AC$ — против $B$).`, `Law of sines: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ is opposite $A$, $AC$ is opposite $B$).`),
-          S(`$AC = \\frac{${a}\\cdot \\sin ${B}^\\circ}{\\sin ${A}^\\circ} = \\frac{${a}\\cdot ${sinT(B)}}{${sinT(A)}} = ${correct}$`),
+          T(
+            `Sinuslar teoremasi: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ — $A$ qarshisida, $AC$ — $B$ qarshisida).`,
+            `Теорема синусов: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ лежит против $A$, $AC$ — против $B$).`,
+            `Law of sines: $\\frac{BC}{\\sin A} = \\frac{AC}{\\sin B}$ ($BC$ is opposite $A$, $AC$ is opposite $B$).`,
+          ),
+          S(
+            `$AC = \\frac{${a}\\cdot \\sin ${B}^\\circ}{\\sin ${A}^\\circ} = \\frac{${a}\\cdot ${sinT(B)}}{${sinT(A)}} = ${correct}$`,
+          ),
         ],
         [
-          T('Qaysi tomon qaysi burchak qarshisida yotadi?', 'Какая сторона лежит против какого угла?', 'Which side is opposite which angle?'),
+          T(
+            'Qaysi tomon qaysi burchak qarshisida yotadi?',
+            'Какая сторона лежит против какого угла?',
+            'Which side is opposite which angle?',
+          ),
           S('$\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$'),
           S(`$\\sin ${A}^\\circ = ${sinT(A)}$, $\\sin ${B}^\\circ = ${sinT(B)}$`),
         ],
@@ -1006,11 +1448,25 @@ const sineCosineLaw: SkillDef = {
           ),
           numr / den,
           [
-            T(`Eng katta burchak eng katta tomon ($${c}$) qarshisida.`, `Наибольший угол лежит против наибольшей стороны ($${c}$).`, `The largest angle is opposite the longest side ($${c}$).`),
-            S(`$\\cos C = \\frac{${a}^2 + ${b}^2 - ${c}^2}{2\\cdot ${a}\\cdot ${b}} = \\frac{${numr}}{${den}} = ${frac(numr, den)}$`),
+            T(
+              `Eng katta burchak eng katta tomon ($${c}$) qarshisida.`,
+              `Наибольший угол лежит против наибольшей стороны ($${c}$).`,
+              `The largest angle is opposite the longest side ($${c}$).`,
+            ),
+            S(
+              `$\\cos C = \\frac{${a}^2 + ${b}^2 - ${c}^2}{2\\cdot ${a}\\cdot ${b}} = \\frac{${numr}}{${den}} = ${frac(numr, den)}$`,
+            ),
             numr < 0
-              ? T("Kosinus manfiy — burchak o'tmas.", 'Косинус отрицателен — угол тупой.', 'The cosine is negative, so the angle is obtuse.')
-              : T("Kosinus musbat — uchburchak o'tkir burchakli.", 'Косинус положителен — треугольник остроугольный.', 'The cosine is positive, so the triangle is acute.'),
+              ? T(
+                  "Kosinus manfiy — burchak o'tmas.",
+                  'Косинус отрицателен — угол тупой.',
+                  'The cosine is negative, so the angle is obtuse.',
+                )
+              : T(
+                  "Kosinus musbat — uchburchak o'tkir burchakli.",
+                  'Косинус положителен — треугольник остроугольный.',
+                  'The cosine is positive, so the triangle is acute.',
+                ),
           ],
           [
             T('Qaysi burchak eng katta?', 'Какой угол наибольший?', 'Which angle is the largest?'),
@@ -1033,11 +1489,17 @@ const sineCosineLaw: SkillDef = {
         ),
         v,
         [
-          S(`$S = \\frac{1}{2}ab\\sin C$, $\\sin ${C}^\\circ = \\frac{1}{2}$${C === 150 ? ' $(\\sin 150^\\circ = \\sin 30^\\circ)$' : ''}`),
+          S(
+            `$S = \\frac{1}{2}ab\\sin C$, $\\sin ${C}^\\circ = \\frac{1}{2}$${C === 150 ? ' $(\\sin 150^\\circ = \\sin 30^\\circ)$' : ''}`,
+          ),
           S(`$S = \\frac{1}{2}\\cdot ${a}\\cdot ${b}\\cdot \\frac{1}{2} = ${fmt(v)}$`),
         ],
         [
-          T("Ikki tomon va ular orasidagi burchak orqali yuza formulasini eslang.", 'Вспомните формулу площади через две стороны и угол между ними.', 'Recall the area formula with two sides and the included angle.'),
+          T(
+            'Ikki tomon va ular orasidagi burchak orqali yuza formulasini eslang.',
+            'Вспомните формулу площади через две стороны и угол между ними.',
+            'Recall the area formula with two sides and the included angle.',
+          ),
           S('$S = \\frac{1}{2}ab\\sin C$'),
           C === 150
             ? S('$\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\frac{1}{2}$')
@@ -1075,12 +1537,24 @@ const regularPolygons: SkillDef = {
           v,
           [
             S(`$180^\\circ(n - 2) = 180^\\circ\\cdot ${n - 2} = ${180 * (n - 2)}^\\circ$`),
-            T(`Barcha burchaklar teng: $${180 * (n - 2)}^\\circ : ${n} = ${v}^\\circ$.`, `Все углы равны: $${180 * (n - 2)}^\\circ : ${n} = ${v}^\\circ$.`, `All angles are equal: $${180 * (n - 2)}^\\circ / ${n} = ${v}^\\circ$.`),
+            T(
+              `Barcha burchaklar teng: $${180 * (n - 2)}^\\circ : ${n} = ${v}^\\circ$.`,
+              `Все углы равны: $${180 * (n - 2)}^\\circ : ${n} = ${v}^\\circ$.`,
+              `All angles are equal: $${180 * (n - 2)}^\\circ / ${n} = ${v}^\\circ$.`,
+            ),
           ],
           [
-            T("Ko'pburchak ichki burchaklari yig'indisini eslang.", 'Вспомните сумму внутренних углов многоугольника.', 'Recall the interior angle sum of a polygon.'),
+            T(
+              "Ko'pburchak ichki burchaklari yig'indisini eslang.",
+              'Вспомните сумму внутренних углов многоугольника.',
+              'Recall the interior angle sum of a polygon.',
+            ),
             S('$180^\\circ(n - 2)$'),
-            T(`Yig'indini $${n}$ ga bo'ling.`, `Разделите сумму на $${n}$.`, `Divide the sum by $${n}$.`),
+            T(
+              `Yig'indini $${n}$ ga bo'ling.`,
+              `Разделите сумму на $${n}$.`,
+              `Divide the sum by $${n}$.`,
+            ),
           ],
           `180*(${n} - 2)/${n}`,
         );
@@ -1094,12 +1568,24 @@ const regularPolygons: SkillDef = {
         ),
         n,
         [
-          T("Tashqi burchaklar yig'indisi har doim $360^\\circ$.", 'Сумма внешних углов всегда $360^\\circ$.', 'The exterior angles always add up to $360^\\circ$.'),
+          T(
+            "Tashqi burchaklar yig'indisi har doim $360^\\circ$.",
+            'Сумма внешних углов всегда $360^\\circ$.',
+            'The exterior angles always add up to $360^\\circ$.',
+          ),
           S(`$n = \\frac{360^\\circ}{${ext}^\\circ} = ${n}$`),
         ],
         [
-          T("Tashqi burchaklar yig'indisi nechaga teng?", 'Чему равна сумма внешних углов?', 'What is the sum of the exterior angles?'),
-          T("Barcha tashqi burchaklar teng.", 'Все внешние углы равны.', 'All exterior angles are equal.'),
+          T(
+            "Tashqi burchaklar yig'indisi nechaga teng?",
+            'Чему равна сумма внешних углов?',
+            'What is the sum of the exterior angles?',
+          ),
+          T(
+            'Barcha tashqi burchaklar teng.',
+            'Все внешние углы равны.',
+            'All exterior angles are equal.',
+          ),
           S(`$360 : ${ext}$`),
         ],
         `360/${ext}`,
@@ -1117,12 +1603,22 @@ const regularPolygons: SkillDef = {
           ),
           (n * (n - 3)) / 2,
           [
-            S(`$\\text{ext} = 180^\\circ - ${intA}^\\circ = ${180 - intA}^\\circ$, $n = \\frac{360^\\circ}{${180 - intA}^\\circ} = ${n}$`),
+            S(
+              `$\\text{ext} = 180^\\circ - ${intA}^\\circ = ${180 - intA}^\\circ$, $n = \\frac{360^\\circ}{${180 - intA}^\\circ} = ${n}$`,
+            ),
             S(`$\\frac{n(n - 3)}{2} = \\frac{${n}\\cdot ${n - 3}}{2} = ${(n * (n - 3)) / 2}$`),
           ],
           [
-            T('Avval tashqi burchakni toping.', 'Сначала найдите внешний угол.', 'First find the exterior angle.'),
-            T('Tomonlar soni $n = 360^\\circ : \\text{tashqi burchak}$.', 'Число сторон $n = 360^\\circ : \\text{внешний угол}$.', 'Number of sides $n = 360^\\circ / \\text{exterior angle}$.'),
+            T(
+              'Avval tashqi burchakni toping.',
+              'Сначала найдите внешний угол.',
+              'First find the exterior angle.',
+            ),
+            T(
+              'Tomonlar soni $n = 360^\\circ : \\text{tashqi burchak}$.',
+              'Число сторон $n = 360^\\circ : \\text{внешний угол}$.',
+              'Number of sides $n = 360^\\circ / \\text{exterior angle}$.',
+            ),
             S('$\\frac{n(n-3)}{2}$'),
           ],
           `(lambda k: k*(k - 3)/2)(360/(180 - Rational(${180 * (n - 2)}, ${n})))`,
@@ -1153,15 +1649,29 @@ const regularPolygons: SkillDef = {
       const k = r.int(1, 8);
       const cases = [
         {
-          c: 3 * (2 * k) * (2 * k) / 2,
+          c: (3 * (2 * k) * (2 * k)) / 2,
           m: 3,
-          stem: T(`Muntazam oltiburchakning tomoni $${2 * k}$. Uning yuzini toping.`, `Сторона правильного шестиугольника равна $${2 * k}$. Найдите его площадь.`, `A regular hexagon has side $${2 * k}$. Find its area.`),
+          stem: T(
+            `Muntazam oltiburchakning tomoni $${2 * k}$. Uning yuzini toping.`,
+            `Сторона правильного шестиугольника равна $${2 * k}$. Найдите его площадь.`,
+            `A regular hexagon has side $${2 * k}$. Find its area.`,
+          ),
           steps: [
-            T("Oltiburchak markazdan oltita teng tomonli uchburchakka bo'linadi.", 'Шестиугольник делится из центра на шесть равносторонних треугольников.', 'The hexagon splits into six equilateral triangles from its centre.'),
-            S(`$S = 6\\cdot \\frac{${2 * k}^2\\sqrt{3}}{4} = \\frac{3\\sqrt{3}}{2}\\cdot ${4 * k * k} = ${rad(6 * k * k, 3)}$`),
+            T(
+              "Oltiburchak markazdan oltita teng tomonli uchburchakka bo'linadi.",
+              'Шестиугольник делится из центра на шесть равносторонних треугольников.',
+              'The hexagon splits into six equilateral triangles from its centre.',
+            ),
+            S(
+              `$S = 6\\cdot \\frac{${2 * k}^2\\sqrt{3}}{4} = \\frac{3\\sqrt{3}}{2}\\cdot ${4 * k * k} = ${rad(6 * k * k, 3)}$`,
+            ),
           ],
           hints: [
-            T('Markazni uchlar bilan tutashtiring.', 'Соедините центр с вершинами.', 'Join the centre to the vertices.'),
+            T(
+              'Markazni uchlar bilan tutashtiring.',
+              'Соедините центр с вершинами.',
+              'Join the centre to the vertices.',
+            ),
             S('$S_{\\triangle} = \\frac{a^2\\sqrt{3}}{4}$'),
             S('$S = \\frac{3\\sqrt{3}}{2}a^2$'),
           ],
@@ -1170,7 +1680,11 @@ const regularPolygons: SkillDef = {
         {
           c: k,
           m: 3,
-          stem: T(`Radiusi $${k}$ bo'lgan aylanaga muntazam uchburchak ichki chizilgan. Uning tomonini toping.`, `В окружность радиуса $${k}$ вписан правильный треугольник. Найдите его сторону.`, `An equilateral triangle is inscribed in a circle of radius $${k}$. Find its side.`),
+          stem: T(
+            `Radiusi $${k}$ bo'lgan aylanaga muntazam uchburchak ichki chizilgan. Uning tomonini toping.`,
+            `В окружность радиуса $${k}$ вписан правильный треугольник. Найдите его сторону.`,
+            `An equilateral triangle is inscribed in a circle of radius $${k}$. Find its side.`,
+          ),
           steps: [
             S('$a = 2R\\sin\\frac{180^\\circ}{3} = 2R\\sin 60^\\circ = R\\sqrt{3}$'),
             S(`$a = ${rad(k, 3)}$`),
@@ -1185,14 +1699,30 @@ const regularPolygons: SkillDef = {
         {
           c: k,
           m: 3,
-          stem: T(`Muntazam uchburchakning tomoni $${6 * k}$. Unga ichki chizilgan aylana radiusini toping.`, `Сторона правильного треугольника равна $${6 * k}$. Найдите радиус вписанной окружности.`, `An equilateral triangle has side $${6 * k}$. Find the radius of its inscribed circle.`),
+          stem: T(
+            `Muntazam uchburchakning tomoni $${6 * k}$. Unga ichki chizilgan aylana radiusini toping.`,
+            `Сторона правильного треугольника равна $${6 * k}$. Найдите радиус вписанной окружности.`,
+            `An equilateral triangle has side $${6 * k}$. Find the radius of its inscribed circle.`,
+          ),
           steps: [
-            T(`Balandlik $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; markaz uni $2:1$ nisbatda bo'ladi.`, `Высота $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; центр делит её в отношении $2:1$.`, `The height is $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; the centre divides it in ratio $2:1$.`),
+            T(
+              `Balandlik $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; markaz uni $2:1$ nisbatda bo'ladi.`,
+              `Высота $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; центр делит её в отношении $2:1$.`,
+              `The height is $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; the centre divides it in ratio $2:1$.`,
+            ),
             S(`$r = \\frac{h}{3} = \\frac{a\\sqrt{3}}{6} = ${rad(k, 3)}$`),
           ],
           hints: [
-            T("Ichki aylana markazi medianalar kesishish nuqtasi.", 'Центр вписанной окружности — точка пересечения медиан.', 'The incentre is where the medians meet.'),
-            T("$r$ balandlikning uchdan biri.", '$r$ — треть высоты.', '$r$ is one third of the height.'),
+            T(
+              'Ichki aylana markazi medianalar kesishish nuqtasi.',
+              'Центр вписанной окружности — точка пересечения медиан.',
+              'The incentre is where the medians meet.',
+            ),
+            T(
+              '$r$ balandlikning uchdan biri.',
+              '$r$ — треть высоты.',
+              '$r$ is one third of the height.',
+            ),
             S('$r = \\frac{a\\sqrt{3}}{6}$'),
           ],
           ver: `${6 * k}/(2*tan(pi/3))`,
@@ -1200,13 +1730,25 @@ const regularPolygons: SkillDef = {
         {
           c: k,
           m: 2,
-          stem: T(`Radiusi $${k}$ bo'lgan aylanaga kvadrat ichki chizilgan. Kvadrat tomonini toping.`, `В окружность радиуса $${k}$ вписан квадрат. Найдите сторону квадрата.`, `A square is inscribed in a circle of radius $${k}$. Find the side of the square.`),
+          stem: T(
+            `Radiusi $${k}$ bo'lgan aylanaga kvadrat ichki chizilgan. Kvadrat tomonini toping.`,
+            `В окружность радиуса $${k}$ вписан квадрат. Найдите сторону квадрата.`,
+            `A square is inscribed in a circle of radius $${k}$. Find the side of the square.`,
+          ),
           steps: [
-            T(`Kvadrat diagonali aylana diametriga teng: $d = ${2 * k}$.`, `Диагональ квадрата равна диаметру: $d = ${2 * k}$.`, `The diagonal of the square is the diameter: $d = ${2 * k}$.`),
+            T(
+              `Kvadrat diagonali aylana diametriga teng: $d = ${2 * k}$.`,
+              `Диагональ квадрата равна диаметру: $d = ${2 * k}$.`,
+              `The diagonal of the square is the diameter: $d = ${2 * k}$.`,
+            ),
             S(`$a = \\frac{d}{\\sqrt{2}} = \\frac{${2 * k}}{\\sqrt{2}} = ${rad(k, 2)}$`),
           ],
           hints: [
-            T("Kvadrat diagonali aylanaga nisbatan qanday?", 'Чем является диагональ квадрата для окружности?', 'What is the diagonal of the square for the circle?'),
+            T(
+              'Kvadrat diagonali aylanaga nisbatan qanday?',
+              'Чем является диагональ квадрата для окружности?',
+              'What is the diagonal of the square for the circle?',
+            ),
             S('$d = a\\sqrt{2}$'),
             S('$a = R\\sqrt{2}$'),
           ],
@@ -1219,7 +1761,14 @@ const regularPolygons: SkillDef = {
       return mc(
         cs.stem,
         `$${correct}$`,
-        [rad(cs.c, other), rad(2 * cs.c, cs.m), String(cs.c), rad(cs.c, 6), String(cs.c * cs.m), rad(cs.c + 1, cs.m)].map((s) => `$${s}$`),
+        [
+          rad(cs.c, other),
+          rad(2 * cs.c, cs.m),
+          String(cs.c),
+          rad(cs.c, 6),
+          String(cs.c * cs.m),
+          rad(cs.c + 1, cs.m),
+        ].map((s) => `$${s}$`),
         cs.steps,
         cs.hints as [ReturnType<typeof T>, ReturnType<typeof T>, ReturnType<typeof T>],
         cs.ver,

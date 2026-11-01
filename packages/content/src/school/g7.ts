@@ -30,8 +30,8 @@ const polynomials: SkillDef = {
       const res = poly([R[0]!, 'x^2'], [R[1]!, 'x'], [R[2]!, '']);
       const expr = `(${ps}) ${minus ? '-' : '+'} (${qs})`;
       const what = [
-        T("$x^2$ oldidagi koeffitsiyentini", 'коэффициент при $x^2$', 'the coefficient of $x^2$'),
-        T("$x$ oldidagi koeffitsiyentini", 'коэффициент при $x$', 'the coefficient of $x$'),
+        T('$x^2$ oldidagi koeffitsiyentini', 'коэффициент при $x^2$', 'the coefficient of $x^2$'),
+        T('$x$ oldidagi koeffitsiyentini', 'коэффициент при $x$', 'the coefficient of $x$'),
         T('ozod hadini', 'свободный член', 'the constant term'),
       ][k]!;
       const v = R[k]!;
@@ -264,12 +264,16 @@ const specialProducts: SkillDef = {
           poly([A, 'x^2'], [2 * b, 'x'], [b * b, '']),
         ].map((s) => `$${s}$`),
         [
-          S(`$(a${b < 0 ? '-' : '+'}b)^2 = a^2 ${b < 0 ? '-' : '+'} 2ab + b^2$, $a = ${ax}$, $b = ${Math.abs(b)}$.`),
-          S(`$(${ax})^2 ${b < 0 ? '-' : '+'} 2\\cdot ${ax}\\cdot ${Math.abs(b)} + ${Math.abs(b)}^2 = ${correct}$.`),
+          S(
+            `$(a${b < 0 ? '-' : '+'}b)^2 = a^2 ${b < 0 ? '-' : '+'} 2ab + b^2$, $a = ${ax}$, $b = ${Math.abs(b)}$.`,
+          ),
+          S(
+            `$(${ax})^2 ${b < 0 ? '-' : '+'} 2\\cdot ${ax}\\cdot ${Math.abs(b)} + ${Math.abs(b)}^2 = ${correct}$.`,
+          ),
         ],
         [
           T(
-            "Ikkihadning kvadrati formulasini eslang.",
+            'Ikkihadning kvadrati formulasini eslang.',
             'Вспомните формулу квадрата двучлена.',
             'Recall the square of a binomial.',
           ),
@@ -301,14 +305,19 @@ const specialProducts: SkillDef = {
             `Compute in a convenient way: $${p}^2 - ${q}^2$`,
           ),
           v,
+          [S(`$${p}^2 - ${q}^2 = (${p} - ${q})(${p} + ${q})$`), S(`$= ${p - q}\\cdot 100 = ${v}$`)],
           [
-            S(`$${p}^2 - ${q}^2 = (${p} - ${q})(${p} + ${q})$`),
-            S(`$= ${p - q}\\cdot 100 = ${v}$`),
-          ],
-          [
-            T('Kvadratlar ayirmasi formulasini qo\'llang.', 'Примените формулу разности квадратов.', 'Use the difference of squares.'),
+            T(
+              "Kvadratlar ayirmasi formulasini qo'llang.",
+              'Примените формулу разности квадратов.',
+              'Use the difference of squares.',
+            ),
             S('$a^2 - b^2 = (a-b)(a+b)$'),
-            T(`$${p} + ${q} = 100$ — bu juda qulay.`, `$${p} + ${q} = 100$ — это очень удобно.`, `$${p} + ${q} = 100$ — very convenient.`),
+            T(
+              `$${p} + ${q} = 100$ — bu juda qulay.`,
+              `$${p} + ${q} = 100$ — это очень удобно.`,
+              `$${p} + ${q} = 100$ — very convenient.`,
+            ),
           ],
           `${p}**2 - ${q}**2`,
         );
@@ -319,14 +328,24 @@ const specialProducts: SkillDef = {
         const n = plus ? 100 + k : 100 - k;
         const v = n * n;
         return num(
-          T(`Qisqa ko'paytirish formulasi yordamida hisoblang: $${n}^2$`, `Вычислите с помощью формулы сокращённого умножения: $${n}^2$`, `Use a special product to compute $${n}^2$.`),
+          T(
+            `Qisqa ko'paytirish formulasi yordamida hisoblang: $${n}^2$`,
+            `Вычислите с помощью формулы сокращённого умножения: $${n}^2$`,
+            `Use a special product to compute $${n}^2$.`,
+          ),
           v,
           [
-            S(`$${n}^2 = (100 ${plus ? '+' : '-'} ${k})^2 = 10000 ${plus ? '+' : '-'} 2\\cdot100\\cdot${k} + ${k}^2$`),
+            S(
+              `$${n}^2 = (100 ${plus ? '+' : '-'} ${k})^2 = 10000 ${plus ? '+' : '-'} 2\\cdot100\\cdot${k} + ${k}^2$`,
+            ),
             S(`$= 10000 ${plus ? '+' : '-'} ${200 * k} + ${k * k} = ${v}$`),
           ],
           [
-            T(`$${n}$ ni $100$ ga yaqin son sifatida yozing.`, `Запишите $${n}$ через $100$.`, `Write $${n}$ in terms of $100$.`),
+            T(
+              `$${n}$ ni $100$ ga yaqin son sifatida yozing.`,
+              `Запишите $${n}$ через $100$.`,
+              `Write $${n}$ in terms of $100$.`,
+            ),
             S(`$(a ${plus ? '+' : '-'} b)^2 = a^2 ${plus ? '+' : '-'} 2ab + b^2$`),
             S(`$a = 100,\\ b = ${k}$`),
           ],
@@ -336,22 +355,34 @@ const specialProducts: SkillDef = {
       const k = r.int(2, 19);
       const v = 2500 - k * k;
       return num(
-        T(`Qulay usulda hisoblang: $${50 + k}\\cdot ${50 - k}$`, `Вычислите удобным способом: $${50 + k}\\cdot ${50 - k}$`, `Compute in a convenient way: $${50 + k}\\cdot ${50 - k}$`),
+        T(
+          `Qulay usulda hisoblang: $${50 + k}\\cdot ${50 - k}$`,
+          `Вычислите удобным способом: $${50 + k}\\cdot ${50 - k}$`,
+          `Compute in a convenient way: $${50 + k}\\cdot ${50 - k}$`,
+        ),
         v,
         [
           S(`$${50 + k}\\cdot ${50 - k} = (50 + ${k})(50 - ${k}) = 50^2 - ${k}^2$`),
           S(`$= 2500 - ${k * k} = ${v}$`),
         ],
         [
-          T('Ikkala son qaysi «yumaloq» sondan teng uzoqlikda?', 'От какого «круглого» числа оба числа равноудалены?', 'Which round number are both factors equally far from?'),
-          T(`Ikkalasi ham $50$ dan $${k}$ ga farq qiladi.`, `Оба отличаются от $50$ на $${k}$.`, `Both differ from $50$ by $${k}$.`),
+          T(
+            'Ikkala son qaysi «yumaloq» sondan teng uzoqlikda?',
+            'От какого «круглого» числа оба числа равноудалены?',
+            'Which round number are both factors equally far from?',
+          ),
+          T(
+            `Ikkalasi ham $50$ dan $${k}$ ga farq qiladi.`,
+            `Оба отличаются от $50$ на $${k}$.`,
+            `Both differ from $50$ by $${k}$.`,
+          ),
           S('$(a+b)(a-b) = a^2 - b^2$'),
         ],
         `${50 + k}*${50 - k}`,
       );
     },
     hard: (r) => {
-      let x0 = r.nz(-7, 9);
+      const x0 = r.nz(-7, 9);
       let y0 = r.nz(-7, 9);
       if (x0 === y0) y0 = x0 + 3;
       const s = x0 + y0;
@@ -364,7 +395,11 @@ const specialProducts: SkillDef = {
           v: s * s - 2 * p,
           f: `(a+b)^2 - 2ab = ${sp}^2 - 2\\cdot (${p})`,
           ver: 'r[0][0]**2 + r[0][1]**2',
-          h: T("$(a+b)^2$ ni oching — unda $a^2+b^2$ qatnashadi.", 'Раскройте $(a+b)^2$ — там есть $a^2+b^2$.', 'Expand $(a+b)^2$ — it contains $a^2+b^2$.'),
+          h: T(
+            '$(a+b)^2$ ni oching — unda $a^2+b^2$ qatnashadi.',
+            'Раскройте $(a+b)^2$ — там есть $a^2+b^2$.',
+            'Expand $(a+b)^2$ — it contains $a^2+b^2$.',
+          ),
           id: 'a^2 + b^2 = (a+b)^2 - 2ab',
         },
         {
@@ -372,7 +407,11 @@ const specialProducts: SkillDef = {
           v: s * s - 4 * p,
           f: `(a+b)^2 - 4ab = ${sp}^2 - 4\\cdot (${p})`,
           ver: '(r[0][0] - r[0][1])**2',
-          h: T("$(a-b)^2$ va $(a+b)^2$ faqat o'rta had bilan farq qiladi.", '$(a-b)^2$ и $(a+b)^2$ отличаются только средним членом.', '$(a-b)^2$ and $(a+b)^2$ differ only in the middle term.'),
+          h: T(
+            "$(a-b)^2$ va $(a+b)^2$ faqat o'rta had bilan farq qiladi.",
+            '$(a-b)^2$ и $(a+b)^2$ отличаются только средним членом.',
+            '$(a-b)^2$ and $(a+b)^2$ differ only in the middle term.',
+          ),
           id: '(a-b)^2 = (a+b)^2 - 4ab',
         },
         {
@@ -380,7 +419,11 @@ const specialProducts: SkillDef = {
           v: s ** 3 - 3 * p * s,
           f: `(a+b)^3 - 3ab(a+b) = ${sp}^3 - 3\\cdot (${p})\\cdot ${sp}`,
           ver: 'r[0][0]**3 + r[0][1]**3',
-          h: T("$(a+b)^3$ ni oching va $a^3+b^3$ ni ajrating.", 'Раскройте $(a+b)^3$ и выделите $a^3+b^3$.', 'Expand $(a+b)^3$ and isolate $a^3+b^3$.'),
+          h: T(
+            '$(a+b)^3$ ni oching va $a^3+b^3$ ni ajrating.',
+            'Раскройте $(a+b)^3$ и выделите $a^3+b^3$.',
+            'Expand $(a+b)^3$ and isolate $a^3+b^3$.',
+          ),
           id: 'a^3 + b^3 = (a+b)^3 - 3ab(a+b)',
         },
       ][kind]!;
@@ -397,7 +440,7 @@ const specialProducts: SkillDef = {
         ],
         [
           T(
-            "$a$ va $b$ ni alohida topish shart emas — ifodani $a+b$ va $ab$ orqali yozing.",
+            '$a$ va $b$ ni alohida topish shart emas — ifodani $a+b$ va $ab$ orqali yozing.',
             'Не нужно находить $a$ и $b$ по отдельности — выразите всё через $a+b$ и $ab$.',
             'No need to find $a$ and $b$ separately — express everything via $a+b$ and $ab$.',
           ),
@@ -457,9 +500,21 @@ const factoring: SkillDef = {
           ),
         ],
         [
-          T("Ikkala had uchun umumiy son va harfni toping.", 'Найдите общий числовой и буквенный множитель.', 'Find the common number and letter of both terms.'),
-          T(`Umumiy ko'paytuvchi: $${g}x$.`, `Общий множитель: $${g}x$.`, `The common factor is $${g}x$.`),
-          T("Javobni qavslarni ochib tekshiring.", 'Проверьте ответ, раскрыв скобки.', 'Check by expanding.'),
+          T(
+            'Ikkala had uchun umumiy son va harfni toping.',
+            'Найдите общий числовой и буквенный множитель.',
+            'Find the common number and letter of both terms.',
+          ),
+          T(
+            `Umumiy ko'paytuvchi: $${g}x$.`,
+            `Общий множитель: $${g}x$.`,
+            `The common factor is $${g}x$.`,
+          ),
+          T(
+            'Javobni qavslarni ochib tekshiring.',
+            'Проверьте ответ, раскрыв скобки.',
+            'Check by expanding.',
+          ),
         ],
         `(${g * u}*x**2 + (${g * v})*x).subs(x, 2)`,
         String(2 * g * (2 * u + v)),
@@ -474,11 +529,7 @@ const factoring: SkillDef = {
       const f = (m: number, n: number) => `(${lin(1, m)})(${lin(1, n)})`;
       const correct = f(p, q);
       return mc(
-        T(
-          `Ko'paytuvchilarga ajrating: $${e}$`,
-          `Разложите на множители: $${e}$`,
-          `Factor: $${e}$`,
-        ),
+        T(`Ko'paytuvchilarga ajrating: $${e}$`, `Разложите на множители: $${e}$`, `Factor: $${e}$`),
         `$${correct}$`,
         [f(-p, -q), f(p, -q), f(-p, q), f(p + q, 1), f(p * q, 1)].map((s) => `$${s}$`),
         [
@@ -532,14 +583,22 @@ const factoring: SkillDef = {
             S(`$(${a} - ${b})^2 = ${a - b}^2 = ${v}$`),
           ],
           [
-            T("Har bir sonni alohida kvadratga ko'tarmang.", 'Не возводите каждое число в квадрат отдельно.', "Don't square each number separately."),
-            T("Ifoda qaysi formulaga o'xshaydi?", 'На какую формулу похоже выражение?', 'Which identity does it look like?'),
+            T(
+              "Har bir sonni alohida kvadratga ko'tarmang.",
+              'Не возводите каждое число в квадрат отдельно.',
+              "Don't square each number separately.",
+            ),
+            T(
+              "Ifoda qaysi formulaga o'xshaydi?",
+              'На какую формулу похоже выражение?',
+              'Which identity does it look like?',
+            ),
             S('$a^2 - 2ab + b^2 = (a-b)^2$'),
           ],
           `${a}**2 - 2*${a}*${b} + ${b}**2`,
         );
       }
-      let x0 = r.nz(-6, 9);
+      const x0 = r.nz(-6, 9);
       let y0 = r.nz(-6, 9);
       if (x0 === y0) y0 = x0 - 2 || 1;
       if (kind === 0) {
@@ -562,8 +621,16 @@ const factoring: SkillDef = {
             S(`$= ${p}\\cdot (${d}) = ${v}$`),
           ],
           [
-            T("$x$ va $y$ ni topish shart emas.", 'Находить $x$ и $y$ не нужно.', "You don't need $x$ and $y$ themselves."),
-            T("Ikkala hadda qanday umumiy ko'paytuvchi bor?", 'Какой общий множитель у обоих членов?', 'What factor do both terms share?'),
+            T(
+              '$x$ va $y$ ni topish shart emas.',
+              'Находить $x$ и $y$ не нужно.',
+              "You don't need $x$ and $y$ themselves.",
+            ),
+            T(
+              "Ikkala hadda qanday umumiy ko'paytuvchi bor?",
+              'Какой общий множитель у обоих членов?',
+              'What factor do both terms share?',
+            ),
             S('$x^2y - xy^2 = xy(x-y)$'),
           ],
           `(lambda r: r[0][0]**2*r[0][1] - r[0][0]*r[0][1]**2)(solve([x - y - (${d}), x*y - (${p})], [x, y]))`,
@@ -585,12 +652,22 @@ const factoring: SkillDef = {
             `Выносим общий множитель: $x^3y + xy^3 = xy(x^2 + y^2)$.`,
             `Factor: $x^3y + xy^3 = xy(x^2 + y^2)$.`,
           ),
-          S(`$x^2 + y^2 = (x+y)^2 - 2xy = ${s * s} - ${2 * p < 0 ? `(${2 * p})` : 2 * p} = ${s * s - 2 * p}$`),
+          S(
+            `$x^2 + y^2 = (x+y)^2 - 2xy = ${s * s} - ${2 * p < 0 ? `(${2 * p})` : 2 * p} = ${s * s - 2 * p}$`,
+          ),
           S(`$xy(x^2+y^2) = ${p}\\cdot ${s * s - 2 * p} = ${v}$`),
         ],
         [
-          T("Avval umumiy ko'paytuvchini chiqaring.", 'Сначала вынесите общий множитель.', 'First take out the common factor.'),
-          T("Qavs ichida $x^2+y^2$ qoladi.", 'В скобках останется $x^2+y^2$.', 'What remains in brackets is $x^2+y^2$.'),
+          T(
+            "Avval umumiy ko'paytuvchini chiqaring.",
+            'Сначала вынесите общий множитель.',
+            'First take out the common factor.',
+          ),
+          T(
+            'Qavs ichida $x^2+y^2$ qoladi.',
+            'В скобках останется $x^2+y^2$.',
+            'What remains in brackets is $x^2+y^2$.',
+          ),
           S('$x^2+y^2 = (x+y)^2 - 2xy$'),
         ],
         `(lambda r: r[0][0]**3*r[0][1] + r[0][0]*r[0][1]**3)(solve([x + y - (${s}), x*y - (${p})], [x, y]))`,
@@ -602,7 +679,11 @@ const factoring: SkillDef = {
 // ───────────────────────────── Geometry basics ─────────────────────────────
 const geomBasics: SkillDef = {
   id: 'g7-geom-basics',
-  title: T("Nuqta, to'g'ri chiziq, kesma, burchak", 'Точка, прямая, отрезок, угол', 'Points, lines, segments, angles'),
+  title: T(
+    "Nuqta, to'g'ri chiziq, kesma, burchak",
+    'Точка, прямая, отрезок, угол',
+    'Points, lines, segments, angles',
+  ),
   theory: T(
     "Geometriyaning asosiy figuralari: nuqta, to'g'ri chiziq, nur va kesma. Kesma uzunligi o'lchanadi; agar $B$ nuqta $A$ va $C$ orasida yotsa, $AC=AB+BC$. Kesmaning o'rtasi uni ikkita teng qismga bo'ladi. Burchak — bir nuqtadan chiqqan ikki nur. Yoyiq burchak $180^\\circ$, to'g'ri burchak $90^\\circ$, o'tkir burchak $90^\\circ$ dan kichik, o'tmas burchak $90^\\circ$ dan katta. Qo'shni burchaklar (bitta tomoni umumiy, qolgan ikkitasi bitta to'g'ri chiziq hosil qiladi) yig'indisi $180^\\circ$. Vertikal burchaklar teng. Burchak bissektrisasi burchakni teng ikkiga bo'ladi. Misol: qo'shni burchaklardan biri ikkinchisidan $40^\\circ$ katta bo'lsa, $x+(x+40^\\circ)=180^\\circ$, $x=70^\\circ$, katta burchak $110^\\circ$. Tipik xato: vertikal burchaklarni qo'shni deb hisoblab, yig'indini $180^\\circ$ ga tenglash, yoki nuqtalar tartibini (qaysi nuqta o'rtada) hisobga olmaslik. Bu tushunchalar barcha keyingi geometriya mavzularining poydevori.",
     'Основные фигуры геометрии: точка, прямая, луч и отрезок. Длину отрезка измеряют; если точка $B$ лежит между $A$ и $C$, то $AC=AB+BC$. Середина отрезка делит его на две равные части. Угол — фигура из двух лучей с общим началом. Развёрнутый угол равен $180^\\circ$, прямой — $90^\\circ$, острый меньше $90^\\circ$, тупой больше $90^\\circ$. Смежные углы (одна сторона общая, две другие образуют прямую) в сумме дают $180^\\circ$. Вертикальные углы равны. Биссектриса делит угол пополам. Пример: если один из смежных углов на $40^\\circ$ больше другого, то $x+(x+40^\\circ)=180^\\circ$, $x=70^\\circ$, больший угол $110^\\circ$. Типичные ошибки: считать вертикальные углы смежными и приравнивать их сумму к $180^\\circ$; не учитывать порядок точек на прямой (какая точка лежит между). Эти понятия — фундамент всей дальнейшей геометрии.',
@@ -620,12 +701,24 @@ const geomBasics: SkillDef = {
         ),
         v,
         [
-          T("Qo'shni burchaklar yig'indisi $180^\\circ$.", 'Сумма смежных углов равна $180^\\circ$.', 'Adjacent angles add up to $180^\\circ$.'),
+          T(
+            "Qo'shni burchaklar yig'indisi $180^\\circ$.",
+            'Сумма смежных углов равна $180^\\circ$.',
+            'Adjacent angles add up to $180^\\circ$.',
+          ),
           S(`$180^\\circ - ${a}^\\circ = ${v}^\\circ$`),
         ],
         [
-          T("Qo'shni burchaklarning tashqi tomonlari qanday chiziq hosil qiladi?", 'Какую линию образуют внешние стороны смежных углов?', 'What do the outer sides of adjacent angles form?'),
-          T("Ular yoyiq burchakni, ya'ni $180^\\circ$ ni tashkil qiladi.", 'Они образуют развёрнутый угол, то есть $180^\\circ$.', 'They form a straight angle, i.e. $180^\\circ$.'),
+          T(
+            "Qo'shni burchaklarning tashqi tomonlari qanday chiziq hosil qiladi?",
+            'Какую линию образуют внешние стороны смежных углов?',
+            'What do the outer sides of adjacent angles form?',
+          ),
+          T(
+            "Ular yoyiq burchakni, ya'ni $180^\\circ$ ni tashkil qiladi.",
+            'Они образуют развёрнутый угол, то есть $180^\\circ$.',
+            'They form a straight angle, i.e. $180^\\circ$.',
+          ),
           S(`$180 - ${a}$`),
         ],
         `180 - ${a}`,
@@ -644,19 +737,44 @@ const geomBasics: SkillDef = {
           ),
           big,
           [
-            T(`Kichik burchak $x$, katta $x + ${k}$: $x + x + ${k} = 180$.`, `Меньший угол $x$, больший $x + ${k}$: $x + x + ${k} = 180$.`, `Let the smaller be $x$, the larger $x + ${k}$: $x + x + ${k} = 180$.`),
+            T(
+              `Kichik burchak $x$, katta $x + ${k}$: $x + x + ${k} = 180$.`,
+              `Меньший угол $x$, больший $x + ${k}$: $x + x + ${k} = 180$.`,
+              `Let the smaller be $x$, the larger $x + ${k}$: $x + x + ${k} = 180$.`,
+            ),
             S(`$2x = ${180 - k}$, $x = ${(180 - k) / 2}$, $x + ${k} = ${big}$`),
           ],
           [
-            T("Qo'shni burchaklar yig'indisini eslang.", 'Вспомните сумму смежных углов.', 'Recall the sum of adjacent angles.'),
-            T('Kichik burchakni $x$ deb belgilang.', 'Обозначьте меньший угол через $x$.', 'Call the smaller angle $x$.'),
+            T(
+              "Qo'shni burchaklar yig'indisini eslang.",
+              'Вспомните сумму смежных углов.',
+              'Recall the sum of adjacent angles.',
+            ),
+            T(
+              'Kichik burchakni $x$ deb belgilang.',
+              'Обозначьте меньший угол через $x$.',
+              'Call the smaller angle $x$.',
+            ),
             S(`$2x + ${k} = 180$`),
           ],
           `solve(Eq(x + x + ${k}, 180), x)[0] + ${k}`,
         );
       }
       if (kind === 1) {
-        const pair = r.pick([[1, 2], [1, 3], [1, 5], [2, 3], [3, 7], [4, 5], [1, 4], [2, 7], [5, 7], [7, 8], [1, 8], [4, 11]]);
+        const pair = r.pick([
+          [1, 2],
+          [1, 3],
+          [1, 5],
+          [2, 3],
+          [3, 7],
+          [4, 5],
+          [1, 4],
+          [2, 7],
+          [5, 7],
+          [7, 8],
+          [1, 8],
+          [4, 11],
+        ]);
         const [m, n] = pair as [number, number];
         const unit = 180 / (m + n);
         const v = n * unit;
@@ -668,12 +786,24 @@ const geomBasics: SkillDef = {
           ),
           v,
           [
-            T(`Burchaklar $${m}k$ va $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`, `Углы $${m}k$ и $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`, `The angles are $${m}k$ and $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`),
+            T(
+              `Burchaklar $${m}k$ va $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
+              `Углы $${m}k$ и $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
+              `The angles are $${m}k$ and $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
+            ),
             S(`$${n}\\cdot ${unit}^\\circ = ${v}^\\circ$`),
           ],
           [
-            T(`Burchaklarni $${m}k$ va $${n}k$ deb belgilang.`, `Обозначьте углы как $${m}k$ и $${n}k$.`, `Write the angles as $${m}k$ and $${n}k$.`),
-            T(`Ularning yig'indisi $180^\\circ$.`, `Их сумма равна $180^\\circ$.`, `Their sum is $180^\\circ$.`),
+            T(
+              `Burchaklarni $${m}k$ va $${n}k$ deb belgilang.`,
+              `Обозначьте углы как $${m}k$ и $${n}k$.`,
+              `Write the angles as $${m}k$ and $${n}k$.`,
+            ),
+            T(
+              `Ularning yig'indisi $180^\\circ$.`,
+              `Их сумма равна $180^\\circ$.`,
+              `Their sum is $180^\\circ$.`,
+            ),
             S(`$k = 180 : ${m + n}$`),
           ],
           `180*${n}/(${m}+${n})`,
@@ -689,13 +819,33 @@ const geomBasics: SkillDef = {
         ),
         v,
         [
-          T(`Vertikal burchaklar teng: har biri $${sum}^\\circ : 2 = ${sum / 2}^\\circ$.`, `Вертикальные углы равны: каждый $${sum}^\\circ : 2 = ${sum / 2}^\\circ$.`, `Vertical angles are equal: each is $${sum}^\\circ / 2 = ${sum / 2}^\\circ$.`),
-          T(`Qolgan burchak unga qo'shni: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`, `Остальной угол смежен с ним: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`, `The other angle is adjacent to it: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`),
+          T(
+            `Vertikal burchaklar teng: har biri $${sum}^\\circ : 2 = ${sum / 2}^\\circ$.`,
+            `Вертикальные углы равны: каждый $${sum}^\\circ : 2 = ${sum / 2}^\\circ$.`,
+            `Vertical angles are equal: each is $${sum}^\\circ / 2 = ${sum / 2}^\\circ$.`,
+          ),
+          T(
+            `Qolgan burchak unga qo'shni: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`,
+            `Остальной угол смежен с ним: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`,
+            `The other angle is adjacent to it: $180^\\circ - ${sum / 2}^\\circ = ${v}^\\circ$.`,
+          ),
         ],
         [
-          T('Vertikal burchaklar haqida nima bilasiz?', 'Что вы знаете о вертикальных углах?', 'What do you know about vertical angles?'),
-          T(`Har bir vertikal burchak $${sum / 2}^\\circ$.`, `Каждый вертикальный угол равен $${sum / 2}^\\circ$.`, `Each vertical angle is $${sum / 2}^\\circ$.`),
-          T("Endi qo'shni burchakni toping.", 'Теперь найдите смежный угол.', 'Now find the adjacent angle.'),
+          T(
+            'Vertikal burchaklar haqida nima bilasiz?',
+            'Что вы знаете о вертикальных углах?',
+            'What do you know about vertical angles?',
+          ),
+          T(
+            `Har bir vertikal burchak $${sum / 2}^\\circ$.`,
+            `Каждый вертикальный угол равен $${sum / 2}^\\circ$.`,
+            `Each vertical angle is $${sum / 2}^\\circ$.`,
+          ),
+          T(
+            "Endi qo'shni burchakni toping.",
+            'Теперь найдите смежный угол.',
+            'Now find the adjacent angle.',
+          ),
         ],
         `180 - ${sum}/2`,
       );
@@ -713,13 +863,29 @@ const geomBasics: SkillDef = {
           ),
           v,
           [
-            S(`$\\angle BOC = 180^\\circ - ${a}^\\circ = ${180 - a}^\\circ$, $\\angle MOB = ${a}^\\circ : 2 = ${a / 2}^\\circ$`),
-            S(`$\\angle MOC = \\angle MOB + \\angle BOC = ${a / 2}^\\circ + ${180 - a}^\\circ = ${v}^\\circ$`),
+            S(
+              `$\\angle BOC = 180^\\circ - ${a}^\\circ = ${180 - a}^\\circ$, $\\angle MOB = ${a}^\\circ : 2 = ${a / 2}^\\circ$`,
+            ),
+            S(
+              `$\\angle MOC = \\angle MOB + \\angle BOC = ${a / 2}^\\circ + ${180 - a}^\\circ = ${v}^\\circ$`,
+            ),
           ],
           [
-            T('Chizma chizing: $OA$ va $OC$ bitta to\'g\'ri chiziqda yotadi.', 'Сделайте чертёж: $OA$ и $OC$ лежат на одной прямой.', 'Draw it: $OA$ and $OC$ lie on one line.'),
-            T('$\\angle BOC$ va $\\angle MOB$ ni alohida toping.', 'Найдите отдельно $\\angle BOC$ и $\\angle MOB$.', 'Find $\\angle BOC$ and $\\angle MOB$ separately.'),
-            T("$\\angle MOC$ — ular yig'indisi.", '$\\angle MOC$ — их сумма.', '$\\angle MOC$ is their sum.'),
+            T(
+              "Chizma chizing: $OA$ va $OC$ bitta to'g'ri chiziqda yotadi.",
+              'Сделайте чертёж: $OA$ и $OC$ лежат на одной прямой.',
+              'Draw it: $OA$ and $OC$ lie on one line.',
+            ),
+            T(
+              '$\\angle BOC$ va $\\angle MOB$ ni alohida toping.',
+              'Найдите отдельно $\\angle BOC$ и $\\angle MOB$.',
+              'Find $\\angle BOC$ and $\\angle MOB$ separately.',
+            ),
+            T(
+              "$\\angle MOC$ — ular yig'indisi.",
+              '$\\angle MOC$ — их сумма.',
+              '$\\angle MOC$ is their sum.',
+            ),
           ],
           `${a}/2 + (180 - ${a})`,
         );
@@ -737,12 +903,28 @@ const geomBasics: SkillDef = {
           v,
           [
             S(`$MB = ${a} : 2 = ${a / 2}$, $BN = ${b} : 2 = ${b / 2}$`),
-            T(`$B$ nuqta $M$ va $N$ orasida: $MN = MB + BN = ${v}$.`, `$B$ лежит между $M$ и $N$: $MN = MB + BN = ${v}$.`, `$B$ lies between $M$ and $N$: $MN = MB + BN = ${v}$.`),
+            T(
+              `$B$ nuqta $M$ va $N$ orasida: $MN = MB + BN = ${v}$.`,
+              `$B$ лежит между $M$ и $N$: $MN = MB + BN = ${v}$.`,
+              `$B$ lies between $M$ and $N$: $MN = MB + BN = ${v}$.`,
+            ),
           ],
           [
-            T('Chizma chizing va nuqtalarni tartib bilan joylashtiring.', 'Сделайте чертёж, расположив точки по порядку.', 'Draw the points in order.'),
-            T("$MN$ ikki bo'lakdan iborat: $MB$ va $BN$.", '$MN$ состоит из двух частей: $MB$ и $BN$.', '$MN$ consists of $MB$ and $BN$.'),
-            T("Har bir bo'lak — tegishli kesmaning yarmi.", 'Каждая часть — половина соответствующего отрезка.', 'Each part is half of its segment.'),
+            T(
+              'Chizma chizing va nuqtalarni tartib bilan joylashtiring.',
+              'Сделайте чертёж, расположив точки по порядку.',
+              'Draw the points in order.',
+            ),
+            T(
+              "$MN$ ikki bo'lakdan iborat: $MB$ va $BN$.",
+              '$MN$ состоит из двух частей: $MB$ и $BN$.',
+              '$MN$ consists of $MB$ and $BN$.',
+            ),
+            T(
+              "Har bir bo'lak — tegishli kesmaning yarmi.",
+              'Каждая часть — половина соответствующего отрезка.',
+              'Each part is half of its segment.',
+            ),
           ],
           `${a}/2 + ${b}/2`,
         );
@@ -759,11 +941,23 @@ const geomBasics: SkillDef = {
         v,
         [
           S(`$MB = ${big} : 2 = ${big / 2}$, $NB = ${small} : 2 = ${small / 2}$`),
-          T(`Ikkala nuqta ham $B$ dan bir tomonda: $MN = MB - NB = ${v}$.`, `Обе точки по одну сторону от $B$: $MN = MB - NB = ${v}$.`, `Both points are on the same side of $B$: $MN = MB - NB = ${v}$.`),
+          T(
+            `Ikkala nuqta ham $B$ dan bir tomonda: $MN = MB - NB = ${v}$.`,
+            `Обе точки по одну сторону от $B$: $MN = MB - NB = ${v}$.`,
+            `Both points are on the same side of $B$: $MN = MB - NB = ${v}$.`,
+          ),
         ],
         [
-          T('Chizma chizing: $C$ nuqta $A$ va $B$ orasida.', 'Сделайте чертёж: точка $C$ между $A$ и $B$.', 'Draw it: $C$ is between $A$ and $B$.'),
-          T('$B$ dan $M$ gacha va $B$ dan $N$ gacha masofalarni toping.', 'Найдите расстояния от $B$ до $M$ и до $N$.', 'Find the distances from $B$ to $M$ and to $N$.'),
+          T(
+            'Chizma chizing: $C$ nuqta $A$ va $B$ orasida.',
+            'Сделайте чертёж: точка $C$ между $A$ и $B$.',
+            'Draw it: $C$ is between $A$ and $B$.',
+          ),
+          T(
+            '$B$ dan $M$ gacha va $B$ dan $N$ gacha masofalarni toping.',
+            'Найдите расстояния от $B$ до $M$ и до $N$.',
+            'Find the distances from $B$ to $M$ and to $N$.',
+          ),
           S('$MN = MB - NB$'),
         ],
         `${big}/2 - ${small}/2`,
@@ -784,7 +978,11 @@ const crit = {
     'По стороне и двум прилежащим к ней углам (2-й признак)',
     'Angle-side-angle (ASA)',
   ),
-  sss: opt("Uch tomon bo'yicha (3-alomat)", 'По трём сторонам (3-й признак)', 'Side-side-side (SSS)'),
+  sss: opt(
+    "Uch tomon bo'yicha (3-alomat)",
+    'По трём сторонам (3-й признак)',
+    'Side-side-side (SSS)',
+  ),
   aaa: opt("Uch burchak bo'yicha", 'По трём углам', 'Angle-angle-angle (AAA)'),
   ssa: opt(
     "Ikki tomon va ulardan biriga qarshi burchak bo'yicha",
@@ -795,7 +993,11 @@ const crit = {
 
 const triangleCongruence: SkillDef = {
   id: 'g7-triangle-congruence',
-  title: T('Uchburchaklar tengligi alomatlari', 'Признаки равенства треугольников', 'Triangle congruence'),
+  title: T(
+    'Uchburchaklar tengligi alomatlari',
+    'Признаки равенства треугольников',
+    'Triangle congruence',
+  ),
   theory: T(
     "Ikki uchburchak teng deyiladi, agar ularni ustma-ust qo'yish mumkin bo'lsa; bunda mos tomonlar va mos burchaklar teng. Tenglik alomatlari: 1-alomat (TBT): ikki tomon va ular orasidagi burchak mos ravishda teng bo'lsa; 2-alomat (BTB): bir tomon va unga yopishgan ikki burchak teng bo'lsa; 3-alomat (TTT): uchala tomon teng bo'lsa. Uch burchakning tengligi yetarli emas (o'xshash, lekin har xil kattalikdagi uchburchaklar bor). Teng uchburchaklarda teng tomonlar qarshisida teng burchaklar yotadi. Misol: $AB$ va $CD$ kesmalar $O$ nuqtada kesishadi va $O$ ikkalasining o'rtasi bo'lsa, $AO=OB$, $CO=OD$, $\\angle AOC=\\angle BOD$ (vertikal), demak 1-alomat bo'yicha $\\triangle AOC=\\triangle BOD$ va $AC=BD$. Teng yonli uchburchakda asosga tushirilgan mediana ham bissektrisa, ham balandlik bo'ladi. Tipik xato: burchak berilgan tomonlar orasida emasligini sezmasdan 1-alomatni qo'llash. Alomatlar isbotlash masalalarida va noma'lum kesma yoki burchakni teng uchburchakdan «ko'chirish» uchun ishlatiladi.",
     'Два треугольника равны, если их можно совместить наложением; тогда равны соответствующие стороны и углы. Признаки равенства: 1-й (СУС): две стороны и угол между ними; 2-й (УСУ): сторона и два прилежащих к ней угла; 3-й (ССС): три стороны. Равенства трёх углов недостаточно (бывают подобные треугольники разного размера). В равных треугольниках против равных сторон лежат равные углы. Пример: отрезки $AB$ и $CD$ пересекаются в точке $O$, которая является серединой каждого; тогда $AO=OB$, $CO=OD$, $\\angle AOC=\\angle BOD$ (вертикальные), значит $\\triangle AOC=\\triangle BOD$ по 1-му признаку и $AC=BD$. В равнобедренном треугольнике медиана к основанию является и биссектрисой, и высотой. Типичная ошибка: применять 1-й признак, когда угол не лежит между данными сторонами. Признаки используются в задачах на доказательство и чтобы «перенести» неизвестный отрезок или угол из равного треугольника.',
@@ -810,16 +1012,30 @@ const triangleCongruence: SkillDef = {
       const be = r.int(20, 60);
       const cond = [
         S(`$AB = DE = ${a}$, $AC = DF = ${b}$, $\\angle A = \\angle D = ${al}^\\circ$`),
-        S(`$AB = DE = ${a}$, $\\angle A = \\angle D = ${al}^\\circ$, $\\angle B = \\angle E = ${be}^\\circ$`),
+        S(
+          `$AB = DE = ${a}$, $\\angle A = \\angle D = ${al}^\\circ$, $\\angle B = \\angle E = ${be}^\\circ$`,
+        ),
         S(`$AB = DE = ${a}$, $BC = EF = ${b}$, $AC = DF = ${a + b - 2}$`),
       ][kind]!;
       const options = [crit.sas, crit.asa, crit.sss];
       const correct = options[kind]!;
       const dis = [...options.filter((_, i) => i !== kind), crit.aaa, crit.ssa];
       const why = [
-        T('$\\angle A$ — $AB$ va $AC$ tomonlar orasidagi burchak.', '$\\angle A$ лежит между сторонами $AB$ и $AC$.', '$\\angle A$ is between sides $AB$ and $AC$.'),
-        T('$\\angle A$ va $\\angle B$ — $AB$ tomonga yopishgan burchaklar.', '$\\angle A$ и $\\angle B$ прилежат к стороне $AB$.', '$\\angle A$ and $\\angle B$ are adjacent to side $AB$.'),
-        T('Uchala tomon mos ravishda teng.', 'Все три стороны соответственно равны.', 'All three pairs of sides are equal.'),
+        T(
+          '$\\angle A$ — $AB$ va $AC$ tomonlar orasidagi burchak.',
+          '$\\angle A$ лежит между сторонами $AB$ и $AC$.',
+          '$\\angle A$ is between sides $AB$ and $AC$.',
+        ),
+        T(
+          '$\\angle A$ va $\\angle B$ — $AB$ tomonga yopishgan burchaklar.',
+          '$\\angle A$ и $\\angle B$ прилежат к стороне $AB$.',
+          '$\\angle A$ and $\\angle B$ are adjacent to side $AB$.',
+        ),
+        T(
+          'Uchala tomon mos ravishda teng.',
+          'Все три стороны соответственно равны.',
+          'All three pairs of sides are equal.',
+        ),
       ][kind]!;
       return mc(
         T(
@@ -830,13 +1046,29 @@ const triangleCongruence: SkillDef = {
         correct,
         dis,
         [
-          T("Berilgan elementlar qanday joylashganini aniqlaymiz.", 'Определяем, как расположены данные элементы.', 'Look at how the given elements are arranged.'),
+          T(
+            'Berilgan elementlar qanday joylashganini aniqlaymiz.',
+            'Определяем, как расположены данные элементы.',
+            'Look at how the given elements are arranged.',
+          ),
           why,
         ],
         [
-          T("Nechta tomon va nechta burchak berilgan?", 'Сколько сторон и сколько углов дано?', 'How many sides and how many angles are given?'),
-          T("Burchak berilgan tomonlar orasidami yoki ularga yopishganmi?", 'Угол лежит между данными сторонами или прилежит к стороне?', 'Is the angle between the given sides or adjacent to the given side?'),
-          T("Uchta alomatni eslang: TBT, BTB, TTT.", 'Вспомните три признака: СУС, УСУ, ССС.', 'Recall the three criteria: SAS, ASA, SSS.'),
+          T(
+            'Nechta tomon va nechta burchak berilgan?',
+            'Сколько сторон и сколько углов дано?',
+            'How many sides and how many angles are given?',
+          ),
+          T(
+            'Burchak berilgan tomonlar orasidami yoki ularga yopishganmi?',
+            'Угол лежит между данными сторонами или прилежит к стороне?',
+            'Is the angle between the given sides or adjacent to the given side?',
+          ),
+          T(
+            'Uchta alomatni eslang: TBT, BTB, TTT.',
+            'Вспомните три признака: СУС, УСУ, ССС.',
+            'Recall the three criteria: SAS, ASA, SSS.',
+          ),
         ],
       );
     },
@@ -854,18 +1086,40 @@ const triangleCongruence: SkillDef = {
           ),
           c,
           [
-            T(`Teng uchburchaklarda mos tomonlar teng: $DE = ${a}$, $EF = ${b}$, perimetrlar ham teng.`, `В равных треугольниках соответственные стороны равны: $DE = ${a}$, $EF = ${b}$, периметры тоже равны.`, `Corresponding sides are equal: $DE = ${a}$, $EF = ${b}$, and the perimeters are equal.`),
+            T(
+              `Teng uchburchaklarda mos tomonlar teng: $DE = ${a}$, $EF = ${b}$, perimetrlar ham teng.`,
+              `В равных треугольниках соответственные стороны равны: $DE = ${a}$, $EF = ${b}$, периметры тоже равны.`,
+              `Corresponding sides are equal: $DE = ${a}$, $EF = ${b}$, and the perimeters are equal.`,
+            ),
             S(`$DF = ${P} - ${a} - ${b} = ${c}$`),
           ],
           [
-            T('Qaysi tomonlar mos keladi? Harflar tartibiga qarang.', 'Какие стороны соответствуют? Посмотрите на порядок букв.', 'Which sides correspond? Look at the order of letters.'),
-            T('$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.', '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.', '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.'),
+            T(
+              'Qaysi tomonlar mos keladi? Harflar tartibiga qarang.',
+              'Какие стороны соответствуют? Посмотрите на порядок букв.',
+              'Which sides correspond? Look at the order of letters.',
+            ),
+            T(
+              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+            ),
             S(`$DF = P - DE - EF$`),
           ],
           `${P} - ${a} - ${b}`,
         );
       }
-      const tri = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [20, 21, 29], [21, 20, 29]]) as number[];
+      const tri = r.pick([
+        [3, 4, 5],
+        [4, 3, 5],
+        [5, 12, 13],
+        [12, 5, 13],
+        [8, 15, 17],
+        [15, 8, 17],
+        [7, 24, 25],
+        [20, 21, 29],
+        [21, 20, 29],
+      ]) as number[];
       const kk = tri[2]! > 20 ? 1 : r.int(1, 3);
       const half = tri[0]! * kk;
       const m = tri[1]! * kk;
@@ -880,13 +1134,29 @@ const triangleCongruence: SkillDef = {
         ),
         m,
         [
-          T(`$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$, chunki $AB = BC$ va $AD = \\frac{AC}{2}$.`, `$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$, так как $AB = BC$ и $AD = \\frac{AC}{2}$.`, `$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$ because $AB = BC$ and $AD = \\frac{AC}{2}$.`),
+          T(
+            `$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$, chunki $AB = BC$ va $AD = \\frac{AC}{2}$.`,
+            `$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$, так как $AB = BC$ и $AD = \\frac{AC}{2}$.`,
+            `$AB + AD = \\frac{AB + BC + AC}{2} = \\frac{${P}}{2} = ${P / 2}$ because $AB = BC$ and $AD = \\frac{AC}{2}$.`,
+          ),
           S(`$BD = P_{ABD} - (AB + AD) = ${Q} - ${P / 2} = ${m}$`),
         ],
         [
-          T('Mediana $AC$ ni teng ikkiga bo\'ladi.', 'Медиана делит $AC$ пополам.', 'The median halves $AC$.'),
-          T('$AB + AD$ yig\'indisi perimetrning qanday qismi?', 'Какую часть периметра составляет $AB + AD$?', 'What part of the perimeter is $AB + AD$?'),
-          T(`$AB + AD = ${P / 2}$; qolgani $BD$.`, `$AB + AD = ${P / 2}$; остаток — это $BD$.`, `$AB + AD = ${P / 2}$; the rest is $BD$.`),
+          T(
+            "Mediana $AC$ ni teng ikkiga bo'ladi.",
+            'Медиана делит $AC$ пополам.',
+            'The median halves $AC$.',
+          ),
+          T(
+            "$AB + AD$ yig'indisi perimetrning qanday qismi?",
+            'Какую часть периметра составляет $AB + AD$?',
+            'What part of the perimeter is $AB + AD$?',
+          ),
+          T(
+            `$AB + AD = ${P / 2}$; qolgani $BD$.`,
+            `$AB + AD = ${P / 2}$; остаток — это $BD$.`,
+            `$AB + AD = ${P / 2}$; the rest is $BD$.`,
+          ),
         ],
         `${Q} - ${P}/2`,
       );
@@ -904,14 +1174,34 @@ const triangleCongruence: SkillDef = {
         ),
         v,
         [
-          T(`$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (vertikal burchaklar).`, `$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (вертикальные).`, `$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (vertical angles).`),
-          T(`1-alomat (TBT) bo'yicha $\\triangle AOC = \\triangle BOD$, demak $BD = AC = ${c}$.`, `По 1-му признаку (СУС) $\\triangle AOC = \\triangle BOD$, значит $BD = AC = ${c}$.`, `By SAS, $\\triangle AOC \\cong \\triangle BOD$, so $BD = AC = ${c}$.`),
+          T(
+            `$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (vertikal burchaklar).`,
+            `$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (вертикальные).`,
+            `$AO = OB = ${m}$, $CO = OD = ${n}$, $\\angle AOC = \\angle BOD$ (vertical angles).`,
+          ),
+          T(
+            `1-alomat (TBT) bo'yicha $\\triangle AOC = \\triangle BOD$, demak $BD = AC = ${c}$.`,
+            `По 1-му признаку (СУС) $\\triangle AOC = \\triangle BOD$, значит $BD = AC = ${c}$.`,
+            `By SAS, $\\triangle AOC \\cong \\triangle BOD$, so $BD = AC = ${c}$.`,
+          ),
           S(`$P_{BOD} = OB + OD + BD = ${m} + ${n} + ${c} = ${v}$`),
         ],
         [
-          T('Chizma chizing va teng kesmalarni belgilang.', 'Сделайте чертёж и отметьте равные отрезки.', 'Draw a figure and mark equal segments.'),
-          T("$\\triangle AOC$ va $\\triangle BOD$ ni solishtiring — ular orasida qanday burchaklar bor?", 'Сравните $\\triangle AOC$ и $\\triangle BOD$ — какие углы между данными сторонами?', 'Compare $\\triangle AOC$ and $\\triangle BOD$ — what angles lie between the known sides?'),
-          T('Uchburchaklar teng, shuning uchun $BD = AC$.', 'Треугольники равны, поэтому $BD = AC$.', 'The triangles are congruent, so $BD = AC$.'),
+          T(
+            'Chizma chizing va teng kesmalarni belgilang.',
+            'Сделайте чертёж и отметьте равные отрезки.',
+            'Draw a figure and mark equal segments.',
+          ),
+          T(
+            '$\\triangle AOC$ va $\\triangle BOD$ ni solishtiring — ular orasida qanday burchaklar bor?',
+            'Сравните $\\triangle AOC$ и $\\triangle BOD$ — какие углы между данными сторонами?',
+            'Compare $\\triangle AOC$ and $\\triangle BOD$ — what angles lie between the known sides?',
+          ),
+          T(
+            'Uchburchaklar teng, shuning uchun $BD = AC$.',
+            'Треугольники равны, поэтому $BD = AC$.',
+            'The triangles are congruent, so $BD = AC$.',
+          ),
         ],
         `${2 * m}/2 + ${2 * n}/2 + ${c}`,
       );
@@ -922,7 +1212,11 @@ const triangleCongruence: SkillDef = {
 // ───────────────────────────── Triangle angle sum ─────────────────────────────
 const triangleAngleSum: SkillDef = {
   id: 'g7-triangle-angle-sum',
-  title: T("Uchburchak burchaklari yig'indisi", 'Сумма углов треугольника', 'Angle sum of a triangle'),
+  title: T(
+    "Uchburchak burchaklari yig'indisi",
+    'Сумма углов треугольника',
+    'Angle sum of a triangle',
+  ),
   theory: T(
     "Teorema: har qanday uchburchak ichki burchaklarining yig'indisi $180^\\circ$: $\\angle A+\\angle B+\\angle C=180^\\circ$. Isbot: uchidan qarshi tomonga parallel to'g'ri chiziq o'tkazilsa, ichki almashinuvchi burchaklar teng bo'lib, yoyiq burchak hosil bo'ladi. Natijalar: uchburchakning tashqi burchagi unga qo'shni bo'lmagan ikki ichki burchak yig'indisiga teng ($\\angle C_{\\text{tashqi}}=\\angle A+\\angle B$); to'g'ri burchakli uchburchakda o'tkir burchaklar yig'indisi $90^\\circ$; teng yonli uchburchakda asosdagi burchaklar teng; teng tomonli uchburchakda har bir burchak $60^\\circ$. Misol: $\\angle A=50^\\circ$, $\\angle B=70^\\circ$ bo'lsa, $A$ va $B$ burchaklar bissektrisalari orasidagi burchak $\\angle AOB=180^\\circ-25^\\circ-35^\\circ=120^\\circ$. Tipik xato: tashqi burchakni ichki burchak deb $180^\\circ$ dan ayirish yoki teng yonli uchburchakda qaysi burchaklar teng ekanini adashtirish. Bu teorema ko'pburchaklar, aylanadagi burchaklar va trigonometriya masalalarida doim qo'llaniladi.",
     'Теорема: сумма внутренних углов любого треугольника равна $180^\\circ$: $\\angle A+\\angle B+\\angle C=180^\\circ$. Доказательство: через вершину проводят прямую, параллельную противоположной стороне; накрест лежащие углы равны и вместе образуют развёрнутый угол. Следствия: внешний угол треугольника равен сумме двух внутренних, не смежных с ним ($\\angle C_{\\text{внеш}}=\\angle A+\\angle B$); в прямоугольном треугольнике сумма острых углов $90^\\circ$; в равнобедренном углы при основании равны; в равностороннем каждый угол $60^\\circ$. Пример: при $\\angle A=50^\\circ$, $\\angle B=70^\\circ$ угол между биссектрисами углов $A$ и $B$: $\\angle AOB=180^\\circ-25^\\circ-35^\\circ=120^\\circ$. Типичные ошибки: путать внешний угол с внутренним; путать, какие углы равны в равнобедренном треугольнике. Теорема постоянно применяется в задачах о многоугольниках, вписанных углах и в тригонометрии.',
@@ -941,12 +1235,24 @@ const triangleAngleSum: SkillDef = {
         ),
         v,
         [
-          T("Uchburchak burchaklari yig'indisi $180^\\circ$.", 'Сумма углов треугольника $180^\\circ$.', 'The angles of a triangle add up to $180^\\circ$.'),
+          T(
+            "Uchburchak burchaklari yig'indisi $180^\\circ$.",
+            'Сумма углов треугольника $180^\\circ$.',
+            'The angles of a triangle add up to $180^\\circ$.',
+          ),
           S(`$\\angle C = 180^\\circ - ${a}^\\circ - ${b}^\\circ = ${v}^\\circ$`),
         ],
         [
-          T("Uchburchak burchaklari yig'indisi nechaga teng?", 'Чему равна сумма углов треугольника?', 'What is the angle sum of a triangle?'),
-          T(`Ma'lum burchaklar yig'indisi: $${a + b}^\\circ$.`, `Сумма известных углов: $${a + b}^\\circ$.`, `Known angles sum to $${a + b}^\\circ$.`),
+          T(
+            "Uchburchak burchaklari yig'indisi nechaga teng?",
+            'Чему равна сумма углов треугольника?',
+            'What is the angle sum of a triangle?',
+          ),
+          T(
+            `Ma'lum burchaklar yig'indisi: $${a + b}^\\circ$.`,
+            `Сумма известных углов: $${a + b}^\\circ$.`,
+            `Known angles sum to $${a + b}^\\circ$.`,
+          ),
           S(`$180 - ${a + b}$`),
         ],
         `180 - ${a} - ${b}`,
@@ -954,7 +1260,19 @@ const triangleAngleSum: SkillDef = {
     },
     medium: (r) => {
       if (r.int(0, 1) === 0) {
-        const t = r.pick([[1, 2, 3], [2, 3, 4], [1, 3, 5], [2, 3, 5], [3, 4, 5], [1, 4, 7], [2, 5, 8], [4, 5, 6], [1, 2, 6], [5, 6, 7], [3, 5, 7]]) as number[];
+        const t = r.pick([
+          [1, 2, 3],
+          [2, 3, 4],
+          [1, 3, 5],
+          [2, 3, 5],
+          [3, 4, 5],
+          [1, 4, 7],
+          [2, 5, 8],
+          [4, 5, 6],
+          [1, 2, 6],
+          [5, 6, 7],
+          [3, 5, 7],
+        ]) as number[];
         const s = t[0]! + t[1]! + t[2]!;
         const u = 180 / s;
         const v = t[2]! * u;
@@ -966,12 +1284,22 @@ const triangleAngleSum: SkillDef = {
           ),
           v,
           [
-            S(`$${t[0]}k + ${t[1]}k + ${t[2]}k = 180^\\circ \\Rightarrow ${s}k = 180^\\circ,\\ k = ${fmtN(u)}^\\circ$`),
+            S(
+              `$${t[0]}k + ${t[1]}k + ${t[2]}k = 180^\\circ \\Rightarrow ${s}k = 180^\\circ,\\ k = ${fmtN(u)}^\\circ$`,
+            ),
             S(`$${t[2]}k = ${t[2]}\\cdot ${fmtN(u)}^\\circ = ${fmtN(v)}^\\circ$`),
           ],
           [
-            T('Burchaklarni $k$ orqali ifodalang.', 'Выразите углы через $k$.', 'Express the angles through $k$.'),
-            T("Ularning yig'indisi $180^\\circ$.", 'Их сумма $180^\\circ$.', 'They add up to $180^\\circ$.'),
+            T(
+              'Burchaklarni $k$ orqali ifodalang.',
+              'Выразите углы через $k$.',
+              'Express the angles through $k$.',
+            ),
+            T(
+              "Ularning yig'indisi $180^\\circ$.",
+              'Их сумма $180^\\circ$.',
+              'They add up to $180^\\circ$.',
+            ),
             S(`$k = 180 : ${s}$`),
           ],
           `180*${t[2]}/${s}`,
@@ -988,12 +1316,30 @@ const triangleAngleSum: SkillDef = {
         ),
         v,
         [
-          T("Tashqi burchak unga qo'shni bo'lmagan ikki ichki burchak yig'indisiga teng: $\\angle A + \\angle B = " + e + '^\\circ$.', 'Внешний угол равен сумме двух внутренних, не смежных с ним: $\\angle A + \\angle B = ' + e + '^\\circ$.', 'An exterior angle equals the sum of the two remote interior angles: $\\angle A + \\angle B = ' + e + '^\\circ$.'),
+          T(
+            "Tashqi burchak unga qo'shni bo'lmagan ikki ichki burchak yig'indisiga teng: $\\angle A + \\angle B = " +
+              e +
+              '^\\circ$.',
+            'Внешний угол равен сумме двух внутренних, не смежных с ним: $\\angle A + \\angle B = ' +
+              e +
+              '^\\circ$.',
+            'An exterior angle equals the sum of the two remote interior angles: $\\angle A + \\angle B = ' +
+              e +
+              '^\\circ$.',
+          ),
           S(`$\\angle B = ${e}^\\circ - ${a}^\\circ = ${v}^\\circ$`),
         ],
         [
-          T('Tashqi burchak xossasini eslang.', 'Вспомните свойство внешнего угла.', 'Recall the exterior angle property.'),
-          T("Qaysi ichki burchaklar $C$ ga qo'shni emas?", 'Какие внутренние углы не смежны с внешним углом при $C$?', 'Which interior angles are not adjacent to it?'),
+          T(
+            'Tashqi burchak xossasini eslang.',
+            'Вспомните свойство внешнего угла.',
+            'Recall the exterior angle property.',
+          ),
+          T(
+            "Qaysi ichki burchaklar $C$ ga qo'shni emas?",
+            'Какие внутренние углы не смежны с внешним углом при $C$?',
+            'Which interior angles are not adjacent to it?',
+          ),
           S(`$\\angle B = ${e} - ${a}$`),
         ],
         `${e} - ${a}`,
@@ -1013,11 +1359,23 @@ const triangleAngleSum: SkillDef = {
           v,
           [
             S(`$\\angle OAB = ${a / 2}^\\circ$, $\\angle OBA = ${b / 2}^\\circ$`),
-            T(`$\\triangle AOB$ da: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`, `В $\\triangle AOB$: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`, `In $\\triangle AOB$: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`),
+            T(
+              `$\\triangle AOB$ da: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`,
+              `В $\\triangle AOB$: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`,
+              `In $\\triangle AOB$: $\\angle AOB = 180^\\circ - ${a / 2}^\\circ - ${b / 2}^\\circ = ${v}^\\circ$.`,
+            ),
           ],
           [
-            T('$\\triangle AOB$ ni ko\'rib chiqing.', 'Рассмотрите $\\triangle AOB$.', 'Look at $\\triangle AOB$.'),
-            T('Bissektrisa burchakni teng ikkiga bo\'ladi.', 'Биссектриса делит угол пополам.', 'A bisector halves the angle.'),
+            T(
+              "$\\triangle AOB$ ni ko'rib chiqing.",
+              'Рассмотрите $\\triangle AOB$.',
+              'Look at $\\triangle AOB$.',
+            ),
+            T(
+              "Bissektrisa burchakni teng ikkiga bo'ladi.",
+              'Биссектриса делит угол пополам.',
+              'A bisector halves the angle.',
+            ),
             S(`$\\angle AOB = 180^\\circ - \\frac{\\angle A}{2} - \\frac{\\angle B}{2}$`),
           ],
           `180 - ${a}/2 - ${b}/2`,
@@ -1034,14 +1392,34 @@ const triangleAngleSum: SkillDef = {
         ),
         v,
         [
-          T(`Asosdagi burchaklar teng: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`, `Углы при основании равны: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`, `Base angles are equal: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`),
+          T(
+            `Asosdagi burchaklar teng: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`,
+            `Углы при основании равны: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`,
+            `Base angles are equal: $\\angle A = \\angle C = \\frac{180^\\circ - ${beta}^\\circ}{2} = ${A}^\\circ$.`,
+          ),
           S(`$\\angle DAC = ${A}^\\circ : 2 = ${fmtN(A / 2)}^\\circ$`),
-          T(`$\\triangle ADC$ da: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`, `В $\\triangle ADC$: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`, `In $\\triangle ADC$: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`),
+          T(
+            `$\\triangle ADC$ da: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`,
+            `В $\\triangle ADC$: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`,
+            `In $\\triangle ADC$: $\\angle ADC = 180^\\circ - ${fmtN(A / 2)}^\\circ - ${A}^\\circ = ${fmtN(v)}^\\circ$.`,
+          ),
         ],
         [
-          T("$AB = BC$ bo'lsa, qaysi burchaklar teng?", 'Если $AB = BC$, какие углы равны?', 'If $AB = BC$, which angles are equal?'),
-          T('Avval $\\angle A$ va $\\angle C$ ni toping.', 'Сначала найдите $\\angle A$ и $\\angle C$.', 'First find $\\angle A$ and $\\angle C$.'),
-          T('$\\triangle ADC$ burchaklari yig\'indisidan foydalaning.', 'Используйте сумму углов $\\triangle ADC$.', 'Use the angle sum in $\\triangle ADC$.'),
+          T(
+            "$AB = BC$ bo'lsa, qaysi burchaklar teng?",
+            'Если $AB = BC$, какие углы равны?',
+            'If $AB = BC$, which angles are equal?',
+          ),
+          T(
+            'Avval $\\angle A$ va $\\angle C$ ni toping.',
+            'Сначала найдите $\\angle A$ и $\\angle C$.',
+            'First find $\\angle A$ and $\\angle C$.',
+          ),
+          T(
+            "$\\triangle ADC$ burchaklari yig'indisidan foydalaning.",
+            'Используйте сумму углов $\\triangle ADC$.',
+            'Use the angle sum in $\\triangle ADC$.',
+          ),
         ],
         `180 - (180 - ${beta})/4 - (180 - ${beta})/2`,
       );

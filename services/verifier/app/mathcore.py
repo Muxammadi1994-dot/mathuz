@@ -125,7 +125,7 @@ def parse_value(s: str) -> Any:
 
 
 def to_number(v: Any) -> float:
-    return float(sp.N(sp.nsimplify(v) if not isinstance(v, (int, float)) else v))
+    return float(sp.N(sp.nsimplify(v) if not isinstance(v, int | float) else v))
 
 
 def numbers_equal(a: float, b: float, tol: float) -> bool:

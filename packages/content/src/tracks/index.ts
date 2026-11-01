@@ -126,7 +126,9 @@ function schoolUnits(
         out.concepts[id] = { area, gradeFrom: g, gradeTo: g };
         const authored = contentSkills.get(id);
         skills.push(
-          authored ? { ...authored, title: L(uz, ru, en) } : { id, title: L(uz, ru, en), examples: [] },
+          authored
+            ? { ...authored, title: L(uz, ru, en) }
+            : { id, title: L(uz, ru, en), examples: [] },
         );
       });
       return { id: topicId, title: L(...sec.title), skills };

@@ -8,10 +8,12 @@ const dc = (x: number) => fmt(x).replace('.', '{,}');
 const dp = (x: number) => fmt(x);
 const fr = (a: number | string, b: number | string) => `\\frac{${a}}{${b}}`;
 /** Mixed number w n/d as LaTeX. */
-const mx = (w: number, n: number, d: number) => (n === 0 ? `${w}` : w === 0 ? fr(n, d) : `${w}${fr(n, d)}`);
+const mx = (w: number, n: number, d: number) =>
+  n === 0 ? `${w}` : w === 0 ? fr(n, d) : `${w}${fr(n, d)}`;
 /** Integer in brackets when negative: (-3). */
 /** a/b, followed by its reduced form when different. */
-const fred = (a: number, b: number) => (fr(a, b) === frac(a, b) ? fr(a, b) : `${fr(a, b)} = ${frac(a, b)}`);
+const fred = (a: number, b: number) =>
+  fr(a, b) === frac(a, b) ? fr(a, b) : `${fr(a, b)} = ${frac(a, b)}`;
 const pn = (x: number) => (x < 0 ? `(${x})` : `${x}`);
 const properFrac = (r: Rng, dMin = 2, dMax = 9): [number, number] => {
   for (;;) {
@@ -36,33 +38,79 @@ const mixedNumbers: SkillDef = {
       const N = w * d + n;
       if (r.int(0, 1) === 0) {
         return num(
-          T(`$${mx(w, n, d)}$ ni noto'g'ri kasrga aylantiring.`, `Запишите $${mx(w, n, d)}$ в виде неправильной дроби.`, `Write $${mx(w, n, d)}$ as an improper fraction.`),
+          T(
+            `$${mx(w, n, d)}$ ni noto'g'ri kasrga aylantiring.`,
+            `Запишите $${mx(w, n, d)}$ в виде неправильной дроби.`,
+            `Write $${mx(w, n, d)}$ as an improper fraction.`,
+          ),
           N / d,
           [
-            T(`$${w}\\cdot ${d} + ${n} = ${N}$ — yangi surat`, `$${w}\\cdot ${d} + ${n} = ${N}$ — новый числитель`, `$${w}\\cdot ${d} + ${n} = ${N}$ is the new numerator`),
-            T(`$${mx(w, n, d)} = ${fr(N, d)}$`, `$${mx(w, n, d)} = ${fr(N, d)}$`, `$${mx(w, n, d)} = ${fr(N, d)}$`),
+            T(
+              `$${w}\\cdot ${d} + ${n} = ${N}$ — yangi surat`,
+              `$${w}\\cdot ${d} + ${n} = ${N}$ — новый числитель`,
+              `$${w}\\cdot ${d} + ${n} = ${N}$ is the new numerator`,
+            ),
+            T(
+              `$${mx(w, n, d)} = ${fr(N, d)}$`,
+              `$${mx(w, n, d)} = ${fr(N, d)}$`,
+              `$${mx(w, n, d)} = ${fr(N, d)}$`,
+            ),
           ],
           [
-            T('Maxraj o\'zgaradimi?', 'Меняется ли знаменатель?', 'Does the denominator change?'),
-            T("Butun qismni maxrajga ko'paytiring.", 'Умножьте целую часть на знаменатель.', 'Multiply the whole part by the denominator.'),
-            T(`Natijaga suratni ($${n}$) qo'shing.`, `К результату прибавьте числитель ($${n}$).`, `Add the numerator ($${n}$) to the result.`),
+            T("Maxraj o'zgaradimi?", 'Меняется ли знаменатель?', 'Does the denominator change?'),
+            T(
+              "Butun qismni maxrajga ko'paytiring.",
+              'Умножьте целую часть на знаменатель.',
+              'Multiply the whole part by the denominator.',
+            ),
+            T(
+              `Natijaga suratni ($${n}$) qo'shing.`,
+              `К результату прибавьте числитель ($${n}$).`,
+              `Add the numerator ($${n}$) to the result.`,
+            ),
           ],
           `${w} + Rational(${n}, ${d})`,
           fracPlain(N, d),
         );
       }
       return mc(
-        T(`$${fr(N, d)}$ ni aralash son ko'rinishida yozing.`, `Запишите $${fr(N, d)}$ в виде смешанного числа.`, `Write $${fr(N, d)}$ as a mixed number.`),
+        T(
+          `$${fr(N, d)}$ ni aralash son ko'rinishida yozing.`,
+          `Запишите $${fr(N, d)}$ в виде смешанного числа.`,
+          `Write $${fr(N, d)}$ as a mixed number.`,
+        ),
         `$${mx(w, n, d)}$`,
-        [mx(w + 1, n, d), mx(w, d - n, d), mx(n, w, d), mx(w - 1 || w + 2, n, d), mx(w, n, N)].map((x) => `$${x}$`),
+        [mx(w + 1, n, d), mx(w, d - n, d), mx(n, w, d), mx(w - 1 || w + 2, n, d), mx(w, n, N)].map(
+          (x) => `$${x}$`,
+        ),
         [
-          T(`$${N} : ${d} = ${w}$ (qoldiq $${n}$)`, `$${N} : ${d} = ${w}$ (остаток $${n}$)`, `$${N} : ${d} = ${w}$ (remainder $${n}$)`),
-          T(`Butun qism $${w}$, kasr qism $${fr(n, d)}$: $${mx(w, n, d)}$`, `Целая часть $${w}$, дробная $${fr(n, d)}$: $${mx(w, n, d)}$`, `Whole part $${w}$, fraction part $${fr(n, d)}$: $${mx(w, n, d)}$`),
+          T(
+            `$${N} : ${d} = ${w}$ (qoldiq $${n}$)`,
+            `$${N} : ${d} = ${w}$ (остаток $${n}$)`,
+            `$${N} : ${d} = ${w}$ (remainder $${n}$)`,
+          ),
+          T(
+            `Butun qism $${w}$, kasr qism $${fr(n, d)}$: $${mx(w, n, d)}$`,
+            `Целая часть $${w}$, дробная $${fr(n, d)}$: $${mx(w, n, d)}$`,
+            `Whole part $${w}$, fraction part $${fr(n, d)}$: $${mx(w, n, d)}$`,
+          ),
         ],
         [
-          T("Suratda maxraj necha marta butunicha bor?", 'Сколько раз знаменатель целиком помещается в числителе?', 'How many whole times does the denominator fit into the numerator?'),
-          T(`$${N}$ ni $${d}$ ga qoldiqli bo'ling.`, `Разделите $${N}$ на $${d}$ с остатком.`, `Divide $${N}$ by $${d}$ with remainder.`),
-          T("Bo'linma — butun qism, qoldiq — yangi surat.", 'Частное — целая часть, остаток — новый числитель.', 'The quotient is the whole part, the remainder the new numerator.'),
+          T(
+            'Suratda maxraj necha marta butunicha bor?',
+            'Сколько раз знаменатель целиком помещается в числителе?',
+            'How many whole times does the denominator fit into the numerator?',
+          ),
+          T(
+            `$${N}$ ni $${d}$ ga qoldiqli bo'ling.`,
+            `Разделите $${N}$ на $${d}$ с остатком.`,
+            `Divide $${N}$ by $${d}$ with remainder.`,
+          ),
+          T(
+            "Bo'linma — butun qism, qoldiq — yangi surat.",
+            'Частное — целая часть, остаток — новый числитель.',
+            'The quotient is the whole part, the remainder the new numerator.',
+          ),
         ],
         `Rational(${N}, ${d})`,
         fracPlain(N, d),
@@ -83,17 +131,41 @@ const mixedNumbers: SkillDef = {
       const sym = plus ? '+' : '-';
       const e = `${mx(w1, n1, d1)} ${sym} ${mx(w2, n2, d2)}`;
       return num(
-        T(`Hisoblang: $${e}$ (javobni kasr ko'rinishida kiriting).`, `Вычислите: $${e}$ (ответ введите дробью).`, `Compute $${e}$ (enter the answer as a fraction).`),
+        T(
+          `Hisoblang: $${e}$ (javobni kasr ko'rinishida kiriting).`,
+          `Вычислите: $${e}$ (ответ введите дробью).`,
+          `Compute $${e}$ (enter the answer as a fraction).`,
+        ),
         res / L,
         [
-          T(`Noto'g'ri kasrlarga: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`, `В неправильные дроби: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`, `As improper fractions: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`),
-          T(`Umumiy maxraj $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`, `Общий знаменатель $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`, `Common denominator $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`),
+          T(
+            `Noto'g'ri kasrlarga: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`,
+            `В неправильные дроби: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`,
+            `As improper fractions: $${fr(A, d1)} ${sym} ${fr(B, d2)}$`,
+          ),
+          T(
+            `Umumiy maxraj $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`,
+            `Общий знаменатель $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`,
+            `Common denominator $${L}$: $${fr(num1, L)} ${sym} ${fr(num2, L)} = ${fr(res, L)}$`,
+          ),
           T(`$= ${frac(res, L)}$`, `$= ${frac(res, L)}$`, `$= ${frac(res, L)}$`),
         ],
         [
-          T("Aralash sonlarni noto'g'ri kasrga aylantiring yoki butun va kasr qismlarni alohida hisoblang.", 'Переведите смешанные числа в неправильные дроби или считайте целые и дробные части отдельно.', 'Convert to improper fractions, or handle whole and fraction parts separately.'),
-          T(`Umumiy maxraj — $\\text{EKUK}(${d1};${d2}) = ${L}$.`, `Общий знаменатель — $\\text{НОК}(${d1};${d2}) = ${L}$.`, `The common denominator is $\\text{lcm}(${d1},${d2}) = ${L}$.`),
-          T(`$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`, `$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`, `$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`),
+          T(
+            "Aralash sonlarni noto'g'ri kasrga aylantiring yoki butun va kasr qismlarni alohida hisoblang.",
+            'Переведите смешанные числа в неправильные дроби или считайте целые и дробные части отдельно.',
+            'Convert to improper fractions, or handle whole and fraction parts separately.',
+          ),
+          T(
+            `Umumiy maxraj — $\\text{EKUK}(${d1};${d2}) = ${L}$.`,
+            `Общий знаменатель — $\\text{НОК}(${d1};${d2}) = ${L}$.`,
+            `The common denominator is $\\text{lcm}(${d1},${d2}) = ${L}$.`,
+          ),
+          T(
+            `$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`,
+            `$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`,
+            `$${fr(A, d1)} = ${fr(num1, L)}$, $${fr(B, d2)} = ${fr(num2, L)}$.`,
+          ),
         ],
         `Rational(${A}, ${d1}) ${sym} Rational(${B}, ${d2})`,
         fracPlain(res, L),
@@ -109,16 +181,40 @@ const mixedNumbers: SkillDef = {
         const B = w2 * d2 + n2;
         const e = `${mx(w1, n1, d1)}\\cdot ${mx(w2, n2, d2)}`;
         return num(
-          T(`Hisoblang: $${e}$ (javobni kasr ko'rinishida kiriting).`, `Вычислите: $${e}$ (ответ введите дробью).`, `Compute $${e}$ (enter the answer as a fraction).`),
+          T(
+            `Hisoblang: $${e}$ (javobni kasr ko'rinishida kiriting).`,
+            `Вычислите: $${e}$ (ответ введите дробью).`,
+            `Compute $${e}$ (enter the answer as a fraction).`,
+          ),
           (A * B) / (d1 * d2),
           [
-            T(`$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`, `$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`, `$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`),
-            T(`$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`, `$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`, `$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`),
+            T(
+              `$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`,
+              `$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`,
+              `$${e} = ${fr(A, d1)}\\cdot ${fr(B, d2)}$`,
+            ),
+            T(
+              `$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`,
+              `$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`,
+              `$= ${fr(`${A}\\cdot ${B}`, `${d1}\\cdot ${d2}`)} = ${frac(A * B, d1 * d2)}$`,
+            ),
           ],
           [
-            T("Butun qismlarni alohida ko'paytirish mumkinmi? Yo'q!", 'Можно ли умножать целые части отдельно? Нет!', 'Can you multiply the whole parts separately? No!'),
-            T("Ikkala sonni noto'g'ri kasrga aylantiring.", 'Переведите оба числа в неправильные дроби.', 'Convert both to improper fractions.'),
-            T("Suratni suratga, maxrajni maxrajga ko'paytirib, qisqartiring.", 'Умножьте числитель на числитель, знаменатель на знаменатель и сократите.', 'Multiply tops and bottoms, then simplify.'),
+            T(
+              "Butun qismlarni alohida ko'paytirish mumkinmi? Yo'q!",
+              'Можно ли умножать целые части отдельно? Нет!',
+              'Can you multiply the whole parts separately? No!',
+            ),
+            T(
+              "Ikkala sonni noto'g'ri kasrga aylantiring.",
+              'Переведите оба числа в неправильные дроби.',
+              'Convert both to improper fractions.',
+            ),
+            T(
+              "Suratni suratga, maxrajni maxrajga ko'paytirib, qisqartiring.",
+              'Умножьте числитель на числитель, знаменатель на знаменатель и сократите.',
+              'Multiply tops and bottoms, then simplify.',
+            ),
           ],
           `(${w1} + Rational(${n1}, ${d1}))*(${w2} + Rational(${n2}, ${d2}))`,
           fracPlain(A * B, d1 * d2),
@@ -129,10 +225,14 @@ const mixedNumbers: SkillDef = {
       const c1 = r.int(1, 3) * d + r.int(1, d - 1);
       const c2 = r.int(1, 3) * d + r.int(1, d - 1);
       const rest = total - c1 - c2;
-      const m = (x: number) => mx(Math.floor(x / d), x % d, d).replace(/\\frac\{(\d+)\}\{(\d+)\}/, (_s, a: string, b: string) => {
-        const g = gcd(Number(a), Number(b));
-        return fr(Number(a) / g, Number(b) / g);
-      });
+      const m = (x: number) =>
+        mx(Math.floor(x / d), x % d, d).replace(
+          /\\frac\{(\d+)\}\{(\d+)\}/,
+          (_s, a: string, b: string) => {
+            const g = gcd(Number(a), Number(b));
+            return fr(Number(a) / g, Number(b) / g);
+          },
+        );
       return num(
         T(
           `Arqonning uzunligi $${m(total)}$ m. Undan $${m(c1)}$ m va $${m(c2)}$ m kesib olindi. Necha metr arqon qoldi? (kasr ko'rinishida kiriting)`,
@@ -141,13 +241,33 @@ const mixedNumbers: SkillDef = {
         ),
         rest / d,
         [
-          T(`Kesilgan qism: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ m`, `Отрезали: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ м`, `Cut off: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ m`),
-          T(`Qoldi: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ m`, `Осталось: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ м`, `Left: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ m`),
+          T(
+            `Kesilgan qism: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ m`,
+            `Отрезали: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ м`,
+            `Cut off: $${m(c1)} + ${m(c2)} = ${fr(c1 + c2, d)}$ m`,
+          ),
+          T(
+            `Qoldi: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ m`,
+            `Осталось: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ м`,
+            `Left: $${fr(total, d)} - ${fr(c1 + c2, d)} = ${fred(rest, d)}$ m`,
+          ),
         ],
         [
-          T("Avval kesilgan qismlarni qo'shing.", 'Сначала сложите отрезанные куски.', 'First add the pieces cut off.'),
-          T(`Hammasini maxraji $${d}$ bo'lgan kasrlarga keltiring.`, `Приведите всё к знаменателю $${d}$.`, `Rewrite everything with denominator $${d}$.`),
-          T("Umumiy uzunlikdan kesilganini ayiring.", 'Вычтите отрезанное из общей длины.', 'Subtract the cut length from the total.'),
+          T(
+            "Avval kesilgan qismlarni qo'shing.",
+            'Сначала сложите отрезанные куски.',
+            'First add the pieces cut off.',
+          ),
+          T(
+            `Hammasini maxraji $${d}$ bo'lgan kasrlarga keltiring.`,
+            `Приведите всё к знаменателю $${d}$.`,
+            `Rewrite everything with denominator $${d}$.`,
+          ),
+          T(
+            'Umumiy uzunlikdan kesilganini ayiring.',
+            'Вычтите отрезанное из общей длины.',
+            'Subtract the cut length from the total.',
+          ),
         ],
         `Rational(${total}, ${d}) - Rational(${c1}, ${d}) - Rational(${c2}, ${d})`,
         fracPlain(rest, d),
@@ -158,7 +278,11 @@ const mixedNumbers: SkillDef = {
 
 const proportionality: SkillDef = {
   id: 'g6-proportionality',
-  title: T("To'g'ri va teskari proporsionallik", 'Прямая и обратная пропорциональность', 'Direct and inverse proportion'),
+  title: T(
+    "To'g'ri va teskari proporsionallik",
+    'Прямая и обратная пропорциональность',
+    'Direct and inverse proportion',
+  ),
   theory: T(
     "Ikki kattalik to'g'ri proporsional, agar biri necha marta ortsa, ikkinchisi ham shuncha marta ortsa: $y=kx$, nisbat $\\frac{y}{x}$ o'zgarmas. Masalan, $3$ kg olma $24\\,000$ so'm bo'lsa, $5$ kg: $24\\,000:3\\cdot5=40\\,000$ so'm. Ikki kattalik teskari proporsional, agar biri necha marta ortsa, ikkinchisi shuncha marta kamaysa: $x\\cdot y$ o'zgarmas. Masalan, $6$ ishchi ishni $10$ kunda bajarsa, $4$ ishchi: $6\\cdot10:4=15$ kunda. Proporsiya $a:b=c:d$ da chetki hadlar ko'paytmasi o'rta hadlar ko'paytmasiga teng: $ad=bc$. Masalani yechishda avval bog'lanish turini aniqlang: «ko'proq — ko'proq» bo'lsa to'g'ri, «ko'proq — kamroq» bo'lsa teskari. Tipik xato: ishchilar va kunlar kabi teskari bog'lanishni to'g'ri proporsiya bilan yechish.",
     'Две величины прямо пропорциональны, если при увеличении одной в несколько раз другая увеличивается во столько же раз: $y=kx$, отношение $\\frac{y}{x}$ постоянно. Например, если $3$ кг яблок стоят $24\\,000$ сумов, то $5$ кг: $24\\,000:3\\cdot5=40\\,000$ сумов. Величины обратно пропорциональны, если при увеличении одной в несколько раз другая во столько же раз уменьшается: $x\\cdot y$ постоянно. Например, $6$ рабочих выполняют работу за $10$ дней, тогда $4$ рабочих — за $6\\cdot10:4=15$ дней. В пропорции $a:b=c:d$ произведение крайних членов равно произведению средних: $ad=bc$. Сначала определите тип зависимости: «больше — больше» — прямая, «больше — меньше» — обратная. Типичная ошибка: решать обратную зависимость (рабочие и дни) как прямую.',
@@ -173,21 +297,45 @@ const proportionality: SkillDef = {
       const C = n * p;
       const v = m * p;
       const item = r.pick([
-        ["kg uzum", 'кг винограда', 'kg of grapes'],
+        ['kg uzum', 'кг винограда', 'kg of grapes'],
         ['ta daftar', 'тетрадей', 'notebooks'],
         ['m mato', 'м ткани', 'm of fabric'],
       ] as const);
       return num(
-        T(`$${n}$ ${item[0]} $${C}$ so'm turadi. Xuddi shunday $${m}$ ${item[0]} necha so'm turadi?`, `$${n}$ ${item[1]} стоят $${C}$ сумов. Сколько стоят $${m}$ таких же ${item[1]}?`, `$${n}$ ${item[2]} cost $${C}$ soum. How much do $${m}$ ${item[2]} cost?`),
+        T(
+          `$${n}$ ${item[0]} $${C}$ so'm turadi. Xuddi shunday $${m}$ ${item[0]} necha so'm turadi?`,
+          `$${n}$ ${item[1]} стоят $${C}$ сумов. Сколько стоят $${m}$ таких же ${item[1]}?`,
+          `$${n}$ ${item[2]} cost $${C}$ soum. How much do $${m}$ ${item[2]} cost?`,
+        ),
         v,
         [
-          T(`Birining narxi: $${C} : ${n} = ${p}$ so'm`, `Цена единицы: $${C} : ${n} = ${p}$ сумов`, `Price of one unit: $${C} : ${n} = ${p}$ soum`),
-          T(`$${p}\\cdot ${m} = ${v}$ so'm`, `$${p}\\cdot ${m} = ${v}$ сумов`, `$${p}\\cdot ${m} = ${v}$ soum`),
+          T(
+            `Birining narxi: $${C} : ${n} = ${p}$ so'm`,
+            `Цена единицы: $${C} : ${n} = ${p}$ сумов`,
+            `Price of one unit: $${C} : ${n} = ${p}$ soum`,
+          ),
+          T(
+            `$${p}\\cdot ${m} = ${v}$ so'm`,
+            `$${p}\\cdot ${m} = ${v}$ сумов`,
+            `$${p}\\cdot ${m} = ${v}$ soum`,
+          ),
         ],
         [
-          T("Miqdor ortsa, narx qanday o'zgaradi?", 'Как меняется стоимость при увеличении количества?', 'How does the cost change when the amount grows?'),
-          T("Bu to'g'ri proporsionallik: avval bir birlik narxini toping.", 'Это прямая пропорциональность: найдите цену единицы.', 'This is direct proportion: find the price of one unit.'),
-          T(`Bir birlik narxini $${m}$ ga ko'paytiring.`, `Умножьте цену единицы на $${m}$.`, `Multiply the unit price by $${m}$.`),
+          T(
+            "Miqdor ortsa, narx qanday o'zgaradi?",
+            'Как меняется стоимость при увеличении количества?',
+            'How does the cost change when the amount grows?',
+          ),
+          T(
+            "Bu to'g'ri proporsionallik: avval bir birlik narxini toping.",
+            'Это прямая пропорциональность: найдите цену единицы.',
+            'This is direct proportion: find the price of one unit.',
+          ),
+          T(
+            `Bir birlik narxini $${m}$ ga ko'paytiring.`,
+            `Умножьте цену единицы на $${m}$.`,
+            `Multiply the unit price by $${m}$.`,
+          ),
         ],
         `Rational(${C}, ${n})*${m}`,
       );
@@ -213,13 +361,33 @@ const proportionality: SkillDef = {
           ),
           s2,
           [
-            T(`Tezlik va vaqt teskari proporsional; yo'l: $${s1}\\cdot ${t1} = ${D}$ km`, `Скорость и время обратно пропорциональны; путь: $${s1}\\cdot ${t1} = ${D}$ км`, `Speed and time are inversely proportional; distance: $${s1}\\cdot ${t1} = ${D}$ km`),
-            T(`$${D} : ${t2} = ${s2}$ km/soat`, `$${D} : ${t2} = ${s2}$ км/ч`, `$${D} : ${t2} = ${s2}$ km/h`),
+            T(
+              `Tezlik va vaqt teskari proporsional; yo'l: $${s1}\\cdot ${t1} = ${D}$ km`,
+              `Скорость и время обратно пропорциональны; путь: $${s1}\\cdot ${t1} = ${D}$ км`,
+              `Speed and time are inversely proportional; distance: $${s1}\\cdot ${t1} = ${D}$ km`,
+            ),
+            T(
+              `$${D} : ${t2} = ${s2}$ km/soat`,
+              `$${D} : ${t2} = ${s2}$ км/ч`,
+              `$${D} : ${t2} = ${s2}$ km/h`,
+            ),
           ],
           [
-            T("Vaqt kamaysa, tezlik qanday o'zgaradi?", 'Как меняется скорость, если время уменьшается?', 'How must the speed change if the time decreases?'),
-            T("Bu teskari proporsionallik: tezlik·vaqt o'zgarmas.", 'Это обратная пропорциональность: скорость·время постоянно.', 'This is inverse proportion: speed × time is constant.'),
-            T(`Yo'lni toping va $${t2}$ ga bo'ling.`, `Найдите путь и разделите на $${t2}$.`, `Find the distance and divide by $${t2}$.`),
+            T(
+              "Vaqt kamaysa, tezlik qanday o'zgaradi?",
+              'Как меняется скорость, если время уменьшается?',
+              'How must the speed change if the time decreases?',
+            ),
+            T(
+              "Bu teskari proporsionallik: tezlik·vaqt o'zgarmas.",
+              'Это обратная пропорциональность: скорость·время постоянно.',
+              'This is inverse proportion: speed × time is constant.',
+            ),
+            T(
+              `Yo'lni toping va $${t2}$ ga bo'ling.`,
+              `Найдите путь и разделите на $${t2}$.`,
+              `Find the distance and divide by $${t2}$.`,
+            ),
           ],
           `Rational(${s1}*${t1}, ${t2})`,
         );
@@ -233,13 +401,33 @@ const proportionality: SkillDef = {
         ),
         v,
         [
-          T(`Ish hajmi (ishchi-kun): $${w1}\\cdot ${d1} = ${total}$`, `Объём работы (человеко-дней): $${w1}\\cdot ${d1} = ${total}$`, `Total work (worker-days): $${w1}\\cdot ${d1} = ${total}$`),
-          T(`$${total} : ${w2} = ${v}$ kun`, `$${total} : ${w2} = ${v}$ дней`, `$${total} : ${w2} = ${v}$ days`),
+          T(
+            `Ish hajmi (ishchi-kun): $${w1}\\cdot ${d1} = ${total}$`,
+            `Объём работы (человеко-дней): $${w1}\\cdot ${d1} = ${total}$`,
+            `Total work (worker-days): $${w1}\\cdot ${d1} = ${total}$`,
+          ),
+          T(
+            `$${total} : ${w2} = ${v}$ kun`,
+            `$${total} : ${w2} = ${v}$ дней`,
+            `$${total} : ${w2} = ${v}$ days`,
+          ),
         ],
         [
-          T("Ishchilar ko'paysa, kunlar soni qanday o'zgaradi?", 'Как меняется число дней, если рабочих больше?', 'What happens to the days if there are more workers?'),
-          T("Bu teskari proporsionallik: ishchilar·kunlar o'zgarmas.", 'Это обратная пропорциональность: рабочие·дни постоянно.', 'This is inverse proportion: workers × days is constant.'),
-          T(`$${w1}\\cdot ${d1}$ ni $${w2}$ ga bo'ling.`, `Разделите $${w1}\\cdot ${d1}$ на $${w2}$.`, `Divide $${w1}\\cdot ${d1}$ by $${w2}$.`),
+          T(
+            "Ishchilar ko'paysa, kunlar soni qanday o'zgaradi?",
+            'Как меняется число дней, если рабочих больше?',
+            'What happens to the days if there are more workers?',
+          ),
+          T(
+            "Bu teskari proporsionallik: ishchilar·kunlar o'zgarmas.",
+            'Это обратная пропорциональность: рабочие·дни постоянно.',
+            'This is inverse proportion: workers × days is constant.',
+          ),
+          T(
+            `$${w1}\\cdot ${d1}$ ni $${w2}$ ga bo'ling.`,
+            `Разделите $${w1}\\cdot ${d1}$ на $${w2}$.`,
+            `Divide $${w1}\\cdot ${d1}$ by $${w2}$.`,
+          ),
         ],
         `Rational(${w1}*${d1}, ${w2})`,
       );
@@ -262,13 +450,33 @@ const proportionality: SkillDef = {
         ),
         v,
         [
-          T(`Bitta stanok 1 soatda: $${P} : (${a}\\cdot ${t}) = ${k}$ ta`, `Один станок за 1 ч: $${P} : (${a}\\cdot ${t}) = ${k}$`, `One machine per hour: $${P} : (${a}\\cdot ${t}) = ${k}$`),
-          T(`$${b}$ ta stanok $${s}$ soatda: $${k}\\cdot ${b}\\cdot ${s} = ${v}$ ta`, `$${b}$ станков за $${s}$ ч: $${k}\\cdot ${b}\\cdot ${s} = ${v}$`, `$${b}$ machines in $${s}$ hours: $${k}\\cdot ${b}\\cdot ${s} = ${v}$`),
+          T(
+            `Bitta stanok 1 soatda: $${P} : (${a}\\cdot ${t}) = ${k}$ ta`,
+            `Один станок за 1 ч: $${P} : (${a}\\cdot ${t}) = ${k}$`,
+            `One machine per hour: $${P} : (${a}\\cdot ${t}) = ${k}$`,
+          ),
+          T(
+            `$${b}$ ta stanok $${s}$ soatda: $${k}\\cdot ${b}\\cdot ${s} = ${v}$ ta`,
+            `$${b}$ станков за $${s}$ ч: $${k}\\cdot ${b}\\cdot ${s} = ${v}$`,
+            `$${b}$ machines in $${s}$ hours: $${k}\\cdot ${b}\\cdot ${s} = ${v}$`,
+          ),
         ],
         [
-          T("Detallar soni stanoklar soniga ham, vaqtga ham to'g'ri proporsional.", 'Число деталей прямо пропорционально и числу станков, и времени.', 'The number of parts is directly proportional to both machines and time.'),
-          T('Bitta stanok bir soatda nechta detal yasaydi?', 'Сколько деталей делает один станок за час?', 'How many parts does one machine make per hour?'),
-          T(`Shu sonni $${b}$ ga va $${s}$ ga ko'paytiring.`, `Умножьте это число на $${b}$ и на $${s}$.`, `Multiply that by $${b}$ and by $${s}$.`),
+          T(
+            "Detallar soni stanoklar soniga ham, vaqtga ham to'g'ri proporsional.",
+            'Число деталей прямо пропорционально и числу станков, и времени.',
+            'The number of parts is directly proportional to both machines and time.',
+          ),
+          T(
+            'Bitta stanok bir soatda nechta detal yasaydi?',
+            'Сколько деталей делает один станок за час?',
+            'How many parts does one machine make per hour?',
+          ),
+          T(
+            `Shu sonni $${b}$ ga va $${s}$ ga ko'paytiring.`,
+            `Умножьте это число на $${b}$ и на $${s}$.`,
+            `Multiply that by $${b}$ and by $${s}$.`,
+          ),
         ],
         `Rational(${P}, ${a}*${t})*${b}*${s}`,
       );
@@ -291,16 +499,40 @@ const scale: SkillDef = {
       const d = r.int(2, 15);
       const v = d * k;
       return num(
-        T(`Xarita masshtabi $1:${n}$. Xaritada ikki shahar orasi $${d}$ sm. Haqiqiy masofani toping (km).`, `Масштаб карты $1:${n}$. На карте расстояние между городами $${d}$ см. Найдите действительное расстояние (км).`, `A map has scale $1:${n}$. Two towns are $${d}$ cm apart on the map. Find the real distance (km).`),
+        T(
+          `Xarita masshtabi $1:${n}$. Xaritada ikki shahar orasi $${d}$ sm. Haqiqiy masofani toping (km).`,
+          `Масштаб карты $1:${n}$. На карте расстояние между городами $${d}$ см. Найдите действительное расстояние (км).`,
+          `A map has scale $1:${n}$. Two towns are $${d}$ cm apart on the map. Find the real distance (km).`,
+        ),
         v,
         [
-          T(`$${d}\\cdot ${n} = ${d * n}$ sm`, `$${d}\\cdot ${n} = ${d * n}$ см`, `$${d}\\cdot ${n} = ${d * n}$ cm`),
-          T(`$1$ km $= 100\\,000$ sm: $${d * n} : 100\\,000 = ${v}$ km`, `$1$ км $= 100\\,000$ см: $${d * n} : 100\\,000 = ${v}$ км`, `$1$ km $= 100\\,000$ cm: $${d * n} : 100\\,000 = ${v}$ km`),
+          T(
+            `$${d}\\cdot ${n} = ${d * n}$ sm`,
+            `$${d}\\cdot ${n} = ${d * n}$ см`,
+            `$${d}\\cdot ${n} = ${d * n}$ cm`,
+          ),
+          T(
+            `$1$ km $= 100\\,000$ sm: $${d * n} : 100\\,000 = ${v}$ km`,
+            `$1$ км $= 100\\,000$ см: $${d * n} : 100\\,000 = ${v}$ км`,
+            `$1$ km $= 100\\,000$ cm: $${d * n} : 100\\,000 = ${v}$ km`,
+          ),
         ],
         [
-          T('Xaritadagi $1$ sm haqiqatda necha sm?', '$1$ см на карте — это сколько см на местности?', 'What does $1$ cm on the map stand for?'),
-          T(`Xaritadagi masofani $${n}$ ga ko'paytiring.`, `Умножьте расстояние на карте на $${n}$.`, `Multiply the map distance by $${n}$.`),
-          T("Santimetrni kilometrga o'tkazing: $100\\,000$ ga bo'ling.", 'Переведите сантиметры в километры: разделите на $100\\,000$.', 'Convert cm to km: divide by $100\\,000$.'),
+          T(
+            'Xaritadagi $1$ sm haqiqatda necha sm?',
+            '$1$ см на карте — это сколько см на местности?',
+            'What does $1$ cm on the map stand for?',
+          ),
+          T(
+            `Xaritadagi masofani $${n}$ ga ko'paytiring.`,
+            `Умножьте расстояние на карте на $${n}$.`,
+            `Multiply the map distance by $${n}$.`,
+          ),
+          T(
+            "Santimetrni kilometrga o'tkazing: $100\\,000$ ga bo'ling.",
+            'Переведите сантиметры в километры: разделите на $100\\,000$.',
+            'Convert cm to km: divide by $100\\,000$.',
+          ),
         ],
         `${d}*${n}/Integer(100000)`,
       );
@@ -312,16 +544,40 @@ const scale: SkillDef = {
       const D = (c10 * k) / 10;
       const v = c10 / 10;
       return num(
-        T(`Ikki qishloq orasidagi masofa $${dc(D)}$ km. $1:${n}$ masshtabli xaritada bu masofa necha sm bo'ladi?`, `Расстояние между сёлами $${dc(D)}$ км. Сколько сантиметров оно составит на карте масштаба $1:${n}$?`, `Two villages are $${dp(D)}$ km apart. How many cm is that on a map with scale $1:${n}$?`),
+        T(
+          `Ikki qishloq orasidagi masofa $${dc(D)}$ km. $1:${n}$ masshtabli xaritada bu masofa necha sm bo'ladi?`,
+          `Расстояние между сёлами $${dc(D)}$ км. Сколько сантиметров оно составит на карте масштаба $1:${n}$?`,
+          `Two villages are $${dp(D)}$ km apart. How many cm is that on a map with scale $1:${n}$?`,
+        ),
         v,
         [
-          T(`$${dc(D)}$ km $= ${fmt(D * 100000)}$ sm`, `$${dc(D)}$ км $= ${fmt(D * 100000)}$ см`, `$${dp(D)}$ km $= ${fmt(D * 100000)}$ cm`),
-          T(`$${fmt(D * 100000)} : ${n} = ${dc(v)}$ sm`, `$${fmt(D * 100000)} : ${n} = ${dc(v)}$ см`, `$${fmt(D * 100000)} : ${n} = ${dp(v)}$ cm`),
+          T(
+            `$${dc(D)}$ km $= ${fmt(D * 100000)}$ sm`,
+            `$${dc(D)}$ км $= ${fmt(D * 100000)}$ см`,
+            `$${dp(D)}$ km $= ${fmt(D * 100000)}$ cm`,
+          ),
+          T(
+            `$${fmt(D * 100000)} : ${n} = ${dc(v)}$ sm`,
+            `$${fmt(D * 100000)} : ${n} = ${dc(v)}$ см`,
+            `$${fmt(D * 100000)} : ${n} = ${dp(v)}$ cm`,
+          ),
         ],
         [
-          T("Avval masofani santimetrga o'tkazing.", 'Сначала переведите расстояние в сантиметры.', 'First convert the distance to centimetres.'),
-          T("Xaritadagi masofa haqiqiydan $" + n + "$ marta kichik.", 'Расстояние на карте в $' + n + '$ раз меньше действительного.', 'The map distance is $' + n + '$ times smaller.'),
-          T(`Yoki: $1$ sm xaritada $${k}$ km; $${dc(D)} : ${k}$.`, `Или: $1$ см на карте — $${k}$ км; $${dc(D)} : ${k}$.`, `Or: $1$ cm on the map is $${k}$ km; $${dp(D)} : ${k}$.`),
+          T(
+            "Avval masofani santimetrga o'tkazing.",
+            'Сначала переведите расстояние в сантиметры.',
+            'First convert the distance to centimetres.',
+          ),
+          T(
+            'Xaritadagi masofa haqiqiydan $' + n + '$ marta kichik.',
+            'Расстояние на карте в $' + n + '$ раз меньше действительного.',
+            'The map distance is $' + n + '$ times smaller.',
+          ),
+          T(
+            `Yoki: $1$ sm xaritada $${k}$ km; $${dc(D)} : ${k}$.`,
+            `Или: $1$ см на карте — $${k}$ км; $${dc(D)} : ${k}$.`,
+            `Or: $1$ cm on the map is $${k}$ km; $${dp(D)} : ${k}$.`,
+          ),
         ],
         `Rational(${c10}*${k}, 10)*100000/Integer(${n})`,
       );
@@ -333,16 +589,40 @@ const scale: SkillDef = {
         const D = c * k;
         const v = k * 100000;
         return num(
-          T(`Xaritada $${c}$ sm kesma haqiqatda $${D}$ km masofaga mos keladi. Xarita masshtabi $1:n$ bo'lsa, $n$ ni toping.`, `Отрезок $${c}$ см на карте соответствует $${D}$ км на местности. Масштаб карты $1:n$. Найдите $n$.`, `A $${c}$ cm segment on a map represents $${D}$ km. The scale is $1:n$. Find $n$.`),
+          T(
+            `Xaritada $${c}$ sm kesma haqiqatda $${D}$ km masofaga mos keladi. Xarita masshtabi $1:n$ bo'lsa, $n$ ni toping.`,
+            `Отрезок $${c}$ см на карте соответствует $${D}$ км на местности. Масштаб карты $1:n$. Найдите $n$.`,
+            `A $${c}$ cm segment on a map represents $${D}$ km. The scale is $1:n$. Find $n$.`,
+          ),
           v,
           [
-            T(`$${D}$ km $= ${D * 100000}$ sm`, `$${D}$ км $= ${D * 100000}$ см`, `$${D}$ km $= ${D * 100000}$ cm`),
-            T(`$n = ${D * 100000} : ${c} = ${v}$`, `$n = ${D * 100000} : ${c} = ${v}$`, `$n = ${D * 100000} : ${c} = ${v}$`),
+            T(
+              `$${D}$ km $= ${D * 100000}$ sm`,
+              `$${D}$ км $= ${D * 100000}$ см`,
+              `$${D}$ km $= ${D * 100000}$ cm`,
+            ),
+            T(
+              `$n = ${D * 100000} : ${c} = ${v}$`,
+              `$n = ${D * 100000} : ${c} = ${v}$`,
+              `$n = ${D * 100000} : ${c} = ${v}$`,
+            ),
           ],
           [
-            T("Ikkala uzunlikni bir xil birlikka keltiring.", 'Приведите обе длины к одной единице.', 'Express both lengths in the same unit.'),
-            T("Kilometrni santimetrga o'tkazing ($\\cdot100\\,000$).", 'Переведите километры в сантиметры ($\\cdot100\\,000$).', 'Convert km to cm ($\\cdot100\\,000$).'),
-            T(`Haqiqiy uzunlikni $${c}$ ga bo'ling.`, `Разделите действительную длину на $${c}$.`, `Divide the real length by $${c}$.`),
+            T(
+              'Ikkala uzunlikni bir xil birlikka keltiring.',
+              'Приведите обе длины к одной единице.',
+              'Express both lengths in the same unit.',
+            ),
+            T(
+              "Kilometrni santimetrga o'tkazing ($\\cdot100\\,000$).",
+              'Переведите километры в сантиметры ($\\cdot100\\,000$).',
+              'Convert km to cm ($\\cdot100\\,000$).',
+            ),
+            T(
+              `Haqiqiy uzunlikni $${c}$ ga bo'ling.`,
+              `Разделите действительную длину на $${c}$.`,
+              `Divide the real length by $${c}$.`,
+            ),
           ],
           `${D}*100000/Integer(${c})`,
         );
@@ -354,16 +634,40 @@ const scale: SkillDef = {
       const B = (b * n) / 100;
       const v = A * B;
       return num(
-        T(`$1:${n}$ masshtabli planda to'g'ri to'rtburchak shaklidagi maydonning o'lchamlari $${a}$ sm va $${b}$ sm. Maydonning haqiqiy yuzini toping ($\\text{m}^2$).`, `На плане масштаба $1:${n}$ прямоугольный участок имеет размеры $${a}$ см и $${b}$ см. Найдите действительную площадь участка ($\\text{м}^2$).`, `On a $1:${n}$ plan a rectangular plot measures $${a}$ cm by $${b}$ cm. Find its real area ($\\text{m}^2$).`),
+        T(
+          `$1:${n}$ masshtabli planda to'g'ri to'rtburchak shaklidagi maydonning o'lchamlari $${a}$ sm va $${b}$ sm. Maydonning haqiqiy yuzini toping ($\\text{m}^2$).`,
+          `На плане масштаба $1:${n}$ прямоугольный участок имеет размеры $${a}$ см и $${b}$ см. Найдите действительную площадь участка ($\\text{м}^2$).`,
+          `On a $1:${n}$ plan a rectangular plot measures $${a}$ cm by $${b}$ cm. Find its real area ($\\text{m}^2$).`,
+        ),
         v,
         [
-          T(`Haqiqiy o'lchamlar: $${a}\\cdot ${n} = ${a * n}$ sm $= ${A}$ m, $${b}\\cdot ${n} = ${b * n}$ sm $= ${B}$ m`, `Действительные размеры: $${a}\\cdot ${n} = ${a * n}$ см $= ${A}$ м, $${b}\\cdot ${n} = ${b * n}$ см $= ${B}$ м`, `Real sizes: $${a}\\cdot ${n} = ${a * n}$ cm $= ${A}$ m, $${b}\\cdot ${n} = ${b * n}$ cm $= ${B}$ m`),
-          T(`$S = ${A}\\cdot ${B} = ${v}\\ \\text{m}^2$`, `$S = ${A}\\cdot ${B} = ${v}\\ \\text{м}^2$`, `$S = ${A}\\cdot ${B} = ${v}\\ \\text{m}^2$`),
+          T(
+            `Haqiqiy o'lchamlar: $${a}\\cdot ${n} = ${a * n}$ sm $= ${A}$ m, $${b}\\cdot ${n} = ${b * n}$ sm $= ${B}$ m`,
+            `Действительные размеры: $${a}\\cdot ${n} = ${a * n}$ см $= ${A}$ м, $${b}\\cdot ${n} = ${b * n}$ см $= ${B}$ м`,
+            `Real sizes: $${a}\\cdot ${n} = ${a * n}$ cm $= ${A}$ m, $${b}\\cdot ${n} = ${b * n}$ cm $= ${B}$ m`,
+          ),
+          T(
+            `$S = ${A}\\cdot ${B} = ${v}\\ \\text{m}^2$`,
+            `$S = ${A}\\cdot ${B} = ${v}\\ \\text{м}^2$`,
+            `$S = ${A}\\cdot ${B} = ${v}\\ \\text{m}^2$`,
+          ),
         ],
         [
-          T("Yuzani planda hisoblab, $n$ ga ko'paytirish to'g'rimi? Yo'q.", 'Можно ли посчитать площадь на плане и умножить на $n$? Нет.', 'Can you find the plan area and multiply by $n$? No.'),
-          T("Avval har bir tomonning haqiqiy uzunligini metrda toping.", 'Сначала найдите действительную длину каждой стороны в метрах.', 'First find each real side length in metres.'),
-          T("Haqiqiy tomonlarni ko'paytiring.", 'Перемножьте действительные стороны.', 'Multiply the real sides.'),
+          T(
+            "Yuzani planda hisoblab, $n$ ga ko'paytirish to'g'rimi? Yo'q.",
+            'Можно ли посчитать площадь на плане и умножить на $n$? Нет.',
+            'Can you find the plan area and multiply by $n$? No.',
+          ),
+          T(
+            'Avval har bir tomonning haqiqiy uzunligini metrda toping.',
+            'Сначала найдите действительную длину каждой стороны в метрах.',
+            'First find each real side length in metres.',
+          ),
+          T(
+            "Haqiqiy tomonlarni ko'paytiring.",
+            'Перемножьте действительные стороны.',
+            'Multiply the real sides.',
+          ),
         ],
         `(${a}*${n}/Integer(100))*(${b}*${n}/Integer(100))`,
       );
@@ -373,7 +677,11 @@ const scale: SkillDef = {
 
 const integers: SkillDef = {
   id: 'g6-integers',
-  title: T('Musbat va manfiy sonlar', 'Положительные и отрицательные числа', 'Positive and negative numbers'),
+  title: T(
+    'Musbat va manfiy sonlar',
+    'Положительные и отрицательные числа',
+    'Positive and negative numbers',
+  ),
   theory: T(
     "Koordinata to'g'ri chizig'ida nol nuqtasidan o'ngda musbat sonlar, chapda manfiy sonlar joylashadi: $-3$ «minus uch» deb o'qiladi. Faqat ishorasi bilan farq qiladigan sonlar qarama-qarshi sonlar deyiladi: $5$ va $-5$; $0$ ning qarama-qarshisi o'zi. Butun sonlar: $\\dots,-2,-1,0,1,2,\\dots$. Har qanday manfiy son noldan kichik, nol esa har qanday musbat sondan kichik. Ikki sondan o'ngda turgani katta, shuning uchun $-3>-7$: $-3$ nolga yaqinroq. Manfiy sonlar haroratda ($-12^\\circ$C), dengiz sathidan pastlikda ($-50$ m), qarzda qo'llanadi. Harorat $-4^\\circ$ dan $6^\\circ$ ga ko'tarilsa, $-4+6=2^\\circ$. $-a$ dan $b$ gacha (ikkalasi ham kiradi) $a+b+1$ ta butun son bor. Tipik xato: $-7>-3$ deb o'ylash, chunki $7>3$.",
     'На координатной прямой справа от нуля расположены положительные числа, слева — отрицательные: $-3$ читается «минус три». Числа, отличающиеся только знаком, называются противоположными: $5$ и $-5$; число, противоположное $0$, — сам $0$. Целые числа: $\\dots,-2,-1,0,1,2,\\dots$. Любое отрицательное число меньше нуля, а нуль меньше любого положительного. Из двух чисел больше то, что правее, поэтому $-3>-7$: $-3$ ближе к нулю. Отрицательные числа встречаются в температуре ($-12^\\circ$C), глубине ниже уровня моря ($-50$ м), долгах. Если температура поднялась с $-4^\\circ$ на $6^\\circ$, получим $-4+6=2^\\circ$. От $-a$ до $b$ (оба включительно) ровно $a+b+1$ целых чисел. Типичная ошибка: считать $-7>-3$, потому что $7>3$.',
@@ -390,19 +698,42 @@ const integers: SkillDef = {
       const sorted = [...vals].sort((a, b) => a - b);
       const best = want === 'max' ? sorted[3]! : sorted[0]!;
       const list = r.shuffle(vals).join(';\\ ');
-      const word = want === 'max' ? ['eng kattasini', 'наибольшее', 'greatest'] : ['eng kichigini', 'наименьшее', 'least'];
+      const word =
+        want === 'max'
+          ? ['eng kattasini', 'наибольшее', 'greatest']
+          : ['eng kichigini', 'наименьшее', 'least'];
       return mc(
-        T(`$${list}$ sonlaridan ${word[0]} toping.`, `Найдите ${word[1]} из чисел $${list}$.`, `Find the ${word[2]} of the numbers $${list}$.`),
+        T(
+          `$${list}$ sonlaridan ${word[0]} toping.`,
+          `Найдите ${word[1]} из чисел $${list}$.`,
+          `Find the ${word[2]} of the numbers $${list}$.`,
+        ),
         `$${best}$`,
         vals.filter((v) => v !== best).map((v) => `$${v}$`),
         [
-          T(`Sonlarni o'sish tartibida joylashtiramiz: $${sorted.join(' < ')}$`, `Расположим числа по возрастанию: $${sorted.join(' < ')}$`, `Order the numbers: $${sorted.join(' < ')}$`),
+          T(
+            `Sonlarni o'sish tartibida joylashtiramiz: $${sorted.join(' < ')}$`,
+            `Расположим числа по возрастанию: $${sorted.join(' < ')}$`,
+            `Order the numbers: $${sorted.join(' < ')}$`,
+          ),
           T(`Javob: $${best}$`, `Ответ: $${best}$`, `Answer: $${best}$`),
         ],
         [
-          T("Koordinata to'g'ri chizig'ini tasavvur qiling.", 'Представьте координатную прямую.', 'Picture the number line.'),
-          T("O'ngdagi son katta; har qanday manfiy son musbatdan kichik.", 'Правее — больше; любое отрицательное меньше положительного.', 'Further right is greater; any negative is less than any positive.'),
-          T("Ikki manfiy sondan moduli kichigi katta: $-3>-7$.", 'Из двух отрицательных больше то, у которого модуль меньше: $-3>-7$.', 'Of two negatives, the one with smaller size is greater: $-3>-7$.'),
+          T(
+            "Koordinata to'g'ri chizig'ini tasavvur qiling.",
+            'Представьте координатную прямую.',
+            'Picture the number line.',
+          ),
+          T(
+            "O'ngdagi son katta; har qanday manfiy son musbatdan kichik.",
+            'Правее — больше; любое отрицательное меньше положительного.',
+            'Further right is greater; any negative is less than any positive.',
+          ),
+          T(
+            'Ikki manfiy sondan moduli kichigi katta: $-3>-7$.',
+            'Из двух отрицательных больше то, у которого модуль меньше: $-3>-7$.',
+            'Of two negatives, the one with smaller size is greater: $-3>-7$.',
+          ),
         ],
         `${want === 'max' ? 'Max' : 'Min'}(${vals.join(', ')})`,
         String(best),
@@ -421,13 +752,33 @@ const integers: SkillDef = {
         ),
         v,
         [
-          T(`Kunduzi: $${t} + ${u} = ${t + u}^\\circ$`, `Днём: $${t} + ${u} = ${t + u}^\\circ$`, `Daytime: $${t} + ${u} = ${t + u}^\\circ$`),
-          T(`Kechqurun: $${t + u} - ${d} = ${v}^\\circ$C`, `Вечером: $${t + u} - ${d} = ${v}^\\circ$C`, `Evening: $${t + u} - ${d} = ${v}^\\circ$C`),
+          T(
+            `Kunduzi: $${t} + ${u} = ${t + u}^\\circ$`,
+            `Днём: $${t} + ${u} = ${t + u}^\\circ$`,
+            `Daytime: $${t} + ${u} = ${t + u}^\\circ$`,
+          ),
+          T(
+            `Kechqurun: $${t + u} - ${d} = ${v}^\\circ$C`,
+            `Вечером: $${t + u} - ${d} = ${v}^\\circ$C`,
+            `Evening: $${t + u} - ${d} = ${v}^\\circ$C`,
+          ),
         ],
         [
-          T("Ko'tarilish — qo'shish, pasayish — ayirish.", 'Подъём — сложение, понижение — вычитание.', 'A rise means add, a fall means subtract.'),
-          T("Termometr shkalasi bo'ylab harakatlaning.", 'Двигайтесь по шкале термометра.', 'Move along the thermometer scale.'),
-          T(`$${t} + ${u} - ${d}$ ni hisoblang.`, `Вычислите $${t} + ${u} - ${d}$.`, `Compute $${t} + ${u} - ${d}$.`),
+          T(
+            "Ko'tarilish — qo'shish, pasayish — ayirish.",
+            'Подъём — сложение, понижение — вычитание.',
+            'A rise means add, a fall means subtract.',
+          ),
+          T(
+            "Termometr shkalasi bo'ylab harakatlaning.",
+            'Двигайтесь по шкале термометра.',
+            'Move along the thermometer scale.',
+          ),
+          T(
+            `$${t} + ${u} - ${d}$ ni hisoblang.`,
+            `Вычислите $${t} + ${u} - ${d}$.`,
+            `Compute $${t} + ${u} - ${d}$.`,
+          ),
         ],
         `${t} + ${u} - ${d}`,
       );
@@ -439,17 +790,45 @@ const integers: SkillDef = {
       const v = strict ? a + b - 1 : a + b + 1;
       return num(
         strict
-          ? T(`$-${a}$ va $${b}$ sonlari orasida nechta butun son bor (ularning o'zi kirmaydi)?`, `Сколько целых чисел расположено строго между $-${a}$ и $${b}$?`, `How many integers lie strictly between $-${a}$ and $${b}$?`)
-          : T(`$-${a} \\le x \\le ${b}$ tengsizlikni nechta butun son qanoatlantiradi?`, `Сколько целых чисел удовлетворяют неравенству $-${a} \\le x \\le ${b}$?`, `How many integers satisfy $-${a} \\le x \\le ${b}$?`),
+          ? T(
+              `$-${a}$ va $${b}$ sonlari orasida nechta butun son bor (ularning o'zi kirmaydi)?`,
+              `Сколько целых чисел расположено строго между $-${a}$ и $${b}$?`,
+              `How many integers lie strictly between $-${a}$ and $${b}$?`,
+            )
+          : T(
+              `$-${a} \\le x \\le ${b}$ tengsizlikni nechta butun son qanoatlantiradi?`,
+              `Сколько целых чисел удовлетворяют неравенству $-${a} \\le x \\le ${b}$?`,
+              `How many integers satisfy $-${a} \\le x \\le ${b}$?`,
+            ),
         v,
         [
-          T(`Manfiylar: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$ ta; nol — $1$ ta; musbatlar: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$ ta`, `Отрицательные: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$; нуль — $1$; положительные: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$`, `Negatives: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$; zero — $1$; positives: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$`),
-          T(`Jami: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`, `Всего: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`, `Total: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`),
+          T(
+            `Manfiylar: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$ ta; nol — $1$ ta; musbatlar: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$ ta`,
+            `Отрицательные: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$; нуль — $1$; положительные: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$`,
+            `Negatives: $${strict ? `-${a - 1}, \\dots, -1` : `-${a}, \\dots, -1`}$ — $${strict ? a - 1 : a}$; zero — $1$; positives: $${strict ? `1, \\dots, ${b - 1}` : `1, \\dots, ${b}`}$ — $${strict ? b - 1 : b}$`,
+          ),
+          T(
+            `Jami: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`,
+            `Всего: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`,
+            `Total: $${strict ? a - 1 : a} + 1 + ${strict ? b - 1 : b} = ${v}$`,
+          ),
         ],
         [
-          T("Sonlarni uch guruhga ajrating: manfiy, nol, musbat.", 'Разбейте числа на три группы: отрицательные, нуль, положительные.', 'Split into three groups: negatives, zero, positives.'),
-          T(strict ? "Chegaradagi sonlar kirmaydi!" : 'Chegaradagi sonlar ham kiradi!', strict ? 'Концы не входят!' : 'Концы входят!', strict ? 'The endpoints are excluded!' : 'The endpoints are included!'),
-          T("Nolni sanashni unutmang.", 'Не забудьте посчитать нуль.', 'Do not forget to count zero.'),
+          T(
+            'Sonlarni uch guruhga ajrating: manfiy, nol, musbat.',
+            'Разбейте числа на три группы: отрицательные, нуль, положительные.',
+            'Split into three groups: negatives, zero, positives.',
+          ),
+          T(
+            strict ? 'Chegaradagi sonlar kirmaydi!' : 'Chegaradagi sonlar ham kiradi!',
+            strict ? 'Концы не входят!' : 'Концы входят!',
+            strict ? 'The endpoints are excluded!' : 'The endpoints are included!',
+          ),
+          T(
+            'Nolni sanashni unutmang.',
+            'Не забудьте посчитать нуль.',
+            'Do not forget to count zero.',
+          ),
         ],
         strict ? `${b} - (-${a}) - 1` : `${b} - (-${a}) + 1`,
       );
@@ -476,13 +855,33 @@ const absolute: SkillDef = {
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         v,
         [
-          T(`$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`, `$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`, `$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`),
-          T(`$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`, `$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`, `$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`),
+          T(
+            `$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`,
+            `$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`,
+            `$|${a}| = ${Math.abs(a)}$, $|${b}| = ${Math.abs(b)}$`,
+          ),
+          T(
+            `$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`,
+            `$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`,
+            `$${Math.abs(a)} ${mul ? '\\cdot' : '+'} ${Math.abs(b)} = ${v}$`,
+          ),
         ],
         [
-          T('Modul — noldan masofa; u manfiy bo\'lmaydi.', 'Модуль — расстояние до нуля; он не бывает отрицательным.', 'Absolute value is distance from zero; it is never negative.'),
-          T("Manfiy sonning modulini olish uchun minusni tashlang.", 'Чтобы взять модуль отрицательного числа, отбросьте минус.', 'For a negative number, drop the minus sign.'),
-          T(`Modullarni topib, ${mul ? "ko'paytiring" : "qo'shing"}.`, `Найдите модули и ${mul ? 'перемножьте' : 'сложите'}.`, `Find the absolute values, then ${mul ? 'multiply' : 'add'}.`),
+          T(
+            "Modul — noldan masofa; u manfiy bo'lmaydi.",
+            'Модуль — расстояние до нуля; он не бывает отрицательным.',
+            'Absolute value is distance from zero; it is never negative.',
+          ),
+          T(
+            'Manfiy sonning modulini olish uchun minusni tashlang.',
+            'Чтобы взять модуль отрицательного числа, отбросьте минус.',
+            'For a negative number, drop the minus sign.',
+          ),
+          T(
+            `Modullarni topib, ${mul ? "ko'paytiring" : "qo'shing"}.`,
+            `Найдите модули и ${mul ? 'перемножьте' : 'сложите'}.`,
+            `Find the absolute values, then ${mul ? 'multiply' : 'add'}.`,
+          ),
         ],
         mul ? `Abs(${a})*Abs(${b})` : `Abs(${a}) + Abs(${b})`,
       );
@@ -498,13 +897,33 @@ const absolute: SkillDef = {
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         v,
         [
-          T(`Modul ichini hisoblaymiz: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`, `Вычисляем под модулем: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`, `Inside the bars: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`),
-          T(`$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`, `$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`, `$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`),
+          T(
+            `Modul ichini hisoblaymiz: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`,
+            `Вычисляем под модулем: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`,
+            `Inside the bars: $${b} - ${pn(c)} = ${inner}$, $|${inner}| = ${Math.abs(inner)}$`,
+          ),
+          T(
+            `$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`,
+            `$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`,
+            `$|${a}| = ${-a}$; $${-a} - ${Math.abs(inner)} = ${v}$`,
+          ),
         ],
         [
-          T("Modul ichidagi ayirmani avval hisoblang.", 'Сначала вычислите разность под модулем.', 'First compute the difference inside the bars.'),
-          T(`$${b} - ${pn(c)}$: manfiy sonni ayirish — qo'shishga teng.`, `$${b} - ${pn(c)}$: вычесть отрицательное — значит прибавить.`, `$${b} - ${pn(c)}$: subtracting a negative means adding.`),
-          T("Ikkala modulni topib, ayiring.", 'Найдите оба модуля и вычтите.', 'Find both absolute values and subtract.'),
+          T(
+            'Modul ichidagi ayirmani avval hisoblang.',
+            'Сначала вычислите разность под модулем.',
+            'First compute the difference inside the bars.',
+          ),
+          T(
+            `$${b} - ${pn(c)}$: manfiy sonni ayirish — qo'shishga teng.`,
+            `$${b} - ${pn(c)}$: вычесть отрицательное — значит прибавить.`,
+            `$${b} - ${pn(c)}$: subtracting a negative means adding.`,
+          ),
+          T(
+            'Ikkala modulni topib, ayiring.',
+            'Найдите оба модуля и вычтите.',
+            'Find both absolute values and subtract.',
+          ),
         ],
         `Abs(${a}) - Abs(${b} - (${c}))`,
       );
@@ -514,16 +933,40 @@ const absolute: SkillDef = {
       if (kind === 2) {
         const n = r.int(3, 30);
         return num(
-          T(`$|x| < ${n}$ tengsizlikni nechta butun son qanoatlantiradi?`, `Сколько целых чисел удовлетворяют неравенству $|x| < ${n}$?`, `How many integers satisfy $|x| < ${n}$?`),
+          T(
+            `$|x| < ${n}$ tengsizlikni nechta butun son qanoatlantiradi?`,
+            `Сколько целых чисел удовлетворяют неравенству $|x| < ${n}$?`,
+            `How many integers satisfy $|x| < ${n}$?`,
+          ),
           2 * n - 1,
           [
-            T(`$|x| < ${n}$ $\\Leftrightarrow$ $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`, `$|x| < ${n}$ $\\Leftrightarrow$ $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`, `$|x| < ${n}$ means $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`),
-            T(`$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$ ta`, `$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$`, `$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$`),
+            T(
+              `$|x| < ${n}$ $\\Leftrightarrow$ $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`,
+              `$|x| < ${n}$ $\\Leftrightarrow$ $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`,
+              `$|x| < ${n}$ means $-${n} < x < ${n}$: $-${n - 1}, \\dots, ${n - 1}$`,
+            ),
+            T(
+              `$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$ ta`,
+              `$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$`,
+              `$${n - 1} + 1 + ${n - 1} = ${2 * n - 1}$`,
+            ),
           ],
           [
-            T(`Noldan masofasi $${n}$ dan kichik sonlar qaysilar?`, `Какие числа находятся от нуля ближе, чем на $${n}$?`, `Which numbers are closer than $${n}$ to zero?`),
-            T(`Ular $-${n}$ va $${n}$ orasida (chegaralar kirmaydi).`, `Они между $-${n}$ и $${n}$ (концы не входят).`, `They lie between $-${n}$ and $${n}$, endpoints excluded.`),
-            T('Manfiylar, nol va musbatlarni sanang.', 'Посчитайте отрицательные, нуль и положительные.', 'Count the negatives, zero and positives.'),
+            T(
+              `Noldan masofasi $${n}$ dan kichik sonlar qaysilar?`,
+              `Какие числа находятся от нуля ближе, чем на $${n}$?`,
+              `Which numbers are closer than $${n}$ to zero?`,
+            ),
+            T(
+              `Ular $-${n}$ va $${n}$ orasida (chegaralar kirmaydi).`,
+              `Они между $-${n}$ и $${n}$ (концы не входят).`,
+              `They lie between $-${n}$ and $${n}$, endpoints excluded.`,
+            ),
+            T(
+              'Manfiylar, nol va musbatlarni sanang.',
+              'Посчитайте отрицательные, нуль и положительные.',
+              'Count the negatives, zero and positives.',
+            ),
           ],
           `2*${n} - 1`,
         );
@@ -535,17 +978,45 @@ const absolute: SkillDef = {
       const e = a < 0 ? `|x + ${-a}| = ${b}` : `|x - ${a}| = ${b}`;
       return num(
         big
-          ? T(`$${e}$ tenglamaning katta ildizini toping.`, `Найдите больший корень уравнения $${e}$.`, `Find the larger root of $${e}$.`)
-          : T(`$${e}$ tenglamaning kichik ildizini toping.`, `Найдите меньший корень уравнения $${e}$.`, `Find the smaller root of $${e}$.`),
+          ? T(
+              `$${e}$ tenglamaning katta ildizini toping.`,
+              `Найдите больший корень уравнения $${e}$.`,
+              `Find the larger root of $${e}$.`,
+            )
+          : T(
+              `$${e}$ tenglamaning kichik ildizini toping.`,
+              `Найдите меньший корень уравнения $${e}$.`,
+              `Find the smaller root of $${e}$.`,
+            ),
         v,
         [
-          T(`$x - ${pn(a)} = ${b}$ yoki $x - ${pn(a)} = -${b}$`, `$x - ${pn(a)} = ${b}$ или $x - ${pn(a)} = -${b}$`, `$x - ${pn(a)} = ${b}$ or $x - ${pn(a)} = -${b}$`),
-          T(`$x = ${a + b}$ yoki $x = ${a - b}$; ${big ? 'kattasi' : 'kichigi'} $${v}$`, `$x = ${a + b}$ или $x = ${a - b}$; ${big ? 'больший' : 'меньший'} $${v}$`, `$x = ${a + b}$ or $x = ${a - b}$; the ${big ? 'larger' : 'smaller'} is $${v}$`),
+          T(
+            `$x - ${pn(a)} = ${b}$ yoki $x - ${pn(a)} = -${b}$`,
+            `$x - ${pn(a)} = ${b}$ или $x - ${pn(a)} = -${b}$`,
+            `$x - ${pn(a)} = ${b}$ or $x - ${pn(a)} = -${b}$`,
+          ),
+          T(
+            `$x = ${a + b}$ yoki $x = ${a - b}$; ${big ? 'kattasi' : 'kichigi'} $${v}$`,
+            `$x = ${a + b}$ или $x = ${a - b}$; ${big ? 'больший' : 'меньший'} $${v}$`,
+            `$x = ${a + b}$ or $x = ${a - b}$; the ${big ? 'larger' : 'smaller'} is $${v}$`,
+          ),
         ],
         [
-          T('Modul $' + b + '$ ga teng bo\'lsa, ichidagi ifoda nimaga teng bo\'lishi mumkin?', 'Если модуль равен $' + b + '$, чему может равняться выражение внутри?', 'If the absolute value is $' + b + '$, what can the inside equal?'),
-          T(`Ichidagi ifoda $${b}$ yoki $-${b}$.`, `Выражение внутри равно $${b}$ или $-${b}$.`, `The inside equals $${b}$ or $-${b}$.`),
-          T('Ikkala tenglamani yechib, kerakli ildizni tanlang.', 'Решите оба уравнения и выберите нужный корень.', 'Solve both equations and pick the right root.'),
+          T(
+            'Modul $' + b + "$ ga teng bo'lsa, ichidagi ifoda nimaga teng bo'lishi mumkin?",
+            'Если модуль равен $' + b + '$, чему может равняться выражение внутри?',
+            'If the absolute value is $' + b + '$, what can the inside equal?',
+          ),
+          T(
+            `Ichidagi ifoda $${b}$ yoki $-${b}$.`,
+            `Выражение внутри равно $${b}$ или $-${b}$.`,
+            `The inside equals $${b}$ or $-${b}$.`,
+          ),
+          T(
+            'Ikkala tenglamani yechib, kerakli ildizni tanlang.',
+            'Решите оба уравнения и выберите нужный корень.',
+            'Solve both equations and pick the right root.',
+          ),
         ],
         `${big ? 'Max' : 'Min'}(${a} + ${b}, ${a} - ${b})`,
       );
@@ -555,7 +1026,11 @@ const absolute: SkillDef = {
 
 const rationalOps: SkillDef = {
   id: 'g6-rational-ops',
-  title: T('Ratsional sonlar ustida amallar', 'Действия с рациональными числами', 'Operations with rational numbers'),
+  title: T(
+    'Ratsional sonlar ustida amallar',
+    'Действия с рациональными числами',
+    'Operations with rational numbers',
+  ),
   theory: T(
     "Bir xil ishorali sonlarni qo'shishda modullar qo'shiladi va umumiy ishora qo'yiladi: $-8+(-3)=-11$. Har xil ishorali sonlarni qo'shishda katta moduldan kichigi ayiriladi va moduli katta sonning ishorasi qo'yiladi: $-8+3=-5$, $8+(-3)=5$. Ayirish qarama-qarshi sonni qo'shishga keltiriladi: $a-b=a+(-b)$, masalan $-8-(-3)=-8+3=-5$. Ko'paytirish va bo'lishda modullar ko'paytiriladi (bo'linadi); ishoralar bir xil bo'lsa natija musbat, har xil bo'lsa manfiy: $(-6)\\cdot(-4)=24$, $(-24):3=-8$. Kasrlarda ham shu qoidalar ishlaydi: $-\\frac{3}{4}+\\frac{1}{2}=-\\frac{3}{4}+\\frac{2}{4}=-\\frac{1}{4}$. Amallar tartibi o'zgarmaydi. Tipik xato: $-8-(-3)=-11$ deb yozish (aslida $-5$) yoki $(-2)\\cdot(-3)=-6$ deb ishorani noto'g'ri qo'yish.",
     'При сложении чисел с одинаковыми знаками модули складывают и ставят общий знак: $-8+(-3)=-11$. При сложении чисел с разными знаками из большего модуля вычитают меньший и ставят знак числа с большим модулем: $-8+3=-5$, $8+(-3)=5$. Вычитание сводится к сложению с противоположным числом: $a-b=a+(-b)$, например $-8-(-3)=-8+3=-5$. При умножении и делении модули перемножают (делят); если знаки одинаковые, результат положительный, если разные — отрицательный: $(-6)\\cdot(-4)=24$, $(-24):3=-8$. Для дробей правила те же: $-\\frac{3}{4}+\\frac{1}{2}=-\\frac{3}{4}+\\frac{2}{4}=-\\frac{1}{4}$. Порядок действий не меняется. Типичная ошибка: писать $-8-(-3)=-11$ (верно $-5$) или $(-2)\\cdot(-3)=-6$ — неверный знак.',
@@ -573,14 +1048,34 @@ const rationalOps: SkillDef = {
         v,
         [
           plus
-            ? T(`Manfiy sonni qo'shish: $${a} + (${b}) = ${a} - ${-b}$`, `Прибавить отрицательное: $${a} + (${b}) = ${a} - ${-b}$`, `Adding a negative: $${a} + (${b}) = ${a} - ${-b}$`)
-            : T(`Ayirish — qarama-qarshini qo'shish: $${a} - (${b}) = ${a} + ${-b}$`, `Вычитание — сложение с противоположным: $${a} - (${b}) = ${a} + ${-b}$`, `Subtracting is adding the opposite: $${a} - (${b}) = ${a} + ${-b}$`),
+            ? T(
+                `Manfiy sonni qo'shish: $${a} + (${b}) = ${a} - ${-b}$`,
+                `Прибавить отрицательное: $${a} + (${b}) = ${a} - ${-b}$`,
+                `Adding a negative: $${a} + (${b}) = ${a} - ${-b}$`,
+              )
+            : T(
+                `Ayirish — qarama-qarshini qo'shish: $${a} - (${b}) = ${a} + ${-b}$`,
+                `Вычитание — сложение с противоположным: $${a} - (${b}) = ${a} + ${-b}$`,
+                `Subtracting is adding the opposite: $${a} - (${b}) = ${a} + ${-b}$`,
+              ),
           T(`$= ${v}$`, `$= ${v}$`, `$= ${v}$`),
         ],
         [
-          T(plus ? "Manfiy son qo'shilmoqda." : 'Manfiy son ayirilmoqda.', plus ? 'Прибавляется отрицательное число.' : 'Вычитается отрицательное число.', plus ? 'A negative number is being added.' : 'A negative number is being subtracted.'),
-          T(plus ? "$+(-b)$ — bu $-b$." : '$-(-b)$ — bu $+b$.', plus ? '$+(-b)$ — это $-b$.' : '$-(-b)$ — это $+b$.', plus ? '$+(-b)$ is the same as $-b$.' : '$-(-b)$ is the same as $+b$.'),
-          T("Hosil bo'lgan ifodani ishora qoidalari bilan hisoblang.", 'Вычислите полученное выражение по правилам знаков.', 'Evaluate using the sign rules.'),
+          T(
+            plus ? "Manfiy son qo'shilmoqda." : 'Manfiy son ayirilmoqda.',
+            plus ? 'Прибавляется отрицательное число.' : 'Вычитается отрицательное число.',
+            plus ? 'A negative number is being added.' : 'A negative number is being subtracted.',
+          ),
+          T(
+            plus ? '$+(-b)$ — bu $-b$.' : '$-(-b)$ — bu $+b$.',
+            plus ? '$+(-b)$ — это $-b$.' : '$-(-b)$ — это $+b$.',
+            plus ? '$+(-b)$ is the same as $-b$.' : '$-(-b)$ is the same as $+b$.',
+          ),
+          T(
+            "Hosil bo'lgan ifodani ishora qoidalari bilan hisoblang.",
+            'Вычислите полученное выражение по правилам знаков.',
+            'Evaluate using the sign rules.',
+          ),
         ],
         `${a} ${plus ? '+' : '-'} (${b})`,
       );
@@ -597,13 +1092,33 @@ const rationalOps: SkillDef = {
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         v,
         [
-          T(`$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`, `$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`, `$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`),
-          T(`$${a * b} + ${pn(k)} = ${v}$`, `$${a * b} + ${pn(k)} = ${v}$`, `$${a * b} + ${pn(k)} = ${v}$`),
+          T(
+            `$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`,
+            `$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`,
+            `$${pn(a)}\\cdot ${pn(b)} = ${a * b}$; $${pn(c)} : ${pn(d)} = ${k}$`,
+          ),
+          T(
+            `$${a * b} + ${pn(k)} = ${v}$`,
+            `$${a * b} + ${pn(k)} = ${v}$`,
+            `$${a * b} + ${pn(k)} = ${v}$`,
+          ),
         ],
         [
-          T("Avval ko'paytirish va bo'lish, keyin qo'shish.", 'Сначала умножение и деление, потом сложение.', 'Multiply and divide first, then add.'),
-          T('Ishoralar bir xil — musbat, har xil — manfiy.', 'Знаки одинаковые — плюс, разные — минус.', 'Same signs give plus, different signs give minus.'),
-          T(`$${a * b}$ va $${k}$ ni qo'shing.`, `Сложите $${a * b}$ и $${k}$.`, `Add $${a * b}$ and $${k}$.`),
+          T(
+            "Avval ko'paytirish va bo'lish, keyin qo'shish.",
+            'Сначала умножение и деление, потом сложение.',
+            'Multiply and divide first, then add.',
+          ),
+          T(
+            'Ishoralar bir xil — musbat, har xil — manfiy.',
+            'Знаки одинаковые — плюс, разные — минус.',
+            'Same signs give plus, different signs give minus.',
+          ),
+          T(
+            `$${a * b}$ va $${k}$ ni qo'shing.`,
+            `Сложите $${a * b}$ и $${k}$.`,
+            `Add $${a * b}$ and $${k}$.`,
+          ),
         ],
         `(${a})*(${b}) + Rational(${c}, ${d})`,
       );
@@ -624,13 +1139,33 @@ const rationalOps: SkillDef = {
           T(`Hisoblang: $${ex}$`, `Вычислите: $${ex}$`, `Compute $${ex}$.`),
           val,
           [
-            T(`Ko'paytirish: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`, `Умножение: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`, `Multiply: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`),
-            T(`$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`, `$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`, `$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`),
+            T(
+              `Ko'paytirish: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`,
+              `Умножение: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`,
+              `Multiply: $-${fr(a, b)}\\cdot ${fr(c, d)} = ${frac(-a * c, b * d)}$`,
+            ),
+            T(
+              `$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`,
+              `$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`,
+              `$${frac(-a * c, b * d)} - ${fr(e, f)} = ${frac(NN, DD)}$`,
+            ),
           ],
           [
-            T("Avval ko'paytirishni bajaring; ishoralar har xil — natija manfiy.", 'Сначала умножение; знаки разные — результат отрицательный.', 'Multiply first; different signs give a negative.'),
-            T('Manfiy sondan musbat sonni ayirish — modullarni qo\'shib, minus qo\'yish.', 'Из отрицательного вычесть положительное — сложить модули и поставить минус.', 'Negative minus positive: add the absolute values and keep the minus.'),
-            T('Umumiy maxrajga keltiring.', 'Приведите к общему знаменателю.', 'Use a common denominator.'),
+            T(
+              "Avval ko'paytirishni bajaring; ishoralar har xil — natija manfiy.",
+              'Сначала умножение; знаки разные — результат отрицательный.',
+              'Multiply first; different signs give a negative.',
+            ),
+            T(
+              "Manfiy sondan musbat sonni ayirish — modullarni qo'shib, minus qo'yish.",
+              'Из отрицательного вычесть положительное — сложить модули и поставить минус.',
+              'Negative minus positive: add the absolute values and keep the minus.',
+            ),
+            T(
+              'Umumiy maxrajga keltiring.',
+              'Приведите к общему знаменателю.',
+              'Use a common denominator.',
+            ),
           ],
           `(-Rational(${a}, ${b}))*Rational(${c}, ${d}) - Rational(${e}, ${f})`,
           fracPlain(NN, DD),
@@ -640,20 +1175,56 @@ const rationalOps: SkillDef = {
       const n1 = -a * (L / b);
       const n2 = c * (L / d);
       const res = n1 + n2;
-      const ex = minus ? `-${fr(a, b)} - \\left(-${fr(c, d)}\\right)` : `-${fr(a, b)} + ${fr(c, d)}`;
+      const ex = minus
+        ? `-${fr(a, b)} - \\left(-${fr(c, d)}\\right)`
+        : `-${fr(a, b)} + ${fr(c, d)}`;
       return num(
         T(`Hisoblang: $${ex}$`, `Вычислите: $${ex}$`, `Compute $${ex}$.`),
         res / L,
         [
-          T(minus ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; umumiy maxraj $${L}$` : `Umumiy maxraj $${L}$`, minus ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; общий знаменатель $${L}$` : `Общий знаменатель $${L}$`, minus ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; common denominator $${L}$` : `Common denominator $${L}$`),
-          T(`$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`, `$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`, `$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`),
+          T(
+            minus
+              ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; umumiy maxraj $${L}$`
+              : `Umumiy maxraj $${L}$`,
+            minus
+              ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; общий знаменатель $${L}$`
+              : `Общий знаменатель $${L}$`,
+            minus
+              ? `$-(-${fr(c, d)}) = +${fr(c, d)}$; common denominator $${L}$`
+              : `Common denominator $${L}$`,
+          ),
+          T(
+            `$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`,
+            `$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`,
+            `$${fr(n1, L)} + ${fr(n2, L)} = ${fred(res, L)}$`,
+          ),
         ],
         [
-          T(minus ? "Manfiy sonni ayirish — qo'shishga aylantiring." : "Har xil ishorali sonlar qo'shilmoqda.", minus ? 'Вычитание отрицательного замените сложением.' : 'Складываются числа с разными знаками.', minus ? 'Turn subtracting a negative into adding.' : 'You are adding numbers with different signs.'),
-          T(`Kasrlarni $${L}$ maxrajga keltiring.`, `Приведите дроби к знаменателю $${L}$.`, `Rewrite both fractions over $${L}$.`),
-          T('Suratlarni ishorasi bilan qo\'shing va qisqartiring.', 'Сложите числители с учётом знаков и сократите.', 'Add the signed numerators and simplify.'),
+          T(
+            minus
+              ? "Manfiy sonni ayirish — qo'shishga aylantiring."
+              : "Har xil ishorali sonlar qo'shilmoqda.",
+            minus
+              ? 'Вычитание отрицательного замените сложением.'
+              : 'Складываются числа с разными знаками.',
+            minus
+              ? 'Turn subtracting a negative into adding.'
+              : 'You are adding numbers with different signs.',
+          ),
+          T(
+            `Kasrlarni $${L}$ maxrajga keltiring.`,
+            `Приведите дроби к знаменателю $${L}$.`,
+            `Rewrite both fractions over $${L}$.`,
+          ),
+          T(
+            "Suratlarni ishorasi bilan qo'shing va qisqartiring.",
+            'Сложите числители с учётом знаков и сократите.',
+            'Add the signed numerators and simplify.',
+          ),
         ],
-        minus ? `-Rational(${a}, ${b}) - (-Rational(${c}, ${d}))` : `-Rational(${a}, ${b}) + Rational(${c}, ${d})`,
+        minus
+          ? `-Rational(${a}, ${b}) - (-Rational(${c}, ${d}))`
+          : `-Rational(${a}, ${b}) + Rational(${c}, ${d})`,
         fracPlain(res, L),
       );
     },
@@ -676,16 +1247,40 @@ const equations: SkillDef = {
       const c = a * x + b;
       const lhs = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
       return num(
-        T(`Tenglamani yeching: $${lhs} = ${c}$`, `Решите уравнение: $${lhs} = ${c}$`, `Solve $${lhs} = ${c}$.`),
+        T(
+          `Tenglamani yeching: $${lhs} = ${c}$`,
+          `Решите уравнение: $${lhs} = ${c}$`,
+          `Solve $${lhs} = ${c}$.`,
+        ),
         x,
         [
-          T(`$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`, `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`, `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`),
-          T(`$x = ${c - b} : ${pn(a)} = ${x}$`, `$x = ${c - b} : ${pn(a)} = ${x}$`, `$x = ${c - b} : ${pn(a)} = ${x}$`),
+          T(
+            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+          ),
+          T(
+            `$x = ${c - b} : ${pn(a)} = ${x}$`,
+            `$x = ${c - b} : ${pn(a)} = ${x}$`,
+            `$x = ${c - b} : ${pn(a)} = ${x}$`,
+          ),
         ],
         [
-          T("Sonli hadni o'ng tomonga o'tkazing.", 'Перенесите число в правую часть.', 'Move the number term to the right side.'),
-          T("O'tkazganda ishora o'zgaradi.", 'При переносе знак меняется.', 'Its sign changes when it moves.'),
-          T(`Ikkala tomonni $${a}$ ga bo'ling.`, `Разделите обе части на $${a}$.`, `Divide both sides by $${a}$.`),
+          T(
+            "Sonli hadni o'ng tomonga o'tkazing.",
+            'Перенесите число в правую часть.',
+            'Move the number term to the right side.',
+          ),
+          T(
+            "O'tkazganda ishora o'zgaradi.",
+            'При переносе знак меняется.',
+            'Its sign changes when it moves.',
+          ),
+          T(
+            `Ikkala tomonni $${a}$ ga bo'ling.`,
+            `Разделите обе части на $${a}$.`,
+            `Divide both sides by $${a}$.`,
+          ),
         ],
         `solve(${a}*x + (${b}) - (${c}), x)[0]`,
       );
@@ -701,16 +1296,40 @@ const equations: SkillDef = {
         const L = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
         const R = `${c === 1 ? '' : c}x ${d < 0 ? '-' : '+'} ${Math.abs(d)}`;
         return num(
-          T(`Tenglamani yeching: $${L} = ${R}$`, `Решите уравнение: $${L} = ${R}$`, `Solve $${L} = ${R}$.`),
+          T(
+            `Tenglamani yeching: $${L} = ${R}$`,
+            `Решите уравнение: $${L} = ${R}$`,
+            `Solve $${L} = ${R}$.`,
+          ),
           x,
           [
-            T(`Noma'lumlarni chapga, sonlarni o'ngga: $${a}x - ${c}x = ${d} - ${pn(b)}$`, `Неизвестные влево, числа вправо: $${a}x - ${c}x = ${d} - ${pn(b)}$`, `Unknowns left, numbers right: $${a}x - ${c}x = ${d} - ${pn(b)}$`),
-            T(`$${a - c}x = ${d - b}$, $x = ${x}$`, `$${a - c}x = ${d - b}$, $x = ${x}$`, `$${a - c}x = ${d - b}$, so $x = ${x}$`),
+            T(
+              `Noma'lumlarni chapga, sonlarni o'ngga: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
+              `Неизвестные влево, числа вправо: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
+              `Unknowns left, numbers right: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
+            ),
+            T(
+              `$${a - c}x = ${d - b}$, $x = ${x}$`,
+              `$${a - c}x = ${d - b}$, $x = ${x}$`,
+              `$${a - c}x = ${d - b}$, so $x = ${x}$`,
+            ),
           ],
           [
-            T("$x$ qatnashgan hadlarni bir tomonga yig'ing.", 'Соберите слагаемые с $x$ в одной части.', 'Collect the $x$ terms on one side.'),
-            T(`$${c}x$ ni chapga, $${b}$ ni o'ngga ishorasini o'zgartirib o'tkazing.`, `Перенесите $${c}x$ влево, а $${b}$ вправо, меняя знаки.`, `Move $${c}x$ left and $${b}$ right, changing signs.`),
-            T(`$${a - c}x = ${d - b}$ — endi bo'ling.`, `$${a - c}x = ${d - b}$ — теперь разделите.`, `$${a - c}x = ${d - b}$ — now divide.`),
+            T(
+              "$x$ qatnashgan hadlarni bir tomonga yig'ing.",
+              'Соберите слагаемые с $x$ в одной части.',
+              'Collect the $x$ terms on one side.',
+            ),
+            T(
+              `$${c}x$ ni chapga, $${b}$ ni o'ngga ishorasini o'zgartirib o'tkazing.`,
+              `Перенесите $${c}x$ влево, а $${b}$ вправо, меняя знаки.`,
+              `Move $${c}x$ left and $${b}$ right, changing signs.`,
+            ),
+            T(
+              `$${a - c}x = ${d - b}$ — endi bo'ling.`,
+              `$${a - c}x = ${d - b}$ — теперь разделите.`,
+              `$${a - c}x = ${d - b}$ — now divide.`,
+            ),
           ],
           `solve(${a}*x + (${b}) - (${c}*x + (${d})), x)[0]`,
         );
@@ -720,16 +1339,40 @@ const equations: SkillDef = {
       const c = a * (x + b);
       const inner = `x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
       return num(
-        T(`Tenglamani yeching: $${a}(${inner}) = ${c}$`, `Решите уравнение: $${a}(${inner}) = ${c}$`, `Solve $${a}(${inner}) = ${c}$.`),
+        T(
+          `Tenglamani yeching: $${a}(${inner}) = ${c}$`,
+          `Решите уравнение: $${a}(${inner}) = ${c}$`,
+          `Solve $${a}(${inner}) = ${c}$.`,
+        ),
         x,
         [
-          T(`Ikkala tomonni $${a}$ ga bo'lamiz: $${inner} = ${c / a}$`, `Делим обе части на $${a}$: $${inner} = ${c / a}$`, `Divide both sides by $${a}$: $${inner} = ${c / a}$`),
-          T(`$x = ${c / a} - ${pn(b)} = ${x}$`, `$x = ${c / a} - ${pn(b)} = ${x}$`, `$x = ${c / a} - ${pn(b)} = ${x}$`),
+          T(
+            `Ikkala tomonni $${a}$ ga bo'lamiz: $${inner} = ${c / a}$`,
+            `Делим обе части на $${a}$: $${inner} = ${c / a}$`,
+            `Divide both sides by $${a}$: $${inner} = ${c / a}$`,
+          ),
+          T(
+            `$x = ${c / a} - ${pn(b)} = ${x}$`,
+            `$x = ${c / a} - ${pn(b)} = ${x}$`,
+            `$x = ${c / a} - ${pn(b)} = ${x}$`,
+          ),
         ],
         [
-          T("Qavsni ochish yoki avval bo'lish mumkin.", 'Можно раскрыть скобки или сначала разделить.', 'You can expand or divide first.'),
-          T(`$${c}$ ni $${a}$ ga bo'ling.`, `Разделите $${c}$ на $${a}$.`, `Divide $${c}$ by $${a}$.`),
-          T(`So'ng $${b}$ ni o'ng tomonga ishorasini o'zgartirib o'tkazing.`, `Затем перенесите $${b}$ вправо, сменив знак.`, `Then move $${b}$ to the right, changing its sign.`),
+          T(
+            "Qavsni ochish yoki avval bo'lish mumkin.",
+            'Можно раскрыть скобки или сначала разделить.',
+            'You can expand or divide first.',
+          ),
+          T(
+            `$${c}$ ni $${a}$ ga bo'ling.`,
+            `Разделите $${c}$ на $${a}$.`,
+            `Divide $${c}$ by $${a}$.`,
+          ),
+          T(
+            `So'ng $${b}$ ni o'ng tomonga ishorasini o'zgartirib o'tkazing.`,
+            `Затем перенесите $${b}$ вправо, сменив знак.`,
+            `Then move $${b}$ to the right, changing its sign.`,
+          ),
         ],
         `solve(${a}*(x + (${b})) - (${c}), x)[0]`,
       );
@@ -737,21 +1380,55 @@ const equations: SkillDef = {
     hard: (r) => {
       const kind = r.int(0, 2);
       if (kind === 0) {
-        const [a, b] = r.pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [3, 6], [4, 6], [2, 7], [5, 6]] as const);
+        const [a, b] = r.pick([
+          [2, 3],
+          [3, 4],
+          [2, 5],
+          [3, 5],
+          [4, 5],
+          [3, 6],
+          [4, 6],
+          [2, 7],
+          [5, 6],
+        ] as const);
         const L = (a * b) / gcd(a, b);
         const x = L * r.nz(-6, 6);
         const c = x / a + x / b;
         return num(
-          T(`Tenglamani yeching: $${fr('x', a)} + ${fr('x', b)} = ${c}$`, `Решите уравнение: $${fr('x', a)} + ${fr('x', b)} = ${c}$`, `Solve $${fr('x', a)} + ${fr('x', b)} = ${c}$.`),
+          T(
+            `Tenglamani yeching: $${fr('x', a)} + ${fr('x', b)} = ${c}$`,
+            `Решите уравнение: $${fr('x', a)} + ${fr('x', b)} = ${c}$`,
+            `Solve $${fr('x', a)} + ${fr('x', b)} = ${c}$.`,
+          ),
           x,
           [
-            T(`Ikkala tomonni $${L}$ ga ko'paytiramiz: $${L / a}x + ${L / b}x = ${c * L}$`, `Умножаем обе части на $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`, `Multiply both sides by $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`),
-            T(`$${L / a + L / b}x = ${c * L}$, $x = ${x}$`, `$${L / a + L / b}x = ${c * L}$, $x = ${x}$`, `$${L / a + L / b}x = ${c * L}$, so $x = ${x}$`),
+            T(
+              `Ikkala tomonni $${L}$ ga ko'paytiramiz: $${L / a}x + ${L / b}x = ${c * L}$`,
+              `Умножаем обе части на $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`,
+              `Multiply both sides by $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`,
+            ),
+            T(
+              `$${L / a + L / b}x = ${c * L}$, $x = ${x}$`,
+              `$${L / a + L / b}x = ${c * L}$, $x = ${x}$`,
+              `$${L / a + L / b}x = ${c * L}$, so $x = ${x}$`,
+            ),
           ],
           [
-            T('Kasrlardan qutulish uchun nimaga ko\'paytirish kerak?', 'На что умножить, чтобы избавиться от дробей?', 'What should you multiply by to clear the fractions?'),
-            T(`Maxrajlarning EKUKi: $${L}$.`, `НОК знаменателей: $${L}$.`, `The LCM of the denominators: $${L}$.`),
-            T("O'xshash hadlarni jamlab, koeffitsiyentga bo'ling.", 'Приведите подобные и разделите на коэффициент.', 'Combine like terms and divide by the coefficient.'),
+            T(
+              "Kasrlardan qutulish uchun nimaga ko'paytirish kerak?",
+              'На что умножить, чтобы избавиться от дробей?',
+              'What should you multiply by to clear the fractions?',
+            ),
+            T(
+              `Maxrajlarning EKUKi: $${L}$.`,
+              `НОК знаменателей: $${L}$.`,
+              `The LCM of the denominators: $${L}$.`,
+            ),
+            T(
+              "O'xshash hadlarni jamlab, koeffitsiyentga bo'ling.",
+              'Приведите подобные и разделите на коэффициент.',
+              'Combine like terms and divide by the coefficient.',
+            ),
           ],
           `solve(x/Integer(${a}) + x/Integer(${b}) - (${c}), x)[0]`,
         );
@@ -769,13 +1446,29 @@ const equations: SkillDef = {
           ),
           x,
           [
-            T(`Tenglama: $${a}x - ${b} = ${c}$`, `Уравнение: $${a}x - ${b} = ${c}$`, `Equation: $${a}x - ${b} = ${c}$`),
-            T(`$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`, `$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`, `$${a}x = ${c} + ${b} = ${c + b}$, so $x = ${x}$`),
+            T(
+              `Tenglama: $${a}x - ${b} = ${c}$`,
+              `Уравнение: $${a}x - ${b} = ${c}$`,
+              `Equation: $${a}x - ${b} = ${c}$`,
+            ),
+            T(
+              `$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
+              `$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
+              `$${a}x = ${c} + ${b} = ${c + b}$, so $x = ${x}$`,
+            ),
           ],
           [
-            T("O'ylangan sonni $x$ bilan belgilang va tenglama tuzing.", 'Обозначьте число через $x$ и составьте уравнение.', 'Call the number $x$ and write an equation.'),
+            T(
+              "O'ylangan sonni $x$ bilan belgilang va tenglama tuzing.",
+              'Обозначьте число через $x$ и составьте уравнение.',
+              'Call the number $x$ and write an equation.',
+            ),
             T(`$${a}x - ${b} = ${c}$`, `$${a}x - ${b} = ${c}$`, `$${a}x - ${b} = ${c}$`),
-            T(`$${b}$ ni o'ngga o'tkazib, $${a}$ ga bo'ling.`, `Перенесите $${b}$ вправо и разделите на $${a}$.`, `Move $${b}$ to the right and divide by $${a}$.`),
+            T(
+              `$${b}$ ni o'ngga o'tkazib, $${a}$ ga bo'ling.`,
+              `Перенесите $${b}$ вправо и разделите на $${a}$.`,
+              `Move $${b}$ to the right and divide by $${a}$.`,
+            ),
           ],
           `solve(${a}*x - ${b} - (${c}), x)[0]`,
         );
@@ -783,16 +1476,40 @@ const equations: SkillDef = {
       const n = r.int(-20, 40);
       const S = 3 * n + 3;
       return num(
-        T(`Ketma-ket kelgan uchta butun sonning yig'indisi $${S}$ ga teng. Ularning eng kichigini toping.`, `Сумма трёх последовательных целых чисел равна $${S}$. Найдите наименьшее из них.`, `The sum of three consecutive integers is $${S}$. Find the smallest of them.`),
+        T(
+          `Ketma-ket kelgan uchta butun sonning yig'indisi $${S}$ ga teng. Ularning eng kichigini toping.`,
+          `Сумма трёх последовательных целых чисел равна $${S}$. Найдите наименьшее из них.`,
+          `The sum of three consecutive integers is $${S}$. Find the smallest of them.`,
+        ),
         n,
         [
-          T(`Sonlar: $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`, `Числа: $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`, `The numbers are $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`),
-          T(`$3x = ${S - 3}$, $x = ${n}$`, `$3x = ${S - 3}$, $x = ${n}$`, `$3x = ${S - 3}$, so $x = ${n}$`),
+          T(
+            `Sonlar: $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`,
+            `Числа: $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`,
+            `The numbers are $x$, $x+1$, $x+2$; $3x + 3 = ${S}$`,
+          ),
+          T(
+            `$3x = ${S - 3}$, $x = ${n}$`,
+            `$3x = ${S - 3}$, $x = ${n}$`,
+            `$3x = ${S - 3}$, so $x = ${n}$`,
+          ),
         ],
         [
-          T('Eng kichik sonni $x$ deb belgilang.', 'Обозначьте наименьшее число через $x$.', 'Let the smallest number be $x$.'),
-          T('Keyingilari $x+1$ va $x+2$.', 'Следующие — $x+1$ и $x+2$.', 'The next ones are $x+1$ and $x+2$.'),
-          T(`$x + (x+1) + (x+2) = ${S}$ ni yeching.`, `Решите $x + (x+1) + (x+2) = ${S}$.`, `Solve $x + (x+1) + (x+2) = ${S}$.`),
+          T(
+            'Eng kichik sonni $x$ deb belgilang.',
+            'Обозначьте наименьшее число через $x$.',
+            'Let the smallest number be $x$.',
+          ),
+          T(
+            'Keyingilari $x+1$ va $x+2$.',
+            'Следующие — $x+1$ и $x+2$.',
+            'The next ones are $x+1$ and $x+2$.',
+          ),
+          T(
+            `$x + (x+1) + (x+2) = ${S}$ ni yeching.`,
+            `Решите $x + (x+1) + (x+2) = ${S}$.`,
+            `Solve $x + (x+1) + (x+2) = ${S}$.`,
+          ),
         ],
         `solve(3*x + 3 - (${S}), x)[0]`,
       );
@@ -817,16 +1534,46 @@ const coordPlane: SkillDef = {
       const [A, B] = vert ? [`(${p};${x1})`, `(${p};${x2})`] : [`(${x1};${p})`, `(${x2};${p})`];
       const v = x2 - x1;
       return num(
-        T(`$A${A}$ va $B${B}$ nuqtalar orasidagi masofani toping.`, `Найдите расстояние между точками $A${A}$ и $B${B}$.`, `Find the distance between $A${A}$ and $B${B}$.`),
+        T(
+          `$A${A}$ va $B${B}$ nuqtalar orasidagi masofani toping.`,
+          `Найдите расстояние между точками $A${A}$ и $B${B}$.`,
+          `Find the distance between $A${A}$ and $B${B}$.`,
+        ),
         v,
         [
-          T(vert ? `Abssissalar teng — $AB$ vertikal kesma.` : `Ordinatalar teng — $AB$ gorizontal kesma.`, vert ? 'Абсциссы равны — отрезок $AB$ вертикальный.' : 'Ординаты равны — отрезок $AB$ горизонтальный.', vert ? 'Equal $x$-coordinates — $AB$ is vertical.' : 'Equal $y$-coordinates — $AB$ is horizontal.'),
-          T(`$AB = |${x2} - ${pn(x1)}| = ${v}$`, `$AB = |${x2} - ${pn(x1)}| = ${v}$`, `$AB = |${x2} - ${pn(x1)}| = ${v}$`),
+          T(
+            vert
+              ? `Abssissalar teng — $AB$ vertikal kesma.`
+              : `Ordinatalar teng — $AB$ gorizontal kesma.`,
+            vert
+              ? 'Абсциссы равны — отрезок $AB$ вертикальный.'
+              : 'Ординаты равны — отрезок $AB$ горизонтальный.',
+            vert
+              ? 'Equal $x$-coordinates — $AB$ is vertical.'
+              : 'Equal $y$-coordinates — $AB$ is horizontal.',
+          ),
+          T(
+            `$AB = |${x2} - ${pn(x1)}| = ${v}$`,
+            `$AB = |${x2} - ${pn(x1)}| = ${v}$`,
+            `$AB = |${x2} - ${pn(x1)}| = ${v}$`,
+          ),
         ],
         [
-          T("Qaysi koordinatalar bir xil?", 'Какие координаты совпадают?', 'Which coordinates are equal?'),
-          T("Kesma o'qlardan biriga parallel — farq qiluvchi koordinatalarni ayiring.", 'Отрезок параллелен оси — вычтите различающиеся координаты.', 'The segment is parallel to an axis — subtract the differing coordinates.'),
-          T(`$|${x2} - ${pn(x1)}|$ ni hisoblang.`, `Вычислите $|${x2} - ${pn(x1)}|$.`, `Compute $|${x2} - ${pn(x1)}|$.`),
+          T(
+            'Qaysi koordinatalar bir xil?',
+            'Какие координаты совпадают?',
+            'Which coordinates are equal?',
+          ),
+          T(
+            "Kesma o'qlardan biriga parallel — farq qiluvchi koordinatalarni ayiring.",
+            'Отрезок параллелен оси — вычтите различающиеся координаты.',
+            'The segment is parallel to an axis — subtract the differing coordinates.',
+          ),
+          T(
+            `$|${x2} - ${pn(x1)}|$ ni hisoblang.`,
+            `Вычислите $|${x2} - ${pn(x1)}|$.`,
+            `Compute $|${x2} - ${pn(x1)}|$.`,
+          ),
         ],
         `Abs(${x2} - (${x1}))`,
       );
@@ -843,21 +1590,55 @@ const coordPlane: SkillDef = {
       const pts = `A(${x1};${y1}),\\ B(${x2};${y1}),\\ C(${x2};${y2}),\\ D(${x1};${y2})`;
       return num(
         per
-          ? T(`$${pts}$ to'g'ri to'rtburchakning perimetrini toping.`, `Найдите периметр прямоугольника $${pts}$.`, `Find the perimeter of the rectangle $${pts}$.`)
-          : T(`$${pts}$ to'g'ri to'rtburchakning yuzini toping.`, `Найдите площадь прямоугольника $${pts}$.`, `Find the area of the rectangle $${pts}$.`),
+          ? T(
+              `$${pts}$ to'g'ri to'rtburchakning perimetrini toping.`,
+              `Найдите периметр прямоугольника $${pts}$.`,
+              `Find the perimeter of the rectangle $${pts}$.`,
+            )
+          : T(
+              `$${pts}$ to'g'ri to'rtburchakning yuzini toping.`,
+              `Найдите площадь прямоугольника $${pts}$.`,
+              `Find the area of the rectangle $${pts}$.`,
+            ),
         v,
         [
-          T(`$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`, `$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`, `$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`),
+          T(
+            `$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`,
+            `$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`,
+            `$AB = |${x2} - ${pn(x1)}| = ${w}$, $BC = |${y2} - ${pn(y1)}| = ${h}$`,
+          ),
           per
-            ? T(`$P = 2(${w} + ${h}) = ${v}$`, `$P = 2(${w} + ${h}) = ${v}$`, `$P = 2(${w} + ${h}) = ${v}$`)
-            : T(`$S = ${w}\\cdot ${h} = ${v}$`, `$S = ${w}\\cdot ${h} = ${v}$`, `$S = ${w}\\cdot ${h} = ${v}$`),
+            ? T(
+                `$P = 2(${w} + ${h}) = ${v}$`,
+                `$P = 2(${w} + ${h}) = ${v}$`,
+                `$P = 2(${w} + ${h}) = ${v}$`,
+              )
+            : T(
+                `$S = ${w}\\cdot ${h} = ${v}$`,
+                `$S = ${w}\\cdot ${h} = ${v}$`,
+                `$S = ${w}\\cdot ${h} = ${v}$`,
+              ),
         ],
         [
-          T("Tomonlar o'qlarga parallel — uzunliklarni koordinatalar ayirmasidan toping.", 'Стороны параллельны осям — длины находятся как разности координат.', 'The sides are parallel to the axes — lengths are coordinate differences.'),
-          T('$AB$ — gorizontal, $BC$ — vertikal tomon.', '$AB$ — горизонтальная, $BC$ — вертикальная сторона.', '$AB$ is horizontal, $BC$ is vertical.'),
-          T(per ? '$P = 2(a + b)$' : '$S = a\\cdot b$', per ? '$P = 2(a + b)$' : '$S = a\\cdot b$', per ? '$P = 2(a + b)$' : '$S = a\\cdot b$'),
+          T(
+            "Tomonlar o'qlarga parallel — uzunliklarni koordinatalar ayirmasidan toping.",
+            'Стороны параллельны осям — длины находятся как разности координат.',
+            'The sides are parallel to the axes — lengths are coordinate differences.',
+          ),
+          T(
+            '$AB$ — gorizontal, $BC$ — vertikal tomon.',
+            '$AB$ — горизонтальная, $BC$ — вертикальная сторона.',
+            '$AB$ is horizontal, $BC$ is vertical.',
+          ),
+          T(
+            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
+            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
+            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
+          ),
         ],
-        per ? `2*(Abs(${x2} - (${x1})) + Abs(${y2} - (${y1})))` : `Abs(${x2} - (${x1}))*Abs(${y2} - (${y1}))`,
+        per
+          ? `2*(Abs(${x2} - (${x1})) + Abs(${y2} - (${y1})))`
+          : `Abs(${x2} - (${x1}))*Abs(${y2} - (${y1}))`,
       );
     },
     hard: (r) => {
@@ -871,16 +1652,40 @@ const coordPlane: SkillDef = {
         const v = (Math.abs(w) * Math.abs(h)) / 2;
         const pts = `A(${x1};${y1}),\\ B(${x2};${y1}),\\ C(${x1};${y3})`;
         return num(
-          T(`$${pts}$ uchburchakning yuzini toping.`, `Найдите площадь треугольника $${pts}$.`, `Find the area of triangle $${pts}$.`),
+          T(
+            `$${pts}$ uchburchakning yuzini toping.`,
+            `Найдите площадь треугольника $${pts}$.`,
+            `Find the area of triangle $${pts}$.`,
+          ),
           v,
           [
-            T(`$AB$ gorizontal, $AC$ vertikal — $A$ da to'g'ri burchak. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`, `$AB$ горизонтален, $AC$ вертикален — угол $A$ прямой. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`, `$AB$ is horizontal and $AC$ vertical — a right angle at $A$. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`),
-            T(`$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dc(v)}$`, `$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dc(v)}$`, `$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dp(v)}$`),
+            T(
+              `$AB$ gorizontal, $AC$ vertikal — $A$ da to'g'ri burchak. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`,
+              `$AB$ горизонтален, $AC$ вертикален — угол $A$ прямой. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`,
+              `$AB$ is horizontal and $AC$ vertical — a right angle at $A$. $AB = ${Math.abs(w)}$, $AC = ${Math.abs(h)}$`,
+            ),
+            T(
+              `$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dc(v)}$`,
+              `$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dc(v)}$`,
+              `$S = \\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)} = ${dp(v)}$`,
+            ),
           ],
           [
-            T("Nuqtalarni chizib ko'ring: qaysi tomonlar o'qlarga parallel?", 'Постройте точки: какие стороны параллельны осям?', 'Plot the points: which sides are parallel to the axes?'),
-            T("Uchburchak to'g'ri burchakli; katetlarni toping.", 'Треугольник прямоугольный; найдите катеты.', 'It is a right triangle; find the legs.'),
-            T("Yuza = katetlar ko'paytmasining yarmi.", 'Площадь = половина произведения катетов.', 'Area = half the product of the legs.'),
+            T(
+              "Nuqtalarni chizib ko'ring: qaysi tomonlar o'qlarga parallel?",
+              'Постройте точки: какие стороны параллельны осям?',
+              'Plot the points: which sides are parallel to the axes?',
+            ),
+            T(
+              "Uchburchak to'g'ri burchakli; katetlarni toping.",
+              'Треугольник прямоугольный; найдите катеты.',
+              'It is a right triangle; find the legs.',
+            ),
+            T(
+              "Yuza = katetlar ko'paytmasining yarmi.",
+              'Площадь = половина произведения катетов.',
+              'Area = half the product of the legs.',
+            ),
           ],
           `Abs(${x2} - (${x1}))*Abs(${y3} - (${y1}))/Integer(2)`,
         );
@@ -892,19 +1697,53 @@ const coordPlane: SkillDef = {
       const v = axis === 'x' ? 2 * Math.abs(b) : 2 * Math.abs(a);
       return num(
         axis === 'x'
-          ? T(`$A(${a};${b})$ nuqtaga $Ox$ o'qiga nisbatan simmetrik nuqta $B$. $AB$ uzunligini toping.`, `Точка $B$ симметрична $A(${a};${b})$ относительно оси $Ox$. Найдите длину $AB$.`, `$B$ is the reflection of $A(${a};${b})$ in the $x$-axis. Find the length of $AB$.`)
-          : T(`$A(${a};${b})$ nuqtaga $Oy$ o'qiga nisbatan simmetrik nuqta $B$. $AB$ uzunligini toping.`, `Точка $B$ симметрична $A(${a};${b})$ относительно оси $Oy$. Найдите длину $AB$.`, `$B$ is the reflection of $A(${a};${b})$ in the $y$-axis. Find the length of $AB$.`),
+          ? T(
+              `$A(${a};${b})$ nuqtaga $Ox$ o'qiga nisbatan simmetrik nuqta $B$. $AB$ uzunligini toping.`,
+              `Точка $B$ симметрична $A(${a};${b})$ относительно оси $Ox$. Найдите длину $AB$.`,
+              `$B$ is the reflection of $A(${a};${b})$ in the $x$-axis. Find the length of $AB$.`,
+            )
+          : T(
+              `$A(${a};${b})$ nuqtaga $Oy$ o'qiga nisbatan simmetrik nuqta $B$. $AB$ uzunligini toping.`,
+              `Точка $B$ симметрична $A(${a};${b})$ относительно оси $Oy$. Найдите длину $AB$.`,
+              `$B$ is the reflection of $A(${a};${b})$ in the $y$-axis. Find the length of $AB$.`,
+            ),
         v,
         [
           T(`$B(${bx};${by})$`, `$B(${bx};${by})$`, `$B(${bx};${by})$`),
           axis === 'x'
-            ? T(`$AB = |${b} - ${pn(-b)}| = ${v}$`, `$AB = |${b} - ${pn(-b)}| = ${v}$`, `$AB = |${b} - ${pn(-b)}| = ${v}$`)
-            : T(`$AB = |${a} - ${pn(-a)}| = ${v}$`, `$AB = |${a} - ${pn(-a)}| = ${v}$`, `$AB = |${a} - ${pn(-a)}| = ${v}$`),
+            ? T(
+                `$AB = |${b} - ${pn(-b)}| = ${v}$`,
+                `$AB = |${b} - ${pn(-b)}| = ${v}$`,
+                `$AB = |${b} - ${pn(-b)}| = ${v}$`,
+              )
+            : T(
+                `$AB = |${a} - ${pn(-a)}| = ${v}$`,
+                `$AB = |${a} - ${pn(-a)}| = ${v}$`,
+                `$AB = |${a} - ${pn(-a)}| = ${v}$`,
+              ),
         ],
         [
-          T(axis === 'x' ? "$Ox$ ga nisbatan simmetriyada qaysi koordinata ishorasini o'zgartiradi?" : "$Oy$ ga nisbatan simmetriyada qaysi koordinata ishorasini o'zgartiradi?", axis === 'x' ? 'Какая координата меняет знак при симметрии относительно $Ox$?' : 'Какая координата меняет знак при симметрии относительно $Oy$?', axis === 'x' ? 'Which coordinate changes sign when reflecting in the $x$-axis?' : 'Which coordinate changes sign when reflecting in the $y$-axis?'),
-          T(axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$', axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$', axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$'),
-          T("$A$ va $B$ o'qdan bir xil masofada — masofa ikki baravar.", '$A$ и $B$ на одинаковом расстоянии от оси — расстояние удваивается.', '$A$ and $B$ are equally far from the axis — the distance doubles.'),
+          T(
+            axis === 'x'
+              ? "$Ox$ ga nisbatan simmetriyada qaysi koordinata ishorasini o'zgartiradi?"
+              : "$Oy$ ga nisbatan simmetriyada qaysi koordinata ishorasini o'zgartiradi?",
+            axis === 'x'
+              ? 'Какая координата меняет знак при симметрии относительно $Ox$?'
+              : 'Какая координата меняет знак при симметрии относительно $Oy$?',
+            axis === 'x'
+              ? 'Which coordinate changes sign when reflecting in the $x$-axis?'
+              : 'Which coordinate changes sign when reflecting in the $y$-axis?',
+          ),
+          T(
+            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
+            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
+            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
+          ),
+          T(
+            "$A$ va $B$ o'qdan bir xil masofada — masofa ikki baravar.",
+            '$A$ и $B$ на одинаковом расстоянии от оси — расстояние удваивается.',
+            '$A$ and $B$ are equally far from the axis — the distance doubles.',
+          ),
         ],
         axis === 'x' ? `Abs(${b} - (${-b}))` : `Abs(${a} - (${-a}))`,
       );
@@ -927,17 +1766,45 @@ const circleIntro: SkillDef = {
       const v = (useD ? 314 * x : 628 * x) / 100;
       return num(
         useD
-          ? T(`Aylananing diametri $${x}$ sm. Uning uzunligini toping ($\\pi \\approx 3{,}14$).`, `Диаметр окружности $${x}$ см. Найдите её длину ($\\pi \\approx 3{,}14$).`, `A circle has diameter $${x}$ cm. Find its circumference ($\\pi \\approx 3.14$).`)
-          : T(`Aylananing radiusi $${x}$ sm. Uning uzunligini toping ($\\pi \\approx 3{,}14$).`, `Радиус окружности $${x}$ см. Найдите её длину ($\\pi \\approx 3{,}14$).`, `A circle has radius $${x}$ cm. Find its circumference ($\\pi \\approx 3.14$).`),
+          ? T(
+              `Aylananing diametri $${x}$ sm. Uning uzunligini toping ($\\pi \\approx 3{,}14$).`,
+              `Диаметр окружности $${x}$ см. Найдите её длину ($\\pi \\approx 3{,}14$).`,
+              `A circle has diameter $${x}$ cm. Find its circumference ($\\pi \\approx 3.14$).`,
+            )
+          : T(
+              `Aylananing radiusi $${x}$ sm. Uning uzunligini toping ($\\pi \\approx 3{,}14$).`,
+              `Радиус окружности $${x}$ см. Найдите её длину ($\\pi \\approx 3{,}14$).`,
+              `A circle has radius $${x}$ cm. Find its circumference ($\\pi \\approx 3.14$).`,
+            ),
         v,
         [
-          T(useD ? '$C = \\pi d$' : '$C = 2\\pi r$', useD ? '$C = \\pi d$' : '$C = 2\\pi r$', useD ? '$C = \\pi d$' : '$C = 2\\pi r$'),
-          T(`$C = ${useD ? '' : '2\\cdot '}3{,}14\\cdot ${x} = ${dc(v)}$ sm`, `$C = ${useD ? '' : '2\\cdot '}3{,}14\\cdot ${x} = ${dc(v)}$ см`, `$C = ${useD ? '' : '2\\cdot '}3.14\\cdot ${x} = ${dp(v)}$ cm`),
+          T(
+            useD ? '$C = \\pi d$' : '$C = 2\\pi r$',
+            useD ? '$C = \\pi d$' : '$C = 2\\pi r$',
+            useD ? '$C = \\pi d$' : '$C = 2\\pi r$',
+          ),
+          T(
+            `$C = ${useD ? '' : '2\\cdot '}3{,}14\\cdot ${x} = ${dc(v)}$ sm`,
+            `$C = ${useD ? '' : '2\\cdot '}3{,}14\\cdot ${x} = ${dc(v)}$ см`,
+            `$C = ${useD ? '' : '2\\cdot '}3.14\\cdot ${x} = ${dp(v)}$ cm`,
+          ),
         ],
         [
-          T('Aylana uzunligi formulasini eslang.', 'Вспомните формулу длины окружности.', 'Recall the circumference formula.'),
-          T(useD ? 'Diametr berilgan: $C = \\pi d$.' : 'Radius berilgan: $C = 2\\pi r$.', useD ? 'Дан диаметр: $C = \\pi d$.' : 'Дан радиус: $C = 2\\pi r$.', useD ? 'The diameter is given: $C = \\pi d$.' : 'The radius is given: $C = 2\\pi r$.'),
-          T(`$3{,}14$ ni $${useD ? x : 2 * x}$ ga ko'paytiring.`, `Умножьте $3{,}14$ на $${useD ? x : 2 * x}$.`, `Multiply $3.14$ by $${useD ? x : 2 * x}$.`),
+          T(
+            'Aylana uzunligi formulasini eslang.',
+            'Вспомните формулу длины окружности.',
+            'Recall the circumference formula.',
+          ),
+          T(
+            useD ? 'Diametr berilgan: $C = \\pi d$.' : 'Radius berilgan: $C = 2\\pi r$.',
+            useD ? 'Дан диаметр: $C = \\pi d$.' : 'Дан радиус: $C = 2\\pi r$.',
+            useD ? 'The diameter is given: $C = \\pi d$.' : 'The radius is given: $C = 2\\pi r$.',
+          ),
+          T(
+            `$3{,}14$ ni $${useD ? x : 2 * x}$ ga ko'paytiring.`,
+            `Умножьте $3{,}14$ на $${useD ? x : 2 * x}$.`,
+            `Multiply $3.14$ by $${useD ? x : 2 * x}$.`,
+          ),
         ],
         useD ? `Rational(314, 100)*${x}` : `2*Rational(314, 100)*${x}`,
       );
@@ -948,17 +1815,49 @@ const circleIntro: SkillDef = {
       const v = (314 * rad * rad) / 100;
       return num(
         useD
-          ? T(`Doiraning diametri $${2 * rad}$ dm. Uning yuzini toping ($\\pi \\approx 3{,}14$, $\\text{dm}^2$).`, `Диаметр круга $${2 * rad}$ дм. Найдите его площадь ($\\pi \\approx 3{,}14$, $\\text{дм}^2$).`, `A disc has diameter $${2 * rad}$ dm. Find its area ($\\pi \\approx 3.14$, in $\\text{dm}^2$).`)
-          : T(`Doiraning radiusi $${rad}$ sm. Uning yuzini toping ($\\pi \\approx 3{,}14$, $\\text{sm}^2$).`, `Радиус круга $${rad}$ см. Найдите его площадь ($\\pi \\approx 3{,}14$, $\\text{см}^2$).`, `A disc has radius $${rad}$ cm. Find its area ($\\pi \\approx 3.14$, in $\\text{cm}^2$).`),
+          ? T(
+              `Doiraning diametri $${2 * rad}$ dm. Uning yuzini toping ($\\pi \\approx 3{,}14$, $\\text{dm}^2$).`,
+              `Диаметр круга $${2 * rad}$ дм. Найдите его площадь ($\\pi \\approx 3{,}14$, $\\text{дм}^2$).`,
+              `A disc has diameter $${2 * rad}$ dm. Find its area ($\\pi \\approx 3.14$, in $\\text{dm}^2$).`,
+            )
+          : T(
+              `Doiraning radiusi $${rad}$ sm. Uning yuzini toping ($\\pi \\approx 3{,}14$, $\\text{sm}^2$).`,
+              `Радиус круга $${rad}$ см. Найдите его площадь ($\\pi \\approx 3{,}14$, $\\text{см}^2$).`,
+              `A disc has radius $${rad}$ cm. Find its area ($\\pi \\approx 3.14$, in $\\text{cm}^2$).`,
+            ),
         v,
         [
-          T(useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$', useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$', useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$'),
-          T(`$S = 3{,}14\\cdot ${rad}^2 = 3{,}14\\cdot ${rad * rad} = ${dc(v)}$`, `$S = 3{,}14\\cdot ${rad}^2 = 3{,}14\\cdot ${rad * rad} = ${dc(v)}$`, `$S = 3.14\\cdot ${rad}^2 = 3.14\\cdot ${rad * rad} = ${dp(v)}$`),
+          T(
+            useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$',
+            useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$',
+            useD ? `$r = ${2 * rad} : 2 = ${rad}$; $S = \\pi r^2$` : '$S = \\pi r^2$',
+          ),
+          T(
+            `$S = 3{,}14\\cdot ${rad}^2 = 3{,}14\\cdot ${rad * rad} = ${dc(v)}$`,
+            `$S = 3{,}14\\cdot ${rad}^2 = 3{,}14\\cdot ${rad * rad} = ${dc(v)}$`,
+            `$S = 3.14\\cdot ${rad}^2 = 3.14\\cdot ${rad * rad} = ${dp(v)}$`,
+          ),
         ],
         [
-          T('Doira yuzi formulasini eslang.', 'Вспомните формулу площади круга.', 'Recall the area formula.'),
-          T(useD ? 'Formulada radius kerak — diametrni ikkiga bo\'ling.' : 'Radiusni kvadratga ko\'taring.', useD ? 'В формуле нужен радиус — разделите диаметр пополам.' : 'Возведите радиус в квадрат.', useD ? 'The formula needs the radius — halve the diameter.' : 'Square the radius.'),
-          T(`$${rad}^2 = ${rad * rad}$ ni $3{,}14$ ga ko'paytiring.`, `Умножьте $${rad}^2 = ${rad * rad}$ на $3{,}14$.`, `Multiply $${rad}^2 = ${rad * rad}$ by $3.14$.`),
+          T(
+            'Doira yuzi formulasini eslang.',
+            'Вспомните формулу площади круга.',
+            'Recall the area formula.',
+          ),
+          T(
+            useD
+              ? "Formulada radius kerak — diametrni ikkiga bo'ling."
+              : "Radiusni kvadratga ko'taring.",
+            useD
+              ? 'В формуле нужен радиус — разделите диаметр пополам.'
+              : 'Возведите радиус в квадрат.',
+            useD ? 'The formula needs the radius — halve the diameter.' : 'Square the radius.',
+          ),
+          T(
+            `$${rad}^2 = ${rad * rad}$ ni $3{,}14$ ga ko'paytiring.`,
+            `Умножьте $${rad}^2 = ${rad * rad}$ на $3{,}14$.`,
+            `Multiply $${rad}^2 = ${rad * rad}$ by $3.14$.`,
+          ),
         ],
         `Rational(314, 100)*${rad}**2`,
       );
@@ -976,13 +1875,33 @@ const circleIntro: SkillDef = {
           ),
           v,
           [
-            T(`Bir aylanishda: $C = 3{,}14\\cdot ${d} = ${dc((314 * d) / 100)}$ sm`, `За один оборот: $C = 3{,}14\\cdot ${d} = ${dc((314 * d) / 100)}$ см`, `One turn: $C = 3.14\\cdot ${d} = ${dp((314 * d) / 100)}$ cm`),
-            T(`$${dc((314 * d) / 100)}\\cdot ${n} = ${dc((314 * d * n) / 100)}$ sm $= ${dc(v)}$ m`, `$${dc((314 * d) / 100)}\\cdot ${n} = ${dc((314 * d * n) / 100)}$ см $= ${dc(v)}$ м`, `$${dp((314 * d) / 100)}\\cdot ${n} = ${dp((314 * d * n) / 100)}$ cm $= ${dp(v)}$ m`),
+            T(
+              `Bir aylanishda: $C = 3{,}14\\cdot ${d} = ${dc((314 * d) / 100)}$ sm`,
+              `За один оборот: $C = 3{,}14\\cdot ${d} = ${dc((314 * d) / 100)}$ см`,
+              `One turn: $C = 3.14\\cdot ${d} = ${dp((314 * d) / 100)}$ cm`,
+            ),
+            T(
+              `$${dc((314 * d) / 100)}\\cdot ${n} = ${dc((314 * d * n) / 100)}$ sm $= ${dc(v)}$ m`,
+              `$${dc((314 * d) / 100)}\\cdot ${n} = ${dc((314 * d * n) / 100)}$ см $= ${dc(v)}$ м`,
+              `$${dp((314 * d) / 100)}\\cdot ${n} = ${dp((314 * d * n) / 100)}$ cm $= ${dp(v)}$ m`,
+            ),
           ],
           [
-            T("G'ildirak bir marta aylanganda qancha yo'l bosadi?", 'Какой путь проходит колесо за один оборот?', 'How far does the wheel go in one turn?'),
-            T(`Bu aylana uzunligi: $C = \\pi d$. Uni $${n}$ ga ko'paytiring.`, `Это длина окружности: $C = \\pi d$. Умножьте на $${n}$.`, `That is the circumference $C = \\pi d$. Multiply by $${n}$.`),
-            T("Santimetrni metrga o'tkazing: $100$ ga bo'ling.", 'Переведите сантиметры в метры: разделите на $100$.', 'Convert cm to m: divide by $100$.'),
+            T(
+              "G'ildirak bir marta aylanganda qancha yo'l bosadi?",
+              'Какой путь проходит колесо за один оборот?',
+              'How far does the wheel go in one turn?',
+            ),
+            T(
+              `Bu aylana uzunligi: $C = \\pi d$. Uni $${n}$ ga ko'paytiring.`,
+              `Это длина окружности: $C = \\pi d$. Умножьте на $${n}$.`,
+              `That is the circumference $C = \\pi d$. Multiply by $${n}$.`,
+            ),
+            T(
+              "Santimetrni metrga o'tkazing: $100$ ga bo'ling.",
+              'Переведите сантиметры в метры: разделите на $100$.',
+              'Convert cm to m: divide by $100$.',
+            ),
           ],
           `Rational(314, 100)*${d}*${n}/Integer(100)`,
         );
@@ -990,16 +1909,32 @@ const circleIntro: SkillDef = {
       const rad = r.int(2, 40);
       const C = (628 * rad) / 100;
       return num(
-        T(`Aylananing uzunligi $${dc(C)}$ sm. Uning radiusini toping ($\\pi \\approx 3{,}14$).`, `Длина окружности $${dc(C)}$ см. Найдите её радиус ($\\pi \\approx 3{,}14$).`, `A circle has circumference $${dp(C)}$ cm. Find its radius ($\\pi \\approx 3.14$).`),
+        T(
+          `Aylananing uzunligi $${dc(C)}$ sm. Uning radiusini toping ($\\pi \\approx 3{,}14$).`,
+          `Длина окружности $${dc(C)}$ см. Найдите её радиус ($\\pi \\approx 3{,}14$).`,
+          `A circle has circumference $${dp(C)}$ cm. Find its radius ($\\pi \\approx 3.14$).`,
+        ),
         rad,
         [
-          T(`$C = 2\\pi r$ dan $r = C : (2\\cdot 3{,}14) = ${dc(C)} : 6{,}28$`, `Из $C = 2\\pi r$: $r = C : (2\\cdot 3{,}14) = ${dc(C)} : 6{,}28$`, `From $C = 2\\pi r$: $r = C : (2\\cdot 3.14) = ${dp(C)} : 6.28$`),
+          T(
+            `$C = 2\\pi r$ dan $r = C : (2\\cdot 3{,}14) = ${dc(C)} : 6{,}28$`,
+            `Из $C = 2\\pi r$: $r = C : (2\\cdot 3{,}14) = ${dc(C)} : 6{,}28$`,
+            `From $C = 2\\pi r$: $r = C : (2\\cdot 3.14) = ${dp(C)} : 6.28$`,
+          ),
           T(`$r = ${rad}$ sm`, `$r = ${rad}$ см`, `$r = ${rad}$ cm`),
         ],
         [
-          T('Aylana uzunligi formulasidan radiusni ifodalang.', 'Выразите радиус из формулы длины окружности.', 'Solve the circumference formula for $r$.'),
+          T(
+            'Aylana uzunligi formulasidan radiusni ifodalang.',
+            'Выразите радиус из формулы длины окружности.',
+            'Solve the circumference formula for $r$.',
+          ),
           T('$r = C : (2\\pi)$', '$r = C : (2\\pi)$', '$r = C : (2\\pi)$'),
-          T(`$2\\cdot3{,}14 = 6{,}28$; $${dc(C)} : 6{,}28$ ni hisoblang (vergulni ko'chiring).`, `$2\\cdot3{,}14 = 6{,}28$; вычислите $${dc(C)} : 6{,}28$ (перенесите запятую).`, `$2\\cdot3.14 = 6.28$; compute $${dp(C)} : 6.28$ (move the decimal point).`),
+          T(
+            `$2\\cdot3{,}14 = 6{,}28$; $${dc(C)} : 6{,}28$ ni hisoblang (vergulni ko'chiring).`,
+            `$2\\cdot3{,}14 = 6{,}28$; вычислите $${dc(C)} : 6{,}28$ (перенесите запятую).`,
+            `$2\\cdot3.14 = 6.28$; compute $${dp(C)} : 6.28$ (move the decimal point).`,
+          ),
         ],
         `Rational(${Math.round(C * 100)}, 100)/(2*Rational(314, 100))`,
       );

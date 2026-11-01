@@ -1,6 +1,6 @@
 import type { SkillDef } from '../gen/types';
 import { frac, fracPlain, gcd, poly, term } from '../gen/text';
-import { mc, num, T } from './kit';
+import { num, T } from './kit';
 
 /* ---------- small local helpers ---------- */
 const D = '^\\circ';
@@ -129,7 +129,8 @@ const trigFunctions: SkillDef = {
       const other = `${oSign}*sqrt(1-${G}**2)`;
       const verify = askTan ? (givenSin ? `${G}/(${other})` : `(${other})/${G}`) : other;
       const st = `$${gF}\\alpha=${frac(gNum, c)}$, $${QUARTER[Q]}$`;
-      const signW = oSign > 0 ? T('musbat', 'положителен', 'positive') : T('manfiy', 'отрицателен', 'negative');
+      const signW =
+        oSign > 0 ? T('musbat', 'положителен', 'positive') : T('manfiy', 'отрицателен', 'negative');
       return num(
         T(
           `${st} bo'lsa, $${aF}\\alpha$ ni toping.`,
@@ -192,7 +193,9 @@ const trigFunctions: SkillDef = {
       const verify = askMax
         ? `maximum(${f}, t)`
         : `Min(*[${f}.subs(t,v) for v in [-1,1]+solve(${f}.diff(t),t)])`;
-      const w = askMax ? T('eng katta', 'наибольшее', 'greatest') : T('eng kichik', 'наименьшее', 'least');
+      const w = askMax
+        ? T('eng katta', 'наибольшее', 'greatest')
+        : T('eng kichik', 'наименьшее', 'least');
       return num(
         T(
           `$${y}$ funksiyaning ${w.uz} qiymatini toping.`,
@@ -235,7 +238,7 @@ const trigFunctions: SkillDef = {
             'The substitution $t=\\sin x$ gives a quadratic; $t$ only ranges over $[-1;1]$.',
           ),
           T(
-            "Parabola uchi va kesma chetlaridagi qiymatlarni solishtiring.",
+            'Parabola uchi va kesma chetlaridagi qiymatlarni solishtiring.',
             'Сравните значения в вершине и на концах отрезка.',
             'Compare the values at the vertex and at the endpoints.',
           ),
@@ -337,7 +340,11 @@ const trigIdentities: SkillDef = {
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         val,
         [
-          T(`Formulani qo'llaymiz: $${fml}$`, `Применяем формулу: $${fml}$`, `Apply the formula: $${fml}$`),
+          T(
+            `Formulani qo'llaymiz: $${fml}$`,
+            `Применяем формулу: $${fml}$`,
+            `Apply the formula: $${fml}$`,
+          ),
           T(`$=${res}=${half(val)}$`, `$=${res}=${half(val)}$`, `$=${res}=${half(val)}$`),
         ],
         [
@@ -404,7 +411,7 @@ const trigIdentities: SkillDef = {
         ],
         [
           T(
-            "$\\sin\\alpha$ va $\\cos\\alpha$ ni alohida topish shart emas.",
+            '$\\sin\\alpha$ va $\\cos\\alpha$ ni alohida topish shart emas.',
             'Находить $\\sin\\alpha$ и $\\cos\\alpha$ по отдельности не нужно.',
             'You do not need $\\sin\\alpha$ and $\\cos\\alpha$ separately.',
           ),
@@ -456,7 +463,11 @@ const trigIdentities: SkillDef = {
             ),
           ],
           [
-            T("Tangens uchun qo'shish formulasini yozing.", 'Запишите формулу тангенса суммы (разности).', 'Write the tangent addition formula.'),
+            T(
+              "Tangens uchun qo'shish formulasini yozing.",
+              'Запишите формулу тангенса суммы (разности).',
+              'Write the tangent addition formula.',
+            ),
             T(
               `Maxrajda ishora teskari: $1${isg}\\tan\\alpha\\tan\\beta$.`,
               `В знаменателе знак противоположный: $1${isg}\\tan\\alpha\\tan\\beta$.`,
@@ -490,11 +501,7 @@ const trigIdentities: SkillDef = {
       const ansD = c * c;
       const G = `Rational(${gNum},${c})`;
       const O = `(${oSign}*sqrt(1-${G}**2))`;
-      const verify = askSin
-        ? `2*${G}*${O}`
-        : givenSin
-          ? `1-2*${G}**2`
-          : `2*${G}**2-1`;
+      const verify = askSin ? `2*${G}*${O}` : givenSin ? `1-2*${G}**2` : `2*${G}**2-1`;
       const st = `$${gF}\\alpha=${frac(gNum, c)}$, $${QUARTER[Q]}$`;
       const aF = askSin ? '\\sin 2\\alpha' : '\\cos 2\\alpha';
       const last = askSin
@@ -779,7 +786,7 @@ const trigEquations: SkillDef = {
             `Use $\\${other}^2x=1-\\${fam}^2x$ and solve the quadratic in $t=\\${fam} x$.`,
           ),
           T(
-            "$|t|\\le1$ ni tekshiring va har bir $t$ uchun oraliqdagi barcha burchaklarni yozing.",
+            '$|t|\\le1$ ni tekshiring va har bir $t$ uchun oraliqdagi barcha burchaklarni yozing.',
             'Проверьте $|t|\\le1$ и для каждого $t$ выпишите все углы из промежутка.',
             'Check $|t|\\le1$ and list all angles in the interval for each $t$.',
           ),
@@ -825,7 +832,11 @@ const powersRoots: SkillDef = {
             `$${a}=${b}^{${n}}$, поэтому $${a}^{${exp}}=\\left(${b}^{${n}}\\right)^{${exp}}=${b}^{${p}}$.`,
             `$${a}=${b}^{${n}}$, so $${a}^{${exp}}=\\left(${b}^{${n}}\\right)^{${exp}}=${b}^{${p}}$.`,
           ),
-          T(`$${b}^{${p}}=${frac(vNum, vDen)}$`, `$${b}^{${p}}=${frac(vNum, vDen)}$`, `$${b}^{${p}}=${frac(vNum, vDen)}$`),
+          T(
+            `$${b}^{${p}}=${frac(vNum, vDen)}$`,
+            `$${b}^{${p}}=${frac(vNum, vDen)}$`,
+            `$${b}^{${p}}=${frac(vNum, vDen)}$`,
+          ),
         ],
         [
           T(
@@ -871,7 +882,11 @@ const powersRoots: SkillDef = {
             ),
             k === 1
               ? T(`Javob: $${c}$`, `Ответ: $${c}$`, `Answer: $${c}$`)
-              : T(`$${k}\\cdot${c}=${k * c}$`, `$${k}\\cdot${c}=${k * c}$`, `$${k}\\cdot${c}=${k * c}$`),
+              : T(
+                  `$${k}\\cdot${c}=${k * c}$`,
+                  `$${k}\\cdot${c}=${k * c}$`,
+                  `$${k}\\cdot${c}=${k * c}$`,
+                ),
           ],
           [
             T(
@@ -879,7 +894,11 @@ const powersRoots: SkillDef = {
               'Запишите частное корней под одним корнем.',
               'Combine the quotient of roots under one root.',
             ),
-            T(`$${big}:${a}=${c ** n}$.`, `$${big}:${a}=${c ** n}$.`, `$${big}\\div${a}=${c ** n}$.`),
+            T(
+              `$${big}:${a}=${c ** n}$.`,
+              `$${big}:${a}=${c ** n}$.`,
+              `$${big}\\div${a}=${c ** n}$.`,
+            ),
             T(`$${c ** n}=${c}^{${n}}$.`, `$${c ** n}=${c}^{${n}}$.`, `$${c ** n}=${c}^{${n}}$.`),
           ],
           `${k}*Integer(${big})**Rational(1,${n})/Integer(${a})**Rational(1,${n})`,
@@ -897,7 +916,11 @@ const powersRoots: SkillDef = {
           ),
           k === 1
             ? T(`Javob: $${c}$`, `Ответ: $${c}$`, `Answer: $${c}$`)
-            : T(`$${k}\\cdot${c}=${k * c}$`, `$${k}\\cdot${c}=${k * c}$`, `$${k}\\cdot${c}=${k * c}$`),
+            : T(
+                `$${k}\\cdot${c}=${k * c}$`,
+                `$${k}\\cdot${c}=${k * c}$`,
+                `$${k}\\cdot${c}=${k * c}$`,
+              ),
         ],
         [
           T(
@@ -939,7 +962,7 @@ const powersRoots: SkillDef = {
           ],
           [
             T(
-              "Sonlar ildizdan chiqmaydi — formuladan foydalaning.",
+              'Sonlar ildizdan chiqmaydi — formuladan foydalaning.',
               'Корни не извлекаются — используйте формулу.',
               'The roots are irrational — use an identity.',
             ),
@@ -1037,7 +1060,11 @@ const exponential: SkillDef = {
       }
       const ex = poly([kx, 'x'], [s, '']);
       return num(
-        T(`Tenglamani yeching: $${b}^{${ex}}=${pw(b, e)}$`, `Решите уравнение: $${b}^{${ex}}=${pw(b, e)}$`, `Solve $${b}^{${ex}}=${pw(b, e)}$.`),
+        T(
+          `Tenglamani yeching: $${b}^{${ex}}=${pw(b, e)}$`,
+          `Решите уравнение: $${b}^{${ex}}=${pw(b, e)}$`,
+          `Solve $${b}^{${ex}}=${pw(b, e)}$.`,
+        ),
         x0,
         [
           T(
@@ -1151,7 +1178,9 @@ const exponential: SkillDef = {
       const S = t1 + t2;
       const P = t1 * t2;
       const lin = (c: number, body: string) =>
-        c === 0 ? '' : `${c < 0 ? ' - ' : ' + '}${Math.abs(c) === 1 ? '' : `${Math.abs(c)}\\cdot `}${body}`;
+        c === 0
+          ? ''
+          : `${c < 0 ? ' - ' : ' + '}${Math.abs(c) === 1 ? '' : `${Math.abs(c)}\\cdot `}${body}`;
       const eq = `${b * b}^x${lin(-S, `${b}^x`)}${term(P, '')}=0`;
       const tq = `${poly([1, 't^2'], [-S, 't'], [P, ''])}=0`;
       const sum = twoPos ? e1 + e2 : e1;
@@ -1229,7 +1258,11 @@ const logarithms: SkillDef = {
       const base = c ** u;
       const N = pw(c, w);
       return num(
-        T(`Hisoblang: $\\log_{${base}} ${N}$`, `Вычислите: $\\log_{${base}} ${N}$`, `Compute $\\log_{${base}} ${N}$.`),
+        T(
+          `Hisoblang: $\\log_{${base}} ${N}$`,
+          `Вычислите: $\\log_{${base}} ${N}$`,
+          `Compute $\\log_{${base}} ${N}$.`,
+        ),
         w / u,
         [
           T(
@@ -1269,7 +1302,8 @@ const logarithms: SkillDef = {
             const N = b ** v;
             if (N > 400) continue;
             for (let p = 2; p < N; p++)
-              if (N % p === 0 && !isPowerOf(p, b) && !isPowerOf(N / p, b) && p < N / p) opts.push([b, v, p, N / p]);
+              if (N % p === 0 && !isPowerOf(p, b) && !isPowerOf(N / p, b) && p < N / p)
+                opts.push([b, v, p, N / p]);
           }
         const [b, v, p, q] = r.pick(opts);
         return num(
@@ -1285,11 +1319,15 @@ const logarithms: SkillDef = {
               `$\\log_{${b}} ${p}+\\log_{${b}} ${q}=\\log_{${b}}(${p}\\cdot${q})=\\log_{${b}} ${p * q}$`,
               `$\\log_{${b}} ${p}+\\log_{${b}} ${q}=\\log_{${b}}(${p}\\cdot${q})=\\log_{${b}} ${p * q}$`,
             ),
-            T(`$${p * q}=${b}^{${v}}$, javob $${v}$.`, `$${p * q}=${b}^{${v}}$, ответ $${v}$.`, `$${p * q}=${b}^{${v}}$, so the answer is $${v}$.`),
+            T(
+              `$${p * q}=${b}^{${v}}$, javob $${v}$.`,
+              `$${p * q}=${b}^{${v}}$, ответ $${v}$.`,
+              `$${p * q}=${b}^{${v}}$, so the answer is $${v}$.`,
+            ),
           ],
           [
             T(
-              "Har bir logarifm alohida butun son emas.",
+              'Har bir logarifm alohida butun son emas.',
               'Каждый логарифм по отдельности не целый.',
               'Neither logarithm is a whole number by itself.',
             ),
@@ -1298,7 +1336,11 @@ const logarithms: SkillDef = {
               'Сумма логарифмов с одним основанием — логарифм произведения.',
               'A sum of logs with the same base is the log of the product.',
             ),
-            T(`$${p}\\cdot${q}=${p * q}$.`, `$${p}\\cdot${q}=${p * q}$.`, `$${p}\\cdot${q}=${p * q}$.`),
+            T(
+              `$${p}\\cdot${q}=${p * q}$.`,
+              `$${p}\\cdot${q}=${p * q}$.`,
+              `$${p}\\cdot${q}=${p * q}$.`,
+            ),
           ],
           `log(${p},${b})+log(${q},${b})`,
         );
@@ -1335,7 +1377,11 @@ const logarithms: SkillDef = {
               'Разность логарифмов — логарифм частного.',
               'A difference of logs is the log of the quotient.',
             ),
-            T(`$${big}:${q}=${b ** v}$.`, `$${big}:${q}=${b ** v}$.`, `$${big}\\div${q}=${b ** v}$.`),
+            T(
+              `$${big}:${q}=${b ** v}$.`,
+              `$${big}:${q}=${b ** v}$.`,
+              `$${big}\\div${q}=${b ** v}$.`,
+            ),
           ],
           `log(${big},${b})-log(${q},${b})`,
         );
@@ -1357,7 +1403,11 @@ const logarithms: SkillDef = {
             `Формула перехода: $\\log_{${a}} ${mm}\\cdot\\log_{${mm}} ${a ** k}=\\log_{${a}} ${a ** k}$.`,
             `Change of base: $\\log_{${a}} ${mm}\\cdot\\log_{${mm}} ${a ** k}=\\log_{${a}} ${a ** k}$.`,
           ),
-          T(`$\\log_{${a}} ${a}^{${k}}=${k}$`, `$\\log_{${a}} ${a}^{${k}}=${k}$`, `$\\log_{${a}} ${a}^{${k}}=${k}$`),
+          T(
+            `$\\log_{${a}} ${a}^{${k}}=${k}$`,
+            `$\\log_{${a}} ${a}^{${k}}=${k}$`,
+            `$\\log_{${a}} ${a}^{${k}}=${k}$`,
+          ),
         ],
         [
           T(
@@ -1404,7 +1454,7 @@ const logarithms: SkillDef = {
           ],
           [
             T(
-              "Asosdagi darajani logarifm oldiga chiqaring.",
+              'Asosdagi darajani logarifm oldiga chiqaring.',
               'Вынесите степень основания за знак логарифма.',
               'Pull the power of the base out in front of the log.',
             ),
@@ -1456,7 +1506,7 @@ const logarithms: SkillDef = {
             `$${p}\\log_{${c}} ${k}=\\log_{${c}} ${k}^{${p}}$.`,
           ),
           T(
-            "Asosiy logarifmik ayniyat: $a^{\\log_a X}=X$.",
+            'Asosiy logarifmik ayniyat: $a^{\\log_a X}=X$.',
             'Основное логарифмическое тождество: $a^{\\log_a X}=X$.',
             'Use the basic identity $a^{\\log_a X}=X$.',
           ),
@@ -1521,7 +1571,11 @@ const logEquations: SkillDef = {
             'Recall the definition: $\\log_a f=c\\iff f=a^c$.',
           ),
           T(`$${b}^{${k}}=${b ** k}$.`, `$${b}^{${k}}=${b ** k}$.`, `$${b}^{${k}}=${b ** k}$.`),
-          T(`Chiziqli tenglama: $${inner}=${b ** k}$.`, `Линейное уравнение: $${inner}=${b ** k}$.`, `Linear equation: $${inner}=${b ** k}$.`),
+          T(
+            `Chiziqli tenglama: $${inner}=${b ** k}$.`,
+            `Линейное уравнение: $${inner}=${b ** k}$.`,
+            `Linear equation: $${inner}=${b ** k}$.`,
+          ),
         ],
         `solve(Eq(log(${a}*x+(${c}),${b}),${k}),x)[0]`,
       );
@@ -1624,7 +1678,7 @@ const logEquations: SkillDef = {
           ],
           [
             T(
-              'Logarifm ostidagi ifoda musbat bo\'lishi kerak.',
+              "Logarifm ostidagi ifoda musbat bo'lishi kerak.",
               'Выражение под логарифмом должно быть положительным.',
               'The expression under the log must be positive.',
             ),
@@ -1632,8 +1686,12 @@ const logEquations: SkillDef = {
               half1
                 ? "Asos $1$ dan kichik — tengsizlik belgisi teskari bo'ladi."
                 : 'Asos $1$ dan katta — belgi saqlanadi.',
-              half1 ? 'Основание меньше $1$ — знак неравенства меняется.' : 'Основание больше $1$ — знак сохраняется.',
-              half1 ? 'The base is less than $1$ — the inequality flips.' : 'The base is greater than $1$ — the sign is kept.',
+              half1
+                ? 'Основание меньше $1$ — знак неравенства меняется.'
+                : 'Основание больше $1$ — знак сохраняется.',
+              half1
+                ? 'The base is less than $1$ — the inequality flips.'
+                : 'The base is greater than $1$ — the sign is kept.',
             ),
             T(
               "Qo'sh tengsizlikni yeching va oraliqdagi butun sonlarni sanang.",
@@ -1673,9 +1731,13 @@ const logEquations: SkillDef = {
           ),
         ],
         [
-          T(`$t=${lg} x$ almashtirish kiriting.`, `Сделайте замену $t=${lg} x$.`, `Substitute $t=${lg} x$.`),
           T(
-            "Kvadrat tenglamadan $t_1$, $t_2$ ni toping (Viyet teoremasi).",
+            `$t=${lg} x$ almashtirish kiriting.`,
+            `Сделайте замену $t=${lg} x$.`,
+            `Substitute $t=${lg} x$.`,
+          ),
+          T(
+            'Kvadrat tenglamadan $t_1$, $t_2$ ni toping (Viyet teoremasi).',
             'Найдите $t_1$, $t_2$ из квадратного уравнения (теорема Виета).',
             'Find $t_1$, $t_2$ from the quadratic (Vieta).',
           ),
@@ -1835,7 +1897,7 @@ const spaceParallel: SkillDef = {
             'A plane parallel to $AB$ cuts face $ABC$ along a line parallel to $AB$.',
           ),
           T(
-            "Kesimning qarama-qarshi tomonlari parallel va teng — parallelogramm.",
+            'Kesimning qarama-qarshi tomonlari parallel va teng — parallelogramm.',
             'Противоположные стороны сечения параллельны и равны — это параллелограмм.',
             'Opposite sides of the section are parallel and equal — a parallelogram.',
           ),
@@ -1857,17 +1919,23 @@ const spaceParallel: SkillDef = {
 const isSq = (v: number) => Number.isInteger(Math.sqrt(v));
 const SQ_PAIRS: [number, number, number][] = [];
 for (let a = 1; a <= 20; a++)
-  for (let h = 1; h <= 24; h++) if (isSq(h * h + 2 * a * a)) SQ_PAIRS.push([a, h, Math.sqrt(h * h + 2 * a * a)]);
+  for (let h = 1; h <= 24; h++)
+    if (isSq(h * h + 2 * a * a)) SQ_PAIRS.push([a, h, Math.sqrt(h * h + 2 * a * a)]);
 const LEGS: [number, number, number][] = [];
 for (let x = 1; x <= 40; x++)
-  for (let y = 1; y <= 40; y++) if (isSq(x * x + y * y)) LEGS.push([x, y, Math.sqrt(x * x + y * y)]);
+  for (let y = 1; y <= 40; y++)
+    if (isSq(x * x + y * y)) LEGS.push([x, y, Math.sqrt(x * x + y * y)]);
 const CHAIN: [number, number, number, number, number][] = []; // c, m, b, h, d
 for (const [c, m, b] of LEGS)
   if (b <= 40) for (const [h, m2, d] of LEGS) if (m2 === m && d <= 45) CHAIN.push([c, m, b, h, d]);
 
 const spacePerpendicular: SkillDef = {
   id: 'g10-space-perpendicular',
-  title: T('Fazoda perpendikulyarlik', 'Перпендикулярность в пространстве', 'Perpendicularity in space'),
+  title: T(
+    'Fazoda perpendikulyarlik',
+    'Перпендикулярность в пространстве',
+    'Perpendicularity in space',
+  ),
   theory: T(
     `To'g'ri chiziq tekislikdagi ikki kesishuvchi to'g'ri chiziqqa perpendikulyar bo'lsa, u tekislikka perpendikulyar (alomat). Nuqtadan tekislikka tushirilgan perpendikulyar $AH$ — eng qisqa masofa; $AB$ og'ma, $HB$ — og'maning proyeksiyasi: $AB^2=AH^2+HB^2$. Uch perpendikulyar haqidagi teorema: tekislikdagi to'g'ri chiziq og'maning proyeksiyasiga perpendikulyar bo'lsa, og'maning o'ziga ham perpendikulyar (va aksincha). Bu nuqtadan to'g'ri chiziqqacha masofani topishda ishlatiladi. Kubda: qirra $a$, yoq diagonali $a\\sqrt2$, kub diagonali $a\\sqrt3$. Misol: $SA\\perp(ABCD)$, $ABCD$ — tomoni $a$ bo'lgan kvadrat; $AC=a\\sqrt2$ va $SC=\\sqrt{SA^2+2a^2}$. $S$ dan $BC$ gacha masofa: $AB\\perp BC$, demak (uch perpendikulyar) $SB\\perp BC$, masofa $SB=\\sqrt{SA^2+a^2}$. Tipik xato: nuqtadan to'g'ri chiziqqacha masofa sifatida perpendikulyar bo'lmagan kesmani olish.`,
     `Если прямая перпендикулярна двум пересекающимся прямым плоскости, то она перпендикулярна плоскости (признак). Перпендикуляр $AH$, опущенный из точки на плоскость, — кратчайшее расстояние; $AB$ — наклонная, $HB$ — её проекция: $AB^2=AH^2+HB^2$. Теорема о трёх перпендикулярах: прямая плоскости, перпендикулярная проекции наклонной, перпендикулярна и самой наклонной (и обратно). Её используют для нахождения расстояния от точки до прямой. В кубе с ребром $a$: диагональ грани $a\\sqrt2$, диагональ куба $a\\sqrt3$. Пример: $SA\\perp(ABCD)$, $ABCD$ — квадрат со стороной $a$; $AC=a\\sqrt2$ и $SC=\\sqrt{SA^2+2a^2}$. Расстояние от $S$ до $BC$: $AB\\perp BC$, значит (по теореме о трёх перпендикулярах) $SB\\perp BC$, расстояние равно $SB=\\sqrt{SA^2+a^2}$. Типичная ошибка: принимать за расстояние до прямой отрезок, не перпендикулярный ей.`,
@@ -1904,7 +1972,11 @@ const spacePerpendicular: SkillDef = {
               '$AHB$ — прямоугольный треугольник, гипотенуза — наклонная.',
               '$AHB$ is a right triangle with the oblique as hypotenuse.',
             ),
-            T('Pifagor teoremasini qo\'llang.', 'Примените теорему Пифагора.', 'Apply the Pythagorean theorem.'),
+            T(
+              "Pifagor teoremasini qo'llang.",
+              'Примените теорему Пифагора.',
+              'Apply the Pythagorean theorem.',
+            ),
           ],
           `sqrt(${l * l}-${h * h})`,
         );
@@ -1930,7 +2002,7 @@ const spacePerpendicular: SkillDef = {
             'The distance from a point to a plane is the length of the perpendicular.',
           ),
           T(
-            "$\\triangle AHB$ da $\\angle H=90^\\circ$.",
+            '$\\triangle AHB$ da $\\angle H=90^\\circ$.',
             'В $\\triangle AHB$ угол $H$ прямой.',
             'In $\\triangle AHB$, $\\angle H=90^\\circ$.',
           ),
@@ -1966,7 +2038,7 @@ const spacePerpendicular: SkillDef = {
         ],
         [
           T(
-            "$SA$ tekislikka perpendikulyar, demak $AC$ ga ham.",
+            '$SA$ tekislikka perpendikulyar, demak $AC$ ga ham.',
             '$SA$ перпендикулярна плоскости, значит и прямой $AC$.',
             '$SA$ is perpendicular to the plane, hence to $AC$.',
           ),
@@ -2012,7 +2084,7 @@ const spacePerpendicular: SkillDef = {
         ],
         [
           T(
-            "Masofa — $S$ dan $BC$ ga tushirilgan perpendikulyar. Uning asosi qayerda?",
+            'Masofa — $S$ dan $BC$ ga tushirilgan perpendikulyar. Uning asosi qayerda?',
             'Расстояние — перпендикуляр из $S$ на $BC$. Где его основание?',
             'The distance is the perpendicular from $S$ to $BC$. Where is its foot?',
           ),
@@ -2044,4 +2116,3 @@ export const grade10Skills: SkillDef[] = [
   spaceParallel,
   spacePerpendicular,
 ];
-

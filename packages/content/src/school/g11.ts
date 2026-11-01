@@ -10,7 +10,8 @@ const isSq = (v: number) => v >= 0 && Number.isInteger(Math.sqrt(v));
 /** Pythagorean triples (x, y, z) with x, y ≤ 40 (both orders). */
 const LEGS: [number, number, number][] = [];
 for (let x = 1; x <= 40; x++)
-  for (let y = 1; y <= 40; y++) if (isSq(x * x + y * y)) LEGS.push([x, y, Math.sqrt(x * x + y * y)]);
+  for (let y = 1; y <= 40; y++)
+    if (isSq(x * x + y * y)) LEGS.push([x, y, Math.sqrt(x * x + y * y)]);
 /** π-coefficient option: 12 → "$12\pi$", 7/3 → "$\frac{7}{3}\pi$". */
 const piT = (n: number, d = 1) => {
   const f = frac(n, d);
@@ -20,7 +21,8 @@ const piS = (n: number, d = 1) => {
   const g = gcd(n, d);
   return d / g === 1 ? `${n / g}*pi` : `Rational(${n / g},${d / g})*pi`;
 };
-const piOpts = (pairs: [number, number][]) => pairs.filter(([n]) => n > 0).map(([n, d]) => piT(n, d));
+const piOpts = (pairs: [number, number][]) =>
+  pairs.filter(([n]) => n > 0).map(([n, d]) => piT(n, d));
 const PI_LABEL: Record<string, string> = {
   '6': '\\frac{\\pi}{6}',
   '4': '\\frac{\\pi}{4}',
@@ -33,7 +35,11 @@ const PI_LABEL: Record<string, string> = {
  * ===================================================================== */
 const derivative: SkillDef = {
   id: 'g11-derivative',
-  title: T('Hosila va uni hisoblash', 'Производная и её вычисление', 'Derivatives and differentiation rules'),
+  title: T(
+    'Hosila va uni hisoblash',
+    'Производная и её вычисление',
+    'Derivatives and differentiation rules',
+  ),
   theory: T(
     `$f(x)$ funksiyaning $x_0$ nuqtadagi hosilasi: $f'(x_0)=\\lim\\limits_{\\Delta x\\to0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$. Geometrik ma'nosi — grafikka $x_0$ nuqtada o'tkazilgan urinmaning burchak koeffitsiyenti, fizik ma'nosi — oniy tezlik. Asosiy formulalar: $(C)'=0$, $(x^n)'=nx^{n-1}$, $(\\sqrt x)'=\\frac{1}{2\\sqrt x}$, $(\\sin x)'=\\cos x$, $(\\cos x)'=-\\sin x$, $(e^x)'=e^x$, $(\\ln x)'=\\frac1x$. Qoidalar: $(u\\pm v)'=u'\\pm v'$, $(Cu)'=Cu'$, $(uv)'=u'v+uv'$, $\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$, murakkab funksiya: $(f(g(x)))'=f'(g(x))\\cdot g'(x)$, masalan $(\\sin 3x)'=3\\cos3x$, $((2x+1)^5)'=10(2x+1)^4$. Misol: $f(x)=x^3-4x^2+5$, $f'(x)=3x^2-8x$, $f'(2)=12-16=-4$. Tipik xato: murakkab funksiyada ichki funksiya hosilasini ko'paytirishni unutish yoki $(uv)'=u'v'$ deb yozish.`,
     `Производная функции $f(x)$ в точке $x_0$: $f'(x_0)=\\lim\\limits_{\\Delta x\\to0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$. Геометрический смысл — угловой коэффициент касательной к графику в точке $x_0$, физический — мгновенная скорость. Основные формулы: $(C)'=0$, $(x^n)'=nx^{n-1}$, $(\\sqrt x)'=\\frac{1}{2\\sqrt x}$, $(\\sin x)'=\\cos x$, $(\\cos x)'=-\\sin x$, $(e^x)'=e^x$, $(\\ln x)'=\\frac1x$. Правила: $(u\\pm v)'=u'\\pm v'$, $(Cu)'=Cu'$, $(uv)'=u'v+uv'$, $\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$, сложная функция: $(f(g(x)))'=f'(g(x))\\cdot g'(x)$, например $(\\sin 3x)'=3\\cos3x$, $((2x+1)^5)'=10(2x+1)^4$. Пример: $f(x)=x^3-4x^2+5$, $f'(x)=3x^2-8x$, $f'(2)=12-16=-4$. Типичная ошибка: забыть умножить на производную внутренней функции или писать $(uv)'=u'v'$.`,
@@ -75,7 +81,11 @@ const derivative: SkillDef = {
             "$(x^n)'=nx^{n-1}$, производная константы равна $0$.",
             "$(x^n)'=nx^{n-1}$; the derivative of a constant is $0$.",
           ),
-          T(`$x=${x0}$ ni $f'(x)$ ga qo'ying.`, `Подставьте $x=${x0}$ в $f'(x)$.`, `Substitute $x=${x0}$ into $f'(x)$.`),
+          T(
+            `$x=${x0}$ ni $f'(x)$ ga qo'ying.`,
+            `Подставьте $x=${x0}$ в $f'(x)$.`,
+            `Substitute $x=${x0}$ into $f'(x)$.`,
+          ),
         ],
         `(${a}*x**3+(${b})*x**2+(${c})*x+(${d})).diff(x).subs(x,${x0})`,
       );
@@ -110,13 +120,21 @@ const derivative: SkillDef = {
             ),
           ],
           [
-            T('Bu murakkab funksiya: $u^{n}$, $u=' + inner + '$.', 'Это сложная функция: $u^{n}$, $u=' + inner + '$.', 'This is a composite function $u^{n}$ with $u=' + inner + '$.'),
+            T(
+              'Bu murakkab funksiya: $u^{n}$, $u=' + inner + '$.',
+              'Это сложная функция: $u^{n}$, $u=' + inner + '$.',
+              'This is a composite function $u^{n}$ with $u=' + inner + '$.',
+            ),
             T(
               "$(u^n)'=nu^{n-1}\\cdot u'$.",
               "$(u^n)'=nu^{n-1}\\cdot u'$.",
               "$(u^n)'=nu^{n-1}\\cdot u'$.",
             ),
-            T(`Ichki funksiya hosilasi $${a}$.`, `Производная внутренней функции равна $${a}$.`, `The inner derivative is $${a}$.`),
+            T(
+              `Ichki funksiya hosilasi $${a}$.`,
+              `Производная внутренней функции равна $${a}$.`,
+              `The inner derivative is $${a}$.`,
+            ),
           ],
           `(((${a})*x+(${b}))**${n}).diff(x).subs(x,${x0})`,
         );
@@ -152,7 +170,11 @@ const derivative: SkillDef = {
             ),
           ],
           [
-            T("Bo'linmaning hosilasi formulasini qo'llang.", 'Примените формулу производной частного.', 'Use the quotient rule.'),
+            T(
+              "Bo'linmaning hosilasi formulasini qo'llang.",
+              'Примените формулу производной частного.',
+              'Use the quotient rule.',
+            ),
             T(
               "$\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$.",
               "$\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}$.",
@@ -238,7 +260,11 @@ const derivative: SkillDef = {
             ),
           ],
           [
-            T("$(uv)'=u'v+uv'$ formulasidan foydalaning.", "Используйте $(uv)'=u'v+uv'$.", "Use $(uv)'=u'v+uv'$."),
+            T(
+              "$(uv)'=u'v+uv'$ formulasidan foydalaning.",
+              "Используйте $(uv)'=u'v+uv'$.",
+              "Use $(uv)'=u'v+uv'$.",
+            ),
             T(
               `$(e^{${ex}})'=e^{${ex}}$ (ichki hosila $1$).`,
               `$(e^{${ex}})'=e^{${ex}}$ (внутренняя производная $1$).`,
@@ -449,7 +475,9 @@ const derivativeApps: SkillDef = {
       const maxPt = sg > 0 ? r1 : r2;
       const minPt = sg > 0 ? r2 : r1;
       const ans = askMax ? maxPt : minPt;
-      const w = askMax ? T('maksimum', 'максимума', 'maximum') : T('minimum', 'минимума', 'minimum');
+      const w = askMax
+        ? T('maksimum', 'максимума', 'maximum')
+        : T('minimum', 'минимума', 'minimum');
       const signs = sg > 0 ? '+,\\ -,\\ +' : '-,\\ +,\\ -';
       return num(
         T(
@@ -471,7 +499,11 @@ const derivativeApps: SkillDef = {
           ),
         ],
         [
-          T("Hosilani topib, nolga tenglang.", 'Найдите производную и приравняйте к нулю.', 'Find the derivative and set it to zero.'),
+          T(
+            'Hosilani topib, nolga tenglang.',
+            'Найдите производную и приравняйте к нулю.',
+            'Find the derivative and set it to zero.',
+          ),
           T(
             `$f'(x)=${fp}$ kvadrat uchhadining ildizlarini toping.`,
             `Найдите корни квадратного трёхчлена $f'(x)=${fp}$.`,
@@ -479,7 +511,7 @@ const derivativeApps: SkillDef = {
           ),
           T(
             "$f'$ ishorasi $+$ dan $-$ ga o'tgan joy — maksimum, $-$ dan $+$ ga — minimum.",
-            'Смена знака $f\'$ с $+$ на $-$ — максимум, с $-$ на $+$ — минимум.',
+            "Смена знака $f'$ с $+$ на $-$ — максимум, с $-$ на $+$ — минимум.",
             "Sign change of $f'$ from $+$ to $-$ is a maximum, from $-$ to $+$ a minimum.",
           ),
         ],
@@ -507,7 +539,9 @@ const derivativeApps: SkillDef = {
       const vals = pts.map(f);
       const ans = askMax ? Math.max(...vals) : Math.min(...vals);
       const list = pts.map((p, i) => `f(${p})=${vals[i]}`).join(',\\ ');
-      const w = askMax ? T('eng katta', 'наибольшее', 'greatest') : T('eng kichik', 'наименьшее', 'least');
+      const w = askMax
+        ? T('eng katta', 'наибольшее', 'greatest')
+        : T('eng kichik', 'наименьшее', 'least');
       return num(
         T(
           `$f(x)=${tex}$ funksiyaning $[${A};\\ ${B}]$ kesmadagi ${w.uz} qiymatini toping.`,
@@ -552,7 +586,11 @@ const derivativeApps: SkillDef = {
  * ===================================================================== */
 const integral: SkillDef = {
   id: 'g11-integral',
-  title: T("Boshlang'ich funksiya va integral", 'Первообразная и интеграл', 'Antiderivatives and integrals'),
+  title: T(
+    "Boshlang'ich funksiya va integral",
+    'Первообразная и интеграл',
+    'Antiderivatives and integrals',
+  ),
   theory: T(
     `$F'(x)=f(x)$ bo'lsa, $F$ funksiya $f$ ning boshlang'ich funksiyasi deyiladi; barcha boshlang'ichlar $F(x)+C$. Jadval: $\\int x^n dx=\\frac{x^{n+1}}{n+1}+C$ ($n\\ne-1$), $\\int\\frac{dx}{x}=\\ln|x|+C$, $\\int e^x dx=e^x+C$, $\\int\\sin x\\,dx=-\\cos x+C$, $\\int\\cos x\\,dx=\\sin x+C$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx+C$. Nyuton–Leybnits formulasi: $\\int_a^b f(x)dx=F(b)-F(a)$. Egri chiziqli trapetsiya yuzi ($f\\ge0$): $S=\\int_a^b f(x)dx$; ikki chiziq orasidagi yuz: $S=\\int_a^b (f(x)-g(x))dx$, bu yerda $f\\ge g$, $a$, $b$ — kesishish nuqtalari. Misol: $\\int_0^2(3x^2-2x)dx=(x^3-x^2)\\big|_0^2=8-4=4$. Misol: $y=x^2$ va $y=2x$ orasidagi yuz: kesishish $x=0$, $x=2$; $S=\\int_0^2(2x-x^2)dx=4-\\frac83=\\frac43$. Tipik xato: $F(b)-F(a)$ o'rniga $F(a)-F(b)$ olish yoki yuz hisoblashda qaysi grafik yuqorida ekanini tekshirmaslik.`,
     `Функция $F$ называется первообразной для $f$, если $F'(x)=f(x)$; все первообразные имеют вид $F(x)+C$. Таблица: $\\int x^n dx=\\frac{x^{n+1}}{n+1}+C$ ($n\\ne-1$), $\\int\\frac{dx}{x}=\\ln|x|+C$, $\\int e^x dx=e^x+C$, $\\int\\sin x\\,dx=-\\cos x+C$, $\\int\\cos x\\,dx=\\sin x+C$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx+C$. Формула Ньютона–Лейбница: $\\int_a^b f(x)dx=F(b)-F(a)$. Площадь криволинейной трапеции ($f\\ge0$): $S=\\int_a^b f(x)dx$; площадь между линиями: $S=\\int_a^b (f(x)-g(x))dx$, где $f\\ge g$, $a$, $b$ — точки пересечения. Пример: $\\int_0^2(3x^2-2x)dx=(x^3-x^2)\\big|_0^2=8-4=4$. Пример: площадь между $y=x^2$ и $y=2x$: пересечения $x=0$, $x=2$; $S=\\int_0^2(2x-x^2)dx=4-\\frac83=\\frac43$. Типичная ошибка: брать $F(a)-F(b)$ вместо $F(b)-F(a)$ или не проверять, какой график выше.`,
@@ -592,13 +630,13 @@ const integral: SkillDef = {
           ],
           [
             T(
-              "Har bir had uchun $\\int x^n dx=\\frac{x^{n+1}}{n+1}$.",
+              'Har bir had uchun $\\int x^n dx=\\frac{x^{n+1}}{n+1}$.',
               'Для каждого слагаемого $\\int x^n dx=\\frac{x^{n+1}}{n+1}$.',
               'For each term, $\\int x^n dx=\\frac{x^{n+1}}{n+1}$.',
             ),
             T(`$F(x)=${FT}$.`, `$F(x)=${FT}$.`, `$F(x)=${FT}$.`),
             T(
-              "Nyuton–Leybnits: yuqori chegaradagi qiymatdan pastkisini ayiring.",
+              'Nyuton–Leybnits: yuqori chegaradagi qiymatdan pastkisini ayiring.',
               'Ньютон–Лейбниц: из значения на верхнем пределе вычтите значение на нижнем.',
               'Newton–Leibniz: subtract the value at the lower limit from the value at the upper limit.',
             ),
@@ -642,7 +680,11 @@ const integral: SkillDef = {
             `Найдите $C$ из условия $F(${x1})=${y1}$.`,
             `Find $C$ from $F(${x1})=${y1}$.`,
           ),
-          T(`So'ng $x=${x2}$ ni qo'ying.`, `Затем подставьте $x=${x2}$.`, `Then substitute $x=${x2}$.`),
+          T(
+            `So'ng $x=${x2}$ ni qo'ying.`,
+            `Затем подставьте $x=${x2}$.`,
+            `Then substitute $x=${x2}$.`,
+          ),
         ],
         `${fS}.integrate(x).subs(x,${x2})-${fS}.integrate(x).subs(x,${x1})+(${y1})`,
       );
@@ -702,11 +744,56 @@ const integral: SkillDef = {
       const kind = r.int(0, 3);
       if (kind === 0) {
         const opts = [
-          { ex: (a: number) => `${co(a)}\\sin x`, s: (a: number) => `${a}*sin(x)`, up: 'pi', upT: '\\pi', v: (a: number) => 2 * a, F: '-\\cos x', n: 2, d: 1 },
-          { ex: (a: number) => `${co(a)}\\cos 2x`, s: (a: number) => `${a}*cos(2*x)`, up: 'pi/4', upT: '\\frac{\\pi}{4}', v: (a: number) => a / 2, F: '\\frac12\\sin 2x', n: 1, d: 2 },
-          { ex: (a: number) => `${co(a)}\\cos 3x`, s: (a: number) => `${a}*cos(3*x)`, up: 'pi/6', upT: '\\frac{\\pi}{6}', v: (a: number) => a / 3, F: '\\frac13\\sin 3x', n: 1, d: 3 },
-          { ex: (a: number) => `${co(a)}\\sin 2x`, s: (a: number) => `${a}*sin(2*x)`, up: 'pi/2', upT: '\\frac{\\pi}{2}', v: (a: number) => a, F: '-\\frac12\\cos 2x', n: 1, d: 1 },
-          { ex: (a: number) => `${co(a)}\\cos x`, s: (a: number) => `${a}*cos(x)`, up: 'pi/2', upT: '\\frac{\\pi}{2}', v: (a: number) => a, F: '\\sin x', n: 1, d: 1 },
+          {
+            ex: (a: number) => `${co(a)}\\sin x`,
+            s: (a: number) => `${a}*sin(x)`,
+            up: 'pi',
+            upT: '\\pi',
+            v: (a: number) => 2 * a,
+            F: '-\\cos x',
+            n: 2,
+            d: 1,
+          },
+          {
+            ex: (a: number) => `${co(a)}\\cos 2x`,
+            s: (a: number) => `${a}*cos(2*x)`,
+            up: 'pi/4',
+            upT: '\\frac{\\pi}{4}',
+            v: (a: number) => a / 2,
+            F: '\\frac12\\sin 2x',
+            n: 1,
+            d: 2,
+          },
+          {
+            ex: (a: number) => `${co(a)}\\cos 3x`,
+            s: (a: number) => `${a}*cos(3*x)`,
+            up: 'pi/6',
+            upT: '\\frac{\\pi}{6}',
+            v: (a: number) => a / 3,
+            F: '\\frac13\\sin 3x',
+            n: 1,
+            d: 3,
+          },
+          {
+            ex: (a: number) => `${co(a)}\\sin 2x`,
+            s: (a: number) => `${a}*sin(2*x)`,
+            up: 'pi/2',
+            upT: '\\frac{\\pi}{2}',
+            v: (a: number) => a,
+            F: '-\\frac12\\cos 2x',
+            n: 1,
+            d: 1,
+          },
+          {
+            ex: (a: number) => `${co(a)}\\cos x`,
+            s: (a: number) => `${a}*cos(x)`,
+            up: 'pi/2',
+            upT: '\\frac{\\pi}{2}',
+            v: (a: number) => a,
+            F: '\\sin x',
+            n: 1,
+            d: 1,
+          },
         ];
         const o = r.pick(opts);
         const a = r.int(1, 9);
@@ -732,11 +819,15 @@ const integral: SkillDef = {
           ],
           [
             T(
-              "$\\int\\sin kx\\,dx=-\\frac1k\\cos kx$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx$.",
+              '$\\int\\sin kx\\,dx=-\\frac1k\\cos kx$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx$.',
               '$\\int\\sin kx\\,dx=-\\frac1k\\cos kx$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx$.',
               '$\\int\\sin kx\\,dx=-\\frac1k\\cos kx$, $\\int\\cos kx\\,dx=\\frac1k\\sin kx$.',
             ),
-            T(`Boshlang'ich: $${a}\\cdot\\left(${o.F}\\right)$.`, `Первообразная: $${a}\\cdot\\left(${o.F}\\right)$.`, `Antiderivative: $${a}\\cdot\\left(${o.F}\\right)$.`),
+            T(
+              `Boshlang'ich: $${a}\\cdot\\left(${o.F}\\right)$.`,
+              `Первообразная: $${a}\\cdot\\left(${o.F}\\right)$.`,
+              `Antiderivative: $${a}\\cdot\\left(${o.F}\\right)$.`,
+            ),
             T(
               `$x=${o.upT}$ va $x=0$ dagi qiymatlar ayirmasini oling.`,
               `Возьмите разность значений при $x=${o.upT}$ и $x=0$.`,
@@ -759,7 +850,11 @@ const integral: SkillDef = {
           ),
           a * k,
           [
-            T(`$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`, `$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`, `$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`),
+            T(
+              `$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`,
+              `$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`,
+              `$\\int\\frac{${a}}{x}dx=${a}\\ln x$.`,
+            ),
             T(
               `$${a}(\\ln ${up}-\\ln1)=${a}\\cdot${k}=${a * k}$`,
               `$${a}(\\ln ${up}-\\ln1)=${a}\\cdot${k}=${a * k}$`,
@@ -767,9 +862,21 @@ const integral: SkillDef = {
             ),
           ],
           [
-            T("$\\frac1x$ ning boshlang'ichi — $\\ln x$.", 'Первообразная $\\frac1x$ — это $\\ln x$.', 'The antiderivative of $\\frac1x$ is $\\ln x$.'),
-            T(`$\\ln ${up}=${k}$, $\\ln 1=0$.`, `$\\ln ${up}=${k}$, $\\ln 1=0$.`, `$\\ln ${up}=${k}$, $\\ln 1=0$.`),
-            T(`Natijani $${a}$ ga ko'paytiring.`, `Умножьте результат на $${a}$.`, `Multiply by $${a}$.`),
+            T(
+              "$\\frac1x$ ning boshlang'ichi — $\\ln x$.",
+              'Первообразная $\\frac1x$ — это $\\ln x$.',
+              'The antiderivative of $\\frac1x$ is $\\ln x$.',
+            ),
+            T(
+              `$\\ln ${up}=${k}$, $\\ln 1=0$.`,
+              `$\\ln ${up}=${k}$, $\\ln 1=0$.`,
+              `$\\ln ${up}=${k}$, $\\ln 1=0$.`,
+            ),
+            T(
+              `Natijani $${a}$ ga ko'paytiring.`,
+              `Умножьте результат на $${a}$.`,
+              `Multiply by $${a}$.`,
+            ),
           ],
           `(${a}/x).integrate((x,1,exp(${k})))`,
         );
@@ -785,7 +892,11 @@ const integral: SkillDef = {
           ),
           a * (k - 1),
           [
-            T(`Boshlang'ich: $${a}e^x$.`, `Первообразная: $${a}e^x$.`, `Antiderivative: $${a}e^x$.`),
+            T(
+              `Boshlang'ich: $${a}e^x$.`,
+              `Первообразная: $${a}e^x$.`,
+              `Antiderivative: $${a}e^x$.`,
+            ),
             T(
               `$${a}(e^{\\ln ${k}}-e^0)=${a}(${k}-1)=${a * (k - 1)}$`,
               `$${a}(e^{\\ln ${k}}-e^0)=${a}(${k}-1)=${a * (k - 1)}$`,
@@ -793,9 +904,17 @@ const integral: SkillDef = {
             ),
           ],
           [
-            T("$e^x$ ning boshlang'ichi — o'zi.", 'Первообразная $e^x$ — она сама.', 'The antiderivative of $e^x$ is itself.'),
+            T(
+              "$e^x$ ning boshlang'ichi — o'zi.",
+              'Первообразная $e^x$ — она сама.',
+              'The antiderivative of $e^x$ is itself.',
+            ),
             T(`$e^{\\ln ${k}}=${k}$.`, `$e^{\\ln ${k}}=${k}$.`, `$e^{\\ln ${k}}=${k}$.`),
-            T('$e^0=1$ ni ayirishni unutmang.', 'Не забудьте вычесть $e^0=1$.', 'Remember to subtract $e^0=1$.'),
+            T(
+              '$e^0=1$ ni ayirishni unutmang.',
+              'Не забудьте вычесть $e^0=1$.',
+              'Remember to subtract $e^0=1$.',
+            ),
           ],
           `(${a}*exp(x)).integrate((x,0,log(${k})))`,
         );
@@ -853,11 +972,16 @@ const integral: SkillDef = {
 const BOX: [number, number, number, number][] = [];
 for (let a = 1; a <= 12; a++)
   for (let b = a; b <= 12; b++)
-    for (let c = b; c <= 16; c++) if (isSq(a * a + b * b + c * c)) BOX.push([a, b, c, Math.sqrt(a * a + b * b + c * c)]);
+    for (let c = b; c <= 16; c++)
+      if (isSq(a * a + b * b + c * c)) BOX.push([a, b, c, Math.sqrt(a * a + b * b + c * c)]);
 
 const polyhedra: SkillDef = {
   id: 'g11-polyhedra',
-  title: T("Ko'pyoqlar: prizma, piramida", 'Многогранники: призма, пирамида', 'Polyhedra: prisms and pyramids'),
+  title: T(
+    "Ko'pyoqlar: prizma, piramida",
+    'Многогранники: призма, пирамида',
+    'Polyhedra: prisms and pyramids',
+  ),
   theory: T(
     `Prizma — ikki asosi teng va parallel ko'pburchaklar, yon yoqlari parallelogrammlar bo'lgan ko'pyoq. To'g'ri prizmada yon qirralar asosga perpendikulyar, yon sirt $S_{yon}=P_{asos}\\cdot h$. To'g'ri burchakli parallelepiped diagonali: $d^2=a^2+b^2+c^2$, kub diagonali $a\\sqrt3$. Muntazam piramida — asosi muntazam ko'pburchak, uchi asos markaziga proyeksiyalanadi. Yon yoq balandligi — apofema $m$; muntazam to'rtburchakli piramidada $m^2=h^2+\\left(\\frac a2\\right)^2$, yon qirra $l^2=m^2+\\left(\\frac a2\\right)^2$. Yon sirt $S_{yon}=\\frac12 P_{asos}\\cdot m$, to'la sirt $S=S_{yon}+S_{asos}$. Muntazam oltiburchakli prizmada asosning katta diagonali $2a$. Misol: asos tomoni $6$, balandligi $4$ bo'lgan muntazam to'rtburchakli piramida: $m=\\sqrt{16+9}=5$, $S_{yon}=\\frac12\\cdot24\\cdot5=60$, $S=60+36=96$. Tipik xato: apofema o'rniga piramida balandligini yoki yon qirrani olish.`,
     `Призма — многогранник, у которого два основания — равные многоугольники в параллельных плоскостях, а боковые грани — параллелограммы. У прямой призмы боковые рёбра перпендикулярны основанию, боковая поверхность $S_{бок}=P_{осн}\\cdot h$. Диагональ прямоугольного параллелепипеда: $d^2=a^2+b^2+c^2$, диагональ куба $a\\sqrt3$. Правильная пирамида — в основании правильный многоугольник, вершина проектируется в его центр. Высота боковой грани — апофема $m$; в правильной четырёхугольной пирамиде $m^2=h^2+\\left(\\frac a2\\right)^2$, боковое ребро $l^2=m^2+\\left(\\frac a2\\right)^2$. Боковая поверхность $S_{бок}=\\frac12 P_{осн}\\cdot m$, полная $S=S_{бок}+S_{осн}$. В правильной шестиугольной призме большая диагональ основания равна $2a$. Пример: правильная четырёхугольная пирамида со стороной основания $6$ и высотой $4$: $m=\\sqrt{16+9}=5$, $S_{бок}=\\frac12\\cdot24\\cdot5=60$, $S=60+36=96$. Типичная ошибка: брать вместо апофемы высоту пирамиды или боковое ребро.`,
@@ -904,7 +1028,9 @@ const polyhedra: SkillDef = {
       const total = r.int(0, 1) === 0;
       const lat = 2 * a * m;
       const v = total ? lat + a * a : lat;
-      const w = total ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area') : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
+      const w = total
+        ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area')
+        : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
       return num(
         T(
           `Muntazam to'rtburchakli piramidaning asos tomoni $${a}$, balandligi $${h}$. Piramidaning ${w.uz} toping.`,
@@ -926,7 +1052,7 @@ const polyhedra: SkillDef = {
         ],
         [
           T(
-            "Yon sirt uchun apofema (yon yoq balandligi) kerak.",
+            'Yon sirt uchun apofema (yon yoq balandligi) kerak.',
             'Для боковой поверхности нужна апофема (высота боковой грани).',
             'The lateral area needs the slant height (height of a lateral face).',
           ),
@@ -936,7 +1062,7 @@ const polyhedra: SkillDef = {
             'The height, slant height and half the base side form a right triangle.',
           ),
           T(
-            '$S_{yon}=\\frac12 P\\cdot m$.' + (total ? ' Asos yuzini qo\'shing.' : ''),
+            '$S_{yon}=\\frac12 P\\cdot m$.' + (total ? " Asos yuzini qo'shing." : ''),
             '$S_{бок}=\\frac12 P\\cdot m$.' + (total ? ' Прибавьте площадь основания.' : ''),
             '$S_{lat}=\\frac12 P\\cdot m$.' + (total ? ' Add the base area.' : ''),
           ),
@@ -970,17 +1096,17 @@ const polyhedra: SkillDef = {
           ],
           [
             T(
-              "Prizmaning katta diagonali asosning katta diagonaliga proyeksiyalanadi.",
+              'Prizmaning katta diagonali asosning katta diagonaliga proyeksiyalanadi.',
               'Большая диагональ призмы проектируется на большую диагональ основания.',
               "The prism's longest diagonal projects onto the base's longest diagonal.",
             ),
             T(
-              "Muntazam oltiburchakning katta diagonali $2a$ ga teng.",
+              'Muntazam oltiburchakning katta diagonali $2a$ ga teng.',
               'Большая диагональ правильного шестиугольника равна $2a$.',
               'The long diagonal of a regular hexagon is $2a$.',
             ),
             T(
-              'Balandlikni Pifagor teoremasidan toping, so\'ng $S_{yon}=P\\cdot h$.',
+              "Balandlikni Pifagor teoremasidan toping, so'ng $S_{yon}=P\\cdot h$.",
               'Найдите высоту по теореме Пифагора, затем $S_{бок}=P\\cdot h$.',
               'Find the height by Pythagoras, then $S_{lat}=P\\cdot h$.',
             ),
@@ -1053,7 +1179,9 @@ const solidsRevolution: SkillDef = {
       const lat = 2 * rr * h;
       const tot = 2 * rr * (rr + h);
       const v = total ? tot : lat;
-      const w = total ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area') : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
+      const w = total
+        ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area')
+        : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
       return mc(
         T(
           `Silindrning radiusi $${rr}$, balandligi $${h}$. Silindrning ${w.uz} toping.`,
@@ -1096,7 +1224,9 @@ const solidsRevolution: SkillDef = {
           ),
           T(
             total ? "To'la sirtga ikkita asos ($2\\pi r^2$) qo'shiladi." : '$S_{yon}=2\\pi rh$.',
-            total ? 'К полной поверхности добавляются два основания ($2\\pi r^2$).' : '$S_{бок}=2\\pi rh$.',
+            total
+              ? 'К полной поверхности добавляются два основания ($2\\pi r^2$).'
+              : '$S_{бок}=2\\pi rh$.',
             total ? 'The total area adds two bases ($2\\pi r^2$).' : '$S_{lat}=2\\pi rh$.',
           ),
         ],
@@ -1112,9 +1242,19 @@ const solidsRevolution: SkillDef = {
       const v = total ? rr * (rr + l) : lat;
       const giv =
         given === 0
-          ? T(`radiusi $${rr}$, balandligi $${h}$`, `радиус $${rr}$, высота $${h}$`, `radius $${rr}$ and height $${h}$`)
-          : T(`yasovchisi $${l}$, balandligi $${h}$`, `образующая $${l}$, высота $${h}$`, `slant height $${l}$ and height $${h}$`);
-      const w = total ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area') : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
+          ? T(
+              `radiusi $${rr}$, balandligi $${h}$`,
+              `радиус $${rr}$, высота $${h}$`,
+              `radius $${rr}$ and height $${h}$`,
+            )
+          : T(
+              `yasovchisi $${l}$, balandligi $${h}$`,
+              `образующая $${l}$, высота $${h}$`,
+              `slant height $${l}$ and height $${h}$`,
+            );
+      const w = total
+        ? T("to'la sirtini", 'площадь полной поверхности', 'total surface area')
+        : T('yon sirtini', 'площадь боковой поверхности', 'lateral surface area');
       const miss =
         given === 0
           ? T(
@@ -1159,7 +1299,7 @@ const solidsRevolution: SkillDef = {
             "The cone's height, radius and slant height form a right triangle.",
           ),
           T(
-            "Yetishmayotgan kattalikni Pifagor teoremasidan toping.",
+            'Yetishmayotgan kattalikni Pifagor teoremasidan toping.',
             'Найдите недостающую величину по теореме Пифагора.',
             'Find the missing length by Pythagoras.',
           ),
@@ -1203,13 +1343,21 @@ const solidsRevolution: SkillDef = {
             T(`$S=4\\pi R^2=${v}\\pi$`, `$S=4\\pi R^2=${v}\\pi$`, `$S=4\\pi R^2=${v}\\pi$`),
           ],
           [
-            T('Kesim yuzidan uning radiusini toping.', 'По площади сечения найдите его радиус.', 'Find the section radius from its area.'),
+            T(
+              'Kesim yuzidan uning radiusini toping.',
+              'По площади сечения найдите его радиус.',
+              'Find the section radius from its area.',
+            ),
             T(
               "Shar radiusi, kesim radiusi va masofa $d$ to'g'ri burchakli uchburchak hosil qiladi.",
               'Радиус шара, радиус сечения и расстояние $d$ образуют прямоугольный треугольник.',
               'The ball radius, section radius and distance $d$ form a right triangle.',
             ),
-            T('Sfera yuzi: $4\\pi R^2$.', 'Площадь сферы: $4\\pi R^2$.', 'Sphere area: $4\\pi R^2$.'),
+            T(
+              'Sfera yuzi: $4\\pi R^2$.',
+              'Площадь сферы: $4\\pi R^2$.',
+              'Sphere area: $4\\pi R^2$.',
+            ),
           ],
           `4*pi*(${rho * rho}+${d * d})`,
           piS(v),
@@ -1251,7 +1399,7 @@ const solidsRevolution: SkillDef = {
             'The leg used as the axis is the height of the cone.',
           ),
           T(
-            "Ikkinchi katet — asos radiusi, gipotenuza — yasovchi.",
+            'Ikkinchi katet — asos radiusi, gipotenuza — yasovchi.',
             'Второй катет — радиус основания, гипотенуза — образующая.',
             'The other leg is the radius; the hypotenuse is the slant height.',
           ),
@@ -1269,7 +1417,8 @@ const solidsRevolution: SkillDef = {
  * ===================================================================== */
 const PYR_V: [number, number, number][] = []; // u (a = 2u), h, l : l^2 = h^2 + 2u^2
 for (let u = 1; u <= 12; u++)
-  for (let h = 1; h <= 30; h++) if (isSq(h * h + 2 * u * u)) PYR_V.push([u, h, Math.sqrt(h * h + 2 * u * u)]);
+  for (let h = 1; h <= 30; h++)
+    if (isSq(h * h + 2 * u * u)) PYR_V.push([u, h, Math.sqrt(h * h + 2 * u * u)]);
 const BALL: [number, number][] = []; // r (ball), R (cylinder) with 4r^3/(3R^2) "nice"
 for (let rb = 1; rb <= 9; rb++)
   for (let R = rb; R <= 12; R++) {
@@ -1281,7 +1430,11 @@ for (let rb = 1; rb <= 9; rb++)
 
 const volumes: SkillDef = {
   id: 'g11-volumes',
-  title: T('Jismlar hajmi va sirti', 'Объёмы и площади поверхностей', 'Volume and surface area of solids'),
+  title: T(
+    'Jismlar hajmi va sirti',
+    'Объёмы и площади поверхностей',
+    'Volume and surface area of solids',
+  ),
   theory: T(
     `Hajm formulalari: prizma va silindr $V=S_{asos}\\cdot h$ (silindr: $V=\\pi r^2h$; to'g'ri burchakli parallelepiped: $V=abc$); piramida va konus $V=\\frac13S_{asos}\\cdot h$ (konus: $V=\\frac13\\pi r^2h$); shar $V=\\frac43\\pi R^3$. Sirtlar: silindr $S=2\\pi r(r+h)$, konus $S=\\pi r(r+l)$, sfera $S=4\\pi R^2$. Muntazam to'rtburchakli piramidada balandlik yon qirra $l$ va asos diagonalining yarmi orqali: $h^2=l^2-\\frac{a^2}{2}$. Agar jism o'xshash ravishda $k$ marta kattalashtirilsa, sirt $k^2$, hajm $k^3$ marta ortadi. Suvga botirilgan jism hajmi ko'tarilgan suv hajmiga teng: $\\pi R^2\\Delta h=V_{jism}$. Misol: asos tomoni $4$, yon qirrasi $6$ bo'lgan muntazam to'rtburchakli piramida: $h=\\sqrt{36-8}=2\\sqrt7$, $V=\\frac13\\cdot16\\cdot2\\sqrt7=\\frac{32\\sqrt7}{3}$. Tipik xato: piramida va konus hajmida $\\frac13$ ko'paytuvchini unutish yoki shar hajmida $R^2$ olish.`,
     `Формулы объёмов: призма и цилиндр $V=S_{осн}\\cdot h$ (цилиндр: $V=\\pi r^2h$; прямоугольный параллелепипед: $V=abc$); пирамида и конус $V=\\frac13S_{осн}\\cdot h$ (конус: $V=\\frac13\\pi r^2h$); шар $V=\\frac43\\pi R^3$. Поверхности: цилиндр $S=2\\pi r(r+h)$, конус $S=\\pi r(r+l)$, сфера $S=4\\pi R^2$. В правильной четырёхугольной пирамиде высота выражается через боковое ребро $l$ и половину диагонали основания: $h^2=l^2-\\frac{a^2}{2}$. При подобном увеличении тела в $k$ раз площадь поверхности растёт в $k^2$ раз, объём — в $k^3$ раз. Объём погружённого тела равен объёму поднявшейся воды: $\\pi R^2\\Delta h=V_{тела}$. Пример: правильная четырёхугольная пирамида со стороной основания $4$ и боковым ребром $6$: $h=\\sqrt{36-8}=2\\sqrt7$, $V=\\frac13\\cdot16\\cdot2\\sqrt7=\\frac{32\\sqrt7}{3}$. Типичная ошибка: забыть множитель $\\frac13$ в объёме пирамиды и конуса или взять $R^2$ в объёме шара.`,
@@ -1305,7 +1458,11 @@ const volumes: SkillDef = {
           ),
           v,
           [
-            T(`$S_{asos}=${a}\\cdot${b}=${a * b}$`, `$S_{осн}=${a}\\cdot${b}=${a * b}$`, `$S_{base}=${a}\\cdot${b}=${a * b}$`),
+            T(
+              `$S_{asos}=${a}\\cdot${b}=${a * b}$`,
+              `$S_{осн}=${a}\\cdot${b}=${a * b}$`,
+              `$S_{base}=${a}\\cdot${b}=${a * b}$`,
+            ),
             T(
               `$V=\\frac13\\cdot${a * b}\\cdot${h}=${v}$`,
               `$V=\\frac13\\cdot${a * b}\\cdot${h}=${v}$`,
@@ -1313,9 +1470,17 @@ const volumes: SkillDef = {
             ),
           ],
           [
-            T('Piramida hajmi formulasini eslang.', 'Вспомните формулу объёма пирамиды.', 'Recall the volume of a pyramid.'),
+            T(
+              'Piramida hajmi formulasini eslang.',
+              'Вспомните формулу объёма пирамиды.',
+              'Recall the volume of a pyramid.',
+            ),
             T('$V=\\frac13S_{asos}h$.', '$V=\\frac13S_{осн}h$.', '$V=\\frac13S_{base}h$.'),
-            T(`Asos yuzi $${a * b}$.`, `Площадь основания $${a * b}$.`, `The base area is $${a * b}$.`),
+            T(
+              `Asos yuzi $${a * b}$.`,
+              `Площадь основания $${a * b}$.`,
+              `The base area is $${a * b}$.`,
+            ),
           ],
           `Rational(1,3)*${a}*${b}*${h}`,
         );
@@ -1341,7 +1506,11 @@ const volumes: SkillDef = {
           T(`$V=S_{asos}\\cdot h=${v}$`, `$V=S_{осн}\\cdot h=${v}$`, `$V=S_{base}\\cdot h=${v}$`),
         ],
         [
-          T('Prizma hajmi: $V=S_{asos}h$.', 'Объём призмы: $V=S_{осн}h$.', 'Prism volume: $V=S_{base}h$.'),
+          T(
+            'Prizma hajmi: $V=S_{asos}h$.',
+            'Объём призмы: $V=S_{осн}h$.',
+            'Prism volume: $V=S_{base}h$.',
+          ),
           T(
             "To'g'ri burchakli uchburchak yuzi — katetlar ko'paytmasining yarmi.",
             'Площадь прямоугольного треугольника — половина произведения катетов.',
@@ -1367,7 +1536,14 @@ const volumes: SkillDef = {
             `A cone has slant height $${l}$ and base radius $${rr}$. Find its volume.`,
           ),
           piT(n, 3),
-          [piT(n), piT(rr * rr * l, 3), piT(rr * h * h, 3), piT(rr * rr * l), piT(2 * n, 3), piT(n, 2)],
+          [
+            piT(n),
+            piT(rr * rr * l, 3),
+            piT(rr * h * h, 3),
+            piT(rr * rr * l),
+            piT(2 * n, 3),
+            piT(n, 2),
+          ],
           [
             T(
               `$h=\\sqrt{l^2-r^2}=\\sqrt{${l * l}-${rr * rr}}=${h}$.`,
@@ -1387,7 +1563,7 @@ const volumes: SkillDef = {
               'Volume needs the height, not the slant height.',
             ),
             T(
-              "$h$ ni Pifagor teoremasidan toping.",
+              '$h$ ni Pifagor teoremasidan toping.',
               'Найдите $h$ по теореме Пифагора.',
               'Find $h$ by Pythagoras.',
             ),
@@ -1406,7 +1582,14 @@ const volumes: SkillDef = {
           `A sphere has area $${4 * R * R}\\pi$. Find the volume of the ball.`,
         ),
         piT(n, 3),
-        [piT(4 * R * R * R), piT(n, 3 * R), piT(4 * R * R, 3), piT(R ** 3, 3), piT(n, 6), piT(2 * n, 3)],
+        [
+          piT(4 * R * R * R),
+          piT(n, 3 * R),
+          piT(4 * R * R, 3),
+          piT(R ** 3, 3),
+          piT(n, 6),
+          piT(2 * n, 3),
+        ],
         [
           T(
             `$4\\pi R^2=${4 * R * R}\\pi\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
@@ -1454,7 +1637,7 @@ const volumes: SkillDef = {
           ],
           [
             T(
-              'Botirilgan jism o\'z hajmicha suvni siqib chiqaradi.',
+              "Botirilgan jism o'z hajmicha suvni siqib chiqaradi.",
               'Погружённое тело вытесняет воду своим объёмом.',
               'A submerged body displaces its own volume.',
             ),
@@ -1497,7 +1680,7 @@ const volumes: SkillDef = {
         ],
         [
           T(
-            "Piramida uchi asos markaziga — diagonallar kesishish nuqtasiga proyeksiyalanadi.",
+            'Piramida uchi asos markaziga — diagonallar kesishish nuqtasiga proyeksiyalanadi.',
             'Вершина проектируется в центр основания — точку пересечения диагоналей.',
             'The apex projects to the centre of the base, where the diagonals meet.',
           ),
@@ -1520,7 +1703,11 @@ const volumes: SkillDef = {
  * ===================================================================== */
 const probability: SkillDef = {
   id: 'g11-probability-theory',
-  title: T('Ehtimollar nazariyasi elementlari', 'Элементы теории вероятностей', 'Elements of probability theory'),
+  title: T(
+    'Ehtimollar nazariyasi elementlari',
+    'Элементы теории вероятностей',
+    'Elements of probability theory',
+  ),
   theory: T(
     `Klassik ta'rif: teng imkoniyatli $n$ ta natijadan $m$ tasi $A$ hodisaga qulay bo'lsa, $P(A)=\\frac mn$, $0\\le P(A)\\le1$. Qarama-qarshi hodisa: $P(\\bar A)=1-P(A)$. Birgalikda bo'lmagan hodisalar: $P(A+B)=P(A)+P(B)$; erkli hodisalar: $P(AB)=P(A)P(B)$. Kombinatorika: $C_n^k=\\frac{n!}{k!(n-k)!}$ — $n$ tadan $k$ tani tanlash usullari soni. Qaytarmasdan ikki shar olish: $P(\\text{ikkalasi qizil})=\\frac{r}{n}\\cdot\\frac{r-1}{n-1}$. Bernulli formulasi: $n$ ta erkli sinovda muvaffaqiyat ehtimoli $p$ bo'lsa, roppa-rosa $k$ marta muvaffaqiyat ehtimoli $P_n(k)=C_n^kp^kq^{n-k}$, $q=1-p$. «Kamida bitta» hodisa uchun qarama-qarshisidan foydalanamiz: $P=1-q_1q_2\\cdots q_n$. To'la ehtimol formulasi: $P(A)=\\sum P(H_i)P(A|H_i)$. Misol: ikki o'yin soqqasi tashlanganda yig'indi $7$ bo'lish ehtimoli $\\frac{6}{36}=\\frac16$. Tipik xato: «kamida bitta» ehtimolini ehtimollarni qo'shib topish yoki qaytarmasdan olishda ikkinchi kasr maxrajini kamaytirmaslik.`,
     `Классическое определение: если из $n$ равновозможных исходов $m$ благоприятствуют событию $A$, то $P(A)=\\frac mn$, $0\\le P(A)\\le1$. Противоположное событие: $P(\\bar A)=1-P(A)$. Для несовместных событий $P(A+B)=P(A)+P(B)$; для независимых $P(AB)=P(A)P(B)$. Комбинаторика: $C_n^k=\\frac{n!}{k!(n-k)!}$ — число способов выбрать $k$ из $n$. Два шара без возвращения: $P(\\text{оба красные})=\\frac{r}{n}\\cdot\\frac{r-1}{n-1}$. Формула Бернулли: в $n$ независимых испытаниях с вероятностью успеха $p$ вероятность ровно $k$ успехов $P_n(k)=C_n^kp^kq^{n-k}$, $q=1-p$. Для события «хотя бы один» удобно перейти к противоположному: $P=1-q_1q_2\\cdots q_n$. Формула полной вероятности: $P(A)=\\sum P(H_i)P(A|H_i)$. Пример: при броске двух кубиков вероятность суммы $7$ равна $\\frac{6}{36}=\\frac16$. Типичная ошибка: складывать вероятности для события «хотя бы один» или не уменьшать знаменатель второй дроби при выборе без возвращения.`,
@@ -1545,11 +1732,15 @@ const probability: SkillDef = {
               `Всего исходов: $6\\cdot6=36$. Пар с суммой $${s}$: $${m}$.`,
               `Total outcomes: $6\\cdot6=36$. Pairs with sum $${s}$: $${m}$.`,
             ),
-            T(`$P=\\frac{${m}}{36}=${frac(m, 36)}$`, `$P=\\frac{${m}}{36}=${frac(m, 36)}$`, `$P=\\frac{${m}}{36}=${frac(m, 36)}$`),
+            T(
+              `$P=\\frac{${m}}{36}=${frac(m, 36)}$`,
+              `$P=\\frac{${m}}{36}=${frac(m, 36)}$`,
+              `$P=\\frac{${m}}{36}=${frac(m, 36)}$`,
+            ),
           ],
           [
             T(
-              "Har bir soqqa $6$ xil natija beradi; juftlar tartiblangan.",
+              'Har bir soqqa $6$ xil natija beradi; juftlar tartiblangan.',
               'Каждый кубик даёт $6$ исходов; пары упорядочены.',
               'Each die has $6$ outcomes; pairs are ordered.',
             ),
@@ -1587,10 +1778,18 @@ const probability: SkillDef = {
               `Всего: $${red}+${blue}+${green}=${n}$; благоприятных: $${m}$.`,
               `Total: $${red}+${blue}+${green}=${n}$; favourable: $${m}$.`,
             ),
-            T(`$P=\\frac{${m}}{${n}}=${frac(m, n)}$`, `$P=\\frac{${m}}{${n}}=${frac(m, n)}$`, `$P=\\frac{${m}}{${n}}=${frac(m, n)}$`),
+            T(
+              `$P=\\frac{${m}}{${n}}=${frac(m, n)}$`,
+              `$P=\\frac{${m}}{${n}}=${frac(m, n)}$`,
+              `$P=\\frac{${m}}{${n}}=${frac(m, n)}$`,
+            ),
           ],
           [
-            T('Barcha sharlar sonini toping.', 'Найдите общее число шаров.', 'Find the total number of balls.'),
+            T(
+              'Barcha sharlar sonini toping.',
+              'Найдите общее число шаров.',
+              'Find the total number of balls.',
+            ),
             T(
               which ? 'Qulay natijalar — qizil sharlar.' : "Ko'k bo'lmagan = qizil + yashil.",
               which ? 'Благоприятные исходы — красные шары.' : 'Не синие = красные + зелёные.',
@@ -1618,7 +1817,11 @@ const probability: SkillDef = {
             `Кратные $${k}$: $${k},${2 * k},\\dots,${m * k}$ — всего $${m}$.`,
             `Multiples of $${k}$: $${k},${2 * k},\\dots,${m * k}$ — $${m}$ of them.`,
           ),
-          T(`$P=\\frac{${m}}{${N}}=${frac(m, N)}$`, `$P=\\frac{${m}}{${N}}=${frac(m, N)}$`, `$P=\\frac{${m}}{${N}}=${frac(m, N)}$`),
+          T(
+            `$P=\\frac{${m}}{${N}}=${frac(m, N)}$`,
+            `$P=\\frac{${m}}{${N}}=${frac(m, N)}$`,
+            `$P=\\frac{${m}}{${N}}=${frac(m, N)}$`,
+          ),
         ],
         [
           T(`Jami natijalar: $${N}$.`, `Всего исходов: $${N}$.`, `There are $${N}$ outcomes.`),
@@ -1672,9 +1875,15 @@ const probability: SkillDef = {
             'For the second draw there is one ball fewer.',
           ),
           T(
-            both ? 'Ikkala qadamda ham qizil olinishi kerak — ehtimollar ko\'paytiriladi.' : "Ikki tartib bor: qizil-ko'k va ko'k-qizil.",
-            both ? 'Оба раза должен выпасть красный — вероятности перемножаются.' : 'Есть два порядка: красный-синий и синий-красный.',
-            both ? 'Both draws must be red — multiply the probabilities.' : 'There are two orders: red-blue and blue-red.',
+            both
+              ? "Ikkala qadamda ham qizil olinishi kerak — ehtimollar ko'paytiriladi."
+              : "Ikki tartib bor: qizil-ko'k va ko'k-qizil.",
+            both
+              ? 'Оба раза должен выпасть красный — вероятности перемножаются.'
+              : 'Есть два порядка: красный-синий и синий-красный.',
+            both
+              ? 'Both draws must be red — multiply the probabilities.'
+              : 'There are two orders: red-blue and blue-red.',
           ),
           T(
             `Yoki kombinatorika: $\\frac{C_{${red}}^{${both ? 2 : 1}}${both ? '' : `\\cdot C_{${blue}}^1`}}{C_{${n}}^2}$.`,
@@ -1682,7 +1891,9 @@ const probability: SkillDef = {
             `Or with combinations: $\\frac{C_{${red}}^{${both ? 2 : 1}}${both ? '' : `\\cdot C_{${blue}}^1`}}{C_{${n}}^2}$.`,
           ),
         ],
-        both ? `Rational(${red},${n})*Rational(${red - 1},${n - 1})` : `2*Rational(${red},${n})*Rational(${blue},${n - 1})`,
+        both
+          ? `Rational(${red},${n})*Rational(${red - 1},${n - 1})`
+          : `2*Rational(${red},${n})*Rational(${blue},${n - 1})`,
         fracPlain(num1, den),
       );
     },
@@ -1755,7 +1966,11 @@ const probability: SkillDef = {
               `Противоположное событие — не сработает ни один: $${qd[0]}\\cdot${qd[1]}\\cdot${qd[2]}=${prodQ / 1000}$.`,
               `The complement — none works: $${qd[0]}\\cdot${qd[1]}\\cdot${qd[2]}=${prodQ / 1000}$.`,
             ),
-            T(`$P=1-${prodQ / 1000}=${v}$`, `$P=1-${prodQ / 1000}=${v}$`, `$P=1-${prodQ / 1000}=${v}$`),
+            T(
+              `$P=1-${prodQ / 1000}=${v}$`,
+              `$P=1-${prodQ / 1000}=${v}$`,
+              `$P=1-${prodQ / 1000}=${v}$`,
+            ),
           ],
           [
             T(
@@ -1764,7 +1979,7 @@ const probability: SkillDef = {
               'For "at least one", consider the complementary event.',
             ),
             T(
-              'Hech biri ishlamasligi ehtimoli — $(1-p_i)$ larning ko\'paytmasi.',
+              "Hech biri ishlamasligi ehtimoli — $(1-p_i)$ larning ko'paytmasi.",
               'Вероятность, что ни один не сработает, — произведение $(1-p_i)$.',
               'The probability that none works is the product of the $(1-p_i)$.',
             ),
