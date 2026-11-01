@@ -55,6 +55,10 @@ describe('formula reading', () => {
     expect(toSpeech('25% va 30°', 'uz')).toBe("yigirma besh foiz va o'ttiz gradus");
     expect(toSpeech('a = −3', 'uz')).toBe('a teng minus uch');
     expect(toSpeech('3–6-betlar', 'uz')).toBe('uchinchidan oltinchi betlar');
+    expect(toSpeech('$\\frac{25}{100} = 0.25$', 'uz')).toBe(
+      'yuzdan yigirma besh teng nol butun yuzdan yigirma besh',
+    );
+    expect(toSpeech('100 ni 1000 ga', 'uz')).toBe('yuzni mingga');
   });
   it('reads powers, roots, moduli and compound fractions idiomatically in Uzbek', () => {
     expect(latexToSpeech('x^5', 'uz')).toBe('iksning beshinchi darajasi');

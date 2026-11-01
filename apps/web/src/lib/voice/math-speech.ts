@@ -312,7 +312,10 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
           const [n, i1] = readGroup(s, i);
           const [d, i2] = readGroup(s, i1);
           i = i2;
-          pushWord(L.frac(latexToSpeech(n, locale), latexToSpeech(d, locale)));
+          // numeric fractions are read the short way even when the numbers are long: "yuzdan yigirma besh"
+          if (locale === 'uz' && /^\d+$/.test(n.trim()) && /^\d+$/.test(d.trim()))
+            pushWord(`${uzInteger(d.trim())}dan ${uzInteger(n.trim())}`);
+          else pushWord(L.frac(latexToSpeech(n, locale), latexToSpeech(d, locale)));
           break;
         }
         case 'sqrt': {
@@ -528,6 +531,11 @@ export function proseToSpeech(text: string, locale: SpeechLocale): string {
     .replace(new RegExp(`(${num})\\s*°`, 'g'), (_, n: string) => `${uzNumber(n)} gradus`)
     // −3 → "minus uch" (only a sign, not a dash between words)
     .replace(new RegExp(`(^|[\\s(=])[-−](?=\\d)`, 'g'), '$1minus ')
+    // "100 ni" → "yuzni": case suffixes written apart from a number are spoken as one word
+    .replace(
+      new RegExp(`(${num})\\s+(ni|ga|ka|da|dan|ning|gacha|ta)(?=[\\s.,;:!?)]|$)`, 'g'),
+      '$1$2',
+    )
     .replace(new RegExp(num, 'g'), (n) => uzNumber(n));
   return t.replace(/\s{2,}/g, ' ');
 }
