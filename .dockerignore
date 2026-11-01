@@ -12,3 +12,4 @@
 **/.env.local
 apps/web/public/audio-cache
 apps/web/public/mathlive
+apps/web/public/excalidraw-assets

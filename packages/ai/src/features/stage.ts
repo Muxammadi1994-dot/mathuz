@@ -31,6 +31,12 @@ export const boardActionSchema = z.discriminatedUnion('type', [
     color: z.string().optional(),
   }),
   z.object({ type: z.literal('newPage') }),
+  z
+    .object({ type: z.literal('underline'), color: z.string().optional() })
+    .describe('Underline the last written line (emphasis, like a teacher with chalk)'),
+  z
+    .object({ type: z.literal('box'), color: z.string().optional() })
+    .describe('Draw a frame around the last written line (the key result / rule)'),
 ]);
 export type BoardAction = z.infer<typeof boardActionSchema>;
 

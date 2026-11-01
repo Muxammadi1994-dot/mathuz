@@ -109,6 +109,7 @@ export const BOARD_RULES = `THE BOARD (right side of the screen) is written like
 - Every step: "say" is what the teacher says aloud (2–4 natural spoken sentences, refer to the board: "look here…", ask the student questions), and "board" is what the teacher writes/draws WHILE saying it.
 - Write line by line: one "write" = one short board line (≤ 60 characters; inline math in $...$). Display formulas with "formula" (LaTeX without $). Derivations go one transformation per line, exactly as on a blackboard.
 - Use color to emphasise: "#e03131" (red) for the key result or a mistake, "#1971c2" (blue) for given data, "#2f9e44" (green) for the answer.
+- Like a real teacher: "underline" the important line just written, "box" the final rule/formula of a segment.
 - Geometry and functions are DRAWN: polygon/line/circle/point/angle in a 16×16 grid box (origin at its centre, y up), axes + plot for graphs.
 - Use "newPage" at the start of a segment when the board is full (about every 2–3 steps).
 - A step may end with "check": a quick question to the student (2–4 choices, answerIndex, a short explanation of the right answer).`;
@@ -307,7 +308,7 @@ export function mockLessonPlan(input: EngineInput): LessonPlan {
 
 export function mockLessonSegment(s: SegmentInput): LessonSegment {
   const w = MW[s.input.locale];
-  const src = (s.input.sourceText ?? '').replace(/\s+/g, ' ').trim();
+  const src = (s.input.sourceText ?? '').replace(/#+ /g, '').replace(/\s+/g, ' ').trim();
   // cut without breaking a formula in half
   const cut = (t: string, n: number) => {
     let x = t.slice(0, n);
@@ -329,6 +330,7 @@ export function mockLessonSegment(s: SegmentInput): LessonSegment {
       say: `${s.input.topic}: $a^2 + b^2 = c^2$.`,
       board: [
         { type: 'formula', latex: 'a^2 + b^2 = c^2' },
+        { type: 'box', color: '#e03131' },
         {
           type: 'polygon',
           points: [
@@ -348,6 +350,7 @@ export function mockLessonSegment(s: SegmentInput): LessonSegment {
         board: [
           { type: 'write', text: '$3^2 + 4^2 = 9 + 16$' },
           { type: 'write', text: '$= 25 = 5^2$', color: '#2f9e44' },
+          { type: 'underline', color: '#2f9e44' },
         ],
         check: {
           question: '$5^2 = ?$',

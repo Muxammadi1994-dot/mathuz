@@ -2,6 +2,7 @@
 
 import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
 
+import '@/components/board/excalidraw-assets';
 import '@excalidraw/excalidraw/index.css';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';

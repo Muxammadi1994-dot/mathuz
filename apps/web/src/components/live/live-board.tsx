@@ -1,5 +1,6 @@
 'use client';
 
+import '@/components/board/excalidraw-assets';
 import '@excalidraw/excalidraw/index.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';

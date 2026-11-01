@@ -40,6 +40,8 @@ export class BoardRunner {
   private figTop = 0;
   private figUsed = false;
   private gate: Promise<void> | null = null;
+  /** bounds of the last written notes line (for underline / box) */
+  private lastLine: { x: number; y: number; w: number; h: number } | null = null;
   private release: (() => void) | null = null;
   private cancelled = false;
 
@@ -63,6 +65,7 @@ export class BoardRunner {
 
   /** Clears the board and resets the layout (start of lesson / "newPage"). */
   reset() {
+    this.lastLine = null;
     this.api.updateScene({ elements: [] });
     this.cursorY = 0;
     this.figTop = 0;
@@ -117,16 +120,70 @@ export class BoardRunner {
     this.replace({ ...el, version: el.version + frames + 1 } as Element);
   }
 
-  private async fadeIn(els: Element[], instant: boolean) {
-    if (instant) return;
-    for (const o of [15, 40, 70, 100]) {
-      await this.checkpoint();
-      for (const el of els) this.replace({ ...el, opacity: o, version: el.version + o } as Element);
-      await sleep(60);
-    }
+  private remove(ids: string[]) {
+    this.api.updateScene({
+      elements: this.api.getSceneElements().filter((e) => !ids.includes(e.id)),
+    });
   }
 
-  private async formulaImage(latex: string, color: string, instant: boolean) {
+  /**
+   * Pen-style writing: the line is revealed from left to right behind a moving pen, at a pace that matches the
+   * length of what is written (a mask in the board's background colour slides away).
+   */
+  private async penWrite(els: Element[], instant: boolean, ms: number) {
+    const box = bounds(els);
+    if (box) this.lastLine = box;
+    if (instant || !box) return;
+    const bg = this.api.getAppState().viewBackgroundColor || '#ffffff';
+    const pad = 3;
+    const [mask, pen] = this.add([
+      {
+        type: 'rectangle',
+        x: box.x - pad,
+        y: box.y - pad,
+        width: box.w + 2 * pad,
+        height: box.h + 2 * pad,
+        backgroundColor: bg,
+        fillStyle: 'solid',
+        strokeColor: 'transparent',
+        strokeWidth: 1,
+        roughness: 0,
+      } as Skel,
+      { type: 'text', x: box.x - 8, y: box.y + box.h - 26, text: '✏️', fontSize: 26 } as Skel,
+    ]);
+    if (!mask || !pen) return;
+    const frames = Math.max(6, Math.min(80, Math.round(ms / 35)));
+    for (let k = 1; k <= frames; k++) {
+      await this.checkpoint();
+      const p = k / frames;
+      const left = box.x - pad + p * (box.w + 2 * pad);
+      this.replace({
+        ...mask,
+        x: left,
+        width: Math.max(1, (1 - p) * (box.w + 2 * pad)),
+        version: mask.version + k,
+      } as Element);
+      this.replace({
+        ...pen,
+        x: left - 6,
+        y: box.y + box.h - 26 + Math.sin(k * 1.7) * 3,
+        version: pen.version + k,
+      } as Element);
+      await sleep(ms / frames);
+    }
+    this.remove([mask.id, pen.id]);
+  }
+
+  /** Writing time of a board line, ~ like a teacher's hand (clamped). */
+  static writeMs(a: BoardAction): number {
+    if (a.type === 'write') return Math.max(500, Math.min(3500, a.text.length * 55));
+    if (a.type === 'formula') return Math.max(700, Math.min(4000, a.latex.length * 70));
+    if (a.type === 'underline' || a.type === 'box') return 400;
+    if (a.type === 'newPage' || a.type === 'point' || a.type === 'axes') return 150;
+    return 700;
+  }
+
+  private async formulaImage(latex: string, color: string, instant: boolean, ms = 1500) {
     const res = await fetch(
       `/api/formula?tex=${encodeURIComponent(latex)}&color=${encodeURIComponent(color)}`,
     );
@@ -135,7 +192,7 @@ export class BoardRunner {
         label({ x: NOTES_X, y: this.cursorY }, latex, { ...DEFAULT_STYLE, strokeColor: color }, 22),
       ]);
       this.cursorY += 34;
-      return this.fadeIn(els, instant);
+      return this.penWrite(els, instant, ms);
     }
     const svg = await res.text();
     const dataURL =
@@ -143,7 +200,7 @@ export class BoardRunner {
     const fileId =
       `f${Date.now()}${Math.random().toString(36).slice(2, 6)}` as BinaryFileData['id'];
     this.api.addFiles([{ id: fileId, dataURL, mimeType: 'image/svg+xml', created: Date.now() }]);
-    const scale = 1.25;
+    const scale = 1.6;
     const w = Number(/width="([\d.]+)"/.exec(svg)?.[1] ?? 100) * scale;
     const h = Number(/height="([\d.]+)"/.exec(svg)?.[1] ?? 30) * scale;
     const els = this.add([
@@ -154,11 +211,10 @@ export class BoardRunner {
         y: this.cursorY,
         width: w,
         height: h,
-        opacity: instant ? 100 : 0,
       } as Skel,
     ]);
     this.cursorY += h + LINE_GAP;
-    await this.fadeIn(els, instant);
+    await this.penWrite(els, instant, ms);
   }
 
   /** Runs one action. */
@@ -168,19 +224,52 @@ export class BoardRunner {
     const s = { ...DEFAULT_STYLE, strokeColor: color };
     switch (a.type) {
       case 'write':
-        if (a.text.includes('$')) return this.formulaImage(lineToLatex(a.text), color, instant);
+        if (a.text.includes('$'))
+          return this.formulaImage(lineToLatex(a.text), color, instant, BoardRunner.writeMs(a));
         {
-          const els = this.add([
-            {
-              ...label({ x: NOTES_X, y: this.cursorY }, a.text, s, 24),
-              opacity: instant ? 100 : 0,
-            },
-          ]);
-          this.cursorY += 36;
-          return this.fadeIn(els, instant);
+          const els = this.add([label({ x: NOTES_X, y: this.cursorY }, a.text, s, 30)]);
+          this.cursorY += 46;
+          return this.penWrite(els, instant, BoardRunner.writeMs(a));
         }
       case 'formula':
-        return this.formulaImage(a.latex, this.opts.formulaColor ?? color, instant);
+        return this.formulaImage(
+          a.latex,
+          this.opts.formulaColor ?? color,
+          instant,
+          BoardRunner.writeMs(a),
+        );
+      case 'underline': {
+        const b = this.lastLine;
+        if (!b) return;
+        const y = b.y + b.h + 3;
+        return this.strokes(
+          [
+            { x: b.x - 2, y },
+            { x: b.x + b.w * 0.5, y: y + 1.5 },
+            { x: b.x + b.w + 4, y },
+          ],
+          a.color ?? '#e03131',
+          instant,
+          400,
+        );
+      }
+      case 'box': {
+        const b = this.lastLine;
+        if (!b) return;
+        const p = 6;
+        return this.strokes(
+          [
+            { x: b.x - p, y: b.y - p },
+            { x: b.x + b.w + p, y: b.y - p },
+            { x: b.x + b.w + p, y: b.y + b.h + p },
+            { x: b.x - p, y: b.y + b.h + p },
+          ],
+          a.color ?? '#e03131',
+          instant,
+          600,
+          true,
+        );
+      }
       case 'line':
         this.figUsed = true;
         return this.strokes([this.fig(a.from), this.fig(a.to)], color, instant, 400);
@@ -262,8 +351,9 @@ export class BoardRunner {
   /** Runs a step's actions spread over roughly `targetMs` (to keep pace with the voice). */
   async runStep(actions: BoardAction[], targetMs: number) {
     this.beginStep();
+    const writing = actions.reduce((t, a) => t + BoardRunner.writeMs(a), 0);
     const gap = actions.length
-      ? Math.max(120, Math.min(1500, targetMs / (actions.length + 1) - 500))
+      ? Math.max(120, Math.min(1500, (targetMs - writing) / (actions.length + 1)))
       : 0;
     for (const a of actions) {
       await this.run(a);
@@ -272,17 +362,23 @@ export class BoardRunner {
     }
   }
 
-  /** Keeps the whole current page in view (like a camera following the teacher). */
-  follow(animate = true) {
-    const els = this.api.getSceneElements();
-    if (els.length)
-      this.api.scrollToContent(els, {
-        fitToViewport: true,
-        viewportZoomFactor: 0.85,
-        animate,
-        duration: 400,
-        maxZoom: 1.4,
-      });
+  /**
+   * Shows the board like a page of a notebook: a fixed zoom that fits the page width (notes column + figure box),
+   * scrolled so the line being written stays in view (instead of zooming into a single line).
+   */
+  follow(_animate = true) {
+    const st = this.api.getAppState();
+    const width = st.width || 800;
+    const height = st.height || 600;
+    const left = NOTES_X - G;
+    const right = FIG_CX + FIG_HALF + G;
+    const zoom = Math.max(0.35, Math.min(1.25, width / (right - left)));
+    const bottom = Math.max(this.cursorY, this.figUsed ? this.figTop + 2 * FIG_HALF : 0) + 2 * G;
+    const visible = height / zoom;
+    const scrollY = bottom > visible - G ? -(bottom - visible + G) : G;
+    this.api.updateScene({
+      appState: { zoom: { value: zoom as never }, scrollX: -left + G / 2, scrollY },
+    });
   }
 
   /** Re-draws earlier steps instantly (from the last newPage) when a lesson is resumed. */
@@ -299,4 +395,15 @@ export class BoardRunner {
     }
     this.follow(false);
   }
+}
+
+function bounds(els: Element[]): { x: number; y: number; w: number; h: number } | null {
+  if (!els.length) return null;
+  const xs = els.map((e) => e.x);
+  const ys = els.map((e) => e.y);
+  const x2 = els.map((e) => e.x + (e.width ?? 0));
+  const y2 = els.map((e) => e.y + (e.height ?? 0));
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  return { x, y, w: Math.max(...x2) - x, h: Math.max(...y2) - y };
 }

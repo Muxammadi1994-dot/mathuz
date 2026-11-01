@@ -480,3 +480,14 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   qayta yozadi, o'chiradi.
 - API sxemalari: Claude API tuple (`items` massiv) qabul qilmaydi — `sanitizeSchema` umumiy elementga aylantiradi; barcha
   sxemalar test bilan tekshiriladi.
+
+## 23-bosqich — Doskada qo'lda yozish
+
+- Matn va formulalar chapdan o'ngga, qalam (✏️) bilan "yoziladi": qator fon rangidagi niqob ostidan ochiladi, yozish
+  vaqti uzunlikka mos (~55 ms/belgi, 0,5–4 s), qadam tezligi ovoz davomiyligiga moslanadi.
+- Excalidraw qo'lyozma shriftlari (Excalifont/Virgil va b.) o'z serverimizda (`public/excalidraw-assets`,
+  `EXCALIDRAW_ASSET_PATH`) — CDN'siz ham qo'lyozma ko'rinadi (13 MB'lik CJK shrift olinmagan).
+- Yangi doska amallari: `underline` (oxirgi qator tagiga chizish), `box` (natijani ramkaga olish).
+- Kamera: doska daftar sahifasi kabi — sahifa kengligiga mos o'zgarmas masshtab, yozilayotgan qator ko'rinib turadi
+  (avval bitta qatorga kattalashib ketardi). Darsda asboblar paneli yashiringan; "Doskada yozish" tugmasi o'quvchiga
+  asboblarni yoqadi.

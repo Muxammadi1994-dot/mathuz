@@ -483,7 +483,9 @@
     "preparing": "The AI is preparing the lesson…",
     "restart": "Restart",
     "open": "Board lesson (AI teacher)",
-    "resumeAt": "Resuming from step {n}"
+    "resumeAt": "Resuming from step {n}",
+    "draw": "Draw on the board",
+    "watch": "Watch"
   },
   "courses": {
     "title": "Courses",

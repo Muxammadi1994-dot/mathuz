@@ -483,7 +483,9 @@
     "preparing": "AI darsni tayyorlamoqda…",
     "restart": "Boshidan",
     "open": "Doska darsi (AI ustoz)",
-    "resumeAt": "{n}-qadamdan davom etiladi"
+    "resumeAt": "{n}-qadamdan davom etiladi",
+    "draw": "Doskada yozish",
+    "watch": "Kuzatish"
   },
   "courses": {
     "title": "Kurslar",
