@@ -125,3 +125,56 @@ Your task now: list the concepts/skills that are NECESSARY for the given context
     mock,
   });
 }
+
+export const methodNotesSchema = z.object({
+  notes: z.array(
+    z.object({
+      conceptId: z.string().describe('id of one of the provided concepts'),
+      introduction: z
+        .string()
+        .describe('How the textbook introduces the concept (motivating problem, first example)'),
+      sequence: z.string().describe('Order of explanation: definition, properties, proof, method…'),
+      examples: z.string().describe('Kinds of worked examples and exercises, from easy to hard'),
+      pitfalls: z.string().describe('Warnings, typical mistakes or remarks the book stresses'),
+    }),
+  ),
+});
+export type MethodNotes = z.infer<typeof methodNotesSchema>;
+
+/**
+ * SPEC-4 §22: learn HOW a textbook teaches each concept (not its text) so generated lessons follow good classroom
+ * methodology. Notes are internal guidance for the lesson writer, in English.
+ */
+export function extractMethodNotes(
+  ai: AiProvider,
+  input: {
+    bookTitle: string;
+    grade?: number | null;
+    lessonTitle: string;
+    pages: string;
+    concepts: { id: string; title: string }[];
+  },
+  mock: () => MethodNotes,
+): Promise<AiResult<MethodNotes>> {
+  return ai.structured({
+    feature: 'kb.method',
+    tier: 'fast',
+    system: `You are a mathematics methodologist analysing a school textbook. For each listed concept that the pages teach, describe HOW the book teaches it (not what it says): how it is introduced, the order of explanation, the kinds and progression of examples and exercises, and the pitfalls it stresses. Be concise (1–3 sentences per field), in English. Skip concepts the pages do not teach.`,
+    messages: [
+      {
+        role: 'user',
+        content: JSON.stringify({
+          book: input.bookTitle,
+          grade: input.grade,
+          lesson: input.lessonTitle,
+          concepts: input.concepts,
+          pages: input.pages.slice(0, 30_000),
+        }),
+      },
+    ],
+    schema: methodNotesSchema,
+    schemaName: 'method_notes',
+    maxTokens: 4000,
+    mock,
+  });
+}

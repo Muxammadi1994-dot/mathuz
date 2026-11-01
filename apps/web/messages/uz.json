@@ -563,7 +563,8 @@
     "noConcepts": "Hali tushunchalar bog'lanmagan.",
     "newInBase": "yangi (kitobdan)",
     "inBooks": "Kitobda",
-    "inBook": "«{book}», {from}–{to}-betlar"
+    "inBook": "«{book}», {from}–{to}-betlar",
+    "methods": "Metodika: kitob {n} ta tushunchani qanday tushuntirishi o'rganildi (AI ustoz darslarni shunga tayanib yozadi)."
   },
   "kb": {
     "title": "Bilim bazasi",

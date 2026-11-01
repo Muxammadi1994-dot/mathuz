@@ -563,7 +563,8 @@
     "noConcepts": "No concepts linked yet.",
     "newInBase": "new (from book)",
     "inBooks": "In the book",
-    "inBook": "“{book}”, pp. {from}–{to}"
+    "inBook": "“{book}”, pp. {from}–{to}",
+    "methods": "Methodology: learned how the book teaches {n} concepts (the AI teacher writes lessons following it)."
   },
   "kb": {
     "title": "Knowledge base",

@@ -16,7 +16,7 @@ import { acceptGenerated, insertQuestions } from '../services/ai-questions';
 import { linkToTopic } from '../services/kb';
 import { trackSkillsOrdered } from '../services/curriculum';
 import { processBook } from '../services/books';
-import { mapBookConcepts } from '../services/book-kb';
+import { extractBookMethods, mapBookConcepts } from '../services/book-kb';
 import {
   LESSON_JOB,
   pregenerateCourse,
@@ -245,7 +245,19 @@ registerHandler('book.ingest', async (p) => {
 
 registerHandler('book.map_concepts', async (p, job) => {
   await assertBudget();
-  return mapBookConcepts(String(p.bookId), job.createdBy);
+  const r = await mapBookConcepts(String(p.bookId), job.createdBy);
+  // then learn how the book teaches those concepts (methodology for the lesson writer)
+  await enqueueAndStart(
+    'book.methods',
+    { bookId: p.bookId },
+    { createdBy: job.createdBy ?? undefined },
+  );
+  return r;
+});
+
+registerHandler('book.methods', async (p, job) => {
+  await assertBudget();
+  return extractBookMethods(String(p.bookId), job.createdBy);
 });
 
 /** Writes a board lesson (plan → segments → check) and stores it for every student. */

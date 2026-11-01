@@ -331,9 +331,19 @@ export async function courseEngineInput(lessonId: string, locale: Locale): Promi
     sourceText: lesson.course.bookId
       ? await bookSource(lesson.course.bookId, lesson.pageFrom, lesson.pageTo)
       : undefined,
-    methodNotes: lesson.course.bookId
-      ? 'This lesson follows the textbook: keep its definitions, notation, order and exercise numbering; refer to the pages ("in the textbook, page …").'
-      : undefined,
+    methodNotes:
+      [
+        lesson.course.bookId &&
+          'This lesson follows the textbook: keep its definitions, notation, order and exercise numbering; refer to the pages ("in the textbook, page …").',
+        ...(
+          await db.kbItem.findMany({
+            where: { skillId: { in: lesson.skillIds }, type: 'method', status: 'published' },
+            take: 10,
+          })
+        ).map((i) => loc(i.content, locale)),
+      ]
+        .filter(Boolean)
+        .join('\n') || undefined,
   };
 }
 

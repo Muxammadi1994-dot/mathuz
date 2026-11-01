@@ -28,15 +28,16 @@ export default async function BookPage({
   if (!book) notFound();
   const t = await getTranslations('books');
   const plan = book.plan as StoredPlan | null;
-  const [concepts, running] = await Promise.all([
+  const [concepts, running, methods] = await Promise.all([
     bookConcepts(id),
     db.job.count({
       where: {
-        type: { in: ['book.ingest', 'book.map_concepts'] },
+        type: { in: ['book.ingest', 'book.map_concepts', 'book.methods'] },
         status: { in: ['queued', 'running'] },
         payload: { path: ['bookId'], equals: id },
       },
     }),
+    db.kbItem.count({ where: { type: 'method', sourceRef: { startsWith: `book:${id}:` } } }),
   ]);
   return (
     <div className="space-y-4">
@@ -115,6 +116,9 @@ export default async function BookPage({
             </form>
           </div>
           <p className="text-sm text-muted-foreground">{t('conceptsHint')}</p>
+          <p className="text-sm" data-testid="book-methods">
+            {t('methods', { n: methods })}
+          </p>
           {concepts.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t('noConcepts')}</p>
           ) : (

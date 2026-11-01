@@ -510,3 +510,12 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   avtomatik yuboriladi (jonli AI — tarif limitlari bilan).
 - Mavzu darsida ham "to'xtagan joydan davom etish" (`stage_progress`): har qadam boshlanishida saqlanadi, chunki
   o'quvchi qadam o'rtasida chiqib ketishi mumkin.
+
+## 22-bosqich — Darsliklardan metodika
+
+- Kitob tushunchalarga bog'langach (`book.map_concepts`), `book.methods` vazifasi har reja darsi sahifalarida bog'langan
+  tushunchalarni kitob **qanday o'qitishini** tahlil qiladi (kirish/motivatsiya, tushuntirish tartibi, misol va
+  mashqlar zinapoyasi, tipik xatolar) — matn emas, uslub. Arzon `fast` modeli.
+- Natija bazada `kb_items.type = method`, `source = book`, `sourceRef = book:<id>:p<a>-<b>` (ichki ko'rsatma, o'quvchiga
+  ko'rinmaydi). Dars yozuvchisi mavzu va kurs darslarida shu izohlarni `methodNotes` sifatida oladi.
+- Kitobsiz mavzular uchun umumiy metodika va sinf uslubi promptning o'zida (21-bosqich).

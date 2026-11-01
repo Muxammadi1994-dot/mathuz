@@ -49,6 +49,9 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
     page.getByTestId('book-concepts').locator('a[href$="/admin/kb/g9-vectors"]'),
   ).toHaveCount(1);
 
+  // …and it learns how the book teaches them (methodology for the AI teacher)
+  await expect(page.getByTestId('book-methods')).not.toContainText(' 0 ', { timeout: 30_000 });
+
   await page.getByTestId('book-create-course').click();
   await expect(page.getByTestId('plan-list').locator('li')).toHaveCount(3);
   await page.getByTestId('plan-list').locator('li').first().getByRole('link').click();
