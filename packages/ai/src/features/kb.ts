@@ -121,7 +121,7 @@ Your task now: list the concepts/skills that are NECESSARY for the given context
     ],
     schema: proposalSchema,
     schemaName: 'concept_proposals',
-    maxTokens: 8000,
+    maxTokens: 24000,
     mock,
   });
 }

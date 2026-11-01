@@ -135,13 +135,16 @@ export class ClaudeProvider implements AiProvider {
     const schema = sanitizeSchema(
       zodToJsonSchema(req.schema, { target: 'jsonSchema7', $refStrategy: 'none' }),
     ) as Record<string, unknown>;
-    const res = await this.client.beta.messages.create({
-      ...params,
-      output_config: {
-        effort: req.effort ?? EFFORT[req.tier],
-        format: { type: 'json_schema', schema },
-      },
-    } as BetaParams);
+    // streamed: long, high-effort answers (lesson plans) must not hit the non-streaming request time limit
+    const res = await this.client.beta.messages
+      .stream({
+        ...params,
+        output_config: {
+          effort: req.effort ?? EFFORT[req.tier],
+          format: { type: 'json_schema', schema },
+        },
+      } as BetaParams)
+      .finalMessage();
     if (res.stop_reason === 'refusal') throw new AiRefusalError(res.stop_details?.category);
     if (res.stop_reason === 'max_tokens')
       throw new Error(

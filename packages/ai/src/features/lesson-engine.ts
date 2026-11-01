@@ -155,7 +155,8 @@ export function planLesson(
     ],
     schema: lessonPlanSchema,
     schemaName: 'lesson_plan',
-    maxTokens: 8000,
+    // high effort: the model's thinking counts towards this limit (only used tokens are billed)
+    maxTokens: 32000,
     mock,
   });
 }
@@ -204,7 +205,7 @@ Stay consistent with the plan and with what was already taught; do not repeat ea
     ],
     schema: lessonSegmentSchema,
     schemaName: 'lesson_segment',
-    maxTokens: 12000,
+    maxTokens: 32000,
     mock,
   });
 }

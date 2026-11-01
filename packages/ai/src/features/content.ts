@@ -57,7 +57,7 @@ export function generateQuestions(
     ],
     schema: questionBatchSchema,
     schemaName: 'question_batch',
-    maxTokens: 8000,
+    maxTokens: 32000,
     mock: () => ({ questions: input.mockSample() }),
   });
 }
