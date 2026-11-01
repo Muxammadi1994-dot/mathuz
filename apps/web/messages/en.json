@@ -57,7 +57,8 @@
     "schedule": "Schedule",
     "products": "Products",
     "guide": "Guide",
-    "lessons": "Lessons"
+    "lessons": "Lessons",
+    "studentCourses": "Courses (student)"
   },
   "roles": {
     "student": "Student",
@@ -935,7 +936,8 @@
     "account": "Account",
     "teach": "Teaching",
     "content": "Content",
-    "system": "System"
+    "system": "System",
+    "preview": "Student view"
   },
   "latexEditor": {
     "title": "Lesson material",

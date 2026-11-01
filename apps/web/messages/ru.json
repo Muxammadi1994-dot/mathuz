@@ -57,7 +57,8 @@
     "schedule": "Расписание",
     "products": "Тарифы",
     "guide": "Справка",
-    "lessons": "Уроки"
+    "lessons": "Уроки",
+    "studentCourses": "Курсы (ученик)"
   },
   "roles": {
     "student": "Ученик",
@@ -935,7 +936,8 @@
     "account": "Аккаунт",
     "teach": "Преподавание",
     "content": "Контент",
-    "system": "Система"
+    "system": "Система",
+    "preview": "Как видит ученик"
   },
   "latexEditor": {
     "title": "Материал урока",

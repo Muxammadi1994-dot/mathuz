@@ -57,6 +57,14 @@ export function navGroupsForRole(role: string): NavGroup[] {
           ],
         },
         {
+          key: 'preview',
+          items: [
+            { href: '/map', key: 'map', icon: 'map' },
+            { href: '/programs', key: 'programs', icon: 'target' },
+            { href: '/courses', key: 'studentCourses', icon: 'library' },
+          ],
+        },
+        {
           key: 'system',
           items: [
             { href: '/admin/jobs', key: 'jobs', icon: 'list' },

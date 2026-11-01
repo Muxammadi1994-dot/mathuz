@@ -57,7 +57,8 @@
     "schedule": "Jadval",
     "products": "Tariflar",
     "guide": "Qo'llanma",
-    "lessons": "Darslar"
+    "lessons": "Darslar",
+    "studentCourses": "Kurslar (o'quvchi)"
   },
   "roles": {
     "student": "O'quvchi",
@@ -935,7 +936,8 @@
     "account": "Hisob",
     "teach": "O'qitish",
     "content": "Kontent",
-    "system": "Tizim"
+    "system": "Tizim",
+    "preview": "O'quvchi ko'rinishi"
   },
   "latexEditor": {
     "title": "Dars materiali",
