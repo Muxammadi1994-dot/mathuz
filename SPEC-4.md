@@ -80,6 +80,16 @@ Stewart, Gelfand) asosida har bir dars quyidagi segmentlardan iborat bo'ladi (ma
   ko'rinishi, bo'sh holatlar, xato xabarlari, tezlik, kirish imkoniyatlari (a11y), uchala til to'liqligi.
 - Topilgan kamchiliklar ro'yxati va tuzatishlar; e2e testlar kengaytiriladi.
 
+
+### 28 — Dizayn: zamonaviy, ta'limbop, har rolga qulay
+
+- Kompyuterda **chap tomonda yig'iladigan menyu ustuni** (ikonka + nom; bir bosishda yig'ilib, ekran to'liq darsga
+  beriladi; holat eslab qolinadi). Telefonda pastki asosiy menyu + "Yana" tortma oynasi; planshetda ixcham ustun.
+- Har rol uchun o'z menyusi va bosh sahifasi: o'quvchi (bugungi reja, yo'l, davom ettirish), o'qituvchi (bugungi
+  darslar, guruhlar, tekshirilmagan vazifalar), ota-ona (farzand natijalari), admin (baza, darslar, AI byudjeti).
+- Yagona dizayn tizimi: ranglar, tipografiya, kartalar, bo'sh holatlar, yuklanish skeletlari; tungi rejim.
+- Dars ekrani: to'liq ekran rejimi, material/doska nisbati sozlanadi, telefonda material va doska tablar bilan.
+
 ## AI xarajatlari va himoya
 
 - To'liq dars ~25–40 ming chiqish tokeni. Taxminan: **Sonnet** bilan ~$0.4–0.6, **Opus** bilan ~$0.8–1.2 bitta til uchun.
@@ -101,3 +111,8 @@ Stewart, Gelfand) asosida har bir dars quyidagi segmentlardan iborat bo'ladi (ma
 - **Platforma byudjeti:** oylik umumiy AI byudjeti (standart $40, admin o'zgartiradi). Unga yetganda yangi AI ishlari
   (dars yozish, jonli AI, fon vazifalari) to'xtaydi, tayyor darslar ishlayveradi.
 - Modellar: reja va tekshirish — Opus, segment yozish — Sonnet; arzon tariflarda jonli savollar — tez model.
+
+## Ish tartibi
+
+Bosqichlar ketma-ket, har biri testlar bilan yakunlanib GitHub'ga yuklanadi; foydalanuvchi ruxsatini kutmasdan davom
+etiladi. Serverni yangilash buyruqlari oxirida beriladi.

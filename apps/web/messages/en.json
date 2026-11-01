@@ -50,7 +50,8 @@
     "plans": "Plans",
     "schedule": "Schedule",
     "products": "Products",
-    "guide": "Guide"
+    "guide": "Guide",
+    "lessons": "Lessons"
   },
   "roles": {
     "student": "Student",
@@ -837,5 +838,41 @@
     "hint": "At the cap, new AI work stops (protects the API key). Set a limit in the Anthropic console too.",
     "label": "Budget, $/month",
     "save": "Save"
+  },
+  "preparing": {
+    "title": "The AI teacher is preparing the lesson",
+    "plan": "Planning the lesson: from simple to complex…",
+    "segments": "Writing the lesson parts: {done} / {total}",
+    "note": "This happens once (1–3 minutes). The lesson is saved and opens instantly next time."
+  },
+  "stageAccess": {
+    "failed": "Preparing the lesson failed. Please try again a little later.",
+    "basic": "Open the basic lesson",
+    "showcase": "This is a showcase {level} lesson — open to everyone, whatever the plan.",
+    "teaser": "This is the beginning of a {level} lesson. The rest comes with a subscription.",
+    "upgrade": "There is also a {level} lesson for this topic.",
+    "cta": "See plans",
+    "depth": {
+      "full": "full",
+      "deep": "in-depth"
+    }
+  },
+  "adminLessons": {
+    "title": "AI teacher lessons",
+    "hint": "Every lesson is written once and served to all students from the cache. Lessons marked “showcase” are open on every plan (even free) — an advertisement for the higher plans. Other higher-level lessons show only their first part.",
+    "topic": "Topic",
+    "level": "Level",
+    "size": "Size",
+    "issues": "Checker notes",
+    "created": "Written",
+    "deep": "In-depth",
+    "full": "Full",
+    "showcase": "Showcase",
+    "sizeValue": "{segments} parts, {steps} steps",
+    "makeShowcase": "Make showcase",
+    "unshowcase": "Remove showcase",
+    "rewrite": "Rewrite",
+    "delete": "Delete",
+    "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board."
   }
 }

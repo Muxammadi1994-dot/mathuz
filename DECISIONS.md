@@ -461,3 +461,22 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   da sarf va chegarani ko'radi va o'zgartiradi.
 - Bepul o'quvchi uchun hali yozilmagan mavzu darsi — bazadan yig'ilgan asosiy dars (AI'siz, 0 xarajat); doska darsi
   yozilmaydi, o'rniga obuna sahifasiga yo'naltiruvchi karta.
+
+## 21-bosqich — Dars ustozi (reja → yozish → tekshirish)
+
+- `packages/ai/src/features/lesson-engine.ts`: metodika (bog'lanish → motivatsiya → kashf → ta'rif → usul → misollar
+  zinapoyasi → tipik xatolar → mashq → xulosa), sinf uslubi (5–6 / 7–9 / 10–11 / imtihon), chuqurlik (To'liq 6–8
+  qism ~25 daq, Chuqur 8–11 qism ~40 daq), doska qoidalari (qatorma-qator, rang bilan urg'u, chizmalar), LaTeX qoidalari.
+- Reja — `content` modeli (Opus), yuqori effort; har qism alohida — `tutor` modeli (Sonnet), o'rta effort. Bitta katta
+  so'rov o'rniga kichiklari: sifat yuqori, JSON kesilmaydi, bitta qism xatosi butun darsni yo'qotmaydi. `max_tokens`
+  bilan kesilgan javob aniq xato bilan to'xtatiladi.
+- Tekshiruvchi (`lib/lesson/check.ts`, sof funksiya): har formula KaTeX bilan kompilyatsiya, `$` muvozanati, preambula
+  taqiqi, doska qatori uzunligi, grafik ifodasi (mathjs), nuqtalar −8..8 da, savol javob indeksi va takror variantlar.
+  Xato topilsa — qism bir marta xatolar ro'yxati bilan qayta yoziladi; qolgan izohlar adminga ko'rsatiladi.
+- Dars fon vazifasida yoziladi (`lesson.write`), sahifa "tayyorlanmoqda" holatini foiz bilan ko'rsatadi va o'zi
+  yangilanadi; tayyor dars hamma uchun saqlanadi (`lessons.level = board-full | board-deep`).
+- Kirish: tarifning eng chuqur darajasi; yo'q bo'lsa yoziladi (limit va byudjet doirasida). Bepul — faqat namuna yoki
+  boshqa darajadagi darsning birinchi qismi (tizer) + obunaga chaqiriq. Admin `/admin/lessons` da namuna belgilaydi,
+  qayta yozadi, o'chiradi.
+- API sxemalari: Claude API tuple (`items` massiv) qabul qilmaydi — `sanitizeSchema` umumiy elementga aylantiradi; barcha
+  sxemalar test bilan tekshiriladi.

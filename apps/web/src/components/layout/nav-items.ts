@@ -20,6 +20,7 @@ export function navForRole(role: string): NavItem[] {
         { href: '/admin', key: 'content' },
         { href: '/admin/kb', key: 'kb' },
         { href: '/admin/jobs', key: 'jobs' },
+        { href: '/admin/lessons', key: 'lessons' },
         { href: '/admin/courses', key: 'courses' },
         { href: '/admin/books', key: 'books' },
         { href: '/admin/usage', key: 'usage' },

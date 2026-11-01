@@ -1,0 +1,307 @@
+import 'server-only';
+import type { Prisma, PlanTier } from '@prisma/client';
+import {
+  assembleLesson,
+  getAiProvider,
+  mockLessonPlan,
+  mockLessonSegment,
+  planLesson,
+  stageLessonSchema,
+  writeSegment,
+  type EngineInput,
+  type LessonDepth,
+  type LessonSegment,
+  type Locale,
+  type StageLesson,
+} from '@mathuz/ai';
+import { db } from '../db';
+import { AiLimitError, assertWithinLimit, recordUsage, type AiLimitReason } from '../ai/usage';
+import { checkSegment } from '../lesson/check';
+import { planPolicy, type LessonLevel } from '../plans';
+import { loc, locList } from '../utils';
+import { topicSkills } from './curriculum';
+import { enqueueAndStart } from '../jobs/queue';
+
+export const LESSON_JOB = 'lesson.write';
+
+export type BoardLesson = StageLesson & {
+  segments?: { id: string; kind: string; title: string; firstStep: number }[];
+  depth?: LessonDepth;
+  objectives?: string[];
+  issues?: string[];
+};
+
+const DEPTHS: LessonDepth[] = ['deep', 'full'];
+export const boardLevel = (depth: LessonDepth) =>
+  `board-${depth}${getAiProvider().isMock ? '~mock' : ''}`;
+
+/** What the engine needs about a curriculum topic: its concepts, their theory/examples, grade, prerequisites. */
+export async function topicEngineInput(
+  topicId: string,
+  locale: Locale,
+  depth: LessonDepth,
+): Promise<EngineInput> {
+  const topic = await db.topic.findUniqueOrThrow({
+    where: { id: topicId },
+    include: { unit: { include: { track: true } } },
+  });
+  const skills = await topicSkills(topicId);
+  const ids = skills.map((s) => s.id);
+  const [items, edges] = await Promise.all([
+    db.kbItem.findMany({ where: { skillId: { in: ids }, status: 'published' } }),
+    db.skillEdge.findMany({
+      where: { toId: { in: ids } },
+      include: { from: { select: { title: true } } },
+    }),
+  ]);
+  const source = skills
+    .map((s) => {
+      const ex = (
+        (s.examples as { problem: unknown; steps: unknown; answer: string }[] | null) ?? []
+      )
+        .map(
+          (e) => `${loc(e.problem, locale)}\n${locList(e.steps, locale).join('\n')}\n= ${e.answer}`,
+        )
+        .join('\n\n');
+      const extra = items
+        .filter((i) => i.skillId === s.id && (i.type === 'theory' || i.type === 'example'))
+        .map((i) => loc(i.content, locale))
+        .join('\n');
+      return `## ${loc(s.title, locale)}\n${s.theory ? loc(s.theory, locale) : ''}\n${extra}\n${ex}`;
+    })
+    .join('\n\n');
+  const method = items
+    .filter((i) => i.type === 'method' || i.type === 'strategy')
+    .map((i) => loc(i.content, locale))
+    .join('\n');
+  const grades = skills.map((s) => s.gradeFrom).filter((g): g is number => g != null);
+  return {
+    locale,
+    depth,
+    topic: loc(topic.title, locale),
+    program: loc(topic.unit.track.title, locale),
+    grade: grades.length ? Math.min(...grades) : null,
+    objectives: skills.map((s) => loc(s.title, locale)),
+    prerequisites: [
+      ...new Set(
+        edges.filter((e) => !ids.includes(e.fromId)).map((e) => loc(e.from.title, locale)),
+      ),
+    ],
+    sourceText: source.trim() || undefined,
+    methodNotes: method || undefined,
+  };
+}
+
+type Progress = (p: { phase: 'plan' | 'segments'; done: number; total: number }) => Promise<void>;
+
+/** Plan → write every segment → check → one repair → assemble. Usage is billed to `userId`. */
+export async function writeLesson(
+  input: EngineInput,
+  userId: string | null,
+  progress?: Progress,
+): Promise<BoardLesson> {
+  const ai = getAiProvider();
+  await progress?.({ phase: 'plan', done: 0, total: 1 });
+  const p = await planLesson(ai, input, () => mockLessonPlan(input));
+  await recordUsage(userId, p.usage);
+  const plan = p.data;
+  const segments: LessonSegment[] = [];
+  const allIssues: string[] = [];
+  for (const [i, segment] of plan.segments.entries()) {
+    await progress?.({ phase: 'segments', done: i, total: plan.segments.length });
+    const before = plan.segments.slice(0, i).map((s) => s.title);
+    const args = { input, plan, segment, before };
+    let r = await writeSegment(ai, args, () => mockLessonSegment(args));
+    await recordUsage(userId, r.usage);
+    let issues = checkSegment(r.data);
+    if (issues.length) {
+      r = await writeSegment(ai, { ...args, fixNotes: issues.slice(0, 15) }, () =>
+        mockLessonSegment(args),
+      );
+      await recordUsage(userId, r.usage);
+      issues = checkSegment(r.data);
+    }
+    allIssues.push(...issues.map((x) => `${segment.id}: ${x}`));
+    segments.push(r.data);
+  }
+  await progress?.({ phase: 'segments', done: plan.segments.length, total: plan.segments.length });
+  return {
+    ...assembleLesson(plan, segments, input.depth),
+    issues: allIssues.length ? allIssues : undefined,
+  };
+}
+
+/** Background job: writes a topic's board lesson and stores it for everyone. */
+export async function runTopicLessonJob(
+  payload: { topicId: string; locale: Locale; depth: LessonDepth; userId?: string | null },
+  jobId: string,
+) {
+  const input = await topicEngineInput(payload.topicId, payload.locale, payload.depth);
+  const lesson = await writeLesson(input, payload.userId ?? null, async (pr) => {
+    await db.job.update({ where: { id: jobId }, data: { result: pr as Prisma.InputJsonValue } });
+  });
+  const level = boardLevel(payload.depth);
+  await db.lesson.upsert({
+    where: {
+      topicId_locale_level_variant: {
+        topicId: payload.topicId,
+        locale: payload.locale,
+        level,
+        variant: 0,
+      },
+    },
+    update: { contentJson: lesson as unknown as Prisma.InputJsonValue },
+    create: {
+      topicId: payload.topicId,
+      locale: payload.locale,
+      level,
+      variant: 0,
+      contentJson: lesson as unknown as Prisma.InputJsonValue,
+    },
+  });
+  return {
+    segments: lesson.segments?.length ?? 0,
+    steps: lesson.steps.length,
+    issues: lesson.issues?.length ?? 0,
+  };
+}
+
+async function storedLessons(topicId: string, locale: Locale) {
+  const rows = await db.lesson.findMany({
+    where: { topicId, locale, level: { in: DEPTHS.map(boardLevel) }, variant: 0 },
+  });
+  const by = new Map<LessonDepth, { lesson: BoardLesson; showcase: boolean; id: string }>();
+  for (const r of rows) {
+    const depth = DEPTHS.find((d) => boardLevel(d) === r.level)!;
+    const parsed = stageLessonSchema.safeParse(r.contentJson);
+    if (parsed.success)
+      by.set(depth, {
+        lesson: r.contentJson as unknown as BoardLesson,
+        showcase: r.showcase,
+        id: r.id,
+      });
+  }
+  return by;
+}
+
+function runningJob(topicId: string, locale: string, depth: LessonDepth) {
+  return db.job.findFirst({
+    where: {
+      type: LESSON_JOB,
+      AND: [
+        { payload: { path: ['topicId'], equals: topicId } },
+        { payload: { path: ['locale'], equals: locale } },
+        { payload: { path: ['depth'], equals: depth } },
+      ],
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
+/** Only the first segment of a lesson (preview for plans that do not include its level). */
+export function teaserOf(l: BoardLesson): BoardLesson {
+  const segs = l.segments ?? [];
+  const end = segs[1]?.firstStep ?? Math.min(3, l.steps.length);
+  const firstLabel = l.steps[0]?.materialRef;
+  const cut = firstLabel
+    ? l.materialLatex.indexOf('\\section', l.materialLatex.indexOf(`\\label{${firstLabel}}`))
+    : -1;
+  return {
+    ...l,
+    steps: l.steps.slice(0, end),
+    materialLatex: cut > 0 ? l.materialLatex.slice(0, cut) : l.materialLatex,
+    segments: segs.slice(0, 1),
+  };
+}
+
+export type StageResolution =
+  | {
+      state: 'ready';
+      lesson: BoardLesson;
+      depth: LessonDepth;
+      banner?: 'showcase' | 'teaser';
+      teaserTier?: PlanTier;
+      upgrade?: LessonDepth;
+    }
+  | { state: 'preparing'; progress: { phase: string; done: number; total: number } | null }
+  | { state: 'failed'; error: string | null }
+  | { state: 'locked'; reason: AiLimitReason | 'plan' };
+
+const DEPTH_TIER: Record<LessonDepth, PlanTier> = { full: 'plus', deep: 'pro' };
+
+/**
+ * Which board lesson a student gets for a topic (SPEC-4 economics): the deepest stored lesson their plan includes;
+ * showcase lessons for everyone; otherwise a teaser of a higher level; a missing lesson is written (in the
+ * background) when the plan and the budget allow it.
+ */
+export async function resolveTopicStage(
+  topicId: string,
+  locale: Locale,
+  user: { id: string; role: string },
+): Promise<StageResolution> {
+  const sub = await db.subscription.findUnique({ where: { userId: user.id } });
+  const level: LessonLevel = user.role === 'admin' ? 'deep' : planPolicy(sub?.tier).lessonLevel;
+  const stored = await storedLessons(topicId, locale);
+  const allowed = DEPTHS.filter((d) => (d === 'deep' ? level === 'deep' : level !== 'basic'));
+  const own = allowed.map((d) => [d, stored.get(d)] as const).find(([, v]) => v);
+  const higher = DEPTHS.filter((d) => !allowed.includes(d)).map((d) => [d, stored.get(d)] as const);
+  const showcase = higher.find(([, v]) => v?.showcase);
+
+  if (allowed.length && allowed[0] && !stored.get(allowed[0])) {
+    // the plan's own level is missing: write it (or report progress) unless something lower can be shown meanwhile
+    const target = allowed[0];
+    const job = await runningJob(topicId, locale, target);
+    if (job && (job.status === 'queued' || job.status === 'running'))
+      return own
+        ? { state: 'ready', lesson: own[1]!.lesson, depth: own[0] }
+        : { state: 'preparing', progress: (job.result as never) ?? null };
+    if (job?.status === 'failed' && Date.now() - job.createdAt.getTime() < 10 * 60_000 && !own)
+      return { state: 'failed', error: user.role === 'admin' ? job.error : null };
+    try {
+      await assertWithinLimit(user.id, 'generate');
+      await enqueueAndStart(
+        LESSON_JOB,
+        { topicId, locale, depth: target, userId: user.id },
+        { createdBy: user.id },
+      );
+      if (!own) return { state: 'preparing', progress: null };
+    } catch (e) {
+      if (!(e instanceof AiLimitError)) throw e;
+      if (!own) {
+        if (showcase)
+          return {
+            state: 'ready',
+            lesson: showcase[1]!.lesson,
+            depth: showcase[0],
+            banner: 'showcase',
+          };
+        return { state: 'locked', reason: e.reason };
+      }
+    }
+  }
+  if (own) {
+    const up = higher.find(([, v]) => v);
+    return { state: 'ready', lesson: own[1]!.lesson, depth: own[0], upgrade: up?.[0] };
+  }
+  if (showcase)
+    return { state: 'ready', lesson: showcase[1]!.lesson, depth: showcase[0], banner: 'showcase' };
+  const any = higher.find(([, v]) => v);
+  if (any)
+    return {
+      state: 'ready',
+      lesson: teaserOf(any[1]!.lesson),
+      depth: any[0],
+      banner: 'teaser',
+      teaserTier: DEPTH_TIER[any[0]],
+    };
+  return { state: 'locked', reason: 'plan' };
+}
+
+/** The stored board lesson used as context for in-lesson questions (deepest available). */
+export async function storedTopicStage(
+  topicId: string,
+  locale: Locale,
+): Promise<BoardLesson | null> {
+  const stored = await storedLessons(topicId, locale);
+  return stored.get('deep')?.lesson ?? stored.get('full')?.lesson ?? null;
+}

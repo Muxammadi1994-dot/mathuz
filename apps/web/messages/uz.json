@@ -50,7 +50,8 @@
     "plans": "Obuna",
     "schedule": "Jadval",
     "products": "Tariflar",
-    "guide": "Qo'llanma"
+    "guide": "Qo'llanma",
+    "lessons": "Darslar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -837,5 +838,41 @@
     "hint": "Chegaraga yetganda yangi AI ishlari to'xtaydi (API kalitni himoya qiladi). Anthropic konsolida ham chegara qo'ying.",
     "label": "Byudjet, $/oy",
     "save": "Saqlash"
+  },
+  "preparing": {
+    "title": "AI ustoz darsni tayyorlamoqda",
+    "plan": "Dars rejasi tuzilmoqda: soddadan murakkabga…",
+    "segments": "Dars qismlari yozilmoqda: {done} / {total}",
+    "note": "Bu bir martalik ish (1–3 daqiqa). Tayyor dars saqlanadi va keyingi safar darhol ochiladi."
+  },
+  "stageAccess": {
+    "failed": "Darsni tayyorlashda xato bo'ldi. Birozdan keyin qayta urinib ko'ring.",
+    "basic": "Asosiy darsni ochish",
+    "showcase": "Bu {level} darajadagi namuna dars — obunangizdan qat'i nazar hamma uchun ochiq.",
+    "teaser": "Bu {level} darajadagi darsning boshlanishi. Darsning to'liq davomi obunada.",
+    "upgrade": "Bu mavzuning {level} darajadagi darsi ham bor.",
+    "cta": "Obunalarni ko'rish",
+    "depth": {
+      "full": "to'liq",
+      "deep": "chuqur"
+    }
+  },
+  "adminLessons": {
+    "title": "AI ustoz darslari",
+    "hint": "Har bir dars bir marta yoziladi va hamma o'quvchiga keshdan beriladi. «Namuna» deb belgilangan darslar har qanday tarifda (bepulda ham) ochiq — yuqori obunalar reklamasi. Qolgan yuqori darajali darslarning faqat birinchi qismi ko'rinadi.",
+    "topic": "Mavzu",
+    "level": "Daraja",
+    "size": "Hajmi",
+    "issues": "Tekshiruv izohlari",
+    "created": "Yozilgan",
+    "deep": "Chuqur",
+    "full": "To'liq",
+    "showcase": "Namuna",
+    "sizeValue": "{segments} qism, {steps} qadam",
+    "makeShowcase": "Namuna qilish",
+    "unshowcase": "Namunadan olish",
+    "rewrite": "Qayta yozish",
+    "delete": "O'chirish",
+    "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi."
   }
 }

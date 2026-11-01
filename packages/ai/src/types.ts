@@ -37,6 +37,8 @@ export interface StructuredRequest<T> {
   schemaName: string;
   schemaDescription?: string;
   maxTokens?: number;
+  /** overrides the tier's default reasoning effort (lesson writing needs more thought than chat) */
+  effort?: 'low' | 'medium' | 'high';
   /** Deterministic fallback used when MOCK_AI=true. */
   mock: () => T;
 }

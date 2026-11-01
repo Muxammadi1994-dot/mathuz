@@ -18,6 +18,7 @@ import { trackSkillsOrdered } from '../services/curriculum';
 import { pregenerateCourse } from '../services/courses';
 import { processBook } from '../services/books';
 import { mapBookConcepts } from '../services/book-kb';
+import { LESSON_JOB, runTopicLessonJob } from '../services/lesson-engine';
 import { enqueue, enqueueAndStart, registerHandler } from './queue';
 
 const L3 = (uz: string, ru: string, en: string) => ({ uz, ru, en });
@@ -241,4 +242,13 @@ registerHandler('book.ingest', async (p) => {
 registerHandler('book.map_concepts', async (p, job) => {
   await assertBudget();
   return mapBookConcepts(String(p.bookId), job.createdBy);
+});
+
+/** Writes a board lesson (plan → segments → check) and stores it for every student. */
+registerHandler(LESSON_JOB, async (p, job) => {
+  await assertBudget();
+  return runTopicLessonJob(
+    p as { topicId: string; locale: 'uz' | 'ru' | 'en'; depth: 'full' | 'deep'; userId?: string },
+    job.id,
+  );
 });

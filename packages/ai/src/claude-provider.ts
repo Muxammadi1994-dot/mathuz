@@ -137,9 +137,16 @@ export class ClaudeProvider implements AiProvider {
     ) as Record<string, unknown>;
     const res = await this.client.beta.messages.create({
       ...params,
-      output_config: { effort: EFFORT[req.tier], format: { type: 'json_schema', schema } },
+      output_config: {
+        effort: req.effort ?? EFFORT[req.tier],
+        format: { type: 'json_schema', schema },
+      },
     } as BetaParams);
     if (res.stop_reason === 'refusal') throw new AiRefusalError(res.stop_details?.category);
+    if (res.stop_reason === 'max_tokens')
+      throw new Error(
+        `${req.feature}: the answer did not fit into ${req.maxTokens ?? 16000} tokens`,
+      );
     const text = res.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
     const data = req.schema.parse(JSON.parse(text));
     return { data, usage: usageFrom(req.feature, res.model ?? model, res.usage) };
