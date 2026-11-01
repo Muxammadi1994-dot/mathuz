@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "MathUz",
+    "appName": "OnlineMath",
     "tagline": "От начальной школы до SAT, GRE и GMAT — личный AI-репетитор по математике",
     "continue": "Продолжить",
     "save": "Сохранить",
@@ -89,7 +89,7 @@
     "exists": "Этот email уже зарегистрирован",
     "under13": "Учеников младше 13 лет регистрирует родитель или учитель.",
     "weakPassword": "Пароль должен содержать не менее 8 символов",
-    "demo": "Демо-аккаунты: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — пароль: demo12345",
+    "demo": "Демо-аккаунты: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — пароль: demo12345",
     "tooMany": "Слишком много попыток. Попробуйте через минуту."
   },
   "onboarding": {

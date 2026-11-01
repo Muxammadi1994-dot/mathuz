@@ -35,7 +35,7 @@ test('whiteboard: draw, insert formula, show AI, autosave', async ({ page }) => 
 });
 
 test('practice question opens on a whiteboard with the task', async ({ page }) => {
-  await login(page, 'student@mathuz.dev', 'en');
+  await login(page, 'student@onlinemath.uz', 'en');
   await page.goto('/en/practice/sat-alg-systems');
   await page.getByTestId('solve-on-board').click();
   await expect(page.getByTestId('board-task')).toContainText('Task');

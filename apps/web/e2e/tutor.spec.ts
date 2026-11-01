@@ -32,7 +32,7 @@ test('Socratic tutor gives guidance after a wrong answer', async ({ page }) => {
 });
 
 test('admin sees the AI cost report', async ({ page }) => {
-  await login(page, 'admin@mathuz.dev', 'en');
+  await login(page, 'admin@onlinemath.uz', 'en');
   await page.goto('/en/admin/usage?days=30');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('AI costs');
   await expect(page.getByTestId('usage-stat').first()).not.toHaveText('0');

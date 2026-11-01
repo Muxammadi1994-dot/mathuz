@@ -1,4 +1,4 @@
-"""MathUz local TTS service: cheap, good-quality speech on your own CPU/GPU, with optional voice cloning.
+"""OnlineMath local TTS service: cheap, good-quality speech on your own CPU/GPU, with optional voice cloning.
 
 Routing is configured per language with TTS_ROUTES, e.g. "uz=mms,ru=xtts,en=xtts" (first available engine wins,
 falls back to the next one in TTS_FALLBACK, finally 'dummy' only when TTS_ALLOW_DUMMY=1).
@@ -44,7 +44,7 @@ ENGINES: dict[str, Engine] = {
     "mms": MmsEngine(),
 }
 
-app = FastAPI(title="MathUz TTS", version="1.0.0")
+app = FastAPI(title="OnlineMath TTS", version="1.0.0")
 
 
 def _check_token(req: Request) -> None:

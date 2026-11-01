@@ -4,7 +4,7 @@ import { login } from './helpers';
 test('lesson is read aloud with the current line highlighted, speed and voice question', async ({
   page,
 }) => {
-  await login(page, 'student@mathuz.dev', 'uz');
+  await login(page, 'student@onlinemath.uz', 'uz');
   await page.goto('/uz/learn/sat-alg-linear-func-t');
   await expect(page.getByTestId('lesson-steps')).toBeVisible();
   const controls = page.getByTestId('voice-controls');

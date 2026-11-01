@@ -34,7 +34,7 @@ export interface ConceptContext {
   questionCount?: number;
 }
 
-const BASE_RULES = `You are writing the common knowledge base of MathUz, a math school for grades 1–11 and university entrance.
+const BASE_RULES = `You are writing the common knowledge base of OnlineMath, a math school for grades 1–11 and university entrance.
 Write in the classical, rigorous style of good school textbooks (definitions → properties/theorems → method → examples), age-appropriate for the grade.
 All text in three languages with identical math: Uzbek (Latin script), Russian, English. Use LaTeX between $...$ for all math.
 Exercises must be ORIGINAL (never copy official exam or textbook problems). Each question needs a "verify" SymPy expression that recomputes its answer, and exactly three progressively more explicit hints.`;

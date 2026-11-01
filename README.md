@@ -1,4 +1,4 @@
-# MathUz — AI matematika o'qituvchisi
+# OnlineMath — AI matematika o'qituvchisi
 
 Boshlang'ich sinflardan **SAT / GRE / GMAT** gacha matematikani o'rgatadigan AI platforma — o'zbek (lotin), rus va
 ingliz tillarida. AI dars (ovoz bilan), Sokrat usulidagi mashq, diagnostika va shaxsiy reja, SAT mock test,
@@ -34,7 +34,7 @@ pnpm dev
 <http://localhost:3000> ni oching. Hech qanday API kaliti kerak emas: `MOCK_AI=true` rejimida AI javoblari oldindan
 yozilgan, ovoz brauzerning Web Speech API'si orqali ishlaydi.
 
-**Demo hisoblar** (parol `demo12345`): `student@mathuz.dev`, `teacher@mathuz.dev`, `parent@mathuz.dev`, `admin@mathuz.dev`.
+**Demo hisoblar** (parol `demo12345`): `student@onlinemath.uz`, `teacher@onlinemath.uz`, `parent@onlinemath.uz`, `admin@onlinemath.uz`.
 
 Ixtiyoriy — o'z GPU'ngizdagi ovoz servisi (ovoz klonlash bilan): [`services/tts/README.md`](services/tts/README.md).
 

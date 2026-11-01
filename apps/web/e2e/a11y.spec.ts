@@ -27,7 +27,7 @@ test('public pages have no serious accessibility violations', async ({ page }) =
 });
 
 test('student pages have no serious accessibility violations', async ({ page }) => {
-  await login(page, 'student@mathuz.dev', 'en');
+  await login(page, 'student@onlinemath.uz', 'en');
   for (const p of [
     '/en/dashboard',
     '/en/map',

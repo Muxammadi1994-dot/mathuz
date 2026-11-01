@@ -1,4 +1,4 @@
-# MathUz'ni o'z serveringizga o'rnatish
+# OnlineMath'ni o'z serveringizga o'rnatish
 
 Bitta Linux server (Ubuntu 22.04/24.04) va domen yetarli. Hammasi Docker Compose bilan ishlaydi:
 
@@ -47,7 +47,7 @@ GPU ovoz bilan (`TTS_PROVIDER=local` qiling):
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy --profile gpu up -d --build
 ```
 
-Birinchi administrator: `SEED_DEMO_USERS=true` bilan bir marta ishga tushirib `admin@mathuz.dev` / `demo12345`
+Birinchi administrator: `SEED_DEMO_USERS=true` bilan bir marta ishga tushirib `admin@onlinemath.uz` / `demo12345`
 bilan kiring, parolni o'zgartiring (yoki o'z hisobingizni yaratib, bazada `profiles.role = 'admin'` qiling),
 keyin `SEED_DEMO_USERS=false`.
 

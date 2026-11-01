@@ -1,4 +1,4 @@
-// MathUz data model. PostgreSQL (Supabase in production, local Postgres in dev/CI).
+// OnlineMath data model. PostgreSQL (Supabase in production, local Postgres in dev/CI).
 generator client {
   provider = "prisma-client-js"
 }

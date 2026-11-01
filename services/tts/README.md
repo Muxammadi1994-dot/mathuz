@@ -1,4 +1,4 @@
-# MathUz lokal ovoz servisi (TTS)
+# OnlineMath lokal ovoz servisi (TTS)
 
 O'z kompyuteringiz (GPU yoki CPU) da ishlaydigan arzon va sifatli ovoz: bulutga to'lov yo'q, bir marta yaratilgan
 audio keshlanadi. Veb ilova uni `TTS_PROVIDER=local` orqali ishlatadi.

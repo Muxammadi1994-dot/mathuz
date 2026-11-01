@@ -9,7 +9,7 @@ test('subscriptions and live lessons: teacher opens a slot, student needs a plan
   const student = await (await browser.newContext()).newPage();
   const topic = `Individual ${Date.now()}`;
 
-  await login(teacher, 'teacher@mathuz.dev', 'en');
+  await login(teacher, 'teacher@onlinemath.uz', 'en');
   await teacher.goto('/en/teacher/schedule');
   // a unique free time (the teacher cannot have two lessons at once — re-runs must not collide)
   const d = new Date(Date.now() + (2 + Math.floor(Math.random() * 25)) * 86_400_000);
@@ -72,7 +72,7 @@ test('subscriptions and live lessons: teacher opens a slot, student needs a plan
 });
 
 test('admin edits a product price; students see it', async ({ page }) => {
-  await login(page, 'admin@mathuz.dev', 'en');
+  await login(page, 'admin@onlinemath.uz', 'en');
   await page.goto('/en/admin/products');
   const form = page.getByTestId('product-form-small-group');
   await form.getByTestId('product-price').fill('459000');

@@ -7,7 +7,7 @@ test('live lesson: shared board in real time, AI quick example, draw permission,
   test.setTimeout(120_000);
   const tctx = await browser.newContext();
   const teacher = await tctx.newPage();
-  await login(teacher, 'teacher@mathuz.dev', 'en');
+  await login(teacher, 'teacher@onlinemath.uz', 'en');
   const groupName = `Live ${Date.now()}`;
   await teacher.locator('#g-name').fill(groupName);
   await teacher.getByTestId('create-group').click();

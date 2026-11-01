@@ -1,5 +1,5 @@
 /**
- * "LaTeX-lite": renders the textbook subset of LaTeX that MathUz lesson material uses into safe HTML.
+ * "LaTeX-lite": renders the textbook subset of LaTeX that OnlineMath lesson material uses into safe HTML.
  * Supported: \section/\subsection/\subsubsection/\paragraph (+ \label → data-ref anchors), \textbf/\textit/\emph/
  * \underline/\texttt, itemize/enumerate/\item, theorem-like environments, center, quote, tabular (simple),
  * inline $…$ / \(…\), display \[…\] / $$…$$ / equation / align / gather, \\ line breaks, ~, --, ``''.

@@ -29,7 +29,7 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1366, height: 900 });
-  await login(page, 'admin@mathuz.dev', 'uz');
+  await login(page, 'admin@onlinemath.uz', 'uz');
   await page.goto('/uz/admin/books');
   await page.getByTestId('book-file').setInputFiles({
     name: 'geometriya-9.pdf',

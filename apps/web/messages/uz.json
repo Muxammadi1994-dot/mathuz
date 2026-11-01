@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "MathUz",
+    "appName": "OnlineMath",
     "tagline": "Boshlang'ich sinfdan SAT, GRE va GMAT gacha — shaxsiy AI matematika o'qituvchisi",
     "continue": "Davom etish",
     "save": "Saqlash",
@@ -89,7 +89,7 @@
     "exists": "Bu email allaqachon ro'yxatdan o'tgan",
     "under13": "13 yoshgacha bo'lgan o'quvchilarni ota-ona yoki o'qituvchi ro'yxatdan o'tkazadi.",
     "weakPassword": "Parol kamida 8 belgidan iborat bo'lsin",
-    "demo": "Demo hisoblar: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — parol: demo12345",
+    "demo": "Demo hisoblar: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — parol: demo12345",
     "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining."
   },
   "onboarding": {

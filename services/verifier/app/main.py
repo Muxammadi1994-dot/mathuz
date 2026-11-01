@@ -1,4 +1,4 @@
-"""MathUz answer verifier — FastAPI + SymPy."""
+"""OnlineMath answer verifier — FastAPI + SymPy."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from .mathcore import ParseError, check_answer, compute, parse_value, to_number
 
-app = FastAPI(title="MathUz verifier", version="1.0.0")
+app = FastAPI(title="OnlineMath verifier", version="1.0.0")
 
 
 class AnswerCheck(BaseModel):

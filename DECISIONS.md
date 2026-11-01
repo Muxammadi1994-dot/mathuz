@@ -439,3 +439,12 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
 - **Sinov:** butun stek konteynerlarda ko'tarildi, e2e testlar `E2E_BASE_URL=https://localhost` bilan Caddy orqali
   o'tkazildi (30/30; ovoz testi mock TTS talab qiladi, shuning uchun bu rejimda chiqarildi), alohida worker
   konteyneri navbatdagi vazifani bajardi, zaxira skripti ishladi.
+
+## Brend: MathUz → OnlineMath
+
+- Foydalanuvchi ko'radigan nom **OnlineMath** (domen `onlinemath.uz`): interfeys matnlari (uz/ru/en), AI o'qituvchi
+  tanishtiruvi, yuklab olinadigan fayllar, hujjatlar, demo hisoblar (`*@onlinemath.uz`; eski `*@mathuz.dev` seed
+  paytida ma'lumotlari bilan ko'chiriladi).
+- Ichki identifikatorlar (`@mathuz/*` paketlar, `mathuz_session` cookie, Docker loyiha/hajm nomlari, repo) ataylab
+  o'zgartirilmadi: foydalanuvchiga ko'rinmaydi, ishlayotgan serverda hajmlarni qayta nomlash ma'lumot ko'chirishni
+  talab qiladi. Keyinroq alohida, rejalashtirilgan ish sifatida.

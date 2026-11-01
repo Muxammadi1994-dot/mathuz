@@ -1,4 +1,4 @@
--- Supabase Row Level Security policies for MathUz.
+-- Supabase Row Level Security policies for OnlineMath.
 -- Apply after `prisma db push` on a Supabase database:  pnpm --filter @mathuz/web db:rls
 -- The Next.js server talks to Postgres through Prisma with the service role (bypasses RLS) and
 -- enforces the same rules in application code (src/lib/auth/access.ts). These policies protect

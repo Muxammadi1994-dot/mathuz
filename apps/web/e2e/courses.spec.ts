@@ -7,7 +7,7 @@ test('admin creates a course from a topic list; the AI teaches it and the studen
   test.setTimeout(150_000);
   const actx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const admin = await actx.newPage();
-  await login(admin, 'admin@mathuz.dev', 'en');
+  await login(admin, 'admin@onlinemath.uz', 'en');
   await admin.goto('/en/admin/courses');
   const title = `Algebra 8 ${Date.now()}`;
   await admin.locator('#c-title').fill(title);

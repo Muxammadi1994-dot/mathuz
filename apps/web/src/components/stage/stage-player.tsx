@@ -207,7 +207,7 @@ export function StagePlayer({
     );
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'mathuz-lesson.tex';
+    a.download = 'onlinemath-lesson.tex';
     a.click();
   };
 
@@ -353,6 +353,10 @@ export function StagePlayer({
           )}
           {status === 'asking' && (
             <Card className="space-y-2" data-testid="stage-askbox">
+              {/* above the answer, so it does not move while the answer streams in */}
+              <Button size="sm" variant="outline" onClick={backFromAsk} data-testid="stage-back">
+                {t('backToLesson')}
+              </Button>
               <AskBox
                 topicId=""
                 locale={locale}
@@ -363,9 +367,6 @@ export function StagePlayer({
                 }}
                 extra={(set) => <MicButton locale={locale} provider={voice} onText={set} />}
               />
-              <Button size="sm" variant="outline" onClick={backFromAsk} data-testid="stage-back">
-                {t('backToLesson')}
-              </Button>
             </Card>
           )}
           {status === 'done' && (

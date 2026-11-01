@@ -216,7 +216,7 @@ export function BoardEditor({
       const s = Math.min(pw / img.width, ph / img.height);
       pdf.addImage(url, 'PNG', 20, 20, img.width * s, img.height * s);
     }
-    pdf.save('mathuz-board.pdf');
+    pdf.save('onlinemath-board.pdf');
   };
 
   return (
@@ -275,7 +275,7 @@ export function BoardEditor({
           <Button
             size="sm"
             variant="ghost"
-            onClick={async () => api && download(await pageBlob(), 'mathuz-board.png')}
+            onClick={async () => api && download(await pageBlob(), 'onlinemath-board.png')}
           >
             <Download className="h-4 w-4" aria-hidden /> {t('exportPng')}
           </Button>

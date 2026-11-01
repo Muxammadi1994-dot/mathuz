@@ -1,4 +1,4 @@
-# MathUz web app + background worker (one image, two commands). Build from the repository root:
+# OnlineMath web app + background worker (one image, two commands). Build from the repository root:
 #   docker build -f apps/web/Dockerfile -t mathuz-web .
 # Behind a TLS-intercepting proxy, pass its CA without baking it into the image:
 #   docker build --secret id=ca,src=/path/to/proxy-ca.crt ...

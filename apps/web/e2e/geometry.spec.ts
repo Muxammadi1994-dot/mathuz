@@ -10,7 +10,7 @@ test('geometry instruments: ruler, compass, polygon, triangle, protractor, axes 
 }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await login(page, 'teacher@mathuz.dev', 'en');
+  await login(page, 'teacher@onlinemath.uz', 'en');
   await page.goto('/en/board');
   await page.getByTestId('new-board').click();
   await expect(page.getByTestId('board-canvas').locator('canvas').first()).toBeVisible({

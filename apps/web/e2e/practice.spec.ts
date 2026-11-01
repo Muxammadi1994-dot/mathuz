@@ -27,7 +27,7 @@ test('student practices a skill: wrong answer, hints, solution, next', async ({ 
 });
 
 test('skill page shows theory and three worked examples', async ({ page }) => {
-  await login(page, 'student@mathuz.dev', 'ru');
+  await login(page, 'student@onlinemath.uz', 'ru');
   await page.goto('/ru/skill/sat-geo-circles');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Окружности');
   await expect(page.locator('.katex').first()).toBeVisible();

@@ -5,7 +5,7 @@ test('admin manages the knowledge base: search, prerequisites with cycle protect
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  await login(page, 'admin@mathuz.dev', 'en');
+  await login(page, 'admin@onlinemath.uz', 'en');
   await page.goto('/en/admin/kb');
   await expect(page.getByTestId('kb-stats')).toContainText('Concepts:');
   await page.getByTestId('kb-q').fill('sat-alg-systems');
@@ -39,7 +39,7 @@ test('admin queues AI content generation for a concept; the job queue processes 
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
-  await login(page, 'admin@mathuz.dev', 'en');
+  await login(page, 'admin@onlinemath.uz', 'en');
   await page.goto('/en/admin/kb/g8-vieta');
   const items = await page.getByTestId('kb-item').count();
   await page.getByTestId('ai-fill').click();

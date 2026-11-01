@@ -25,7 +25,7 @@ export type AiGeneratedQuestion = z.infer<typeof generatedQuestionSchema>;
 
 export const questionBatchSchema = z.object({ questions: z.array(generatedQuestionSchema).min(1) });
 
-export const CONTENT_SYSTEM_PROMPT = `You are an expert math assessment writer for MathUz, an AI math tutor for students in Uzbekistan.
+export const CONTENT_SYSTEM_PROMPT = `You are an expert math assessment writer for OnlineMath, an AI math tutor for students in Uzbekistan.
 Write ORIGINAL practice questions. Never copy or paraphrase official SAT, GRE or GMAT questions; only match their format and difficulty.
 Every question must be provided in three languages: Uzbek (Latin script), Russian and English, with identical math.
 Use inline LaTeX between $...$ for all math. Provide exactly three hints that become progressively more explicit, never revealing the final answer in hint 1 or 2.

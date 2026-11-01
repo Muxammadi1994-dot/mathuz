@@ -8,13 +8,24 @@ const db = new PrismaClient();
 
 export const DEMO_PASSWORD = 'demo12345';
 
+/** Brand rename (MathUz → OnlineMath): move the old demo accounts to the new e-mails, keeping their data. */
+async function renameOldDemoUsers() {
+  for (const r of ['student', 'parent', 'teacher', 'admin']) {
+    const old = await db.user.findUnique({ where: { email: `${r}@mathuz.dev` } });
+    const taken = await db.user.findUnique({ where: { email: `${r}@onlinemath.uz` } });
+    if (old && !taken)
+      await db.user.update({ where: { id: old.id }, data: { email: `${r}@onlinemath.uz` } });
+  }
+}
+
 async function seedUsers() {
+  await renameOldDemoUsers();
   const hash = await hashPassword(DEMO_PASSWORD);
   const users: { email: string; name: string; role: Role; track?: string }[] = [
-    { email: 'student@mathuz.dev', name: 'Aziza', role: 'student', track: 'sat' },
-    { email: 'parent@mathuz.dev', name: 'Rustam', role: 'parent' },
-    { email: 'teacher@mathuz.dev', name: 'Dilnoza', role: 'teacher' },
-    { email: 'admin@mathuz.dev', name: 'Admin', role: 'admin' },
+    { email: 'student@onlinemath.uz', name: 'Aziza', role: 'student', track: 'sat' },
+    { email: 'parent@onlinemath.uz', name: 'Rustam', role: 'parent' },
+    { email: 'teacher@onlinemath.uz', name: 'Dilnoza', role: 'teacher' },
+    { email: 'admin@onlinemath.uz', name: 'Admin', role: 'admin' },
   ];
   for (const u of users) {
     await db.user.upsert({
@@ -38,8 +49,8 @@ async function seedUsers() {
       },
     });
   }
-  const parent = await db.user.findUniqueOrThrow({ where: { email: 'parent@mathuz.dev' } });
-  const student = await db.user.findUniqueOrThrow({ where: { email: 'student@mathuz.dev' } });
+  const parent = await db.user.findUniqueOrThrow({ where: { email: 'parent@onlinemath.uz' } });
+  const student = await db.user.findUniqueOrThrow({ where: { email: 'student@onlinemath.uz' } });
   await db.parentChild.upsert({
     where: { parentId_childId: { parentId: parent.id, childId: student.id } },
     update: {},

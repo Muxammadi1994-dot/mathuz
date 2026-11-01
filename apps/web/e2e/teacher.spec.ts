@@ -7,7 +7,7 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   test.setTimeout(120_000);
   const tctx = await browser.newContext();
   const teacher = await tctx.newPage();
-  await login(teacher, 'teacher@mathuz.dev', 'en');
+  await login(teacher, 'teacher@onlinemath.uz', 'en');
   const groupName = `Group ${Date.now()}`;
   await teacher.locator('#g-name').fill(groupName);
   await teacher.getByTestId('create-group').click();
@@ -49,7 +49,7 @@ test('parent adds a child account; the child logs in with username; weekly repor
 }) => {
   const pctx = await browser.newContext();
   const parent = await pctx.newPage();
-  await login(parent, 'parent@mathuz.dev', 'uz');
+  await login(parent, 'parent@onlinemath.uz', 'uz');
   const username = `kid${Date.now()}`;
   const childName = `Kichkina ${username}`;
   await parent.locator('#c-name').fill(childName);
@@ -75,7 +75,7 @@ test('parent adds a child account; the child logs in with username; weekly repor
 });
 
 test('admin approves a generated question from the review queue', async ({ page }) => {
-  await login(page, 'admin@mathuz.dev', 'en');
+  await login(page, 'admin@onlinemath.uz', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Content review queue');
   const first = page.getByTestId('queue-item').first();
   const id = await first.locator('span').first().innerText();

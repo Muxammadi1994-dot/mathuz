@@ -9,14 +9,14 @@ test('landing page renders in three languages', async ({ page }) => {
 });
 
 test('demo student can log in and reach dashboard', async ({ page }) => {
-  await login(page, 'student@mathuz.dev');
+  await login(page, 'student@onlinemath.uz');
   await expect(page).toHaveURL(/\/uz\/dashboard/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Aziza');
 });
 
 test('wrong password shows an error', async ({ page }) => {
   await page.goto('/en/login');
-  await page.locator('#login').fill('student@mathuz.dev');
+  await page.locator('#login').fill('student@onlinemath.uz');
   await page.locator('#password').fill('nope-nope');
   await page.locator('main form button[type=submit]').click();
   await expect(page.locator('form [role=alert]')).toBeVisible();
@@ -33,7 +33,7 @@ test('student under 13 cannot self-register', async ({ page }) => {
 });
 
 test('teacher is redirected to teacher area and blocked from admin', async ({ page }) => {
-  await login(page, 'teacher@mathuz.dev');
+  await login(page, 'teacher@onlinemath.uz');
   await expect(page).toHaveURL(/\/uz\/teacher/);
   await page.goto('/uz/admin');
   await expect(page).toHaveURL(/forbidden/);

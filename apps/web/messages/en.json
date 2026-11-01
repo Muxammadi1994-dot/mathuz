@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "MathUz",
+    "appName": "OnlineMath",
     "tagline": "From primary school to SAT, GRE and GMAT — your personal AI math tutor",
     "continue": "Continue",
     "save": "Save",
@@ -89,7 +89,7 @@
     "exists": "This email is already registered",
     "under13": "Students under 13 are registered by a parent or teacher.",
     "weakPassword": "Password must be at least 8 characters",
-    "demo": "Demo accounts: student@mathuz.dev, teacher@mathuz.dev, parent@mathuz.dev, admin@mathuz.dev — password: demo12345",
+    "demo": "Demo accounts: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — password: demo12345",
     "tooMany": "Too many attempts. Try again in a minute."
   },
   "onboarding": {
