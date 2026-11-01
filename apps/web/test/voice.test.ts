@@ -28,3 +28,18 @@ describe('browser voice selection', () => {
     expect(pickVoice([v('en-US')], 'ru')).toBeUndefined();
   });
 });
+
+describe('Uzbek text for the neural voice', () => {
+  it('uses the proper oʻ/gʻ letters and the glottal stop', async () => {
+    const { normalizeUzbek } = await import('@/lib/voice/azure-speech');
+    expect(normalizeUzbek("O'zbekiston, to'g'ri, g`oya")).toBe('Oʻzbekiston, toʻgʻri, gʻoya');
+    expect(normalizeUzbek("ta'lim, ma'lum, san’at")).toBe('taʼlim, maʼlum, sanʼat');
+    // quotes around words stay quotes
+    expect(normalizeUzbek("'x' deb")).toBe("'x' deb");
+  });
+
+  it('puts the normalized text into the SSML of Uzbek only', () => {
+    expect(buildSsml("to'g'ri", 'uz')).toContain('toʻgʻri');
+    expect(buildSsml("it's", 'en')).toContain('it&apos;s');
+  });
+});

@@ -14,6 +14,15 @@ const schema = z.object({
   LOCAL_TTS_VOICE: z.string().optional(),
   AZURE_SPEECH_KEY: z.string().optional(),
   AZURE_SPEECH_REGION: z.string().optional(),
+  /** override the neural voice per language, e.g. uz-UZ-SardorNeural (male) */
+  AZURE_VOICE_UZ: z.string().optional(),
+  AZURE_VOICE_RU: z.string().optional(),
+  AZURE_VOICE_EN: z.string().optional(),
+  /** speaking rate, e.g. -5% (a little slower sounds more natural for explanations) */
+  AZURE_TTS_RATE: z
+    .string()
+    .regex(/^[+-]?\d{1,2}%$/)
+    .optional(),
   AUDIO_STORAGE: z.enum(['local', 'supabase']).default('local'),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   LIVEKIT_URL: z.string().optional(),

@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import { db } from '../db';
 import { env } from '../env';
-import { azureSynthesize } from './azure-speech';
+import { AZURE_SSML_VERSION, azureSynthesize, azureVoice } from './azure-speech';
 import { localSynthesize } from './local-tts';
-import { AZURE_VOICES } from './types';
+
 import type { SpeechLocale } from './math-speech';
 
 export const LOCAL_AUDIO_DIR = join(process.cwd(), '.data', 'audio-cache');
@@ -44,7 +44,9 @@ export async function getOrCreateClip(
   provider: 'azure' | 'local' = 'azure',
 ): Promise<{ url: string; cached: boolean }> {
   const voice =
-    provider === 'azure' ? AZURE_VOICES[locale] : `${env().LOCAL_TTS_VOICE || 'default'}:${locale}`;
+    provider === 'azure'
+      ? `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${env().AZURE_TTS_RATE ?? '0'}`
+      : `${env().LOCAL_TTS_VOICE || 'default'}:${locale}`;
   const key = clipKey(provider, voice, text);
   const hit = await db.audioClip.findUnique({ where: { key } });
   if (hit) return { url: hit.url, cached: true };
