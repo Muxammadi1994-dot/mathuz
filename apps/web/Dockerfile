@@ -19,19 +19,23 @@ COPY packages/ai/package.json packages/ai/
 COPY packages/content/package.json packages/content/
 RUN --mount=type=secret,id=ca,required=false \
   if [ -f /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca npm_config_cafile=/run/secrets/ca; fi; \
-  pnpm install --frozen-lockfile
+  pnpm install --frozen-lockfile \
+  # the musl compiler is never used on this (glibc) image
+  && rm -rf node_modules/.pnpm/@next+swc-linux-x64-musl* node_modules/.pnpm/@next+swc-linux-arm64-musl*
 
 FROM deps AS build
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter @mathuz/web build \
-  # build cache and the musl compiler are not needed at runtime (~1 GB)
-  && rm -rf apps/web/.next/cache node_modules/.pnpm/@next+swc-linux-x64-musl* node_modules/.pnpm/@next+swc-linux-arm64-musl*
+RUN pnpm --filter @mathuz/web build && rm -rf apps/web/.next/cache \
+  # app files without node_modules: shipped as a separate, small image layer
+  && mkdir /out && tar -C /app --exclude=node_modules -cf - . | tar -C /out -xf -
 
 # runtime: keeps dev tools that the runtime needs (prisma CLI for migrations, tsx for the worker and the seed)
 FROM base AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=build --chown=node:node /app /app
+# two layers: dependencies (change only with the lockfile, so servers re-use them) and the app itself (small)
+COPY --from=deps --chown=node:node /app /app
+COPY --from=build --chown=node:node /out /app
 WORKDIR /app/apps/web
 RUN mkdir -p .data public/audio-cache && chown -R node:node .data public/audio-cache
 USER node

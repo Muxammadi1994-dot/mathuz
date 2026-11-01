@@ -68,6 +68,16 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env pull && docke
 
 ## 4. Yangilash
 
+Bitta buyruq (SSH uzilsa ham to'xtamaydi):
+
+```bash
+cd ~/mathuz && nohup deploy/update.sh > ~/onlinemath-update.log 2>&1 &
+```
+
+Jarayonni kuzatish (`Ctrl+C` faqat kuzatishni to'xtatadi): `tail -f ~/onlinemath-update.log` — oxirida `UPDATE OK`.
+
+Qo'lda:
+
 ```bash
 cd /opt/mathuz && git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy up -d --build
 ```
