@@ -51,6 +51,12 @@ async function seedUsers() {
   }
   const parent = await db.user.findUniqueOrThrow({ where: { email: 'parent@onlinemath.uz' } });
   const student = await db.user.findUniqueOrThrow({ where: { email: 'student@onlinemath.uz' } });
+  // the demo student already has a goal (program) — as if onboarding was completed
+  await db.programEnrollment.upsert({
+    where: { userId_trackSlug: { userId: student.id, trackSlug: 'sat' } },
+    update: {},
+    create: { userId: student.id, trackSlug: 'sat' },
+  });
   await db.parentChild.upsert({
     where: { parentId_childId: { parentId: parent.id, childId: student.id } },
     update: {},

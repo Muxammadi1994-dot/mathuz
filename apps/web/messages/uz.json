@@ -67,18 +67,43 @@
     "admin": "Administrator"
   },
   "landing": {
-    "hero": "Matematikani shaxsiy AI o'qituvchi bilan o'rganing",
-    "sub": "Tushuntiradi, misol yechib ko'rsatadi, mashq beradi, xatoni Sokrat usulida topishga yordam beradi — o'zbek, rus va ingliz tillarida.",
+    "hero": "Matematikani doskada dars o'tadigan AI ustoz bilan o'rganing",
+    "sub": "AI ustoz mavzuni soddadan murakkabga olib boradi: doskada qo'lda yozadi, ovoz bilan tushuntiradi, savol beradi va tushunmagan joyingizni boshqacha tushuntiradi. Milliy sertifikat, EGE, SAT va maktab dasturi — o'zbek, rus va ingliz tillarida.",
     "start": "Bepul boshlash",
     "login": "Kirish",
-    "f1": "Ovozli AI darslar",
-    "f1d": "Har bir qadam matn, formula va ovoz bilan tushuntiriladi.",
+    "f1": "Doskadagi AI darslar",
+    "f1d": "Ustoz qo'lda yozib, chizib, ovoz bilan tushuntiradi; «Tushunmadim» desangiz — boshqacha tushuntiradi.",
     "f2": "Aqlli mashq",
     "f2d": "Javob darhol tekshiriladi, xatoda yo'naltiruvchi savollar beriladi.",
     "f3": "Shaxsiy reja",
     "f3d": "Zaif mavzular aniqlanib, kunlik reja tuziladi.",
     "f4": "O'quv markazlari uchun",
-    "f4d": "Guruhlar, uy vazifalari, analitika va jonli darslar."
+    "f4d": "Guruhlar, uy vazifalari, analitika va jonli darslar.",
+    "badge": "5-sinfdan imtihongacha — bitta platformada",
+    "b1": "Bepul boshlash",
+    "b2": "Shaxsiy o'quv yo'li",
+    "b3": "Jonli o'qituvchi bilan darslar",
+    "previewTitle": "Doska darsi · Pifagor teoremasi",
+    "previewDef": "Ta'rif",
+    "previewText": "To'g'ri burchakli uchburchakda gipotenuza kvadrati katetlar kvadratlari yig'indisiga teng.",
+    "previewBoard1": "Pifagor teoremasi",
+    "previewSay": "«Qarang: 3 va 4 ning kvadratlari yig'indisi 25 — bu 5 ning kvadrati!»",
+    "howTitle": "Qanday ishlaydi",
+    "s1": "Maqsadni tanlang",
+    "s1d": "Milliy sertifikat, OTMga kirish, EGE, SAT yoki maktab sinflari — tizim kerakli mavzularni bazadan yig'adi.",
+    "s2": "Diagnostikadan o'ting",
+    "s2d": "20–25 savol: nimani bilishingiz va qayerdan boshlash kerakligi aniqlanadi.",
+    "s3": "Har kuni o'z yo'lingiz bo'yicha",
+    "s3d": "Kunlik reja: doskadagi dars, mashq va takrorlash. Sur'atingiz imtihon sanasiga moslashadi.",
+    "programsTitle": "Dasturlar",
+    "p1": "Milliy sertifikat",
+    "p2": "OTMga kirish testi",
+    "p3": "EGE (profil va baza)",
+    "p4": "OGE",
+    "p5": "SAT · GRE · GMAT",
+    "p6": "1–11-sinf maktab dasturi",
+    "ctaTitle": "Bugun birinchi darsni boshlang",
+    "ctaText": "Ro'yxatdan o'ting, maqsadingizni tanlang — AI ustoz qayerdan boshlashni o'zi ko'rsatadi."
   },
   "auth": {
     "loginTitle": "Hisobingizga kiring",
@@ -197,7 +222,9 @@
     "practiceNow": "Mashqqa o'tish",
     "error": "Darsni yuklab bo'lmadi. Qayta urinib ko'ring.",
     "you": "Siz",
-    "tutor": "O'qituvchi"
+    "tutor": "O'qituvchi",
+    "boardCta": "Bu mavzuni AI ustoz doskada o'tadi",
+    "boardCtaHint": "Qo'lda yozib, ovoz bilan, soddadan murakkabga — xuddi sinfdagidek"
   },
   "admin": {
     "usageTitle": "AI xarajatlari",
@@ -497,7 +524,8 @@
     "confused": "Tushunmadim",
     "confusedQuestion": "Shu joyni tushunmadim. Iltimos, boshqacha, oddiyroq so'zlar va yangi misol bilan qadamma-qadam tushuntiring.",
     "parts": "Dars qismlari",
-    "print": "Konspekt (PDF)"
+    "print": "Konspekt (PDF)",
+    "short": "Doskada"
   },
   "courses": {
     "title": "Kurslar",
@@ -528,7 +556,9 @@
     "preview": "Ko'rish",
     "fromBook": "Kitob asosida: {title}",
     "allDone": "Kurs tugadi! Tabriklaymiz.",
-    "practiceConcept": "Shu tushuncha bo‘yicha mashq"
+    "practiceConcept": "Shu tushuncha bo‘yicha mashq",
+    "emptyHint": "Kurslar — darslik bo'yicha tartibli darslar to'plami. Ular admin tomonidan qo'shiladi. Hozircha mavzular bo'yicha AI darslarni o'rganishingiz mumkin.",
+    "emptyCta": "Mavzularga o'tish"
   },
   "books": {
     "title": "Kitoblar (adabiyotlar)",

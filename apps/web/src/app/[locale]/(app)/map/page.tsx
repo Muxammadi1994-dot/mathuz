@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { BookOpen, Dumbbell } from 'lucide-react';
+import { Presentation, BookOpen, Dumbbell } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { getMasteryMap, getTrackTree, getTracks } from '@/lib/services/curriculum';
@@ -70,6 +70,13 @@ export default async function MapPage({
                           className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-primary"
                         >
                           <BookOpen className="h-4 w-4" aria-hidden /> {t('skill.lesson')}
+                        </Link>
+                        <Link
+                          href={`/stage/topic/${tp.id}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-primary-foreground"
+                          data-testid="map-board-lesson"
+                        >
+                          <Presentation className="h-4 w-4" aria-hidden /> {t('stage.short')}
                         </Link>
                         <Link
                           href={`/skill/${s.id}`}

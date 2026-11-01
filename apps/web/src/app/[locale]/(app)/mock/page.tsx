@@ -18,7 +18,11 @@ export default async function MockList({
   const user = await requireUser(['student']);
   const t = await getTranslations('mock');
   const [tests, results] = await Promise.all([
-    db.mockTest.findMany({ orderBy: { id: 'asc' } }),
+    // program exams (EGE, Milliy sertifikat …) have their own page; their rows are per attempt
+    db.mockTest.findMany({
+      where: { NOT: { id: { startsWith: 'exam-' } } },
+      orderBy: { id: 'asc' },
+    }),
     db.mockTestResult.findMany({
       where: { userId: user.id },
       orderBy: { startedAt: 'desc' },

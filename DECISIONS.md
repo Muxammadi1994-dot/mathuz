@@ -535,3 +535,14 @@ Qarorlar jurnali (SPEC.md 0-bo'lim, 1-band). Format: sana — qaror — sabab.
   isbotlar, imtihon/olimpiada misollari). Obuna sahifasida darajalar jadvali va admin belgilagan namuna darslar ro'yxati.
 - Shaxsiy moslash: darslar umumiy (kesh), shuning uchun moslash dars atrofida — mavzuga kerakli, lekin o'quvchida zaif
   (≥2 urinish, p < 0.6) oldingi tushunchalar darsdan oldin "avval takrorlang" havolalari bilan ko'rsatiladi.
+
+## 27-bosqich — Audit (1-qism) va 28 (2-qism): bosh sahifa
+
+Barcha rollar sahifalari (30 ta) skrinshot bilan ko'rib chiqildi; topilganlar tuzatildi:
+- "Mock testlar" ro'yxatida har bir boshlangan dastur imtihoni (EGE va b.) takror chiqardi — ular o'z sahifasida,
+  ro'yxatdan chiqarildi.
+- Demo o'quvchi dasturga yozilmagan edi (onboarding o'tgandek seed qilinadi).
+- Kurslar bo'sh bo'lsa — tushuntirish va mavzularga yo'llanma.
+- Mavzu darsi sahifasi va xaritada doska darsiga ko'zga tashlanadigan tugma.
+- Bosh sahifa qayta ishlandi: doska darsining ko'rinishi, "qanday ishlaydi" (3 qadam), imkoniyatlar, dasturlar va
+  ro'yxatdan o'tishga chaqiriq; telefonda bir ustunda.

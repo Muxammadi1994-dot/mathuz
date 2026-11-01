@@ -18,7 +18,18 @@ export default async function Courses({ params }: { params: Promise<{ locale: st
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
-      {courses.length === 0 && <p className="text-muted-foreground">{t('empty')}</p>}
+      {courses.length === 0 && (
+        <Card className="space-y-2 text-center" data-testid="courses-empty">
+          <p className="font-medium">{t('empty')}</p>
+          <p className="text-sm text-muted-foreground">{t('emptyHint')}</p>
+          <Link
+            href="/map"
+            className="text-sm font-medium text-primary underline underline-offset-2"
+          >
+            {t('emptyCta')}
+          </Link>
+        </Card>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         {courses.map((c) => {
           const e = c.enrollments[0];

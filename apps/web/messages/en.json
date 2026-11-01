@@ -67,18 +67,43 @@
     "admin": "Administrator"
   },
   "landing": {
-    "hero": "Learn math with a personal AI tutor",
-    "sub": "It explains, works through examples, gives practice and helps you find mistakes the Socratic way — in Uzbek, Russian and English.",
+    "hero": "Learn math with an AI teacher who teaches at the board",
+    "sub": "The AI teacher takes you from simple to complex: writes on the board by hand, explains by voice, asks questions and explains again whatever you did not get. National Certificate, EGE, SAT and the school curriculum — in Uzbek, Russian and English.",
     "start": "Start for free",
     "login": "Log in",
-    "f1": "Voiced AI lessons",
-    "f1d": "Every step is explained with text, formulas and voice.",
+    "f1": "AI lessons at the board",
+    "f1d": "The teacher writes by hand, draws and explains by voice; press “I don’t get it” for another explanation.",
     "f2": "Smart practice",
     "f2d": "Answers are checked instantly; mistakes get guiding questions.",
     "f3": "Personal plan",
     "f3d": "Weak topics are detected and a daily plan is built.",
     "f4": "For learning centers",
-    "f4d": "Groups, homework, analytics and live lessons."
+    "f4d": "Groups, homework, analytics and live lessons.",
+    "badge": "From grade 5 to the exam — on one platform",
+    "b1": "Free to start",
+    "b2": "A personal learning path",
+    "b3": "Lessons with live teachers",
+    "previewTitle": "Board lesson · Pythagorean theorem",
+    "previewDef": "Definition",
+    "previewText": "In a right triangle the square of the hypotenuse equals the sum of the squares of the legs.",
+    "previewBoard1": "Pythagorean theorem",
+    "previewSay": "“Look: the squares of 3 and 4 add up to 25 — the square of 5!”",
+    "howTitle": "How it works",
+    "s1": "Choose your goal",
+    "s1d": "National Certificate, university entrance, EGE, SAT or school grades — the system collects the topics you need.",
+    "s2": "Take the diagnostic",
+    "s2d": "20–25 questions show what you know and where to start.",
+    "s3": "Follow your path every day",
+    "s3d": "A daily plan: a board lesson, practice and reviews. The pace adapts to your exam date.",
+    "programsTitle": "Programs",
+    "p1": "National Certificate",
+    "p2": "University entrance test",
+    "p3": "EGE (profile & basic)",
+    "p4": "OGE",
+    "p5": "SAT · GRE · GMAT",
+    "p6": "School curriculum, grades 1–11",
+    "ctaTitle": "Start your first lesson today",
+    "ctaText": "Sign up and choose your goal — the AI teacher shows you where to start."
   },
   "auth": {
     "loginTitle": "Log in to your account",
@@ -197,7 +222,9 @@
     "practiceNow": "Go to practice",
     "error": "Couldn't load the lesson. Please try again.",
     "you": "You",
-    "tutor": "Tutor"
+    "tutor": "Tutor",
+    "boardCta": "Learn this topic at the board with the AI teacher",
+    "boardCtaHint": "Written by hand, explained by voice, from simple to complex — like in class"
   },
   "admin": {
     "usageTitle": "AI costs",
@@ -497,7 +524,8 @@
     "confused": "I don't get it",
     "confusedQuestion": "I didn't understand this part. Please explain it differently — in simpler words, with a new example, step by step.",
     "parts": "Lesson parts",
-    "print": "Handout (PDF)"
+    "print": "Handout (PDF)",
+    "short": "At the board"
   },
   "courses": {
     "title": "Courses",
@@ -528,7 +556,9 @@
     "preview": "Preview",
     "fromBook": "Based on the book: {title}",
     "allDone": "Course complete! Congratulations.",
-    "practiceConcept": "Practice this concept"
+    "practiceConcept": "Practice this concept",
+    "emptyHint": "Courses are ordered lessons that follow a textbook; the admin adds them. Meanwhile, learn topic by topic with AI lessons.",
+    "emptyCta": "Go to topics"
   },
   "books": {
     "title": "Books (literature)",
