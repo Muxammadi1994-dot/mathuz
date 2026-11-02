@@ -1,0 +1,47 @@
+# Oltin zaxira: qo'lda yozilgan namunaviy darslar
+
+## Bu nima
+
+Oltin dars — tajribali ustoz yozgandek tayyorlangan to'liq dars. Uning formati AI dars mexanizmi yozadigan dars bilan
+**aynan bir xil**: reja (6–9 qism) → har qism uchun darslik sahifasi (LaTeX) va doska ssenariysi (ustoz nima deydi,
+doskaga nima yozadi va chizadi, qachon savol beradi). Darslar repozitoriyda turadi:
+`packages/ai/src/golden/lessons/<mavzu>.<til>.ts`.
+
+## Tizimda qayerda ishlatiladi
+
+| # | Qayerda | Nima beradi |
+|---|---|---|
+| 1 | **Tayyor dars** (`apps/web/prisma/seed-golden.ts`) | Server yangilanganda oltin darslar bazaga «To'liq» daraja sifatida yoziladi. O'quvchi mavzuni ochganda dars **darhol** chiqadi — kutish yo'q, AI xarajati **$0**. Demo rejimda ham ishlaydi. |
+| 2 | **AI uchun uslub namunasi** (`exemplarFor` → `planLesson` / `writeSegment`) | Oltin darsi hali yo'q mavzu (yangi mavzu, kitob kursi, «Chuqur» daraja) uchun AI dars yozganda unga sinfi eng yaqin oltin dars beriladi: reja tuzuvchi — butun rejani, qism yozuvchi — o'sha turdagi (misollar, tipik xatolar…) bitta qismni ko'radi. Ko'rsatma: «sifat, chuqurlik, ohang va doska uslubini shunga moslang, mazmunini ko'chirmang». |
+| 3 | **Sifat o'lchovi** (admin → «Darslar») | Oltin darslar «Oltin» belgisi bilan ko'rinadi; AI darslarni ular bilan solishtirasiz. Admin oltin darsni tahrirlasa, u adminniki bo'ladi va keyingi yangilanishlar uni ustidan yozmaydi. |
+| 4 | **Sifat nazorati** (`apps/web/test/golden.test.ts`, `scripts/check-golden.ts`) | Har oltin dars AI darslar o'tadigan tekshiruvdan va undan ham qattiqrog'idan o'tadi: KaTeX, doska qatorlari, chizma koordinatalari, savollar kaliti, kamida 6 qism, misollar va tipik xatolar qismi, ≥20 qadam, ≥3 savol. |
+
+«Chuqur» daraja (Pro) uchun AI oltin darsni namuna qilib, undan chuqurroq dars yozadi; oltin dars u tayyor bo'lguncha
+ko'rsatib turiladi.
+
+## Namunaviy darslar (birinchi to'rttasi)
+
+| Dars | Kim uchun | Nimani ko'rsatadi | Qayerda ishlatiladi |
+|---|---|---|---|
+| `school-g6-s1.uz` — Kasrlar ustida amallar | 6-sinf | Kichik yosh uslubi: shokolad/lenta modellari, yuza modeli chizmada, mehribon ohang, 6 misol zinapoyasi | 5–6-sinf mavzulari uchun AI namunasi; 6-sinf o'quvchilariga tayyor dars |
+| `school-g8-s4.uz` — Pifagor teoremasi va o'xshashlik | 8-sinf | Kashf qilish (3-4-5, 5-12-13), o'xshash uchburchaklar orqali isbot, teskari teorema, chizmalar, tipik xatolar | 7–9-sinf mavzulari uchun namuna; Milliy sertifikat geometriyasi |
+| `school-g10-s2.uz` — Ko'rsatkichli va logarifmik funksiyalar | 10-sinf | Qat'iy ta'riflar va xossalar isboti, `y=2^x` va `y=log₂x` grafiklari, aniqlanish sohasi tekshiruvi | 10–11-sinf va imtihon mavzulari uchun namuna |
+| `sat-alg-systems-t.en` — Systems of linear equations | SAT (ingliz) | Imtihon strategiyalari: tez usulni tanlash, «nechta yechim» savollari, SAT tuzoqlari, Desmos bilan tekshirish | SAT/GRE/GMAT mavzulari uchun namuna; SAT o'quvchilariga tayyor dars |
+
+## To'liq zaxira rejasi
+
+| Navbat | Qamrov | Til | Darslar |
+|---|---|---|---|
+| 1 | Maktab mavzulari 1–11-sinf (43 ta bo'lim) | o'zbek | 43 |
+| 2 | SAT (19 mavzu) | ingliz | 19 |
+| 3 | Imtihon dasturlari: Milliy sertifikat, abituriyent (o'zbek); EGE, OGE (rus); GRE, GMAT (ingliz) | turlicha | ~37 |
+| 4 | Maktab mavzularining rus va ingliz tarjimalari | rus, ingliz | 86 |
+
+Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin endi doim oltin namuna bilan.
+
+## Yangi oltin dars qo'shish
+
+1. `packages/ai/src/golden/lessons/<mavzuId>.<til>.ts` faylini yozing (namuna: `school-g8-s4.uz.ts`).
+2. Tekshiring: `cd apps/web && npx tsx scripts/check-golden.ts ../../packages/ai/src/golden/lessons/<fayl>.ts`
+3. Ro'yxatga qo'shing: `node packages/ai/scripts/golden-registry.mjs`
+4. Testlar: `pnpm --filter @mathuz/web test`. Serverda yangilanganda dars bazaga o'zi yoziladi.

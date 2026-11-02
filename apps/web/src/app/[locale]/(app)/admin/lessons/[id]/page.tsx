@@ -41,6 +41,8 @@ export default async function EditLesson({
           ...(row.contentJson as object),
           materialLatex: latex,
           editedAt: new Date().toISOString(),
+          // an edited golden lesson is the admin's now: the seed must not overwrite it
+          golden: false,
         } as Prisma.InputJsonValue,
       },
     });

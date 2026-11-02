@@ -72,7 +72,17 @@ export interface EngineInput {
   /** "the book does it this way" notes and the prerequisites' titles */
   methodNotes?: string;
   prerequisites?: string[];
+  /** a golden lesson on another topic: the quality and style to match (not content to copy) */
+  exemplar?: {
+    topic: string;
+    plan: LessonPlan;
+    segments: Partial<Record<string, LessonSegment>>;
+  };
 }
+
+const EXEMPLAR_NOTE =
+  'The "exemplar" is a lesson written by an expert teacher on ANOTHER topic. Match its quality, depth, tone, ' +
+  'pacing and board style (line-by-line derivations, colours, questions to the student); never copy its content.';
 
 const LANG: Record<Locale, string> = { uz: 'Uzbek (Latin script)', ru: 'Russian', en: 'English' };
 
@@ -138,7 +148,7 @@ export function planLesson(
     effort: 'high',
     system: system(
       input,
-      `TASK: design the lesson PLAN only (no full texts yet). Choose the segments from the method above in a logical order, adapted to this topic. ${input.sourceText ? 'Follow the provided source (knowledge base or textbook): its definitions, notation and order; you may add better examples and explanations.' : ''}`,
+      `${input.exemplar ? EXEMPLAR_NOTE + '\n' : ''}TASK: design the lesson PLAN only (no full texts yet). Choose the segments from the method above in a logical order, adapted to this topic. ${input.sourceText ? 'Follow the provided source (knowledge base or textbook): its definitions, notation and order; you may add better examples and explanations.' : ''}`,
     ),
     messages: [
       {
@@ -150,6 +160,9 @@ export function planLesson(
           prerequisites: input.prerequisites,
           methodNotes: input.methodNotes,
           source: input.sourceText?.slice(0, 40_000),
+          ...(input.exemplar
+            ? { exemplar: { topic: input.exemplar.topic, plan: input.exemplar.plan } }
+            : {}),
         }),
       },
     ],
@@ -171,6 +184,11 @@ export interface SegmentInput {
   fixNotes?: string[];
 }
 
+function exemplarSegment(s: SegmentInput): LessonSegment | undefined {
+  const ex = s.input.exemplar?.segments;
+  return ex?.[s.segment.kind] ?? ex?.example;
+}
+
 export function writeSegment(
   ai: AiProvider,
   s: SegmentInput,
@@ -182,7 +200,7 @@ export function writeSegment(
     effort: 'medium',
     system: system(
       s.input,
-      `TASK: write ONE segment of the lesson in full: its textbook material and its board script (3–7 steps).
+      `${s.input.exemplar ? EXEMPLAR_NOTE + '\n' : ''}TASK: write ONE segment of the lesson in full: its textbook material and its board script (3–7 steps).
 ${BOARD_RULES}
 ${LATEX_RULES}
 Stay consistent with the plan and with what was already taught; do not repeat earlier segments.${
@@ -200,6 +218,15 @@ Stay consistent with the plan and with what was already taught; do not repeat ea
           segment: s.segment,
           source: s.input.sourceText?.slice(0, 30_000),
           methodNotes: s.input.methodNotes,
+          ...(exemplarSegment(s)
+            ? {
+                exemplar: {
+                  topic: s.input.exemplar!.topic,
+                  segmentKind: s.segment.kind,
+                  segment: exemplarSegment(s),
+                },
+              }
+            : {}),
         }),
       },
     ],

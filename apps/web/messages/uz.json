@@ -938,7 +938,7 @@
   },
   "adminLessons": {
     "title": "AI ustoz darslari",
-    "hint": "Har bir dars bir marta yoziladi va hamma o'quvchiga keshdan beriladi. «Namuna» deb belgilangan darslar har qanday tarifda (bepulda ham) ochiq — yuqori obunalar reklamasi. Qolgan yuqori darajali darslarning faqat birinchi qismi ko'rinadi.",
+    "hint": "Har bir dars bir marta yoziladi va hamma o'quvchiga keshdan beriladi. «Namuna» deb belgilangan darslar har qanday tarifda (bepulda ham) ochiq — yuqori obunalar reklamasi. Qolgan yuqori darajali darslarning faqat birinchi qismi ko'rinadi. «Oltin» — qo'lda yozilgan namunaviy darslar (AI'siz, AI uchun ham uslub namunasi); tahrirlansa, sizniki bo'ladi.",
     "topic": "Mavzu",
     "level": "Daraja",
     "size": "Hajmi",
@@ -953,7 +953,8 @@
     "rewrite": "Qayta yozish",
     "delete": "O'chirish",
     "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi.",
-    "edit": "Tahrirlash"
+    "edit": "Tahrirlash",
+    "golden": "Oltin"
   },
   "navGroup": {
     "learn": "O'qish",

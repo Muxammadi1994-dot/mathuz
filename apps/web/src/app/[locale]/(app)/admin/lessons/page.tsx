@@ -63,7 +63,12 @@ export default async function AdminLessons({ params }: { params: Promise<{ local
                     <Badge tone={deep ? 'warning' : 'default'}>
                       {deep ? t('deep') : t('full')}
                     </Badge>{' '}
-                    {r.showcase && <Badge tone="success">{t('showcase')}</Badge>}
+                    {r.showcase && <Badge tone="success">{t('showcase')}</Badge>}{' '}
+                    {(c as { golden?: boolean }).golden && (
+                      <Badge tone="warning" data-testid="golden-badge">
+                        {t('golden')}
+                      </Badge>
+                    )}
                   </Td>
                   <Td>
                     {t('sizeValue', {

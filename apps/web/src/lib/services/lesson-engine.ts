@@ -2,6 +2,7 @@ import 'server-only';
 import type { Prisma, PlanTier } from '@prisma/client';
 import {
   assembleLesson,
+  exemplarFor,
   getAiProvider,
   mockLessonPlan,
   mockLessonSegment,
@@ -75,12 +76,14 @@ export async function topicEngineInput(
     .map((i) => loc(i.content, locale))
     .join('\n');
   const grades = skills.map((s) => s.gradeFrom).filter((g): g is number => g != null);
+  const grade = grades.length ? Math.min(...grades) : null;
   return {
     locale,
     depth,
+    exemplar: exemplarFor({ locale, grade, topicId }),
     topic: loc(topic.title, locale),
     program: loc(topic.unit.track.title, locale),
-    grade: grades.length ? Math.min(...grades) : null,
+    grade,
     objectives: skills.map((s) => loc(s.title, locale)),
     prerequisites: [
       ...new Set(
@@ -191,12 +194,19 @@ export async function runTopicLessonJob(
 }
 
 async function storedLessons(topicId: string, locale: Locale) {
+  // golden lessons are stored without the demo suffix, so they are served in every mode
+  const levels = [...new Set(DEPTHS.flatMap((d) => [boardLevel(d), `board-${d}`]))];
   const rows = await db.lesson.findMany({
-    where: { topicId, locale, level: { in: DEPTHS.map(boardLevel) }, variant: 0 },
+    where: { topicId, locale, level: { in: levels }, variant: 0 },
   });
+  const isGolden = (r: (typeof rows)[number]) =>
+    (r.contentJson as { golden?: boolean } | null)?.golden === true;
+  // in demo mode only golden rows may come from the real level
+  const usable = rows.filter((r) => DEPTHS.some((d) => boardLevel(d) === r.level) || isGolden(r));
+  usable.sort((a, b) => Number(isGolden(a)) - Number(isGolden(b))); // golden last = wins below
   const by = new Map<LessonDepth, { lesson: BoardLesson; showcase: boolean; id: string }>();
-  for (const r of rows) {
-    const depth = DEPTHS.find((d) => boardLevel(d) === r.level)!;
+  for (const r of usable) {
+    const depth = DEPTHS.find((d) => r.level.startsWith(`board-${d}`))!;
     const parsed = stageLessonSchema.safeParse(r.contentJson);
     if (parsed.success)
       by.set(depth, {
@@ -350,6 +360,7 @@ export async function courseEngineInput(lessonId: string, locale: Locale): Promi
     topic: lesson.title,
     program: lesson.course.title,
     grade: lesson.course.book?.grade ?? null,
+    exemplar: exemplarFor({ locale, grade: lesson.course.book?.grade ?? null }),
     objectives: lesson.objectives,
     prerequisites: previous.map((p) => p.title).reverse(),
     sourceText: lesson.course.bookId

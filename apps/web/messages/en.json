@@ -938,7 +938,7 @@
   },
   "adminLessons": {
     "title": "AI teacher lessons",
-    "hint": "Every lesson is written once and served to all students from the cache. Lessons marked “showcase” are open on every plan (even free) — an advertisement for the higher plans. Other higher-level lessons show only their first part.",
+    "hint": "Every lesson is written once and served to all students from the cache. Lessons marked “showcase” are open on every plan (even free) — an advertisement for the higher plans. Other higher-level lessons show only their first part. “Golden” — hand-written model lessons (no AI cost, also the style model for the AI); once edited they are yours.",
     "topic": "Topic",
     "level": "Level",
     "size": "Size",
@@ -953,7 +953,8 @@
     "rewrite": "Rewrite",
     "delete": "Delete",
     "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board.",
-    "edit": "Edit"
+    "edit": "Edit",
+    "golden": "Golden"
   },
   "navGroup": {
     "learn": "Learn",
