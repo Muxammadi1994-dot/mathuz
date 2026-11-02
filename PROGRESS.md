@@ -285,3 +285,8 @@ tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshir
 - **Maktab dasturi kengaytirildi:** +61 tushuncha va 18 yangi bo'lim (jami 168 tushuncha), har biri uch tilda nazariya,
   3 misol va 15 savol (SymPy bilan tekshiriladi). Mavjud mavzu id'lari o'zgarmadi.
 - Testlar: content 25, verifier 2640, web 413, e2e 40.
+
+## Oltin zaxira uch tilda
+
+- Maktab dasturining barcha 61 bo'limi uchun oltin dars o'zbek, rus va ingliz tillarida (183) + imtihon dasturlari
+  (56) = **239 tayyor dars**. Hammasi KaTeX, doska, savol kaliti va matn tekshiruvidan o'tadi (718 test).

@@ -28,7 +28,7 @@ ko'rsatib turiladi.
 | `school-g10-s2.uz` — Ko'rsatkichli va logarifmik funksiyalar | 10-sinf | Qat'iy ta'riflar va xossalar isboti, `y=2^x` va `y=log₂x` grafiklari, aniqlanish sohasi tekshiruvi | 10–11-sinf va imtihon mavzulari uchun namuna |
 | `sat-alg-systems-t.en` — Systems of linear equations | SAT (ingliz) | Imtihon strategiyalari: tez usulni tanlash, «nechta yechim» savollari, SAT tuzoqlari, Desmos bilan tekshirish | SAT/GRE/GMAT mavzulari uchun namuna; SAT o'quvchilariga tayyor dars |
 
-## Zaxira holati: 117 dars
+## Zaxira holati: 239 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -40,7 +40,7 @@ ko'rsatib turiladi.
 | OGE | 4 | rus | ✅ |
 | GRE | 10 | ingliz | ✅ |
 | GMAT | 5 | ingliz | ✅ |
-| Maktab darslarining rus va ingliz tarjimalari | 122 | rus, ingliz | keyingi bosqich |
+| Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
