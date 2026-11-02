@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import type { Locale } from '@mathuz/ai';
+import { stageLessonSchema, type Locale, type StageLesson } from '@mathuz/ai';
 import { requireUser } from '@/lib/auth/guard';
 import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
@@ -17,12 +17,33 @@ export default async function TopicStage({
   searchParams,
 }: {
   params: Promise<{ locale: string; topicId: string }>;
-  searchParams: Promise<{ step?: string }>;
+  searchParams: Promise<{ step?: string; lesson?: string }>;
 }) {
   const { locale, topicId } = await params;
-  const askedStep = Number((await searchParams).step);
+  const sp = await searchParams;
+  const askedStep = Number(sp.step);
   setRequestLocale(locale);
   const user = await requireUser();
+  // admin preview of one stored lesson (any level), without starting any AI work
+  if (user.role === 'admin' && sp.lesson) {
+    const row = await db.lesson.findFirst({ where: { id: sp.lesson, topicId } });
+    const parsed = row ? stageLessonSchema.safeParse(row.contentJson) : null;
+    if (!row || !parsed?.success) notFound();
+    const lesson = row.contentJson as unknown as StageLesson;
+    return (
+      <StagePlayer
+        source={{ kind: 'topic', id: topicId }}
+        lesson={lesson}
+        locale={row.locale}
+        voice={voiceProvider()}
+        startStep={
+          Number.isInteger(askedStep) && askedStep >= 0
+            ? Math.min(askedStep, lesson.steps.length - 1)
+            : 0
+        }
+      />
+    );
+  }
   if (user.role === 'student') await markMilestone(user.id, 'lesson');
   if (!(await db.topic.findUnique({ where: { id: topicId } }))) notFound();
   const r = await resolveTopicStage(topicId, locale as Locale, user);

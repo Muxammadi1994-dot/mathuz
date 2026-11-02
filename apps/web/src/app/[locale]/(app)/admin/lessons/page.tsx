@@ -52,7 +52,7 @@ export default async function AdminLessons({ params }: { params: Promise<{ local
                 <tr key={r.id} data-testid="lesson-row">
                   <td className="px-3 py-2">
                     <Link
-                      href={`/stage/topic/${r.topicId}`}
+                      href={`/stage/topic/${r.topicId}?lesson=${r.id}`}
                       className="text-primary underline-offset-2 hover:underline"
                     >
                       {loc(r.topic.title, locale)}
@@ -97,6 +97,14 @@ export default async function AdminLessons({ params }: { params: Promise<{ local
                         {r.showcase ? t('unshowcase') : t('makeShowcase')}
                       </Button>
                     </form>
+                    <Button asChild size="sm" variant="ghost">
+                      <Link
+                        href={`/stage/topic/${r.topicId}?lesson=${r.id}`}
+                        data-testid="view-lesson"
+                      >
+                        {t('view')}
+                      </Link>
+                    </Button>
                     <Button asChild size="sm" variant="ghost">
                       <Link href={`/admin/lessons/${r.id}`} data-testid="edit-lesson">
                         {t('edit')}

@@ -954,7 +954,8 @@
     "delete": "Delete",
     "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board.",
     "edit": "Edit",
-    "golden": "Golden"
+    "golden": "Golden",
+    "view": "View"
   },
   "navGroup": {
     "learn": "Learn",
