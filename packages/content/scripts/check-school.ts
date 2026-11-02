@@ -17,7 +17,22 @@ import type { SkillDef } from '../src/gen/types';
 
 const files = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ['primary', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11'];
+  : [
+      'primary',
+      'g5',
+      'g6',
+      'g7',
+      'g8',
+      'g9',
+      'g10',
+      'g11',
+      'ext-g1-2',
+      'ext-g3-4',
+      'ext-g5-6',
+      'ext-g7-8',
+      'ext-g9-10',
+      'ext-g11',
+    ];
 const known = new Set([
   ...Object.values(SCHOOL).flatMap((secs) => secs.flatMap((s) => s.concepts.map((c) => c[0]))),
   ...PROGRAMS.flatMap((p) =>

@@ -18,7 +18,7 @@ test('admin edits a lesson material in LaTeX with a live preview; the handout pr
   await page
     .getByTestId('lesson-row')
     .filter({ hasText: 'Expressions and equations' })
-    .filter({ hasText: 'EN' })
+    .filter({ hasText: /\bEN\b/ })
     .first()
     .getByTestId('edit-lesson')
     .click();

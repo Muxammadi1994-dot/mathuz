@@ -273,3 +273,15 @@ tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshir
 - Ota-ona hisobotida: tugatilgan AI darslar, uy vazifalari (bajarildi/jami), farzand hali tushunmagan joylar.
 - O'qituvchi uy vazifasiga "avval AI ustoz darsini ko'rish"ni biriktira oladi.
 - Testlar: web 107, content 25, verifier 1725, e2e 39.
+
+## Oltin zaxira, matematik atamalarni o'qish, dasturni kengaytirish
+
+- **Oltin zaxira: 99 dars** — maktab 1–11 (43), SAT (19), Milliy sertifikat (8), abituriyent (4), EGE (6, rus),
+  OGE (4, rus), GRE (10), GMAT (5). Tayyor dars sifatida bazaga yoziladi (AI xarajati 0), AI uchun uslub namunasi,
+  admin ro'yxatida «Oltin» belgisi; har biri KaTeX/doska/savollar va qo'shimcha sifat tekshiruvidan o'tadi.
+- **Ovozli o'qish:** o'lchov birliklari (km → kilometr, sm² → kvadrat santimetr, km/soat → soatiga … kilometr,
+  ruscha son bilan kelishuv), nuqta nomlari harfma-harf, grek harflari, qisqartmalar (EKUB, т.е., GCD), log asosi,
+  vektor, kesma, shtrix, to'plam va mantiq belgilari. Barcha oltin darslar shu qoidalar bilan tekshirildi.
+- **Maktab dasturi kengaytirildi:** +61 tushuncha va 18 yangi bo'lim (jami 168 tushuncha), har biri uch tilda nazariya,
+  3 misol va 15 savol (SymPy bilan tekshiriladi). Mavjud mavzu id'lari o'zgarmadi.
+- Testlar: content 25, verifier 2640, web 413, e2e 40.

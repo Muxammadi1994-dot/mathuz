@@ -60,6 +60,7 @@ test('showcase and teaser: a free student sees a showcase lesson in full and onl
   const row = admin
     .getByTestId('lesson-row')
     .filter({ hasText: 'Operations with fractions' })
+    .filter({ hasText: /\bEN\b/ })
     .first();
   await row.getByTestId('toggle-showcase').click();
   await expect(admin.getByTestId('lessons-table')).toContainText('Showcase');
@@ -75,10 +76,15 @@ test('showcase and teaser: a free student sees a showcase lesson in full and onl
   await admin
     .getByTestId('lesson-row')
     .filter({ hasText: 'Operations with fractions' })
+    .filter({ hasText: /\bEN\b/ })
     .first()
     .getByTestId('toggle-showcase')
     .click();
   await expect(
-    admin.getByTestId('lesson-row').filter({ hasText: 'Operations with fractions' }).first(),
+    admin
+      .getByTestId('lesson-row')
+      .filter({ hasText: 'Operations with fractions' })
+      .filter({ hasText: /\bEN\b/ })
+      .first(),
   ).not.toContainText('Showcase');
 });

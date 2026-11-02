@@ -79,7 +79,7 @@ describe('question bank', () => {
     const bySkill = new Map<string, number[]>();
     for (const q of cur.questions)
       bySkill.set(q.skillId, [...(bySkill.get(q.skillId) ?? []), q.difficulty]);
-    expect(bySkill.size).toBe(22 + 87);
+    expect(bySkill.size).toBe(22 + 87 + 61);
     for (const [id, d] of bySkill) {
       expect(d.length, id).toBeGreaterThanOrEqual(15);
       expect(new Set(d).size, id).toBe(3);
