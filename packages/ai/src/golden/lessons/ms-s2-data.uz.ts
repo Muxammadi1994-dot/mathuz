@@ -10,7 +10,12 @@ type P = [number, number];
 /** Ustunli diagramma ustuni: chap chekka x0, kengligi 2, asosi y = −4, balandligi h (1 o'quvchi = 0,5 katak). */
 const bar = (x0: number, h: number, grade: string, count: string) => ({
   type: 'polygon' as const,
-  points: [[x0, -4], [x0 + 2, -4], [x0 + 2, -4 + h], [x0, -4 + h]] as P[],
+  points: [
+    [x0, -4],
+    [x0 + 2, -4],
+    [x0 + 2, -4 + h],
+    [x0, -4 + h],
+  ] as P[],
   labels: [grade, '', count, ''],
 });
 
@@ -24,15 +29,15 @@ export const lesson: GoldenLesson = {
     objectives: [
       "O'rta arifmetik, mediana, moda va kenglikni tez topa oladi, yo'qolgan qiymatni «yig'indi = o'rtacha × soni» bilan hisoblay oladi",
       "Tartib muhimligiga qarab ko'paytirish qoidasi, $P_n$, $A_n^k$ yoki $C_n^k$ ni to'g'ri tanlay oladi",
-      "Klassik ehtimollikni hisoblay oladi va «kamida bitta» masalalarini qarama-qarshi hodisa orqali yecha oladi",
+      'Klassik ehtimollikni hisoblay oladi va «kamida bitta» masalalarini qarama-qarshi hodisa orqali yecha oladi',
       'Kombinatorika va ehtimollik birlashgan imtihon masalalarini (shar, soqqa, komissiya) yecha oladi',
       r`Javobni tez tekshirish usullarini qo'llay oladi: $0 \le P \le 1$, $C_n^k = C_n^{n-k}$, o'rtacha min va max orasida`,
     ],
     prerequisites: [
-      "Oddiy kasrlar bilan amallar va qisqartirish",
-      "Foiz va ulush",
+      'Oddiy kasrlar bilan amallar va qisqartirish',
+      'Foiz va ulush',
       "Ko'paytirish jadvali va faktorial tushunchasi",
-      "9-sinf kombinatorika va ehtimollik asoslari",
+      '9-sinf kombinatorika va ehtimollik asoslari',
     ],
     durationMin: 40,
     segments: [
@@ -75,7 +80,7 @@ export const lesson: GoldenLesson = {
           "Raqamlardan son tuzishda 0 birinchi o'rinda turolmaydi",
         ],
         exampleIdeas: [
-          "0, 1, 2, 3, 4 dan takrorlanmas uch xonali sonlar: 4 · 4 · 3 = 48",
+          '0, 1, 2, 3, 4 dan takrorlanmas uch xonali sonlar: 4 · 4 · 3 = 48',
           "8 kishidan komissiya C(8,3) = 56, rais-o'rinbosar-kotib A(8,3) = 336",
           'Doiraviy turnir, 6 jamoa: C(6,2) = 15',
         ],
@@ -84,10 +89,10 @@ export const lesson: GoldenLesson = {
         id: 'probability',
         kind: 'method',
         title: '3-tur: klassik ehtimollik',
-        goal: "Ehtimollikni qulay natijalarni sanash va qarama-qarshi hodisa orqali topish",
+        goal: 'Ehtimollikni qulay natijalarni sanash va qarama-qarshi hodisa orqali topish',
         keyPoints: [
           r`$P(A) = \frac{m}{n}$, $0 \le P(A) \le 1$`,
-          "Ikki soqqa: 36 ta teng imkoniyatli natija",
+          'Ikki soqqa: 36 ta teng imkoniyatli natija',
           r`«Kamida bitta»: $P = 1 - P(\text{hech biri})$`,
         ],
         exampleIdeas: [
@@ -100,7 +105,7 @@ export const lesson: GoldenLesson = {
         id: 'examples',
         kind: 'example',
         title: 'Imtihon darajasidagi masalalar',
-        goal: "Kombinatorika bilan ehtimollik va chastota jadvali bilan statistika birlashgan masalalarni yechish",
+        goal: 'Kombinatorika bilan ehtimollik va chastota jadvali bilan statistika birlashgan masalalarni yechish',
         keyPoints: [
           r`Shar masalasi: $P = \frac{C_{\text{qulay}}}{C_{\text{hammasi}}}$`,
           "Har xil rang: ko'paytirish qoidasi bilan sanash",
@@ -142,7 +147,7 @@ export const lesson: GoldenLesson = {
         id: 'summary',
         kind: 'summary',
         title: 'Xulosa va keyingi mashqlar',
-        goal: "Blokning asosiy usullarini jamlash va nimani mashq qilishni belgilash",
+        goal: 'Blokning asosiy usullarini jamlash va nimani mashq qilishni belgilash',
         keyPoints: [
           "Statistik topshiriqlarda asosiy kalit — «yig'indi = o'rtacha × soni» va medianani faqat tartiblangan qatordan olish.",
           "Kombinatorikada avval «tartib muhimmi?» degan savolga javob beramiz: muhim bo'lsa $A_n^k$, muhim bo'lmasa $C_n^k$, ketma-ket tanlovda esa ko'paytirish qoidasi.",
@@ -179,7 +184,11 @@ Bu blokda uchta asosiy vosita bor:
         {
           say: r`Bu blokda uchta vosita bor: statistika — o'rtacha, mediana, moda; kombinatorika — faktorial, o'rinlashtirish va guruhlash; ehtimollik — qulay natijalar sonini barcha natijalar soniga bo'lish. Qizdirib olamiz: 2, 4 va 9 sonlarining o'rta arifmetigi nechaga teng?`,
           board: [
-            { type: 'write', text: r`Statistika: $\bar{x} = \frac{x_1 + \ldots + x_n}{n}$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`Statistika: $\bar{x} = \frac{x_1 + \ldots + x_n}{n}$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`Kombinatorika: $n!$, $A_n^k$, $C_n^k$`, color: BLUE },
             { type: 'write', text: r`Ehtimollik: $P(A) = \frac{m}{n}$`, color: BLUE },
             { type: 'box', color: RED },
@@ -297,10 +306,41 @@ a) Tartib muhim emas: $C_8^3 = \frac{8 \cdot 7 \cdot 6}{1 \cdot 2 \cdot 3} = 56$
           say: r`Misol: 0, 1, 2, 3, 4 raqamlaridan takrorlanmas uch xonali sonlar. Uchta katak chizamiz. Birinchi katakka nol qo'yib bo'lmaydi — to'rt usul. Ikkinchisiga qolgan to'rttadan biri, endi nol ham mumkin. Uchinchisiga — uchtadan biri. Jami 48.`,
           board: [
             { type: 'write', text: r`Raqamlar: $0, 1, 2, 3, 4$; uch xonali son`, color: BLUE },
-            { type: 'polygon', points: [[-5, -3], [-3, -3], [-3, -1], [-5, -1]], labels: ['4', '', '', ''] },
-            { type: 'polygon', points: [[-1, -3], [1, -3], [1, -1], [-1, -1]], labels: ['4', '', '', ''] },
-            { type: 'polygon', points: [[3, -3], [5, -3], [5, -1], [3, -1]], labels: ['3', '', '', ''] },
-            { type: 'write', text: r`$4 \cdot 4 \cdot 3 = 48$ (birinchi raqam $\ne 0$)`, color: GREEN },
+            {
+              type: 'polygon',
+              points: [
+                [-5, -3],
+                [-3, -3],
+                [-3, -1],
+                [-5, -1],
+              ],
+              labels: ['4', '', '', ''],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [-1, -3],
+                [1, -3],
+                [1, -1],
+                [-1, -1],
+              ],
+              labels: ['4', '', '', ''],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [3, -3],
+                [5, -3],
+                [5, -1],
+                [3, -1],
+              ],
+              labels: ['3', '', '', ''],
+            },
+            {
+              type: 'write',
+              text: r`$4 \cdot 4 \cdot 3 = 48$ (birinchi raqam $\ne 0$)`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -308,7 +348,10 @@ a) Tartib muhim emas: $C_8^3 = \frac{8 \cdot 7 \cdot 6}{1 \cdot 2 \cdot 3} = 56$
           board: [
             { type: 'newPage' },
             { type: 'write', text: '8 kishidan 3 tasi:', color: BLUE },
-            { type: 'write', text: r`Komissiya: $C_8^3 = \frac{8 \cdot 7 \cdot 6}{1 \cdot 2 \cdot 3} = 56$` },
+            {
+              type: 'write',
+              text: r`Komissiya: $C_8^3 = \frac{8 \cdot 7 \cdot 6}{1 \cdot 2 \cdot 3} = 56$`,
+            },
             { type: 'write', text: r`Lavozimlar: $A_8^3 = 8 \cdot 7 \cdot 6 = 336$` },
             { type: 'write', text: r`$336 = 56 \cdot 3!$`, color: RED },
           ],
@@ -366,7 +409,10 @@ Hech bir marta gerb tushmasligi: $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$. Dem
             { type: 'newPage' },
             { type: 'formula', latex: r`P(\text{kamida bitta}) = 1 - P(\text{hech biri})` },
             { type: 'box', color: RED },
-            { type: 'write', text: r`$P(\text{gerb yo'q}) = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$` },
+            {
+              type: 'write',
+              text: r`$P(\text{gerb yo'q}) = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$`,
+            },
             { type: 'write', text: r`$P = 1 - \frac{1}{8} = \frac{7}{8}$`, color: GREEN },
           ],
           check: {
@@ -412,8 +458,16 @@ $\bar{x} = \frac{3 \cdot 4 + 4 \cdot 10 + 5 \cdot 6}{20} = \frac{82}{20} = 4{,}1
           say: r`Har xil rang: bitta oqni besh usulda, bitta qorani uch usulda tanlaymiz — ko'paytirish qoidasi bo'yicha o'n besh. «Kamida bitta qora» esa «ikkalasi oq» ning teskarisi. Tekshirib qo'yamiz: ikkalasi qora — uch hol, jami 10 + 15 + 3 = 28. Hamma hol sanaldi!`,
           board: [
             { type: 'write', text: r`Har xil: $5 \cdot 3 = 15$, $\ P = \frac{15}{28}$` },
-            { type: 'write', text: r`Kamida bitta qora: $1 - \frac{5}{14} = \frac{9}{14}$`, color: GREEN },
-            { type: 'write', text: r`Tekshiruv: $10 + 15 + C_3^2 = 10 + 15 + 3 = 28$ ✓`, color: RED },
+            {
+              type: 'write',
+              text: r`Kamida bitta qora: $1 - \frac{5}{14} = \frac{9}{14}$`,
+              color: GREEN,
+            },
+            {
+              type: 'write',
+              text: r`Tekshiruv: $10 + 15 + C_3^2 = 10 + 15 + 3 = 28$ ✓`,
+              color: RED,
+            },
           ],
           check: {
             question: r`Qutida $4$ ta qizil va $2$ ta ko'k shar bor. Tavakkaliga $2$ ta olinadi. Ikkalasi qizil bo'lish ehtimoli qancha?`,
@@ -430,7 +484,11 @@ $\bar{x} = \frac{3 \cdot 4 + 4 \cdot 10 + 5 \cdot 6}{20} = \frac{82}{20} = 4{,}1
             bar(-1, 5, '4', '10 ta'),
             bar(3, 3, '5', '6 ta'),
             { type: 'line', from: [-6, -4], to: [6, -4], color: GRAY },
-            { type: 'write', text: r`$\bar{x} = \frac{3 \cdot 4 + 4 \cdot 10 + 5 \cdot 6}{20} = \frac{82}{20} = 4{,}1$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\bar{x} = \frac{3 \cdot 4 + 4 \cdot 10 + 5 \cdot 6}{20} = \frac{82}{20} = 4{,}1$`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -466,7 +524,11 @@ $C_{20}^{18} = C_{20}^{2} = \frac{20 \cdot 19}{2} = 190$.
             { type: 'write', text: r`$0 \le P \le 1$; $\ P(A) + P(\bar{A}) = 1$`, color: RED },
             { type: 'formula', latex: r`C_n^k = C_n^{n-k}` },
             { type: 'box', color: RED },
-            { type: 'write', text: r`$C_{20}^{18} = C_{20}^{2} = \frac{20 \cdot 19}{2} = 190$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$C_{20}^{18} = C_{20}^{2} = \frac{20 \cdot 19}{2} = 190$`,
+              color: GREEN,
+            },
           ],
         },
         {

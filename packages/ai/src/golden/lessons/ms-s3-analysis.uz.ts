@@ -18,7 +18,7 @@ export const lesson: GoldenLesson = {
   plan: {
     title: 'Trigonometriya, logarifm, hosila va integral: imtihon topshiriqlari',
     objectives: [
-      "Asosiy trigonometrik ayniyat va choraklar ishorasi bilan qiymatlarni topa oladi, trigonometrik tenglamalarning berilgan oraliqdagi ildizlarini sanay oladi",
+      'Asosiy trigonometrik ayniyat va choraklar ishorasi bilan qiymatlarni topa oladi, trigonometrik tenglamalarning berilgan oraliqdagi ildizlarini sanay oladi',
       "Ko'rsatkichli va logarifmik tenglama va tengsizliklarni aniqlanish sohasini hisobga olib yecha oladi",
       'Urinma tenglamasini tuza oladi, kesmada funksiyaning eng katta va eng kichik qiymatini topa oladi',
       "Boshlang'ich funksiya va aniq integral yordamida yuzani hisoblay oladi",
@@ -36,9 +36,9 @@ export const lesson: GoldenLesson = {
         id: 'exam',
         kind: 'connect',
         title: 'Bu blok imtihonda',
-        goal: "10–11-sinf analiz topshiriqlari testning qaysi qismida kelishini va ular eng qimmat ekanini bilish",
+        goal: '10–11-sinf analiz topshiriqlari testning qaysi qismida kelishini va ular eng qimmat ekanini bilish',
         keyPoints: [
-          "10–11-sinf materiali: yopiq ≈ 27–35 va ochiq ≈ 41–45 topshiriqlar",
+          '10–11-sinf materiali: yopiq ≈ 27–35 va ochiq ≈ 41–45 topshiriqlar',
           "To'rt tur: trigonometriya, ko'rsatkichli/logarifmik, hosila, integral",
           "Bu topshiriqlarga ko'proq vaqt (4–6 daqiqa) ajratiladi",
         ],
@@ -48,7 +48,7 @@ export const lesson: GoldenLesson = {
         id: 'trig',
         kind: 'method',
         title: '1-tur: trigonometrik qiymatlar va tenglamalar',
-        goal: "Ayniyat va chorak ishorasidan foydalanish, tenglamaning oraliqdagi ildizlarini birlik aylanada sanash",
+        goal: 'Ayniyat va chorak ishorasidan foydalanish, tenglamaning oraliqdagi ildizlarini birlik aylanada sanash',
         keyPoints: [
           r`$\sin^2\alpha + \cos^2\alpha = 1$ va chorak ishorasi`,
           r`$\cos x = a \Rightarrow x = \pm\arccos a + 2\pi n$; $\sin x = a \Rightarrow x = (-1)^n \arcsin a + \pi n$`,
@@ -84,8 +84,8 @@ export const lesson: GoldenLesson = {
         goal: "Urinma tenglamasi va kesmadagi eng katta/eng kichik qiymat algoritmini qo'llash",
         keyPoints: [
           "$y = f(x_0) + f'(x_0)(x - x_0)$, $k = f'(x_0)$",
-          "Kesmada: kritik nuqtalar va uchlardagi qiymatlarni solishtirish",
-          "Ekstremum nuqtasi ($x$) va ekstremum qiymati ($y$) — har xil narsa",
+          'Kesmada: kritik nuqtalar va uchlardagi qiymatlarni solishtirish',
+          'Ekstremum nuqtasi ($x$) va ekstremum qiymati ($y$) — har xil narsa',
         ],
         exampleIdeas: [
           'f(x) = x² − 3x, x₀ = 1 → y = −x − 1',
@@ -100,10 +100,10 @@ export const lesson: GoldenLesson = {
         goal: "Shart bo'yicha boshlang'ich funksiyani topish va Nyuton–Leybnits formulasini qo'llash",
         keyPoints: [
           r`$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$`,
-          "Nuqta berilsa — $C$ topiladi",
+          'Nuqta berilsa — $C$ topiladi',
           r`$\int_a^b f(x)\,dx = F(b) - F(a)$`,
         ],
-        exampleIdeas: ["f(x) = 2x + 1, F(1) = 5 → F(x) = x² + x + 3", '∫₀³ x² dx = 9'],
+        exampleIdeas: ['f(x) = 2x + 1, F(1) = 5 → F(x) = x² + x + 3', '∫₀³ x² dx = 9'],
       },
       {
         id: 'examples',
@@ -129,7 +129,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "Variantni tenglamaga qo'yish ko'pincha yechishdan tez",
           r`Baholash: $27 < 50 < 81 \Rightarrow 3 < \log_3 50 < 4$`,
-          "Burchak qaysi chorakda — ishora shundan",
+          'Burchak qaysi chorakda — ishora shundan',
         ],
         exampleIdeas: ['log_3(x + 1) = 2: variant 8 → log_3 9 = 2', 'log_3 50 ∈ (3; 4)'],
       },
@@ -153,7 +153,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           r`Trigonometrik tenglamalarda ildizlarni birlik aylanada sanaymiz va davrni hamda $\pm$ ni yo'qotmaymiz.`,
           "Logarifmik tenglama va tengsizliklarda avval aniqlanish sohasini yozamiz, asos $0 < a < 1$ bo'lsa esa tengsizlik belgisini almashtiramiz.",
-          "Kesmadagi eng katta va eng kichik qiymat kritik nuqtalar va kesma uchlaridagi qiymatlarni solishtirib topiladi, yuza esa Nyuton–Leybnits formulasi bilan hisoblanadi.",
+          'Kesmadagi eng katta va eng kichik qiymat kritik nuqtalar va kesma uchlaridagi qiymatlarni solishtirib topiladi, yuza esa Nyuton–Leybnits formulasi bilan hisoblanadi.',
         ],
         exampleIdeas: [],
       },
@@ -227,14 +227,31 @@ $t = \sin x$: $2t^2 + t - 1 = 0$, $(2t - 1)(t + 1) = 0$, $t = \frac{1}{2}$ yoki 
           say: r`Birinchi tur — trigonometrik qiymat. $\sin\alpha = \frac{3}{5}$, burchak ikkinchi chorakda. Asosiy ayniyatdan kosinus kvadrati $\frac{16}{25}$. Endi diqqat: ikkinchi chorakda kosinus manfiy! Demak $-\frac{4}{5}$, tangens esa $-\frac{3}{4}$.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$\sin\alpha = \frac{3}{5}$, $\ \frac{\pi}{2} < \alpha < \pi$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$\sin\alpha = \frac{3}{5}$, $\ \frac{\pi}{2} < \alpha < \pi$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$\cos^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$` },
-            { type: 'write', text: r`II chorak: $\cos\alpha < 0 \Rightarrow \cos\alpha = -\frac{4}{5}$`, color: RED },
-            { type: 'write', text: r`$\operatorname{tg}\alpha = \frac{3/5}{-4/5} = -\frac{3}{4}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`II chorak: $\cos\alpha < 0 \Rightarrow \cos\alpha = -\frac{4}{5}$`,
+              color: RED,
+            },
+            {
+              type: 'write',
+              text: r`$\operatorname{tg}\alpha = \frac{3/5}{-4/5} = -\frac{3}{4}$`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`$\cos\alpha = -\frac{5}{13}$, $\pi < \alpha < \frac{3\pi}{2}$. $\sin\alpha$ ni toping.`,
-            choices: [r`$-\frac{12}{13}$`, r`$\frac{12}{13}$`, r`$-\frac{8}{13}$`, r`$\frac{5}{12}$`],
+            choices: [
+              r`$-\frac{12}{13}$`,
+              r`$\frac{12}{13}$`,
+              r`$-\frac{8}{13}$`,
+              r`$\frac{5}{12}$`,
+            ],
             answerIndex: 0,
             explanation: r`$\sin^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}$. III chorakda sinus manfiy: $\sin\alpha = -\frac{12}{13}$.`,
           },
@@ -245,7 +262,11 @@ $t = \sin x$: $2t^2 + t - 1 = 0$, $(2t - 1)(t + 1) = 0$, $t = \frac{1}{2}$ yoki 
             { type: 'formula', latex: r`\cos x = a \Rightarrow x = \pm\arccos a + 2\pi n` },
             { type: 'formula', latex: r`\sin x = a \Rightarrow x = (-1)^n \arcsin a + \pi n` },
             { type: 'box', color: RED },
-            { type: 'write', text: r`$2\cos x = 1 \Rightarrow x = \pm\frac{\pi}{3} + 2\pi n$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$2\cos x = 1 \Rightarrow x = \pm\frac{\pi}{3} + 2\pi n$`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -324,7 +345,11 @@ AS: $x > 2$. $-1 = \log_{1/2} 2$. Asos $\frac{1}{2} < 1$, belgi almashadi: $x - 
             { type: 'write', text: r`$\log_{1/2}(x - 2) > -1$; AS: $x > 2$`, color: BLUE },
             { type: 'write', text: r`$\log_{1/2}(x - 2) > \log_{1/2} 2$` },
             { type: 'write', text: r`$0 < \frac{1}{2} < 1$: belgi almashadi!`, color: RED },
-            { type: 'write', text: r`$x - 2 < 2 \Rightarrow x < 4$; javob: $(2; 4)$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$x - 2 < 2 \Rightarrow x < 4$; javob: $(2; 4)$`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
           check: {
@@ -517,8 +542,15 @@ Baholash: figura $4 \times 4 = 16$ to'g'ri to'rtburchak ichida, $\frac{32}{3} \a
           say: r`Integralni hisoblaymiz: $4x - \frac{x^3}{3}$ ikkida $\frac{16}{3}$, minus ikkida $-\frac{16}{3}$. Ayirma $\frac{32}{3}$. Endi baholash bilan tekshiramiz: figura to'rtga to'rt kvadrat ichida, yuzi o'n oltidan kichik bo'lishi kerak. O'n butun uchdan ikki — mos keladi.`,
           board: [
             { type: 'formula', latex: r`S = \int_{-2}^{2} (4 - x^2)\,dx` },
-            { type: 'write', text: r`$= \left(8 - \frac{8}{3}\right) - \left(-8 + \frac{8}{3}\right) = \frac{32}{3}$` },
-            { type: 'write', text: r`Tekshiruv: $\frac{32}{3} \approx 10{,}7 < 4 \cdot 4 = 16$ ✓`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$= \left(8 - \frac{8}{3}\right) - \left(-8 + \frac{8}{3}\right) = \frac{32}{3}$`,
+            },
+            {
+              type: 'write',
+              text: r`Tekshiruv: $\frac{32}{3} \approx 10{,}7 < 4 \cdot 4 = 16$ ✓`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
         },
@@ -578,7 +610,11 @@ $f'(x_0) = 0$ bo'lsa, $x_0$ albatta ekstremum deb hisoblash. $y = x^3$ da $f'(0)
           say: r`Endi qimmatga tushadigan xatolar. Birinchisi: $\cos x = \frac{1}{2}$ ga faqat $\frac{\pi}{3}$ deb javob berish. Aylanada kosinus yarim bo'lgan ikkita nuqta bor: $\frac{\pi}{3}$ va $-\frac{\pi}{3}$, ya'ni $[0; 2\pi]$ da $\frac{5\pi}{3}$. Javobda plyus-minus va davr bo'lishi shart.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$\cos x = \frac{1}{2} \Rightarrow x = \frac{\pi}{3}$ — chala!`, color: RED },
+            {
+              type: 'write',
+              text: r`$\cos x = \frac{1}{2} \Rightarrow x = \frac{\pi}{3}$ — chala!`,
+              color: RED,
+            },
             { type: 'write', text: r`$x = \pm\frac{\pi}{3} + 2\pi n$ ✓`, color: GREEN },
             { type: 'write', text: r`$[0; 2\pi]$: $\frac{\pi}{3}$ va $\frac{5\pi}{3}$` },
           ],
@@ -586,7 +622,11 @@ $f'(x_0) = 0$ bo'lsa, $x_0$ albatta ekstremum deb hisoblash. $y = x^3$ da $f'(0)
         {
           say: r`Ikkinchi xato: asos birdan kichik bo'lganda belgini almashtirmaslik. $x > 4$ deb yozsak, tekshiramiz: $x = 6$ da $\log_{1/2} 4 = -2$, bu esa minus birdan kichik. Shart bajarilmadi! Bitta sonni qo'yib tekshirish xatoni darhol ko'rsatadi.`,
           board: [
-            { type: 'write', text: r`$\log_{1/2}(x - 2) > -1 \Rightarrow x > 4$ — xato`, color: RED },
+            {
+              type: 'write',
+              text: r`$\log_{1/2}(x - 2) > -1 \Rightarrow x > 4$ — xato`,
+              color: RED,
+            },
             { type: 'write', text: r`$x = 6$: $\log_{1/2} 4 = -2 < -1$ ✗` },
             { type: 'write', text: r`To'g'ri: $2 < x < 4$`, color: GREEN },
           ],

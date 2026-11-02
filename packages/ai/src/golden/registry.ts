@@ -2,6 +2,9 @@ import type { GoldenLesson } from './index';
 import { lesson as l_ab_s1_all_uz } from './lessons/ab-s1-all.uz';
 import { lesson as l_ab_s2_all_uz } from './lessons/ab-s2-all.uz';
 import { lesson as l_ab_s3_all_uz } from './lessons/ab-s3-all.uz';
+import { lesson as l_ab_s4_strategy_uz } from './lessons/ab-s4-strategy.uz';
+import { lesson as l_egb_s1_arith_ru } from './lessons/egb-s1-arith.ru';
+import { lesson as l_egb_s2_alg_ru } from './lessons/egb-s2-alg.ru';
 import { lesson as l_egp_s1_review_ru } from './lessons/egp-s1-review.ru';
 import { lesson as l_egp_s2_alg_ru } from './lessons/egp-s2-alg.ru';
 import { lesson as l_egp_s3_geo_ru } from './lessons/egp-s3-geo.ru';
@@ -10,7 +13,10 @@ import { lesson as l_ms_s1_algebra_uz } from './lessons/ms-s1-algebra.uz';
 import { lesson as l_ms_s1_arith_uz } from './lessons/ms-s1-arith.uz';
 import { lesson as l_ms_s2_algebra_uz } from './lessons/ms-s2-algebra.uz';
 import { lesson as l_ms_s2_data_uz } from './lessons/ms-s2-data.uz';
+import { lesson as l_ms_s2_geometry_uz } from './lessons/ms-s2-geometry.uz';
 import { lesson as l_ms_s3_analysis_uz } from './lessons/ms-s3-analysis.uz';
+import { lesson as l_ms_s3_solid_uz } from './lessons/ms-s3-solid.uz';
+import { lesson as l_ms_s4_format_uz } from './lessons/ms-s4-format.uz';
 import { lesson as l_sat_adv_equivalent_t_en } from './lessons/sat-adv-equivalent-t.en';
 import { lesson as l_sat_adv_nonlinear_eq_t_en } from './lessons/sat-adv-nonlinear-eq-t.en';
 import { lesson as l_sat_adv_nonlinear_func_t_en } from './lessons/sat-adv-nonlinear-func-t.en';
@@ -23,6 +29,7 @@ import { lesson as l_sat_geo_area_volume_t_en } from './lessons/sat-geo-area-vol
 import { lesson as l_sat_geo_circles_t_en } from './lessons/sat-geo-circles-t.en';
 import { lesson as l_sat_geo_lines_angles_t_en } from './lessons/sat-geo-lines-angles-t.en';
 import { lesson as l_sat_geo_right_trig_t_en } from './lessons/sat-geo-right-trig-t.en';
+import { lesson as l_sat_psda_claims_t_en } from './lessons/sat-psda-claims-t.en';
 import { lesson as l_sat_psda_inference_t_en } from './lessons/sat-psda-inference-t.en';
 import { lesson as l_sat_psda_one_var_t_en } from './lessons/sat-psda-one-var-t.en';
 import { lesson as l_sat_psda_percent_t_en } from './lessons/sat-psda-percent-t.en';
@@ -78,6 +85,9 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_ab_s1_all_uz,
   l_ab_s2_all_uz,
   l_ab_s3_all_uz,
+  l_ab_s4_strategy_uz,
+  l_egb_s1_arith_ru,
+  l_egb_s2_alg_ru,
   l_egp_s1_review_ru,
   l_egp_s2_alg_ru,
   l_egp_s3_geo_ru,
@@ -86,7 +96,10 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_ms_s1_arith_uz,
   l_ms_s2_algebra_uz,
   l_ms_s2_data_uz,
+  l_ms_s2_geometry_uz,
   l_ms_s3_analysis_uz,
+  l_ms_s3_solid_uz,
+  l_ms_s4_format_uz,
   l_sat_adv_equivalent_t_en,
   l_sat_adv_nonlinear_eq_t_en,
   l_sat_adv_nonlinear_func_t_en,
@@ -99,6 +112,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_sat_geo_circles_t_en,
   l_sat_geo_lines_angles_t_en,
   l_sat_geo_right_trig_t_en,
+  l_sat_psda_claims_t_en,
   l_sat_psda_inference_t_en,
   l_sat_psda_one_var_t_en,
   l_sat_psda_percent_t_en,
