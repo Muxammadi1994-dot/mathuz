@@ -49,6 +49,31 @@ export function goldenIssues(g: GoldenLesson): string[] {
   });
   if (new Set(g.plan.segments.map((s) => s.id)).size !== g.plan.segments.length)
     out.push('plan: segment ids must be unique');
+  // '\\frac' in a plain string becomes a form feed + "rac", '\\theta' a tab + "heta"… (use String.raw)
+  const texts: string[] = [];
+  const walk = (v: unknown): void => {
+    if (typeof v === 'string') texts.push(v);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(g);
+  // eslint-disable-next-line no-control-regex -- detecting control characters is the point
+  const bad = texts.filter((t) => /[\u0000-\u0009\u000b-\u001f]/.test(t));
+  if (bad.length)
+    out.push(
+      `control characters in ${bad.length} text(s), e.g. ${JSON.stringify(bad[0]!.slice(0, 60))}: use String.raw for LaTeX`,
+    );
+  // '\\circ' in a plain string silently becomes "circ": LaTeX command names without a backslash in math
+  const cmd =
+    /(?<![\\a-zA-Z])(frac|sqrt|cdot|circ|angle|triangle|times|Rightarrow|approx|infty|alpha|beta|pi)(?![a-zA-Z])/;
+  const lost = texts
+    .flatMap((t) => [...t.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]!))
+    .concat(
+      g.segments.flatMap((sg) =>
+        sg.steps.flatMap((st) => st.board.flatMap((a) => (a.type === 'formula' ? [a.latex] : []))),
+      ),
+    )
+    .filter((m) => cmd.test(m));
+  if (lost.length) out.push(`LaTeX command without backslash in math: ${JSON.stringify(lost[0])}`);
   return out;
 }
 
