@@ -28,13 +28,21 @@ import { lesson as l_gre_u3_t2_en } from './lessons/gre-u3-t2.en';
 import { lesson as l_gre_u4_t1_en } from './lessons/gre-u4-t1.en';
 import { lesson as l_gre_u4_t2_en } from './lessons/gre-u4-t2.en';
 import { lesson as l_gre_u4_t3_en } from './lessons/gre-u4-t3.en';
+import { lesson as l_ms_s1_algebra_ru } from './lessons/ms-s1-algebra.ru';
 import { lesson as l_ms_s1_algebra_uz } from './lessons/ms-s1-algebra.uz';
+import { lesson as l_ms_s1_arith_ru } from './lessons/ms-s1-arith.ru';
 import { lesson as l_ms_s1_arith_uz } from './lessons/ms-s1-arith.uz';
+import { lesson as l_ms_s2_algebra_ru } from './lessons/ms-s2-algebra.ru';
 import { lesson as l_ms_s2_algebra_uz } from './lessons/ms-s2-algebra.uz';
+import { lesson as l_ms_s2_data_ru } from './lessons/ms-s2-data.ru';
 import { lesson as l_ms_s2_data_uz } from './lessons/ms-s2-data.uz';
+import { lesson as l_ms_s2_geometry_ru } from './lessons/ms-s2-geometry.ru';
 import { lesson as l_ms_s2_geometry_uz } from './lessons/ms-s2-geometry.uz';
+import { lesson as l_ms_s3_analysis_ru } from './lessons/ms-s3-analysis.ru';
 import { lesson as l_ms_s3_analysis_uz } from './lessons/ms-s3-analysis.uz';
+import { lesson as l_ms_s3_solid_ru } from './lessons/ms-s3-solid.ru';
 import { lesson as l_ms_s3_solid_uz } from './lessons/ms-s3-solid.uz';
+import { lesson as l_ms_s4_format_ru } from './lessons/ms-s4-format.ru';
 import { lesson as l_ms_s4_format_uz } from './lessons/ms-s4-format.uz';
 import { lesson as l_oge_s1_all_ru } from './lessons/oge-s1-all.ru';
 import { lesson as l_oge_s2_alg_ru } from './lessons/oge-s2-alg.ru';
@@ -274,13 +282,21 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_gre_u4_t1_en,
   l_gre_u4_t2_en,
   l_gre_u4_t3_en,
+  l_ms_s1_algebra_ru,
   l_ms_s1_algebra_uz,
+  l_ms_s1_arith_ru,
   l_ms_s1_arith_uz,
+  l_ms_s2_algebra_ru,
   l_ms_s2_algebra_uz,
+  l_ms_s2_data_ru,
   l_ms_s2_data_uz,
+  l_ms_s2_geometry_ru,
   l_ms_s2_geometry_uz,
+  l_ms_s3_analysis_ru,
   l_ms_s3_analysis_uz,
+  l_ms_s3_solid_ru,
   l_ms_s3_solid_uz,
+  l_ms_s4_format_ru,
   l_ms_s4_format_uz,
   l_oge_s1_all_ru,
   l_oge_s2_alg_ru,

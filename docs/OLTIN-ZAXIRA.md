@@ -28,14 +28,14 @@ ko'rsatib turiladi.
 | `school-g10-s2.uz` — Ko'rsatkichli va logarifmik funksiyalar | 10-sinf | Qat'iy ta'riflar va xossalar isboti, `y=2^x` va `y=log₂x` grafiklari, aniqlanish sohasi tekshiruvi | 10–11-sinf va imtihon mavzulari uchun namuna |
 | `sat-alg-systems-t.en` — Systems of linear equations | SAT (ingliz) | Imtihon strategiyalari: tez usulni tanlash, «nechta yechim» savollari, SAT tuzoqlari, Desmos bilan tekshirish | SAT/GRE/GMAT mavzulari uchun namuna; SAT o'quvchilariga tayyor dars |
 
-## Zaxira holati: 239 dars
+## Zaxira holati: 251 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
 | Maktab 1–11-sinf (barcha 61 bo'lim) | 61 | o'zbek | ✅ |
 | SAT (barcha mavzular) | 19 | ingliz | ✅ |
-| Milliy sertifikat | 8 | o'zbek | ✅ |
-| Abituriyent | 4 | o'zbek | ✅ |
+| Milliy sertifikat | 16 | o'zbek, rus | ✅ |
+| Abituriyent | 8 | o'zbek, rus | ✅ |
 | EGE profil va baza | 6 | rus | ✅ |
 | OGE | 4 | rus | ✅ |
 | GRE | 10 | ingliz | ✅ |
