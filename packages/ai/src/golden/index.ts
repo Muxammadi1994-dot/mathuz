@@ -51,11 +51,18 @@ export function goldenIssues(g: GoldenLesson): string[] {
     out.push('plan: segment ids must be unique');
   // '\\frac' in a plain string becomes a form feed + "rac", '\\theta' a tab + "heta"… (use String.raw)
   const texts: string[] = [];
-  const walk = (v: unknown): void => {
-    if (typeof v === 'string') texts.push(v);
-    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  const lines: string[] = [];
+  const walk = (v: unknown, key = ''): void => {
+    if (typeof v === 'string') {
+      texts.push(v);
+      if (key !== 'materialLatex') lines.push(v);
+    } else if (v && typeof v === 'object')
+      Object.entries(v).forEach(([k, x]) => walk(x, Array.isArray(v) ? key : k));
   };
   walk(g);
+  // a plain-quoted '\\ne' / '\\neq' becomes a newline: only the textbook material may contain line breaks
+  const nl = lines.find((t) => t.includes('\n'));
+  if (nl) out.push(`line break in ${JSON.stringify(nl.slice(0, 60))}: use String.raw for LaTeX`);
   // eslint-disable-next-line no-control-regex -- detecting control characters is the point
   const bad = texts.filter((t) => /[\u0000-\u0009\u000b-\u001f]/.test(t));
   if (bad.length)
