@@ -68,6 +68,7 @@ import { lesson as l_school_g3_s1_uz } from './lessons/school-g3-s1.uz';
 import { lesson as l_school_g3_s2_uz } from './lessons/school-g3-s2.uz';
 import { lesson as l_school_g3_s3_uz } from './lessons/school-g3-s3.uz';
 import { lesson as l_school_g3_s4_uz } from './lessons/school-g3-s4.uz';
+import { lesson as l_school_g3_s5_uz } from './lessons/school-g3-s5.uz';
 import { lesson as l_school_g4_s1_uz } from './lessons/school-g4-s1.uz';
 import { lesson as l_school_g4_s2_uz } from './lessons/school-g4-s2.uz';
 import { lesson as l_school_g4_s3_uz } from './lessons/school-g4-s3.uz';
@@ -78,6 +79,7 @@ import { lesson as l_school_g5_s2_uz } from './lessons/school-g5-s2.uz';
 import { lesson as l_school_g5_s3_uz } from './lessons/school-g5-s3.uz';
 import { lesson as l_school_g5_s4_uz } from './lessons/school-g5-s4.uz';
 import { lesson as l_school_g5_s5_uz } from './lessons/school-g5-s5.uz';
+import { lesson as l_school_g5_s6_uz } from './lessons/school-g5-s6.uz';
 import { lesson as l_school_g6_s1_uz } from './lessons/school-g6-s1.uz';
 import { lesson as l_school_g6_s2_uz } from './lessons/school-g6-s2.uz';
 import { lesson as l_school_g6_s3_uz } from './lessons/school-g6-s3.uz';
@@ -90,6 +92,7 @@ import { lesson as l_school_g7_s3_uz } from './lessons/school-g7-s3.uz';
 import { lesson as l_school_g7_s4_uz } from './lessons/school-g7-s4.uz';
 import { lesson as l_school_g7_s5_uz } from './lessons/school-g7-s5.uz';
 import { lesson as l_school_g7_s6_uz } from './lessons/school-g7-s6.uz';
+import { lesson as l_school_g7_s7_uz } from './lessons/school-g7-s7.uz';
 import { lesson as l_school_g8_s1_uz } from './lessons/school-g8-s1.uz';
 import { lesson as l_school_g8_s2_uz } from './lessons/school-g8-s2.uz';
 import { lesson as l_school_g8_s3_uz } from './lessons/school-g8-s3.uz';
@@ -101,6 +104,7 @@ import { lesson as l_school_g9_s2_uz } from './lessons/school-g9-s2.uz';
 import { lesson as l_school_g9_s3_uz } from './lessons/school-g9-s3.uz';
 import { lesson as l_school_g9_s4_uz } from './lessons/school-g9-s4.uz';
 import { lesson as l_school_g9_s5_uz } from './lessons/school-g9-s5.uz';
+import { lesson as l_school_g9_s6_uz } from './lessons/school-g9-s6.uz';
 import { lesson as l_school_g10_s1_uz } from './lessons/school-g10-s1.uz';
 import { lesson as l_school_g10_s2_uz } from './lessons/school-g10-s2.uz';
 import { lesson as l_school_g10_s3_uz } from './lessons/school-g10-s3.uz';
@@ -183,6 +187,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_school_g3_s2_uz,
   l_school_g3_s3_uz,
   l_school_g3_s4_uz,
+  l_school_g3_s5_uz,
   l_school_g4_s1_uz,
   l_school_g4_s2_uz,
   l_school_g4_s3_uz,
@@ -193,6 +198,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_school_g5_s3_uz,
   l_school_g5_s4_uz,
   l_school_g5_s5_uz,
+  l_school_g5_s6_uz,
   l_school_g6_s1_uz,
   l_school_g6_s2_uz,
   l_school_g6_s3_uz,
@@ -205,6 +211,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_school_g7_s4_uz,
   l_school_g7_s5_uz,
   l_school_g7_s6_uz,
+  l_school_g7_s7_uz,
   l_school_g8_s1_uz,
   l_school_g8_s2_uz,
   l_school_g8_s3_uz,
@@ -216,6 +223,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_school_g9_s3_uz,
   l_school_g9_s4_uz,
   l_school_g9_s5_uz,
+  l_school_g9_s6_uz,
   l_school_g10_s1_uz,
   l_school_g10_s2_uz,
   l_school_g10_s3_uz,

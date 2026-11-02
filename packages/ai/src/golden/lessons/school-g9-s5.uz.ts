@@ -57,10 +57,7 @@ export const lesson: GoldenLesson = {
         kind: 'discover',
         title: 'Markazdan 5 birlik uzoqdagi nuqtalar',
         goal: r`O'quvchi o'zi $x^2 + y^2 = 25$ ekanini payqashi`,
-        keyPoints: [
-          '$(5;0)$, $(3;4)$, $(0;5)$, $(-4;3)$',
-          r`Har biri uchun $x^2 + y^2 = 25$`,
-        ],
+        keyPoints: ['$(5;0)$, $(3;4)$, $(0;5)$, $(-4;3)$', r`Har biri uchun $x^2 + y^2 = 25$`],
         exampleIdeas: [r`$9 + 16 = 25$`],
       },
       {
@@ -434,9 +431,7 @@ $y$ ni o'rniga qo'yamiz: $x^2 + (x + 1)^2 = 25 \Rightarrow 2x^2 + 2x - 24 = 0 \R
         },
         {
           say: r`Qiziq tomoni: bu aylana biz avval to'la kvadrat ajratgan $x^2 + y^2 - 4x + 6y - 12 = 0$ tenglamaning aynan o'zi! Bitta aylana ikki xil ko'rinishda yozilishi mumkin. Endi o'zingiz sinab ko'ring.`,
-          board: [
-            { type: 'write', text: r`$= x^2 + y^2 - 4x + 6y - 12 = 0$` },
-          ],
+          board: [{ type: 'write', text: r`$= x^2 + y^2 - 4x + 6y - 12 = 0$` }],
           check: {
             question: r`$x^2 + y^2 + 2x - 8y + 8 = 0$ aylananing radiusi?`,
             choices: ['$3$', '$9$', r`$\sqrt{8}$`, '$5$'],
@@ -494,7 +489,10 @@ Burchak koeffitsiyentida ayirmalar tartibini buzish: $A(1; 2)$, $B(3; 8)$ uchun 
           say: r`Ikkinchi xato: o'ng tomondagi sonni radius deb olish. U radiusning kvadrati! 16 bo'lsa, radius 4. Uchinchi xato: $k$ da surat va maxrajda nuqtalar tartibini aralashtirish — ishora buziladi.`,
           board: [
             { type: 'write', text: r`$R^2 = 16 \Rightarrow R = 4$, $16$ emas!`, color: RED },
-            { type: 'write', text: r`$k = \frac{8 - 2}{1 - 3}$ ✗ $\quad k = \frac{8 - 2}{3 - 1} = 3$ ✓` },
+            {
+              type: 'write',
+              text: r`$k = \frac{8 - 2}{1 - 3}$ ✗ $\quad k = \frac{8 - 2}{3 - 1} = 3$ ✓`,
+            },
             { type: 'underline', color: RED },
           ],
         },
@@ -503,7 +501,12 @@ Burchak koeffitsiyentida ayirmalar tartibini buzish: $A(1; 2)$, $B(3; 8)$ uchun 
           board: [{ type: 'write', text: r`$(x - 3)^2 + (y + 4)^2 = 16$`, color: BLUE }],
           check: {
             question: r`$(x - 3)^2 + (y + 4)^2 = 16$ aylananing markazi va radiusi?`,
-            choices: [r`$(3;-4)$, $R = 4$`, r`$(-3;4)$, $R = 4$`, r`$(3;-4)$, $R = 16$`, r`$(3;4)$, $R = 4$`],
+            choices: [
+              r`$(3;-4)$, $R = 4$`,
+              r`$(-3;4)$, $R = 4$`,
+              r`$(3;-4)$, $R = 16$`,
+              r`$(3;4)$, $R = 4$`,
+            ],
             answerIndex: 0,
             explanation: r`$a = 3$, $b = -4$ (chunki $y + 4 = y - (-4)$), $R = \sqrt{16} = 4$.`,
           },

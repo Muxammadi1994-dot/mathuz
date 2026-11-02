@@ -45,7 +45,7 @@ export const lesson: GoldenLesson = {
     prerequisites: [
       'Son o‘qi va sonlarni taqqoslash',
       'Chiziqli tenglama',
-      "Chiziqli tengsizlikni yechish (7-sinf)",
+      'Chiziqli tengsizlikni yechish (7-sinf)',
       'Qisqa ko‘paytirish formulalari',
     ],
     durationMin: 28,
@@ -72,7 +72,7 @@ export const lesson: GoldenLesson = {
           "Kamida kerak — '≥' sharti",
           'Ikki shart birga — sistema',
         ],
-        exampleIdeas: ["20 000 + 5 000x ≤ 60 000 va x ≥ 3"],
+        exampleIdeas: ['20 000 + 5 000x ≤ 60 000 va x ≥ 3'],
       },
       {
         id: 'discover',
@@ -327,7 +327,12 @@ $a^2 + b^2 - 2ab = (a - b)^2 \ge 0$.
           ],
           check: {
             question: r`$x > y$ bo'lsa, quyidagilardan qaysi biri albatta to'g'ri?`,
-            choices: ['$-3x < -3y$', '$-3x > -3y$', '$x - 5 < y - 5$', r`$\frac{x}{2} < \frac{y}{2}$`],
+            choices: [
+              '$-3x < -3y$',
+              '$-3x > -3y$',
+              '$x - 5 < y - 5$',
+              r`$\frac{x}{2} < \frac{y}{2}$`,
+            ],
             answerIndex: 0,
             explanation: r`$-3 < 0$ ga ko'paytirganda belgi almashadi: $-3x < -3y$. Ayirish va musbat songa bo'lish belgini saqlaydi.`,
           },

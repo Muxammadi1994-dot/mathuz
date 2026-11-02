@@ -30,7 +30,7 @@ export const lesson: GoldenLesson = {
       'Ichki chizilgan burchak haqidagi teoremani aytib, isbotlay oladi',
       'Diametrga tiralgan burchak va ichki chizilgan to‘rtburchak xossalarini qo‘llay oladi',
       'Uchburchakka ichki va tashqi chizilgan aylana markazlarini aniqlay oladi',
-      "$R$, $r$ va $S = pr$ formulalari yordamida masalalar yecha oladi",
+      '$R$, $r$ va $S = pr$ formulalari yordamida masalalar yecha oladi',
     ],
     prerequisites: [
       'Aylana, radius, diametr, vatar',
@@ -319,7 +319,11 @@ Demak $\angle ABC = x = \frac{1}{2}\angle AOC$. Umumiy holda burchak diametr yor
               labels: ['A', 'B', 'C'],
             },
             { type: 'angle', vertex: [2, 3.46], a: [-4, 0], b: [4, 0] },
-            { type: 'write', text: r`$AB$ — diametr $\Rightarrow \angle ACB = 90^\circ$`, color: RED },
+            {
+              type: 'write',
+              text: r`$AB$ — diametr $\Rightarrow \angle ACB = 90^\circ$`,
+              color: RED,
+            },
             { type: 'write', text: r`To'rtburchakda: $\angle A + \angle C = 180^\circ$` },
           ],
           check: {
@@ -427,7 +431,11 @@ Aylana ichki chizilgani uchun $2 + 8 = 2c$, $c = 5$. Balandlikdan hosil bo'lgan 
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`1) $\angle AOB = 110^\circ$`, color: BLUE },
-            { type: 'write', text: r`$\angle ACB = \frac{1}{2}\cdot 110^\circ = 55^\circ$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\angle ACB = \frac{1}{2}\cdot 110^\circ = 55^\circ$`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -496,7 +504,11 @@ Aylana ichki chizilgani uchun $2 + 8 = 2c$, $c = 5$. Balandlikdan hosil bo'lgan 
           say: r`Balandlikni topish uchun yuqori uchdan pastga perpendikulyar tushiramiz. Pastki asosdan $\frac{8 - 2}{2} = 3$ birlik kesiladi. Yon tomon 5, katet 3 — balandlik 4. Murakkab masala ikki oddiy qadamga ajraldi.`,
           board: [
             seg([-1, 2], [-1, -2], RED),
-            { type: 'write', text: r`$\frac{8 - 2}{2} = 3$, $h = \sqrt{5^2 - 3^2} = 4$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\frac{8 - 2}{2} = 3$, $h = \sqrt{5^2 - 3^2} = 4$`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
           check: {
@@ -525,7 +537,11 @@ $R$ va $r$ ni adashtirish: gipotenuzaning yarmi — \textbf{tashqi} aylana radiu
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$\angle ACB = 110^\circ$ ✗`, color: RED },
-            { type: 'write', text: r`$\angle ACB = \frac{110^\circ}{2} = 55^\circ$ ✓`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\angle ACB = \frac{110^\circ}{2} = 55^\circ$ ✓`,
+              color: GREEN,
+            },
           ],
         },
         {
