@@ -276,7 +276,7 @@ tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshir
 
 ## Oltin zaxira, matematik atamalarni o'qish, dasturni kengaytirish
 
-- **Oltin zaxira: 99 dars** — maktab 1–11 (43), SAT (19), Milliy sertifikat (8), abituriyent (4), EGE (6, rus),
+- **Oltin zaxira: 117 dars** — maktab 1–11 (barcha 61 bo'lim), SAT (19), Milliy sertifikat (8), abituriyent (4), EGE (6, rus),
   OGE (4, rus), GRE (10), GMAT (5). Tayyor dars sifatida bazaga yoziladi (AI xarajati 0), AI uchun uslub namunasi,
   admin ro'yxatida «Oltin» belgisi; har biri KaTeX/doska/savollar va qo'shimcha sifat tekshiruvidan o'tadi.
 - **Ovozli o'qish:** o'lchov birliklari (km → kilometr, sm² → kvadrat santimetr, km/soat → soatiga … kilometr,

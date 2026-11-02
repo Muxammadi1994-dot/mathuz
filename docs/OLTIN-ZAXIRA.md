@@ -28,16 +28,21 @@ ko'rsatib turiladi.
 | `school-g10-s2.uz` — Ko'rsatkichli va logarifmik funksiyalar | 10-sinf | Qat'iy ta'riflar va xossalar isboti, `y=2^x` va `y=log₂x` grafiklari, aniqlanish sohasi tekshiruvi | 10–11-sinf va imtihon mavzulari uchun namuna |
 | `sat-alg-systems-t.en` — Systems of linear equations | SAT (ingliz) | Imtihon strategiyalari: tez usulni tanlash, «nechta yechim» savollari, SAT tuzoqlari, Desmos bilan tekshirish | SAT/GRE/GMAT mavzulari uchun namuna; SAT o'quvchilariga tayyor dars |
 
-## To'liq zaxira rejasi
+## Zaxira holati: 117 dars
 
-| Navbat | Qamrov | Til | Darslar |
+| Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
-| 1 | Maktab mavzulari 1–11-sinf (43 ta bo'lim) | o'zbek | 43 |
-| 2 | SAT (19 mavzu) | ingliz | 19 |
-| 3 | Imtihon dasturlari: Milliy sertifikat, abituriyent (o'zbek); EGE, OGE (rus); GRE, GMAT (ingliz) | turlicha | ~37 |
-| 4 | Maktab mavzularining rus va ingliz tarjimalari | rus, ingliz | 86 |
+| Maktab 1–11-sinf (barcha 61 bo'lim) | 61 | o'zbek | ✅ |
+| SAT (barcha mavzular) | 19 | ingliz | ✅ |
+| Milliy sertifikat | 8 | o'zbek | ✅ |
+| Abituriyent | 4 | o'zbek | ✅ |
+| EGE profil va baza | 6 | rus | ✅ |
+| OGE | 4 | rus | ✅ |
+| GRE | 10 | ingliz | ✅ |
+| GMAT | 5 | ingliz | ✅ |
+| Maktab darslarining rus va ingliz tarjimalari | 122 | rus, ingliz | keyingi bosqich |
 
-Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin endi doim oltin namuna bilan.
+Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
 ## Yangi oltin dars qo'shish
 
