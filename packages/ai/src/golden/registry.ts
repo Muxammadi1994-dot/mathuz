@@ -9,6 +9,21 @@ import { lesson as l_egp_s1_review_ru } from './lessons/egp-s1-review.ru';
 import { lesson as l_egp_s2_alg_ru } from './lessons/egp-s2-alg.ru';
 import { lesson as l_egp_s3_geo_ru } from './lessons/egp-s3-geo.ru';
 import { lesson as l_egp_s4_part2_ru } from './lessons/egp-s4-part2.ru';
+import { lesson as l_gmat_u1_t1_en } from './lessons/gmat-u1-t1.en';
+import { lesson as l_gmat_u1_t2_en } from './lessons/gmat-u1-t2.en';
+import { lesson as l_gmat_u1_t3_en } from './lessons/gmat-u1-t3.en';
+import { lesson as l_gmat_u2_t1_en } from './lessons/gmat-u2-t1.en';
+import { lesson as l_gmat_u2_t2_en } from './lessons/gmat-u2-t2.en';
+import { lesson as l_gre_u1_t1_en } from './lessons/gre-u1-t1.en';
+import { lesson as l_gre_u1_t2_en } from './lessons/gre-u1-t2.en';
+import { lesson as l_gre_u1_t3_en } from './lessons/gre-u1-t3.en';
+import { lesson as l_gre_u2_t1_en } from './lessons/gre-u2-t1.en';
+import { lesson as l_gre_u2_t2_en } from './lessons/gre-u2-t2.en';
+import { lesson as l_gre_u3_t1_en } from './lessons/gre-u3-t1.en';
+import { lesson as l_gre_u3_t2_en } from './lessons/gre-u3-t2.en';
+import { lesson as l_gre_u4_t1_en } from './lessons/gre-u4-t1.en';
+import { lesson as l_gre_u4_t2_en } from './lessons/gre-u4-t2.en';
+import { lesson as l_gre_u4_t3_en } from './lessons/gre-u4-t3.en';
 import { lesson as l_ms_s1_algebra_uz } from './lessons/ms-s1-algebra.uz';
 import { lesson as l_ms_s1_arith_uz } from './lessons/ms-s1-arith.uz';
 import { lesson as l_ms_s2_algebra_uz } from './lessons/ms-s2-algebra.uz';
@@ -17,6 +32,10 @@ import { lesson as l_ms_s2_geometry_uz } from './lessons/ms-s2-geometry.uz';
 import { lesson as l_ms_s3_analysis_uz } from './lessons/ms-s3-analysis.uz';
 import { lesson as l_ms_s3_solid_uz } from './lessons/ms-s3-solid.uz';
 import { lesson as l_ms_s4_format_uz } from './lessons/ms-s4-format.uz';
+import { lesson as l_oge_s1_all_ru } from './lessons/oge-s1-all.ru';
+import { lesson as l_oge_s2_alg_ru } from './lessons/oge-s2-alg.ru';
+import { lesson as l_oge_s3_geo_ru } from './lessons/oge-s3-geo.ru';
+import { lesson as l_oge_s4_practice_ru } from './lessons/oge-s4-practice.ru';
 import { lesson as l_sat_adv_equivalent_t_en } from './lessons/sat-adv-equivalent-t.en';
 import { lesson as l_sat_adv_nonlinear_eq_t_en } from './lessons/sat-adv-nonlinear-eq-t.en';
 import { lesson as l_sat_adv_nonlinear_func_t_en } from './lessons/sat-adv-nonlinear-func-t.en';
@@ -92,6 +111,21 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_egp_s2_alg_ru,
   l_egp_s3_geo_ru,
   l_egp_s4_part2_ru,
+  l_gmat_u1_t1_en,
+  l_gmat_u1_t2_en,
+  l_gmat_u1_t3_en,
+  l_gmat_u2_t1_en,
+  l_gmat_u2_t2_en,
+  l_gre_u1_t1_en,
+  l_gre_u1_t2_en,
+  l_gre_u1_t3_en,
+  l_gre_u2_t1_en,
+  l_gre_u2_t2_en,
+  l_gre_u3_t1_en,
+  l_gre_u3_t2_en,
+  l_gre_u4_t1_en,
+  l_gre_u4_t2_en,
+  l_gre_u4_t3_en,
   l_ms_s1_algebra_uz,
   l_ms_s1_arith_uz,
   l_ms_s2_algebra_uz,
@@ -100,6 +134,10 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_ms_s3_analysis_uz,
   l_ms_s3_solid_uz,
   l_ms_s4_format_uz,
+  l_oge_s1_all_ru,
+  l_oge_s2_alg_ru,
+  l_oge_s3_geo_ru,
+  l_oge_s4_practice_ru,
   l_sat_adv_equivalent_t_en,
   l_sat_adv_nonlinear_eq_t_en,
   l_sat_adv_nonlinear_func_t_en,
