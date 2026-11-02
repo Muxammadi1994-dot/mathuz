@@ -20,7 +20,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       await getOrCreateClip(parsed.data.text, parsed.data.locale, provider as ServerVoice),
     );
-  } catch {
+  } catch (e) {
+    // the browser falls back to its own voice; the reason is kept in the server log
+    console.error(`[tts] ${provider} failed:`, e instanceof Error ? e.message : e);
     return NextResponse.json({ error: 'tts_failed' }, { status: 502 });
   }
 }
