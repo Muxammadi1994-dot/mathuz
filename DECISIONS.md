@@ -558,3 +558,10 @@ Barcha rollar sahifalari (30 ta) skrinshot bilan ko'rib chiqildi; topilganlar tu
   faqat adminlarga. `docs/qollanma.md` shu ma'lumotdan yig'iladi (`apps/web/scripts/guide-md.ts`).
 - Dars segmentlari parallel yoziladi (`LESSON_CONCURRENCY`, standart 3): har segment faqat rejaga tayanadi, narx
   o'zgarmaydi, vaqt ~3 baravar qisqaradi. Qolgan tezlik takliflari — `docs/TAKLIF-dars-tezligi.md` (kelishiladi).
+
+## Oltin zaxira va ovoz bo'yicha kelishuvlar
+
+- «2·3» o'zbekcha «ikki ko'paytirilgan uch» deb o'qiladi (tasdiqlangan).
+- Abituriyent testi: noto'g'ri javob uchun ball ayirilmaydi (tasdiqlangan) — darslarda «taxmin qilish foydali» deyiladi.
+- EGE bazaviy darajada topshiriq raqamlari ko'rsatilmaydi (FIPI raqamlashni tez-tez o'zgartiradi) — bloklar mavzu
+  nomi bilan ataladi. EGE profil ikkinchi qism raqamlari (13, 16, 18, 19) barqaror, ular qoldirildi.
