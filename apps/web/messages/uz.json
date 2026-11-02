@@ -955,7 +955,13 @@
     "empty": "Hali dars yozilmagan. O'quvchi (yoki admin) mavzuni doskada ochganda dars yoziladi.",
     "edit": "Tahrirlash",
     "golden": "Oltin",
-    "view": "Ko'rish"
+    "view": "Ko'rish",
+    "search": "Mavzu yoki id bo'yicha qidirish",
+    "allLanguages": "Barcha tillar",
+    "allKinds": "Hammasi",
+    "filter": "Filtrlash",
+    "prev": "Oldingi",
+    "next": "Keyingi"
   },
   "navGroup": {
     "learn": "O'qish",

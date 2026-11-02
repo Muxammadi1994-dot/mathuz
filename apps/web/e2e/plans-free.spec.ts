@@ -18,8 +18,12 @@ test('free plan: basic lessons from the knowledge base, no live AI, board lesson
   await page.getByTestId('ask-send').click();
   await expect(page.getByTestId('ai-limit')).toContainText('subscription');
 
-  // a board lesson that does not exist yet is not written for a free student
+  // a golden lesson exists for every school topic: a free student sees its start (and the upgrade offer)
   await page.goto('/en/stage/topic/school-g5-s3');
+  await expect(page.getByTestId('stage-teaser')).toBeVisible({ timeout: 30_000 });
+
+  // a board lesson that does not exist yet is not written for a free student
+  await page.goto('/en/stage/topic/ms-s2-data');
   await expect(page.getByTestId('lesson-locked')).toBeVisible();
 });
 
@@ -56,11 +60,10 @@ test('showcase and teaser: a free student sees a showcase lesson in full and onl
   await expect(page.getByTestId('stage-teaser')).toBeVisible();
   await expect(page.getByTestId('stage-material').locator('section[data-ref]')).toHaveCount(1);
 
-  await admin.goto('/en/admin/lessons');
+  await admin.goto('/en/admin/lessons?q=school-g6-s1&l=en');
   const row = admin
-    .getByTestId('lesson-row')
+    .locator('[data-testid="lesson-row"][data-locale="en"]')
     .filter({ hasText: 'Operations with fractions' })
-    .filter({ hasText: /\bEN\b/ })
     .first();
   await row.getByTestId('toggle-showcase').click();
   await expect(admin.getByTestId('lessons-table')).toContainText('Showcase');
@@ -72,19 +75,17 @@ test('showcase and teaser: a free student sees a showcase lesson in full and onl
     .toBeGreaterThan(1);
 
   // leave it as it was (re-runnable)
-  await admin.goto('/en/admin/lessons');
+  await admin.goto('/en/admin/lessons?q=school-g6-s1&l=en');
   await admin
-    .getByTestId('lesson-row')
+    .locator('[data-testid="lesson-row"][data-locale="en"]')
     .filter({ hasText: 'Operations with fractions' })
-    .filter({ hasText: /\bEN\b/ })
     .first()
     .getByTestId('toggle-showcase')
     .click();
   await expect(
     admin
-      .getByTestId('lesson-row')
+      .locator('[data-testid="lesson-row"][data-locale="en"]')
       .filter({ hasText: 'Operations with fractions' })
-      .filter({ hasText: /\bEN\b/ })
       .first(),
   ).not.toContainText('Showcase');
 });

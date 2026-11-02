@@ -955,7 +955,13 @@
     "empty": "No lessons yet. A lesson is written when a student (or the admin) opens a topic at the board.",
     "edit": "Edit",
     "golden": "Golden",
-    "view": "View"
+    "view": "View",
+    "search": "Search by topic or id",
+    "allLanguages": "All languages",
+    "allKinds": "All",
+    "filter": "Filter",
+    "prev": "Previous",
+    "next": "Next"
   },
   "navGroup": {
     "learn": "Learn",

@@ -5,7 +5,7 @@ test('golden lessons are seeded, marked in the admin list and open without AI wo
   page,
 }) => {
   await login(page, 'admin@onlinemath.uz', 'en');
-  await page.goto('/en/admin/lessons');
+  await page.goto('/en/admin/lessons?kind=golden');
   const row = page.getByTestId('lesson-row').filter({ has: page.getByTestId('golden-badge') });
   await expect(row.first()).toBeVisible();
   await row.first().getByTestId('view-lesson').click();

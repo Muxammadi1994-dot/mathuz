@@ -7,18 +7,18 @@ test('admin edits a lesson material in LaTeX with a live preview; the handout pr
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 1366, height: 900 });
   await login(page, 'admin@onlinemath.uz', 'en');
-  await page.goto('/en/stage/topic/school-g7-s1');
+  // a topic without a golden English lesson: the admin's visit has the AI write one
+  await page.goto('/en/stage/topic/ms-s1-arith');
   await expect(page.getByTestId('stage-material').locator('section[data-ref]').first()).toBeVisible(
     {
       timeout: 90_000,
     },
   );
 
-  await page.goto('/en/admin/lessons');
+  await page.goto('/en/admin/lessons?q=ms-s1-arith&l=en&kind=ai');
   await page
-    .getByTestId('lesson-row')
-    .filter({ hasText: 'Expressions and equations' })
-    .filter({ hasText: /\bEN\b/ })
+    .locator('[data-testid="lesson-row"][data-locale="en"]')
+    .filter({ hasText: 'Numbers and fractions' })
     .first()
     .getByTestId('edit-lesson')
     .click();
