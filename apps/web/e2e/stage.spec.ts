@@ -66,14 +66,17 @@ test('lesson parts, "I don\'t get it" and resuming a topic lesson where the stud
   // "I don't get it" asks the AI teacher to explain this place again
   await page.getByTestId('stage-confused').click();
   await expect(page.getByTestId('ask-log')).toContainText('understand', { timeout: 30_000 });
+  // …and remembers the part, to revisit it at the start of the next lessons
+  await expect(page.getByTestId('stage-noted')).toBeVisible();
   await page.getByTestId('stage-back').click();
 
   // leave and come back: the lesson continues from the saved step
   await page.waitForTimeout(1500);
   const saved = Number((await page.getByTestId('stage-step').innerText()).split('/')[0]);
   await page.goto('/en/dashboard');
-  // the home page offers to continue the unfinished lesson
+  // the home page offers to continue the unfinished lesson and lists what was unclear
   await expect(page.getByTestId('resume-lesson')).toBeVisible();
+  await expect(page.getByTestId('review-notes')).toContainText('From earlier lessons');
   await page.getByTestId('resume-lesson').click();
   await page.waitForURL(/stage\/topic\/sat-geo-right-trig-t/);
   await expect(page.getByTestId('stage-step')).toHaveText(

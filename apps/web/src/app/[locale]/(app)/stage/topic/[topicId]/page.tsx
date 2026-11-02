@@ -8,14 +8,19 @@ import { resolveTopicStage, weakPrerequisites } from '@/lib/services/lesson-engi
 import '@/lib/jobs/handlers';
 import { voiceProvider } from '@/lib/voice/provider';
 import { StageAccess } from '@/components/stage/stage-access';
+import { openNotes } from '@/lib/services/review';
+import { ReviewNotes } from '@/components/review/review-notes';
 import { StagePlayerClient as StagePlayer } from '@/components/stage/stage-loader';
 
 export default async function TopicStage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; topicId: string }>;
+  searchParams: Promise<{ step?: string }>;
 }) {
   const { locale, topicId } = await params;
+  const askedStep = Number((await searchParams).step);
   setRequestLocale(locale);
   const user = await requireUser();
   if (user.role === 'student') await markMilestone(user.id, 'lesson');
@@ -26,15 +31,29 @@ export default async function TopicStage({
   const saved = await db.stageProgress.findUnique({
     where: { userId_topicId: { userId: user.id, topicId } },
   });
+  // what the student did not understand in earlier lessons is revisited first (no AI cost)
+  const notes =
+    user.role === 'student' && r.state === 'ready'
+      ? await openNotes(user.id, locale, { limit: 3, topicId })
+      : [];
+  const resume = saved && !saved.completed ? saved.step : 0;
   return (
-    <StageAccess r={r} backHref={`/learn/${topicId}`} review={review}>
+    <StageAccess
+      r={r}
+      backHref={`/learn/${topicId}`}
+      review={review}
+      before={notes.length ? <ReviewNotes notes={notes} compact /> : null}
+    >
       {(lesson) => (
         <StagePlayer
           source={{ kind: 'topic', id: topicId }}
           lesson={lesson}
           locale={locale}
           voice={voiceProvider()}
-          startStep={saved && !saved.completed ? Math.min(saved.step, lesson.steps.length - 1) : 0}
+          startStep={Math.min(
+            Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,
+            lesson.steps.length - 1,
+          )}
         />
       )}
     </StageAccess>

@@ -9,6 +9,7 @@ import { verifyAnswer } from '../verifier';
 import { recordUsage } from '../ai/usage';
 import { env } from '../env';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
+import { noteMissed, studentAssignmentWhere } from './review';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export function inviteCode(len = 6): string {
@@ -199,9 +200,10 @@ export async function submitAssignment(
   userId: string,
   assignmentId: string,
   answers: Record<string, string>,
+  locale = 'uz',
 ) {
   const a = await db.assignment.findFirstOrThrow({
-    where: { id: assignmentId, group: { members: { some: { userId } } } },
+    where: { id: assignmentId, ...studentAssignmentWhere(userId) },
   });
   const existing = await db.assignmentSubmission.findUnique({
     where: { assignmentId_userId: { assignmentId, userId } },
@@ -237,6 +239,12 @@ export async function submitAssignment(
   }
   const score = qs.length ? correct / qs.length : 0;
   await touchActivity(userId, Math.round(score * 30));
+  // wrong answers come back at the start of the next lessons until solved
+  await noteMissed(
+    userId,
+    qs.filter((q) => !graded[q.id]?.correct),
+    locale,
+  );
   return db.assignmentSubmission.create({
     data: { assignmentId, userId, answers: graded as Prisma.InputJsonValue, score },
   });

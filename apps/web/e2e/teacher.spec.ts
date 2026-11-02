@@ -41,6 +41,8 @@ test('teacher creates a group and homework, student joins and submits, teacher s
 
   await teacher.reload();
   await expect(teacher.getByTestId('results-table')).toContainText('0%');
+  // the student's mistakes are listed for discussion in the next class
+  await expect(teacher.getByTestId('group-unclear')).toContainText('1 student');
   await tctx.close();
   await sctx.close();
 });

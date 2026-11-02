@@ -437,6 +437,46 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     },
   },
   {
+    id: 'review',
+    icon: 'clipboard',
+    href: '/homework',
+    title: {
+      uz: 'Darsdan keyingi uy vazifasi va tushunmagan joylar',
+      ru: 'Домашнее задание после урока и непонятные места',
+      en: 'Homework after a lesson and unclear spots',
+    },
+    what: {
+      uz: "Har bir AI darsi oxirida sizga shu mavzu bo'yicha shaxsiy uy vazifasi beriladi (6 ta masala, osondan qiyinga). Darsda «Tushunmadim» bosgan joylaringiz va uy vazifasidagi xatolaringiz eslab qolinadi — keyingi darslar boshida ular yana chiqadi, toki tushunib olmaguningizcha.",
+      ru: 'В конце каждого AI-урока вы получаете личное домашнее задание по теме (6 задач, от простых к сложным). Места, где вы нажали «Не понял», и ошибки в домашнем задании запоминаются — они снова появятся в начале следующих уроков, пока вы не разберётесь.',
+      en: 'At the end of every AI lesson you get a personal homework on the topic (6 problems, easy to hard). The parts where you pressed “I don’t get it” and your homework mistakes are remembered — they come back at the start of the next lessons until you understand them.',
+    },
+    steps: {
+      uz: [
+        "Dars tugaganda «Uy vazifasini boshlash» tugmasini bosing (yoki keyinroq «Uy vazifalari» bo'limidan oching).",
+        'Javoblarni yozib «Topshirish»ni bosing — natija va xato masalalarning yechimi darhol chiqadi.',
+        "Keyingi dars boshida «O'tgan darslardan: tushunmagan joylar» kartasi chiqadi: masalani qayta yeching yoki darsning o'sha qismini qayta ko'ring.",
+        "Tushunib olgach «Endi tushundim» bosing — band ro'yxatdan olinadi.",
+      ],
+      ru: [
+        'Когда урок закончится, нажмите «Начать домашнее задание» (или откройте его позже в разделе «Домашние задания»).',
+        'Введите ответы и нажмите «Сдать» — результат и решения задач с ошибками появятся сразу.',
+        'В начале следующего урока появится карточка «Из прошлых уроков: что было непонятно»: решите задачу снова или пересмотрите эту часть урока.',
+        'Когда разберётесь, нажмите «Теперь понятно» — пункт исчезнет из списка.',
+      ],
+      en: [
+        'When the lesson ends, press “Start homework” (or open it later under “Homework”).',
+        'Enter your answers and press “Submit” — your score and the solutions to the problems you missed appear right away.',
+        'At the start of the next lesson the card “From earlier lessons: what was unclear” appears: solve the problem again or rewatch that part of the lesson.',
+        'Once it makes sense, press “I get it now” — the item leaves the list.',
+      ],
+    },
+    tip: {
+      uz: "Ustozingiz guruhda bo'lsa, u ham guruh bo'yicha tushunilmagan mavzular ro'yxatini ko'radi va keyingi darsda muhokama qiladi.",
+      ru: 'Если вы в группе учителя, он тоже видит список непонятных тем группы и разберёт их на следующем уроке.',
+      en: 'If you are in a teacher’s group, the teacher also sees the group’s unclear topics and discusses them in the next class.',
+    },
+  },
+  {
     id: 'schedule',
     icon: 'calendar',
     href: '/schedule',

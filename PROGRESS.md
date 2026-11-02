@@ -252,3 +252,13 @@ tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshir
   Natija: maktab dasturlari va Milliy sertifikat yo'lida mashq, Asosiy (bepul) dars va diagnostika hamma joyda ishlaydi.
 - Har rol uchun qo'llanma (`/guide`, `docs/qollanma.md`).
 - Dars qismlari parallel yoziladi (~3 baravar tez). Boshqa takliflar: `docs/TAKLIF-dars-tezligi.md`.
+
+## Dars atrofidagi ustoz halqasi: uy vazifasi va tushunmagan joylar
+
+- Har bir AI darsi oxirida o'quvchiga **shaxsiy uy vazifasi** (dars tushunchalari bo'yicha 6 masala, osondan qiyinga,
+  avval yechilganlari takrorlanmaydi, muddat 2 kun). Bosh sahifada "Bajarilmagan uy vazifalari".
+- **Tushunmagan joylar** eslab qolinadi: darsda "Tushunmadim" bosilgan qism va uy vazifasidagi xato masalalar.
+  Keyingi darslar boshida (mavzu va kurs darslari), bosh sahifada va "Uy vazifalari"da chiqadi: masalani qayta yechish
+  (to'g'ri bo'lsa ro'yxatdan chiqadi) yoki darsning o'sha qismini qayta ko'rish (`?step=`), "Endi tushundim".
+- O'qituvchi guruh sahifasida "Keyingi darsda muhokama qilish uchun" — guruh o'quvchilari tushunmagan mavzular.
+- Hammasi AI'siz (xarajat 0). Migratsiya 0007. Testlar: web 107, e2e 39.

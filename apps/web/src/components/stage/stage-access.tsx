@@ -15,8 +15,11 @@ export async function StageAccess({
   r,
   backHref,
   review = [],
+  before,
   children,
 }: {
+  /** shown above the lesson (e.g. the review of earlier misunderstandings) */
+  before?: ReactNode;
   r: StageResolution;
   backHref: string;
   /** weak prerequisites of this student: suggest a quick review before the lesson */
@@ -77,6 +80,7 @@ export async function StageAccess({
           ))}
         </div>
       )}
+      {before}
       {children(r.lesson)}
     </div>
   );

@@ -9,16 +9,21 @@ import { getEnrollment } from '@/lib/services/courses';
 import { resolveCourseStage } from '@/lib/services/lesson-engine';
 import '@/lib/jobs/handlers';
 import { StageAccess } from '@/components/stage/stage-access';
+import { openNotes } from '@/lib/services/review';
+import { ReviewNotes } from '@/components/review/review-notes';
 import { voiceProvider } from '@/lib/voice/provider';
 import { StagePlayerClient } from '@/components/stage/stage-loader';
 
 /** A course lesson taught on the board by the AI; resumes from the saved step (SPEC-2 §4). */
 export default async function CourseLessonPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string; lessonId: string }>;
+  searchParams: Promise<{ step?: string }>;
 }) {
   const { locale, id, lessonId } = await params;
+  const askedStep = Number((await searchParams).step);
   setRequestLocale(locale);
   const user = await requireUser();
   if (user.role === 'student') await markMilestone(user.id, 'lesson');
@@ -30,7 +35,12 @@ export default async function CourseLessonPage({
   const t = await getTranslations('courses');
   const enrollment = await getEnrollment(user.id, id);
   const r = await resolveCourseStage(lesson.id, locale as Locale, user);
-  const startStep = enrollment.lessonIndex === lesson.order ? enrollment.step : 0;
+  const resume = enrollment.lessonIndex === lesson.order ? enrollment.step : 0;
+  const asked = Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : null;
+  const notes =
+    user.role === 'student' && r.state === 'ready'
+      ? await openNotes(user.id, locale, { limit: 3 })
+      : [];
   const next = await db.courseLesson.findFirst({
     where: { courseId: id, order: lesson.order + 1 },
     select: { id: true },
@@ -57,7 +67,11 @@ export default async function CourseLessonPage({
           )}
         </span>
       </nav>
-      <StageAccess r={r} backHref={`/courses/${id}`}>
+      <StageAccess
+        r={r}
+        backHref={`/courses/${id}`}
+        before={notes.length ? <ReviewNotes notes={notes} compact /> : null}
+      >
         {(content) => (
           <StagePlayerClient
             key={lesson.id}
@@ -65,7 +79,7 @@ export default async function CourseLessonPage({
             lesson={content}
             locale={locale}
             voice={voiceProvider()}
-            startStep={startStep}
+            startStep={asked === null ? resume : Math.min(asked, content.steps.length - 1)}
           />
         )}
       </StageAccess>

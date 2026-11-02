@@ -3,11 +3,14 @@ import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { displayAnswer, toPublic } from '@/lib/services/practice';
+import { studentAssignmentWhere } from '@/lib/services/review';
 import { loc, locList } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MathText } from '@/components/math/math-text';
 import { HomeworkRunner } from '@/components/homework/homework-runner';
+import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
 
 export default async function HomeworkPage({
   params,
@@ -18,7 +21,7 @@ export default async function HomeworkPage({
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const a = await db.assignment.findFirst({
-    where: { id, group: { members: { some: { userId: user.id } } } },
+    where: { id, ...studentAssignmentWhere(user.id) },
   });
   if (!a) notFound();
   const t = await getTranslations('homework');
@@ -38,6 +41,12 @@ export default async function HomeworkPage({
           <p className="text-xl font-semibold" data-testid="hw-score">
             {t('score', { score: Math.round(sub.score * 100) })}
           </p>
+          {sub.score < 1 && <p className="text-sm text-muted-foreground">{t('missedNote')}</p>}
+          {a.lessonHref && (
+            <Button asChild size="sm" variant="outline">
+              <Link href={a.lessonHref}>{t('backToLesson')}</Link>
+            </Button>
+          )}
           {qs.map((q, i) => {
             const r = (sub.answers as Record<string, { response: string; correct: boolean }>)[q.id];
             return (

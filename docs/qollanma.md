@@ -171,7 +171,22 @@ Agar o'qituvchingiz yoki o'quv markazingiz OnlineMath'dan foydalansa, uning guru
 
 Sahifa: `/homework`
 
-### 12. Jonli darslar jadvali
+### 12. Darsdan keyingi uy vazifasi va tushunmagan joylar
+
+Har bir AI darsi oxirida sizga shu mavzu bo'yicha shaxsiy uy vazifasi beriladi (6 ta masala, osondan qiyinga). Darsda «Tushunmadim» bosgan joylaringiz va uy vazifasidagi xatolaringiz eslab qolinadi — keyingi darslar boshida ular yana chiqadi, toki tushunib olmaguningizcha.
+
+**Qanday qilinadi:**
+
+1. Dars tugaganda «Uy vazifasini boshlash» tugmasini bosing (yoki keyinroq «Uy vazifalari» bo'limidan oching).
+2. Javoblarni yozib «Topshirish»ni bosing — natija va xato masalalarning yechimi darhol chiqadi.
+3. Keyingi dars boshida «O'tgan darslardan: tushunmagan joylar» kartasi chiqadi: masalani qayta yeching yoki darsning o'sha qismini qayta ko'ring.
+4. Tushunib olgach «Endi tushundim» bosing — band ro'yxatdan olinadi.
+
+> 💡 Ustozingiz guruhda bo'lsa, u ham guruh bo'yicha tushunilmagan mavzular ro'yxatini ko'radi va keyingi darsda muhokama qiladi.
+
+Sahifa: `/homework`
+
+### 13. Jonli darslar jadvali
 
 O'qituvchi bilan jonli darslar: individual (yakkama-yakka), kichik guruh (3–6 kishi) yoki guruh. Bo'sh vaqtni o'zingiz tanlab band qilasiz. Buning uchun shu turdagi obuna kerak.
 
@@ -184,7 +199,7 @@ O'qituvchi bilan jonli darslar: individual (yakkama-yakka), kichik guruh (3–6 
 
 Sahifa: `/schedule`
 
-### 13. Obuna turlari
+### 14. Obuna turlari
 
 Mustaqil o'rganish bepul. AI darslar obunasi ko'proq AI so'rov va mock imtihon beradi. Guruh, kichik guruh va individual obunalarga oyiga ma'lum sondagi jonli darslar kiradi.
 
@@ -196,7 +211,7 @@ Mustaqil o'rganish bepul. AI darslar obunasi ko'proq AI so'rov va mock imtihon b
 
 Sahifa: `/plans`
 
-### 14. Profil va sozlamalar
+### 15. Profil va sozlamalar
 
 Til (o'zbek, rus, ingliz), tungi rejim, kunlik AI limitingiz va tarifingiz. Interfeys tili o'zgarganda darslar ham shu tilda tayyorlanadi.
 
@@ -245,6 +260,7 @@ Uy vazifasi bir necha bosishda beriladi va avtomatik tekshiriladi: har savolning
 2. Ko'nikmani (mavzuni), savollar sonini, qiyinlikni va muddatni tanlang.
 3. Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).
 4. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
+5. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
 
 Sahifa: `/teacher`
 
@@ -338,6 +354,7 @@ Uy vazifasi bir necha bosishda beriladi va avtomatik tekshiriladi: har savolning
 2. Ko'nikmani (mavzuni), savollar sonini, qiyinlikni va muddatni tanlang.
 3. Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).
 4. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
+5. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
 
 Sahifa: `/teacher`
 

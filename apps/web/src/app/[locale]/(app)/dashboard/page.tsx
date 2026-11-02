@@ -1,6 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import { BookOpen, Dumbbell, Flame, PlayCircle, RotateCcw, Star } from 'lucide-react';
+import {
+  BookOpen,
+  ClipboardList,
+  Dumbbell,
+  Flame,
+  PlayCircle,
+  RotateCcw,
+  Star,
+} from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
@@ -13,6 +21,8 @@ import { Progress } from '@/components/ui/progress';
 import { cookies } from 'next/headers';
 import { GettingStarted } from '@/components/dashboard/getting-started';
 import { START_HIDDEN_COOKIE, startChecklist } from '@/lib/services/onboarding';
+import { openNotes, studentAssignmentWhere } from '@/lib/services/review';
+import { ReviewNotes } from '@/components/review/review-notes';
 
 const icons = { lesson: BookOpen, practice: Dumbbell, review: RotateCcw } as const;
 
@@ -32,6 +42,15 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     ? await db.topic.findUnique({ where: { id: last.topicId }, select: { title: true } })
     : null;
   const resume = last && resumeTopic ? { topicId: last.topicId, title: resumeTopic.title } : null;
+  const [notes, pendingHw] = await Promise.all([
+    openNotes(user.id, locale, { limit: 4 }),
+    db.assignment.findMany({
+      where: { ...studentAssignmentWhere(user.id), submissions: { none: { userId: user.id } } },
+      orderBy: { createdAt: 'desc' },
+      take: 3,
+      select: { id: true, title: true, dueAt: true, questionIds: true },
+    }),
+  ]);
   const [start, diag, plan, skills] = await Promise.all([
     startChecklist(user.id),
     db.diagnosticSession.findFirst({ where: { userId: user.id, completedAt: { not: null } } }),
@@ -86,6 +105,31 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
           <span className="text-sm text-primary">{t('dashboard.resumeCta')} →</span>
         </Link>
       )}
+      {pendingHw.length > 0 && (
+        <Card className="space-y-2" data-testid="pending-homework">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <ClipboardList className="h-5 w-5 text-primary" aria-hidden />
+            {t('dashboard.pendingHomework')}
+          </CardTitle>
+          <ul className="space-y-1">
+            {pendingHw.map((a) => (
+              <li key={a.id}>
+                <Link
+                  href={`/homework/${a.id}`}
+                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted"
+                >
+                  <span className="truncate">{a.title}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {t('dashboard.hwCount', { n: a.questionIds.length })}
+                    {a.dueAt ? ` · ${a.dueAt.toISOString().slice(5, 10)}` : ''}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+      <ReviewNotes notes={notes} compact />
       {!hidden && start.done < start.steps.length && <GettingStarted {...start} />}
       <div className="grid grid-cols-3 gap-3">
         <Card className="text-center">

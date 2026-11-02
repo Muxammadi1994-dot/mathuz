@@ -60,29 +60,31 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   profile      Profile?
 
-  parentLinks        ParentChild[]          @relation("parent")
-  childLinks         ParentChild[]          @relation("child")
-  groupMemberships   GroupMember[]
-  ownedGroups        Group[]                @relation("groupOwner")
-  attempts           Attempt[]
-  mastery            SkillMastery[]
-  studyPlans         StudyPlan[]
-  submissions        AssignmentSubmission[]
-  mockResults        MockTestResult[]
-  whiteboards        Whiteboard[]
-  conversations      AiConversation[]
-  aiUsage            AiUsage[]
-  subscription       Subscription?
-  createdAssignments Assignment[]
-  orgMemberships     OrganizationMember[]
-  liveRoomsHosted    LiveRoom[]
-  diagnostics        DiagnosticSession[]
-  enrollments        ProgramEnrollment[]
-  products           UserProduct[]
-  teacherSlots       TeacherSlot[]
-  bookings           Booking[]
-  milestones         UserMilestone[]
-  stageProgress      StageProgress[]
+  parentLinks         ParentChild[]          @relation("parent")
+  childLinks          ParentChild[]          @relation("child")
+  groupMemberships    GroupMember[]
+  ownedGroups         Group[]                @relation("groupOwner")
+  attempts            Attempt[]
+  mastery             SkillMastery[]
+  studyPlans          StudyPlan[]
+  submissions         AssignmentSubmission[]
+  mockResults         MockTestResult[]
+  whiteboards         Whiteboard[]
+  conversations       AiConversation[]
+  aiUsage             AiUsage[]
+  subscription        Subscription?
+  createdAssignments  Assignment[]           @relation("AssignmentCreator")
+  personalAssignments Assignment[]           @relation("AssignmentAssignee")
+  learningNotes       LearningNote[]
+  orgMemberships      OrganizationMember[]
+  liveRoomsHosted     LiveRoom[]
+  diagnostics         DiagnosticSession[]
+  enrollments         ProgramEnrollment[]
+  products            UserProduct[]
+  teacherSlots        TeacherSlot[]
+  bookings            Booking[]
+  milestones          UserMilestone[]
+  stageProgress       StageProgress[]
 
   @@map("users")
 }
@@ -442,17 +444,49 @@ model StudyPlan {
 
 model Assignment {
   id          String                 @id @default(cuid())
-  groupId     String                 @map("group_id")
+  /// teacher homework for a group; null for a personal lesson homework
+  groupId     String?                @map("group_id")
   createdById String                 @map("created_by_id")
+  /// personal homework given at the end of an AI lesson
+  assigneeId  String?                @map("assignee_id")
+  /// "group" (teacher) | "lesson" (end of an AI lesson)
+  kind        String                 @default("group")
+  topicId     String?                @map("topic_id")
+  /// where the lesson can be re-opened, e.g. "/stage/topic/<id>"
+  lessonHref  String?                @map("lesson_href")
   title       String
   questionIds String[]               @map("question_ids")
   dueAt       DateTime?              @map("due_at")
   createdAt   DateTime               @default(now()) @map("created_at")
-  group       Group                  @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  createdBy   User                   @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  group       Group?                 @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdBy   User                   @relation("AssignmentCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assignee    User?                  @relation("AssignmentAssignee", fields: [assigneeId], references: [id], onDelete: Cascade)
   submissions AssignmentSubmission[]
 
+  @@index([assigneeId])
   @@map("assignments")
+}
+
+/// Things a student did not understand, brought back at the start of the next lessons until resolved.
+model LearningNote {
+  id         String    @id @default(cuid())
+  userId     String    @map("user_id")
+  /// "confused" (pressed "I don't get it" in a lesson part) | "missed" (wrong homework/check answer)
+  kind       String
+  /// segment id (confused) or question id (missed)
+  ref        String
+  title      String
+  topicId    String?   @map("topic_id")
+  /// link back to the place in the lesson, e.g. "/stage/topic/<id>?step=12"
+  href       String?
+  resolved   Boolean   @default(false)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, ref])
+  @@index([userId, resolved])
+  @@map("learning_notes")
 }
 
 model AssignmentSubmission {

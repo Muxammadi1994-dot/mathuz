@@ -157,7 +157,9 @@
     "practice": "Mashq",
     "weakest": "Eng zaif ko'nikmalar",
     "resume": "Darsni davom ettirish",
-    "resumeCta": "Davom etish"
+    "resumeCta": "Davom etish",
+    "pendingHomework": "Bajarilmagan uy vazifalari",
+    "hwCount": "{n} ta masala"
   },
   "map": {
     "title": "Mavzular xaritasi",
@@ -376,7 +378,9 @@
     "today": "Yaqin darslar (bugun–ertaga)",
     "allSchedule": "To'liq jadval",
     "noToday": "Yaqin orada dars yo'q.",
-    "students": "{n} o'quvchi"
+    "students": "{n} o'quvchi",
+    "unclear": "Keyingi darsda muhokama qilish uchun",
+    "unclearHint": "O'quvchilar «Tushunmadim» deb belgilagan dars qismlari va uy vazifasida xato qilgan mavzular (hali hal qilinmagan)."
   },
   "homework": {
     "title": "Uy vazifalari",
@@ -392,7 +396,10 @@
     "score": "Natija: {score}%",
     "correct": "To'g'ri",
     "wrong": "Noto'g'ri",
-    "yourAnswer": "Javobingiz: {a}"
+    "yourAnswer": "Javobingiz: {a}",
+    "fromLesson": "Darsdan keyingi uy vazifasi",
+    "backToLesson": "Darsga qaytish",
+    "missedNote": "Xato qilgan masalalaringiz keyingi darslar boshida takrorlash uchun chiqadi."
   },
   "parent": {
     "title": "Farzandlarim",
@@ -532,7 +539,11 @@
     "confusedQuestion": "Shu joyni tushunmadim. Iltimos, boshqacha, oddiyroq so'zlar va yangi misol bilan qadamma-qadam tushuntiring.",
     "parts": "Dars qismlari",
     "print": "Konspekt (PDF)",
-    "short": "Doskada"
+    "short": "Doskada",
+    "homeworkReady": "Dars tugadi! Mustahkamlash uchun uy vazifasi tayyor: {n} ta masala (osondan qiyinga).",
+    "startHomework": "Uy vazifasini boshlash",
+    "noHomework": "Bu mavzu bo'yicha mashq savollari hali yo'q.",
+    "noted": "Belgilab qo'ydik — keyingi darsda bu joyni yana ko'rib chiqamiz."
   },
   "courses": {
     "title": "Kurslar",
@@ -982,5 +993,19 @@
       "plan": "Pro, kichik guruh, individual",
       "text": "35–45 daqiqalik kengaytirilgan dars: isbotlar, imtihon va olimpiada darajasidagi misollar, qo'shimcha strategiyalar; ko'proq jonli AI."
     }
+  },
+  "review": {
+    "title": "O'tgan darslardan: tushunmagan joylar ({n})",
+    "lead": "Ustoz kabi: yangi mavzudan oldin avvalgi qiyin joylarni bir ko'rib chiqamiz. Masalani qayta yeching yoki darsning shu qismini qayta ko'ring.",
+    "confused": "«Tushunmadim» deb belgilangan",
+    "missed": "Uy vazifasida xato",
+    "rewatch": "Shu qismni qayta ko'rish",
+    "understood": "Endi tushundim",
+    "check": "Tekshirish",
+    "solved": "To'g'ri! Bu masala ro'yxatdan olindi.",
+    "wrong": "Hali to'g'ri emas. Yechimni ko'rib chiqing:",
+    "answer": "Javob:",
+    "show": "Ko'rsatish",
+    "hide": "Yashirish"
   }
 }

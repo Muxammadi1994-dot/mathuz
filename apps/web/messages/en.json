@@ -157,7 +157,9 @@
     "practice": "Practice",
     "weakest": "Weakest skills",
     "resume": "Continue your lesson",
-    "resumeCta": "Continue"
+    "resumeCta": "Continue",
+    "pendingHomework": "Homework to do",
+    "hwCount": "{n} problems"
   },
   "map": {
     "title": "Topic map",
@@ -376,7 +378,9 @@
     "today": "Upcoming lessons (today–tomorrow)",
     "allSchedule": "Full schedule",
     "noToday": "No lessons coming up.",
-    "students": "{n} students"
+    "students": "{n, plural, one {# student} other {# students}}",
+    "unclear": "To discuss in the next class",
+    "unclearHint": "Lesson parts students marked “I don’t get it” and topics with homework mistakes (not yet resolved)."
   },
   "homework": {
     "title": "Homework",
@@ -392,7 +396,10 @@
     "score": "Score: {score}%",
     "correct": "Correct",
     "wrong": "Wrong",
-    "yourAnswer": "Your answer: {a}"
+    "yourAnswer": "Your answer: {a}",
+    "fromLesson": "Homework after a lesson",
+    "backToLesson": "Back to the lesson",
+    "missedNote": "Problems you got wrong will come back for review at the start of the next lessons."
   },
   "parent": {
     "title": "My children",
@@ -532,7 +539,11 @@
     "confusedQuestion": "I didn't understand this part. Please explain it differently — in simpler words, with a new example, step by step.",
     "parts": "Lesson parts",
     "print": "Handout (PDF)",
-    "short": "At the board"
+    "short": "At the board",
+    "homeworkReady": "Lesson complete! Your homework to consolidate it is ready: {n} problems (easy to hard).",
+    "startHomework": "Start homework",
+    "noHomework": "There are no practice questions for this topic yet.",
+    "noted": "Noted — we will come back to this part in the next lesson."
   },
   "courses": {
     "title": "Courses",
@@ -982,5 +993,19 @@
       "plan": "Pro, small group, individual",
       "text": "An extended 35–45 minute lesson: proofs, exam- and olympiad-level problems, extra strategies; more live AI."
     }
+  },
+  "review": {
+    "title": "From earlier lessons: what was unclear ({n})",
+    "lead": "Like a real teacher: before a new topic, let’s go over the earlier tricky spots. Solve the problem again or rewatch that part of the lesson.",
+    "confused": "Marked “I don’t get it”",
+    "missed": "Mistake in homework",
+    "rewatch": "Rewatch this part",
+    "understood": "I get it now",
+    "check": "Check",
+    "solved": "Correct! This problem is off the list.",
+    "wrong": "Not yet. Look at the solution:",
+    "answer": "Answer:",
+    "show": "Show",
+    "hide": "Hide"
   }
 }

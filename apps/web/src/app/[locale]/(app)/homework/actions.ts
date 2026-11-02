@@ -5,6 +5,7 @@ import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { requireUser } from '@/lib/auth/guard';
 import { joinGroup, submitAssignment } from '@/lib/services/groups';
+import { resolveNote, retryMissed } from '@/lib/services/review';
 
 export async function joinGroupAction(form: FormData) {
   const user = await requireUser(['student']);
@@ -21,6 +22,18 @@ export async function submitAssignmentAction(
 ) {
   const user = await requireUser(['student']);
   const parsed = z.record(z.string(), z.string().max(300)).parse(answers);
-  await submitAssignment(user.id, assignmentId, parsed);
+  await submitAssignment(user.id, assignmentId, parsed, await getLocale());
   redirect(`/${await getLocale()}/homework/${assignmentId}`);
+}
+
+/** Review of earlier misunderstandings: retry a missed question. */
+export async function retryNoteAction(noteId: string, response: string) {
+  const user = await requireUser(['student']);
+  return retryMissed(user.id, String(noteId), String(response).slice(0, 300), await getLocale());
+}
+
+/** "Now I understand": closes a note. */
+export async function resolveNoteAction(noteId: string) {
+  const user = await requireUser(['student']);
+  await resolveNote(user.id, String(noteId));
 }

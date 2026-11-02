@@ -8,6 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { joinGroupAction } from './actions';
 import { activeRoomsForStudent } from '@/lib/services/live';
+import { openNotes, studentAssignmentWhere } from '@/lib/services/review';
+import { ReviewNotes } from '@/components/review/review-notes';
 
 export default async function Homework({
   params,
@@ -23,8 +25,9 @@ export default async function Homework({
   const tl = await getTranslations('live');
   const sp = await searchParams;
   const live = await activeRoomsForStudent(user.id);
+  const notes = await openNotes(user.id, locale, { limit: 8 });
   const assignments = await db.assignment.findMany({
-    where: { group: { members: { some: { userId: user.id } } } },
+    where: studentAssignmentWhere(user.id),
     include: { group: true, submissions: { where: { userId: user.id } } },
     orderBy: { createdAt: 'desc' },
   });
@@ -51,6 +54,7 @@ export default async function Homework({
           🔴 {tl('active', { title: r.title })} — {tl('join')}
         </Link>
       ))}
+      <ReviewNotes notes={notes} />
       <form action={joinGroupAction} className="flex max-w-sm gap-2">
         <Input
           name="code"
@@ -73,7 +77,7 @@ export default async function Homework({
                 <div>
                   <p className="font-medium">{a.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {a.group.name}
+                    {a.group?.name ?? t('fromLesson')}
                     {a.dueAt ? ` · ${t('due', { date: a.dueAt.toISOString().slice(0, 10) })}` : ''}
                   </p>
                 </div>

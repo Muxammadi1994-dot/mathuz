@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { trackSkillsOrdered } from '@/lib/services/curriculum';
 import { env } from '@/lib/env';
 import { getTeacherGroup, groupAnalytics } from '@/lib/services/groups';
+import { groupOpenNotes } from '@/lib/services/review';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ export default async function GroupPage({
   if (!group) notFound();
   const t = await getTranslations('teacher');
   const { members, assignments, hardest } = await groupAnalytics(group.id);
+  const unclear = await groupOpenNotes(group.id);
   const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
   const skills = (await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true })).map(
     (x) => x.skill,
@@ -91,6 +93,22 @@ export default async function GroupPage({
         )}
       </Card>
 
+      {unclear.length > 0 && (
+        <Card className="space-y-2" data-testid="group-unclear">
+          <CardTitle className="text-base">{t('unclear')}</CardTitle>
+          <p className="text-xs text-muted-foreground">{t('unclearHint')}</p>
+          <ul className="space-y-1 text-sm">
+            {unclear.map((u) => (
+              <li key={u.title} className="flex justify-between gap-2">
+                <span className="truncate">{u.title}</span>
+                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {t('students', { n: u.students })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {hardest.length > 0 && (
         <Card className="space-y-3">
           <CardTitle className="text-base">{t('hardest')}</CardTitle>

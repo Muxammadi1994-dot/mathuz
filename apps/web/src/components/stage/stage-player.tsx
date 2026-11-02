@@ -30,7 +30,11 @@ import type { SpeechHandle, VoiceProviderId } from '@/lib/voice/types';
 import { renderLatexMaterial, toStandaloneTex, type MaterialLocale } from '@/lib/latex/render';
 import { cn } from '@/lib/utils';
 import type { StageSource } from '@/lib/services/stage';
-import { saveStageProgressAction } from '@/app/[locale]/(app)/stage/actions';
+import {
+  finishLessonAction,
+  noteConfusedAction,
+  saveStageProgressAction,
+} from '@/app/[locale]/(app)/stage/actions';
 import { BoardRunner } from './board-runner';
 
 const StageBoard = dynamic(() => import('./stage-board'), {
@@ -63,6 +67,9 @@ export function StagePlayer({
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [step, setStep] = useState(Math.min(startStep, lesson.steps.length));
   const [status, setStatus] = useState<Status>(startStep >= lesson.steps.length ? 'done' : 'idle');
+  /** Personal homework given at the end of the lesson (false = none available). */
+  const [homework, setHomework] = useState<{ id: string; count: number } | false | null>(null);
+  const [noted, setNoted] = useState(false);
   const [rate, setRate] = useState(1);
   const [subtitle, setSubtitle] = useState('');
   const [tab, setTab] = useState<'material' | 'board'>('board');
@@ -151,6 +158,7 @@ export function StagePlayer({
         setStatus('done');
         setSubtitle(lesson.summary);
         highlight(undefined);
+        void finishLessonAction(source, locale).then((h) => setHomework(h ?? false));
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -395,6 +403,14 @@ export function StagePlayer({
               onClick={() => {
                 setPreset(t('confusedQuestion'));
                 ask();
+                // remember the part, so the next lessons start by revisiting it
+                const part =
+                  [...segments].reverse().find((sg) => step >= sg.firstStep) ?? segments[0];
+                void noteConfusedAction(source, locale, {
+                  id: part?.id ?? `step-${step}`,
+                  title: part?.title ?? lesson.title,
+                  step: part?.firstStep ?? step,
+                }).then(() => setNoted(true));
               }}
               disabled={status === 'asking'}
               data-testid="stage-confused"
@@ -482,10 +498,28 @@ export function StagePlayer({
               />
             </Card>
           )}
+          {noted && status === 'asking' && (
+            <p className="text-xs text-muted-foreground" data-testid="stage-noted">
+              {t('noted')}
+            </p>
+          )}
           {status === 'done' && (
             <p className="text-center font-medium text-success" data-testid="stage-done">
               {t('done')}
             </p>
+          )}
+          {status === 'done' && homework && (
+            <Card
+              className="flex flex-wrap items-center gap-3 border-primary/40 bg-primary/5"
+              data-testid="stage-homework"
+            >
+              <p className="flex-1 text-sm">{t('homeworkReady', { n: homework.count })}</p>
+              <Button asChild size="sm">
+                <a href={`/${locale}/homework/${homework.id}`} data-testid="stage-homework-start">
+                  {t('startHomework')}
+                </a>
+              </Button>
+            </Card>
           )}
         </div>
       </div>
