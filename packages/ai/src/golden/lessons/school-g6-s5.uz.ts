@@ -113,7 +113,7 @@ export const lesson: GoldenLesson = {
           '−2(x − 4) da −2·(−4) = +8 ni unutish',
           'x ni topib, so‘ralgan kattalikni hisoblamaslik',
         ],
-        exampleIdeas: ['10 − (x − 3) = 7 − x, 7 + x emas', '−2(x − 4) = −2x + 8'],
+        exampleIdeas: ['10 − (x − 3) = 13 − x, 7 − x emas', '−2(x − 4) = −2x + 8'],
       },
       {
         id: 'summary',
