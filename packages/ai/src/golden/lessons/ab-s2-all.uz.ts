@@ -474,7 +474,7 @@ O'xshash shakllarda o'xshashlik koeffitsiyenti $k$ bo'lsa, uzunliklar nisbati $k
           ],
         },
         {
-          say: r`Yuz — katetlar ko'paytmasining yarmi, yigirma to'rt. Gipotenuzaga tushirilgan balandlikni yuzdan topamiz: ikki yuz taqsim gipotenuza, ya'ni to'rt butun o'ndan sakkiz. Bu formulani eslab qoling: balandlik katetlar ko'paytmasi taqsim gipotenuza.`,
+          say: r`Yuz — katetlar ko'paytmasining yarmi, yigirma to'rt. Gipotenuzaga tushirilgan balandlikni yuzdan topamiz: ikkilangan yuz taqsim gipotenuza, ya'ni to'rt butun o'ndan sakkiz. Bu formulani eslab qoling: balandlik katetlar ko'paytmasi taqsim gipotenuza.`,
           board: [
             { type: 'line', from: [-4, -3], to: [-1.12, 0.84], color: RED },
             { type: 'write', text: r`$S = \frac{6 \cdot 8}{2} = 24$` },
