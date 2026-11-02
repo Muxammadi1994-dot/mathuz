@@ -280,7 +280,7 @@ $47\approx 50$, $50\cdot 6=300$. Javob $300$ ga yaqin bo'lishi kerak — $282$ t
           say: r`Endi qalamlar masalasiga qaytamiz: qirq yetti karra olti. Qirq yettini qirq va yettiga ajratamiz. Qirq karra olti — ikki yuz qirq. Yetti karra olti — qirq ikki. Qo'shamiz: ikki yuz sakson ikki.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: 'Yoyib ko‘paytiramiz'.replace('‘', "'"), color: BLUE },
+            { type: 'write', text: "Yoyib ko'paytiramiz", color: BLUE },
             { type: 'write', text: r`$47 \cdot 6 = 40 \cdot 6 + 7 \cdot 6$` },
             { type: 'write', text: r`$= 240 + 42$` },
             { type: 'write', text: r`$= 282$`, color: GREEN },
@@ -452,7 +452,7 @@ $1)$ $15\cdot 6=90$ (ta) — hammasi. $2)$ $90:5=(50+40):5=10+8=18$ (ta). Javob:
             { type: 'write', text: 'Javob: 9 ta qayiq.', color: GREEN },
           ],
           check: {
-            question: 'Taksiga 4 kishi sig‘adi. 30 kishi uchun nechta taksi kerak?'.replace('‘', "'"),
+            question: "Taksiga 4 kishi sig'adi. 30 kishi uchun nechta taksi kerak?",
             choices: ['$8$', '$7$', '$6$'],
             answerIndex: 0,
             explanation: r`$30:4=7$ (qoldiq $2$). Qolgan $2$ kishi uchun yana bitta taksi: $7+1=8$.`,
@@ -462,7 +462,7 @@ $1)$ $15\cdot 6=90$ (ta) — hammasi. $2)$ $90:5=(50+40):5=10+8=18$ (ta). Javob:
           say: r`Va oxirgisi — ikki amalli masala. Oltita qutida o'n beshtadan to'p, ularni beshta sinfga teng bo'lishdi. Avval hammasini topamiz: o'n besh karra olti — to'qson. Keyin to'qsonni beshga: ellik va qirqqa ajratamiz — o'n qo'shuv sakkiz, o'n sakkiz.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: '5) 6 quti × 15 to‘p, 5 sinfga teng'.replace('‘', "'"), color: BLUE },
+            { type: 'write', text: "5) 6 quti × 15 to'p, 5 sinfga teng", color: BLUE },
             { type: 'write', text: r`1) $15 \cdot 6 = 60 + 30 = 90$ (ta)` },
             { type: 'write', text: r`2) $90 : 5 = (50 + 40) : 5$` },
             { type: 'write', text: r`$= 10 + 8 = 18$ (ta)` },
