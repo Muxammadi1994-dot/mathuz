@@ -3,6 +3,16 @@
  * e.g. "$x^2$" → uz "iks kvadrat", ru "икс в квадрате", en "x squared".
  * Pure module: used on the server (Azure TTS) and in the browser (Web Speech API).
  */
+import {
+  ABBREVIATIONS,
+  COMMANDS,
+  GREEK,
+  LETTERS,
+  UNIT_SPELLINGS,
+  speakQuantity,
+  speakUnitWord,
+} from './math-terms';
+
 export type SpeechLocale = 'uz' | 'ru' | 'en';
 
 /* ---------- Uzbek numbers in words (the Uzbek voice cannot read digits like 0,25) ---------- */
@@ -116,24 +126,7 @@ interface Lexicon {
 
 const LEX: Record<SpeechLocale, Lexicon> = {
   uz: {
-    letters: {
-      x: 'iks',
-      y: 'igrek',
-      z: 'zet',
-      a: 'a',
-      b: 'be',
-      c: 'se',
-      k: 'ka',
-      n: 'en',
-      m: 'em',
-      p: 'pe',
-      r: 'er',
-      t: 'te',
-      h: 'ha',
-      d: 'de',
-      f: 'ef',
-      g: 'ge',
-    },
+    letters: LETTERS.uz,
     plus: 'plyus',
     minus: 'minus',
     times: "ko'paytirilgan",
@@ -164,27 +157,11 @@ const LEX: Record<SpeechLocale, Lexicon> = {
     abs: (x) => `${uzSuffix(x, 'ning')} moduli`,
     trig: { sin: 'sinus', cos: 'kosinus', tan: 'tangens', log: 'logarifm', ln: 'natural logarifm' },
     infinity: 'cheksizlik',
-    colon: 'nisbatda',
+    // in school notation "12 : 3" is division
+    colon: "bo'lingan",
   },
   ru: {
-    letters: {
-      x: 'икс',
-      y: 'игрек',
-      z: 'зет',
-      a: 'а',
-      b: 'бэ',
-      c: 'цэ',
-      k: 'ка',
-      n: 'эн',
-      m: 'эм',
-      p: 'пэ',
-      r: 'эр',
-      t: 'тэ',
-      h: 'аш',
-      d: 'дэ',
-      f: 'эф',
-      g: 'гэ',
-    },
+    letters: LETTERS.ru,
     plus: 'плюс',
     minus: 'минус',
     times: 'умножить на',
@@ -217,7 +194,7 @@ const LEX: Record<SpeechLocale, Lexicon> = {
       ln: 'натуральный логарифм',
     },
     infinity: 'бесконечность',
-    colon: 'к',
+    colon: 'разделить на',
   },
   en: {
     letters: {},
@@ -273,7 +250,7 @@ function readGroup(s: string, i: number): [string, number] {
 }
 
 function speakLetter(ch: string, L: Lexicon): string {
-  return L.letters[ch] ?? ch;
+  return L.letters[ch] ?? L.letters[ch.toLowerCase()] ?? ch;
 }
 
 /** Converts a LaTeX math expression (without $) to words. */
@@ -344,7 +321,35 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
         case 'operatorname': {
           const [x, i2] = readGroup(s, i);
           i = i2;
-          pushWord(x);
+          // units after a number: \text{ km}, \text{sm}^2
+          let raw = x.trim();
+          const pw = /^\^\{?([23])\}?/.exec(s.slice(i));
+          if (pw && /^[^\s\d]+$/.test(raw)) raw += pw[1];
+          const unit = speakUnitWord(raw, locale, out[out.length - 1]);
+          if (unit) {
+            if (pw && raw.endsWith(pw[1]!)) i += pw[0].length;
+            pushWord(unit);
+          } else if (cmd === 'operatorname' && COMMANDS[locale][raw] !== undefined)
+            pushWord(COMMANDS[locale][raw]!);
+          else pushWord(x);
+          break;
+        }
+        case 'vec': {
+          const [x, i2] = readGroup(s, i);
+          i = i2;
+          const v = latexToSpeech(x, locale);
+          pushWord(
+            locale === 'uz' ? `${v} vektor` : locale === 'ru' ? `вектор ${v}` : `vector ${v}`,
+          );
+          break;
+        }
+        case 'overline': {
+          const [x, i2] = readGroup(s, i);
+          i = i2;
+          const v = latexToSpeech(x, locale);
+          pushWord(
+            locale === 'uz' ? `${v} kesma` : locale === 'ru' ? `отрезок ${v}` : `segment ${v}`,
+          );
           break;
         }
         case 'begin': {
@@ -391,10 +396,24 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
         case '%':
           pushWord(L.percent);
           break;
+        case 'log': {
+          if (s[i] === '_') {
+            const [b, i2] = readGroup(s, i + 1);
+            i = i2;
+            const base = latexToSpeech(b, locale);
+            pushWord(
+              locale === 'uz'
+                ? `${base} asosli logarifm`
+                : locale === 'ru'
+                  ? `логарифм по основанию ${base}`
+                  : `log base ${base} of`,
+            );
+          } else pushWord(L.trig.log!);
+          break;
+        }
         case 'sin':
         case 'cos':
         case 'tan':
-        case 'log':
         case 'ln':
           pushWord(L.trig[cmd] ?? cmd);
           break;
@@ -411,7 +430,9 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
           pushWord('|');
           break;
         default:
-          break; // unknown commands are skipped silently
+          if (GREEK[locale][cmd]) pushWord(GREEK[locale][cmd]!);
+          else if (COMMANDS[locale][cmd] !== undefined) pushWord(COMMANDS[locale][cmd]!);
+          break; // other unknown commands are skipped silently
       }
       continue;
     }
@@ -446,6 +467,13 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
       i++;
       continue;
     }
+    if (ch === "'") {
+      // f'(x): "ef shtrix", "эф штрих", "f prime"
+      const base = out.pop() ?? '';
+      pushWord(`${base} ${locale === 'uz' ? 'shtrix' : locale === 'ru' ? 'штрих' : 'prime'}`);
+      i++;
+      continue;
+    }
     const sym: Record<string, string> = {
       '+': L.plus,
       '-': L.minus,
@@ -468,23 +496,72 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
 
 /** Converts mixed text with $...$ formulas into speakable text. */
 export function toSpeech(text: string, locale: SpeechLocale): string {
-  return text
-    .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
-    .map((part) => {
-      if (part.startsWith('$$')) return latexToSpeech(part.slice(2, -2), locale);
-      if (part.startsWith('$') && part.endsWith('$') && part.length > 1)
-        return latexToSpeech(part.slice(1, -1), locale);
-      return proseToSpeech(part.replace(/[*_#`]/g, ''), locale);
-    })
-    .join('')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    text
+      // "$4$ sm": a bare number in a formula followed by a unit is read as one quantity
+      .replace(/\$\s*(-?\d+(?:(?:[.,]|\{,\})\d+)?)\s*\$(?=\s?(?:[^\s$]))/g, (_, n: string) =>
+        n.replace('{,}', ','),
+      )
+      .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
+      .map((part) => {
+        if (part.startsWith('$$')) return latexToSpeech(part.slice(2, -2), locale);
+        if (part.startsWith('$') && part.endsWith('$') && part.length > 1)
+          return latexToSpeech(part.slice(1, -1), locale);
+        return proseToSpeech(part.replace(/[*_#`]/g, ''), locale);
+      })
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /** Unicode math in ordinary text (x², √, ≤ …) and, for Uzbek, numbers written with digits. */
+const UNIT_RE = UNIT_SPELLINGS.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+/** "5 km", "12 sm²", "60 km/soat", "3,5 kg" — a number with a unit (not followed by more letters). */
+const QUANTITY = new RegExp(
+  `(-?\\d+(?:[.,]\\d+)?)\\s?((?:${UNIT_RE})(?:\\s?\\/\\s?(?:${UNIT_RE}))?(?:²|³|\\^?[23](?![\\d]))?)(?![\\p{L}'’ʻ])`,
+  'gu',
+);
+const STANDALONE_UNIT = new RegExp(
+  `(?<![\\p{L}'’ʻ/])(mm|sm|dm|km|kg|mg|ml|cm|мм|см|дм|км|кг|мг|мл|km\\/soat|км\\/ч|km\\/h|m\\/s|м\\/с)(?![\\p{L}'’ʻ/])`,
+  'gu',
+);
+const CELSIUS = { uz: 'gradus Selsiy', ru: 'градусов Цельсия', en: 'degrees Celsius' };
+
+/** Abbreviations and quantities with units, read in full ("5 km" → "besh kilometr"). */
+/** Words written in capitals that are read as words, not spelled. */
+const CAPS_WORDS = new Set(['SAT', 'GRE', 'GMAT', 'PIN', 'OK', 'IT', 'PDF', 'TV', 'USB']);
+
+function termsToSpeech(text: string, locale: SpeechLocale): string {
+  let t = text;
+  for (const [re, w] of ABBREVIATIONS[locale]) t = t.replace(re, w);
+  t = t.replace(/(-?\d+(?:[.,]\d+)?)\s?°\s?C\b/g, (_, n: string) =>
+    `${locale === 'uz' ? uzNumber(n.replace('-', '')) : n} ${CELSIUS[locale]}`.replace(
+      /^/,
+      n.startsWith('-') && locale === 'uz' ? 'minus ' : '',
+    ),
+  );
+  t = t.replace(QUANTITY, (all, n: string, unit: string) => {
+    const neg = n.startsWith('-');
+    const abs = neg ? n.slice(1) : n;
+    const spoken = locale === 'uz' ? uzNumber(abs) : abs;
+    const q = speakQuantity(spoken, abs.replace(',', '.'), unit, locale);
+    if (!q) return all;
+    return `${neg ? (locale === 'ru' ? 'минус ' : 'minus ') : ''}${q}`;
+  });
+  // a unit after a number written in words ("to'rt sm"): multi-letter units are unambiguous
+  t = t.replace(STANDALONE_UNIT, (all, unit: string) => speakUnitWord(unit, locale) ?? all);
+  // point and segment names in prose (AB, BC, AOB) are spelled letter by letter: "a be", "а бэ"
+  if (locale !== 'en')
+    t = t.replace(/(?<![\p{L}'’ʻ])([A-Z]{1,4})(?![\p{L}'’ʻ])/gu, (w: string) =>
+      CAPS_WORDS.has(w) ? w : [...w].map((c) => LETTERS[locale][c.toLowerCase()] ?? c).join(' '),
+    );
+  return t;
+}
+
 export function proseToSpeech(text: string, locale: SpeechLocale): string {
   const L = LEX[locale];
-  let t = text
+  let t = termsToSpeech(text, locale)
     .replace(
       /(^|[^A-Za-z])([a-z])\s*([²³])/g,
       (_, pre: string, v: string, p: string) =>

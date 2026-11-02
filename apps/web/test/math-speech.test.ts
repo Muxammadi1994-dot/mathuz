@@ -72,3 +72,71 @@ describe('formula reading', () => {
     expect(toSpeech('x² ≤ 9', 'en')).toBe('x squared is less than or equal to 9');
   });
 });
+
+describe('mathematical terminology', () => {
+  it('reads units in full, with Uzbek squares/cubes and speeds', () => {
+    expect(toSpeech('Masofa 5 km.', 'uz')).toBe('Masofa besh kilometr.');
+    expect(toSpeech('Yuza 12 sm² ga teng', 'uz')).toBe("Yuza o'n ikki kvadrat santimetr ga teng");
+    expect(toSpeech('hajmi 8 m³', 'uz')).toBe('hajmi sakkiz kub metr');
+    expect(toSpeech('tezligi 60 km/soat', 'uz')).toBe('tezligi soatiga oltmish kilometr');
+    expect(toSpeech('3,5 kg olma va 2 l sut', 'uz')).toBe(
+      "uch butun o'ndan besh kilogramm olma va ikki litr sut",
+    );
+    expect(toSpeech("45 min, 2 soat, 15 000 so'm", 'uz')).toContain('qirq besh minut, ikki soat');
+  });
+  it('agrees Russian nouns with the number', () => {
+    expect(toSpeech('1 км', 'ru')).toBe('1 километр');
+    expect(toSpeech('2 км', 'ru')).toBe('2 километра');
+    expect(toSpeech('5 км', 'ru')).toBe('5 километров');
+    expect(toSpeech('11 кг', 'ru')).toBe('11 килограммов');
+    expect(toSpeech('21 см²', 'ru')).toBe('21 квадратный сантиметр');
+    expect(toSpeech('12 м²', 'ru')).toBe('12 квадратных метров');
+    expect(toSpeech('60 км/ч', 'ru')).toBe('60 километров в час');
+  });
+  it('reads English units with singular/plural', () => {
+    expect(toSpeech('1 km and 3 cm²', 'en')).toBe('1 kilometer and 3 square centimeters');
+    expect(toSpeech('speed 60 km/h', 'en')).toBe('speed 60 kilometers per hour');
+  });
+  it('reads units inside formulas', () => {
+    expect(latexToSpeech('S = 24\\text{ sm}^2', 'uz')).toBe(
+      "es teng yigirma to'rt kvadrat santimetr",
+    );
+    expect(latexToSpeech('5\\text{ км}', 'ru')).toBe('5 километров');
+  });
+  it('does not mistake suffixes and words for units', () => {
+    expect(toSpeech('100 ni 1000 ga', 'uz')).toBe('yuzni mingga');
+    expect(toSpeech('3 marta', 'uz')).toBe('uch marta');
+    expect(toSpeech('2 ta olma', 'uz')).toBe('ikkita olma');
+  });
+  it('spells capital letters, Greek letters and symbols', () => {
+    expect(latexToSpeech('AB = BC', 'uz')).toBe('a be teng be se');
+    expect(latexToSpeech('\\angle ABC = \\alpha', 'uz')).toBe('burchak a be se teng alfa');
+    expect(latexToSpeech('AB \\perp CD', 'ru')).toBe('а бэ перпендикулярно цэ дэ');
+    expect(latexToSpeech('\\log_2 8 = 3', 'uz')).toBe('ikki asosli logarifm sakkiz teng uch');
+    expect(latexToSpeech('\\log_2 8', 'ru')).toBe('логарифм по основанию 2 8');
+    expect(latexToSpeech("f'(x)", 'uz')).toBe('ef shtrix iks');
+    expect(latexToSpeech('\\vec{a}', 'ru')).toBe('вектор а');
+    expect(latexToSpeech('\\overline{AB}', 'uz')).toBe('a be kesma');
+    expect(latexToSpeech('12 : 3 = 4', 'uz')).toBe("o'n ikki bo'lingan uch teng to'rt");
+    expect(latexToSpeech('\\operatorname{tg} x', 'uz')).toBe('tangens iks');
+  });
+  it('expands abbreviations', () => {
+    expect(toSpeech('EKUB(12; 18) = 6', 'uz')).toBe(
+      "eng katta umumiy bo'luvchi(o'n ikki; o'n sakkiz) teng olti",
+    );
+    expect(toSpeech('т.е. НОК', 'ru')).toBe('то есть наименьшее общее кратное');
+    expect(toSpeech('the GCD, i.e. 6', 'en')).toBe('the greatest common divisor, that is 6');
+    expect(toSpeech('25 °C', 'uz')).toBe('yigirma besh gradus Selsiy');
+  });
+});
+
+describe('names and units around formulas', () => {
+  it('spells point names in prose and reads units after formula numbers', () => {
+    expect(toSpeech('AB va CD kesmalar O nuqtada kesishadi', 'uz')).toBe(
+      'a be va se de kesmalar o nuqtada kesishadi',
+    );
+    expect(toSpeech("Bo'yi enidan $4$ sm uzun", 'uz')).toBe("Bo'yi enidan to'rt santimetr uzun");
+    expect(toSpeech('Отрезок AB равен 5 см', 'ru')).toBe('Отрезок а бэ равен 5 сантиметров');
+    expect(toSpeech('SAT va PIN', 'uz')).toBe('SAT va PIN');
+  });
+});
