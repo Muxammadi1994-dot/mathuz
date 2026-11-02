@@ -43,3 +43,34 @@ describe('Uzbek text for the neural voice', () => {
     expect(buildSsml("it's", 'en')).toContain('it&apos;s');
   });
 });
+
+describe('teacher-like prosody for Azure', () => {
+  it('raises questions, warms praise, pauses after attention words and between sentences', async () => {
+    const { buildSsml, sentenceSsml } = await import('@/lib/voice/azure-speech');
+    expect(sentenceSsml('Nechta yechim bor?', 'uz')).toBe(
+      '<prosody pitch="+6%" rate="-4%">Nechta yechim bor?</prosody>',
+    );
+    expect(sentenceSsml('Ajoyib, toʻgʻri topdingiz.', 'uz')).toContain('pitch="+5%"');
+    expect(sentenceSsml('Qarang, bu yerda kvadrat bor.', 'uz')).toBe(
+      'Qarang,<break time="300ms"/> bu yerda kvadrat bor.',
+    );
+    expect(sentenceSsml('Bu «gipotenuza» deyiladi.', 'uz')).toContain(
+      '<prosody rate="-12%" pitch="+4%">«gipotenuza»</prosody>',
+    );
+    const ssml = buildSsml('Birinchi gap. Ikkinchi gap?', 'uz');
+    expect(ssml).toContain('Birinchi gap.<break time="380ms"/><prosody pitch="+6%"');
+    expect(ssml.startsWith('<speak version="1.0" xmlns=')).toBe(true);
+  });
+
+  it('wraps a multilingual voice of another language in <lang>', async () => {
+    const { vi } = await import('vitest');
+    const { resetEnvCache } = await import('@/lib/env');
+    vi.stubEnv('AZURE_VOICE_UZ', 'en-US-AndrewMultilingualNeural');
+    resetEnvCache();
+    const { buildSsml } = await import('@/lib/voice/azure-speech');
+    const ssml = buildSsml('Salom.', 'uz');
+    expect(ssml).toContain('<voice name="en-US-AndrewMultilingualNeural"><lang xml:lang="uz-UZ">');
+    vi.unstubAllEnvs();
+    resetEnvCache();
+  });
+});

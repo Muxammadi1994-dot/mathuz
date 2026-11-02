@@ -20,7 +20,8 @@ const escapeXml = (s: string) =>
 export function azureVoice(locale: SpeechLocale): string {
   const e = env();
   const o = { uz: e.AZURE_VOICE_UZ, ru: e.AZURE_VOICE_RU, en: e.AZURE_VOICE_EN }[locale];
-  return o && /^[a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural$/.test(o) ? o : AZURE_VOICES[locale];
+  // e.g. uz-UZ-SardorNeural, or a multilingual voice such as en-US-AndrewMultilingualNeural
+  return o && /^[a-z]{2}-[A-Z]{2}-[A-Za-z]+(:[A-Za-z]+)?Neural$/.test(o) ? o : AZURE_VOICES[locale];
 }
 
 /**
@@ -33,15 +34,66 @@ export function normalizeUzbek(text: string): string {
     .replace(/([A-Za-zʻ])['`’ʼ´](?=[A-Za-z])/g, '$1\u02BC');
 }
 
+/** Words that open praise or encouragement: spoken warmer and a little livelier. */
+const PRAISE: Record<SpeechLocale, RegExp> = {
+  uz: /^(ajoyib|barakalla|zo'r|zoʻr|to'g'ri|toʻgʻri|juda yaxshi|offarin|qoyil|yaxshi)\b/i,
+  ru: /^(отлично|молодец|молодцы|верно|правильно|прекрасно|замечательно|хорошо)/i,
+  en: /^(great|well done|excellent|correct|exactly|good job|nice|perfect)\b/i,
+};
+/** Attention words a teacher pauses after ("Qarang, …"). */
+const ATTENTION: Record<SpeechLocale, RegExp> = {
+  uz: /^(qarang|diqqat|demak|eslang|e'tibor bering|eʼtibor bering|endi|xo'sh|xoʻsh)\b,?/i,
+  ru: /^(посмотрите|смотрите|внимание|итак|значит|запомните|теперь|обратите внимание)\b,?/i,
+  en: /^(look|now|so|remember|notice|careful)\b,?/i,
+};
+
+/**
+ * One sentence of teacher speech as SSML: questions rise and slow down a little, praise is warmer,
+ * «quoted terms» are stressed (slower, slightly higher), and the teacher pauses after "Qarang," and at ":" / "—".
+ */
+export function sentenceSsml(sentence: string, locale: SpeechLocale): string {
+  const s = sentence.trim();
+  if (!s) return '';
+  let body = escapeXml(s)
+    .replace(/«([^»]{1,60})»/g, '<prosody rate="-12%" pitch="+4%">«$1»</prosody>')
+    .replace(/:\s/g, ':<break time="250ms"/> ')
+    .replace(/\s[—–]\s/g, ' —<break time="200ms"/> ');
+  const att = ATTENTION[locale].exec(s);
+  if (att) {
+    const head = escapeXml(att[0]);
+    if (body.startsWith(head)) body = `${head}<break time="300ms"/>${body.slice(head.length)}`;
+  }
+  if (/\?\s*$/.test(s)) return `<prosody pitch="+6%" rate="-4%">${body}</prosody>`;
+  if (PRAISE[locale].test(s) || /!\s*$/.test(s))
+    return `<prosody pitch="+5%" rate="+3%">${body}</prosody>`;
+  return body;
+}
+
+/** Splits speech into sentences (keeps the end punctuation). */
+export function splitSentences(text: string): string[] {
+  return (
+    text
+      .match(/[^.!?…]+(?:[.!?…]+|$)/g)
+      ?.map((x) => x.trim())
+      .filter(Boolean) ?? [text]
+  );
+}
+
 export function buildSsml(text: string, locale: SpeechLocale): string {
   const t = locale === 'uz' ? normalizeUzbek(text) : text;
+  const voice = azureVoice(locale);
   const rate = env().AZURE_TTS_RATE;
-  const body = rate ? `<prosody rate="${rate}">${escapeXml(t)}</prosody>` : escapeXml(t);
-  return `<speak version="1.0" xml:lang="${BCP47[locale]}"><voice name="${azureVoice(locale)}">${body}</voice></speak>`;
+  const sentences = splitSentences(t).map((x) => sentenceSsml(x, locale));
+  // a natural pause between sentences, like a teacher letting the idea land
+  const inner = sentences.join('<break time="380ms"/>');
+  let body = rate ? `<prosody rate="${rate}">${inner}</prosody>` : inner;
+  // a multilingual voice of another language must be told which language it is speaking
+  if (!voice.startsWith(BCP47[locale])) body = `<lang xml:lang="${BCP47[locale]}">${body}</lang>`;
+  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="${BCP47[locale]}"><voice name="${voice}">${body}</voice></speak>`;
 }
 
 /** Changes whenever what we send to Azure changes (part of the audio cache key). */
-export const AZURE_SSML_VERSION = 2;
+export const AZURE_SSML_VERSION = 3;
 
 /** Azure Speech REST TTS → MP3 bytes. Speed is applied client-side (playbackRate) so one clip serves all speeds. */
 export async function azureSynthesize(text: string, locale: SpeechLocale): Promise<Buffer> {
