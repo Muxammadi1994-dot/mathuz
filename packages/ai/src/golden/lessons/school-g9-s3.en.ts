@@ -97,12 +97,7 @@ export const lesson: GoldenLesson = {
           'Conditional probability from a table',
           'Complementary event',
         ],
-        exampleIdeas: [
-          'sum 7: 1/6',
-          '5 red, 3 blue → 5/14',
-          '12/18 = 2/3',
-          '1 − 25/36 = 11/36',
-        ],
+        exampleIdeas: ['sum 7: 1/6', '5 red, 3 blue → 5/14', '12/18 = 2/3', '1 − 25/36 = 11/36'],
       },
       {
         id: 'mistakes',
@@ -549,9 +544,7 @@ Putting the whole group in the denominator for conditional probability: it is $\
         },
         {
           say: r`Mistake four is getting the denominator wrong in conditional probability. Whatever the condition says, that's the group we count inside. Let's check.`,
-          board: [
-            { type: 'write', text: 'Condition → count only inside that group', color: BLUE },
-          ],
+          board: [{ type: 'write', text: 'Condition → count only inside that group', color: BLUE }],
           check: {
             question:
               'Of 25 pupils, 10 are top students, and 4 of them are boys. A top student is chosen at random. What is the probability that it is a boy?',

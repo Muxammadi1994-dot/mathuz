@@ -95,7 +95,13 @@ export const lesson: GoldenLesson = {
         kind: 'example',
         title: 'Examples: from easy to exam level',
         goal: 'Step by step: sector → wheel → ring → reflections → exam',
-        keyPoints: ['Sector', 'Distance a wheel travels', 'Ring', 'Reflections', 'Angle from an arc'],
+        keyPoints: [
+          'Sector',
+          'Distance a wheel travels',
+          'Ring',
+          'Reflections',
+          'Angle from an arc',
+        ],
         exampleIdeas: [
           r`$\ell = 4\pi$, $A = 12\pi$`,
           r`$700\pi$ m $\approx 2.2$ km`,

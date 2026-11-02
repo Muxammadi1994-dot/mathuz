@@ -90,7 +90,11 @@ export const lesson: GoldenLesson = {
           'Sum (triangle rule) and multiplying by a number, component by component',
           'Dot product: a·b = |a||b|cos φ = a₁b₁ + a₂b₂; a ⊥ b ⇔ a·b = 0',
         ],
-        exampleIdeas: ['AB = (3, 4), |AB| = 5', 'a = (3, 1), b = (1, 3), a + b = (4, 4)', 'a·b = 6'],
+        exampleIdeas: [
+          'AB = (3, 4), |AB| = 5',
+          'a = (3, 1), b = (1, 3), a + b = (4, 4)',
+          'a·b = 6',
+        ],
       },
       {
         id: 'laws',
