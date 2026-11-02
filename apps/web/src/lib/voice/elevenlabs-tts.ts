@@ -19,7 +19,7 @@ export async function elevenSynthesize(text: string, locale: SpeechLocale): Prom
       body: JSON.stringify({
         text: locale === 'uz' ? normalizeUzbek(text) : text,
         model_id: e.ELEVENLABS_MODEL,
-        language_code: locale,
+        // Eleven v3 detects the language from the text and rejects language_code "uz"
       }),
       signal: AbortSignal.timeout(60000),
     },
