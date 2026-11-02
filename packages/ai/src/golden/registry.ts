@@ -115,35 +115,61 @@ import { lesson as l_school_g6_s3_ru } from './lessons/school-g6-s3.ru';
 import { lesson as l_school_g6_s3_uz } from './lessons/school-g6-s3.uz';
 import { lesson as l_school_g6_s4_ru } from './lessons/school-g6-s4.ru';
 import { lesson as l_school_g6_s4_uz } from './lessons/school-g6-s4.uz';
+import { lesson as l_school_g6_s5_ru } from './lessons/school-g6-s5.ru';
 import { lesson as l_school_g6_s5_uz } from './lessons/school-g6-s5.uz';
+import { lesson as l_school_g6_s6_ru } from './lessons/school-g6-s6.ru';
 import { lesson as l_school_g6_s6_uz } from './lessons/school-g6-s6.uz';
+import { lesson as l_school_g7_s1_ru } from './lessons/school-g7-s1.ru';
 import { lesson as l_school_g7_s1_uz } from './lessons/school-g7-s1.uz';
+import { lesson as l_school_g7_s2_ru } from './lessons/school-g7-s2.ru';
 import { lesson as l_school_g7_s2_uz } from './lessons/school-g7-s2.uz';
+import { lesson as l_school_g7_s3_ru } from './lessons/school-g7-s3.ru';
 import { lesson as l_school_g7_s3_uz } from './lessons/school-g7-s3.uz';
+import { lesson as l_school_g7_s4_ru } from './lessons/school-g7-s4.ru';
 import { lesson as l_school_g7_s4_uz } from './lessons/school-g7-s4.uz';
+import { lesson as l_school_g7_s5_ru } from './lessons/school-g7-s5.ru';
 import { lesson as l_school_g7_s5_uz } from './lessons/school-g7-s5.uz';
+import { lesson as l_school_g7_s6_ru } from './lessons/school-g7-s6.ru';
 import { lesson as l_school_g7_s6_uz } from './lessons/school-g7-s6.uz';
+import { lesson as l_school_g7_s7_ru } from './lessons/school-g7-s7.ru';
 import { lesson as l_school_g7_s7_uz } from './lessons/school-g7-s7.uz';
+import { lesson as l_school_g8_s1_ru } from './lessons/school-g8-s1.ru';
 import { lesson as l_school_g8_s1_uz } from './lessons/school-g8-s1.uz';
+import { lesson as l_school_g8_s2_ru } from './lessons/school-g8-s2.ru';
 import { lesson as l_school_g8_s2_uz } from './lessons/school-g8-s2.uz';
+import { lesson as l_school_g8_s3_ru } from './lessons/school-g8-s3.ru';
 import { lesson as l_school_g8_s3_uz } from './lessons/school-g8-s3.uz';
+import { lesson as l_school_g8_s4_ru } from './lessons/school-g8-s4.ru';
 import { lesson as l_school_g8_s4_uz } from './lessons/school-g8-s4.uz';
+import { lesson as l_school_g8_s5_ru } from './lessons/school-g8-s5.ru';
 import { lesson as l_school_g8_s5_uz } from './lessons/school-g8-s5.uz';
+import { lesson as l_school_g8_s6_ru } from './lessons/school-g8-s6.ru';
 import { lesson as l_school_g8_s6_uz } from './lessons/school-g8-s6.uz';
+import { lesson as l_school_g9_s1_ru } from './lessons/school-g9-s1.ru';
 import { lesson as l_school_g9_s1_uz } from './lessons/school-g9-s1.uz';
+import { lesson as l_school_g9_s2_ru } from './lessons/school-g9-s2.ru';
 import { lesson as l_school_g9_s2_uz } from './lessons/school-g9-s2.uz';
+import { lesson as l_school_g9_s3_ru } from './lessons/school-g9-s3.ru';
 import { lesson as l_school_g9_s3_uz } from './lessons/school-g9-s3.uz';
+import { lesson as l_school_g9_s4_ru } from './lessons/school-g9-s4.ru';
 import { lesson as l_school_g9_s4_uz } from './lessons/school-g9-s4.uz';
 import { lesson as l_school_g9_s5_uz } from './lessons/school-g9-s5.uz';
 import { lesson as l_school_g9_s6_uz } from './lessons/school-g9-s6.uz';
+import { lesson as l_school_g10_s1_ru } from './lessons/school-g10-s1.ru';
 import { lesson as l_school_g10_s1_uz } from './lessons/school-g10-s1.uz';
+import { lesson as l_school_g10_s2_ru } from './lessons/school-g10-s2.ru';
 import { lesson as l_school_g10_s2_uz } from './lessons/school-g10-s2.uz';
+import { lesson as l_school_g10_s3_ru } from './lessons/school-g10-s3.ru';
 import { lesson as l_school_g10_s3_uz } from './lessons/school-g10-s3.uz';
 import { lesson as l_school_g10_s4_uz } from './lessons/school-g10-s4.uz';
 import { lesson as l_school_g10_s5_uz } from './lessons/school-g10-s5.uz';
+import { lesson as l_school_g11_s1_ru } from './lessons/school-g11-s1.ru';
 import { lesson as l_school_g11_s1_uz } from './lessons/school-g11-s1.uz';
+import { lesson as l_school_g11_s2_ru } from './lessons/school-g11-s2.ru';
 import { lesson as l_school_g11_s2_uz } from './lessons/school-g11-s2.uz';
+import { lesson as l_school_g11_s3_ru } from './lessons/school-g11-s3.ru';
 import { lesson as l_school_g11_s3_uz } from './lessons/school-g11-s3.uz';
+import { lesson as l_school_g11_s4_ru } from './lessons/school-g11-s4.ru';
 import { lesson as l_school_g11_s4_uz } from './lessons/school-g11-s4.uz';
 import { lesson as l_school_g11_s5_uz } from './lessons/school-g11-s5.uz';
 
@@ -265,35 +291,61 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_school_g6_s3_uz,
   l_school_g6_s4_ru,
   l_school_g6_s4_uz,
+  l_school_g6_s5_ru,
   l_school_g6_s5_uz,
+  l_school_g6_s6_ru,
   l_school_g6_s6_uz,
+  l_school_g7_s1_ru,
   l_school_g7_s1_uz,
+  l_school_g7_s2_ru,
   l_school_g7_s2_uz,
+  l_school_g7_s3_ru,
   l_school_g7_s3_uz,
+  l_school_g7_s4_ru,
   l_school_g7_s4_uz,
+  l_school_g7_s5_ru,
   l_school_g7_s5_uz,
+  l_school_g7_s6_ru,
   l_school_g7_s6_uz,
+  l_school_g7_s7_ru,
   l_school_g7_s7_uz,
+  l_school_g8_s1_ru,
   l_school_g8_s1_uz,
+  l_school_g8_s2_ru,
   l_school_g8_s2_uz,
+  l_school_g8_s3_ru,
   l_school_g8_s3_uz,
+  l_school_g8_s4_ru,
   l_school_g8_s4_uz,
+  l_school_g8_s5_ru,
   l_school_g8_s5_uz,
+  l_school_g8_s6_ru,
   l_school_g8_s6_uz,
+  l_school_g9_s1_ru,
   l_school_g9_s1_uz,
+  l_school_g9_s2_ru,
   l_school_g9_s2_uz,
+  l_school_g9_s3_ru,
   l_school_g9_s3_uz,
+  l_school_g9_s4_ru,
   l_school_g9_s4_uz,
   l_school_g9_s5_uz,
   l_school_g9_s6_uz,
+  l_school_g10_s1_ru,
   l_school_g10_s1_uz,
+  l_school_g10_s2_ru,
   l_school_g10_s2_uz,
+  l_school_g10_s3_ru,
   l_school_g10_s3_uz,
   l_school_g10_s4_uz,
   l_school_g10_s5_uz,
+  l_school_g11_s1_ru,
   l_school_g11_s1_uz,
+  l_school_g11_s2_ru,
   l_school_g11_s2_uz,
+  l_school_g11_s3_ru,
   l_school_g11_s3_uz,
+  l_school_g11_s4_ru,
   l_school_g11_s4_uz,
   l_school_g11_s5_uz,
 ];
