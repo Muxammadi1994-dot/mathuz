@@ -12,23 +12,32 @@ import { generateSkillQuestions, generateWorkedExamples } from '../src/gen/build
 import { checkAnswer } from '../src/check';
 import { questionSchema } from '../src/schema';
 import { SCHOOL } from '../src/base/school';
+import { PROGRAMS } from '../src/base/programs';
 import type { SkillDef } from '../src/gen/types';
 
 const files = process.argv.slice(2).length
   ? process.argv.slice(2)
   : ['primary', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11'];
-const known = new Set(
-  Object.values(SCHOOL).flatMap((secs) => secs.flatMap((s) => s.concepts.map((c) => c[0]))),
-);
+const known = new Set([
+  ...Object.values(SCHOOL).flatMap((secs) => secs.flatMap((s) => s.concepts.map((c) => c[0]))),
+  ...PROGRAMS.flatMap((p) =>
+    p.stages.flatMap((st) => st.topics.flatMap((t) => (t.own ?? []).map((o) => o[0]))),
+  ),
+  'gre-u4-t3-s1',
+  'gmat-u2-t1-s1',
+]);
 const errors: string[] = [];
 const verifiable: { id: string; verify: string; expected: number | string; mc: boolean }[] = [];
 let count = 0;
 for (const f of files) {
-  const mod = (await import(`../src/school/${f}.ts`)) as Record<string, SkillDef[]>;
+  const mod = (await import(
+    f.startsWith('programs/') ? `../src/${f}.ts` : `../src/school/${f}.ts`
+  )) as Record<string, SkillDef[]>;
   const skills = Object.values(mod).find(Array.isArray) ?? [];
   for (const s of skills) {
     count++;
-    if (!known.has(s.id)) errors.push(`${s.id}: not a concept id in base/school.ts`);
+    if (!known.has(s.id))
+      errors.push(`${s.id}: not a known concept id (school.ts / programs.ts own)`);
     for (const l of ['uz', 'ru', 'en'] as const)
       if (!s.theory[l] || s.theory[l].length < 120) errors.push(`${s.id}: theory.${l} too short`);
     try {

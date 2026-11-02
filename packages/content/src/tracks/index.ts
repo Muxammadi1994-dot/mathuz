@@ -4,9 +4,11 @@ import type { SkillDef } from '../gen/types';
 import type { Skill, Track, TrackSlug, Unit } from '../schema';
 import { satUnits } from '../sat';
 import { grade6Unit } from './grade6';
-import { OUTLINES, outline } from './outlines';
+import { OUTLINE_LINKS, OUTLINES, outline } from './outlines';
 import { SCHOOL, SCHOOL_TRACKS, sectionTopicId } from '../base/school';
 import { schoolSkills } from '../school';
+import { programSkills } from '../programs';
+import type { WorkedExample } from '../schema';
 
 const META: Record<TrackSlug, { title: Track['title']; description: Track['description'] }> = {
   primary: {
@@ -96,6 +98,11 @@ export interface Curriculum {
   edges: [string, string][];
   /** Base concepts reused by a program topic (home is elsewhere). */
   shared: { topicId: string; skillId: string; order: number }[];
+  /** Content of program-own concepts (seeded with the programs, after their concepts exist). */
+  programContent: {
+    skills: Record<string, { theory: Track['title']; examples: WorkedExample[] }>;
+    questions: GeneratedQuestion[];
+  };
 }
 
 const GRADE_TITLE = (g: number) => L(`${g}-sinf`, `${g} класс`, `Grade ${g}`);
@@ -163,9 +170,42 @@ export function buildCurriculum(): Curriculum {
     if (slug === 'sat') return toTrackTree(base, satUnits, sat.examples);
     if (slug === 'primary' || slug === 'middle' || slug === 'high')
       return { ...base, units: schoolUnits(SCHOOL_TRACKS[slug], contentSkills, extra) };
-    return { ...base, units: outline(slug, OUTLINES[slug]) };
+    // outline topics reuse base concepts (with content) where a link is defined
+    const units = outline(slug, OUTLINES[slug]).map((u) => ({
+      ...u,
+      topics: u.topics.map((tp) => {
+        const links = OUTLINE_LINKS[tp.id];
+        if (!links) return tp;
+        links.forEach((skillId, order) => extra.shared.push({ topicId: tp.id, skillId, order }));
+        return { ...tp, skills: [] };
+      }),
+    }));
+    return { ...base, units };
   });
-  return { tracks, questions: [...sat.questions, ...g6.questions, ...school.questions], ...extra };
+  const programUnit = {
+    id: 'program-content',
+    title: L('Dasturlar', 'Программы', 'Programs'),
+    topics: [
+      {
+        id: 'program-content',
+        title: L('Dasturlar', 'Программы', 'Programs'),
+        skills: programSkills,
+      },
+    ],
+  };
+  const prog = buildUnits([programUnit]);
+  const programContent: Curriculum['programContent'] = {
+    skills: Object.fromEntries(
+      programSkills.map((s) => [s.id, { theory: s.theory, examples: prog.examples[s.id] ?? [] }]),
+    ),
+    questions: prog.questions,
+  };
+  return {
+    tracks,
+    questions: [...sat.questions, ...g6.questions, ...school.questions],
+    ...extra,
+    programContent,
+  };
 }
 
 export type { SkillDef };

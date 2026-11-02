@@ -12,7 +12,8 @@ import pytest
 from app.mathcore import compute, parse_value, to_number
 
 DATA = Path(__file__).resolve().parents[3] / "packages" / "content" / "data" / "curriculum.json"
-QUESTIONS = json.loads(DATA.read_text())["questions"] if DATA.exists() else []
+_CUR = json.loads(DATA.read_text()) if DATA.exists() else {}
+QUESTIONS = _CUR.get("questions", []) + _CUR.get("programContent", {}).get("questions", [])
 VERIFIABLE = [q for q in QUESTIONS if q.get("verify")]
 
 

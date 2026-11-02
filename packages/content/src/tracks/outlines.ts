@@ -194,3 +194,50 @@ export const OUTLINES: Record<Exclude<TrackSlug, 'sat'>, Outline> = {
     ],
   ],
 };
+
+/**
+ * Outline topics that reuse existing base concepts (with full content) instead of an empty placeholder.
+ * Topic ids follow `outline()`: `<slug>-u<unit>-t<topic>`. Topics not listed keep their placeholder concept.
+ */
+export const OUTLINE_LINKS: Record<string, string[]> = {
+  // University entrance (abituriyent)
+  'uz-entrance-u1-t1': ['sat-psda-percent', 'sat-psda-ratios', 'g6-proportionality'],
+  'uz-entrance-u1-t2': ['g5-divisibility', 'g5-primes', 'g5-gcd-lcm'],
+  'uz-entrance-u2-t1': [
+    'sat-alg-linear-eq-1',
+    'sat-adv-nonlinear-eq',
+    'g8-vieta',
+    'sat-alg-inequalities',
+    'g9-quadratic-ineq',
+    'sat-alg-systems',
+    'g9-nonlinear-systems',
+  ],
+  'uz-entrance-u2-t2': ['sat-alg-linear-func', 'sat-adv-nonlinear-func', 'g10-exponential'],
+  'uz-entrance-u2-t3': ['g10-logarithms', 'g10-log-equations'],
+  'uz-entrance-u2-t4': ['g10-trig-functions', 'g10-trig-identities', 'g10-trig-equations'],
+  'uz-entrance-u3-t1': [
+    'g7-triangle-angle-sum',
+    'g8-pythagoras',
+    'g8-similarity',
+    'g8-areas',
+    'g9-sine-cosine-law',
+    'sat-geo-circles',
+  ],
+  'uz-entrance-u3-t2': ['g11-polyhedra', 'g11-solids-revolution', 'g11-volumes'],
+  'uz-entrance-u3-t3': ['g9-vectors'],
+  // GRE Quantitative
+  'gre-u1-t1': ['g5-divisibility', 'g5-primes', 'g5-gcd-lcm', 'g6-integers'],
+  'gre-u1-t2': ['g5-powers', 'g8-square-roots', 'g10-powers-roots'],
+  'gre-u1-t3': ['sat-psda-percent', 'sat-psda-ratios'],
+  'gre-u2-t1': ['sat-alg-linear-eq-1', 'sat-alg-systems', 'sat-adv-nonlinear-eq'],
+  'gre-u2-t2': ['g6-coord-plane', 'sat-alg-linear-func'],
+  'gre-u3-t1': ['g7-triangle-angle-sum', 'g8-pythagoras', 'sat-geo-right-trig', 'sat-geo-circles'],
+  'gre-u3-t2': ['g8-quadrilaterals', 'g9-regular-polygons', 'sat-geo-area-volume'],
+  'gre-u4-t1': ['sat-psda-one-var'],
+  'gre-u4-t2': ['sat-psda-probability', 'g9-combinatorics', 'g11-probability-theory'],
+  // GMAT Focus Quantitative
+  'gmat-u1-t1': ['g5-divisibility', 'g5-gcd-lcm', 'g6-rational-ops', 'sat-psda-percent'],
+  'gmat-u1-t2': ['sat-alg-linear-eq-1', 'sat-alg-systems', 'sat-adv-nonlinear-eq', 'g9-arith-prog'],
+  'gmat-u1-t3': ['sat-psda-ratios', 'g4-speed', 'sat-psda-percent'],
+  'gmat-u2-t2': ['sat-psda-one-var', 'sat-psda-two-var'],
+};

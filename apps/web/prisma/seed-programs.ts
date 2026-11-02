@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
-import { PROGRAMS } from '@mathuz/content';
+import { buildCurriculum, PROGRAMS } from '@mathuz/content';
+import { questionData } from './seed-content';
 
 const L = (t: [string, string, string]) => ({ uz: t[0], ru: t[1], en: t[2] });
 
@@ -90,5 +91,30 @@ export async function seedPrograms(db: PrismaClient) {
   // international programs after the national ones
   for (const [i, slug] of ['sat', 'gre', 'gmat'].entries())
     await db.track.updateMany({ where: { slug }, data: { order: 20 + i, kind: 'international' } });
+  // hand-authored content of program-own concepts (theory, worked examples, question bank)
+  const { programContent } = buildCurriculum();
+  for (const [id, c] of Object.entries(programContent.skills)) {
+    await db.skill.updateMany({
+      where: { id },
+      data: {
+        theory: c.theory as Prisma.InputJsonValue,
+        examples: c.examples as unknown as Prisma.InputJsonValue,
+      },
+    });
+  }
+  const existing = new Set(
+    (
+      await db.skill.findMany({
+        where: { id: { in: Object.keys(programContent.skills) } },
+        select: { id: true },
+      })
+    ).map((s) => s.id),
+  );
+  for (const q of programContent.questions.filter((x) => existing.has(x.skillId)))
+    await db.question.upsert({
+      where: { id: q.id },
+      update: questionData(q),
+      create: { id: q.id, ...questionData(q), reviewStatus: q.reviewStatus },
+    });
   return { programs: PROGRAMS.length, links };
 }

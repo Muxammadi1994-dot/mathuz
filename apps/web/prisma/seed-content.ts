@@ -11,7 +11,7 @@ import {
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 
-function questionData(q: Question) {
+export function questionData(q: Question) {
   return {
     skillId: q.skillId,
     difficulty: q.difficulty,

@@ -77,7 +77,9 @@ export interface WeeklyReport {
 export async function weeklyReport(childId: string, now = new Date()): Promise<WeeklyReport> {
   const from = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const [lessons, homeworkDone, homeworkOpen, unclear] = await Promise.all([
-    db.stageProgress.count({ where: { userId: childId, completed: true, updatedAt: { gte: from } } }),
+    db.stageProgress.count({
+      where: { userId: childId, completed: true, updatedAt: { gte: from } },
+    }),
     db.assignmentSubmission.count({ where: { userId: childId, submittedAt: { gte: from } } }),
     db.assignment.count({
       where: {

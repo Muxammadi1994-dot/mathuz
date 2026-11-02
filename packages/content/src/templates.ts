@@ -4,11 +4,13 @@ import type { Level, SkillDef } from './gen/types';
 import { allSatSkills } from './sat';
 import { grade6Unit } from './tracks/grade6';
 import { schoolSkills } from './school';
+import { programSkills } from './programs';
 
 export const templateSkills: SkillDef[] = [
   ...allSatSkills,
   ...grade6Unit.topics.flatMap((t) => t.skills),
   ...schoolSkills,
+  ...programSkills,
 ];
 
 export const levelFor = (difficulty: number): Level =>

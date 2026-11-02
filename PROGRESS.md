@@ -262,3 +262,14 @@ tekshiriladi (API sxemalari avtomatik test bilan API talablariga mosligi tekshir
   (to'g'ri bo'lsa ro'yxatdan chiqadi) yoki darsning o'sha qismini qayta ko'rish (`?step=`), "Endi tushundim".
 - O'qituvchi guruh sahifasida "Keyingi darsda muhokama qilish uchun" — guruh o'quvchilari tushunmagan mavzular.
 - Hammasi AI'siz (xarajat 0). Migratsiya 0007. Testlar: web 107, e2e 39.
+
+## Bazaning qolgan qismi va o'qituvchi/ota-ona uchun qo'shimchalar
+
+- Dasturlarning o'z tushunchalari (EGE: ildizlarni tanlash, iqtisodiy masalalar, parametr, sonlar nazariyasi; OGE amaliy
+  masalalar; Milliy sertifikat va abituriyent strategiyalari; GRE Quantitative Comparison; GMAT Data Sufficiency)
+  uchun qo'lda kontent: 10 tushuncha, 150 savol (hammasi SymPy bilan tekshiriladi). GRE/GMAT/abituriyent
+  konturlaridagi bo'sh "joy egasi" tushunchalar o'rniga to'liq bazaviy tushunchalar ulandi.
+  **Natija: bazadagi har bir tushunchada nazariya, misollar va savollar bor.**
+- Ota-ona hisobotida: tugatilgan AI darslar, uy vazifalari (bajarildi/jami), farzand hali tushunmagan joylar.
+- O'qituvchi uy vazifasiga "avval AI ustoz darsini ko'rish"ni biriktira oladi.
+- Testlar: web 107, content 25, verifier 1725, e2e 39.
