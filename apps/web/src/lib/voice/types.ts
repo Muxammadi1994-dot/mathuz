@@ -1,6 +1,10 @@
 import type { SpeechLocale } from './math-speech';
 
-export type VoiceProviderId = 'local' | 'azure' | 'web' | 'mock';
+export type VoiceProviderId = 'local' | 'azure' | 'gemini' | 'elevenlabs' | 'web' | 'mock';
+
+/** Voices synthesized on the server and played from the audio cache. */
+export const SERVER_VOICES = ['azure', 'local', 'gemini', 'elevenlabs'] as const;
+export type ServerVoice = (typeof SERVER_VOICES)[number];
 
 export interface SpeakOptions {
   locale: SpeechLocale;

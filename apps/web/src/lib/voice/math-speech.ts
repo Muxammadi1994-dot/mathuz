@@ -556,6 +556,21 @@ function termsToSpeech(text: string, locale: SpeechLocale): string {
     t = t.replace(/(?<![\p{L}'’ʻ])([A-Z]{1,4})(?![\p{L}'’ʻ])/gu, (w: string) =>
       CAPS_WORDS.has(w) ? w : [...w].map((c) => LETTERS[locale][c.toLowerCase()] ?? c).join(' '),
     );
+  // variables written in prose ("x ni toping", "найдите x"): a lone Latin letter is read by its name
+  // ("iks", "икс"); Uzbek one-letter words (u, o, e) stay words
+  if (locale !== 'en')
+    t = t
+      .replace(/(?<![\p{L}\d'’ʻ])([a-z])(?![\p{L}\d'’ʻ])/gu, (w: string) =>
+        locale === 'uz' && 'uoe'.includes(w) ? w : (LETTERS[locale][w] ?? w),
+      )
+      // a case suffix written apart is spoken with the letter: "iks ni" → "iksni"
+      .replace(
+        new RegExp(
+          `(?<![\\p{L}])(${Object.values(LETTERS.uz).join('|')})\\s+(ni|ga|ka|da|dan|ning|gacha)(?=[\\s.,;:!?)]|$)`,
+          'gu',
+        ),
+        (all: string, name: string, suf: string) => (locale === 'uz' ? `${name}${suf}` : all),
+      );
   return t;
 }
 

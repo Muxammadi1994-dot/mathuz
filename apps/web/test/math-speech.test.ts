@@ -140,3 +140,13 @@ describe('names and units around formulas', () => {
     expect(toSpeech('SAT va PIN', 'uz')).toBe('SAT va PIN');
   });
 });
+
+describe('variables in prose', () => {
+  it('reads lone letters by name and keeps Uzbek one-letter words', () => {
+    expect(toSpeech('x ni toping', 'uz')).toBe('iksni toping');
+    expect(toSpeech('a va b sonlar', 'uz')).toBe('a va be sonlar');
+    expect(toSpeech('u x ga teng', 'uz')).toBe('u iksga teng');
+    expect(toSpeech('Найдите x и y', 'ru')).toBe('Найдите икс и игрек');
+    expect(toSpeech('Find x', 'en')).toBe('Find x');
+  });
+});

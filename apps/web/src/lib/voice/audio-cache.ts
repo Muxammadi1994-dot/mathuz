@@ -7,6 +7,9 @@ import { db } from '../db';
 import { env } from '../env';
 import { AZURE_SSML_VERSION, azureSynthesize, azureVoice } from './azure-speech';
 import { localSynthesize } from './local-tts';
+import { elevenSynthesize } from './elevenlabs-tts';
+import { GEMINI_STYLE_VERSION, geminiModel, geminiSynthesize, geminiVoice } from './gemini-tts';
+import type { ServerVoice } from './types';
 
 import type { SpeechLocale } from './math-speech';
 
@@ -41,19 +44,25 @@ async function store(key: string, bytes: Buffer, format: Format): Promise<string
 export async function getOrCreateClip(
   text: string,
   locale: SpeechLocale,
-  provider: 'azure' | 'local' = 'azure',
+  provider: ServerVoice = 'azure',
 ): Promise<{ url: string; cached: boolean }> {
-  const voice =
-    provider === 'azure'
-      ? `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${env().AZURE_TTS_RATE ?? '0'}`
-      : `${env().LOCAL_TTS_VOICE || 'default'}:${locale}`;
+  const e = env();
+  const voice = {
+    azure: () => `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${e.AZURE_TTS_RATE ?? '0'}`,
+    local: () => `${e.LOCAL_TTS_VOICE || 'default'}:${locale}`,
+    gemini: () => `${geminiModel()}:${geminiVoice()}:s${GEMINI_STYLE_VERSION}:${locale}`,
+    elevenlabs: () => `${e.ELEVENLABS_MODEL}:${e.ELEVENLABS_VOICE_ID}:${locale}`,
+  }[provider]();
   const key = clipKey(provider, voice, text);
   const hit = await db.audioClip.findUnique({ where: { key } });
   if (hit) return { url: hit.url, cached: true };
-  const [bytes, format]: [Buffer, Format] =
-    provider === 'azure'
-      ? [await azureSynthesize(text, locale), 'mp3']
-      : [await localSynthesize(text, locale), 'wav'];
+  const synth: Record<ServerVoice, () => Promise<[Buffer, Format]>> = {
+    azure: async () => [await azureSynthesize(text, locale), 'mp3'],
+    local: async () => [await localSynthesize(text, locale), 'wav'],
+    gemini: async () => [await geminiSynthesize(text, locale), 'wav'],
+    elevenlabs: async () => [await elevenSynthesize(text, locale), 'mp3'],
+  };
+  const [bytes, format] = await synth[provider]();
   const url = await store(key, bytes, format);
   await db.audioClip.upsert({ where: { key }, update: {}, create: { key, locale, provider, url } });
   return { url, cached: false };

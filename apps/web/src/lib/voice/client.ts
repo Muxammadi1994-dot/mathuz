@@ -1,6 +1,8 @@
 /* Browser-side TTS/STT providers. Only call these from client components. */
 import {
   BCP47,
+  SERVER_VOICES,
+  type ServerVoice,
   type ListenOptions,
   type SpeakOptions,
   type SpeechHandle,
@@ -62,7 +64,7 @@ export class WebSpeechTts implements TtsProvider {
 
 /** Server-synthesized speech (Azure or the local GPU service) played from the audio cache. */
 export class AzureTts implements TtsProvider {
-  constructor(readonly id: 'azure' | 'local' = 'azure') {}
+  constructor(readonly id: ServerVoice = 'azure') {}
   private fallback = new WebSpeechTts();
   speak(text: string, o: SpeakOptions): SpeechHandle {
     const audio = new Audio();
@@ -234,8 +236,8 @@ export class MockStt implements SttProvider {
 }
 
 export function createTts(id: VoiceProviderId): TtsProvider {
-  return id === 'azure' || id === 'local'
-    ? new AzureTts(id)
+  return (SERVER_VOICES as readonly string[]).includes(id)
+    ? new AzureTts(id as ServerVoice)
     : id === 'mock'
       ? new MockTts()
       : new WebSpeechTts();

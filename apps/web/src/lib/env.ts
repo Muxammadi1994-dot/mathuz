@@ -8,7 +8,7 @@ const schema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.string().optional(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().optional(),
   VERIFIER_URL: z.string().optional(),
-  TTS_PROVIDER: z.enum(['local', 'azure', 'web', 'mock']).default('web'),
+  TTS_PROVIDER: z.enum(['local', 'azure', 'gemini', 'elevenlabs', 'web', 'mock']).default('web'),
   LOCAL_TTS_URL: z.string().optional(),
   LOCAL_TTS_TOKEN: z.string().optional(),
   LOCAL_TTS_VOICE: z.string().optional(),
@@ -23,6 +23,15 @@ const schema = z.object({
     .string()
     .regex(/^[+-]?\d{1,2}%$/)
     .optional(),
+  /** Google Gemini TTS (natural teacher voice that follows a style instruction) */
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_TTS_MODEL: z.string().default('gemini-3.8-flash-tts'),
+  /** a Gemini prebuilt voice, e.g. Charon (calm, informative), Kore (firm), Aoede (warm) */
+  GEMINI_TTS_VOICE: z.string().default('Charon'),
+  /** ElevenLabs (Eleven v3) */
+  ELEVENLABS_API_KEY: z.string().optional(),
+  ELEVENLABS_VOICE_ID: z.string().optional(),
+  ELEVENLABS_MODEL: z.string().default('eleven_v3'),
   AUDIO_STORAGE: z.enum(['local', 'supabase']).default('local'),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
   LIVEKIT_URL: z.string().optional(),
