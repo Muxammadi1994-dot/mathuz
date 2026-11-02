@@ -2,6 +2,7 @@
  * Checks golden lesson files directly (no registry needed), with the same rules as test/golden.test.ts.
  *   npx tsx scripts/check-golden.ts ../../packages/ai/src/golden/lessons/school-g7-s2.uz.ts [...]
  */
+import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { assembleGolden, goldenIssues, type GoldenLesson } from '@mathuz/ai';
 import { buildCurriculum, PROGRAMS } from '@mathuz/content';
@@ -36,5 +37,20 @@ for (const f of process.argv.slice(2)) {
   );
   for (const x of issues) console.log(`   - ${x}`);
   bad += issues.length ? 1 : 0;
+}
+// a plain-quoted '\\sqrt' or '\\,' silently loses its backslash: ESLint (no-useless-escape) sees it in the source
+try {
+  execFileSync(
+    'npx',
+    ['eslint', '--no-warn-ignored', ...process.argv.slice(2).map((f) => resolve(f))],
+    {
+      cwd: resolve(import.meta.dirname, '../../..'),
+      stdio: 'pipe',
+    },
+  );
+} catch (e) {
+  const out = String((e as { stdout?: Buffer }).stdout ?? e);
+  console.log(`✗ lint:\n${out.trim()}`);
+  bad++;
 }
 process.exit(bad ? 1 : 0);

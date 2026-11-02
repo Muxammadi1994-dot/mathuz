@@ -91,7 +91,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           'Parallelogram $bh$ with the perpendicular height',
           r`Rhombus $\frac{d_1 d_2}{2}$; trapezoid $\frac{b_1 + b_2}{2} \cdot h$`,
-          'A square with side $s$ has diagonal $s\sqrt{2}$',
+          r`A square with side $s$ has diagonal $s\sqrt{2}$`,
         ],
         exampleIdeas: ['Trapezoid with bases $6$, $10$ and height $4$: area $32$'],
       },
