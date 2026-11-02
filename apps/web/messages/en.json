@@ -380,7 +380,8 @@
     "noToday": "No lessons coming up.",
     "students": "{n, plural, one {# student} other {# students}}",
     "unclear": "To discuss in the next class",
-    "unclearHint": "Lesson parts students marked “I don’t get it” and topics with homework mistakes (not yet resolved)."
+    "unclearHint": "Lesson parts students marked “I don’t get it” and topics with homework mistakes (not yet resolved).",
+    "withLesson": "Watch the AI-teacher lesson on this topic first"
   },
   "homework": {
     "title": "Homework",
@@ -399,7 +400,9 @@
     "yourAnswer": "Your answer: {a}",
     "fromLesson": "Homework after a lesson",
     "backToLesson": "Back to the lesson",
-    "missedNote": "Problems you got wrong will come back for review at the start of the next lessons."
+    "missedNote": "Problems you got wrong will come back for review at the start of the next lessons.",
+    "watchFirst": "Your teacher recommends watching the AI-teacher lesson on this topic first.",
+    "openLesson": "Open the lesson"
   },
   "parent": {
     "title": "My children",
@@ -428,7 +431,11 @@
     "summaryLow": "{name} studied little this week. Even 15 minutes a day makes a big difference.",
     "exists": "This username is taken",
     "reportLang": "Report language",
-    "none": "No children added yet"
+    "none": "No children added yet",
+    "lessons": "AI lessons completed",
+    "homework": "Homework (done / total)",
+    "unclear": "Still unclear",
+    "unclearHint": "These come back to your child at the start of the next lessons. Going over them together at home helps it stick faster."
   },
   "adminq": {
     "queue": "Content review queue",

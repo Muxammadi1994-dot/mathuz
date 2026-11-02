@@ -380,7 +380,8 @@
     "noToday": "Yaqin orada dars yo'q.",
     "students": "{n} o'quvchi",
     "unclear": "Keyingi darsda muhokama qilish uchun",
-    "unclearHint": "O'quvchilar «Tushunmadim» deb belgilagan dars qismlari va uy vazifasida xato qilgan mavzular (hali hal qilinmagan)."
+    "unclearHint": "O'quvchilar «Tushunmadim» deb belgilagan dars qismlari va uy vazifasida xato qilgan mavzular (hali hal qilinmagan).",
+    "withLesson": "Avval AI ustoz darsini ko'rish (shu mavzu bo'yicha)"
   },
   "homework": {
     "title": "Uy vazifalari",
@@ -399,7 +400,9 @@
     "yourAnswer": "Javobingiz: {a}",
     "fromLesson": "Darsdan keyingi uy vazifasi",
     "backToLesson": "Darsga qaytish",
-    "missedNote": "Xato qilgan masalalaringiz keyingi darslar boshida takrorlash uchun chiqadi."
+    "missedNote": "Xato qilgan masalalaringiz keyingi darslar boshida takrorlash uchun chiqadi.",
+    "watchFirst": "O'qituvchi avval shu mavzu bo'yicha AI darsini ko'rishni tavsiya qildi.",
+    "openLesson": "Darsni ochish"
   },
   "parent": {
     "title": "Farzandlarim",
@@ -428,7 +431,11 @@
     "summaryLow": "{name} bu hafta kam shug'ullandi. Kuniga 15 daqiqa ham katta farq qiladi.",
     "exists": "Bu login band",
     "reportLang": "Hisobot tili",
-    "none": "Hali farzand qo'shilmagan"
+    "none": "Hali farzand qo'shilmagan",
+    "lessons": "Tugatilgan AI darslar",
+    "homework": "Uy vazifalari (bajarildi / jami)",
+    "unclear": "Hali tushunmagan joylari",
+    "unclearHint": "Bular keyingi darslar boshida farzandingizga qayta chiqadi. Uyda birga ko'rib chiqsangiz, tezroq o'zlashtiradi."
   },
   "adminq": {
     "queue": "Kontent tasdiqlash navbati",

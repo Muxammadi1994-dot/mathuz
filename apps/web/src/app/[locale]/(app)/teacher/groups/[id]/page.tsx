@@ -168,6 +168,10 @@ export default async function GroupPage({
             <Label htmlFor="a-due">{t('due')}</Label>
             <Input id="a-due" name="dueAt" type="date" />
           </div>
+          <label className="flex items-center gap-2 text-sm sm:col-span-2">
+            <input type="checkbox" name="withLesson" value="1" data-testid="a-with-lesson" />
+            {t('withLesson')}
+          </label>
           <div className="sm:col-span-2">
             <Button type="submit" data-testid="assign">
               {t('assign')}

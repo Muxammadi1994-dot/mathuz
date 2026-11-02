@@ -64,11 +64,34 @@ export interface WeeklyReport {
   latestMock: number | null;
   strongest: { title: unknown; accuracy: number }[];
   weakest: { title: unknown; accuracy: number }[];
+  /** AI lessons finished this week */
+  lessons: number;
+  /** homework submitted this week / still open */
+  homeworkDone: number;
+  homeworkOpen: number;
+  /** lesson parts or problems the child has not understood yet (titles) */
+  unclear: string[];
 }
 
 /** Last-7-days summary for parents (SPEC 6: haftalik hisobot). */
 export async function weeklyReport(childId: string, now = new Date()): Promise<WeeklyReport> {
   const from = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const [lessons, homeworkDone, homeworkOpen, unclear] = await Promise.all([
+    db.stageProgress.count({ where: { userId: childId, completed: true, updatedAt: { gte: from } } }),
+    db.assignmentSubmission.count({ where: { userId: childId, submittedAt: { gte: from } } }),
+    db.assignment.count({
+      where: {
+        OR: [{ group: { members: { some: { userId: childId } } } }, { assigneeId: childId }],
+        submissions: { none: { userId: childId } },
+      },
+    }),
+    db.learningNote.findMany({
+      where: { userId: childId, resolved: false },
+      orderBy: { createdAt: 'desc' },
+      take: 5,
+      select: { title: true },
+    }),
+  ]);
   const [profile, attempts, mastered, mock] = await Promise.all([
     db.profile.findUniqueOrThrow({ where: { userId: childId } }),
     db.attempt.findMany({
@@ -114,5 +137,9 @@ export async function weeklyReport(childId: string, now = new Date()): Promise<W
     latestMock: mock?.scaledScore ?? null,
     strongest: [...skills].sort((a, b) => b.accuracy - a.accuracy).slice(0, 3),
     weakest: [...skills].sort((a, b) => a.accuracy - b.accuracy).slice(0, 3),
+    lessons,
+    homeworkDone,
+    homeworkOpen,
+    unclear: [...new Set(unclear.map((n) => n.title))],
   };
 }

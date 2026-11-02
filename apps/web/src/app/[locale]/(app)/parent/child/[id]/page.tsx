@@ -33,6 +33,8 @@ export default async function ChildReport({
     [t('activeDays'), r.activeDays],
     [t('mastered'), r.masteredSkills],
     [t('latestMock'), r.latestMock ?? '—'],
+    [t('lessons'), r.lessons],
+    [t('homework'), `${r.homeworkDone} / ${r.homeworkDone + r.homeworkOpen}`],
   ];
   return (
     <article className="mx-auto max-w-2xl space-y-4" lang={lang}>
@@ -91,6 +93,17 @@ export default async function ChildReport({
           </Card>
         ))}
       </div>
+      {r.unclear.length > 0 && (
+        <Card className="space-y-1 border-warning/40" data-testid="report-unclear">
+          <p className="font-medium">{t('unclear')}</p>
+          <ul className="list-disc pl-5 text-sm">
+            {r.unclear.map((u) => (
+              <li key={u}>{u}</li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">{t('unclearHint')}</p>
+        </Card>
+      )}
     </article>
   );
 }

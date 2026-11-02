@@ -57,6 +57,7 @@ const assignmentSchema = z.object({
   difficulty: z.coerce.number().int().min(0).max(5),
   source: z.enum(['bank', 'ai']),
   dueAt: z.string().optional(),
+  withLesson: z.string().optional(),
 });
 
 export async function createAssignmentAction(form: FormData) {
@@ -68,7 +69,18 @@ export async function createAssignmentAction(form: FormData) {
     d.source === 'ai'
       ? await generateAssignmentQuestions(user.id, d.skillId, d.count, d.difficulty || 3)
       : await pickBankQuestions(d.skillId, d.count, d.difficulty || undefined);
+  // "watch the AI lesson first": link the topic lesson of this concept
+  const skill = d.withLesson
+    ? await db.skill.findUnique({ where: { id: d.skillId }, select: { topicId: true } })
+    : null;
   if (ids.length > 0)
-    await createAssignment(user.id, g.id, d.title, ids, d.dueAt ? new Date(d.dueAt) : undefined);
+    await createAssignment(
+      user.id,
+      g.id,
+      d.title,
+      ids,
+      d.dueAt ? new Date(d.dueAt) : undefined,
+      skill?.topicId ? `/stage/topic/${skill.topicId}` : undefined,
+    );
   revalidatePath(`/${await getLocale()}/teacher/groups/${g.id}`);
 }

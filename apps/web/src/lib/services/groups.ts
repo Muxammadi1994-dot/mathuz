@@ -189,9 +189,10 @@ export async function createAssignment(
   title: string,
   questionIds: string[],
   dueAt?: Date,
+  lessonHref?: string,
 ) {
   return db.assignment.create({
-    data: { groupId, createdById, title: title.slice(0, 120), questionIds, dueAt },
+    data: { groupId, createdById, title: title.slice(0, 120), questionIds, dueAt, lessonHref },
   });
 }
 

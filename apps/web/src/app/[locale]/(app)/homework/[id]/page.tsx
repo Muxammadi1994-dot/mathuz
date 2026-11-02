@@ -34,6 +34,14 @@ export default async function HomeworkPage({
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <h1 className="text-2xl font-bold">{a.title}</h1>
+      {!sub && a.lessonHref && a.kind === 'group' && (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
+          <span className="flex-1">{t('watchFirst')}</span>
+          <Button asChild size="sm" data-testid="hw-lesson">
+            <Link href={a.lessonHref}>{t('openLesson')}</Link>
+          </Button>
+        </div>
+      )}
       {!sub ? (
         <HomeworkRunner assignmentId={a.id} questions={qs.map((q) => toPublic(q, locale))} />
       ) : (

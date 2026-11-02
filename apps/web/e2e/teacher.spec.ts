@@ -27,6 +27,7 @@ test('teacher creates a group and homework, student joins and submits, teacher s
     await teacher.locator('#a-title').fill(`HW ${source}`);
     await teacher.locator('#a-count').fill('3');
     await teacher.locator('#a-src').selectOption(source);
+    if (source === 'bank') await teacher.getByTestId('a-with-lesson').check();
     await teacher.getByTestId('assign').click();
     await expect(
       teacher.getByTestId('assignment-row').filter({ hasText: `HW ${source}` }),
@@ -36,6 +37,8 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   await student.goto('/en/homework');
   await student.getByTestId('homework-item').filter({ hasText: 'HW bank' }).click();
   await expect(student.getByTestId('hw-question')).toHaveCount(3);
+  // the teacher attached the AI lesson of the topic
+  await expect(student.getByTestId('hw-lesson')).toBeVisible();
   await student.getByTestId('hw-submit').click();
   await expect(student.getByTestId('hw-score')).toContainText('%');
 

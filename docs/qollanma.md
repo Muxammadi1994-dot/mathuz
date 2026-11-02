@@ -259,8 +259,9 @@ Uy vazifasi bir necha bosishda beriladi va avtomatik tekshiriladi: har savolning
 1. Guruhni oching → «Yangi uy vazifasi».
 2. Ko'nikmani (mavzuni), savollar sonini, qiyinlikni va muddatni tanlang.
 3. Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).
-4. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
-5. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
+4. «Avval AI ustoz darsini ko'rish» belgisini qo'ysangiz, o'quvchi vazifadan oldin shu mavzu darsini ochadi.
+5. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
+6. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
 
 Sahifa: `/teacher`
 
@@ -353,8 +354,9 @@ Uy vazifasi bir necha bosishda beriladi va avtomatik tekshiriladi: har savolning
 1. Guruhni oching → «Yangi uy vazifasi».
 2. Ko'nikmani (mavzuni), savollar sonini, qiyinlikni va muddatni tanlang.
 3. Manba: «Savollar bazasidan» (bepul, darhol) yoki «AI yaratadi» (yangi, takrorlanmaydigan savollar).
-4. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
-5. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
+4. «Avval AI ustoz darsini ko'rish» belgisini qo'ysangiz, o'quvchi vazifadan oldin shu mavzu darsini ochadi.
+5. «Natijalar» jadvalida har o'quvchining foizi; bajarmaganlar «—» bilan ko'rinadi.
+6. «Keyingi darsda muhokama qilish uchun» kartasi: o'quvchilar «Tushunmadim» bosgan dars qismlari va xato qilgan mavzular — darsni shulardan boshlang.
 
 Sahifa: `/teacher`
 
