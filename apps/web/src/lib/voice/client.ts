@@ -66,19 +66,46 @@ export class WebSpeechTts implements TtsProvider {
 export class AzureTts implements TtsProvider {
   constructor(readonly id: ServerVoice = 'azure') {}
   private fallback = new WebSpeechTts();
+  /** clip URLs being prepared or ready, by locale + text (the next step is fetched while this one plays) */
+  private clips = new Map<string, Promise<string>>();
+  private clip(text: string, locale: string): Promise<string> {
+    const key = `${locale}|${text}`;
+    let p = this.clips.get(key);
+    if (!p) {
+      p = fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text, locale }),
+      }).then(async (r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        const { url } = (await r.json()) as { url: string };
+        return url;
+      });
+      // a failed request is not remembered (it is retried next time)
+      p.catch(() => this.clips.delete(key));
+      if (this.clips.size > 60) this.clips.delete(this.clips.keys().next().value!);
+      this.clips.set(key, p);
+    }
+    return p;
+  }
+  prefetch(text: string, locale: string): void {
+    if (!text.trim()) return;
+    void this.clip(text, locale)
+      .then((url) => {
+        // warm the browser's HTTP cache too
+        const a = new Audio();
+        a.preload = 'auto';
+        a.src = url;
+      })
+      .catch(() => {});
+  }
   speak(text: string, o: SpeakOptions): SpeechHandle {
     const audio = new Audio();
     let stopped = false;
     let inner: SpeechHandle | null = null;
     audio.onended = () => !stopped && o.onEnd();
-    void fetch('/api/tts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text, locale: o.locale }),
-    })
-      .then(async (r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        const { url } = (await r.json()) as { url: string };
+    void this.clip(text, o.locale)
+      .then(async (url) => {
         if (stopped) return;
         audio.src = url;
         audio.playbackRate = o.rate;

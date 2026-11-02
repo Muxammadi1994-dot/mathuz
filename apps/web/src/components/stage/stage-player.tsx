@@ -77,6 +77,13 @@ export function StagePlayer({
   const speech = useRef<SpeechHandle | null>(null);
   const token = useRef(0);
   const tts = useMemo(() => createTts(voice), [voice]);
+  // the first step is ready by the time the student presses play
+  useEffect(() => {
+    const first = lesson.steps[Math.min(startStep, lesson.steps.length - 1)];
+    if (first) tts.prefetch?.(toSpeech(first.say, locale as SpeechLocale), locale as SpeechLocale);
+    // only on open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tts]);
   const material = useMemo(
     () => renderLatexMaterial(lesson.materialLatex, locale as MaterialLocale),
     [lesson.materialLatex, locale],
@@ -136,6 +143,10 @@ export function StagePlayer({
         const s = lesson.steps[k]!;
         setStep(k);
         setStatus('playing');
+        // the next step's clip is prepared while this one is spoken (no pause between steps)
+        const next = lesson.steps[k + 1];
+        if (next)
+          tts.prefetch?.(toSpeech(next.say, locale as SpeechLocale), locale as SpeechLocale);
         // remember where the student is (they may leave in the middle of a step)
         void saveStageProgressAction(source, k, false);
         setSubtitle(s.say);

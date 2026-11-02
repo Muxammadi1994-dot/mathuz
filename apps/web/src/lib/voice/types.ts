@@ -24,6 +24,8 @@ export interface SpeechHandle {
 export interface TtsProvider {
   readonly id: VoiceProviderId;
   speak(text: string, opts: SpeakOptions): SpeechHandle;
+  /** Prepares the clip of an upcoming text so it starts without a pause (server voices). */
+  prefetch?(text: string, locale: SpeechLocale): void;
 }
 
 export interface ListenOptions {
