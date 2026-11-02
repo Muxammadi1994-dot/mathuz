@@ -33,7 +33,7 @@ export const lesson: GoldenLesson = {
     prerequisites: [
       'Hosila va hosilalar jadvali',
       'Murakkab funksiya hosilasi',
-      "Kvadrat tenglamalar, funksiya grafiklari",
+      'Kvadrat tenglamalar, funksiya grafiklari',
       "Uchburchak va to'g'ri to'rtburchak yuzi",
     ],
     durationMin: 40,
@@ -83,13 +83,16 @@ export const lesson: GoldenLesson = {
           '∫ e^x dx = e^x + C, ∫ sin x dx = −cos x + C, ∫ cos x dx = sin x + C',
           '∫ f(kx + b) dx = (1/k) F(kx + b) + C',
         ],
-        exampleIdeas: ['∫(4x^3 − 6x + 2)dx = x^4 − 3x^2 + 2x + C', '∫ cos 2x dx = (1/2) sin 2x + C'],
+        exampleIdeas: [
+          '∫(4x^3 − 6x + 2)dx = x^4 − 3x^2 + 2x + C',
+          '∫ cos 2x dx = (1/2) sin 2x + C',
+        ],
       },
       {
         id: 'newton',
         kind: 'theorem',
         title: 'Nyuton–Leybnits formulasi va egri chiziqli trapetsiya',
-        goal: "Aniq integralni hisoblash va uni yuz sifatida talqin qilish",
+        goal: 'Aniq integralni hisoblash va uni yuz sifatida talqin qilish',
         keyPoints: [
           '∫_a^b f(x) dx = F(b) − F(a)',
           "f ≥ 0 bo'lsa, S = ∫_a^b f(x) dx",
@@ -197,10 +200,22 @@ Tezlik grafigi ostidagi yuz yo'lning orttirmasiga, ya'ni \emph{hosilasi tezlik b
           say: r`Nega bu teskari amal kerak? Fizikadan misol. Tezlik o'zgarmas, sekundiga uch metr bo'lsa, to'rt sekundda o'n ikki metr yuramiz. Grafikda qarang: bu son tezlik chizig'i ostidagi to'g'ri to'rtburchakning yuziga teng.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$v = 3$ m/s, $t \in [0; 4]$: $\ s = 3 \cdot 4 = 12$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$v = 3$ m/s, $t \in [0; 4]$: $\ s = 3 \cdot 4 = 12$`,
+              color: BLUE,
+            },
             { type: 'axes' },
             { type: 'plot', expr: '3', color: BLUE },
-            { type: 'polygon', points: [[0, 0], [4, 0], [4, 3], [0, 3]] },
+            {
+              type: 'polygon',
+              points: [
+                [0, 0],
+                [4, 0],
+                [4, 3],
+                [0, 3],
+              ],
+            },
             ...hatch([0.5, 1, 1.5, 2, 2.5, 3, 3.5], zero, () => 3),
           ],
         },
@@ -208,7 +223,11 @@ Tezlik grafigi ostidagi yuz yo'lning orttirmasiga, ya'ni \emph{hosilasi tezlik b
           say: r`Endi tezlik bir xil emas: $v(t) = 2t$. Uch sekundgacha grafik ostida uchburchak hosil bo'ladi, yuzi $\frac{1}{2} \cdot 3 \cdot 6 = 9$. Qiziq tomoni: hosilasi $2t$ bo'lgan funksiya $t^2$, va $3^2 - 0^2$ ham to'qqiz! Yuz boshlang'ich funksiyaning orttirmasiga teng chiqdi.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$v(t) = 2t$: yuz $= \frac{1}{2} \cdot 3 \cdot 6 = 9$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$v(t) = 2t$: yuz $= \frac{1}{2} \cdot 3 \cdot 6 = 9$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$s(t) = t^2$: $\ s(3) - s(0) = 9$`, color: GREEN },
             { type: 'box', color: RED },
             { type: 'axes' },
@@ -290,8 +309,14 @@ $\int (4x^3 - 6x + 2)\,dx = x^4 - 3x^2 + 2x + C$; $\quad \int \cos 2x\,dx = \fra
             { type: 'newPage' },
             { type: 'formula', latex: r`\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \ \ (n \ne -1)` },
             { type: 'box', color: RED },
-            { type: 'formula', latex: r`\int \frac{dx}{x} = \ln|x| + C, \quad \int e^x\,dx = e^x + C` },
-            { type: 'formula', latex: r`\int \sin x\,dx = -\cos x + C, \quad \int \cos x\,dx = \sin x + C` },
+            {
+              type: 'formula',
+              latex: r`\int \frac{dx}{x} = \ln|x| + C, \quad \int e^x\,dx = e^x + C`,
+            },
+            {
+              type: 'formula',
+              latex: r`\int \sin x\,dx = -\cos x + C, \quad \int \cos x\,dx = \sin x + C`,
+            },
           ],
           check: {
             question: r`$\int (4x^3 - 6x + 2)\,dx$ nimaga teng?`,
@@ -311,11 +336,19 @@ $\int (4x^3 - 6x + 2)\,dx = x^4 - 3x^2 + 2x + C$; $\quad \int \cos 2x\,dx = \fra
             { type: 'formula', latex: r`\int f(kx + b)\,dx = \frac{1}{k} F(kx + b) + C` },
             { type: 'box', color: RED },
             { type: 'write', text: r`$\int \cos 2x\,dx = \frac{1}{2}\sin 2x + C$`, color: GREEN },
-            { type: 'write', text: r`Tekshiruv: $\left(\frac{1}{2}\sin 2x\right)' = \frac{1}{2} \cdot 2\cos 2x$ ✓` },
+            {
+              type: 'write',
+              text: r`Tekshiruv: $\left(\frac{1}{2}\sin 2x\right)' = \frac{1}{2} \cdot 2\cos 2x$ ✓`,
+            },
           ],
           check: {
             question: r`$\int e^{3x}\,dx$ nimaga teng?`,
-            choices: [r`$\frac{1}{3}e^{3x} + C$`, r`$3e^{3x} + C$`, r`$e^{3x} + C$`, r`$\frac{e^{3x+1}}{3x+1} + C$`],
+            choices: [
+              r`$\frac{1}{3}e^{3x} + C$`,
+              r`$3e^{3x} + C$`,
+              r`$e^{3x} + C$`,
+              r`$\frac{e^{3x+1}}{3x+1} + C$`,
+            ],
             answerIndex: 0,
             explanation: r`$k = 3$: $\frac{1}{3}e^{3x} + C$. Tekshiruv: $\left(\frac{1}{3}e^{3x}\right)' = e^{3x}$.`,
           },
@@ -369,7 +402,11 @@ $y = x^2$, $Ox$ o'qi va $x = 2$ bilan chegaralangan yuz: $S = \int_0^2 x^2\,dx =
           say: r`Geometrik ma'nosi: funksiya musbat bo'lsa, integral grafik ostidagi egri chiziqli trapetsiya yuziga teng. $y = x^2$ parabola, $Ox$ o'qi va $x = 2$ to'g'ri chiziq bilan chegaralangan figurani qarang. Uning yuzi $\frac{x^3}{3}$ ning ikki va noldagi qiymatlari ayirmasi, ya'ni sakkizdan uch.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$S = \int_0^2 x^2\,dx = \frac{x^3}{3}\Big|_0^2 = \frac{8}{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \int_0^2 x^2\,dx = \frac{x^3}{3}\Big|_0^2 = \frac{8}{3}$`,
+              color: GREEN,
+            },
             { type: 'axes' },
             { type: 'plot', expr: 'x^2', color: BLUE },
             { type: 'line', from: [2, 0], to: [2, 4] },
@@ -399,7 +436,10 @@ $y = x^2$ va $y = 2x$: $x^2 = 2x \Rightarrow x = 0,\ x = 2$. $x = 1$ da $2x = 2 
             { type: 'newPage' },
             { type: 'write', text: r`1) $f(x) = g(x)$ — chegaralar $a$, $b$`, color: BLUE },
             { type: 'write', text: '2) qaysi grafik yuqorida?', color: BLUE },
-            { type: 'formula', latex: r`3)\ \ S = \int_a^b \big(f(x) - g(x)\big)\,dx, \ \ f \ge g` },
+            {
+              type: 'formula',
+              latex: r`3)\ \ S = \int_a^b \big(f(x) - g(x)\big)\,dx, \ \ f \ge g`,
+            },
             { type: 'box', color: RED },
           ],
         },
@@ -407,11 +447,19 @@ $y = x^2$ va $y = 2x$: $x^2 = 2x \Rightarrow x = 0,\ x = 2$. $x = 1$ da $2x = 2 
           say: r`Misol: $y = x^2$ va $y = 2x$. Tenglashtiramiz: $x = 0$ va $x = 2$. Orada, masalan birda, to'g'ri chiziq ikki, parabola esa bir — to'g'ri chiziq yuqorida. Integral: to'rt minus sakkizdan uch, ya'ni uchdan to'rt.`,
           board: [
             { type: 'write', text: r`$x^2 = 2x \Rightarrow x = 0,\ x = 2$` },
-            { type: 'write', text: r`$S = \int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$`,
+              color: GREEN,
+            },
             { type: 'axes' },
             { type: 'plot', expr: 'x^2', color: BLUE },
             { type: 'plot', expr: '2*x', color: RED },
-            ...hatch([0.4, 0.8, 1.2, 1.6], (x) => x * x, (x) => 2 * x),
+            ...hatch(
+              [0.4, 0.8, 1.2, 1.6],
+              (x) => x * x,
+              (x) => 2 * x,
+            ),
           ],
           check: {
             question: r`$y = x^2$ va $y = 2x$ grafiklari qaysi nuqtalarda kesishadi?`,
@@ -455,14 +503,22 @@ $x^2 = x + 2 \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = -1,\ x = 2$. $x = 0$ da
           say: r`Endi misollar zinapoyasi. Birinchisi: $2x + 1$ ning boshlang'ichi $x^2 + x$. Uchda o'n ikki, birda ikki. Ayirma — o'n. Har doim avval boshlang'ichni yozing, keyin chegaralarni qo'ying.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`1) $\int_1^3 (2x + 1)\,dx = (x^2 + x)\Big|_1^3$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`1) $\int_1^3 (2x + 1)\,dx = (x^2 + x)\Big|_1^3$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$= 12 - 2 = 10$`, color: GREEN },
           ],
         },
         {
           say: r`Ikkinchisi trigonometrik: sinusning boshlang'ichi minus kosinus. $\pi$ da minus kosinus pi — bu bir, nolda minus bir. Bir minus minus bir — ikki. Demak sinusoidaning bitta "do'ngligi" ostidagi yuz roppa-rosa ikkiga teng.`,
           board: [
-            { type: 'write', text: r`2) $\int_0^{\pi} \sin x\,dx = -\cos x\Big|_0^{\pi}$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`2) $\int_0^{\pi} \sin x\,dx = -\cos x\Big|_0^{\pi}$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$= -\cos \pi + \cos 0 = 1 + 1 = 2$`, color: GREEN },
           ],
           check: {
@@ -476,9 +532,17 @@ $x^2 = x + 2 \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = -1,\ x = 2$. $x = 0$ da
           say: r`Uchinchisi: $y = 4 - x^2$ parabola va $Ox$ o'qi. Avval chegaralarni topamiz: parabola o'qni minus ikki va ikkida kesadi, orada u o'qdan yuqorida. Boshlang'ich $4x - \frac{x^3}{3}$. Hisoblasak, uchdan o'ttiz ikki chiqadi.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`3) $y = 4 - x^2$, $\ 4 - x^2 = 0 \Rightarrow x = \pm 2$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`3) $y = 4 - x^2$, $\ 4 - x^2 = 0 \Rightarrow x = \pm 2$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$S = \left(4x - \frac{x^3}{3}\right)\Big|_{-2}^{2}$` },
-            { type: 'write', text: r`$= \left(8 - \frac{8}{3}\right) - \left(-8 + \frac{8}{3}\right) = \frac{32}{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$= \left(8 - \frac{8}{3}\right) - \left(-8 + \frac{8}{3}\right) = \frac{32}{3}$`,
+              color: GREEN,
+            },
             { type: 'axes' },
             { type: 'plot', expr: '4 - x^2', color: BLUE },
             ...hatch([-1.5, -1, -0.5, 0, 0.5, 1, 1.5], zero, (x) => 4 - x * x),
@@ -494,7 +558,11 @@ $x^2 = x + 2 \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = -1,\ x = 2$. $x = 0$ da
             { type: 'axes' },
             { type: 'plot', expr: 'x^2', color: BLUE },
             { type: 'plot', expr: 'x + 2', color: RED },
-            ...hatch([-0.5, 0, 0.5, 1, 1.5], (x) => x * x, (x) => x + 2),
+            ...hatch(
+              [-0.5, 0, 0.5, 1, 1.5],
+              (x) => x * x,
+              (x) => x + 2,
+            ),
           ],
         },
         {
@@ -503,7 +571,11 @@ $x^2 = x + 2 \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = -1,\ x = 2$. $x = 0$ da
             { type: 'write', text: r`$F(x) = \frac{x^2}{2} + 2x - \frac{x^3}{3}$` },
             { type: 'write', text: r`$F(2) = 2 + 4 - \frac{8}{3} = \frac{10}{3}$` },
             { type: 'write', text: r`$F(-1) = \frac{1}{2} - 2 + \frac{1}{3} = -\frac{7}{6}$` },
-            { type: 'write', text: r`$S = \frac{10}{3} + \frac{7}{6} = \frac{27}{6} = \frac{9}{2}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \frac{10}{3} + \frac{7}{6} = \frac{27}{6} = \frac{9}{2}$`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
           check: {
@@ -548,7 +620,11 @@ Grafik $Ox$ o'qidan pastda bo'lsa, integral manfiy chiqadi, yuz esa musbat. Masa
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$\int_{-2}^{2} (x^2 - 4)\,dx = -\frac{32}{3}$`, color: RED },
-            { type: 'write', text: r`$S = \int_{-2}^{2} \big(0 - (x^2 - 4)\big)\,dx = \frac{32}{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \int_{-2}^{2} \big(0 - (x^2 - 4)\big)\,dx = \frac{32}{3}$`,
+              color: GREEN,
+            },
             { type: 'axes' },
             { type: 'plot', expr: 'x^2 - 4', color: BLUE },
             ...hatch([-1.5, -1, -0.5, 0, 0.5, 1, 1.5], (x) => x * x - 4, zero),

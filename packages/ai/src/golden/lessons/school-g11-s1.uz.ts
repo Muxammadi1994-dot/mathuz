@@ -18,7 +18,7 @@ export const lesson: GoldenLesson = {
       "Hosilalar jadvali va differensiallash qoidalarini (ko'paytma, bo'linma, murakkab funksiya) qo'llay oladi",
       'Funksiya grafigiga berilgan nuqtada urinma tenglamasini tuza oladi',
       "Hosila yordamida funksiyaning o'sish-kamayish oraliqlari va ekstremum nuqtalarini topa oladi",
-      "Kesmadagi eng katta va eng kichik qiymatni topib, amaliy optimallashtirish masalasini yecha oladi",
+      'Kesmadagi eng katta va eng kichik qiymatni topib, amaliy optimallashtirish masalasini yecha oladi',
     ],
     prerequisites: [
       "Chiziqli funksiya va to'g'ri chiziqning burchak koeffitsiyenti",
@@ -36,7 +36,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "O'rtacha tezlik: Δs/Δt",
           'Oraliqni kichraytirganda nisbat bitta songa yaqinlashadi',
-          "Bu son — oniy tezlik, grafikda urinmaning qiyaligi",
+          'Bu son — oniy tezlik, grafikda urinmaning qiyaligi',
         ],
         exampleIdeas: [
           's(t) = t^2, [1; 3] da o‘rtacha tezlik 4',
@@ -90,7 +90,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "f' > 0 oraliqda — o'suvchi, f' < 0 — kamayuvchi",
           "Kritik nuqta: f'(x) = 0 yoki hosila mavjud emas",
-          "Ishora + dan − ga — maksimum, − dan + ga — minimum",
+          'Ishora + dan − ga — maksimum, − dan + ga — minimum',
         ],
         exampleIdeas: [
           "f(x) = x^3 − 3x: f' = 3(x − 1)(x + 1), max (−1; 2), min (1; −2)",
@@ -101,7 +101,7 @@ export const lesson: GoldenLesson = {
         id: 'method',
         kind: 'method',
         title: 'Kesmadagi eng katta va eng kichik qiymat',
-        goal: "Uzluksiz funksiyaning kesmadagi eng katta va eng kichik qiymatini topish algoritmi",
+        goal: 'Uzluksiz funksiyaning kesmadagi eng katta va eng kichik qiymatini topish algoritmi',
         keyPoints: [
           "f'(x) = 0 ni yechish",
           'Kesmaga tegishli kritik nuqtalarni olish',
@@ -118,7 +118,7 @@ export const lesson: GoldenLesson = {
           'Nuqtadagi hosila qiymati',
           "Bo'linmaning hosilasi",
           "Berilgan to'g'ri chiziqqa parallel urinma",
-          "Qutining eng katta hajmi (optimallashtirish)",
+          'Qutining eng katta hajmi (optimallashtirish)',
         ],
         exampleIdeas: [
           "f(x) = x^3 − 4x^2 + 5: f'(2) = −4",
@@ -135,7 +135,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "(uv)' = u'v' deb yozish",
           'Murakkab funksiyada ichki funksiya hosilasini unutish',
-          "Maksimum nuqtasini maksimum qiymati bilan adashtirish, kesma uchlarini tekshirmaslik",
+          'Maksimum nuqtasini maksimum qiymati bilan adashtirish, kesma uchlarini tekshirmaslik',
         ],
         exampleIdeas: ["(x·x)' = 2x ≠ 1", "(sin 3x)' ≠ cos 3x", 'y = x^2, [−1; 3]: eng katta 9'],
       },
@@ -174,7 +174,10 @@ Nisbat $2$ ga yaqinlashadi: bu avtomobilning $t = 1$ paytdagi \textbf{oniy tezli
           say: r`Salom! Bugun matematik analizning eng kuchli asbobi — hosila bilan tanishamiz. Boshlanishi oddiy savol: avtomobil $s(t) = t^2$ metr yo'l bossa, birinchi va uchinchi sekundlar orasidagi o'rtacha tezligi qancha? Bosib o'tilgan yo'lni vaqtga bo'lamiz: sakkiz metr ikki sekundda, ya'ni sekundiga to'rt metr.`,
           board: [
             { type: 'write', text: r`$s(t) = t^2$ (m)`, color: BLUE },
-            { type: 'formula', latex: r`v_{\text{o'rt}} = \frac{\Delta s}{\Delta t} = \frac{s(3) - s(1)}{3 - 1}` },
+            {
+              type: 'formula',
+              latex: r`v_{\text{o'rt}} = \frac{\Delta s}{\Delta t} = \frac{s(3) - s(1)}{3 - 1}`,
+            },
             { type: 'write', text: r`$= \frac{9 - 1}{2} = 4$ m/s`, color: GREEN },
           ],
         },
@@ -240,7 +243,10 @@ $f(x) = x^2$ uchun: $\Delta f = (x + \Delta x)^2 - x^2 = 2x\,\Delta x + (\Delta 
           say: r`Ta'rif bo'yicha $x^2$ ning hosilasini topamiz. Qavsni ochamiz: $\Delta f = 2x\,\Delta x + (\Delta x)^2$. $\Delta x$ ga bo'lsak, $2x + \Delta x$ qoladi. $\Delta x$ nolga intilsa, ikkinchi qo'shiluvchi yo'qoladi. Natija: $(x^2)' = 2x$.`,
           board: [
             { type: 'write', text: r`$f(x) = x^2$:`, color: BLUE },
-            { type: 'write', text: r`$\Delta f = (x + \Delta x)^2 - x^2 = 2x\,\Delta x + (\Delta x)^2$` },
+            {
+              type: 'write',
+              text: r`$\Delta f = (x + \Delta x)^2 - x^2 = 2x\,\Delta x + (\Delta x)^2$`,
+            },
             { type: 'write', text: r`$\frac{\Delta f}{\Delta x} = 2x + \Delta x \to 2x$` },
             { type: 'formula', latex: r`(x^2)' = 2x` },
             { type: 'underline', color: GREEN },
@@ -252,7 +258,11 @@ $f(x) = x^2$ uchun: $\Delta f = (x + \Delta x)^2 - x^2 = 2x\,\Delta x + (\Delta 
             { type: 'newPage' },
             { type: 'write', text: r`Geometrik: $k = \tg \alpha = f'(x_0)$`, color: BLUE },
             { type: 'write', text: r`Fizik: $v(t) = s'(t)$`, color: BLUE },
-            { type: 'write', text: r`$s(t) = t^2 \Rightarrow v(1) = 2 \cdot 1 = 2$ m/s`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$s(t) = t^2 \Rightarrow v(1) = 2 \cdot 1 = 2$ m/s`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`$f(x) = x^2$ bo'lsa, $f'(3)$ nimaga teng?`,
@@ -514,7 +524,10 @@ $(0; 6)$ oraliqda $V'(x) = 0 \Rightarrow x = 2$. $0 < x < 2$ da $V' > 0$, $2 < x
           say: r`Ikkinchisi — bo'linma. Surat hosilasi ikki, maxraj hosilasi bir. Formula bo'yicha: $2(x - 1) - (2x + 1)$, bu minus uch, maxrajda $(x - 1)^2$. $x = 2$ da maxraj bir, demak $f'(2) = -3$.`,
           board: [
             { type: 'write', text: r`2) $f(x) = \frac{2x + 1}{x - 1}$`, color: BLUE },
-            { type: 'write', text: r`$f'(x) = \frac{2(x - 1) - (2x + 1)}{(x - 1)^2} = \frac{-3}{(x - 1)^2}$` },
+            {
+              type: 'write',
+              text: r`$f'(x) = \frac{2(x - 1) - (2x + 1)}{(x - 1)^2} = \frac{-3}{(x - 1)^2}$`,
+            },
             { type: 'write', text: r`$f'(2) = -3$`, color: GREEN },
           ],
         },
@@ -522,7 +535,11 @@ $(0; 6)$ oraliqda $V'(x) = 0 \Rightarrow x = 2$. $0 < x < 2$ da $V' > 0$, $2 < x
           say: r`Uchinchisi qiyinroq: $y = x^2 - 4x + 5$ ga $y = 2x + 7$ ga parallel urinma. Parallel to'g'ri chiziqlarning qiyaliklari teng, demak $f'(x_0) = 2$. $2x - 4 = 2$ dan $x_0 = 3$, funksiya qiymati ikki. Urinma: $y = 2x - 4$.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`3) $y = x^2 - 4x + 5$, urinma $\parallel y = 2x + 7$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`3) $y = x^2 - 4x + 5$, urinma $\parallel y = 2x + 7$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$f'(x_0) = 2$: $\ 2x_0 - 4 = 2 \Rightarrow x_0 = 3$` },
             { type: 'write', text: r`$f(3) = 9 - 12 + 5 = 2$` },
             { type: 'write', text: r`$y = 2 + 2(x - 3) = 2x - 4$`, color: GREEN },
@@ -551,11 +568,51 @@ $(0; 6)$ oraliqda $V'(x) = 0 \Rightarrow x = 2$. $0 < x < 2$ da $V' > 0$, $2 < x
             { type: 'newPage' },
             { type: 'write', text: '4) Quti: hajm eng katta bo‘lsin', color: BLUE },
             { type: 'write', text: r`$V(x) = x(12 - 2x)^2$, $\ 0 < x < 6$` },
-            { type: 'polygon', points: [[-6, -6], [6, -6], [6, 6], [-6, 6]] },
-            { type: 'polygon', points: [[-6, -6], [-4, -6], [-4, -4], [-6, -4]] },
-            { type: 'polygon', points: [[4, -6], [6, -6], [6, -4], [4, -4]] },
-            { type: 'polygon', points: [[4, 4], [6, 4], [6, 6], [4, 6]] },
-            { type: 'polygon', points: [[-6, 4], [-4, 4], [-4, 6], [-6, 6]] },
+            {
+              type: 'polygon',
+              points: [
+                [-6, -6],
+                [6, -6],
+                [6, 6],
+                [-6, 6],
+              ],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [-6, -6],
+                [-4, -6],
+                [-4, -4],
+                [-6, -4],
+              ],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [4, -6],
+                [6, -6],
+                [6, -4],
+                [4, -4],
+              ],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [4, 4],
+                [6, 4],
+                [6, 6],
+                [4, 6],
+              ],
+            },
+            {
+              type: 'polygon',
+              points: [
+                [-6, 4],
+                [-4, 4],
+                [-4, 6],
+                [-6, 6],
+              ],
+            },
             { type: 'point', at: [-5.3, -7], label: 'x' },
             { type: 'point', at: [-1, -7.2], label: '12 − 2x' },
           ],
@@ -612,7 +669,11 @@ Maksimum \emph{nuqtasi} ($x$) va maksimum \emph{qiymati} ($f(x)$) ni adashtirish
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$y = x^2$, $\ [-1; 3]$`, color: BLUE },
-            { type: 'write', text: r`$y' = 2x = 0 \Rightarrow x = 0$, $\ y(0) = 0$ — min`, color: RED },
+            {
+              type: 'write',
+              text: r`$y' = 2x = 0 \Rightarrow x = 0$, $\ y(0) = 0$ — min`,
+              color: RED,
+            },
             { type: 'write', text: r`Uchlar: $y(-1) = 1$, $\ y(3) = 9$` },
           ],
           check: {
@@ -640,7 +701,10 @@ Maksimum \emph{nuqtasi} ($x$) va maksimum \emph{qiymati} ($f(x)$) ni adashtirish
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Xulosa', color: BLUE },
-            { type: 'formula', latex: r`f'(x_0) = \lim_{\Delta x \to 0} \frac{\Delta f}{\Delta x} = \tg \alpha` },
+            {
+              type: 'formula',
+              latex: r`f'(x_0) = \lim_{\Delta x \to 0} \frac{\Delta f}{\Delta x} = \tg \alpha`,
+            },
             { type: 'write', text: r`$y = f(x_0) + f'(x_0)(x - x_0)$` },
             { type: 'write', text: r`$f' > 0$ — o'sadi, $f' < 0$ — kamayadi` },
           ],

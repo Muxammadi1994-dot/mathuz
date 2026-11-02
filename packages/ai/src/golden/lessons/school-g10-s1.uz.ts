@@ -59,7 +59,7 @@ export const lesson: GoldenLesson = {
         title: 'Charxpalak savoli',
         goal: "90° dan katta va manfiy burchaklar, takrorlanuvchi jarayonlar uchun yangi ta'rif kerakligini ko'rsatish",
         keyPoints: [
-          "Charxpalak kabinasi aylanadi: burchak 0° dan 360° gacha va undan ortiq",
+          'Charxpalak kabinasi aylanadi: burchak 0° dan 360° gacha va undan ortiq',
           'Balandlik har bir to‘liq aylanishda takrorlanadi',
           "Uchburchakli ta'rif 150° yoki 400° uchun ma'nosiz",
         ],
@@ -156,9 +156,9 @@ export const lesson: GoldenLesson = {
         title: 'Xulosa',
         goal: "Asosiy g'oyalarni jamlash va keyingi mavzularga bog'lash",
         keyPoints: [
-          "Birlik aylanada α burchakka burilgan nuqtaning abssissasi cos α, ordinatasi sin α, shuning uchun sinus va kosinus istalgan burchak uchun aniqlangan va qiymatlari −1 dan 1 gacha.",
+          'Birlik aylanada α burchakka burilgan nuqtaning abssissasi cos α, ordinatasi sin α, shuning uchun sinus va kosinus istalgan burchak uchun aniqlangan va qiymatlari −1 dan 1 gacha.',
           "Asosiy ayniyat sin²α + cos²α = 1 aylana tenglamasidan, qo'shish formulalari esa skalyar ko'paytmadan kelib chiqadi; ishorani doim chorakdan aniqlaymiz.",
-          "sin x = a tenglamasi |a| ≤ 1 da x = (−1)ⁿ arcsin a + πn, cos x = a esa x = ±arccos a + 2πn yechimlarga ega, va ikkala seriyani ham yozish kerak.",
+          'sin x = a tenglamasi |a| ≤ 1 da x = (−1)ⁿ arcsin a + πn, cos x = a esa x = ±arccos a + 2πn yechimlarga ega, va ikkala seriyani ham yozish kerak.',
         ],
         exampleIdeas: [],
       },
@@ -185,9 +185,15 @@ Bu ta'rif faqat $0^\circ < \alpha < 90^\circ$ uchun ma'noga ega: uchburchakda $1
           say: r`Salom! Bugun trigonometriyani yangi bosqichga olib chiqamiz. Avval eslaymiz: to'g'ri burchakli uchburchakda sinus — qarshi katetning gipotenuzaga nisbati, kosinus — yopishgan katetning gipotenuzaga nisbati. Doskada asosiy qiymatlar jadvali.`,
           board: [
             { type: 'write', text: "O'tkir burchak uchun", color: BLUE },
-            { type: 'write', text: r`$\sin 30^\circ = \frac{1}{2}$, $\ \cos 30^\circ = \frac{\sqrt{3}}{2}$` },
+            {
+              type: 'write',
+              text: r`$\sin 30^\circ = \frac{1}{2}$, $\ \cos 30^\circ = \frac{\sqrt{3}}{2}$`,
+            },
             { type: 'write', text: r`$\sin 45^\circ = \cos 45^\circ = \frac{\sqrt{2}}{2}$` },
-            { type: 'write', text: r`$\sin 60^\circ = \frac{\sqrt{3}}{2}$, $\ \cos 60^\circ = \frac{1}{2}$` },
+            {
+              type: 'write',
+              text: r`$\sin 60^\circ = \frac{\sqrt{3}}{2}$, $\ \cos 60^\circ = \frac{1}{2}$`,
+            },
             { type: 'box', color: RED },
           ],
         },
@@ -226,7 +232,11 @@ $30^\circ$ uchun javob $\sin 30^\circ = \frac{1}{2}$. Lekin $150^\circ$ va $390^
           say: r`Qarang: $150^\circ$ dagi kabina ham $30^\circ$ dagidek balandlikda, faqat chap tomonda. $390^\circ$ da esa u aynan $30^\circ$ dagi joyda. Demak sinusni aylana yordamida ta'riflasak, u istalgan burchak uchun ishlaydi va takrorlanadi. Hozir buni aniq qilamiz.`,
           board: [
             { type: 'write', text: r`$h(150^\circ) = h(30^\circ) = \ ?$` },
-            { type: 'write', text: r`$390^\circ = 360^\circ + 30^\circ$ — takrorlanadi`, color: RED },
+            {
+              type: 'write',
+              text: r`$390^\circ = 360^\circ + 30^\circ$ — takrorlanadi`,
+              color: RED,
+            },
             { type: 'underline', color: RED },
           ],
         },
@@ -256,12 +266,20 @@ $150^\circ = \frac{5\pi}{6}$; $P_{5\pi/6} = \left(-\frac{\sqrt{3}}{2}; \frac{1}{
             { type: 'write', text: "Radian o'lchov", color: BLUE },
             { type: 'formula', latex: r`180^\circ = \pi \text{ rad}` },
             { type: 'box', color: RED },
-            { type: 'write', text: r`$90^\circ = \frac{\pi}{2}$, $\ 60^\circ = \frac{\pi}{3}$, $\ 30^\circ = \frac{\pi}{6}$` },
+            {
+              type: 'write',
+              text: r`$90^\circ = \frac{\pi}{2}$, $\ 60^\circ = \frac{\pi}{3}$, $\ 30^\circ = \frac{\pi}{6}$`,
+            },
             { type: 'write', text: r`$1 \text{ rad} = \frac{180^\circ}{\pi} \approx 57^\circ$` },
           ],
           check: {
             question: r`$150^\circ$ necha radian?`,
-            choices: [r`$\frac{5\pi}{6}$`, r`$\frac{3\pi}{4}$`, r`$\frac{5\pi}{3}$`, r`$\frac{2\pi}{3}$`],
+            choices: [
+              r`$\frac{5\pi}{6}$`,
+              r`$\frac{3\pi}{4}$`,
+              r`$\frac{5\pi}{3}$`,
+              r`$\frac{2\pi}{3}$`,
+            ],
             answerIndex: 0,
             explanation: r`$150^\circ = 150 \cdot \frac{\pi}{180} = \frac{5\pi}{6}$.`,
           },
@@ -282,15 +300,26 @@ $150^\circ = \frac{5\pi}{6}$; $P_{5\pi/6} = \left(-\frac{\sqrt{3}}{2}; \frac{1}{
         {
           say: r`O'tkir burchakda bu eski ta'rifning o'zi: gipotenuza bir, demak sinus — shunchaki qarshi katet uzunligi. Lekin endi istalgan burchak ishlaydi. $\frac{5\pi}{6}$ da nuqta chapda: $x = -\frac{\sqrt{3}}{2}$, $y = \frac{1}{2}$. $\pi$ da esa nuqta $(-1; 0)$.`,
           board: [
-            { type: 'write', text: r`$\sin\frac{5\pi}{6} = \frac{1}{2}$, $\ \cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$` },
+            {
+              type: 'write',
+              text: r`$\sin\frac{5\pi}{6} = \frac{1}{2}$, $\ \cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$`,
+            },
             { type: 'write', text: r`$P_\pi = (-1; 0)$: $\ \cos\pi = -1$, $\sin\pi = 0$` },
-            { type: 'write', text: r`$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$, $\ \cos\alpha \ne 0$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$, $\ \cos\alpha \ne 0$`,
+              color: BLUE,
+            },
           ],
         },
         {
           say: r`Charxpalak savoliga javob: $150^\circ$ da balandlik ham yarim, chunki $\sin\frac{5\pi}{6} = \frac{1}{2}$. $390^\circ$ da esa nuqta $30^\circ$ dagi joyda. Endi o'zingiz: $\frac{3\pi}{2}$ nuqtasi qayerda va uning sinusi nechaga teng?`,
           board: [
-            { type: 'write', text: r`$\sin 390^\circ = \sin 30^\circ = \frac{1}{2}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\sin 390^\circ = \sin 30^\circ = \frac{1}{2}$`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`$\sin\frac{3\pi}{2}$ nimaga teng?`,
@@ -398,8 +427,14 @@ $\beta$ ni $-\beta$ ga almashtirib va $\cos\left(\frac{\pi}{2} - x\right) = \sin
             { type: 'line', from: [0, 0], to: onCircle(20), color: GREEN },
             { type: 'point', at: onCircle(70), label: 'Pα' },
             { type: 'point', at: onCircle(20), label: 'Pβ' },
-            { type: 'write', text: r`$\vec{OP_\alpha} \cdot \vec{OP_\beta} = 1 \cdot 1 \cdot \cos(\alpha - \beta)$` },
-            { type: 'formula', latex: r`\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta` },
+            {
+              type: 'write',
+              text: r`$\vec{OP_\alpha} \cdot \vec{OP_\beta} = 1 \cdot 1 \cdot \cos(\alpha - \beta)$`,
+            },
+            {
+              type: 'formula',
+              latex: r`\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta`,
+            },
             { type: 'box', color: RED },
           ],
         },
@@ -407,8 +442,14 @@ $\beta$ ni $-\beta$ ga almashtirib va $\cos\left(\frac{\pi}{2} - x\right) = \sin
           say: r`Bundan qolgan formulalar kelib chiqadi: $\beta$ o'rniga $-\beta$ qo'ysak, yig'indining kosinusi chiqadi. $\alpha = \beta$ desak — ikkilangan burchak formulalari. Masalan, $2\sin 15^\circ\cos 15^\circ$ — bu $\sin 30^\circ$. Qani, hisoblang.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$` },
-            { type: 'write', text: r`$\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$` },
+            {
+              type: 'write',
+              text: r`$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$`,
+            },
+            {
+              type: 'write',
+              text: r`$\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$`,
+            },
             { type: 'formula', latex: r`\sin 2\alpha = 2\sin\alpha\cos\alpha` },
             { type: 'formula', latex: r`\cos 2\alpha = \cos^2\alpha - \sin^2\alpha` },
             { type: 'box', color: RED },
@@ -448,7 +489,10 @@ $\sin x = \frac{1}{2}$: $x = \frac{\pi}{6} + 2\pi n$ yoki $x = \frac{5\pi}{6} + 
             { type: 'line', from: [-6, 2], to: [6, 2], color: RED },
             { type: 'point', at: onCircle(30), label: 'π/6' },
             { type: 'point', at: onCircle(150), label: '5π/6' },
-            { type: 'write', text: r`$\sin x = \frac{1}{2}$: $\ x = \frac{\pi}{6} + 2\pi n$, $\ x = \frac{5\pi}{6} + 2\pi n$` },
+            {
+              type: 'write',
+              text: r`$\sin x = \frac{1}{2}$: $\ x = \frac{\pi}{6} + 2\pi n$, $\ x = \frac{5\pi}{6} + 2\pi n$`,
+            },
           ],
         },
         {
@@ -521,18 +565,41 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
           say: r`Endi misollar zinapoyasi. Birinchisi: $\sin\alpha = \frac{3}{5}$, burchak ikkinchi chorakda. Asosiy ayniyatdan kosinus kvadrati $\frac{16}{25}$. Ildiz chiqarganda ishora chorakdan olinadi: ikkinchi chorakda kosinus manfiy!`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`1) $\sin\alpha = \frac{3}{5}$, $\ \frac{\pi}{2} < \alpha < \pi$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`1) $\sin\alpha = \frac{3}{5}$, $\ \frac{\pi}{2} < \alpha < \pi$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$\cos^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$` },
-            { type: 'write', text: r`II chorak: $\cos\alpha < 0 \Rightarrow \cos\alpha = -\frac{4}{5}$`, color: GREEN },
-            { type: 'write', text: r`$\tan\alpha = \frac{3}{5} : \left(-\frac{4}{5}\right) = -\frac{3}{4}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`II chorak: $\cos\alpha < 0 \Rightarrow \cos\alpha = -\frac{4}{5}$`,
+              color: GREEN,
+            },
+            {
+              type: 'write',
+              text: r`$\tan\alpha = \frac{3}{5} : \left(-\frac{4}{5}\right) = -\frac{3}{4}$`,
+              color: GREEN,
+            },
           ],
         },
         {
           say: r`Ikkinchisi: faqat tangens ma'lum, ikki. Hiyla — surat va maxrajni kosinusga bo'lamiz, shunda hamma joyda tangens qoladi. $\frac{2 + 1}{2 - 1}$ — uch. Uchinchisi: $75^\circ = 45^\circ + 30^\circ$, yig'indining kosinusi formulasi.`,
           board: [
-            { type: 'write', text: r`2) $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha} = \frac{\tan\alpha + 1}{\tan\alpha - 1} = \frac{3}{1} = 3$`, color: GREEN },
-            { type: 'write', text: r`3) $\cos 75^\circ = \cos 45^\circ \cos 30^\circ - \sin 45^\circ \sin 30^\circ$` },
-            { type: 'write', text: r`$= \frac{\sqrt{6}}{4} - \frac{\sqrt{2}}{4} = \frac{\sqrt{6} - \sqrt{2}}{4}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`2) $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha} = \frac{\tan\alpha + 1}{\tan\alpha - 1} = \frac{3}{1} = 3$`,
+              color: GREEN,
+            },
+            {
+              type: 'write',
+              text: r`3) $\cos 75^\circ = \cos 45^\circ \cos 30^\circ - \sin 45^\circ \sin 30^\circ$`,
+            },
+            {
+              type: 'write',
+              text: r`$= \frac{\sqrt{6}}{4} - \frac{\sqrt{2}}{4} = \frac{\sqrt{6} - \sqrt{2}}{4}$`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`$\tan\alpha = 3$ bo'lsa, $\frac{2\sin\alpha - \cos\alpha}{\sin\alpha + \cos\alpha}$ nimaga teng?`,
@@ -547,7 +614,11 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
             { type: 'newPage' },
             { type: 'write', text: r`4) $\sin 2x = \frac{\sqrt{3}}{2}$`, color: BLUE },
             { type: 'write', text: r`$2x = (-1)^n \frac{\pi}{3} + \pi n$` },
-            { type: 'write', text: r`$x = (-1)^n \frac{\pi}{6} + \frac{\pi n}{2}$, $\ n \in \mathbb{Z}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$x = (-1)^n \frac{\pi}{6} + \frac{\pi n}{2}$, $\ n \in \mathbb{Z}$`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
         },
@@ -566,7 +637,11 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
           board: [
             { type: 'write', text: r`$t_1 = \frac{1}{2}$, $\ t_2 = -2$ — yaroqsiz`, color: RED },
             { type: 'write', text: r`$\sin x = \frac{1}{2}$` },
-            { type: 'write', text: r`$x = (-1)^n \frac{\pi}{6} + \pi n$, $\ n \in \mathbb{Z}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$x = (-1)^n \frac{\pi}{6} + \pi n$, $\ n \in \mathbb{Z}$`,
+              color: GREEN,
+            },
             { type: 'box', color: GREEN },
           ],
           check: {
@@ -597,7 +672,11 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
           say: r`Endi tipik xatolar. Birinchisi — ishora. Ko'pchilik ildizdan doim musbat sonni yozadi. Lekin chorak ishorani hal qiladi: ikkinchi chorakda kosinus manfiy. Ikkinchi xato: $\sin 2\alpha$ ni $2\sin\alpha$ deb yozish. Tekshiring: $\sin 60^\circ$ taxminan 0,87, $2\sin 30^\circ$ esa bir.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`II chorak: $\cos\alpha = +\frac{4}{5}$ ✗ $\ -\frac{4}{5}$ ✓`, color: RED },
+            {
+              type: 'write',
+              text: r`II chorak: $\cos\alpha = +\frac{4}{5}$ ✗ $\ -\frac{4}{5}$ ✓`,
+              color: RED,
+            },
             { type: 'write', text: r`$\sin 2\alpha = 2\sin\alpha$ ✗`, color: RED },
             { type: 'write', text: r`$\sin 60^\circ \approx 0{,}87 \ne 2\sin 30^\circ = 1$` },
             { type: 'write', text: r`$\sin 2\alpha = 2\sin\alpha\cos\alpha$ ✓`, color: GREEN },
@@ -611,7 +690,11 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
             { type: 'line', from: [-6, 2], to: [6, 2], color: RED },
             { type: 'point', at: onCircle(30), label: 'π/6 ✓' },
             { type: 'point', at: onCircle(150), label: '5π/6 ✓' },
-            { type: 'write', text: r`Faqat $x = \frac{\pi}{6} + 2\pi n$ — yarim javob!`, color: RED },
+            {
+              type: 'write',
+              text: r`Faqat $x = \frac{\pi}{6} + 2\pi n$ — yarim javob!`,
+              color: RED,
+            },
           ],
         },
         {
@@ -622,7 +705,12 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
           ],
           check: {
             question: 'Qaysi tenglama yechimga ega emas?',
-            choices: [r`$\cos x = \frac{\pi}{3}$`, r`$\sin x = -\frac{\sqrt{2}}{2}$`, r`$\tan x = 5$`, r`$\cos x = -1$`],
+            choices: [
+              r`$\cos x = \frac{\pi}{3}$`,
+              r`$\sin x = -\frac{\sqrt{2}}{2}$`,
+              r`$\tan x = 5$`,
+              r`$\cos x = -1$`,
+            ],
             answerIndex: 0,
             explanation: r`$\frac{\pi}{3} \approx 1{,}05 > 1$, kosinus esa $1$ dan katta bo'lmaydi. Tangens istalgan qiymatni qabul qiladi.`,
           },
@@ -646,7 +734,10 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
             { type: 'write', text: 'Xulosa', color: BLUE },
             { type: 'formula', latex: r`P_\alpha = (\cos\alpha;\ \sin\alpha)` },
             { type: 'write', text: r`$\sin^2\alpha + \cos^2\alpha = 1$` },
-            { type: 'write', text: r`$\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$` },
+            {
+              type: 'write',
+              text: r`$\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$`,
+            },
             { type: 'write', text: r`$\sin x = a$: $(-1)^n\arcsin a + \pi n$` },
           ],
         },

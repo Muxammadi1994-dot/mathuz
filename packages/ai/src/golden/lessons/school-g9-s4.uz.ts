@@ -96,7 +96,7 @@ export const lesson: GoldenLesson = {
         id: 'laws',
         kind: 'theorem',
         title: 'Kosinuslar va sinuslar teoremalari',
-        goal: "Kosinuslar teoremasini vektorlar orqali isbotlash, sinuslar teoremasi va yuza formulasini berish",
+        goal: 'Kosinuslar teoremasini vektorlar orqali isbotlash, sinuslar teoremasi va yuza formulasini berish',
         keyPoints: [
           'AB = CB − CA; kvadratga oshirib c² = a² + b² − 2ab cos C',
           'C = 90° da Pifagor teoremasi chiqadi',
@@ -111,9 +111,9 @@ export const lesson: GoldenLesson = {
         title: "Muntazam ko'pburchaklar",
         goal: "Muntazam ko'pburchak burchaklari, tomoni va radiuslar orasidagi bog'lanishni topish",
         keyPoints: [
-          "Ichki burchak 180°(n − 2)/n, tashqi burchak 360°/n",
-          "Markaziy uchburchakdan: a = 2R sin(180°/n)",
-          "Oltiburchakda a = R, yuza S = (3√3/2)a²",
+          'Ichki burchak 180°(n − 2)/n, tashqi burchak 360°/n',
+          'Markaziy uchburchakdan: a = 2R sin(180°/n)',
+          'Oltiburchakda a = R, yuza S = (3√3/2)a²',
           'Diagonallar soni n(n − 3)/2',
         ],
         exampleIdeas: ['Ichki burchak 150° → n = 12', 'oltiburchak, a = 6 → S = 54√3'],
@@ -169,8 +169,8 @@ export const lesson: GoldenLesson = {
         goal: "Asosiy formulalarni jamlash va keyingi mavzularga bog'lash",
         keyPoints: [
           "Vektor koordinatalari «oxiri minus boshi» bilan topiladi, amallar koordinatalar bo'yicha bajariladi, skalyar ko'paytma esa a₁b₁ + a₂b₂ = |a||b|cos φ ga teng.",
-          "Kosinuslar teoremasi c² = a² + b² − 2ab cos C va sinuslar teoremasi a/sin A = 2R istalgan uchburchakni yechishga imkon beradi.",
-          "Muntazam n-burchakning ichki burchagi 180°(n − 2)/n, tomoni esa markaziy uchburchakdan a = 2R sin(180°/n) formula bilan topiladi.",
+          'Kosinuslar teoremasi c² = a² + b² − 2ab cos C va sinuslar teoremasi a/sin A = 2R istalgan uchburchakni yechishga imkon beradi.',
+          'Muntazam n-burchakning ichki burchagi 180°(n − 2)/n, tomoni esa markaziy uchburchakdan a = 2R sin(180°/n) formula bilan topiladi.',
         ],
         exampleIdeas: [],
       },
@@ -194,8 +194,14 @@ $A(1; 2)$, $B(4; 6)$: $AB = \sqrt{3^2 + 4^2} = 5$.
           say: r`Salom! Bugun geometriyaning ikki kuchli vositasi — vektorlar va uchburchakni yechish teoremalari bilan ishlaymiz. Avval sinus va kosinusni eslaymiz: to'g'ri burchakli uchburchakda sinus — qarshi katetning gipotenuzaga nisbati, kosinus — yopishgan katetning gipotenuzaga nisbati.`,
           board: [
             { type: 'write', text: 'Eslaymiz', color: BLUE },
-            { type: 'write', text: r`$\sin 30^\circ = \frac{1}{2}$, $\ \sin 60^\circ = \frac{\sqrt{3}}{2}$` },
-            { type: 'write', text: r`$\cos 60^\circ = \frac{1}{2}$, $\ \cos 120^\circ = -\frac{1}{2}$` },
+            {
+              type: 'write',
+              text: r`$\sin 30^\circ = \frac{1}{2}$, $\ \sin 60^\circ = \frac{\sqrt{3}}{2}$`,
+            },
+            {
+              type: 'write',
+              text: r`$\cos 60^\circ = \frac{1}{2}$, $\ \cos 120^\circ = -\frac{1}{2}$`,
+            },
             { type: 'write', text: r`$\sin(180^\circ - \alpha) = \sin\alpha$` },
             { type: 'box', color: RED },
           ],
@@ -226,7 +232,7 @@ Uchburchakning ikki tomoni $a = 3$, $b = 5$ va ular orasidagi burchak $C = 120^\
           say: r`Endi hayotiy masala. Chorrahadan ikki yo'l $120^\circ$ burchak ostida ajraladi. Bir yo'ldan 3 kilometr, ikkinchisidan 5 kilometr yurdik. Bu ikki nuqta orasidagi to'g'ri masofa qancha? Qarang, doskada uchburchak hosil bo'ldi.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: "Chorraha masalasi", color: BLUE },
+            { type: 'write', text: 'Chorraha masalasi', color: BLUE },
             {
               type: 'polygon',
               points: [
@@ -306,7 +312,10 @@ $\vec a \cdot \vec a = |\vec a|^2$; $\ \vec a \perp \vec b \iff \vec a \cdot \ve
           board: [
             { type: 'newPage' },
             { type: 'write', text: "Skalyar ko'paytma", color: BLUE },
-            { type: 'formula', latex: r`\vec a \cdot \vec b = |\vec a|\,|\vec b| \cos\varphi = a_1 b_1 + a_2 b_2` },
+            {
+              type: 'formula',
+              latex: r`\vec a \cdot \vec b = |\vec a|\,|\vec b| \cos\varphi = a_1 b_1 + a_2 b_2`,
+            },
             { type: 'box', color: RED },
             { type: 'write', text: r`$\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$` },
             { type: 'write', text: r`$\vec a \cdot \vec a = |\vec a|^2$` },
@@ -367,7 +376,10 @@ Chorraha masalasi: $c^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\ri
           say: r`Endi tenglikni skalyar kvadratga oshiramiz — qavsni xuddi algebradagidek ochamiz. Vektorning skalyar kvadrati uning uzunligi kvadratiga teng, $\vec a \cdot \vec b$ esa $ab\cos C$. Natijada kosinuslar teoremasi hosil bo'ladi!`,
           board: [
             { type: 'write', text: r`$c^2 = |\vec a - \vec b|^2$` },
-            { type: 'write', text: r`$= \vec a \cdot \vec a - 2\,\vec a \cdot \vec b + \vec b \cdot \vec b$` },
+            {
+              type: 'write',
+              text: r`$= \vec a \cdot \vec a - 2\,\vec a \cdot \vec b + \vec b \cdot \vec b$`,
+            },
             { type: 'formula', latex: r`c^2 = a^2 + b^2 - 2ab\cos C` },
             { type: 'box', color: RED },
           ],
@@ -377,7 +389,11 @@ Chorraha masalasi: $c^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\ri
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$C = 90^\circ$: $\ c^2 = a^2 + b^2$ — Pifagor!` },
-            { type: 'write', text: r`$c^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right)$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$c^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right)$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$c^2 = 34 + 15 = 49$` },
             { type: 'write', text: r`$c = 7$ km`, color: GREEN },
             { type: 'box', color: GREEN },
@@ -394,7 +410,10 @@ Chorraha masalasi: $c^2 = 9 + 25 - 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\ri
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Sinuslar teoremasi', color: BLUE },
-            { type: 'formula', latex: r`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R` },
+            {
+              type: 'formula',
+              latex: r`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R`,
+            },
             { type: 'box', color: RED },
             { type: 'write', text: 'Yuza:', color: BLUE },
             { type: 'formula', latex: r`S = \frac{1}{2} ab \sin C` },
@@ -427,8 +446,11 @@ Xususiy hollar: teng tomonli uchburchakda $a = R\sqrt{3}$, kvadratda $a = R\sqrt
           say: r`Endi teoremalarimiz muntazam ko'pburchaklarda qanday ishlashini kashf qilamiz. Muntazam ko'pburchakda hamma tomonlar va hamma burchaklar teng. Ichki burchaklar yig'indisi $180^\circ(n - 2)$, demak bitta burchak shu sonning $n$ dan biri. Tashqi burchaklar yig'indisi esa har doim $360^\circ$.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: "Muntazam $n$-burchak", color: BLUE },
-            { type: 'formula', latex: r`\alpha_{\text{ichki}} = \frac{180^\circ(n - 2)}{n}, \qquad \alpha_{\text{tashqi}} = \frac{360^\circ}{n}` },
+            { type: 'write', text: 'Muntazam $n$-burchak', color: BLUE },
+            {
+              type: 'formula',
+              latex: r`\alpha_{\text{ichki}} = \frac{180^\circ(n - 2)}{n}, \qquad \alpha_{\text{tashqi}} = \frac{360^\circ}{n}`,
+            },
             { type: 'write', text: r`Diagonallar: $\frac{n(n - 3)}{2}$` },
           ],
           check: {
@@ -455,7 +477,10 @@ Xususiy hollar: teng tomonli uchburchakda $a = R\sqrt{3}$, kvadratda $a = R\sqrt
           say: r`Oltiburchak uchun $n = 6$: $\sin 30^\circ = \frac{1}{2}$, demak $a = R$! Ya'ni oltiburchak oltita teng tomonli uchburchakdan tuzilgan. Shundan yuza formulasi chiqadi: oltita $\frac{\sqrt{3}}{4}a^2$ — bu $\frac{3\sqrt{3}}{2}a^2$.`,
           board: [
             { type: 'write', text: r`$n = 6$: $\ a = 2R \cdot \frac{1}{2} = R$`, color: GREEN },
-            { type: 'formula', latex: r`S_6 = 6 \cdot \frac{\sqrt{3}}{4} a^2 = \frac{3\sqrt{3}}{2} a^2` },
+            {
+              type: 'formula',
+              latex: r`S_6 = 6 \cdot \frac{\sqrt{3}}{4} a^2 = \frac{3\sqrt{3}}{2} a^2`,
+            },
             { type: 'write', text: r`$n = 3$: $a = R\sqrt{3}$; $\ n = 4$: $a = R\sqrt{2}$` },
           ],
         },
@@ -541,7 +566,11 @@ $S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$. Eng katta diagonal markazdan o'
           say: r`Endi misollar zinapoyasi. Birinchisi: $\vec a = (1; 2)$ va $\vec b = (3; 1)$ orasidagi burchak. Skalyar ko'paytmani koordinatalar bo'yicha hisoblaymiz — besh. Uzunliklar ildiz besh va ildiz o'n. Kosinus ularning nisbati.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`1) $\vec a = (1; 2)$, $\vec b = (3; 1)$, $\ \varphi = \ ?$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`1) $\vec a = (1; 2)$, $\vec b = (3; 1)$, $\ \varphi = \ ?$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$\vec a \cdot \vec b = 1 \cdot 3 + 2 \cdot 1 = 5$` },
             { type: 'write', text: r`$|\vec a| = \sqrt{5}$, $\ |\vec b| = \sqrt{10}$` },
             { type: 'write', text: r`$\cos\varphi = \frac{5}{\sqrt{50}} = \frac{\sqrt{2}}{2}$` },
@@ -553,16 +582,31 @@ $S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$. Eng katta diagonal markazdan o'
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`2) $a = 5$, $c = 8$, $b = 7$, $\ \beta = \ ?$`, color: BLUE },
-            { type: 'write', text: r`$\cos\beta = \frac{25 + 64 - 49}{2 \cdot 5 \cdot 8} = \frac{40}{80} = \frac{1}{2}$` },
+            {
+              type: 'write',
+              text: r`$\cos\beta = \frac{25 + 64 - 49}{2 \cdot 5 \cdot 8} = \frac{40}{80} = \frac{1}{2}$`,
+            },
             { type: 'write', text: r`$\beta = 60^\circ$`, color: GREEN },
-            { type: 'write', text: r`$S = \frac{1}{2} \cdot 5 \cdot 8 \cdot \frac{\sqrt{3}}{2} = 10\sqrt{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \frac{1}{2} \cdot 5 \cdot 8 \cdot \frac{\sqrt{3}}{2} = 10\sqrt{3}$`,
+              color: GREEN,
+            },
           ],
         },
         {
           say: r`Uchinchisi — sinuslar teoremasi. $\angle A = 45^\circ$, $\angle B = 60^\circ$, $a = 6\sqrt{2}$. $b$ tomon $B$ burchak qarshisida, $a$ esa $A$ qarshisida — juftlarni to'g'ri tanlaymiz. Proporsiyadan $b = 6\sqrt{3}$ chiqadi.`,
           board: [
-            { type: 'write', text: r`3) $\frac{b}{\sin 60^\circ} = \frac{6\sqrt{2}}{\sin 45^\circ}$`, color: BLUE },
-            { type: 'write', text: r`$b = \frac{6\sqrt{2} \cdot \frac{\sqrt{3}}{2}}{\frac{\sqrt{2}}{2}} = 6\sqrt{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`3) $\frac{b}{\sin 60^\circ} = \frac{6\sqrt{2}}{\sin 45^\circ}$`,
+              color: BLUE,
+            },
+            {
+              type: 'write',
+              text: r`$b = \frac{6\sqrt{2} \cdot \frac{\sqrt{3}}{2}}{\frac{\sqrt{2}}{2}} = 6\sqrt{3}$`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`Shu uchburchakda tashqi chizilgan aylana radiusi $R$ nechaga teng?`,
@@ -575,9 +619,19 @@ $S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$. Eng katta diagonal markazdan o'
           say: r`Endi imtihon darajasi: $|\vec a| = 3$, $|\vec b| = 5$, orasidagi burchak $120^\circ$. Yig'indi uzunligini topish uchun uni kvadratga oshiramiz. Skalyar ko'paytma $3 \cdot 5 \cdot \left(-\frac{1}{2}\right)$, ya'ni minus 7,5. Natija ildiz o'n to'qqiz.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`4) $|\vec a| = 3$, $|\vec b| = 5$, $\varphi = 120^\circ$`, color: BLUE },
-            { type: 'write', text: r`$|\vec a + \vec b|^2 = |\vec a|^2 + 2\,\vec a \cdot \vec b + |\vec b|^2$` },
-            { type: 'write', text: r`$= 9 + 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right) + 25 = 19$` },
+            {
+              type: 'write',
+              text: r`4) $|\vec a| = 3$, $|\vec b| = 5$, $\varphi = 120^\circ$`,
+              color: BLUE,
+            },
+            {
+              type: 'write',
+              text: r`$|\vec a + \vec b|^2 = |\vec a|^2 + 2\,\vec a \cdot \vec b + |\vec b|^2$`,
+            },
+            {
+              type: 'write',
+              text: r`$= 9 + 2 \cdot 3 \cdot 5 \cdot \left(-\frac{1}{2}\right) + 25 = 19$`,
+            },
             { type: 'write', text: r`$|\vec a + \vec b| = \sqrt{19}$`, color: GREEN },
             { type: 'box', color: GREEN },
           ],
@@ -586,7 +640,11 @@ $S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$. Eng katta diagonal markazdan o'
           say: r`Oxirgi misol: tomoni 6 bo'lgan muntazam oltiburchak. Yuza formulasiga qo'yamiz: $\frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$. Eng katta diagonal markazdan o'tadi, u ikki radiusga, ya'ni ikki tomonga teng — 12.`,
           board: [
             { type: 'write', text: r`5) Oltiburchak, $a = 6$`, color: BLUE },
-            { type: 'write', text: r`$S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$S = \frac{3\sqrt{3}}{2} \cdot 36 = 54\sqrt{3}$`,
+              color: GREEN,
+            },
             { type: 'write', text: r`$d_{\max} = 2R = 2a = 12$`, color: GREEN },
           ],
           check: {
@@ -618,7 +676,10 @@ Diagonallar sonini $n(n - 3)$ deb olish: har bir diagonal ikki marta sanaladi, s
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$c^2 = 9 + 25 - 15 = 19$ ✗`, color: RED },
-            { type: 'write', text: r`$-2ab\cos 120^\circ = -30 \cdot \left(-\frac{1}{2}\right) = +15$` },
+            {
+              type: 'write',
+              text: r`$-2ab\cos 120^\circ = -30 \cdot \left(-\frac{1}{2}\right) = +15$`,
+            },
             { type: 'write', text: r`$c^2 = 9 + 25 + 15 = 49$ ✓`, color: GREEN },
           ],
         },
@@ -641,7 +702,7 @@ Diagonallar sonini $n(n - 3)$ deb olish: har bir diagonal ikki marta sanaladi, s
             { type: 'line', from: ngon(6)[0]!, to: ngon(6)[4]!, color: BLUE },
           ],
           check: {
-            question: "Muntazam oltiburchakda nechta diagonal bor?",
+            question: 'Muntazam oltiburchakda nechta diagonal bor?',
             choices: ['$9$', '$18$', '$6$', '$12$'],
             answerIndex: 0,
             explanation: r`$\frac{6 \cdot (6 - 3)}{2} = \frac{18}{2} = 9$: har bir uchdan $3$ ta, lekin har biri ikki marta sanaladi.`,
@@ -663,7 +724,10 @@ Diagonallar sonini $n(n - 3)$ deb olish: har bir diagonal ikki marta sanaladi, s
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Xulosa', color: BLUE },
-            { type: 'write', text: r`$\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 = |\vec a|\,|\vec b|\cos\varphi$` },
+            {
+              type: 'write',
+              text: r`$\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 = |\vec a|\,|\vec b|\cos\varphi$`,
+            },
             { type: 'write', text: r`$c^2 = a^2 + b^2 - 2ab\cos C$` },
             { type: 'write', text: r`$\frac{a}{\sin A} = 2R$, $\ S = \frac{1}{2}ab\sin C$` },
             { type: 'write', text: r`$a_n = 2R\sin\frac{180^\circ}{n}$`, color: GRAY },
