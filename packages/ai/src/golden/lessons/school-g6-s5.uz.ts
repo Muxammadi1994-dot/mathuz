@@ -30,7 +30,7 @@ export const lesson: GoldenLesson = {
         id: 'connect',
         kind: 'connect',
         title: 'Eslaymiz: taqsimot qonuni va tenglama',
-        goal: "Taqsimot qonuni va oddiy tenglama yechishni yangilash",
+        goal: 'Taqsimot qonuni va oddiy tenglama yechishni yangilash',
         keyPoints: ['3·(10 + 2) = 3·10 + 3·2', "3x + 7 = −8: hadni o'tkazamiz, bo'lamiz"],
         exampleIdeas: ['3·12 = 30 + 6 = 36', '3x + 7 = −8 → x = −5'],
       },
@@ -74,7 +74,7 @@ export const lesson: GoldenLesson = {
         id: 'equation-problems',
         kind: 'method',
         title: 'Tenglama tuzib masala yechish',
-        goal: "Masalani tenglamaga keltirishning 5 bosqichi",
+        goal: 'Masalani tenglamaga keltirishning 5 bosqichi',
         keyPoints: [
           "Noma'lumni x bilan belgilash",
           'Boshqa kattaliklarni x orqali ifodalash',
@@ -330,7 +330,7 @@ Kichik son $x$, katta son $3x$. Tenglama: $x + 3x = 84$, $4x = 84$, $x = 21$. Ka
         {
           say: r`Bosqichlarni tartib bilan eslab qoling: belgilaymiz, ifodalaymiz, tenglama tuzamiz, yechamiz, tekshiramiz. Qani, keyingi savol: tenglamani to'g'ri tuza olasizmi?`,
           board: [
-            { type: 'write', text: "Belgila → ifodala → tenglama → yech → tekshir", color: RED },
+            { type: 'write', text: 'Belgila → ifodala → tenglama → yech → tekshir', color: RED },
             { type: 'box', color: RED },
           ],
           check: {
@@ -521,7 +521,7 @@ $x$ ni topib, masalada so'ralgan kattalikni hisoblamaslik. «Katta sonni toping�
         {
           say: r`Masalani tenglama bilan yechish besh bosqichdan iborat: belgilaymiz, ifodalaymiz, tenglama tuzamiz, yechamiz va tekshiramiz. Endi uy vazifasidagi masalalarni shu tartibda yeching. Omad!`,
           board: [
-            { type: 'write', text: "Belgila → ifodala → tenglama → yech → tekshir", color: GREEN },
+            { type: 'write', text: 'Belgila → ifodala → tenglama → yech → tekshir', color: GREEN },
             { type: 'box', color: GREEN },
           ],
         },

@@ -32,7 +32,7 @@ export const lesson: GoldenLesson = {
     title: 'Masalalar va tenglamalar',
     objectives: [
       'Ikki amalli masalaga qisqa yozuv yoki chizma tuza oladi',
-      "Masalani reja bilan yecha oladi: 1) oraliq sonni, 2) javobni topadi",
+      'Masalani reja bilan yecha oladi: 1) oraliq sonni, 2) javobni topadi',
       'Yechimni bitta ifoda bilan yoza oladi: 25 + (25 + 8) = 58',
       "Noma'lum qo'shiluvchi, kamayuvchi va ayriluvchini qoida bo'yicha topa oladi",
       "Topilgan sonni o'rniga qo'yib, tekshira oladi",
@@ -87,11 +87,15 @@ export const lesson: GoldenLesson = {
         title: 'Ikki amalli masalalar',
         goal: "Zinapoya: ketma-ket ikki o'zgarish → «...ta kam» → ko'paytirish bilan",
         keyPoints: [
-          "Ikki marta kamaydi: 40 − 12 − 15",
-          "«Undan 9 ta kam» va ikkalasi jami",
-          "Teng guruhlar: 4 quti 6 tadan, keyin 9 tasi berildi",
+          'Ikki marta kamaydi: 40 − 12 − 15',
+          '«Undan 9 ta kam» va ikkalasi jami',
+          'Teng guruhlar: 4 quti 6 tadan, keyin 9 tasi berildi',
         ],
-        exampleIdeas: ['40 − 12 = 28, 28 − 15 = 13', '34 − 9 = 25, 34 + 25 = 59', '6 · 4 = 24, 24 − 9 = 15'],
+        exampleIdeas: [
+          '40 − 12 = 28, 28 − 15 = 13',
+          '34 − 9 = 25, 34 + 25 = 59',
+          '6 · 4 = 24, 24 − 9 = 15',
+        ],
       },
       {
         id: 'unknown',
@@ -108,7 +112,7 @@ export const lesson: GoldenLesson = {
       {
         id: 'rules',
         kind: 'method',
-        title: "Uchta qoida va tekshirish",
+        title: 'Uchta qoida va tekshirish',
         goal: "Noma'lum qo'shiluvchi, kamayuvchi, ayriluvchini topish qoidalari",
         keyPoints: [
           "Noma'lum qo'shiluvchi = yig'indi − ma'lum qo'shiluvchi",
@@ -124,9 +128,9 @@ export const lesson: GoldenLesson = {
         title: "Noma'lum sonni topamiz",
         goal: "Qoidalarni misollarda va masalada qo'llash",
         keyPoints: [
-          "x + 27 = 63",
-          "Masala: bir nechta olma bor edi, 17 tasini olishdi, 26 tasi qoldi",
-          "Masala: 52 ta sharning bir nechtasi yorildi, 38 tasi qoldi",
+          'x + 27 = 63',
+          'Masala: bir nechta olma bor edi, 17 tasini olishdi, 26 tasi qoldi',
+          'Masala: 52 ta sharning bir nechtasi yorildi, 38 tasi qoldi',
         ],
         exampleIdeas: ['x = 63 − 27 = 36', '□ − 17 = 26 → 43', '52 − □ = 38 → 14'],
       },
@@ -276,7 +280,8 @@ Ifoda bilan: $25+(25+8)=58$. \quad Javob: ikkala qutida $58$ ta qalam.
             { type: 'underline', color: RED },
           ],
           check: {
-            question: "«Lolada 30 ta marka, Malikada undan 6 ta kam.» Ikkalasida nechta marka? Birinchi amal qaysi?",
+            question:
+              '«Lolada 30 ta marka, Malikada undan 6 ta kam.» Ikkalasida nechta marka? Birinchi amal qaysi?',
             choices: ['$30 - 6 = 24$', '$30 + 6 = 36$', '$30 + 30 = 60$'],
             answerIndex: 0,
             explanation: r`Avval Malikadagini topamiz: «$6$ ta kam» — $30-6=24$. Keyin ikkalasi: $30+24=54$ ta.`,
@@ -356,7 +361,7 @@ $1)$ $6\cdot 4=24$ (ta) — hammasi. $2)$ $24-9=15$ (ta). Ifoda: $6\cdot 4-9=15$
             { type: 'write', text: 'Javob: 15 ta qalam qoldi.', color: GREEN },
           ],
           check: {
-            question: "3 ta likopchada 5 tadan nok bor edi. 4 ta nokni yeyishdi. Nechta nok qoldi?",
+            question: '3 ta likopchada 5 tadan nok bor edi. 4 ta nokni yeyishdi. Nechta nok qoldi?',
             choices: ['$11$', '$15$', '$4$'],
             answerIndex: 0,
             explanation: r`$1)$ $5\cdot 3=15$ ta — hammasi. $2)$ $15-4=11$ ta nok qoldi.`,
@@ -543,7 +548,7 @@ Javobni doim tekshiring: topilgan sonni o'rniga qo'yib hisoblang. Masalada esa o
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$25 + 8 = 33$. Javob: 33 ✗`, color: RED },
-            { type: 'write', text: "33 — bu faqat II quti (oraliq son)" },
+            { type: 'write', text: '33 — bu faqat II quti (oraliq son)' },
             { type: 'write', text: r`$25 + 33 = 58$. Javob: 58 ✓`, color: GREEN },
             { type: 'underline', color: GREEN },
           ],

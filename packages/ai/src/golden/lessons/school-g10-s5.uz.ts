@@ -230,7 +230,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "Fazoda nuqta uchta koordinata bilan beriladi, vektor koordinatalari oxiri koordinatalaridan boshi koordinatalarini ayirib topiladi, uzunligi esa uchta kvadrat yig'indisining ildizi.",
           "Skalyar ko'paytma a₁b₁ + a₂b₂ + a₃b₃ ga teng: u nolga teng bo'lsa vektorlar perpendikulyar, aks holda cos φ = a·b / (|a||b|) burchakni beradi.",
-          "Koordinata usulida figura qulay joylashtiriladi va stereometrik masala hisoblashga keltiriladi: ax + by + cz + d = 0 tekislikning normali (a; b; c), nuqtadan tekislikkacha masofa |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²).",
+          'Koordinata usulida figura qulay joylashtiriladi va stereometrik masala hisoblashga keltiriladi: ax + by + cz + d = 0 tekislikning normali (a; b; c), nuqtadan tekislikkacha masofa |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²).',
         ],
         exampleIdeas: [],
       },
@@ -446,7 +446,11 @@ Nolmas vektorlar uchun $\vec a\perp\vec b \iff a_1b_1+a_2b_2+a_3b_3=0$. Ishora b
               latex: r`\cos\varphi=\frac{\vec a\cdot\vec b}{|\vec a|\cdot|\vec b|}`,
             },
             { type: 'write', text: r`$\vec a\cdot\vec b=0 \iff \vec a\perp\vec b$`, color: RED },
-            { type: 'write', text: r`$\vec a\cdot\vec b>0$ — o'tkir, $\ <0$ — o'tmas`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$\vec a\cdot\vec b>0$ — o'tkir, $\ <0$ — o'tmas`,
+              color: BLUE,
+            },
           ],
         },
         {
@@ -454,7 +458,11 @@ Nolmas vektorlar uchun $\vec a\perp\vec b \iff a_1b_1+a_2b_2+a_3b_3=0$. Ishora b
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$\vec a(1;2;3)$, $\ \vec b(4;-5;2)$` },
-            { type: 'write', text: r`$\vec a\cdot\vec b=1\cdot4+2\cdot(-5)+3\cdot2=\ ?$`, color: RED },
+            {
+              type: 'write',
+              text: r`$\vec a\cdot\vec b=1\cdot4+2\cdot(-5)+3\cdot2=\ ?$`,
+              color: RED,
+            },
           ],
           check: {
             question: r`$\vec a(1;2;3)$ va $\vec b(4;-5;2)$ vektorlar orasidagi burchak qanday?`,
@@ -508,7 +516,11 @@ To'g'ri chiziqlar orasidagi burchak $0^\circ$ dan $90^\circ$ gacha bo'ladi, shun
         {
           say: r`Esda tuting: to'g'ri chiziqlar orasidagi burchak doim $90^\circ$ dan oshmaydi, shuning uchun u yerda kosinusni modul bilan olamiz. Kichik savol: $3x-y+4z-5=0$ tekislikning normal vektori qaysi?`,
           board: [
-            { type: 'write', text: r`Chiziqlar: $\cos\varphi=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`Chiziqlar: $\cos\varphi=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}$`,
+              color: GREEN,
+            },
             { type: 'underline', color: GREEN },
           ],
           check: {
@@ -560,7 +572,11 @@ $A(0;0;0)$, $B(2;0;0)$, $D(0;2;0)$, $A_1(0;0;2)$. Uchala nuqta $x+y+z-2=0$ tekis
             { type: 'write', text: r`1) $A(1;2;-1)$, $B(3;-2;3)$`, color: BLUE },
             { type: 'write', text: r`$\overrightarrow{AB}=(3-1;\ -2-2;\ 3+1)=(2;-4;4)$` },
             { type: 'write', text: r`$|AB|=\sqrt{4+16+16}=\sqrt{36}=6$`, color: GREEN },
-            { type: 'write', text: r`$M\left(\frac{1+3}{2};\frac{2-2}{2};\frac{-1+3}{2}\right)=M(2;0;1)$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$M\left(\frac{1+3}{2};\frac{2-2}{2};\frac{-1+3}{2}\right)=M(2;0;1)$`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -598,14 +614,21 @@ $A(0;0;0)$, $B(2;0;0)$, $D(0;2;0)$, $A_1(0;0;2)$. Uchala nuqta $x+y+z-2=0$ tekis
             ...cube(),
             ce('A', 'B1', RED),
             ce('B', 'C1', BLUE),
-            { type: 'write', text: r`$\overrightarrow{AB_1}=(1;0;1)$, $\ \overrightarrow{BC_1}=(0;1;1)$` },
+            {
+              type: 'write',
+              text: r`$\overrightarrow{AB_1}=(1;0;1)$, $\ \overrightarrow{BC_1}=(0;1;1)$`,
+            },
           ],
         },
         {
           say: r`Hisoblaymiz: skalyar ko'paytma 1, ikkala uzunlik ildiz ikki. Kosinus yarimga teng, burchak $60^\circ$. Ko'rdingizmi, ayqash chiziqlar masalasi uch qatorda yechildi.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`4) $\overrightarrow{AB_1}\cdot\overrightarrow{BC_1}=0+0+1=1$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`4) $\overrightarrow{AB_1}\cdot\overrightarrow{BC_1}=0+0+1=1$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$|\overrightarrow{AB_1}|=|\overrightarrow{BC_1}|=\sqrt2$` },
             { type: 'write', text: r`$\cos\varphi=\frac{1}{\sqrt2\cdot\sqrt2}=\frac12$` },
             { type: 'write', text: r`$\varphi=60^\circ$`, color: GREEN },
@@ -628,7 +651,11 @@ $A(0;0;0)$, $B(2;0;0)$, $D(0;2;0)$, $A_1(0;0;2)$. Uchala nuqta $x+y+z-2=0$ tekis
           say: r`Formulaga qo'yamiz: $A(0;0;0)$ uchun modul ichida $-2$, ya'ni 2. Normal $(1;1;1)$ uzunligi ildiz uch. Javob: $\frac{2\sqrt3}{3}$. Tekshirib ko'ring: endi umumiy formula bilan mustaqil hisoblang.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`5) $\rho=\frac{|0+0+0-2|}{\sqrt{1+1+1}}=\frac{2}{\sqrt3}$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`5) $\rho=\frac{|0+0+0-2|}{\sqrt{1+1+1}}=\frac{2}{\sqrt3}$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$\rho=\frac{2\sqrt3}{3}$`, color: GREEN },
             { type: 'box', color: GREEN },
           ],
@@ -695,7 +722,10 @@ Vektorlar orasidagi burchak $0^\circ$ dan $180^\circ$ gacha, to'g'ri chiziqlar o
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Xulosa', color: BLUE },
-            { type: 'write', text: r`$\overrightarrow{AB}$ = oxiri $-$ boshi; $\ |AB|=\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}$` },
+            {
+              type: 'write',
+              text: r`$\overrightarrow{AB}$ = oxiri $-$ boshi; $\ |AB|=\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}$`,
+            },
             { type: 'write', text: r`$\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3$` },
             { type: 'write', text: r`$\vec a\cdot\vec b=0 \iff \vec a\perp\vec b$`, color: RED },
             { type: 'write', text: r`$\rho=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$` },

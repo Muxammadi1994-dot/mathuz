@@ -61,7 +61,7 @@ export const lesson: GoldenLesson = {
       {
         id: 'motivate',
         kind: 'motivate',
-        title: "Jadvaldan tashqarida",
+        title: 'Jadvaldan tashqarida',
         goal: "Jadvalda yo'q ko'paytirish va bo'lish kerak bo'lgan vaziyat",
         keyPoints: [
           '6 ta qutida 47 tadan qalam — jami nechta?',
@@ -86,10 +86,10 @@ export const lesson: GoldenLesson = {
         id: 'mult',
         kind: 'method',
         title: "Ko'paytirish: yoyib va ustun shaklida",
-        goal: "(a + b) · c = a · c + b · c qoidasi va ustun shaklida yodda saqlash",
+        goal: '(a + b) · c = a · c + b · c qoidasi va ustun shaklida yodda saqlash',
         keyPoints: [
           "Sonni o'nlik va birliklarga ajratamiz, har birini ko'paytirib, qo'shamiz",
-          "Ustunda avval birliklar: 7 · 6 = 42, 2 ni yozamiz, 4 yodda",
+          'Ustunda avval birliklar: 7 · 6 = 42, 2 ni yozamiz, 4 yodda',
           "Keyin o'nliklar: 4 · 6 = 24, 24 + 4 = 28",
           'Taxmin: 47 ≈ 50, 50 · 6 = 300',
         ],
@@ -99,7 +99,7 @@ export const lesson: GoldenLesson = {
         id: 'div',
         kind: 'method',
         title: "Bo'lish: qulay qo'shiluvchilar",
-        goal: "(a + b) : c = a : c + b : c qoidasi, tekshirish va qoldiq",
+        goal: '(a + b) : c = a : c + b : c qoidasi, tekshirish va qoldiq',
         keyPoints: [
           "Bo'linuvchini bo'luvchiga oson bo'linadigan qo'shiluvchilarga ajratamiz",
           "Avval o'nliklardan bo'linadiganini olamiz: 84 = 60 + 24",
@@ -117,10 +117,16 @@ export const lesson: GoldenLesson = {
           "Yodda saqlashsiz ko'paytirish",
           "Yodda saqlash bilan ko'paytirish",
           "Bo'lish va tekshirish",
-          "«Nechta kerak?» — qoldiq uchun yana bitta",
+          '«Nechta kerak?» — qoldiq uchun yana bitta',
           "Ko'paytirish va bo'lish bitta masalada",
         ],
-        exampleIdeas: ['32 · 3 = 96', '58 · 4 = 232', '72 : 4 = 18', '50 : 6 → 9 ta qayiq', '15 · 6 = 90, 90 : 5 = 18'],
+        exampleIdeas: [
+          '32 · 3 = 96',
+          '58 · 4 = 232',
+          '72 : 4 = 18',
+          '50 : 6 → 9 ta qayiq',
+          '15 · 6 = 90, 90 : 5 = 18',
+        ],
       },
       {
         id: 'mistakes',
@@ -249,7 +255,9 @@ Kerakli amallar — $47\cdot 6$ va $84:3$. Ular ko'paytirish jadvalida yo'q. Bug
         },
         {
           say: r`Endi siz bloklarni ko'z oldingizga keltiring. O'n to'rtni to'rtga ko'paytiramiz: bitta o'nlik va to'rtta birlik, to'rt marta. O'nliklar qancha, birliklar qancha, hammasi qancha?`,
-          board: [{ type: 'write', text: r`$14 \cdot 4 = 10 \cdot 4 + 4 \cdot 4 = \ ?$`, color: RED }],
+          board: [
+            { type: 'write', text: r`$14 \cdot 4 = 10 \cdot 4 + 4 \cdot 4 = \ ?$`, color: RED },
+          ],
           check: {
             question: r`$14 \cdot 4$ nechaga teng?`,
             choices: ['$56$', '$44$', '$416$', '$54$'],
@@ -489,7 +497,7 @@ Qoldiq bo'luvchidan katta: $50:6=7$ (qoldiq $8$) — \emph{noto'g'ri}, chunki $8
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$47 \cdot 6 = 242$ ✗`, color: RED },
-            { type: 'write', text: "Yoddagi 4 unutilgan!", color: RED },
+            { type: 'write', text: 'Yoddagi 4 unutilgan!', color: RED },
             { type: 'write', text: r`$24 + 4 = 28$ → $47 \cdot 6 = 282$ ✓`, color: GREEN },
             { type: 'write', text: r`Taxmin: $50 \cdot 6 = 300$` },
           ],

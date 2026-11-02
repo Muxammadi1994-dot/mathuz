@@ -64,8 +64,8 @@ export const lesson: GoldenLesson = {
         id: 'connect',
         kind: 'connect',
         title: 'Eslaymiz: qism va butun',
-        goal: "Butunning qismini kasr bilan ifodalash va kasrni qisqartirishni yangilash",
-        keyPoints: ['8 ta sharning 3 tasi — 3/8 qism', "Kasrni qisqartirish: 3/6 = 1/2"],
+        goal: 'Butunning qismini kasr bilan ifodalash va kasrni qisqartirishni yangilash',
+        keyPoints: ['8 ta sharning 3 tasi — 3/8 qism', 'Kasrni qisqartirish: 3/6 = 1/2'],
         exampleIdeas: ['3/8', '6/20 = 3/10'],
       },
       {
@@ -73,7 +73,10 @@ export const lesson: GoldenLesson = {
         kind: 'motivate',
         title: 'Nega kerak? Adolatli o‘yin',
         goal: "Tasodif bilan bog'liq savollar: kim boshlaydi, qaysi rang ko'proq chiqadi",
-        keyPoints: ['Tanga tashlash — adolatli', 'Xaltada 3 qizil, 5 ko‘k: qaysi biri ko‘proq chiqadi?'],
+        keyPoints: [
+          'Tanga tashlash — adolatli',
+          'Xaltada 3 qizil, 5 ko‘k: qaysi biri ko‘proq chiqadi?',
+        ],
         exampleIdeas: ['tanga: gerb yoki raqam', '3 qizil va 5 ko‘k shar'],
       },
       {
@@ -124,7 +127,12 @@ export const lesson: GoldenLesson = {
           "Ikki kubik, yig'indi 7",
           "Ehtimollik berilgan, sharlar soni noma'lum",
         ],
-        exampleIdeas: ['5 qizil, 3 ko‘k, 2 yashil → 1/2', '3 ga karrali → 3/10', '6/36 = 1/6', '4/(4 + b) = 1/3 → b = 8'],
+        exampleIdeas: [
+          '5 qizil, 3 ko‘k, 2 yashil → 1/2',
+          '3 ga karrali → 3/10',
+          '6/36 = 1/6',
+          '4/(4 + b) = 1/3 → b = 8',
+        ],
       },
       {
         id: 'mistakes',
@@ -145,7 +153,7 @@ export const lesson: GoldenLesson = {
         goal: "Asosiy fikrlarni jamlash va keyingi mavzularga bog'lash",
         keyPoints: [
           "Natijasini oldindan aytib bo'lmaydigan hodisa tasodifiy; muqarrar hodisaning ehtimoli 1, mumkin bo'lmagan hodisaniki 0.",
-          "Teng imkoniyatli natijalarda P(A) = m/n, bunda n — barcha natijalar soni, m — A ga qulay natijalar soni.",
+          'Teng imkoniyatli natijalarda P(A) = m/n, bunda n — barcha natijalar soni, m — A ga qulay natijalar soni.',
           "Ehtimollik doim 0 va 1 orasida bo'ladi; qulay natijalar barcha natijalarga bo'linadi, ikki kubikda esa 36 ta natija sanaladi.",
         ],
         exampleIdeas: [],
@@ -235,7 +243,7 @@ O'yin kubigi (yoqlarida $1$ dan $6$ gacha ochkolar) tashlanadi.
           say: r`Avval hodisalarni ajratamiz. O'yin kubigini tashlaymiz: yoqlarida birdan oltigacha ochko bor. "Besh tushadi" — bo'lishi ham, bo'lmasligi ham mumkin. Bunday hodisa tasodifiy deyiladi.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: "Kubik: $1, 2, 3, 4, 5, 6$", color: BLUE },
+            { type: 'write', text: 'Kubik: $1, 2, 3, 4, 5, 6$', color: BLUE },
             {
               type: 'polygon',
               points: [
@@ -291,7 +299,11 @@ Kubikni ko'p marta tashlaymiz. Masalan, $600$ marta tashlansa, har bir ochko tax
           say: r`Juft sonlar uchta: ikki, to'rt, olti. Demak juft son taxminan uch yuz marta tushadi — yarim hollarda. Oltita natijadan uchtasi bizga "qulay", ulushi oltidan uch, ya'ni yarim. Mana shu ulush imkoniyatning o'lchovi!`,
           board: [
             { type: 'write', text: r`Juft: $2, 4, 6$ — $3$ ta` },
-            { type: 'write', text: r`$\approx 300$ marta, ulush $\frac{3}{6} = \frac{1}{2}$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\approx 300$ marta, ulush $\frac{3}{6} = \frac{1}{2}$`,
+              color: GREEN,
+            },
             { type: 'underline', color: GREEN },
           ],
           check: {
@@ -503,7 +515,7 @@ Ehtimollik $1$ dan katta yoki manfiy chiqdi — demak hisobda xato bor: $m$ va $
         {
           say: r`Ehtimolni hisoblash uchun avval barcha teng imkoniyatli natijalarni, keyin qulaylarini sanaymiz va bo'lamiz. Ikki kubikda o'ttiz oltita natija borligini unutmang. Endi uy vazifasini bajaring — omad sizga yor bo'lsin!`,
           board: [
-            { type: 'write', text: "$n$ — barchasi, $m$ — qulaylari", color: GREEN },
+            { type: 'write', text: '$n$ — barchasi, $m$ — qulaylari', color: GREEN },
             { type: 'box', color: GREEN },
           ],
         },

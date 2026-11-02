@@ -58,9 +58,13 @@ export const lesson: GoldenLesson = {
       "«Yana», «jami» so'zlarida qo'shishni, «berdi», «qoldi» so'zlarida ayirishni tanlay oladi",
       "«Nechta ko'p?» savoliga ayirish bilan javob bera oladi",
       "Javobni so'z bilan yoza oladi: «5 ta qalam qoldi»",
-      "Sonlar va shakllar qatoridagi qoidani topib, keyingisini ayta oladi",
+      'Sonlar va shakllar qatoridagi qoidani topib, keyingisini ayta oladi',
     ],
-    prerequisites: ["20 ichida qo'shish va ayirish", '20 gacha sanash', 'Shakllar: doira, uchburchak, kvadrat'],
+    prerequisites: [
+      "20 ichida qo'shish va ayirish",
+      '20 gacha sanash',
+      'Shakllar: doira, uchburchak, kvadrat',
+    ],
     durationMin: 25,
     segments: [
       {
@@ -106,7 +110,7 @@ export const lesson: GoldenLesson = {
         goal: "Kalit so'zlar va «nechta ko'p» savoli orqali amalni tanlash",
         keyPoints: [
           "«Yana», «qo'shildi», «jami», «hammasi» — qo'shish",
-          "«Berdi», «yedi», «ketdi», «qoldi» — ayirish",
+          '«Berdi», «yedi», «ketdi», «qoldi» — ayirish',
           "«Nechta ko'p?», «nechta kam?» — farq, ayirish",
           "Narsalar ko'paydimi yoki kamaydimi — shuni o'ylaymiz",
         ],
@@ -275,11 +279,12 @@ Yechim: $9-4=5$. \quad Javob: $5$ ta qalam qoldi.
         {
           say: r`Tekshirib ko'raylik: siz shartni savoldan ajrata olasizmi? Masala: «Savatda o'n ikkita nok bor. Uchtasini yeyishdi. Nechta nok qoldi?» Qaysi gap — savol?`,
           board: [
-            { type: 'write', text: "12 ta nok bor. 3 tasini yeyishdi.", color: BLUE },
+            { type: 'write', text: '12 ta nok bor. 3 tasini yeyishdi.', color: BLUE },
             { type: 'write', text: 'Nechta nok qoldi?', color: BLUE },
           ],
           check: {
-            question: '«Savatda 12 ta nok bor. 3 tasini yeyishdi. Nechta nok qoldi?» Qaysi gap — savol?',
+            question:
+              '«Savatda 12 ta nok bor. 3 tasini yeyishdi. Nechta nok qoldi?» Qaysi gap — savol?',
             choices: ['Nechta nok qoldi?', 'Savatda 12 ta nok bor.', '3 tasini yeyishdi.'],
             answerIndex: 0,
             explanation: r`Savol — nimani topish kerakligi: «Nechta nok qoldi?». Qolgan ikki gap — shart. Javob: $12-3=9$ ta nok.`,
@@ -330,7 +335,8 @@ Juft qilib teramiz: $8$ tasining jufti bor, ortiqchasi — farq. $13-8=5$. Javob
           say: r`Qani, siz tanlang. «Hovlida yettita tovuq bor edi. Yana beshta tovuq keldi. Hovlida nechta tovuq bo'ldi?» Tovuqlar ko'paydimi yoki kamaydimi? Qaysi amal kerak?`,
           board: [{ type: 'write', text: '7 ta tovuq, yana 5 ta keldi. Nechta?', color: RED }],
           check: {
-            question: "«7 ta tovuq bor edi, yana 5 ta tovuq keldi. Nechta bo'ldi?» Qaysi yechim to'g'ri?",
+            question:
+              "«7 ta tovuq bor edi, yana 5 ta tovuq keldi. Nechta bo'ldi?» Qaysi yechim to'g'ri?",
             choices: ['$7 + 5 = 12$', '$7 - 5 = 2$'],
             answerIndex: 0,
             explanation: r`«Yana keldi» — tovuqlar ko'paydi, qo'shamiz: $7+5=12$ ta tovuq.`,
@@ -372,7 +378,7 @@ Avval bo'lgan sharlar ikki qismga bo'lindi: berilgani va qolgani. Ikkala qismni 
             { type: 'write', text: '1) 7 ta mashinacha, yana 5 ta', color: BLUE },
             { type: 'write', text: "«yana» → ko'paydi → qo'shamiz" },
             { type: 'write', text: r`$7 + 5 = 12$` },
-            { type: 'write', text: "Javob: 12 ta mashinacha.", color: GREEN },
+            { type: 'write', text: 'Javob: 12 ta mashinacha.', color: GREEN },
             ...row(7, 0, -7, 1.2),
             ...row(5, 0, 2, 1.2),
           ],

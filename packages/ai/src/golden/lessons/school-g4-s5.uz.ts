@@ -51,7 +51,7 @@ export const lesson: GoldenLesson = {
       "Sonlarning o'rta qiymatini topa oladi va teskari masalani yecha oladi",
     ],
     prerequisites: [
-      "Uzunlik, massa va vaqt birliklari (3-sinf)",
+      'Uzunlik, massa va vaqt birliklari (3-sinf)',
       "Ko'p xonali sonlarni ko'paytirish va bo'lish",
       "Jadvaldan ma'lumot o'qish",
     ],
@@ -62,7 +62,11 @@ export const lesson: GoldenLesson = {
         kind: 'connect',
         title: 'Eslaymiz: birliklar',
         goal: 'Uzunlik, massa va vaqt birliklarini yangilash',
-        keyPoints: ['1 m = 100 sm, 1 km = 1000 m', '1 kg = 1000 g, 1 t = 1000 kg', '1 soat = 60 min'],
+        keyPoints: [
+          '1 m = 100 sm, 1 km = 1000 m',
+          '1 kg = 1000 g, 1 t = 1000 kg',
+          '1 soat = 60 min',
+        ],
         exampleIdeas: ['1 km = ? m'],
       },
       {
@@ -96,7 +100,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           '2 soat 15 min = 2·60 + 15 = 135 min',
           '240 min = 240 : 60 = 4 soat',
-          "Solishtirishdan oldin bir xil birlikka keltiramiz",
+          'Solishtirishdan oldin bir xil birlikka keltiramiz',
         ],
         exampleIdeas: ['5 kg 300 g = 5300 g', '1 soat 20 min = 80 min > 75 min', '3 m 5 sm'],
       },
@@ -106,7 +110,7 @@ export const lesson: GoldenLesson = {
         title: 'Ustunli diagramma',
         goal: "Diagrammani o'qish: eng ko'p, eng kam, farq, jami",
         keyPoints: [
-          "Har bir kunga ustun, balandligi — betlar soni",
+          'Har bir kunga ustun, balandligi — betlar soni',
           'Shkalaga qarab sonni o‘qiymiz',
           "Eng ko'p, eng kam, qanchaga ko'p, jami",
         ],
@@ -118,7 +122,7 @@ export const lesson: GoldenLesson = {
         title: "O'rta qiymat",
         goal: "O'rta qiymatni ustunlarni tekislash orqali tushunish va formulasini yozish",
         keyPoints: [
-          "Baland ustunlardan pastlariga «ulashib» tekislaymiz",
+          'Baland ustunlardan pastlariga «ulashib» tekislaymiz',
           "O'rta qiymat = yig'indi : sonlar soni",
           "O'rta qiymat eng kichik va eng katta son orasida",
         ],
@@ -452,7 +456,11 @@ Sekundga o'tkazamiz: $70$ s, $80$ s, $60$ s. O'rtacha: $(70 + 80 + 60) : 3 = 210
           say: r`Uchinchisi: besh kunlik havo harorati. Hammasini qo'shamiz — yuz, kunlar beshta. Yuz bo'lingan besh — yigirma gradus. Qarang, yigirma eng sovuq o'n yetti va eng issiq yigirma to'rt orasida.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`3) $18^\circ, 21^\circ, 24^\circ, 17^\circ, 20^\circ$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`3) $18^\circ, 21^\circ, 24^\circ, 17^\circ, 20^\circ$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`$18 + 21 + 24 + 17 + 20 = 100$` },
             { type: 'write', text: r`$100 : 5 = 20^\circ$`, color: GREEN },
           ],

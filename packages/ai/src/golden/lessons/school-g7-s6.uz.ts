@@ -39,14 +39,17 @@ export const lesson: GoldenLesson = {
         kind: 'motivate',
         title: 'Nega kerak? Velosipedchi',
         goal: "Bir kattalik ikkinchisiga bog'liq bo'lgan hayotiy vaziyat",
-        keyPoints: ['s = 12t: har bir t ga bitta s', 'Jadval, formula va grafik — bitta bog‘lanish'],
+        keyPoints: [
+          's = 12t: har bir t ga bitta s',
+          'Jadval, formula va grafik — bitta bog‘lanish',
+        ],
         exampleIdeas: ['t = 1, 2, 3 → s = 12, 24, 36'],
       },
       {
         id: 'function',
         kind: 'define',
         title: 'Funksiya tushunchasi',
-        goal: "Funksiya, argument, f(x) yozuvi, aniqlanish va qiymatlar sohasi",
+        goal: 'Funksiya, argument, f(x) yozuvi, aniqlanish va qiymatlar sohasi',
         keyPoints: [
           'Har bir x ga yagona y mos qo‘yiladi',
           'x — argument, y = f(x) — funksiya qiymati',
@@ -100,7 +103,13 @@ export const lesson: GoldenLesson = {
           'y = kx grafigi (−2;6) dan o‘tadi',
           'y = 2x, Ox va x = 3 bilan chegaralangan uchburchak yuzi',
         ],
-        exampleIdeas: ['x² − 3x, x = −2 → 10', '−2x + 7 = 1 → 3', 'f(x) = 3x − 1', 'k = −3', 'S = 9'],
+        exampleIdeas: [
+          'x² − 3x, x = −2 → 10',
+          '−2x + 7 = 1 → 3',
+          'f(x) = 3x − 1',
+          'k = −3',
+          'S = 9',
+        ],
       },
       {
         id: 'mistakes',
@@ -113,7 +122,11 @@ export const lesson: GoldenLesson = {
           'y = kx + b (b ≠ 0) ni ham to‘g‘ri proporsionallik deyish',
           'f(a) va f(x) = a ni adashtirish',
         ],
-        exampleIdeas: ['(−2)² = 4, −2² = −4', '(4;−10): k = −2,5, −0,4 emas', 'y = 2x + 1 (0;0) dan o‘tmaydi'],
+        exampleIdeas: [
+          '(−2)² = 4, −2² = −4',
+          '(4;−10): k = −2,5, −0,4 emas',
+          'y = 2x + 1 (0;0) dan o‘tmaydi',
+        ],
       },
       {
         id: 'summary',
@@ -457,7 +470,11 @@ Uchlari: $(0;0)$, $(3;0)$, $(3;6)$. To'g'ri burchakli uchburchak katetlari $3$ v
           say: r`To'rtinchisi: y = kx grafigi $(-2; 6)$ dan o'tadi. k olti bo'linib minus ikki, ya'ni minus uch. $(5; -15)$ ni tekshiramiz: minus uch karra besh — minus o'n besh. Ha, yotadi!`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`4) $k = \frac{6}{-2} = -3$; $\ -3\cdot 5 = -15$ ✓`, color: BLUE },
+            {
+              type: 'write',
+              text: r`4) $k = \frac{6}{-2} = -3$; $\ -3\cdot 5 = -15$ ✓`,
+              color: BLUE,
+            },
             { type: 'axes' },
             { type: 'plot', expr: '-3*x', color: RED },
             { type: 'point', at: [-2, 6], label: '(−2;6)' },

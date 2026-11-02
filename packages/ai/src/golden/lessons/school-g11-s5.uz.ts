@@ -114,7 +114,7 @@ export const lesson: GoldenLesson = {
         exampleIdeas: [
           '5 000 000, 20%, 2 yil → 7 200 000',
           '500 000 → 720 000, 2 yil → 20%',
-          "2 200 000, 20%, 2 yil → X = 1 440 000, ortiqcha 680 000",
+          '2 200 000, 20%, 2 yil → X = 1 440 000, ortiqcha 680 000',
           "15 oy, jami to'lov 24% ko'p → r = 3",
         ],
       },
@@ -171,7 +171,11 @@ $250\,000$ ning $20\%$ i: $250\,000\cdot0{,}2=50\,000$. $15\%$ ga oshirish — $
         {
           say: r`Masalan, narx $15\%$ ga oshsa, uni $1{,}15$ ga ko'paytiramiz, $15\%$ ga kamaysa — $0{,}85$ ga. Qo'shib-ayirib o'tirishdan ko'ra bir marta ko'paytirish ancha tez. Qani, isinish uchun bitta savol.`,
           board: [
-            { type: 'write', text: r`$+15\% \to \times1{,}15$, $\quad -15\% \to \times0{,}85$`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$+15\% \to \times1{,}15$, $\quad -15\% \to \times0{,}85$`,
+              color: GREEN,
+            },
           ],
           check: {
             question: r`Narx $40\,000$ so'm edi va $20\%$ ga oshdi. Yangi narx qancha?`,
@@ -291,7 +295,10 @@ $3$ yilda yiliga $10\%$ murakkab foiz bilan $1\,331\,000$ so'm bo'ldi. Boshida: 
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$+p\%$, keyin $-q\%$:`, color: BLUE },
-            { type: 'formula', latex: r`A\cdot\left(1+\frac{p}{100}\right)\left(1-\frac{q}{100}\right)` },
+            {
+              type: 'formula',
+              latex: r`A\cdot\left(1+\frac{p}{100}\right)\left(1-\frac{q}{100}\right)`,
+            },
             { type: 'write', text: r`$+20\%,\ -20\%$: $\ 1{,}2\cdot0{,}8=0{,}96$`, color: RED },
             { type: 'write', text: r`Natija: $-4\%$`, color: GREEN },
           ],
@@ -356,7 +363,11 @@ Yil & Foizdan keyin & To'lov & Qoldiq \\
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$Sb^n-X(b^{n-1}+\dots+b+1)=0$` },
-            { type: 'write', text: r`$b^{n-1}+\dots+1=\frac{b^n-1}{b-1}$ (geom. progr.)`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$b^{n-1}+\dots+1=\frac{b^n-1}{b-1}$ (geom. progr.)`,
+              color: BLUE,
+            },
             { type: 'formula', latex: r`X=\frac{S\,b^n\,(b-1)}{b^n-1}` },
             { type: 'box', color: RED },
           ],
@@ -365,7 +376,11 @@ Yil & Foizdan keyin & To'lov & Qoldiq \\
           say: r`Misolda tekshiramiz: $2\,100\,000$ so'm, $10\%$, ikki yil. $X=\frac{2\,100\,000\cdot1{,}21}{2{,}1}=1\,210\,000$. Jadval: birinchi yil qarz $2\,310\,000$ ga yetdi, to'lovdan keyin $1\,100\,000$ qoldi; ikkinchi yil u $1\,210\,000$ bo'ldi va to'liq uzildi. Ortiqcha to'lov qancha bo'ldi?`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$X=\frac{2\,100\,000\cdot1{,}21}{2{,}1}=1\,210\,000$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`$X=\frac{2\,100\,000\cdot1{,}21}{2{,}1}=1\,210\,000$`,
+              color: BLUE,
+            },
             { type: 'write', text: r`1: $2\,310\,000-1\,210\,000=1\,100\,000$` },
             { type: 'write', text: r`2: $1\,210\,000-1\,210\,000=0$ ✓`, color: GREEN },
           ],
@@ -411,16 +426,17 @@ $3\,000\,000$ so'm, yiliga $10\%$, $3$ yil. To'lovlar: $1\,000\,000+300\,000$, $
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`Qoldiqlar: $S,\ \frac{n-1}{n}S,\ \dots,\ \frac1nS$` },
-            { type: 'formula', latex: r`\frac{r}{100}\cdot\frac{S}{n}\cdot\frac{n(n+1)}{2}=\frac{S\,r(n+1)}{200}` },
+            {
+              type: 'formula',
+              latex: r`\frac{r}{100}\cdot\frac{S}{n}\cdot\frac{n(n+1)}{2}=\frac{S\,r(n+1)}{200}`,
+            },
             { type: 'formula', latex: r`P=S\left(1+\frac{r(n+1)}{200}\right)` },
             { type: 'box', color: RED },
           ],
         },
         {
           say: r`Formulani tekshiramiz: $3\,000\,000\cdot\left(1+\frac{10\cdot4}{200}\right)=3\,000\,000\cdot1{,}2=3\,600\,000$ — jadval bilan bir xil. E'tibor bering: differensial to'lovlar kamayib boradi, birinchisi eng katta. Savol: $6\,000\,000$ so'm, $6$ oy, oyiga $2\%$ — jami qancha to'lanadi?`,
-          board: [
-            { type: 'write', text: r`$3\,000\,000\cdot1{,}2=3\,600\,000$ ✓`, color: GREEN },
-          ],
+          board: [{ type: 'write', text: r`$3\,000\,000\cdot1{,}2=3\,600\,000$ ✓`, color: GREEN }],
           check: {
             question: r`$6\,000\,000$ so'm kredit $6$ oyga, har oy qarz $2\%$ ga oshadi, to'lovlar differensial. Jami qancha to'lanadi?`,
             choices: [r`$6\,420\,000$`, r`$6\,720\,000$`, r`$6\,360\,000$`, r`$6\,120\,000$`],
@@ -498,7 +514,10 @@ Ortiqcha to'lov $\frac{S\,r(n+1)}{200}=\frac{S\cdot r\cdot16}{200}=0{,}08\,rS$. 
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`4) $n=15$, ortiqcha to'lov $=0{,}24\,S$`, color: BLUE },
-            { type: 'write', text: r`$\frac{S\,r(n+1)}{200}=\frac{S\cdot r\cdot16}{200}=0{,}08\,rS$` },
+            {
+              type: 'write',
+              text: r`$\frac{S\,r(n+1)}{200}=\frac{S\cdot r\cdot16}{200}=0{,}08\,rS$`,
+            },
           ],
         },
         {
@@ -536,7 +555,11 @@ Kreditda foizni har yili boshlang'ich qarzdan hisoblash. Foiz har doim \emph{jor
           say: r`Tipik xatolar. Birinchisi: murakkab foizda foizlarni shunchaki qo'shish — $20\%$ ikki yilda $40\%$ emas, $44\%$. Ikkinchisi: plus yigirma va minus yigirma foiz bir-birini yo'qotmaydi. Uchinchisi eng ko'p uchraydi: boshlang'ich summani topishda foizni ayirish.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`$S\cdot1{,}4$ ✗ $\quad S\cdot1{,}2^2=S\cdot1{,}44$ ✓`, color: RED },
+            {
+              type: 'write',
+              text: r`$S\cdot1{,}4$ ✗ $\quad S\cdot1{,}2^2=S\cdot1{,}44$ ✓`,
+              color: RED,
+            },
             { type: 'write', text: r`$1{,}2\cdot0{,}8=1$ ✗ $\quad =0{,}96$ ✓`, color: RED },
             { type: 'write', text: r`$1\,200\,000\cdot0{,}8=960\,000$ ✗`, color: RED },
             { type: 'write', text: r`$1\,200\,000:1{,}2=1\,000\,000$ ✓`, color: GREEN },

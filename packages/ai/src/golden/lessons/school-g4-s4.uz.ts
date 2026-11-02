@@ -108,7 +108,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           "Maxrajlari teng bo'lsa — surati kattasi katta",
           "Suratlari teng bo'lsa — maxraji kichigi katta",
-          "Surati maxrajiga teng kasr butun 1 ga teng",
+          'Surati maxrajiga teng kasr butun 1 ga teng',
         ],
         exampleIdeas: ['4/9 < 7/9', '3/4 > 3/10', '6/6 = 1'],
       },
@@ -120,7 +120,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           '3/8 + 2/8 = 5/8 (pirog)',
           '7/9 − 4/9 = 3/9',
-          "Butun 1 = 8/8: pirogdan qancha qoldi?",
+          'Butun 1 = 8/8: pirogdan qancha qoldi?',
         ],
         exampleIdeas: ['3/8 + 2/8', '1 − 5/8 = 3/8', '4/11 + 5/11'],
       },
@@ -168,7 +168,7 @@ export const lesson: GoldenLesson = {
         title: 'Xulosa',
         goal: 'Uch qoidani jamlash',
         keyPoints: [
-          "Maxrajlari teng kasrlardan surati kattasi katta, suratlari teng kasrlardan esa maxraji kichigi katta.",
+          'Maxrajlari teng kasrlardan surati kattasi katta, suratlari teng kasrlardan esa maxraji kichigi katta.',
           "Bir xil maxrajli kasrlarni qo'shish va ayirishda suratlar qo'shiladi yoki ayiriladi, maxraj esa o'zgarmaydi.",
           "Sonning bir necha ulushi ma'lum bo'lsa, avval bitta ulushni topamiz, keyin uni maxrajga ko'paytirib butunni topamiz.",
         ],
@@ -358,7 +358,11 @@ $\frac{7}{9} - \frac{4}{9} = \frac{3}{9}$.
           say: r`Pirogdan qancha qoldi? Butun pirog sakkizta bo'lak, ya'ni sakkizdan sakkiz. Undan beshtasi yeyildi: sakkizdan sakkiz minus sakkizdan besh — sakkizdan uch qoldi. Ayirish ham xuddi shunday: suratlarni ayiramiz.`,
           board: [
             { type: 'write', text: r`Butun pirog: $1 = \frac{8}{8}$`, color: BLUE },
-            { type: 'write', text: r`$\frac{8}{8} - \frac{5}{8} = \frac{3}{8}$ qoldi`, color: GREEN },
+            {
+              type: 'write',
+              text: r`$\frac{8}{8} - \frac{5}{8} = \frac{3}{8}$ qoldi`,
+              color: GREEN,
+            },
             { type: 'write', text: r`$\frac{7}{9} - \frac{4}{9} = \frac{3}{9}$` },
           ],
         },
@@ -416,7 +420,13 @@ Kitobning $\frac{3}{5}$ qismi $60$ bet. Bitta bo'lak $60 : 3 = 20$ bet, butun ki
         },
         {
           say: r`Endi darsning boshidagi savol. Sinfning uchdan bir qismi to'qqizta qiz. Sinfda nechta o'quvchi bor? Tasmani ko'z oldingizga keltiring va hisoblang.`,
-          board: [{ type: 'write', text: r`Sinfning $\frac{1}{3}$ qismi $= 9$. Jami $= \ ?$`, color: RED }],
+          board: [
+            {
+              type: 'write',
+              text: r`Sinfning $\frac{1}{3}$ qismi $= 9$. Jami $= \ ?$`,
+              color: RED,
+            },
+          ],
           check: {
             question: r`Sinfning $\frac{1}{3}$ qismi $9$ o'quvchi. Sinfda nechta o'quvchi bor?`,
             choices: ['$27$', '$3$', '$12$', '$6$'],
@@ -465,7 +475,11 @@ Tekshirish: $20 + 40 + 30 = 90$.
           say: r`Endi misollar zinapoyasi. Birinchisi oson: to'rtta kasrni kichigidan kattasiga qarab yozamiz. Maxrajlar bir xil — o'n, demak faqat suratlarga qaraymiz: bir, uch, yetti, to'qqiz.`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`1) $\frac{3}{10}, \frac{7}{10}, \frac{1}{10}, \frac{9}{10}$`, color: BLUE },
+            {
+              type: 'write',
+              text: r`1) $\frac{3}{10}, \frac{7}{10}, \frac{1}{10}, \frac{9}{10}$`,
+              color: BLUE,
+            },
             {
               type: 'write',
               text: r`$\frac{1}{10} < \frac{3}{10} < \frac{7}{10} < \frac{9}{10}$`,
@@ -476,8 +490,16 @@ Tekshirish: $20 + 40 + 30 = 90$.
         {
           say: r`Ikkinchisi: pirog o'n ikki bo'lakka kesildi, Ali uchta, Vali beshta bo'lak yedi. Birga o'n ikkidan sakkiz. Butun pirog o'n ikkidan o'n ikki, demak o'n ikkidan to'rt qoldi.`,
           board: [
-            { type: 'write', text: r`2) $\frac{3}{12} + \frac{5}{12} = \frac{8}{12}$ yeyildi`, color: BLUE },
-            { type: 'write', text: r`$\frac{12}{12} - \frac{8}{12} = \frac{4}{12}$ qoldi`, color: GREEN },
+            {
+              type: 'write',
+              text: r`2) $\frac{3}{12} + \frac{5}{12} = \frac{8}{12}$ yeyildi`,
+              color: BLUE,
+            },
+            {
+              type: 'write',
+              text: r`$\frac{12}{12} - \frac{8}{12} = \frac{4}{12}$ qoldi`,
+              color: GREEN,
+            },
           ],
         },
         {
@@ -512,7 +534,11 @@ Tekshirish: $20 + 40 + 30 = 90$.
           say: r`Va eng qiyini. Lola birinchi kuni kitobning to'qqizdan ikkisini, ikkinchi kuni to'qqizdan to'rtini o'qidi, o'ttiz bet qoldi. Avval qo'shamiz: to'qqizdan olti o'qildi, demak to'qqizdan uch qoldi — bu o'ttiz bet. Bitta bo'lak o'n bet, butun kitob to'qson bet!`,
           board: [
             { type: 'newPage' },
-            { type: 'write', text: r`5) $\frac{2}{9}$ va $\frac{4}{9}$ o'qildi, 30 bet qoldi`, color: BLUE },
+            {
+              type: 'write',
+              text: r`5) $\frac{2}{9}$ va $\frac{4}{9}$ o'qildi, 30 bet qoldi`,
+              color: BLUE,
+            },
             { type: 'write', text: r`O'qildi: $\frac{2}{9} + \frac{4}{9} = \frac{6}{9}$` },
             { type: 'write', text: r`Qoldi: $\frac{9}{9} - \frac{6}{9} = \frac{3}{9}$ — 30 bet` },
             { type: 'write', text: r`$30 : 3 = 10$, $\ 10\cdot 9 = 90$ bet`, color: GREEN },
@@ -550,7 +576,11 @@ Butunni topishda bo'lish: «sonning $\frac{1}{4}$ qismi $9$» bo'lsa, $9 : 4$ em
         {
           say: r`Ikkinchi xato: maxraji katta kasrni katta deb o'ylash. Yettidan ikki beshdan ikkidan katta emas, kichik! Uchinchi xato: butunni topishda bo'lib yuborish. To'rtdan bir qismi to'qqiz bo'lsa, butun to'qqizdan katta bo'lishi kerak — ko'paytiramiz.`,
           board: [
-            { type: 'write', text: r`$\frac{2}{7} > \frac{2}{5}$ ✗ $\quad \frac{2}{7} < \frac{2}{5}$ ✓`, color: RED },
+            {
+              type: 'write',
+              text: r`$\frac{2}{7} > \frac{2}{5}$ ✗ $\quad \frac{2}{7} < \frac{2}{5}$ ✓`,
+              color: RED,
+            },
             { type: 'write', text: r`$\frac{1}{4}$ qismi 9: $9 : 4$ ✗, $\ 9\cdot 4 = 36$ ✓` },
             { type: 'underline', color: RED },
           ],
@@ -582,7 +612,10 @@ Butunni topishda bo'lish: «sonning $\frac{1}{4}$ qismi $9$» bo'lsa, $9 : 4$ em
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Xulosa', color: BLUE },
-            { type: 'write', text: r`$\frac{5}{8} > \frac{3}{8}$, $\quad \frac{2}{5} > \frac{2}{7}$` },
+            {
+              type: 'write',
+              text: r`$\frac{5}{8} > \frac{3}{8}$, $\quad \frac{2}{5} > \frac{2}{7}$`,
+            },
             { type: 'formula', latex: r`\frac{a}{n} + \frac{b}{n} = \frac{a + b}{n}` },
           ],
         },
