@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { login, registerStudent } from './helpers';
+import { login, registerStudent, subscribe } from './helpers';
 
 test('student practices a skill: wrong answer, hints, solution, next', async ({ page }) => {
   await registerStudent(page);
@@ -32,4 +32,22 @@ test('skill page shows theory and three worked examples', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Окружности');
   await expect(page.locator('.katex').first()).toBeVisible();
   await expect(page.getByText('Пример 3')).toBeVisible();
+});
+
+test('a photo of the notebook is checked line by line', async ({ page }) => {
+  await registerStudent(page);
+  await subscribe(page);
+  await page.goto('/en/practice/sat-alg-linear-eq-1');
+  await expect(page.getByTestId('question-stem')).toBeVisible();
+  // solved on paper: a photo of the notebook is read and checked line by line (demo verdict)
+  await page.getByTestId('photo-input').setInputFiles({
+    name: 'notebook.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      'base64',
+    ),
+  });
+  await expect(page.getByTestId('photo-verdict')).toHaveText('Partly correct');
+  await expect(page.getByTestId('photo-feedback')).toContainText('Demo');
 });

@@ -909,3 +909,14 @@ model StageProgress {
   @@id([userId, topicId])
   @@map("stage_progress")
 }
+
+/// Adaptive detours of board lessons: written once per (lesson step, wrong option) and reused for every student.
+model StageRemedial {
+  /// sha-256 of source, locale, step, chosen option and the check question
+  key       String   @id
+  content   Json
+  mock      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("stage_remedials")
+}

@@ -550,7 +550,12 @@
     "homeworkReady": "Dars tugadi! Mustahkamlash uchun uy vazifasi tayyor: {n} ta masala (osondan qiyinga).",
     "startHomework": "Uy vazifasini boshlash",
     "noHomework": "Bu mavzu bo'yicha mashq savollari hali yo'q.",
-    "noted": "Belgilab qo'ydik — keyingi darsda bu joyni yana ko'rib chiqamiz."
+    "noted": "Belgilab qo'ydik — keyingi darsda bu joyni yana ko'rib chiqamiz.",
+    "detourCheck": "Endi o'zingiz tekshirib ko'ring",
+    "backToLessonFlow": "Darsni davom ettirish",
+    "remedialLoading": "Ustoz boshqa misol tayyorlayapti…",
+    "remedialStart": "Keling, boshqa misolda ko'rib chiqamiz",
+    "skipPart": "Buni bilaman — «{title}» qismiga o'tish"
   },
   "courses": {
     "title": "Kurslar",
@@ -1041,5 +1046,21 @@
     "lessonTitle": "{title}: kitobdagi masalalar yechimi",
     "hint": "Avval masalani o'zingiz yechib ko'ring, keyin yechimni oching va solishtiring.",
     "pagesRange": "{from}–{to}-betlar"
+  },
+  "photo": {
+    "button": "Daftardagi yechimni tekshirish",
+    "checking": "Tekshirilmoqda…",
+    "hint": "Masalani daftarda yeching va rasmga oling — AI har bir qatorni tekshirib, xato qayerdaligini ko'rsatadi.",
+    "yourAnswer": "Sizning javobingiz",
+    "limit": "AI so'rovlari chegarasiga yetdingiz.",
+    "tooLarge": "Rasm juda katta.",
+    "failed": "Tekshirib bo'lmadi, qaytadan urinib ko'ring.",
+    "verdict": {
+      "correct": "To'g'ri",
+      "partial": "Qisman to'g'ri",
+      "wrong": "Xato bor",
+      "unreadable": "O'qib bo'lmadi",
+      "other_problem": "Boshqa masala"
+    }
   }
 }

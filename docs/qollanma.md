@@ -98,6 +98,8 @@ Ekran ikkiga bo'linadi: chapda darslik matni (formulalar bilan), o'ngda doska. A
 2. ▶ — boshlash, ⏸ — to'xtatish, ↺ — qadamni qaytarish. Tezlikni ham tanlash mumkin.
 3. «Savol berish» — dars to'xtaydi, savolingizni yozasiz, javobdan keyin «Darsga qaytish».
 4. Dars o'rtasidagi tekshiruv savoliga javob bering — keyin dars davom etadi.
+5. Xato javob bersangiz, ustoz to'xtaydi: «Keling, boshqa misolda ko'rib chiqamiz» — xatoingizga qarab oddiyroq o'xshash misolni doskada yechib beradi va yangi savol beradi, keyin «Darsni davom ettirish».
+6. Ketma-ket to'g'ri javob bersangiz, «Buni bilaman — keyingi qismga o'tish» tugmasi chiqadi.
 
 Sahifa: `/map`
 
@@ -112,6 +114,7 @@ Har bir tushuncha bo'yicha masalalar. Javob darhol tekshiriladi. Xato qilsangiz,
 3. «AI o'qituvchidan yordam» — qayerda adashganingizni savollar bilan topishga yordam beradi.
 4. Oxirgi chora — «Yechimni ko'rsatish» (to'liq yechim bosqichlari bilan).
 5. «Mahorat» chizig'i to'lganda tushuncha o'zlashtirilgan hisoblanadi; tizim uni vaqti-vaqti bilan takrorlatadi.
+6. Daftarda yechdingizmi? «Daftardagi yechimni tekshirish» → rasmga oling. AI har bir qatorni o'qib tekshiradi, birinchi xato qatorni qizil bilan belgilaydi va to'g'ri javobni aytmasdan yo'naltiruvchi maslahat beradi. Kitob masalalari yechimida ham shu tugma bor (obunada).
 
 > 💡 Maslahatsiz to'g'ri javob ko'proq XP beradi va o'zlashtirishni tezroq oshiradi.
 

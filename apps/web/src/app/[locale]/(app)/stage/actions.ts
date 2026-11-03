@@ -44,3 +44,22 @@ export async function noteConfusedAction(
     step: Math.max(0, Math.floor(Number(part.step) || 0)),
   });
 }
+
+/** Wrong answer to a lesson check → the teacher's detour (simpler example + a new check), or null. */
+export async function remedialAction(
+  source: StageSource,
+  locale: string,
+  step: number,
+  picked: number,
+) {
+  const user = await requireUser();
+  const { remedialFor } = await import('@/lib/services/remedial');
+  const l = (['uz', 'ru', 'en'].includes(locale) ? locale : 'uz') as 'uz' | 'ru' | 'en';
+  return remedialFor(
+    user.id,
+    { kind: source.kind === 'course' ? 'course' : 'topic', id: String(source.id).slice(0, 100) },
+    l,
+    Math.max(0, Math.floor(Number(step) || 0)),
+    Math.max(0, Math.floor(Number(picked) || 0)),
+  );
+}

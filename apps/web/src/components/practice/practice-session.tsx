@@ -11,6 +11,7 @@ import { MathText } from '@/components/math/math-text';
 import { QuestionView } from './question-view';
 import { SocraticTutor } from './socratic-tutor';
 import { createBoardAction } from '@/app/[locale]/(app)/board/actions';
+import { PhotoCheck } from '@/components/photo/photo-check';
 import {
   hintAction,
   nextQuestionAction,
@@ -197,6 +198,8 @@ export function PracticeSession({
             </Button>
           )}
         </div>
+        {/* solved it on paper? the AI checks the notebook photo line by line */}
+        <PhotoCheck key={q.id} problem={{ kind: 'question', id: q.id }} />
       </Card>
     </div>
   );

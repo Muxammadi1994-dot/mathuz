@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { BookProblem } from '@prisma/client';
 import { MathText } from '@/components/math/math-text';
 import { Badge } from '@/components/ui/badge';
+import { PhotoCheck } from '@/components/photo/photo-check';
 
 const LETTERS = 'ABCDEFGH';
 
@@ -43,6 +44,9 @@ export async function BookSolutions({
               ))}
             </ul>
           )}
+          <div className="mt-2">
+            <PhotoCheck problem={{ kind: 'book', id: p.id }} />
+          </div>
           <details className="mt-2" data-testid="book-solution">
             <summary className="cursor-pointer text-sm font-medium text-primary">
               {t('showSolution')}

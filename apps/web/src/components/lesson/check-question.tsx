@@ -9,9 +9,12 @@ import { cn } from '@/lib/utils';
 export function CheckQuestion({
   check,
   index,
+  onAnswer,
 }: {
   check: Lesson['checks'][number];
   index: number;
+  /** called once with the chosen option (the board lesson adapts to it) */
+  onAnswer?: (picked: number, correct: boolean) => void;
 }) {
   const t = useTranslations('lesson');
   const [picked, setPicked] = useState<number | null>(null);
@@ -25,7 +28,10 @@ export function CheckQuestion({
             key={i}
             type="button"
             disabled={picked !== null}
-            onClick={() => setPicked(i)}
+            onClick={() => {
+              setPicked(i);
+              onAnswer?.(i, i === check.answerIndex);
+            }}
             className={cn(
               'rounded-lg border px-3 py-2 text-left text-sm',
               picked === null && 'border-border hover:bg-muted',

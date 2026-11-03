@@ -550,7 +550,12 @@
     "homeworkReady": "Lesson complete! Your homework to consolidate it is ready: {n} problems (easy to hard).",
     "startHomework": "Start homework",
     "noHomework": "There are no practice questions for this topic yet.",
-    "noted": "Noted — we will come back to this part in the next lesson."
+    "noted": "Noted — we will come back to this part in the next lesson.",
+    "detourCheck": "Now check yourself",
+    "backToLessonFlow": "Continue the lesson",
+    "remedialLoading": "The teacher is preparing another example…",
+    "remedialStart": "Let's look at another example",
+    "skipPart": "I know this — go to “{title}”"
   },
   "courses": {
     "title": "Courses",
@@ -1041,5 +1046,21 @@
     "lessonTitle": "{title}: textbook exercises solved",
     "hint": "Try the exercise yourself first, then open the solution and compare.",
     "pagesRange": "pp. {from}–{to}"
+  },
+  "photo": {
+    "button": "Check my notebook",
+    "checking": "Checking…",
+    "hint": "Solve it in your notebook and take a photo — the AI checks every line and shows where the mistake is.",
+    "yourAnswer": "Your answer",
+    "limit": "You have reached the AI request limit.",
+    "tooLarge": "The photo is too large.",
+    "failed": "Could not check it, please try again.",
+    "verdict": {
+      "correct": "Correct",
+      "partial": "Partly correct",
+      "wrong": "There is a mistake",
+      "unreadable": "Could not read it",
+      "other_problem": "A different problem"
+    }
   }
 }

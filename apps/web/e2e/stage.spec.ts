@@ -86,3 +86,30 @@ test('lesson parts, "I don\'t get it" and resuming a topic lesson where the stud
     },
   );
 });
+
+test('a wrong check answer: the teacher works another example on the board, then the lesson goes on', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await registerStudent(page);
+  await subscribe(page);
+  // no golden English lesson here: the (demo) AI writes it, its checks have the right answer second
+  await page.goto('/en/stage/topic/ms-s3-solid');
+  await expect(page.getByTestId('stage-board').locator('canvas').first()).toBeVisible({
+    timeout: 60_000,
+  });
+  await page.getByTestId('stage-play').click();
+  await expect(page.getByTestId('stage-check')).toBeVisible({ timeout: 90_000 });
+  await page.getByTestId('stage-check').getByRole('button').first().click();
+  await expect(page.getByTestId('stage-check')).toContainText('Not correct');
+
+  // the detour: a simpler example and a new check question, then back to the lesson
+  await page.getByTestId('stage-remedial').click({ timeout: 30_000 });
+  await expect(page.getByTestId('stage-detour-check')).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId('stage-detour-check').getByRole('button').nth(1).click();
+  await expect(page.getByTestId('stage-detour-check')).toContainText('Correct');
+  await page.getByTestId('stage-detour-continue').click();
+  await expect(page.getByTestId('stage-detour-check')).toHaveCount(0);
+  await expect(page.getByTestId('stage')).toHaveAttribute('data-status', /playing|check|done/);
+});

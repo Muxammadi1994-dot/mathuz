@@ -17,7 +17,7 @@ import {
   SkipForward,
 } from 'lucide-react';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
-import type { StageLesson } from '@mathuz/ai';
+import type { Remedial, StageLesson, StageStep } from '@mathuz/ai';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { MathText } from '@/components/math/math-text';
@@ -33,6 +33,7 @@ import type { StageSource } from '@/lib/services/stage';
 import {
   finishLessonAction,
   noteConfusedAction,
+  remedialAction,
   saveStageProgressAction,
 } from '@/app/[locale]/(app)/stage/actions';
 import { BoardRunner } from './board-runner';
@@ -176,6 +177,59 @@ export function StagePlayer({
     [freshRunner, lesson, locale, source, highlight],
   );
 
+  /**
+   * Adaptive detour after a wrong check answer: the teacher works a simpler example on a new board page and asks a
+   * new check; afterwards the lesson board is restored and the lesson goes on from the next step.
+   */
+  const [detour, setDetour] = useState<{ steps: StageStep[]; returnTo: number } | null>(null);
+  const [remedial, setRemedial] = useState<Remedial | 'loading' | null>(null);
+  /** right answers in a row on the first try: the student may skip the rest of a part they already know */
+  const [streak, setStreak] = useState(0);
+  const runDetour = async (steps: StageStep[], returnTo: number) => {
+    const my = ++token.current;
+    const r = runner.current ?? freshRunner();
+    if (!r) return;
+    setDetour({ steps, returnTo });
+    for (const s of steps) {
+      if (my !== token.current) return;
+      setStatus('playing');
+      setSubtitle(s.say);
+      const est = (toSpeech(s.say, locale as SpeechLocale).length * 65) / rateRef.current;
+      try {
+        await Promise.all([speak(s.say), r.runStep(s.board, est)]);
+      } catch {
+        return;
+      }
+    }
+    if (my === token.current) setStatus('check');
+  };
+  const endDetour = async (returnTo: number) => {
+    stopAll();
+    setDetour(null);
+    setRemedial(null);
+    await restore(returnTo);
+    void runFrom(returnTo);
+  };
+  const onCheckAnswer = (picked: number, correct: boolean) => {
+    if (detour) return; // the detour's own check: just feedback
+    if (correct) {
+      setStreak((n) => n + 1);
+      return;
+    }
+    setStreak(0);
+    // remember the part for the next lessons, and prepare the teacher's detour
+    const part = [...segments].reverse().find((sg) => step >= sg.firstStep) ?? segments[0];
+    void noteConfusedAction(source, locale, {
+      id: part?.id ?? `step-${step}`,
+      title: part?.title ?? lesson.title,
+      step: part?.firstStep ?? step,
+    });
+    setRemedial('loading');
+    void remedialAction(source, locale, step, picked)
+      .then((r) => setRemedial(r))
+      .catch(() => setRemedial(null));
+  };
+
   const stopAll = () => {
     token.current++;
     speech.current?.stop();
@@ -198,6 +252,8 @@ export function StagePlayer({
   };
   const jump = async (n: number) => {
     stopAll();
+    setDetour(null);
+    setRemedial(null);
     const target = Math.max(0, Math.min(lesson.steps.length - 1, n));
     await restore(target);
     void runFrom(target);
@@ -232,6 +288,9 @@ export function StagePlayer({
   };
 
   const current = lesson.steps[Math.min(step, lesson.steps.length - 1)];
+  const detourCheck = detour?.steps[detour.steps.length - 1]?.check;
+  /** the part after the one being taught (for "I know this part — skip ahead") */
+  const nextPart = segments.find((sg) => sg.firstStep > step);
   /** Focus mode: collapse the app menu and give the lesson the whole screen. */
   const rootRef = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);
@@ -480,13 +539,68 @@ export function StagePlayer({
               <MathText text={subtitle} />
             </div>
           )}
-          {status === 'check' && current?.check && (
+          {status === 'check' && detour && detourCheck && (
+            <Card className="space-y-2 border-primary/40" data-testid="stage-detour-check">
+              <p className="text-sm font-medium">{t('detourCheck')}</p>
+              <CheckQuestion key="detour" check={detourCheck} index={step} />
+              <Button
+                size="sm"
+                onClick={() => void endDetour(detour.returnTo)}
+                data-testid="stage-detour-continue"
+              >
+                {t('backToLessonFlow')}
+              </Button>
+            </Card>
+          )}
+          {status === 'check' && !detour && current?.check && (
             <Card className="space-y-2" data-testid="stage-check">
               <p className="text-sm font-medium">{t('check')}</p>
-              <CheckQuestion check={current.check} index={step} />
-              <Button size="sm" onClick={() => void runFrom(step + 1)} data-testid="stage-continue">
-                {t('continue')}
-              </Button>
+              <CheckQuestion
+                key={`check-${step}`}
+                check={current.check}
+                index={step}
+                onAnswer={onCheckAnswer}
+              />
+              {remedial === 'loading' && (
+                <p className="text-sm text-muted-foreground" data-testid="stage-remedial-loading">
+                  {t('remedialLoading')}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {remedial && remedial !== 'loading' && (
+                  <Button
+                    size="sm"
+                    onClick={() => void runDetour(remedial.steps, step + 1)}
+                    data-testid="stage-remedial"
+                  >
+                    {t('remedialStart')}
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant={remedial && remedial !== 'loading' ? 'outline' : 'default'}
+                  onClick={() => {
+                    setRemedial(null);
+                    void runFrom(step + 1);
+                  }}
+                  data-testid="stage-continue"
+                >
+                  {t('continue')}
+                </Button>
+                {streak >= 2 && nextPart && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setStreak(0);
+                      void jump(nextPart.firstStep);
+                    }}
+                    data-testid="stage-skip-part"
+                  >
+                    {t('skipPart', { title: nextPart.title })}
+                  </Button>
+                )}
+              </div>
             </Card>
           )}
           {status === 'asking' && (

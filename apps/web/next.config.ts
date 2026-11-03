@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@mathuz/ai', '@mathuz/content'],
   serverExternalPackages: ['@prisma/client'],
   poweredByHeader: false,
-  experimental: { optimizePackageImports: ['lucide-react'] },
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+    // board snapshots and notebook photos are sent to server actions as base64
+    serverActions: { bodySizeLimit: '6mb' },
+  },
   async headers() {
     return [
       {
