@@ -25,6 +25,8 @@ export interface SkillDef {
   theory: Localized;
   /** One template per level (easy/medium/hard). */
   templates: Record<Level, Template>;
+  /** Practice questions stored per level (default QUESTIONS_PER_LEVEL); larger for exam banks. */
+  perLevel?: number;
 }
 
 export interface TopicDef {

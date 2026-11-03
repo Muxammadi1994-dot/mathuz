@@ -59,15 +59,16 @@ export function draftToQuestion(
   };
 }
 
-/** Generates the 15 practice questions (5 per level) for a skill, deterministically. */
+/** Generates the practice questions (5 per level unless `perLevel` is set) for a skill, deterministically. */
 export function generateSkillQuestions(skill: SkillDef): GeneratedQuestion[] {
   const out: GeneratedQuestion[] = [];
   const seen = new Set<string>();
+  const perLevel = skill.perLevel ?? QUESTIONS_PER_LEVEL;
   for (const level of LEVELS) {
     let attempt = 0;
     let made = 0;
-    while (made < QUESTIONS_PER_LEVEL) {
-      if (attempt > 200)
+    while (made < perLevel) {
+      if (attempt > 40 * perLevel)
         throw new Error(`could not generate unique ${level} questions for ${skill.id}`);
       const rng = new Rng(`${skill.id}:${level}:${attempt++}`);
       const draft = skill.templates[level](rng, level);

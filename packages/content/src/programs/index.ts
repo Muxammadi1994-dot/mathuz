@@ -1,9 +1,23 @@
 import type { SkillDef } from '../gen/types';
+import { abituriyentSkills } from './abituriyent';
 import { egeSkills } from './ege';
 import { examSkills } from './exam';
+import { nationalAlgebraSkills } from './national-algebra';
+import { nationalAnalysisSkills } from './national-analysis';
+import { nationalGeometrySkills } from './national-geometry';
+import { nationalWordSkills } from './national-word';
 
 /**
  * Hand-authored content for program-own concepts (exam task types and strategies defined in
  * `base/programs.ts`, plus GRE/GMAT outline task types). Seeded together with the programs.
+ * The national-* and abituriyent files hold the Milliy sertifikat / DTM practice banks.
  */
-export const programSkills: SkillDef[] = [...egeSkills, ...examSkills];
+export const programSkills: SkillDef[] = [
+  ...egeSkills,
+  ...examSkills,
+  ...nationalWordSkills,
+  ...nationalAlgebraSkills,
+  ...nationalGeometrySkills,
+  ...nationalAnalysisSkills,
+  ...abituriyentSkills,
+];

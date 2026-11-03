@@ -1,0 +1,87 @@
+/**
+ * Stress test for program practice banks: runs every template with many seeds and re-computes each
+ * answer with the SymPy mathcore (services/verifier).
+ *   pnpm --filter @mathuz/content exec tsx scripts/stress-bank.ts programs/national-word [N]
+ */
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { Rng } from '../src/gen/rng';
+import { draftToQuestion, LEVELS } from '../src/gen/build';
+import { checkAnswer } from '../src/check';
+import type { SkillDef } from '../src/gen/types';
+
+const args = process.argv.slice(2);
+const N = /^\d+$/.test(args[args.length - 1] ?? '') ? Number(args.pop()) : 200;
+const errors: string[] = [];
+const ver: { id: string; verify: string; expected: number | string; mc: boolean }[] = [];
+for (const f of args) {
+  const mod = (await import(`../src/${f}.ts`)) as Record<string, SkillDef[]>;
+  const skills = Object.values(mod).find(Array.isArray) ?? [];
+  for (const s of skills)
+    for (const level of LEVELS) {
+      const stems = new Set<string>();
+      for (let i = 0; i < N; i++) {
+        const id = `${s.id}:${level}:${i}`;
+        try {
+          const rng = new Rng(`stress:${id}`);
+          const d = s.templates[level](rng, level);
+          stems.add(d.stem.en);
+          const q = draftToQuestion(d, s.id, level, i, rng);
+          if (!checkAnswer(q.answerCheck, q.answer).correct) errors.push(`${id}: self-check`);
+          if (q.type === 'multiple_choice') {
+            const t = q.choices!.map((c) => JSON.stringify(c.text));
+            if (new Set(t).size !== 4) errors.push(`${id}: options not distinct ${t.join(' | ')}`);
+          }
+          const text = JSON.stringify([q.stem, q.solutionSteps, q.hints, q.choices ?? []]);
+          if ((text.match(/(?<!\\)\$/g) ?? []).length % 2) errors.push(`${id}: unbalanced $`);
+          if (/NaN|undefined|Infinity|\[object|\$\{/.test(text))
+            errors.push(`${id}: bad text ${q.stem.en}`);
+          for (const l of ['uz', 'ru', 'en'] as const)
+            for (const st of q.solutionSteps[l]) if (!st.trim()) errors.push(`${id}: empty step`);
+          if (!q.verify) errors.push(`${id}: no verify`);
+          else
+            ver.push({
+              id: `${id} [${q.stem.en.slice(0, 70)}]`,
+              verify: q.verify,
+              expected:
+                q.type === 'multiple_choice' ? (q.verifyTarget ?? '') : Number(q.answerCheck.value),
+              mc: q.type === 'multiple_choice',
+            });
+        } catch (e) {
+          errors.push(`${id}: ${(e as Error).message}`);
+        }
+      }
+      if (stems.size < 8) errors.push(`${s.id}:${level}: only ${stems.size} distinct stems`);
+      console.log(`${s.id} ${level}: ${stems.size} distinct stems / ${N}`);
+    }
+}
+const dir = mkdtempSync(join(tmpdir(), 'bank-'));
+writeFileSync(join(dir, 'q.json'), JSON.stringify(ver));
+const py = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(resolve(import.meta.dirname, '../../../services/verifier'))})
+from app.mathcore import compute, parse_value, to_number
+bad = []
+for q in json.load(open(${JSON.stringify(join(dir, 'q.json'))})):
+    try:
+        got = to_number(compute(q['verify']))
+        exp = to_number(parse_value(q['expected'])) if q['mc'] else float(q['expected'])
+        if abs(got - exp) > 1e-6 * max(1, abs(got)): bad.append(f"{q['id']}: sympy {got} != {exp} ({q['verify']})")
+    except Exception as e:
+        bad.append(f"{q['id']}: sympy error {e} ({q['verify']})")
+print(json.dumps(bad))
+`;
+errors.push(
+  ...(JSON.parse(
+    execFileSync('python3', ['-c', py], { encoding: 'utf8', maxBuffer: 1 << 28 }),
+  ) as string[]),
+);
+console.log(`${ver.length} verified answers`);
+if (errors.length) {
+  console.log(errors.slice(0, 40).join('\n'));
+  console.log(`${errors.length} problem(s)`);
+  process.exit(1);
+}
+console.log('OK');
