@@ -7,7 +7,7 @@ import {
   type Locale,
 } from '@mathuz/ai';
 import { db } from '../db';
-import { env } from '../env';
+import { checkNumeric } from '../verify-numeric';
 import { recordUsage } from '../ai/usage';
 
 interface PlanLesson {
@@ -21,27 +21,6 @@ const PAGES_PER_CALL = 3;
 
 export function bookPlanLessons(plan: unknown): PlanLesson[] {
   return ((plan as { lessons?: PlanLesson[] } | null)?.lessons ?? []).slice(0, 300);
-}
-
-/**
- * Re-computes a numeric answer with the SymPy verifier.
- * true/false — it agrees or not; null — not checkable (no number, no verifier, expression not understood).
- */
-export async function checkNumeric(verify: string, numeric: string): Promise<boolean | null> {
-  const url = env().VERIFIER_URL;
-  if (!url || !verify.trim() || !numeric.trim()) return null;
-  try {
-    const r = await fetch(`${url}/verify`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ verify: verify.slice(0, 300), expected: numeric, tolerance: 1e-3 }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!r.ok) return null;
-    return ((await r.json()) as { match: boolean }).match;
-  } catch {
-    return null;
-  }
 }
 
 const clean = (p: BookProblem): BookProblem => ({

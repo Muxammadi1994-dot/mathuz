@@ -56,6 +56,27 @@ export const lessonSegmentSchema = z.object({
       'Textbook material for this segment in LaTeX (body only, no \\section — it is added for you)',
     ),
   steps: z.array(stageStepSchema).min(1),
+  facts: z
+    .array(
+      z.object({
+        what: z
+          .string()
+          .describe('which result, e.g. "Example 2 answer", "check question of step 3"'),
+        value: z
+          .string()
+          .describe('the number exactly as the lesson states it, plain: "12", "-2.5", "3/4"'),
+        verify: z
+          .string()
+          .describe(
+            'one SymPy expression that independently computes it from the problem data (x, y, Rational, sqrt, pi, log, sin, solve…)',
+          ),
+      }),
+    )
+    .optional()
+    .describe(
+      'Every numeric result this segment states (worked-example answers, the right answers of check questions): ' +
+        'the app re-computes each with SymPy before the lesson is shown. Empty for segments without numbers.',
+    ),
 });
 export type LessonSegment = z.infer<typeof lessonSegmentSchema>;
 
@@ -203,7 +224,8 @@ export function writeSegment(
       `${s.input.exemplar ? EXEMPLAR_NOTE + '\n' : ''}TASK: write ONE segment of the lesson in full: its textbook material and its board script (3–7 steps).
 ${BOARD_RULES}
 ${LATEX_RULES}
-Stay consistent with the plan and with what was already taught; do not repeat earlier segments.${
+Stay consistent with the plan and with what was already taught; do not repeat earlier segments.
+CORRECTNESS: compute every number twice; list every numeric result you state in "facts" with an independent SymPy expression — a computer re-checks them and a wrong one sends the segment back.${
         s.fixNotes?.length
           ? `\nYOUR PREVIOUS VERSION HAD THESE PROBLEMS — fix them:\n- ${s.fixNotes.join('\n- ')}`
           : ''

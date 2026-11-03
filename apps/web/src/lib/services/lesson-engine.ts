@@ -18,6 +18,7 @@ import {
 import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage, type AiLimitReason } from '../ai/usage';
 import { checkSegment } from '../lesson/check';
+import { rejectedFacts } from '../verify-numeric';
 import { planPolicy, type LessonLevel } from '../plans';
 import { loc, locList } from '../utils';
 import { topicSkills } from './curriculum';
@@ -138,13 +139,18 @@ export async function writeLesson(
     const args = { input, plan, segment, before };
     let r = await writeSegment(ai, args, () => mockLessonSegment(args));
     await recordUsage(userId, r.usage);
-    let issues = checkSegment(r.data);
+    // form (LaTeX, board, checks) and maths (SymPy re-computes every stated number)
+    const review = async (seg: LessonSegment) => [
+      ...checkSegment(seg),
+      ...(await rejectedFacts(seg.facts)),
+    ];
+    let issues = await review(r.data);
     if (issues.length) {
       r = await writeSegment(ai, { ...args, fixNotes: issues.slice(0, 15) }, () =>
         mockLessonSegment(args),
       );
       await recordUsage(userId, r.usage);
-      issues = checkSegment(r.data);
+      issues = await review(r.data);
     }
     await progress?.({ phase: 'segments', done: ++done, total });
     return { data: r.data, issues: issues.map((x) => `${segment.id}: ${x}`) };
