@@ -11,5 +11,6 @@ export * from './features/live';
 export * from './features/stage';
 export * from './features/books';
 export * from './features/kb';
+export * from './features/book-problems';
 export * from './features/lesson-engine';
 export * from './golden';

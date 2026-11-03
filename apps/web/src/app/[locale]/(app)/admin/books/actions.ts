@@ -28,3 +28,10 @@ export async function mapConceptsAction(bookId: string) {
   await enqueueAndStart('book.map_concepts', { bookId }, { createdBy: admin.id });
   revalidatePath(`/${await getLocale()}/admin/books/${bookId}`);
 }
+
+/** Finds every exercise of the book and writes its full worked solution (one background job per section). */
+export async function solveBookAction(bookId: string) {
+  const admin = await requireUser(['admin']);
+  await enqueueAndStart('book.solve_all', { bookId }, { createdBy: admin.id });
+  revalidatePath(`/${await getLocale()}/admin/books/${bookId}`);
+}

@@ -9,7 +9,13 @@ import { Link } from '@/i18n/navigation';
 import { AutoRefresh } from '@/components/ui/auto-refresh';
 import { bookConcepts } from '@/lib/services/book-kb';
 import { loc } from '@/lib/utils';
-import { createCourseFromBookAction, mapConceptsAction, reanalyzeAction } from '../actions';
+import {
+  createCourseFromBookAction,
+  mapConceptsAction,
+  reanalyzeAction,
+  solveBookAction,
+} from '../actions';
+import { bookProblemStats } from '@/lib/services/book-problems';
 
 interface StoredPlan {
   source: 'toc' | 'headings' | 'chunks';
@@ -28,7 +34,7 @@ export default async function BookPage({
   if (!book) notFound();
   const t = await getTranslations('books');
   const plan = book.plan as StoredPlan | null;
-  const [concepts, running, methods] = await Promise.all([
+  const [concepts, running, methods, solved, solving] = await Promise.all([
     bookConcepts(id),
     db.job.count({
       where: {
@@ -38,11 +44,22 @@ export default async function BookPage({
       },
     }),
     db.kbItem.count({ where: { type: 'method', sourceRef: { startsWith: `book:${id}:` } } }),
+    bookProblemStats(id),
+    db.job.count({
+      where: {
+        type: { in: ['book.solve', 'book.solve_all'] },
+        status: { in: ['queued', 'running'] },
+        payload: { path: ['bookId'], equals: id },
+      },
+    }),
   ]);
+  const ts = await getTranslations('bookSolutions');
   return (
     <div className="space-y-4">
       <AutoRefresh
-        active={running > 0 || book.status === 'uploaded' || book.status === 'extracted'}
+        active={
+          running > 0 || solving > 0 || book.status === 'uploaded' || book.status === 'extracted'
+        }
       />
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">{book.title}</h1>
@@ -102,6 +119,37 @@ export default async function BookPage({
               </Button>
             </form>
           </div>
+        </Card>
+      )}
+      {plan && (
+        <Card className="space-y-2" data-testid="book-solutions-card">
+          <div className="flex flex-wrap items-center gap-2">
+            <CardTitle className="mr-auto text-base">{ts('title')}</CardTitle>
+            {solving > 0 && <Badge tone="muted">{ts('solving')}</Badge>}
+            <form action={solveBookAction.bind(null, book.id)}>
+              <Button type="submit" size="sm" variant="outline" data-testid="book-solve">
+                {solved.total ? ts('resolve') : ts('solve')}
+              </Button>
+            </form>
+          </div>
+          <p className="text-sm text-muted-foreground">{ts('cardHint')}</p>
+          <p className="text-sm" data-testid="book-solved">
+            {ts('stats', {
+              n: solved.total,
+              sections: solved.sections,
+              verified: solved.verified,
+              rejected: solved.rejected,
+            })}
+          </p>
+          {solved.total > 0 && (
+            <Link
+              href={`/admin/books/${book.id}/solutions`}
+              className="text-sm text-primary underline"
+              data-testid="book-solutions-link"
+            >
+              {ts('open')} →
+            </Link>
+          )}
         </Card>
       )}
       {plan && (

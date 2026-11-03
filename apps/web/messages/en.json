@@ -583,7 +583,8 @@
     "allDone": "Course complete! Congratulations.",
     "practiceConcept": "Practice this concept",
     "emptyHint": "Courses are ordered lessons that follow a textbook; the admin adds them. Meanwhile, learn topic by topic with AI lessons.",
-    "emptyCta": "Go to topics"
+    "emptyCta": "Go to topics",
+    "solutions": "Worked solutions ({n})"
   },
   "books": {
     "title": "Books (literature)",
@@ -1022,5 +1023,23 @@
     "answer": "Answer:",
     "show": "Show",
     "hide": "Hide"
+  },
+  "bookSolutions": {
+    "title": "Worked solutions",
+    "solve": "Solve all exercises",
+    "resolve": "Solve again",
+    "solving": "Solving…",
+    "cardHint": "The AI finds every exercise and test item in the book and writes its complete step-by-step solution, like a teacher's model solution. Numeric answers are re-computed with SymPy; on a mismatch the exercise is solved again. Students see these solutions on every lesson page of the course.",
+    "stats": "{n} exercises in {sections} sections; confirmed by SymPy: {verified}, mismatched: {rejected}",
+    "open": "Open the solutions",
+    "none": "No solved exercises in this section yet.",
+    "page": "p. {n}",
+    "checked": "SymPy ✓",
+    "mismatch": "Check mismatch",
+    "showSolution": "Show the solution",
+    "answer": "Answer",
+    "lessonTitle": "{title}: textbook exercises solved",
+    "hint": "Try the exercise yourself first, then open the solution and compare.",
+    "pagesRange": "pp. {from}–{to}"
   }
 }

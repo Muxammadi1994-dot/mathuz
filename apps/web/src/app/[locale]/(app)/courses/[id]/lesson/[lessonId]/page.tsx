@@ -13,6 +13,7 @@ import { openNotes } from '@/lib/services/review';
 import { ReviewNotes } from '@/components/review/review-notes';
 import { voiceProvider } from '@/lib/voice/provider';
 import { StagePlayerClient } from '@/components/stage/stage-loader';
+import { courseLessonProblems } from '@/lib/services/book-problems';
 
 /** A course lesson taught on the board by the AI; resumes from the saved step (SPEC-2 §4). */
 export default async function CourseLessonPage({
@@ -41,10 +42,13 @@ export default async function CourseLessonPage({
     user.role === 'student' && r.state === 'ready'
       ? await openNotes(user.id, locale, { limit: 3 })
       : [];
-  const next = await db.courseLesson.findFirst({
-    where: { courseId: id, order: lesson.order + 1 },
-    select: { id: true },
-  });
+  const [next, problems] = await Promise.all([
+    db.courseLesson.findFirst({
+      where: { courseId: id, order: lesson.order + 1 },
+      select: { id: true },
+    }),
+    courseLessonProblems(lesson.id),
+  ]);
   return (
     <div className="space-y-2">
       <nav className="flex items-center justify-between text-sm">
@@ -52,6 +56,18 @@ export default async function CourseLessonPage({
           ← {lesson.course.title}
         </Link>
         <span className="text-muted-foreground">
+          {problems.length > 0 && (
+            <>
+              <Link
+                href={`/courses/${id}/lesson/${lesson.id}/solutions`}
+                className="text-primary underline underline-offset-2"
+                data-testid="lesson-solutions"
+              >
+                {t('solutions', { n: problems.length })}
+              </Link>
+              {' · '}
+            </>
+          )}
           {t('lesson', { n: lesson.order + 1 })}
           {next && (
             <>

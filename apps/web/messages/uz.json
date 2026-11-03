@@ -583,7 +583,8 @@
     "allDone": "Kurs tugadi! Tabriklaymiz.",
     "practiceConcept": "Shu tushuncha bo‘yicha mashq",
     "emptyHint": "Kurslar — darslik bo'yicha tartibli darslar to'plami. Ular admin tomonidan qo'shiladi. Hozircha mavzular bo'yicha AI darslarni o'rganishingiz mumkin.",
-    "emptyCta": "Mavzularga o'tish"
+    "emptyCta": "Mavzularga o'tish",
+    "solutions": "Masalalar yechimi ({n})"
   },
   "books": {
     "title": "Kitoblar (adabiyotlar)",
@@ -1022,5 +1023,23 @@
     "answer": "Javob:",
     "show": "Ko'rsatish",
     "hide": "Yashirish"
+  },
+  "bookSolutions": {
+    "title": "Masalalar yechimi (to'liq ishlanishi)",
+    "solve": "Barcha masalalarni yechish",
+    "resolve": "Qayta yechish",
+    "solving": "Yechilmoqda…",
+    "cardHint": "AI kitobdagi har bir mashq va test topshirig'ini topadi va ustoz daftarda yozgandek bosqichma-bosqich to'liq yechadi. Sonli javoblar SymPy bilan qayta hisoblanadi; mos kelmasa, masala qayta yechiladi. Kursdagi har dars sahifasida o'quvchilar shu yechimlarni ko'radi.",
+    "stats": "{n} ta masala, {sections} ta bo'lim; SymPy tasdiqladi: {verified}, mos kelmadi: {rejected}",
+    "open": "Yechimlarni ko'rish",
+    "none": "Bu bo'limda hali yechilgan masala yo'q.",
+    "page": "{n}-bet",
+    "checked": "SymPy ✓",
+    "mismatch": "Tekshiruv mos kelmadi",
+    "showSolution": "Yechimni ko'rsatish",
+    "answer": "Javob",
+    "lessonTitle": "{title}: kitobdagi masalalar yechimi",
+    "hint": "Avval masalani o'zingiz yechib ko'ring, keyin yechimni oching va solishtiring.",
+    "pagesRange": "{from}–{to}-betlar"
   }
 }

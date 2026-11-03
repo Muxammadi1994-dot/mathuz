@@ -668,6 +668,7 @@ model Book {
   pages       BookPage[]
   courses     Course[]
   skills      BookSkill[]
+  problems    BookProblem[]
 
   @@map("books")
 }
@@ -680,6 +681,32 @@ model BookPage {
 
   @@id([bookId, pageNo])
   @@map("book_pages")
+}
+
+/// Every exercise of a book (or problem collection) with its full worked solution ("to'liq ishlanishi").
+model BookProblem {
+  id        String   @id @default(cuid())
+  bookId    String   @map("book_id")
+  /// index of the plan lesson (section) the exercise belongs to
+  lessonIdx Int      @map("lesson_idx")
+  pageNo    Int      @map("page_no")
+  /// order within the section
+  order     Int
+  label     String
+  statement String
+  choices   String[]
+  steps     String[]
+  answer    String
+  /// SymPy expression for the numeric answer ('' when not numeric)
+  verify    String   @default("")
+  /// true: SymPy agrees with the answer; false: it does not; null: not checkable
+  verified  Boolean?
+  locale    String
+  createdAt DateTime @default(now()) @map("created_at")
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId, lessonIdx, order])
+  @@map("book_problems")
 }
 
 /// A course: an ordered list of lessons, built from a topic list or from a book.

@@ -17,6 +17,7 @@ import { linkToTopic } from '../services/kb';
 import { trackSkillsOrdered } from '../services/curriculum';
 import { processBook } from '../services/books';
 import { extractBookMethods, mapBookConcepts } from '../services/book-kb';
+import { bookPlanLessons, solveBookLesson } from '../services/book-problems';
 import {
   LESSON_JOB,
   pregenerateCourse,
@@ -258,6 +259,40 @@ registerHandler('book.map_concepts', async (p, job) => {
 registerHandler('book.methods', async (p, job) => {
   await assertBudget();
   return extractBookMethods(String(p.bookId), job.createdBy);
+});
+
+/**
+ * Full worked solutions of a whole book: the sections are solved one after another (one job each, so a failure
+ * only retries that section and the AI is not flooded with parallel calls).
+ */
+registerHandler('book.solve_all', async (p, job) => {
+  const bookId = String(p.bookId);
+  const book = await db.book.findUniqueOrThrow({ where: { id: bookId } });
+  const n = bookPlanLessons(book.plan).length;
+  if (n)
+    await enqueueAndStart(
+      'book.solve',
+      { bookId, lessonIdx: 0, chain: true },
+      { createdBy: job.createdBy ?? undefined },
+    );
+  return { sections: n };
+});
+
+registerHandler('book.solve', async (p, job) => {
+  await assertBudget();
+  const bookId = String(p.bookId);
+  const idx = Number(p.lessonIdx);
+  const r = await solveBookLesson(bookId, idx, job.createdBy);
+  if (p.chain) {
+    const book = await db.book.findUniqueOrThrow({ where: { id: bookId } });
+    if (idx + 1 < bookPlanLessons(book.plan).length)
+      await enqueueAndStart(
+        'book.solve',
+        { bookId, lessonIdx: idx + 1, chain: true },
+        { createdBy: job.createdBy ?? undefined },
+      );
+  }
+  return r;
 });
 
 /** Writes a board lesson (plan → segments → check) and stores it for every student. */

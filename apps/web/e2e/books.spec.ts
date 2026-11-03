@@ -17,7 +17,12 @@ async function textbook(): Promise<Buffer> {
     '3. Skalyar ko`paytma ........ 5',
   ]);
   page(['1. Vektorlar', 'Vektor - yo`nalishga ega kesma. Uning uzunligi va yo`nalishi bor.']);
-  page(['Vektorlar haqida davomi va misollar.']);
+  page([
+    'Vektorlar haqida davomi va misollar.',
+    'Mashqlar',
+    '1) AB vektorning uzunligini toping.',
+    '2) Ikki vektor qachon teng bo`ladi?',
+  ]);
   page(['2. Vektorlarni qo`shish', 'Uchburchak qoidasi va parallelogramm qoidasi.']);
   page(['Qo`shishga doir mashqlar.']);
   page(['3. Skalyar ko`paytma', 'a*b = |a||b|cos(phi) formulasi.']);
@@ -52,10 +57,23 @@ test('admin uploads a textbook: the TOC becomes the plan, a course is created an
   // …and it learns how the book teaches them (methodology for the AI teacher)
   await expect(page.getByTestId('book-methods')).not.toContainText(' 0 ', { timeout: 30_000 });
 
+  // every exercise gets a full worked solution (demo mode: the exercises are found, solutions are placeholders)
+  await page.getByTestId('book-solve').click();
+  await expect(page.getByTestId('book-solved')).toContainText('2 ta masala', { timeout: 30_000 });
+  await page.getByTestId('book-solutions-link').click();
+  await expect(page.getByTestId('book-problem')).toHaveCount(2);
+  await expect(page.getByTestId('book-problem').first()).toContainText('AB vektorning uzunligini');
+  await page.getByTestId('book-solution').first().locator('summary').click();
+  await expect(page.getByTestId('book-solution').first()).toContainText('Javob');
+  await page.goBack();
+
   await page.getByTestId('book-create-course').click();
   await expect(page.getByTestId('plan-list').locator('li')).toHaveCount(3);
   await page.getByTestId('plan-list').locator('li').first().getByRole('link').click();
   await expect(page.getByTestId('stage-material')).toContainText('yo`nalishga ega kesma', {
     timeout: 90_000,
   });
+  // the lesson links to its pages' worked solutions
+  await page.getByTestId('lesson-solutions').click();
+  await expect(page.getByTestId('book-problem')).toHaveCount(2);
 });
