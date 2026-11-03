@@ -142,6 +142,7 @@ Maktab darsligi yoki tanlangan kitob asosidagi to'liq kurs. AI o'qituvchi kitobd
 2. Dars doskada o'tadi — yuqoridagi «Doskadagi dars» bo'limiga qarang.
 3. Dars ostidagi tushuncha nomlarini bosing — shu mavzu bo'yicha mashq ochiladi.
 4. Mavzular sahifasida «Kitobda: …, 3–6-betlar» havolasi bo'lsa — mavzu shu kitobda qayerda ekanini bildiradi.
+5. Dars tepasidagi «Masalalar yechimi (N)» — shu dars betlaridagi kitob mashqlarining to'liq ishlanishi. Avval o'zingiz yeching, keyin «Yechimni ko'rsatish»ni bosib solishtiring.
 
 Sahifa: `/courses`
 
@@ -513,6 +514,9 @@ Darslik PDF'ini yuklasangiz, tizim mundarijani topadi, darslarni bilim bazasiga 
 2. Tahlildan so'ng «Dars rejasi»ni tekshiring; kerak bo'lsa «Qayta tahlil» yoki «Bazaga qayta bog'lash».
 3. «Shu reja bo'yicha kurs yaratish» → «Kurslar»da rejani tahrirlang (har qatorda bitta dars).
 4. «Darslarni oldindan yozish» — kurs darslari oldindan tayyorlanadi; so'ng «Nashr qilish».
+5. «Masalalar yechimi» kartasi → «Barcha masalalarni yechish»: AI kitobdagi har bir mashq va test topshirig'ini bo'limma-bo'lim topib, bosqichma-bosqich to'liq yechadi. Sonli javoblarni SymPy qayta hisoblaydi («SymPy ✓»), mos kelmasa masala qayta yechiladi; baribir mos kelmaganlari «Tekshiruv mos kelmadi» belgisi bilan ko'rinadi — ularni tekshirib chiqing. Yechimlar kursning har bir darsida o'quvchilarga ko'rinadi. Masalalar to'plamini (masalan, test to'plami) ham shu yo'l bilan yuklash mumkin.
+
+> 💡 Faqat foydalanish huquqi bor kitob va to'plamlarni yuklang (sotib olingan, muallif ruxsat bergan yoki rasmiy ochiq nashr). Yechimlar faqat platforma ichida, ro'yxatdan o'tgan o'quvchilarga ko'rsatiladi.
 
 Sahifa: `/admin/books`
 
