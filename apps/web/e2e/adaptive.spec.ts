@@ -14,9 +14,11 @@ test('new student: diagnostic → personal daily plan', async ({ page }) => {
   const choice = page.getByTestId('choice-B');
   // wait until the question is rendered before deciding its type
   await expect(choice.or(page.getByTestId('answer-input'))).toBeVisible();
-  if (await choice.isVisible()) await choice.click();
-  else await page.getByTestId('answer-input').fill('3');
-  await page.getByTestId('diag-next').click();
+  // (a formula question swaps its plain field for the MathLive editor once it loads — skip it then)
+  if (await choice.isVisible()) {
+    await choice.click();
+    await page.getByTestId('diag-next').click();
+  } else await page.getByTestId('diag-skip').click();
   for (let i = 2; i <= total; i++) {
     await expect(page.getByTestId('diag-progress')).toContainText(`${i} /`);
     await page.getByTestId('diag-skip').click();
