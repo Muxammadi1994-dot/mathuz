@@ -3,6 +3,7 @@
 # Run it in the background so a dropped SSH connection does not stop it:
 #   cd ~/mathuz && nohup bash deploy/update.sh > ~/update.log 2>&1 &
 #   tail -f ~/update.log        (Ctrl+C only stops watching, not the update)
+# Every run is also appended to ~/mathuz-update.log (kept even if the command is started twice).
 # Safe by design — whenever a step fails, the site keeps (or gets back) the previous version:
 #   1. the running version is remembered (deploy/.last-good) and its images kept (tag :rollback)
 #   2. new images are downloaded — on failure nothing changes
@@ -12,15 +13,21 @@ set -eu
 cd "$(dirname "$0")/.."
 C="docker compose -f deploy/docker-compose.yml --env-file deploy/.env"
 
-if [ "${MATHUZ_UPDATE_STAGE:-}" != 2 ]; then
+if [ "${MATHUZ_UPDATE_STAGE:-}" != 2 ] && [ -z "${MATHUZ_UPDATE_LOGGED:-}" ]; then
   # only one update at a time (the lock goes away by itself when the update ends, even if it is killed)
   if command -v flock >/dev/null 2>&1; then
     exec 9> "${TMPDIR:-/tmp}/mathuz-update.lock"
     if ! flock -n 9; then
-      echo "== another update is still running (see ~/update.log); try again when it has finished"
+      echo "== another update is still running — follow it with: tail -f ~/mathuz-update.log"
       exit 1
     fi
   fi
+  # every update is also appended to its own log, so starting a second one cannot wipe the first one's output
+  MATHUZ_UPDATE_LOGGED=1 sh deploy/update.sh "$@" 2>&1 | tee -a "$HOME/mathuz-update.log"
+  exit 0
+fi
+
+if [ "${MATHUZ_UPDATE_STAGE:-}" != 2 ]; then
   echo "== $(date '+%F %T') update started"
   prev_commit="$(git rev-parse --short HEAD)"
   if [ -f "$HOME/.ssh/mathuz_deploy" ]; then
