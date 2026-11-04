@@ -18,6 +18,8 @@ import { GOLDEN_REGISTRY } from './registry';
 
 export interface GoldenLesson {
   topicId: string;
+  /** set for a lesson on ONE concept of the chapter (served at /stage/concept/<id>); unset = the chapter lesson */
+  conceptId?: string;
   locale: Locale;
   /** school grade, or null for exam preparation */
   grade: number | null;
@@ -28,7 +30,7 @@ export interface GoldenLesson {
 export const GOLDEN_LESSONS: GoldenLesson[] = GOLDEN_REGISTRY;
 
 export function goldenLesson(topicId: string, locale: Locale): GoldenLesson | undefined {
-  return GOLDEN_LESSONS.find((g) => g.topicId === topicId && g.locale === locale);
+  return GOLDEN_LESSONS.find((g) => !g.conceptId && g.topicId === topicId && g.locale === locale);
 }
 
 /** The stored (board player) form of a golden lesson. */

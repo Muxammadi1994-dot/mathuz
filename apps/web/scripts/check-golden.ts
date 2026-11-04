@@ -9,6 +9,11 @@ import { buildCurriculum, PROGRAMS } from '@mathuz/content';
 import { checkMaterial, checkSegment } from '../src/lib/lesson/check';
 
 const cur = buildCurriculum();
+const concepts = new Set([
+  ...cur.tracks.flatMap((t) =>
+    t.units.flatMap((u) => u.topics.flatMap((x) => x.skills.map((k) => k.id))),
+  ),
+]);
 const topics = new Set([
   ...cur.tracks.flatMap((t) => t.units.flatMap((u) => u.topics.map((x) => x.id))),
   ...PROGRAMS.flatMap((p) => p.stages.flatMap((s) => s.topics.map((x) => x.id))),
@@ -18,6 +23,7 @@ for (const f of process.argv.slice(2)) {
   const g = ((await import(resolve(f))) as { lesson: GoldenLesson }).lesson;
   const issues: string[] = [];
   if (!topics.has(g.topicId)) issues.push(`unknown topicId ${g.topicId}`);
+  if (g.conceptId && !concepts.has(g.conceptId)) issues.push(`unknown conceptId ${g.conceptId}`);
   issues.push(...goldenIssues(g));
   g.segments.forEach((s, i) =>
     checkSegment(s).forEach((x) => issues.push(`${g.plan.segments[i]?.id}: ${x}`)),
@@ -33,7 +39,7 @@ for (const f of process.argv.slice(2)) {
   if (checks < 3) issues.push(`only ${checks} checks (≥3)`);
   l.steps.forEach((s, i) => s.say.length <= 40 && issues.push(`step ${i + 1}: "say" too short`));
   console.log(
-    `${issues.length ? '✗' : '✓'} ${g.topicId}.${g.locale}: ${g.plan.segments.length} segments, ${l.steps.length} steps, ${checks} checks`,
+    `${issues.length ? '✗' : '✓'} ${g.conceptId ?? g.topicId}.${g.locale}: ${g.plan.segments.length} segments, ${l.steps.length} steps, ${checks} checks`,
   );
   for (const x of issues) console.log(`   - ${x}`);
   bad += issues.length ? 1 : 0;

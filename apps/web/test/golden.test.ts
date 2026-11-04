@@ -12,11 +12,11 @@ const topics = new Set([
 /** The golden reserve is the quality bar: every lesson must pass the same checks as AI lessons, and more. */
 describe('golden lessons', () => {
   it('are unique per topic and language', () => {
-    const keys = GOLDEN_LESSONS.map((g) => `${g.topicId}.${g.locale}`);
+    const keys = GOLDEN_LESSONS.map((g) => `${g.conceptId ?? g.topicId}.${g.locale}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
   for (const g of GOLDEN_LESSONS) {
-    describe(`${g.topicId}.${g.locale}`, () => {
+    describe(`${g.conceptId ?? g.topicId}.${g.locale}`, () => {
       it('belongs to an existing topic and is structurally valid', () => {
         expect(topics.has(g.topicId), g.topicId).toBe(true);
         expect(goldenIssues(g)).toEqual([]);
