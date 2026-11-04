@@ -113,3 +113,30 @@ test('a wrong check answer: the teacher works another example on the board, then
   await expect(page.getByTestId('stage-detour-check')).toHaveCount(0);
   await expect(page.getByTestId('stage')).toHaveAttribute('data-status', /playing|check|done/);
 });
+
+test('a chapter is taught in several concept lessons; practice after a lesson has three levels', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await registerStudent(page);
+  await subscribe(page);
+  await page.goto('/en/learn/school-g7-s2');
+  const links = page.getByTestId('concept-lessons').getByTestId('concept-lesson-link');
+  expect(await links.count()).toBeGreaterThan(1);
+  await links.first().click();
+  await expect(page).toHaveURL(/\/stage\/concept\//);
+  // the (demo) AI writes the concept lesson on the first visit
+  await expect(page.getByTestId('stage-material').locator('section[data-ref]').first()).toBeVisible(
+    {
+      timeout: 60_000,
+    },
+  );
+  await expect(page.getByTestId('next-concept')).toBeVisible();
+
+  // level C practice of the same concept
+  const skill = page.url().split('/stage/concept/')[1]!.split(/[?#]/)[0];
+  await page.goto(`/en/practice/${skill}?level=c`);
+  await expect(page.getByTestId('practice-level')).toContainText('Level C');
+  await expect(page.getByTestId('question-stem')).toBeVisible();
+});

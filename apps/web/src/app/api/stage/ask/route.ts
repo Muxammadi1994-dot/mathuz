@@ -6,11 +6,12 @@ import { AiLimitError, assertWithinLimit, recordUsage } from '@/lib/ai/usage';
 import { loadStage, stageContext } from '@/lib/services/stage';
 import { textStream } from '@/lib/ai/stream';
 import '@/lib/services/courses';
+import '@/lib/services/concept-lessons';
 
 export const dynamic = 'force-dynamic';
 
 const schema = z.object({
-  source: z.object({ kind: z.enum(['topic', 'course']), id: z.string().min(1) }),
+  source: z.object({ kind: z.enum(['topic', 'course', 'concept']), id: z.string().min(1) }),
   step: z.number().int().min(0),
   question: z.string().trim().min(1).max(1000),
   locale: z.enum(['uz', 'ru', 'en']),

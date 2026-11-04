@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth/guard';
 import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { resolveTopicStage, weakPrerequisites } from '@/lib/services/lesson-engine';
+import { topicSkills } from '@/lib/services/curriculum';
 import '@/lib/jobs/handlers';
 import { voiceProvider } from '@/lib/voice/provider';
 import { StageAccess } from '@/components/stage/stage-access';
@@ -58,6 +59,7 @@ export default async function TopicStage({
       ? await openNotes(user.id, locale, { limit: 3, topicId })
       : [];
   const resume = saved && !saved.completed ? saved.step : 0;
+  const firstSkill = (await topicSkills(topicId))[0]?.id;
   return (
     <StageAccess
       r={r}
@@ -71,6 +73,7 @@ export default async function TopicStage({
           lesson={lesson}
           locale={locale}
           voice={voiceProvider()}
+          practiceSkillId={firstSkill}
           startStep={Math.min(
             Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,
             lesson.steps.length - 1,

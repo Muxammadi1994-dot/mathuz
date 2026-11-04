@@ -17,9 +17,11 @@ import {
 export async function nextQuestionAction(
   skillId: string,
   excludeId?: string,
+  level?: string,
 ): Promise<PublicQuestion | null> {
   const user = await requireUser();
-  const q = await pickNextQuestion(user.id, skillId, excludeId);
+  const lv = level === 'a' || level === 'b' || level === 'c' ? level : undefined;
+  const q = await pickNextQuestion(user.id, skillId, excludeId, lv);
   return q ? toPublic(q, await getLocale()) : null;
 }
 

@@ -206,7 +206,12 @@
     "chooseOption": "Choose an option",
     "numberPlaceholder": "e.g. 12, -3.5 or 3/4",
     "askTutor": "Ask the AI tutor",
-    "tutorThinking": "Thinking…"
+    "tutorThinking": "Thinking…",
+    "level": {
+      "a": "Level A — basic (minimum)",
+      "b": "Level B — standard",
+      "c": "Level C — exam level"
+    }
   },
   "lesson": {
     "title": "AI lesson",
@@ -231,7 +236,9 @@
     "tutor": "Tutor",
     "boardCta": "Learn this topic at the board with the AI teacher",
     "boardCtaHint": "Written by hand, explained by voice, from simple to complex — like in class",
-    "showAnswer": "Show the right answer"
+    "showAnswer": "Show the right answer",
+    "conceptLessons": "Chapter lessons: {n} (one concept each)",
+    "conceptReady": "ready"
   },
   "admin": {
     "usageTitle": "AI costs",
@@ -580,7 +587,15 @@
     "backToLessonFlow": "Continue the lesson",
     "remedialLoading": "The teacher is preparing another example…",
     "remedialStart": "Let's look at another example",
-    "skipPart": "I know this — go to “{title}”"
+    "skipPart": "I know this — go to “{title}”",
+    "chapter": "Back to the chapter",
+    "conceptOf": "lesson {n} of {total}",
+    "practiceLevels": "Practice: choose your level",
+    "practiceLevel": {
+      "a": "A — basic",
+      "b": "B — standard",
+      "c": "C — exam"
+    }
   },
   "courses": {
     "title": "Courses",

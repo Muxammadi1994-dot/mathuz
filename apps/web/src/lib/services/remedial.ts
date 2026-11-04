@@ -13,6 +13,9 @@ import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage } from '../ai/usage';
 import { checkSegment } from '../lesson/check';
 import { loadStage, stageContext, type StageSource } from './stage';
+// register the course and concept lesson sources
+import './courses';
+import './concept-lessons';
 
 /** A usable detour: board steps that pass the lesson checker and end with a valid check question. */
 function usable(steps: StageStep[], original: string): boolean {

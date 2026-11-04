@@ -36,6 +36,16 @@ async function lessonInfo(source: StageSource, locale: string): Promise<LessonIn
       href: `/stage/topic/${topic.id}`,
     };
   }
+  if (source.kind === 'concept') {
+    const skill = await db.skill.findUnique({ where: { id: source.id } });
+    if (!skill) return null;
+    return {
+      title: loc(skill.title, locale),
+      skillIds: [skill.id],
+      topicId: skill.topicId,
+      href: `/stage/concept/${skill.id}`,
+    };
+  }
   const lesson = await db.courseLesson.findUnique({ where: { id: source.id } });
   if (!lesson) return null;
   return {

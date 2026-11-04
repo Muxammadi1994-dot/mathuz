@@ -14,12 +14,15 @@ export async function saveStageProgressAction(
 ) {
   const user = await requireUser();
   if (source.kind === 'course') await saveCourseProgress(user.id, source.id, step, completed);
-  else
+  else {
+    // concept lessons share the progress table under a "c:" key
+    const key = source.kind === 'concept' ? `c:${source.id}` : source.id;
     await db.stageProgress.upsert({
-      where: { userId_topicId: { userId: user.id, topicId: source.id } },
+      where: { userId_topicId: { userId: user.id, topicId: key } },
       update: { step, completed },
-      create: { userId: user.id, topicId: source.id, step, completed },
+      create: { userId: user.id, topicId: key, step, completed },
     });
+  }
 }
 
 /** End of a lesson: a student gets a personal homework on the lesson's concepts (no AI cost). */
@@ -57,7 +60,10 @@ export async function remedialAction(
   const l = (['uz', 'ru', 'en'].includes(locale) ? locale : 'uz') as 'uz' | 'ru' | 'en';
   return remedialFor(
     user.id,
-    { kind: source.kind === 'course' ? 'course' : 'topic', id: String(source.id).slice(0, 100) },
+    {
+      kind: source.kind === 'course' ? 'course' : source.kind === 'concept' ? 'concept' : 'topic',
+      id: String(source.id).slice(0, 100),
+    },
     l,
     Math.max(0, Math.floor(Number(step) || 0)),
     Math.max(0, Math.floor(Number(picked) || 0)),

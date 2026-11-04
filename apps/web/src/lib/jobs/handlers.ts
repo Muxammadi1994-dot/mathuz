@@ -298,6 +298,13 @@ registerHandler('book.solve', async (p, job) => {
 /** Writes a board lesson (plan → segments → check) and stores it for every student. */
 registerHandler(LESSON_JOB, async (p, job) => {
   await assertBudget();
+  if (typeof p.skillId === 'string') {
+    const { runConceptLessonJob } = await import('../services/concept-lessons');
+    return runConceptLessonJob(
+      p as { skillId: string; locale: 'uz' | 'ru' | 'en'; userId?: string },
+      job.id,
+    );
+  }
   if (typeof p.lessonId === 'string')
     return runCourseLessonJob(
       p as { lessonId: string; locale: 'uz' | 'ru' | 'en'; userId?: string },

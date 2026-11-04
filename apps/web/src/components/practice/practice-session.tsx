@@ -31,12 +31,15 @@ export function PracticeSession({
   initial,
   initialMastery,
   tutor = true,
+  level,
 }: {
   skillId: string;
   initial: PublicQuestion | null;
   initialMastery: number;
   /** Show the Socratic AI tutor after wrong answers. */
   tutor?: boolean;
+  /** fixed practice level after a lesson (a / b / c); otherwise adaptive */
+  level?: string;
 }) {
   const t = useTranslations('practice');
   const tb = useTranslations('board');
@@ -91,7 +94,7 @@ export function PracticeSession({
     });
 
   const showSolution = () => start(async () => setSolution(await solutionAction(q.id)));
-  const next = () => start(async () => reset(await nextQuestionAction(skillId, q.id)));
+  const next = () => start(async () => reset(await nextQuestionAction(skillId, q.id, level)));
 
   return (
     <div className="space-y-4">

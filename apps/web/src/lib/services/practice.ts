@@ -36,15 +36,22 @@ export function toPublic(q: Question, locale: string): PublicQuestion {
 }
 
 /** Adaptive pick: target difficulty from mastery, prefer unseen, then previously wrong questions. */
+/** Practice levels offered after a lesson: A — minimum, B — standard, C — exam level. */
+export const LEVEL_DIFFICULTY = { a: 2, b: 3, c: 4 } as const;
+export type PracticeLevel = keyof typeof LEVEL_DIFFICULTY;
+
 export async function pickNextQuestion(
   userId: string,
   skillId: string,
   excludeId?: string,
+  level?: PracticeLevel,
 ): Promise<Question | null> {
   const mastery = await db.skillMastery.findUnique({
     where: { userId_skillId: { userId, skillId } },
   });
-  const target = targetDifficulty(mastery?.pKnown ?? DEFAULT_BKT.pInit);
+  const target = level
+    ? LEVEL_DIFFICULTY[level]
+    : targetDifficulty(mastery?.pKnown ?? DEFAULT_BKT.pInit);
   const questions = await db.question.findMany({
     where: { skillId, reviewStatus: { in: [...PUBLISHED] } },
   });

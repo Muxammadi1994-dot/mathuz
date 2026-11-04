@@ -4,7 +4,10 @@ import { storedTopicStage } from './lesson-engine';
 
 export const STAGE_LEVEL = 'stage';
 
-export type StageSource = { kind: 'topic'; id: string } | { kind: 'course'; id: string };
+export type StageSource =
+  | { kind: 'topic'; id: string }
+  | { kind: 'course'; id: string }
+  | { kind: 'concept'; id: string };
 
 type Resolver = (id: string, locale: Locale, userId: string) => Promise<StageLesson | null>;
 const resolvers: Partial<Record<StageSource['kind'], Resolver>> = {

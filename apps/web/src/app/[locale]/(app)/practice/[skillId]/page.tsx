@@ -10,16 +10,20 @@ import { PracticeSession } from '@/components/practice/practice-session';
 
 export default async function PracticePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; skillId: string }>;
+  searchParams: Promise<{ level?: string }>;
 }) {
   const { locale, skillId } = await params;
+  const raw = (await searchParams).level;
+  const level = raw === 'a' || raw === 'b' || raw === 'c' ? raw : undefined;
   setRequestLocale(locale);
   const user = await requireUser();
   const skill = await getSkill(skillId);
   if (!skill) notFound();
   const t = await getTranslations('practice');
-  const q = await pickNextQuestion(user.id, skillId);
+  const q = await pickNextQuestion(user.id, skillId, undefined, level);
   const m = await db.skillMastery.findUnique({
     where: { userId_skillId: { userId: user.id, skillId } },
   });
@@ -31,10 +35,16 @@ export default async function PracticePage({
       <h1 className="text-xl font-bold">
         {t('title')}: {loc(skill.title, locale)}
       </h1>
+      {level && (
+        <p className="text-sm text-muted-foreground" data-testid="practice-level">
+          {t(`level.${level}`)}
+        </p>
+      )}
       <PracticeSession
         skillId={skillId}
         initial={q ? toPublic(q, locale) : null}
         initialMastery={m?.pKnown ?? 0}
+        level={level}
       />
     </div>
   );

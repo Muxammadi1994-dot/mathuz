@@ -1,3 +1,5 @@
+import { loc } from '@/lib/utils';
+import { conceptLessonsReady } from '@/lib/services/concept-lessons';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Presentation } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -22,7 +24,13 @@ export default async function LearnPage({
   const topic = await db.topic.findUnique({ where: { id: topicId } });
   if (!topic) notFound();
   const skills = await topicSkills(topicId);
-  const refs = await bookRefs(skills.map((s) => s.id));
+  const [refs, ready] = await Promise.all([
+    bookRefs(skills.map((s) => s.id)),
+    conceptLessonsReady(
+      skills.map((s) => s.id),
+      locale,
+    ),
+  ]);
   const t = await getTranslations('books');
   const tl = await getTranslations('lesson');
   return (
@@ -40,6 +48,34 @@ export default async function LearnPage({
           <span className="block text-xs text-muted-foreground">{tl('boardCtaHint')}</span>
         </span>
       </Link>
+      {skills.length > 1 && (
+        // the chapter is taught in several lessons, one concept each (the board lesson above is the overview)
+        <section
+          className="space-y-2 rounded-xl border border-border p-3"
+          data-testid="concept-lessons"
+        >
+          <p className="text-sm font-medium">{tl('conceptLessons', { n: skills.length })}</p>
+          <ol className="grid gap-1 sm:grid-cols-2">
+            {skills.map((s, i) => (
+              <li key={s.id}>
+                <Link
+                  href={`/stage/concept/${s.id}`}
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted"
+                  data-testid="concept-lesson-link"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-primary">
+                    {i + 1}
+                  </span>
+                  <span className="flex-1">{loc(s.title, locale)}</span>
+                  {ready.has(s.id) && (
+                    <span className="text-xs text-success">{tl('conceptReady')}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {refs.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="book-refs">
           <span className="text-muted-foreground">{t('inBooks')}:</span>

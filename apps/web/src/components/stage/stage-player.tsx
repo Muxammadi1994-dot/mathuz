@@ -57,12 +57,15 @@ export function StagePlayer({
   locale,
   voice,
   startStep = 0,
+  practiceSkillId,
 }: {
   source: StageSource;
   lesson: StageLesson;
   locale: string;
   voice: VoiceProviderId;
   startStep?: number;
+  /** the concept practised after the lesson in three levels (A / B / C) */
+  practiceSkillId?: string;
 }) {
   const t = useTranslations('stage');
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
@@ -642,6 +645,23 @@ export function StagePlayer({
             <p className="text-center font-medium text-success" data-testid="stage-done">
               {t('done')}
             </p>
+          )}
+          {status === 'done' && practiceSkillId && (
+            <Card className="space-y-2" data-testid="stage-practice-levels">
+              <p className="text-sm font-medium">{t('practiceLevels')}</p>
+              <div className="flex flex-wrap gap-2">
+                {(['a', 'b', 'c'] as const).map((lv) => (
+                  <Button key={lv} asChild size="sm" variant={lv === 'b' ? 'default' : 'outline'}>
+                    <a
+                      href={`/${locale}/practice/${practiceSkillId}?level=${lv}`}
+                      data-testid={`stage-practice-${lv}`}
+                    >
+                      {t(`practiceLevel.${lv}`)}
+                    </a>
+                  </Button>
+                ))}
+              </div>
+            </Card>
           )}
           {status === 'done' && homework && (
             <Card

@@ -220,37 +220,38 @@ model Topic {
 /// A concept / skill of the common knowledge base (SPEC-3 §1). `topicId` is its "home" topic; other programs
 /// include it through `topic_skills`.
 model Skill {
-  id        String         @id
-  topicId   String         @map("topic_id")
-  order     Int
-  title     Json
+  id             String          @id
+  topicId        String          @map("topic_id")
+  order          Int
+  title          Json
   /// short theory {uz,ru,en}
-  theory    Json?
+  theory         Json?
   /// worked examples
-  examples  Json?
+  examples       Json?
   /// concept | skill | method | theorem | definition
-  kind      String         @default("skill")
+  kind           String          @default("skill")
   /// arithmetic | algebra | geometry | functions | trigonometry | calculus | probability | statistics | logic | sets | combinatorics
-  area      String?
-  gradeFrom Int?           @map("grade_from")
-  gradeTo   Int?           @map("grade_to")
+  area           String?
+  gradeFrom      Int?            @map("grade_from")
+  gradeTo        Int?            @map("grade_to")
   /// draft | review | published
-  status    String         @default("published")
+  status         String          @default("published")
   /// seed | ai | book | program | manual
-  source    String         @default("seed")
-  sourceRef String?        @map("source_ref")
-  summary   Json?
+  source         String          @default("seed")
+  sourceRef      String?         @map("source_ref")
+  summary        Json?
   /// alternative names (all languages) used for de-duplication
-  aliases   String[]
-  updatedAt DateTime       @default(now()) @updatedAt @map("updated_at")
-  topic     Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
-  questions Question[]
-  mastery   SkillMastery[]
-  prereqOf  SkillEdge[]    @relation("edgeFrom")
-  requires  SkillEdge[]    @relation("edgeTo")
-  inTopics  TopicSkill[]
-  items     KbItem[]
-  bookLinks BookSkill[]
+  aliases        String[]
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updated_at")
+  topic          Topic           @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  questions      Question[]
+  mastery        SkillMastery[]
+  prereqOf       SkillEdge[]     @relation("edgeFrom")
+  requires       SkillEdge[]     @relation("edgeTo")
+  inTopics       TopicSkill[]
+  items          KbItem[]
+  bookLinks      BookSkill[]
+  conceptLessons ConceptLesson[]
 
   @@index([status])
   @@map("skills")
@@ -928,4 +929,17 @@ model StageRemedial {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("stage_remedials")
+}
+
+/// Board lesson on ONE concept (a chapter has several): written once per language and served to everyone.
+model ConceptLesson {
+  skillId     String   @map("skill_id")
+  locale      String
+  contentJson Json     @map("content_json")
+  mock        Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+  skill       Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([skillId, locale])
+  @@map("concept_lessons")
 }

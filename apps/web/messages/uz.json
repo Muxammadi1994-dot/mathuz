@@ -206,7 +206,12 @@
     "chooseOption": "Variantni tanlang",
     "numberPlaceholder": "Masalan: 12, -3.5 yoki 3/4",
     "askTutor": "AI o'qituvchidan yordam",
-    "tutorThinking": "O'ylayapman…"
+    "tutorThinking": "O'ylayapman…",
+    "level": {
+      "a": "A daraja — asosiy (minimum)",
+      "b": "B daraja — standart",
+      "c": "C daraja — imtihon darajasi"
+    }
   },
   "lesson": {
     "title": "AI dars",
@@ -231,7 +236,9 @@
     "tutor": "O'qituvchi",
     "boardCta": "Bu mavzuni AI ustoz doskada o'tadi",
     "boardCtaHint": "Qo'lda yozib, ovoz bilan, soddadan murakkabga — xuddi sinfdagidek",
-    "showAnswer": "To'g'ri javobni ko'rsatish"
+    "showAnswer": "To'g'ri javobni ko'rsatish",
+    "conceptLessons": "Bob darslari: {n} ta (har biri bitta tushuncha)",
+    "conceptReady": "tayyor"
   },
   "admin": {
     "usageTitle": "AI xarajatlari",
@@ -580,7 +587,15 @@
     "backToLessonFlow": "Darsni davom ettirish",
     "remedialLoading": "Ustoz boshqa misol tayyorlayapti…",
     "remedialStart": "Keling, boshqa misolda ko'rib chiqamiz",
-    "skipPart": "Buni bilaman — «{title}» qismiga o'tish"
+    "skipPart": "Buni bilaman — «{title}» qismiga o'tish",
+    "chapter": "Bobga qaytish",
+    "conceptOf": "{n}/{total}-dars",
+    "practiceLevels": "Mustahkamlash: o'z darajangizni tanlang",
+    "practiceLevel": {
+      "a": "A — asosiy",
+      "b": "B — standart",
+      "c": "C — imtihon"
+    }
   },
   "courses": {
     "title": "Kurslar",
