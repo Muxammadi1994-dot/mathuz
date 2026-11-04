@@ -56,5 +56,5 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ topi
     yield { type: 'summary', text: lesson.summary };
     yield { type: 'done' };
   }
-  return ndjsonStream(events());
+  return ndjsonStream(events(), req.signal);
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   MockProvider,
   costUsd,
@@ -81,7 +81,21 @@ describe('prompts & pricing', () => {
     };
     expect(costUsd(u)).toBeCloseTo(3);
     expect(costUsd({ ...u, mock: true })).toBe(0);
-    expect(costUsd({ ...u, model: 'unknown' })).toBe(0);
+  });
+  it('charges unknown models at the most expensive known rate and warns once', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const u = {
+      model: 'claude-unknown-9',
+      inputTokens: 1_000_000,
+      outputTokens: 1_000_000,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+    };
+    // most expensive known: input 4 + output 20 (opus)
+    expect(costUsd(u)).toBeCloseTo(24);
+    expect(costUsd(u)).toBeCloseTo(24);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
   it('sanitizes schema keywords not supported by structured outputs', () => {
     expect(

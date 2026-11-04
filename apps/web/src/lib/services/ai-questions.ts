@@ -1,8 +1,8 @@
 import 'server-only';
 import type { Prisma } from '@prisma/client';
 import type { AiGeneratedQuestion } from '@mathuz/ai';
-import type { Question } from '@mathuz/content';
-import { parseNumber } from '@mathuz/content';
+import type { Localized, Question } from '@mathuz/content';
+import { localizeMath, parseNumber } from '@mathuz/content';
 import { db } from '../db';
 import { env } from '../env';
 
@@ -33,6 +33,38 @@ export async function verifyGenerated(q: AiGeneratedQuestion): Promise<boolean |
   }
 }
 
+const localizeL = (t: Localized): Localized => ({
+  uz: localizeMath(t.uz, 'uz'),
+  ru: localizeMath(t.ru, 'ru'),
+  en: t.en,
+});
+
+/** A language-neutral choice text becomes a Localized one when uz / ru notation differs (as in the bank). */
+function localizeChoice(text: string): string | Localized {
+  const uz = localizeMath(text, 'uz');
+  const ru = localizeMath(text, 'ru');
+  return uz === text && ru === text ? text : { uz, ru, en: text };
+}
+
+/**
+ * The bank's uz / ru notation for AI-written texts: tg / ctg, EKUB / НОД, decimal comma, "(2; -4)" tuples.
+ * English is left unchanged; answers and answer checks stay in machine form.
+ */
+export function localizeGenerated(
+  q: AiGeneratedQuestion,
+): Pick<Question, 'stem' | 'choices' | 'solutionSteps' | 'hints'> {
+  return {
+    stem: localizeL(q.stem),
+    choices: q.choices?.map((c) => ({ id: c.id, text: localizeChoice(c.text) })),
+    solutionSteps: {
+      uz: q.solutionSteps.uz.map((t) => localizeMath(t, 'uz')),
+      ru: q.solutionSteps.ru.map((t) => localizeMath(t, 'ru')),
+      en: q.solutionSteps.en,
+    },
+    hints: q.hints.map(localizeL),
+  };
+}
+
 export function toQuestion(
   q: AiGeneratedQuestion,
   id: string,
@@ -46,8 +78,7 @@ export function toQuestion(
     skillId,
     difficulty: q.difficulty,
     type: q.type,
-    stem: q.stem,
-    choices: q.choices,
+    ...localizeGenerated(q),
     answer: q.answer,
     answerCheck:
       q.type === 'multiple_choice'
@@ -55,8 +86,6 @@ export function toQuestion(
         : q.type === 'expression'
           ? { kind: 'expression', value: q.answer, variables: ['x'] }
           : { kind: 'numeric', value: num, tolerance: Number.isInteger(num) ? 1e-6 : 0.001 },
-    solutionSteps: q.solutionSteps,
-    hints: q.hints,
     tags,
     source: 'generated',
     reviewStatus: status,

@@ -5,7 +5,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { AiLimitError, assertWithinLimit, recordUsage } from '@/lib/ai/usage';
 import { getOrCreateLesson, lessonToContext } from '@/lib/services/lessons';
-import { textStream } from '@/lib/ai/stream';
+import { meteredText, textStream } from '@/lib/ai/stream';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,17 +61,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ top
   async function* run(): AsyncGenerator<string> {
     let answer = '';
     try {
-      for await (const ev of lessonChat(getAiProvider(), {
+      const events = lessonChat(getAiProvider(), {
         locale: locale as Locale,
         topicTitle: lesson.title,
         lessonContext: lessonToContext(lesson),
         history,
         question,
-      })) {
-        if (ev.type === 'text') {
-          answer += ev.text;
-          yield ev.text;
-        } else await recordUsage(user!.id, ev.usage);
+      });
+      for await (const text of meteredText(events, (u) => recordUsage(user!.id, u))) {
+        answer += text;
+        yield text;
       }
     } catch (e) {
       if (!(e instanceof AiRefusalError)) throw e;
@@ -82,5 +81,5 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ top
       data: { conversationId: conv.id, role: 'assistant', content: answer },
     });
   }
-  return textStream(run());
+  return textStream(run(), req.signal);
 }

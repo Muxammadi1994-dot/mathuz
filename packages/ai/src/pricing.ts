@@ -26,6 +26,34 @@ export function priceTable(
   }
 }
 
+/** Rough token count of a text (≈ 4 characters per token), for when a provider reports nothing. */
+export const estimateTokens = (s: string) => Math.ceil(s.length / 4);
+
+const warnedModels = new Set<string>();
+
+/**
+ * Price of a model; a model missing from the table is charged at the most expensive known rate (field by field)
+ * so budgets and limits err on the safe side, with one warning per model name.
+ */
+export function priceOf(model: string, table = priceTable()): ModelPrice {
+  const p = table[model] ?? Object.entries(table).find(([k]) => model.startsWith(k))?.[1];
+  if (p) return p;
+  if (!warnedModels.has(model)) {
+    warnedModels.add(model);
+    console.warn(
+      `[ai] no price for model "${model}" (set AI_PRICING_JSON); charging the most expensive known rate`,
+    );
+  }
+  const all = Object.values(table);
+  const max = (k: keyof ModelPrice) => Math.max(0, ...all.map((x) => Number(x[k]) || 0));
+  return {
+    input: max('input'),
+    output: max('output'),
+    cacheRead: max('cacheRead'),
+    cacheWrite: max('cacheWrite'),
+  };
+}
+
 export function costUsd(
   u: {
     model: string;
@@ -38,8 +66,7 @@ export function costUsd(
   table = priceTable(),
 ): number {
   if (u.mock) return 0;
-  const p = table[u.model] ?? Object.entries(table).find(([k]) => u.model.startsWith(k))?.[1];
-  if (!p) return 0;
+  const p = priceOf(u.model, table);
   return (
     (u.inputTokens * p.input +
       u.outputTokens * p.output +

@@ -23,8 +23,19 @@ import { planPolicy, type LessonLevel, effectiveTier } from '../plans';
 import { loc, locList } from '../utils';
 import { topicSkills } from './curriculum';
 import { enqueueAndStart } from '../jobs/queue';
+import { mapLimit } from '../concurrency';
+
+export { mapLimit };
 
 export const LESSON_JOB = 'lesson.write';
+
+/** Dedupe keys of lesson-writing jobs: one active generation per lesson (several first viewers start one job). */
+export const lessonJobKey = {
+  topic: (topicId: string, locale: string, depth: string) =>
+    `${LESSON_JOB}:topic:${topicId}:${locale}:${depth}`,
+  course: (lessonId: string, locale: string) => `${LESSON_JOB}:course:${lessonId}:${locale}`,
+  concept: (skillId: string, locale: string) => `${LESSON_JOB}:concept:${skillId}:${locale}`,
+};
 
 export type BoardLesson = StageLesson & {
   segments?: { id: string; kind: string; title: string; firstStep: number }[];
@@ -101,24 +112,6 @@ type Progress = (p: { phase: 'plan' | 'segments'; done: number; total: number })
 /** Plan → write every segment → check → one repair → assemble. Usage is billed to `userId`. */
 /** How many lesson segments are written at the same time (API rate limits allow a few). */
 const LESSON_CONCURRENCY = Math.max(1, Number(process.env.LESSON_CONCURRENCY ?? 3) || 3);
-
-/** Promise.all with at most `limit` tasks in flight; results keep the input order. */
-export async function mapLimit<T, R>(
-  items: T[],
-  limit: number,
-  fn: (item: T, index: number) => Promise<R>,
-): Promise<R[]> {
-  const out = new Array<R>(items.length);
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) {
-      const i = next++;
-      out[i] = await fn(items[i] as T, i);
-    }
-  };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return out;
-}
 
 export async function writeLesson(
   input: EngineInput,
@@ -303,7 +296,7 @@ export async function resolveTopicStage(
       await enqueueAndStart(
         LESSON_JOB,
         { topicId, locale, depth: target, userId: user.id },
-        { createdBy: user.id },
+        { createdBy: user.id, dedupeKey: lessonJobKey.topic(topicId, locale, target) },
       );
       if (!own) return { state: 'preparing', progress: null };
     } catch (e) {
@@ -473,7 +466,7 @@ export async function resolveCourseStage(
     await enqueueAndStart(
       LESSON_JOB,
       { lessonId, locale, userId: user.id },
-      { createdBy: user.id },
+      { createdBy: user.id, dedupeKey: lessonJobKey.course(lessonId, locale) },
     );
   } catch (e) {
     if (!(e instanceof AiLimitError)) throw e;
@@ -494,7 +487,7 @@ export async function pregenerateCourse(courseId: string, locale: Locale, adminI
     await enqueueAndStart(
       LESSON_JOB,
       { lessonId: l.id, locale, userId: adminId },
-      { createdBy: adminId },
+      { createdBy: adminId, dedupeKey: lessonJobKey.course(l.id, locale) },
     );
   return lessons.length;
 }

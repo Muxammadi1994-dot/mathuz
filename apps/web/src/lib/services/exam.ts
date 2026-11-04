@@ -3,7 +3,7 @@ import type { Prisma, Question } from '@prisma/client';
 import type { AnswerCheck, ExamFormat, ExamTask } from '@mathuz/content';
 import { examMaxPoints, scoreExam } from '@mathuz/content';
 import { db } from '../db';
-import { verifyAnswer } from '../verifier';
+import { verifyResponses } from '../verifier';
 import { PLAN_LIMITS, effectiveTier } from '../plans';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { MockLimitError } from './mock';
@@ -229,35 +229,39 @@ export async function submitExam(userId: string, resultId: string) {
       (q) => [q.id, q],
     ),
   );
+  const graded = tasks.flatMap((t) => {
+    const q = qs.get(t.questionId);
+    return q ? [{ t, q, resp: state.responses[q.id] ?? '' }] : [];
+  });
+  const oks = await verifyResponses(
+    graded.map(({ q, resp }) => ({
+      check: q.answerCheck as unknown as AnswerCheck,
+      response: resp,
+    })),
+  );
   let raw = 0;
   state.tasks = [];
-  for (const t of tasks) {
-    const q = qs.get(t.questionId);
-    if (!q) continue;
-    const resp = state.responses[q.id] ?? '';
-    const ok = resp
-      ? (await verifyAnswer(q.answerCheck as unknown as AnswerCheck, resp)).correct
-      : false;
-    if (ok) raw += t.points;
-    state.tasks.push({ ...t, skillId: q.skillId, correct: ok });
-    if (resp) {
-      await db.attempt.create({
-        data: {
-          userId,
-          questionId: q.id,
-          response: resp,
-          correct: ok,
-          context: 'mock',
-          contextId: resultId,
-        },
-      });
-      await updateMastery(userId, q.skillId, {
-        correct: ok,
-        firstAttempt: true,
-        mc: q.type === 'multiple_choice',
-      });
-    }
-  }
+  graded.forEach(({ t, q }, i) => {
+    if (oks[i]) raw += t.points;
+    state.tasks!.push({ ...t, skillId: q.skillId, correct: !!oks[i] });
+  });
+  const answered = graded.map((g, i) => ({ ...g, ok: !!oks[i] })).filter((g) => g.resp);
+  await db.attempt.createMany({
+    data: answered.map(({ q, resp, ok }) => ({
+      userId,
+      questionId: q.id,
+      response: resp,
+      correct: ok,
+      context: 'mock',
+      contextId: resultId,
+    })),
+  });
+  for (const { q, ok } of answered)
+    await updateMastery(userId, q.skillId, {
+      correct: ok,
+      firstAttempt: true,
+      mc: q.type === 'multiple_choice',
+    });
   state.raw = Math.round(raw * 10) / 10;
   state.max = examMaxPoints(format);
   state.result = scoreExam(format, raw);

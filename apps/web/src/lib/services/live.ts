@@ -71,6 +71,19 @@ async function liveBoard(roomId: string) {
   return db.whiteboard.findFirstOrThrow({ where: { liveRoomId: roomId } });
 }
 
+/**
+ * Poll answer for `?rev=since`: when the room's mirrored `board_rev` (already loaded with the room) equals the
+ * client's revision, the scene JSON is not read at all; otherwise the scene is loaded and returned.
+ */
+export async function pollLiveScene(
+  room: { id: string; boardRev: number },
+  since: number,
+): Promise<{ rev: number; scene: LiveScene | null }> {
+  if (room.boardRev === since) return { rev: since, scene: null };
+  const scene = await readLiveScene(room.id);
+  return { rev: scene.rev, scene: scene.rev === since ? null : scene };
+}
+
 export async function readLiveScene(roomId: string): Promise<LiveScene> {
   return (await liveBoard(roomId)).scene as unknown as LiveScene;
 }
@@ -98,6 +111,8 @@ export async function pushLiveScene(
         where: { id: b.id },
         data: { scene: next as unknown as Prisma.InputJsonValue },
       });
+      // mirrored so polls can compare the revision without loading the scene
+      await tx.liveRoom.update({ where: { id: roomId }, data: { boardRev: next.rev } });
       return next.rev;
     },
     { isolationLevel: 'Serializable' },

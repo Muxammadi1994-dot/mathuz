@@ -95,6 +95,21 @@ function usageFrom(
   };
 }
 
+/** `message_delta` usage is cumulative; fields it leaves null keep the value from `message_start`. */
+export function mergeDeltaUsage(
+  u: AiUsage,
+  d: Partial<Record<keyof Anthropic.Beta.BetaMessageDeltaUsage, unknown>> | undefined,
+): AiUsage {
+  const n = (v: unknown, prev: number) => (typeof v === 'number' ? v : prev);
+  return {
+    ...u,
+    inputTokens: n(d?.input_tokens, u.inputTokens),
+    outputTokens: n(d?.output_tokens, u.outputTokens),
+    cacheReadTokens: n(d?.cache_read_input_tokens, u.cacheReadTokens),
+    cacheWriteTokens: n(d?.cache_creation_input_tokens, u.cacheWriteTokens),
+  };
+}
+
 /** Effort per tier: chat-like tutoring stays light and fast; offline content generation thinks harder. */
 const EFFORT: Record<ModelTier, 'low' | 'medium' | 'high'> = {
   fast: 'low',
@@ -155,18 +170,38 @@ export class ClaudeProvider implements AiProvider {
     return { data, usage: usageFrom(req.feature, res.model ?? model, res.usage) };
   }
 
+  /**
+   * Streams text. Usage is reported as it becomes known (`message_start` / `message_delta` → `usage` events), so a
+   * consumer that stops early (client disconnected) can still record the tokens. Stopping the iteration (`break`,
+   * `return()`) aborts the upstream request, so no further output tokens are generated.
+   */
   async *stream(req: StreamRequest): AsyncIterable<StreamEvent> {
     const { model, params } = this.base(req.tier, req.system, req.messages, req.maxTokens ?? 4096);
     const stream = this.client.beta.messages.stream({
       ...params,
       output_config: { effort: EFFORT[req.tier] },
     } as BetaParams);
-    for await (const ev of stream) {
-      if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta')
-        yield { type: 'text', text: ev.delta.text };
+    let completed = false;
+    let usage = usageFrom(req.feature, model, undefined);
+    try {
+      for await (const ev of stream) {
+        if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta')
+          yield { type: 'text', text: ev.delta.text };
+        else if (ev.type === 'message_start') {
+          usage = usageFrom(req.feature, ev.message.model ?? model, ev.message.usage);
+          yield { type: 'usage', usage };
+        } else if (ev.type === 'message_delta') {
+          usage = mergeDeltaUsage(usage, ev.usage);
+          yield { type: 'usage', usage };
+        }
+      }
+      const final = await stream.finalMessage();
+      completed = true;
+      if (final.stop_reason === 'refusal') throw new AiRefusalError(final.stop_details?.category);
+      yield { type: 'done', usage: usageFrom(req.feature, final.model ?? model, final.usage) };
+    } finally {
+      // the consumer stopped early (or the stream failed): stop paying for tokens nobody reads
+      if (!completed) stream.abort();
     }
-    const final = await stream.finalMessage();
-    if (final.stop_reason === 'refusal') throw new AiRefusalError(final.stop_details?.category);
-    yield { type: 'done', usage: usageFrom(req.feature, final.model ?? model, final.usage) };
   }
 }

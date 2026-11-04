@@ -335,6 +335,8 @@ model Job {
   endedAt     DateTime? @map("ended_at")
   /// updated by the process running the job; a running job without a recent heartbeat is stale
   heartbeatAt DateTime? @map("heartbeat_at")
+  /// one queued / running job per key (partial unique index jobs_dedupe_key_active_key, migration 0014)
+  dedupeKey   String?   @map("dedupe_key")
 
   @@index([status, runAt])
   @@index([type, status])
@@ -626,6 +628,8 @@ model LiveRoom {
   /// LiveKit egress id of an active recording
   egressId        String?      @map("egress_id")
   studentsCanDraw Boolean      @default(false) @map("students_can_draw")
+  /// board scene revision, mirrored out of the scene JSON so polls can compare it cheaply
+  boardRev        Int          @default(0) @map("board_rev")
   group           Group?       @relation(fields: [groupId], references: [id], onDelete: Cascade)
   slot            TeacherSlot? @relation(fields: [slotId], references: [id], onDelete: SetNull)
   host            User         @relation(fields: [hostId], references: [id], onDelete: Cascade)

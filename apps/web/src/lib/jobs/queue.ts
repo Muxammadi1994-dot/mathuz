@@ -20,19 +20,46 @@ export function registerHandler(type: string, h: Handler) {
   handlers.set(type, h);
 }
 
+/** Prisma's unique-constraint violation (here: the partial unique index on active jobs' dedupe_key). */
+export const isUniqueViolation = (e: unknown) =>
+  typeof e === 'object' && e !== null && (e as { code?: string }).code === 'P2002';
+
+export interface EnqueueOptions {
+  createdBy?: string;
+  runAt?: Date;
+  /**
+   * At most one queued / running job per key (partial unique index jobs_dedupe_key_active_key). When an active job
+   * with this key exists, nothing is enqueued and that job is returned with `deduped: true`.
+   */
+  dedupeKey?: string;
+}
+
 export async function enqueue(
   type: string,
   payload: Record<string, unknown>,
-  opts: { createdBy?: string; runAt?: Date } = {},
-) {
-  return db.job.create({
-    data: {
-      type,
-      payload: payload as Prisma.InputJsonValue,
-      createdBy: opts.createdBy,
-      runAt: opts.runAt,
-    },
-  });
+  opts: EnqueueOptions = {},
+): Promise<Job & { deduped?: boolean }> {
+  const data = {
+    type,
+    payload: payload as Prisma.InputJsonValue,
+    createdBy: opts.createdBy,
+    runAt: opts.runAt,
+    dedupeKey: opts.dedupeKey,
+  };
+  if (!opts.dedupeKey) return db.job.create({ data });
+  // INSERT … ON CONFLICT DO NOTHING semantics; the active job may finish between the insert and the lookup, so try twice
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await db.job.create({ data });
+    } catch (e) {
+      if (!isUniqueViolation(e)) throw e;
+      const active = await db.job.findFirst({
+        where: { dedupeKey: opts.dedupeKey, status: { in: ['queued', 'running'] } },
+      });
+      if (active) return { ...active, deduped: true };
+      if (attempt >= 1) throw e;
+    }
+  }
 }
 
 /** Atomically claims the next due job. */
@@ -45,7 +72,7 @@ export async function claimNext(): Promise<Job | null> {
     )
     RETURNING id, type, payload, status, attempts, run_at AS "runAt", result, error,
               created_by AS "createdBy", created_at AS "createdAt", started_at AS "startedAt", ended_at AS "endedAt",
-              heartbeat_at AS "heartbeatAt"`;
+              heartbeat_at AS "heartbeatAt", dedupe_key AS "dedupeKey"`;
   return rows[0] ?? null;
 }
 
@@ -56,17 +83,21 @@ export async function claimById(id: string): Promise<Job | null> {
     WHERE id = (SELECT id FROM jobs WHERE id = ${id} AND status = 'queued' FOR UPDATE SKIP LOCKED)
     RETURNING id, type, payload, status, attempts, run_at AS "runAt", result, error,
               created_by AS "createdBy", created_at AS "createdAt", started_at AS "startedAt", ended_at AS "endedAt",
-              heartbeat_at AS "heartbeatAt"`;
+              heartbeat_at AS "heartbeatAt", dedupe_key AS "dedupeKey"`;
   return rows[0] ?? null;
 }
 
-/** Enqueues a job and starts it in this process without waiting (retries / crashes are handled by the worker). */
+/**
+ * Enqueues a job and starts it in this process without waiting (retries / crashes are handled by the worker).
+ * With a `dedupeKey` that already has an active job, that job is returned and nothing new is started.
+ */
 export async function enqueueAndStart(
   type: string,
   payload: Record<string, unknown>,
-  opts: { createdBy?: string } = {},
+  opts: Omit<EnqueueOptions, 'runAt'> = {},
 ) {
   const job = await enqueue(type, payload, opts);
+  if (job.deduped) return job;
   void claimById(job.id)
     .then((j) => (j ? runJob(j) : null))
     .catch(() => {});
@@ -122,11 +153,18 @@ export async function processDue(max = 10): Promise<number> {
   return n;
 }
 
+/** Re-queues a job. Returns false when an equivalent job (same dedupe key) is already queued or running. */
 export async function retryJob(id: string) {
-  await db.job.update({
-    where: { id },
-    data: { status: 'queued', runAt: new Date(), attempts: 0, error: null },
-  });
+  try {
+    await db.job.update({
+      where: { id },
+      data: { status: 'queued', runAt: new Date(), attempts: 0, error: null },
+    });
+    return true;
+  } catch (e) {
+    if (isUniqueViolation(e)) return false;
+    throw e;
+  }
 }
 
 /**

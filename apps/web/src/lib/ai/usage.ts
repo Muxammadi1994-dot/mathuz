@@ -68,7 +68,16 @@ export async function platformSpendThisMonth(): Promise<number> {
   return Number(r._sum.costUsd ?? 0);
 }
 
-/** Stops every AI call (including background jobs) once the monthly platform budget is spent. */
+/**
+ * Stops every AI call (including background jobs) once the monthly platform budget is spent.
+ *
+ * Known, accepted race: the limits here are check-then-act — spend is only recorded after a call finishes, so
+ * calls already in flight are not counted ("reserved") by a concurrent check. The overshoot is bounded by the
+ * calls running at the moment the budget runs out (each capped by its max_tokens; lesson generations are further
+ * deduplicated per lesson by the job queue's dedupe key), which is small against a monthly budget. Exact
+ * reservations would need a ledger row per call and are not worth it at this scale. The same applies to the
+ * per-student daily / monthly limits below.
+ */
 export async function assertBudget() {
   const [spent, budget] = await Promise.all([platformSpendThisMonth(), monthlyBudgetUsd()]);
   if (spent >= budget) throw new AiLimitError(budget, 'budget');

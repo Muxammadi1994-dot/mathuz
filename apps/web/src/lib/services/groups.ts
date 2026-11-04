@@ -5,9 +5,10 @@ import type { AnswerCheck, Question as ContentQuestion } from '@mathuz/content';
 import { freshTemplateQuestions } from '@mathuz/content';
 import { generateQuestions, getAiProvider } from '@mathuz/ai';
 import { db } from '../db';
-import { verifyAnswer } from '../verifier';
+import { verifyResponses } from '../verifier';
 import { AiLimitError, assertTeacherGenerate, recordUsage } from '../ai/usage';
 import { env } from '../env';
+import { localizeGenerated } from './ai-questions';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { noteMissed, studentAssignmentWhere } from './review';
 
@@ -153,8 +154,7 @@ export async function generateAssignmentQuestions(
         skillId,
         difficulty: q.difficulty,
         type: q.type,
-        stem: q.stem,
-        choices: q.choices,
+        ...localizeGenerated(q),
         answer: q.answer,
         answerCheck:
           q.type === 'multiple_choice'
@@ -162,8 +162,6 @@ export async function generateAssignmentQuestions(
             : q.type === 'expression'
               ? { kind: 'expression', value: q.answer, variables: ['x'] }
               : { kind: 'numeric', value: num, tolerance: 0.001 },
-        solutionSteps: q.solutionSteps,
-        hints: q.hints,
         tags: ['homework', 'ai'],
         source: 'generated',
         reviewStatus: 'auto_verified',
@@ -220,33 +218,38 @@ export async function submitAssignment(
   });
   if (existing) return existing;
   const qs = await db.question.findMany({ where: { id: { in: a.questionIds } } });
+  const responses = qs.map((q) => (answers[q.id] ?? '').slice(0, 300));
+  const oks = await verifyResponses(
+    qs.map((q, i) => ({
+      check: q.answerCheck as unknown as AnswerCheck,
+      response: responses[i]!,
+    })),
+  );
   const graded: Record<string, { response: string; correct: boolean }> = {};
   let correct = 0;
-  for (const q of qs) {
-    const response = (answers[q.id] ?? '').slice(0, 300);
-    const ok = response
-      ? (await verifyAnswer(q.answerCheck as unknown as AnswerCheck, response)).correct
-      : false;
-    graded[q.id] = { response, correct: ok };
-    if (ok) correct++;
-    if (response) {
-      await db.attempt.create({
-        data: {
-          userId,
-          questionId: q.id,
-          response,
-          correct: ok,
-          context: 'assignment',
-          contextId: assignmentId,
-        },
-      });
-      await updateMastery(userId, q.skillId, {
-        correct: ok,
-        firstAttempt: true,
-        mc: q.type === 'multiple_choice',
-      });
-    }
-  }
+  qs.forEach((q, i) => {
+    graded[q.id] = { response: responses[i]!, correct: !!oks[i] };
+    if (oks[i]) correct++;
+  });
+  const answered = qs
+    .map((q, i) => ({ q, ok: !!oks[i], response: responses[i]! }))
+    .filter((a) => a.response);
+  await db.attempt.createMany({
+    data: answered.map(({ q, ok, response }) => ({
+      userId,
+      questionId: q.id,
+      response,
+      correct: ok,
+      context: 'assignment',
+      contextId: assignmentId,
+    })),
+  });
+  for (const { q, ok } of answered)
+    await updateMastery(userId, q.skillId, {
+      correct: ok,
+      firstAttempt: true,
+      mc: q.type === 'multiple_choice',
+    });
   const score = qs.length ? correct / qs.length : 0;
   await touchActivity(userId, Math.round(score * 30));
   // wrong answers come back at the start of the next lessons until solved

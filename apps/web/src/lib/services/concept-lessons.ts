@@ -15,6 +15,7 @@ import { enqueueAndStart } from '../jobs/queue';
 import { topicSkills } from './curriculum';
 import {
   LESSON_JOB,
+  lessonJobKey,
   teaserOf,
   writeLesson,
   type BoardLesson,
@@ -153,7 +154,11 @@ export async function resolveConceptStage(
     if (e instanceof AiLimitError) return { state: 'locked', reason: e.reason };
     throw e;
   }
-  await enqueueAndStart(LESSON_JOB, { skillId, locale, userId: user.id }, { createdBy: user.id });
+  await enqueueAndStart(
+    LESSON_JOB,
+    { skillId, locale, userId: user.id },
+    { createdBy: user.id, dedupeKey: lessonJobKey.concept(skillId, locale) },
+  );
   return { state: 'preparing', progress: null };
 }
 

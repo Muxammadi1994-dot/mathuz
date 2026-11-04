@@ -4,7 +4,7 @@ import { AiRefusalError, getAiProvider, lessonChat, type Locale } from '@mathuz/
 import { getCurrentUser } from '@/lib/auth/session';
 import { AiLimitError, assertWithinLimit, recordUsage } from '@/lib/ai/usage';
 import { loadStage, stageContext } from '@/lib/services/stage';
-import { textStream } from '@/lib/ai/stream';
+import { meteredText, textStream } from '@/lib/ai/stream';
 import '@/lib/services/courses';
 import '@/lib/services/concept-lessons';
 
@@ -38,20 +38,18 @@ export async function POST(req: NextRequest) {
   if (!lesson) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   async function* run(): AsyncGenerator<string> {
     try {
-      for await (const ev of lessonChat(getAiProvider(), {
+      const events = lessonChat(getAiProvider(), {
         locale: locale as Locale,
         topicTitle: lesson!.title,
         lessonContext: stageContext(lesson!, step),
         history: [],
         question,
-      })) {
-        if (ev.type === 'text') yield ev.text;
-        else await recordUsage(user!.id, ev.usage);
-      }
+      });
+      yield* meteredText(events, (u) => recordUsage(user!.id, u));
     } catch (e) {
       if (!(e instanceof AiRefusalError)) throw e;
       yield ' …';
     }
   }
-  return textStream(run());
+  return textStream(run(), req.signal);
 }

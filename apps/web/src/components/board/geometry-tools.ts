@@ -2,7 +2,7 @@
  * Pure geometry for whiteboard instruments (compass, ruler, protractor, polygons, axes, function plots).
  * Coordinates are scene pixels; one grid cell (GRID px) = 1 unit. Unit-tested.
  */
-import { compile } from 'mathjs';
+import { compilePlot } from '@/lib/safe-math';
 
 export type Pt = { x: number; y: number };
 export const GRID_PX = 20;
@@ -100,20 +100,14 @@ export function plotFunction(
   unit = GRID_PX,
   samples = 400,
 ): Pt[][] {
-  const f = compile(expr.replace(/^\s*y\s*=\s*/i, '').replace(/\*\*/g, '^'));
+  const f = compilePlot(expr);
   const lines: Pt[][] = [];
   let cur: Pt[] = [];
   let prevY: number | null = null;
   const yLimit = 1e4;
   for (let i = 0; i <= samples; i++) {
     const x = xMin + ((xMax - xMin) * i) / samples;
-    let y: number;
-    try {
-      const v = f.evaluate({ x, pi: Math.PI, e: Math.E }) as unknown;
-      y = typeof v === 'number' ? v : NaN;
-    } catch {
-      y = NaN;
-    }
+    const y = f(x) ?? NaN;
     const jump = prevY !== null && Number.isFinite(y) && Math.abs(y - prevY) > (xMax - xMin) * 2;
     if (!Number.isFinite(y) || Math.abs(y) > yLimit || jump) {
       if (cur.length > 1) lines.push(cur);

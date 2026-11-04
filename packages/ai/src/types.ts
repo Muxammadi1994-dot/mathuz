@@ -52,7 +52,14 @@ export interface StreamRequest {
   mock: () => string;
 }
 
-export type StreamEvent = { type: 'text'; text: string } | { type: 'done'; usage: AiUsage };
+/**
+ * `usage` = the running token count so far (sent as soon as the provider reports it, e.g. when the request
+ * starts), so a consumer that stops early can still bill what was spent; `done` carries the final count.
+ */
+export type StreamEvent =
+  | { type: 'text'; text: string }
+  | { type: 'usage'; usage: AiUsage }
+  | { type: 'done'; usage: AiUsage };
 
 export interface AiProvider {
   readonly isMock: boolean;

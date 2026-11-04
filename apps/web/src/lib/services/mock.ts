@@ -2,7 +2,7 @@ import 'server-only';
 import type { Prisma } from '@prisma/client';
 import type { AnswerCheck } from '@mathuz/content';
 import { db } from '../db';
-import { verifyAnswer } from '../verifier';
+import { verifyResponses } from '../verifier';
 import { PLAN_LIMITS, effectiveTier } from '../plans';
 import { estimateSatScore, routeModule2 } from '../sat-score';
 import { touchActivity, updateMastery } from './practice';
@@ -81,36 +81,41 @@ export async function saveMockAnswer(
 
 async function gradeSection(userId: string, resultId: string, section: Section, state: MockState) {
   const qs = await db.question.findMany({ where: { id: { in: section.questionIds } } });
+  const oks = await verifyResponses(
+    qs.map((q) => ({
+      check: q.answerCheck as unknown as AnswerCheck,
+      response: state.responses[q.id] ?? '',
+    })),
+  );
   let correct = 0;
   state.breakdown ??= {};
-  for (const q of qs) {
-    const resp = state.responses[q.id] ?? '';
-    const ok = resp
-      ? (await verifyAnswer(q.answerCheck as unknown as AnswerCheck, resp)).correct
-      : false;
+  qs.forEach((q, i) => {
+    const ok = !!oks[i];
     if (ok) correct++;
     const domain = q.skillId.split('-').slice(0, 2).join('-');
-    const b = (state.breakdown[domain] ??= { correct: 0, total: 0 });
+    const b = (state.breakdown![domain] ??= { correct: 0, total: 0 });
     b.total++;
     if (ok) b.correct++;
-    if (resp) {
-      await db.attempt.create({
-        data: {
-          userId,
-          questionId: q.id,
-          response: resp,
-          correct: ok,
-          context: 'mock',
-          contextId: resultId,
-        },
-      });
-      await updateMastery(userId, q.skillId, {
-        correct: ok,
-        firstAttempt: true,
-        mc: q.type === 'multiple_choice',
-      });
-    }
-  }
+  });
+  const answered = qs
+    .map((q, i) => ({ q, ok: !!oks[i], resp: state.responses[q.id] ?? '' }))
+    .filter((a) => a.resp);
+  await db.attempt.createMany({
+    data: answered.map(({ q, ok, resp }) => ({
+      userId,
+      questionId: q.id,
+      response: resp,
+      correct: ok,
+      context: 'mock',
+      contextId: resultId,
+    })),
+  });
+  for (const { q, ok } of answered)
+    await updateMastery(userId, q.skillId, {
+      correct: ok,
+      firstAttempt: true,
+      mc: q.type === 'multiple_choice',
+    });
   return correct;
 }
 

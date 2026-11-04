@@ -13,6 +13,7 @@ import { AiLimitError, recordUsage, assertWithinLimit, type AiLimitReason } from
 import { loc, locList } from '../utils';
 import { PUBLISHED } from './practice';
 import { topicSkills } from './curriculum';
+import { singleFlight } from '../single-flight';
 
 export const MAX_VARIANTS = 3;
 
@@ -131,13 +132,18 @@ export async function getOrCreateLesson(opts: {
   const key = {
     topicId_locale_level_variant: { topicId: opts.topicId, locale: opts.locale, level, variant },
   };
-  const existing = await db.lesson.findUnique({ where: key });
-  if (existing)
-    return {
-      lesson: lessonSchema.parse(existing.contentJson),
-      cached: true,
-      lessonId: existing.id,
-    };
+  const cachedLesson = async () => {
+    const existing = await db.lesson.findUnique({ where: key });
+    return existing
+      ? {
+          lesson: lessonSchema.parse(existing.contentJson),
+          cached: true,
+          lessonId: existing.id,
+        }
+      : null;
+  };
+  const hit = await cachedLesson();
+  if (hit) return hit;
 
   const { input } = await buildInput(opts.topicId, opts.locale, opts.level ?? 'standard', variant);
   try {
@@ -148,20 +154,27 @@ export async function getOrCreateLesson(opts: {
       return { lesson: mockLesson(input), cached: false, lessonId: '', basic: e.reason };
     throw e;
   }
-  const res = await generateLesson(getAiProvider(), input);
-  await recordUsage(opts.userId, res.usage);
-  const saved = await db.lesson.upsert({
-    where: key,
-    update: {},
-    create: {
-      topicId: opts.topicId,
-      locale: opts.locale,
-      level,
-      variant,
-      contentJson: res.data as unknown as Prisma.InputJsonValue,
+  // several first viewers at once: one of them writes the lesson, the others wait for it (paid once)
+  return singleFlight(
+    `lesson:${opts.topicId}:${opts.locale}:${level}:${variant}`,
+    cachedLesson,
+    async () => {
+      const res = await generateLesson(getAiProvider(), input);
+      await recordUsage(opts.userId, res.usage);
+      const saved = await db.lesson.upsert({
+        where: key,
+        update: {},
+        create: {
+          topicId: opts.topicId,
+          locale: opts.locale,
+          level,
+          variant,
+          contentJson: res.data as unknown as Prisma.InputJsonValue,
+        },
+      });
+      return { lesson: res.data, cached: false, lessonId: saved.id };
     },
-  });
-  return { lesson: res.data, cached: false, lessonId: saved.id };
+  );
 }
 
 /** Plain-text rendering of a lesson used as context for in-lesson questions. */

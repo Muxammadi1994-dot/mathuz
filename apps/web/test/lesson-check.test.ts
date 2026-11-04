@@ -55,6 +55,14 @@ describe('lesson checker', () => {
       expect(issues).toContain(s);
   });
 
+  it('rejects plot expressions that reach mathjs internals', () => {
+    const seg: LessonSegment = {
+      materialLatex: '',
+      steps: [{ say: 'a', board: [{ type: 'plot', expr: 'evaluate("x")' }] }],
+    };
+    expect(checkSegment(seg).join('\n')).toContain('plot expression');
+  });
+
   it('assembles a lesson whose steps point to their material sections', () => {
     const plan = mockLessonPlan({ ...input, depth: 'deep' });
     const segs = plan.segments.map((segment, i) =>

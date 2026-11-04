@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth/session';
-import { getRoomForUser, pushLiveScene, readLiveScene } from '@/lib/services/live';
+import { getRoomForUser, pollLiveScene, pushLiveScene } from '@/lib/services/live';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,15 +11,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   const access = await getRoomForUser(user.id, (await params).id);
   if (!access) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  const scene = await readLiveScene(access.room.id);
   const since = Number(req.nextUrl.searchParams.get('rev') ?? -1);
+  // the revision is compared against the room row (already loaded) — the scene JSON is read only when it changed
+  const { rev, scene } = await pollLiveScene(access.room, Number.isFinite(since) ? since : -1);
   const meta = {
-    rev: scene.rev,
+    rev,
     canDraw: access.isHost || access.room.studentsCanDraw,
     ended: !!access.room.endedAt,
   };
   // Unchanged scene: send only the (cheap) permission/state metadata.
-  if (scene.rev === since) return NextResponse.json({ ...meta, unchanged: true });
+  if (!scene) return NextResponse.json({ ...meta, unchanged: true });
   return NextResponse.json({ ...meta, elements: scene.elements, files: scene.files });
 }
 

@@ -4,7 +4,7 @@
  * Pure (no DB, no network) — the problems found are sent back to the AI for one repair.
  */
 import katex from 'katex';
-import { compile } from 'mathjs';
+import { checkPlot } from '@/lib/safe-math';
 import type { LessonSegment } from '@mathuz/ai';
 
 function texOk(tex: string, display = false): string | null {
@@ -74,8 +74,7 @@ export function checkSegment(seg: LessonSegment): string[] {
       }
       if (a.type === 'plot') {
         try {
-          const f = compile(a.expr.replace(/^\s*y\s*=\s*/i, '').replace(/\*\*/g, '^'));
-          f.evaluate({ x: 0.5 });
+          checkPlot(a.expr);
         } catch {
           issues.push(`${w}: plot expression "${a.expr}" is not valid (use mathjs syntax in x)`);
         }
