@@ -28,7 +28,31 @@ ko'rsatib turiladi.
 | `school-g10-s2.uz` — Ko'rsatkichli va logarifmik funksiyalar | 10-sinf | Qat'iy ta'riflar va xossalar isboti, `y=2^x` va `y=log₂x` grafiklari, aniqlanish sohasi tekshiruvi | 10–11-sinf va imtihon mavzulari uchun namuna |
 | `sat-alg-systems-t.en` — Systems of linear equations | SAT (ingliz) | Imtihon strategiyalari: tez usulni tanlash, «nechta yechim» savollari, SAT tuzoqlari, Desmos bilan tekshirish | SAT/GRE/GMAT mavzulari uchun namuna; SAT o'quvchilariga tayyor dars |
 
-## Zaxira holati: 251 dars
+## Tushuncha darslari
+
+Odatdagi oltin dars butun bo'limni (`topicId`) qamraydi. Endi oltin dars `conceptId` (mavjud tushuncha/ko'nikma id)
+ham olishi mumkin: unda u bo'limning **bitta tushunchasi** bo'yicha chuqur dars bo'ladi, `concept_lessons` jadvaliga
+yoziladi va `/stage/concept/<conceptId>` sahifasida ko'rsatiladi (`topicId` — shu tushuncha joylashgan maktab bo'limi).
+Fayl nomi: `packages/ai/src/golden/lessons/concept-<conceptId>.<til>.ts`. Har biri faqat o'z tushunchasini o'rgatadi:
+8 qism (eslash → motivatsiya → kashf qilish → ta'rif/teorema isboti bilan → usul → osondan imtihon darajasigacha
+misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol.
+
+| Tushuncha (`conceptId`) | Bo'lim | Mavzu |
+|---|---|---|
+| `g6-frac-add` | `school-g5-s3` | Har xil maxrajli kasrlarni qo'shish va ayirish |
+| `sat-psda-percent` | `school-g5-s4` | Foizlar: uch asosiy masala va foiz o'zgarishi |
+| `sat-alg-linear-eq-1` | `school-g7-s1` | Bir noma'lumli chiziqli tenglama |
+| `g7-special-products` | `school-g7-s2` | Qisqa ko'paytirish formulalari |
+| `sat-adv-nonlinear-eq` | `school-g8-s2` | Kvadrat tenglama va diskriminant |
+| `g8-vieta` | `school-g8-s2` | Viet teoremasi |
+| `sat-adv-nonlinear-func` | `school-g9-s1` | Kvadrat funksiya va uning grafigi |
+| `g9-arith-prog` | `school-g9-s2` | Arifmetik progressiya |
+| `g10-trig-functions` | `school-g10-s1` | Birlik aylana va trigonometrik funksiyalar qiymatlari |
+| `g10-logarithms` | `school-g10-s2` | Logarifm: ta'rifi va xossalari |
+| `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari |
+| `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza |
+
+## Zaxira holati: 263 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -41,6 +65,7 @@ ko'rsatib turiladi.
 | GRE | 10 | ingliz | ✅ |
 | GMAT | 5 | ingliz | ✅ |
 | Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
+| Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 12 | o'zbek | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
