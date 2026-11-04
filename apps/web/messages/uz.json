@@ -59,7 +59,8 @@
     "products": "Tariflar",
     "guide": "Qo'llanma",
     "lessons": "Darslar",
-    "studentCourses": "Kurslar (o'quvchi)"
+    "studentCourses": "Kurslar (o'quvchi)",
+    "proofs": "Isbotlar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -238,7 +239,8 @@
     "boardCtaHint": "Qo'lda yozib, ovoz bilan, soddadan murakkabga — xuddi sinfdagidek",
     "showAnswer": "To'g'ri javobni ko'rsatish",
     "conceptLessons": "Bob darslari: {n} ta (har biri bitta tushuncha)",
-    "conceptReady": "tayyor"
+    "conceptReady": "tayyor",
+    "proofs": "Isbotlash masalalari: {n} ta"
   },
   "admin": {
     "usageTitle": "AI xarajatlari",
@@ -1112,5 +1114,52 @@
     "pendingHint": "To'lovni qabul qilgach «Tasdiqlash» — tarif 30 kunga yoqiladi.",
     "confirm": "Tasdiqlash",
     "reject": "Rad etish"
+  },
+  "proofs": {
+    "title": "Isbotlang",
+    "listTitle": "Isbotlash masalalari",
+    "listHint": "Isbotni o'zingiz yozing (yoki daftarda yozib rasmga oling) — AI uni o'qituvchidek mezonlar bo'yicha baholaydi, birinchi bo'shliqni ko'rsatadi va yo'naltiruvchi savol beradi.",
+    "grade": "Sinf",
+    "gradeN": "{n}-sinf",
+    "all": "Hammasi",
+    "none": "Bu sinf uchun hali isbot masalasi yo'q.",
+    "figure": "Chizma",
+    "rubricTitle": "Baholash mezonlari ({max} ball)",
+    "points": "{n} ball",
+    "yourProof": "Isbotingiz",
+    "placeholder": "Masalan: AB = AC (shart bo'yicha), AM — mediana, shuning uchun BM = MC. … Formulalarni $...$ ichida yozing.",
+    "preview": "Ko'rinishi",
+    "submit": "Tekshirish",
+    "grading": "Baholanmoqda…",
+    "photo": "Daftar rasmini yuborish",
+    "hint": "{n}-maslahat",
+    "score": "{score} / {max} ball",
+    "lastScore": "Oxirgi natija: {score}/{max}",
+    "unreadable": "Isbotni o'qib bo'lmadi — aniqroq yozing yoki rasmni yaqinroqdan oling.",
+    "firstGap": "Birinchi bo'shliq",
+    "modelProof": "Namunaviy isbotni ko'rish",
+    "error": {
+      "limit": "AI so'rovlari chegarasiga yetdingiz (isbotni tekshirish obunada).",
+      "empty": "Isbotni yozing yoki rasm yuboring.",
+      "too_large": "Rasm juda katta.",
+      "refused": "Tekshirib bo'lmadi.",
+      "not_found": "Masala topilmadi."
+    },
+    "difficulty": {
+      "1": "oson",
+      "2": "o'rta",
+      "3": "qiyin"
+    },
+    "method": {
+      "direct": "to'g'ridan-to'g'ri",
+      "contradiction": "teskarisini faraz qilish",
+      "induction": "induksiya",
+      "congruence": "tenglik alomatlari",
+      "similarity": "o'xshashlik",
+      "algebraic": "algebraik",
+      "counting": "sanash",
+      "invariant": "invariant",
+      "extremal": "ekstremal prinsip"
+    }
   }
 }

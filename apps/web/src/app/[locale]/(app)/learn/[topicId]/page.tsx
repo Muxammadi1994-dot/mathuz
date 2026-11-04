@@ -1,3 +1,5 @@
+import { proofTasksFor, proofView } from '@/lib/services/proofs';
+import { MathText } from '@/components/math/math-text';
 import { loc } from '@/lib/utils';
 import { conceptLessonsReady } from '@/lib/services/concept-lessons';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -24,12 +26,13 @@ export default async function LearnPage({
   const topic = await db.topic.findUnique({ where: { id: topicId } });
   if (!topic) notFound();
   const skills = await topicSkills(topicId);
-  const [refs, ready] = await Promise.all([
+  const [refs, ready, proofs] = await Promise.all([
     bookRefs(skills.map((s) => s.id)),
     conceptLessonsReady(
       skills.map((s) => s.id),
       locale,
     ),
+    proofTasksFor(skills.map((s) => s.id)),
   ]);
   const t = await getTranslations('books');
   const tl = await getTranslations('lesson');
@@ -74,6 +77,26 @@ export default async function LearnPage({
               </li>
             ))}
           </ol>
+        </section>
+      )}
+      {proofs.length > 0 && (
+        <section
+          className="space-y-1 rounded-xl border border-border p-3"
+          data-testid="topic-proofs"
+        >
+          <p className="text-sm font-medium">{tl('proofs', { n: proofs.length })}</p>
+          <ul className="space-y-1 text-sm">
+            {proofs.slice(0, 6).map((p) => (
+              <li key={p.id}>
+                <Link
+                  href={`/proofs/${p.id}`}
+                  className="text-primary underline-offset-2 hover:underline"
+                >
+                  <MathText text={proofView(p, locale).statement} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       {refs.length > 0 && (

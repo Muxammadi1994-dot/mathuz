@@ -21,6 +21,7 @@
   "devDependencies": {
     "@mathuz/ai": "workspace:*",
     "@types/node": "^22.10.0",
+    "katex": "^0.16.47",
     "tsx": "^4.20.0",
     "vitest": "^3.2.4"
   }

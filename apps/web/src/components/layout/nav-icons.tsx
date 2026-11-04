@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ScrollText,
   CalendarDays,
   ClipboardList,
   CreditCard,
@@ -34,6 +35,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   clipboard: ClipboardList,
   timer: Timer,
   pen: PenTool,
+  scroll: ScrollText,
   calendar: CalendarDays,
   card: CreditCard,
   help: LifeBuoy,

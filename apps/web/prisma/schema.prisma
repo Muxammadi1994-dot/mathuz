@@ -252,6 +252,7 @@ model Skill {
   items          KbItem[]
   bookLinks      BookSkill[]
   conceptLessons ConceptLesson[]
+  proofTasks     ProofTask[]
 
   @@index([status])
   @@map("skills")
@@ -942,4 +943,38 @@ model ConceptLesson {
 
   @@id([skillId, locale])
   @@map("concept_lessons")
+}
+
+/// "Prove that…" tasks from the content bank (graded by the AI against a rubric).
+model ProofTask {
+  id         String         @id
+  skillId    String         @map("skill_id")
+  grade      Int
+  difficulty Int
+  method     String
+  /// { statement, figure?, rubric[{criterion, points}], modelProof, hints } — localized
+  content    Json
+  maxPoints  Int            @map("max_points")
+  skill      Skill          @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  attempts   ProofAttempt[]
+
+  @@index([skillId])
+  @@map("proof_tasks")
+}
+
+/// A student's written (or photographed) proof and its grading.
+model ProofAttempt {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  taskId    String    @map("task_id")
+  text      String?
+  viaPhoto  Boolean   @default(false) @map("via_photo")
+  score     Float
+  maxPoints Int       @map("max_points")
+  review    Json
+  createdAt DateTime  @default(now()) @map("created_at")
+  task      ProofTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId, taskId])
+  @@map("proof_attempts")
 }

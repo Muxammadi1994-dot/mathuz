@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 const MAX_SIDE = 1600;
 
 /** Shrinks a phone photo to ≤1600 px JPEG (enough to read handwriting, a few hundred KB). */
-async function shrink(file: File): Promise<{ data: string; type: string }> {
+export async function shrink(file: File): Promise<{ data: string; type: string }> {
   try {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));

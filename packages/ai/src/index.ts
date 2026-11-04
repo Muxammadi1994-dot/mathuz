@@ -13,5 +13,6 @@ export * from './features/books';
 export * from './features/kb';
 export * from './features/book-problems';
 export * from './features/remedial';
+export * from './features/proof';
 export * from './features/lesson-engine';
 export * from './golden';

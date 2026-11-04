@@ -1,0 +1,1228 @@
+/**
+ * Proof tasks: parity, divisibility, irrationality, primes and the olympiad strand
+ * (pigeonhole, invariants, extremal principle) — grades 5–11.
+ */
+import { L, pt, r, steps } from './helpers';
+import type { ProofTask } from './types';
+
+export const NUMBER_THEORY_PROOFS: ProofTask[] = [
+  {
+    id: 'proof-g5-odd-plus-odd',
+    skillId: 'g5-divisibility',
+    grade: 5,
+    difficulty: 1,
+    method: 'direct',
+    statement: L(
+      r`Istalgan ikki toq sonning yig'indisi juft son ekanini isbotlang.`,
+      r`Докажите, что сумма любых двух нечётных чисел — чётное число.`,
+      r`Prove that the sum of any two odd numbers is even.`,
+    ),
+    rubric: [
+      pt(
+        2,
+        r`Toq sonlarni turli harflar bilan umumiy ko'rinishda yozadi: $2m+1$ va $2k+1$ ($m$, $k$ — butun sonlar).`,
+        r`Записывает нечётные числа в общем виде с разными буквами: $2m+1$ и $2k+1$ ($m$, $k$ — целые).`,
+        r`Writes the odd numbers in general form with different letters: $2m+1$ and $2k+1$ ($m$, $k$ integers).`,
+      ),
+      pt(
+        1,
+        r`Yig'indini to'g'ri hisoblaydi: $2m+2k+2$.`,
+        r`Верно вычисляет сумму: $2m+2k+2$.`,
+        r`Computes the sum correctly: $2m+2k+2$.`,
+      ),
+      pt(
+        1,
+        r`$2$ ni qavsdan tashqariga chiqaradi: $2(m+k+1)$ va $m+k+1$ butun son bo'lgani uchun yig'indi juft degan xulosaga keladi.`,
+        r`Выносит $2$ за скобки: $2(m+k+1)$ и, так как $m+k+1$ — целое, делает вывод о чётности суммы.`,
+        r`Factors out $2$: $2(m+k+1)$, and since $m+k+1$ is an integer concludes that the sum is even.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Toq son $2$ ga bo'linganda $1$ qoldiq beradi, shuning uchun ikki toq sonni $a=2m+1$ va $b=2k+1$ ko'rinishida yozamiz, bunda $m$ va $k$ — butun sonlar.`,
+        r`Ularning yig'indisi: $a+b=(2m+1)+(2k+1)=2m+2k+2$.`,
+        r`$2$ ni qavsdan tashqariga chiqaramiz: $a+b=2(m+k+1)$.`,
+        r`$m+k+1$ — butun son, demak $a+b$ soni $2$ ga bo'linadi, ya'ni juft son.`,
+      ],
+      [
+        r`Нечётное число при делении на $2$ даёт остаток $1$, поэтому запишем два нечётных числа в виде $a=2m+1$ и $b=2k+1$, где $m$ и $k$ — целые числа.`,
+        r`Их сумма: $a+b=(2m+1)+(2k+1)=2m+2k+2$.`,
+        r`Вынесем $2$ за скобки: $a+b=2(m+k+1)$.`,
+        r`Число $m+k+1$ целое, значит, $a+b$ делится на $2$, то есть чётно.`,
+      ],
+      [
+        r`An odd number leaves remainder $1$ when divided by $2$, so we write the two odd numbers as $a=2m+1$ and $b=2k+1$, where $m$ and $k$ are integers.`,
+        r`Their sum is $a+b=(2m+1)+(2k+1)=2m+2k+2$.`,
+        r`Factor out $2$: $a+b=2(m+k+1)$.`,
+        r`Since $m+k+1$ is an integer, $a+b$ is divisible by $2$, i.e. it is even.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Toq sonni umumiy ko'rinishda formula bilan yozing.`,
+        r`Запишите нечётное число в общем виде формулой.`,
+        r`Write a general odd number as a formula.`,
+      ),
+      L(
+        r`Ikki xil harf oling: $2m+1$ va $2k+1$; ularni qo'shib, $2$ ni qavsdan chiqaring.`,
+        r`Возьмите две разные буквы: $2m+1$ и $2k+1$; сложите их и вынесите $2$ за скобки.`,
+        r`Use two different letters, $2m+1$ and $2k+1$; add them and factor out $2$.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-digit-sum-rule',
+    skillId: 'g5-divisibility',
+    grade: 5,
+    difficulty: 2,
+    method: 'algebraic',
+    statement: L(
+      r`Uch xonali $\overline{abc}$ soni va uning raqamlari yig'indisi $a+b+c$ ni $9$ ga bo'lganda bir xil qoldiq hosil bo'lishini isbotlang. Bundan $9$ ga va $3$ ga bo'linish alomatlarini keltirib chiqaring.`,
+      r`Докажите, что трёхзначное число $\overline{abc}$ и сумма его цифр $a+b+c$ дают одинаковые остатки при делении на $9$. Выведите отсюда признаки делимости на $9$ и на $3$.`,
+      r`Prove that a three-digit number $\overline{abc}$ and the sum of its digits $a+b+c$ leave the same remainder when divided by $9$. Deduce the divisibility rules for $9$ and for $3$.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Sonni xona birliklari orqali yozadi: $\overline{abc}=100a+10b+c$.`,
+        r`Записывает число через разрядные слагаемые: $\overline{abc}=100a+10b+c$.`,
+        r`Writes the number by place value: $\overline{abc}=100a+10b+c$.`,
+      ),
+      pt(
+        2,
+        r`$\overline{abc}=9(11a+b)+(a+b+c)$ ko'rinishiga keltiradi va birinchi qo'shiluvchi $9$ ga bo'linishini ko'rsatadi.`,
+        r`Приводит к виду $\overline{abc}=9(11a+b)+(a+b+c)$ и отмечает, что первое слагаемое делится на $9$.`,
+        r`Rewrites it as $\overline{abc}=9(11a+b)+(a+b+c)$ and notes that the first term is divisible by $9$.`,
+      ),
+      pt(
+        1,
+        r`Son va raqamlar yig'indisining $9$ ga bo'lgandagi qoldiqlari tengligini asoslaydi.`,
+        r`Обосновывает, что остатки числа и суммы цифр при делении на $9$ совпадают.`,
+        r`Justifies that the number and its digit sum leave the same remainder modulo $9$.`,
+      ),
+      pt(
+        1,
+        r`$9$ ga va ($9(11a+b)$ ham $3$ ga bo'linishidan foydalanib) $3$ ga bo'linish alomatlarini chiqaradi.`,
+        r`Выводит признаки делимости на $9$ и (используя, что $9(11a+b)$ делится и на $3$) на $3$.`,
+        r`Deduces the rules for $9$ and (using that $9(11a+b)$ is also divisible by $3$) for $3$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Xona birliklari bo'yicha: $\overline{abc}=100a+10b+c$.`,
+        r`Uni bunday yozamiz: $100a+10b+c=(99a+9b)+(a+b+c)=9(11a+b)+(a+b+c)$.`,
+        r`Agar $a+b+c=9q+s$ bo'lsa ($0\le s\le 8$), u holda $\overline{abc}=9(11a+b+q)+s$, ya'ni son ham $9$ ga bo'linganda aynan $s$ qoldiq beradi.`,
+        r`Xususan, $s=0$ bo'lganda: $\overline{abc}$ soni $9$ ga bo'linadi faqat va faqat $a+b+c$ yig'indi $9$ ga bo'linsa.`,
+        r`$9(11a+b)=3\cdot3(11a+b)$ soni $3$ ga ham bo'linadi, shuning uchun xuddi shu mulohaza bilan: $\overline{abc}$ soni $3$ ga bo'linadi faqat va faqat $a+b+c$ yig'indi $3$ ga bo'linsa.`,
+      ],
+      [
+        r`По разрядам: $\overline{abc}=100a+10b+c$.`,
+        r`Перепишем: $100a+10b+c=(99a+9b)+(a+b+c)=9(11a+b)+(a+b+c)$.`,
+        r`Если $a+b+c=9q+s$ ($0\le s\le 8$), то $\overline{abc}=9(11a+b+q)+s$, то есть число при делении на $9$ даёт тот же остаток $s$.`,
+        r`В частности, при $s=0$: число $\overline{abc}$ делится на $9$ тогда и только тогда, когда $a+b+c$ делится на $9$.`,
+        r`Число $9(11a+b)=3\cdot3(11a+b)$ делится и на $3$, поэтому тем же рассуждением: $\overline{abc}$ делится на $3$ тогда и только тогда, когда $a+b+c$ делится на $3$.`,
+      ],
+      [
+        r`By place value, $\overline{abc}=100a+10b+c$.`,
+        r`Rewrite it: $100a+10b+c=(99a+9b)+(a+b+c)=9(11a+b)+(a+b+c)$.`,
+        r`If $a+b+c=9q+s$ with $0\le s\le 8$, then $\overline{abc}=9(11a+b+q)+s$, so the number leaves the same remainder $s$ on division by $9$.`,
+        r`In particular, for $s=0$: $\overline{abc}$ is divisible by $9$ if and only if $a+b+c$ is divisible by $9$.`,
+        r`Since $9(11a+b)=3\cdot3(11a+b)$ is also divisible by $3$, the same argument shows that $\overline{abc}$ is divisible by $3$ if and only if $a+b+c$ is divisible by $3$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Sonni $100a+10b+c$ ko'rinishida yozing va $100=99+1$, $10=9+1$ ekanini eslang.`,
+        r`Запишите число как $100a+10b+c$ и вспомните, что $100=99+1$, $10=9+1$.`,
+        r`Write the number as $100a+10b+c$ and recall that $100=99+1$ and $10=9+1$.`,
+      ),
+      L(
+        r`$\overline{abc}-(a+b+c)=99a+9b$ ayirma $9$ ga bo'linadi.`,
+        r`Разность $\overline{abc}-(a+b+c)=99a+9b$ делится на $9$.`,
+        r`The difference $\overline{abc}-(a+b+c)=99a+9b$ is divisible by $9$.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-reverse-difference-99',
+    skillId: 'g5-divisibility',
+    grade: 5,
+    difficulty: 1,
+    method: 'algebraic',
+    statement: L(
+      r`Uch xonali $\overline{abc}$ son bilan xuddi shu raqamlarni teskari tartibda yozishdan hosil bo'lgan $\overline{cba}$ son ayirmasi $99$ ga bo'linishini isbotlang.`,
+      r`Докажите, что разность трёхзначного числа $\overline{abc}$ и числа $\overline{cba}$, записанного теми же цифрами в обратном порядке, делится на $99$.`,
+      r`Prove that the difference between a three-digit number $\overline{abc}$ and the number $\overline{cba}$ written with the same digits in reverse order is divisible by $99$.`,
+    ),
+    rubric: [
+      pt(
+        2,
+        r`Ikkala sonni xona birliklari orqali yozadi: $100a+10b+c$ va $100c+10b+a$.`,
+        r`Записывает оба числа по разрядам: $100a+10b+c$ и $100c+10b+a$.`,
+        r`Writes both numbers by place value: $100a+10b+c$ and $100c+10b+a$.`,
+      ),
+      pt(
+        1,
+        r`Ayirmani $99a-99c$ gacha soddalashtiradi.`,
+        r`Упрощает разность до $99a-99c$.`,
+        r`Simplifies the difference to $99a-99c$.`,
+      ),
+      pt(
+        1,
+        r`$99(a-c)$ ko'rinishida yozib, $99$ ga bo'linishini xulosa qiladi.`,
+        r`Записывает как $99(a-c)$ и делает вывод о делимости на $99$.`,
+        r`Writes it as $99(a-c)$ and concludes divisibility by $99$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Xona birliklari bo'yicha: $\overline{abc}=100a+10b+c$, $\overline{cba}=100c+10b+a$ (agar $c=0$ bo'lsa, $\overline{cba}=10b+a$ ikki xonali son, formula baribir to'g'ri).`,
+        r`Ayirma: $\overline{abc}-\overline{cba}=100a+10b+c-100c-10b-a$.`,
+        r`O'xshash hadlarni ixchamlaymiz: $99a-99c=99(a-c)$.`,
+        r`$a-c$ — butun son, demak ayirma $99$ ga bo'linadi.`,
+      ],
+      [
+        r`По разрядам: $\overline{abc}=100a+10b+c$, $\overline{cba}=100c+10b+a$ (если $c=0$, то $\overline{cba}=10b+a$ — двузначное число, формула остаётся верной).`,
+        r`Разность: $\overline{abc}-\overline{cba}=100a+10b+c-100c-10b-a$.`,
+        r`Приводим подобные: $99a-99c=99(a-c)$.`,
+        r`Число $a-c$ целое, значит, разность делится на $99$.`,
+      ],
+      [
+        r`By place value, $\overline{abc}=100a+10b+c$ and $\overline{cba}=100c+10b+a$ (if $c=0$, then $\overline{cba}=10b+a$ is a two-digit number and the formula still holds).`,
+        r`The difference is $\overline{abc}-\overline{cba}=100a+10b+c-100c-10b-a$.`,
+        r`Combining like terms: $99a-99c=99(a-c)$.`,
+        r`Since $a-c$ is an integer, the difference is divisible by $99$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Ikkala sonni ham raqamlari orqali xona birliklari yig'indisi ko'rinishida yozing.`,
+        r`Запишите оба числа через цифры в виде суммы разрядных слагаемых.`,
+        r`Write both numbers through their digits as sums of place values.`,
+      ),
+      L(
+        r`O'nliklar qisqaradi, qolgan $99a-99c$ dan $99$ ni qavsdan chiqaring.`,
+        r`Десятки сокращаются; из оставшегося $99a-99c$ вынесите $99$.`,
+        r`The tens cancel; factor $99$ out of what remains, $99a-99c$.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-pigeonhole-remainders',
+    skillId: 'g5-divisibility',
+    grade: 5,
+    difficulty: 2,
+    method: 'counting',
+    statement: L(
+      r`Istalgan oltita natural son orasida ayirmasi $5$ ga bo'linadigan ikkita son topilishini isbotlang.`,
+      r`Докажите, что среди любых шести натуральных чисел найдутся два, разность которых делится на $5$.`,
+      r`Prove that among any six natural numbers there are two whose difference is divisible by $5$.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Sonlarni $5$ ga bo'lgandagi qoldiqlari bo'yicha ajratadi va qoldiqlar faqat beshta ekanini aytadi: $0$, $1$, $2$, $3$, $4$.`,
+        r`Разбивает числа по остаткам от деления на $5$ и отмечает, что остатков всего пять: $0$, $1$, $2$, $3$, $4$.`,
+        r`Sorts the numbers by their remainders modulo $5$ and notes there are only five remainders: $0$, $1$, $2$, $3$, $4$.`,
+      ),
+      pt(
+        2,
+        r`Dirixle prinsipini qo'llaydi: $6$ ta son va $5$ ta qoldiq — ikkita son bir xil qoldiq beradi.`,
+        r`Применяет принцип Дирихле: $6$ чисел и $5$ остатков — два числа дают одинаковый остаток.`,
+        r`Applies the pigeonhole principle: $6$ numbers and $5$ remainders, so two numbers have the same remainder.`,
+      ),
+      pt(
+        2,
+        r`Qoldiqlari teng sonlarning ayirmasi $5$ ga bo'linishini isbotlaydi: $(5p+s)-(5q+s)=5(p-q)$.`,
+        r`Доказывает, что разность чисел с равными остатками делится на $5$: $(5p+s)-(5q+s)=5(p-q)$.`,
+        r`Proves that numbers with equal remainders have a difference divisible by $5$: $(5p+s)-(5q+s)=5(p-q)$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Natural son $5$ ga bo'linganda beshta qoldiqdan birini beradi: $0$, $1$, $2$, $3$ yoki $4$.`,
+        r`Bizda oltita son bor, mumkin bo'lgan qoldiqlar ("qutichalar") esa beshta.`,
+        r`Agar oltita sonning hammasi turli qoldiq bersa, kamida oltita turli qoldiq bo'lardi — bu mumkin emas. Demak, qandaydir ikki son, masalan $a$ va $b$, bir xil $s$ qoldiq beradi.`,
+        r`U holda qandaydir butun nomanfiy $p$ va $q$ lar uchun $a=5p+s$, $b=5q+s$.`,
+        r`$a-b=5p-5q=5(p-q)$ — bu son $5$ ga bo'linadi.`,
+      ],
+      [
+        r`При делении на $5$ натуральное число даёт один из пяти остатков: $0$, $1$, $2$, $3$ или $4$.`,
+        r`У нас шесть чисел, а возможных остатков («ящиков») — пять.`,
+        r`Если бы все шесть чисел давали разные остатки, остатков было бы не меньше шести — это невозможно. Значит, два числа, скажем $a$ и $b$, дают одинаковый остаток $s$.`,
+        r`Тогда $a=5p+s$, $b=5q+s$ для некоторых целых неотрицательных $p$ и $q$.`,
+        r`$a-b=5p-5q=5(p-q)$ — это число делится на $5$.`,
+      ],
+      [
+        r`On division by $5$ a natural number leaves one of five remainders: $0$, $1$, $2$, $3$ or $4$.`,
+        r`We have six numbers but only five possible remainders ("boxes").`,
+        r`If all six numbers had different remainders, there would be at least six different remainders, which is impossible. So two of the numbers, say $a$ and $b$, leave the same remainder $s$.`,
+        r`Then $a=5p+s$ and $b=5q+s$ for some non-negative integers $p$ and $q$.`,
+        r`$a-b=5p-5q=5(p-q)$, which is divisible by $5$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Sonlarni $5$ ga bo'lgandagi qoldig'iga qarab "qutichalar"ga joylang.`,
+        r`Разложите числа по «ящикам» в зависимости от остатка от деления на $5$.`,
+        r`Put the numbers into "boxes" according to their remainder modulo $5$.`,
+      ),
+      L(
+        r`Qutichalar $5$ ta, sonlar $6$ ta. Bir qutichadagi ikki sonning ayirmasini $5p+s$ ko'rinishida hisoblang.`,
+        r`Ящиков $5$, чисел $6$. Вычислите разность двух чисел из одного ящика, записав их как $5p+s$.`,
+        r`There are $5$ boxes and $6$ numbers. Compute the difference of two numbers from one box written as $5p+s$.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-board-difference-invariant',
+    skillId: 'g5-natural-ops',
+    grade: 5,
+    difficulty: 2,
+    method: 'invariant',
+    statement: L(
+      r`Doskaga $1$ dan $10$ gacha bo'lgan natural sonlar yozilgan. Bir yurishda istalgan ikki sonni o'chirib, o'rniga ularning ayirmasini (kattasidan kichigini ayirib) yozish mumkin. $9$ ta yurishdan keyin doskada bitta son qoladi. U toq son ekanini isbotlang.`,
+      r`На доске написаны натуральные числа от $1$ до $10$. За один ход можно стереть любые два числа и записать вместо них их разность (из большего вычитается меньшее). После $9$ ходов на доске осталось одно число. Докажите, что оно нечётное.`,
+      r`The natural numbers from $1$ to $10$ are written on a board. In one move you may erase any two numbers and write their difference (the larger minus the smaller). After $9$ moves one number remains. Prove that it is odd.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Invariant sifatida doskadagi barcha sonlar yig'indisining juft-toqligini tanlaydi.`,
+        r`Выбирает инвариант — чётность суммы всех чисел на доске.`,
+        r`Chooses the invariant: the parity of the sum of all numbers on the board.`,
+      ),
+      pt(
+        2,
+        r`Bir yurishda yig'indi juft songa kamayishini ko'rsatadi: $S-a-b+(a-b)=S-2b$.`,
+        r`Показывает, что за ход сумма уменьшается на чётное число: $S-a-b+(a-b)=S-2b$.`,
+        r`Shows that a move decreases the sum by an even number: $S-a-b+(a-b)=S-2b$.`,
+      ),
+      pt(
+        1,
+        r`Boshlang'ich yig'indini hisoblaydi: $1+2+\ldots+10=55$ — toq.`,
+        r`Вычисляет начальную сумму: $1+2+\ldots+10=55$ — нечётна.`,
+        r`Computes the initial sum $1+2+\ldots+10=55$, which is odd.`,
+      ),
+      pt(
+        1,
+        r`Oxirgi son yig'indiga teng, demak toq degan xulosaga keladi.`,
+        r`Делает вывод: последнее число равно сумме, значит, нечётно.`,
+        r`Concludes that the last number equals the sum and is therefore odd.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Doskadagi barcha sonlar yig'indisini $S$ bilan belgilaymiz. Boshida $S=1+2+\ldots+10=55$.`,
+        r`Aytaylik, yurishda $a$ va $b$ ($a\ge b$) o'chirilib, $a-b$ yozildi.`,
+        r`Yangi yig'indi $S-a-b+(a-b)=S-2b$, ya'ni yig'indi juft songa kamayadi.`,
+        r`Juft son ayirilganda sonning juft-toqligi o'zgarmaydi, shuning uchun har bir yurishdan keyin $S$ toqligicha qoladi.`,
+        r`$9$ ta yurishdan keyin doskada bitta son qoladi va u $S$ ga teng, demak u toq.`,
+      ],
+      [
+        r`Обозначим через $S$ сумму всех чисел на доске. Вначале $S=1+2+\ldots+10=55$.`,
+        r`Пусть за ход стёрли $a$ и $b$ ($a\ge b$) и записали $a-b$.`,
+        r`Новая сумма $S-a-b+(a-b)=S-2b$, то есть сумма уменьшилась на чётное число.`,
+        r`От вычитания чётного числа чётность не меняется, поэтому после каждого хода $S$ остаётся нечётной.`,
+        r`После $9$ ходов на доске одно число, и оно равно $S$, значит, оно нечётное.`,
+      ],
+      [
+        r`Let $S$ be the sum of all numbers on the board. Initially $S=1+2+\ldots+10=55$.`,
+        r`Suppose a move erases $a$ and $b$ ($a\ge b$) and writes $a-b$.`,
+        r`The new sum is $S-a-b+(a-b)=S-2b$, so the sum decreases by an even number.`,
+        r`Subtracting an even number does not change parity, so $S$ stays odd after every move.`,
+        r`After $9$ moves a single number remains and it equals $S$, so it is odd.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Yurishlarda nima o'zgarmay qolishini qidiring: barcha sonlar yig'indisiga qarang.`,
+        r`Ищите то, что не меняется при ходах: посмотрите на сумму всех чисел.`,
+        r`Look for something that never changes: consider the sum of all numbers.`,
+      ),
+      L(
+        r`$a$ va $b$ o'rniga $a-b$ yozilganda yig'indi qanchaga o'zgaradi? Bu son juftmi?`,
+        r`На сколько меняется сумма, когда вместо $a$ и $b$ пишут $a-b$? Чётно ли это число?`,
+        r`By how much does the sum change when $a$ and $b$ are replaced by $a-b$? Is that change even?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-signs-sum-zero',
+    skillId: 'g5-natural-ops',
+    grade: 5,
+    difficulty: 2,
+    method: 'contradiction',
+    statement: L(
+      r`$1$, $2$, …, $10$ sonlarining har biri oldiga $+$ yoki $-$ ishorasini qo'yib, yig'indini $0$ ga teng qilib bo'lmasligini isbotlang.`,
+      r`Докажите, что нельзя поставить перед каждым из чисел $1$, $2$, …, $10$ знак $+$ или $-$ так, чтобы сумма оказалась равной $0$.`,
+      r`Prove that it is impossible to put a sign $+$ or $-$ in front of each of the numbers $1$, $2$, …, $10$ so that the resulting sum equals $0$.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Teskarisini faraz qiladi: shunday ishoralar qo'yish mumkin.`,
+        r`Предполагает противное: такая расстановка знаков существует.`,
+        r`Assumes the opposite: such a placement of signs exists.`,
+      ),
+      pt(
+        2,
+        r`Sonlarni ikki guruhga ajratadi va $P-M=0$, $P+M=55$ tengliklarini yozadi.`,
+        r`Делит числа на две группы и записывает $P-M=0$ и $P+M=55$.`,
+        r`Splits the numbers into two groups and writes $P-M=0$ and $P+M=55$.`,
+      ),
+      pt(1, r`Bundan $2P=55$ ni hosil qiladi.`, r`Получает отсюда $2P=55$.`, r`Derives $2P=55$.`),
+      pt(
+        1,
+        r`$55$ toq ekanidan ziddiyatni ko'rsatadi va xulosa chiqaradi.`,
+        r`Указывает противоречие (число $55$ нечётно) и делает вывод.`,
+        r`Points out the contradiction ($55$ is odd) and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Faraz qilaylik, shunday ishoralar qo'yish mumkin. $+$ ishorali sonlar yig'indisini $P$, $-$ ishorali sonlar yig'indisini $M$ bilan belgilaymiz.`,
+        r`Shart bo'yicha $P-M=0$, ya'ni $P=M$.`,
+        r`$1$ dan $10$ gacha har bir son aynan bitta guruhga kiradi, shuning uchun $P+M=1+2+\ldots+10=55$.`,
+        r`$P=M$ ni qo'yib, $2P=55$ ni olamiz, ya'ni $55$ juft son bo'lib chiqadi.`,
+        r`Lekin $55$ — toq son. Ziddiyat, demak bunday ishoralar qo'yib bo'lmaydi.`,
+      ],
+      [
+        r`Предположим, что такая расстановка существует. Обозначим через $P$ сумму чисел со знаком $+$, через $M$ — сумму чисел со знаком $-$.`,
+        r`По условию $P-M=0$, то есть $P=M$.`,
+        r`Каждое число от $1$ до $10$ попало ровно в одну группу, поэтому $P+M=1+2+\ldots+10=55$.`,
+        r`Подставляя $P=M$, получаем $2P=55$, то есть число $55$ оказалось бы чётным.`,
+        r`Но $55$ нечётно. Противоречие, значит, такой расстановки нет.`,
+      ],
+      [
+        r`Suppose such a placement exists. Let $P$ be the sum of the numbers with a $+$ sign and $M$ the sum of those with a $-$ sign.`,
+        r`By assumption $P-M=0$, i.e. $P=M$.`,
+        r`Each number from $1$ to $10$ is in exactly one group, so $P+M=1+2+\ldots+10=55$.`,
+        r`Substituting $P=M$ gives $2P=55$, so $55$ would be even.`,
+        r`But $55$ is odd. This contradiction shows that no such placement exists.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Teskarisidan faraz qiling va sonlarni "plyuslar" va "minuslar" guruhiga ajrating.`,
+        r`Рассуждайте от противного и разбейте числа на группы «плюсов» и «минусов».`,
+        r`Argue by contradiction and split the numbers into a "plus" group and a "minus" group.`,
+      ),
+      L(
+        r`Ikki guruh yig'indilari teng bo'lsa, umumiy yig'indi $55$ juft bo'lishi kerak edi.`,
+        r`Если суммы групп равны, то общая сумма $55$ должна быть чётной.`,
+        r`If the two groups have equal sums, the total $55$ would have to be even.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-circle-mean-extremal',
+    skillId: 'g5-mean',
+    grade: 5,
+    difficulty: 3,
+    method: 'extremal',
+    statement: L(
+      r`Aylana bo'ylab bir nechta (kamida uchta) son yozilgan va ularning har biri o'zining ikki qo'shnisining o'rta arifmetigiga teng. Barcha sonlar teng ekanini isbotlang.`,
+      r`По кругу записано несколько (не менее трёх) чисел, и каждое из них равно среднему арифметическому двух своих соседей. Докажите, что все числа равны.`,
+      r`Several (at least three) numbers are written around a circle, and each of them equals the arithmetic mean of its two neighbours. Prove that all the numbers are equal.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Eng katta $M$ sonni qaraydi (sonlar chekli, shuning uchun u mavjud).`,
+        r`Рассматривает наибольшее число $M$ (чисел конечное число, поэтому оно существует).`,
+        r`Considers the largest number $M$ (it exists because there are finitely many numbers).`,
+      ),
+      pt(
+        2,
+        r`$a+b=2M$, $a\le M$, $b\le M$ dan $a=b=M$ ekanini asoslaydi.`,
+        r`Из $a+b=2M$, $a\le M$, $b\le M$ обосновывает, что $a=b=M$.`,
+        r`From $a+b=2M$, $a\le M$, $b\le M$ justifies that $a=b=M$.`,
+      ),
+      pt(
+        1,
+        r`Mulohazani qo'shnilarga qo'llab, aylana bo'ylab barcha sonlarga yetib boradi.`,
+        r`Применяя то же рассуждение к соседям, проходит по кругу все числа.`,
+        r`Repeats the argument for the neighbours and goes around the whole circle.`,
+      ),
+      pt(
+        1,
+        r`Barcha sonlar $M$ ga teng degan xulosaga keladi.`,
+        r`Делает вывод, что все числа равны $M$.`,
+        r`Concludes that all numbers are equal to $M$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Sonlar chekli, shuning uchun ular orasida eng kattasi bor; uni $M$ bilan belgilaymiz.`,
+        r`$M$ ning qo'shnilari $a$ va $b$ bo'lsin. Shart bo'yicha $M=\frac{a+b}{2}$, ya'ni $a+b=2M$.`,
+        r`$a\le M$ va $b\le M$. Agar ulardan biri $M$ dan kichik bo'lsa, $a+b<2M$ bo'lardi — ziddiyat. Demak, $a=b=M$.`,
+        r`Endi $M$ ning qo'shnilari ham eng katta son $M$ ga teng, shuning uchun ularga ham xuddi shu mulohazani qo'llash mumkin: ularning qo'shnilari ham $M$ ga teng. Aylana bo'ylab qadamma-qadam yurib, har bir songa yetib boramiz.`,
+        r`Demak, barcha sonlar $M$ ga teng.`,
+      ],
+      [
+        r`Чисел конечное число, поэтому среди них есть наибольшее; обозначим его $M$.`,
+        r`Пусть $a$ и $b$ — соседи числа $M$. По условию $M=\frac{a+b}{2}$, то есть $a+b=2M$.`,
+        r`При этом $a\le M$ и $b\le M$. Если бы одно из них было меньше $M$, то $a+b<2M$ — противоречие. Значит, $a=b=M$.`,
+        r`Теперь соседи числа $M$ тоже равны наибольшему числу $M$, и к ним применимо то же рассуждение: их соседи тоже равны $M$. Шаг за шагом обходя круг, доходим до каждого числа.`,
+        r`Следовательно, все числа равны $M$.`,
+      ],
+      [
+        r`There are finitely many numbers, so one of them is the largest; call it $M$.`,
+        r`Let $a$ and $b$ be the neighbours of $M$. By the condition $M=\frac{a+b}{2}$, so $a+b=2M$.`,
+        r`Also $a\le M$ and $b\le M$. If one of them were less than $M$, we would get $a+b<2M$, a contradiction. Hence $a=b=M$.`,
+        r`Now the neighbours of $M$ are themselves equal to the largest number $M$, so the same argument applies to them: their neighbours equal $M$ too. Moving step by step around the circle we reach every number.`,
+        r`Therefore all the numbers are equal to $M$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Eng katta songa qarang (ekstremal prinsip).`,
+        r`Посмотрите на наибольшее число (принцип крайнего).`,
+        r`Look at the largest number (extremal principle).`,
+      ),
+      L(
+        r`Ikki son o'rta arifmetigi eng katta songa teng bo'lsa, bu sonlar qanday bo'lishi kerak?`,
+        r`Какими должны быть два числа, если их среднее арифметическое равно наибольшему числу?`,
+        r`What must two numbers be if their mean equals the largest number?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-infinitely-many-primes',
+    skillId: 'g5-primes',
+    grade: 5,
+    difficulty: 3,
+    method: 'contradiction',
+    statement: L(
+      r`Tub sonlar cheksiz ko'p ekanini isbotlang.`,
+      r`Докажите, что простых чисел бесконечно много.`,
+      r`Prove that there are infinitely many prime numbers.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Teskarisini faraz qiladi: tub sonlar chekli, $p_1, p_2, \ldots, p_k$ — ularning hammasi.`,
+        r`Предполагает противное: простых чисел конечное число, $p_1, p_2, \ldots, p_k$ — все они.`,
+        r`Assumes the opposite: there are finitely many primes and $p_1, p_2, \ldots, p_k$ are all of them.`,
+      ),
+      pt(
+        2,
+        r`$N=p_1p_2\cdots p_k+1$ sonini tuzadi.`,
+        r`Строит число $N=p_1p_2\cdots p_k+1$.`,
+        r`Constructs the number $N=p_1p_2\cdots p_k+1$.`,
+      ),
+      pt(
+        1,
+        r`$N>1$ ning tub bo'luvchisi borligini va u ro'yxatdagi sonlardan biri bo'lishi kerakligini aytadi.`,
+        r`Отмечает, что у $N>1$ есть простой делитель и он должен быть одним из чисел списка.`,
+        r`Notes that $N>1$ has a prime divisor, which would have to be in the list.`,
+      ),
+      pt(
+        2,
+        r`Ro'yxatdagi har bir $p_i$ ga bo'lganda $N$ $1$ qoldiq berishini ko'rsatib, ziddiyatga keladi.`,
+        r`Показывает, что $N$ при делении на любое $p_i$ даёт остаток $1$, и приходит к противоречию.`,
+        r`Shows that $N$ leaves remainder $1$ when divided by any $p_i$ and reaches a contradiction.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Faraz qilaylik, tub sonlar chekli va $p_1, p_2, \ldots, p_k$ — ularning hammasi.`,
+        r`$N=p_1p_2\cdots p_k+1$ sonini qaraymiz.`,
+        r`$N>1$, shuning uchun uning kamida bitta tub bo'luvchisi $q$ bor (sonning $1$ dan katta eng kichik bo'luvchisi — tub son).`,
+        r`Farazimiz bo'yicha $q$ soni $p_1, \ldots, p_k$ lardan biri.`,
+        r`Ammo $p_1p_2\cdots p_k$ ko'paytma har bir $p_i$ ga bo'linadi, shuning uchun $N$ ni istalgan $p_i$ ga bo'lganda $1$ qoldiq qoladi. Demak, $q$ soni $N$ ning bo'luvchisi bo'la olmaydi.`,
+        r`Ziddiyat hosil bo'ldi, demak tub sonlar cheksiz ko'p.`,
+      ],
+      [
+        r`Предположим, что простых чисел конечное число и $p_1, p_2, \ldots, p_k$ — все они.`,
+        r`Рассмотрим число $N=p_1p_2\cdots p_k+1$.`,
+        r`$N>1$, поэтому у него есть хотя бы один простой делитель $q$ (наименьший делитель числа, больший $1$, — простое число).`,
+        r`По предположению $q$ — одно из чисел $p_1, \ldots, p_k$.`,
+        r`Но произведение $p_1p_2\cdots p_k$ делится на каждое $p_i$, поэтому $N$ при делении на любое $p_i$ даёт остаток $1$. Значит, $q$ не может быть делителем $N$.`,
+        r`Получили противоречие, следовательно, простых чисел бесконечно много.`,
+      ],
+      [
+        r`Suppose there are finitely many primes and $p_1, p_2, \ldots, p_k$ are all of them.`,
+        r`Consider the number $N=p_1p_2\cdots p_k+1$.`,
+        r`Since $N>1$, it has at least one prime divisor $q$ (the smallest divisor of a number greater than $1$ is prime).`,
+        r`By our assumption, $q$ is one of $p_1, \ldots, p_k$.`,
+        r`But the product $p_1p_2\cdots p_k$ is divisible by every $p_i$, so $N$ leaves remainder $1$ on division by any $p_i$. Hence $q$ cannot divide $N$.`,
+        r`This is a contradiction, so there are infinitely many primes.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Teskarisidan faraz qiling: barcha tub sonlar ro'yxati bor deb oling.`,
+        r`Рассуждайте от противного: пусть есть список всех простых чисел.`,
+        r`Argue by contradiction: assume you have a list of all the primes.`,
+      ),
+      L(
+        r`Ro'yxatdagi barcha sonlar ko'paytmasiga $1$ qo'shing va bu sonning tub bo'luvchisi haqida o'ylang.`,
+        r`Прибавьте $1$ к произведению всех чисел списка и подумайте о простом делителе результата.`,
+        r`Add $1$ to the product of all the listed primes and think about a prime divisor of the result.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g5-consecutive-coprime',
+    skillId: 'g5-gcd-lcm',
+    grade: 5,
+    difficulty: 1,
+    method: 'direct',
+    statement: L(
+      r`Ikki ketma-ket natural son o'zaro tub ekanini, ya'ni $\text{EKUB}(n;n+1)=1$ ekanini isbotlang.`,
+      r`Докажите, что два последовательных натуральных числа взаимно просты, то есть $\text{НОД}(n;n+1)=1$.`,
+      r`Prove that two consecutive natural numbers are coprime, i.e. $\gcd(n, n+1)=1$.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`$n$ va $n+1$ ning ixtiyoriy umumiy bo'luvchisi $d$ ni qaraydi.`,
+        r`Рассматривает произвольный общий делитель $d$ чисел $n$ и $n+1$.`,
+        r`Considers an arbitrary common divisor $d$ of $n$ and $n+1$.`,
+      ),
+      pt(
+        2,
+        r`$d$ ayirma $(n+1)-n=1$ ning ham bo'luvchisi ekanini asoslaydi.`,
+        r`Обосновывает, что $d$ делит и разность $(n+1)-n=1$.`,
+        r`Justifies that $d$ also divides the difference $(n+1)-n=1$.`,
+      ),
+      pt(
+        1,
+        r`$d=1$, demak $\text{EKUB}$ $1$ ga teng degan xulosaga keladi.`,
+        r`Делает вывод $d=1$, значит, $\text{НОД}$ равен $1$.`,
+        r`Concludes $d=1$, so the gcd is $1$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`$d$ — $n$ va $n+1$ ning ixtiyoriy umumiy natural bo'luvchisi bo'lsin: $n=dk$, $n+1=dm$ ($k$, $m$ — natural sonlar).`,
+        r`U holda $1=(n+1)-n=dm-dk=d(m-k)$, ya'ni $1$ soni $d$ ga bo'linadi.`,
+        r`$1$ ning yagona natural bo'luvchisi $1$, shuning uchun $d=1$.`,
+        r`Demak, $n$ va $n+1$ ning $1$ dan boshqa umumiy bo'luvchisi yo'q: $\text{EKUB}(n;n+1)=1$.`,
+      ],
+      [
+        r`Пусть $d$ — произвольный общий натуральный делитель чисел $n$ и $n+1$: $n=dk$, $n+1=dm$ ($k$, $m$ — натуральные).`,
+        r`Тогда $1=(n+1)-n=dm-dk=d(m-k)$, то есть $1$ делится на $d$.`,
+        r`Единственный натуральный делитель числа $1$ — это $1$, поэтому $d=1$.`,
+        r`Значит, других общих делителей, кроме $1$, нет: $\text{НОД}(n;n+1)=1$.`,
+      ],
+      [
+        r`Let $d$ be any common natural divisor of $n$ and $n+1$: $n=dk$ and $n+1=dm$ for natural $k$, $m$.`,
+        r`Then $1=(n+1)-n=dm-dk=d(m-k)$, so $1$ is divisible by $d$.`,
+        r`The only natural divisor of $1$ is $1$, hence $d=1$.`,
+        r`So $n$ and $n+1$ have no common divisor other than $1$: $\gcd(n, n+1)=1$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Umumiy bo'luvchi ikki sonning ayirmasini ham bo'ladi.`,
+        r`Общий делитель двух чисел делит и их разность.`,
+        r`A common divisor of two numbers also divides their difference.`,
+      ),
+      L(
+        r`$(n+1)-n$ nechaga teng? Uning bo'luvchilari qanday?`,
+        r`Чему равно $(n+1)-n$? Какие у этого числа делители?`,
+        r`What is $(n+1)-n$, and what are its divisors?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g6-primes-6k-pm-1',
+    skillId: 'g5-primes',
+    grade: 6,
+    difficulty: 2,
+    method: 'direct',
+    statement: L(
+      r`$3$ dan katta har qanday tub son $6k+1$ yoki $6k-1$ ko'rinishida ($k$ — natural son) bo'lishini isbotlang.`,
+      r`Докажите, что любое простое число, большее $3$, имеет вид $6k+1$ или $6k-1$, где $k$ — натуральное число.`,
+      r`Prove that every prime number greater than $3$ has the form $6k+1$ or $6k-1$, where $k$ is a natural number.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Tub sonni $6$ ga bo'lgandagi qoldiq bo'yicha yozadi: $p=6k+s$, $s$ — $0$, $1$, …, $5$ dan biri.`,
+        r`Записывает простое число через остаток от деления на $6$: $p=6k+s$, $s$ — одно из чисел $0$, $1$, …, $5$.`,
+        r`Writes the prime via its remainder modulo $6$: $p=6k+s$, where $s$ is one of $0$, $1$, …, $5$.`,
+      ),
+      pt(
+        2,
+        r`$s=0$, $2$, $4$ hollarni chiqarib tashlaydi: $p$ juft va $p>2$.`,
+        r`Исключает случаи $s=0$, $2$, $4$: $p$ чётно и $p>2$.`,
+        r`Rules out $s=0$, $2$, $4$: then $p$ is even and $p>2$.`,
+      ),
+      pt(
+        1,
+        r`$s=3$ holni chiqarib tashlaydi: $p=3(2k+1)$ soni $3$ ga bo'linadi va $p>3$.`,
+        r`Исключает случай $s=3$: $p=3(2k+1)$ делится на $3$ и $p>3$.`,
+        r`Rules out $s=3$: $p=3(2k+1)$ is divisible by $3$ and $p>3$.`,
+      ),
+      pt(
+        1,
+        r`Qolgan hollarni $6k+1$ va $6(k+1)-1$ ko'rinishida yozib, xulosa chiqaradi.`,
+        r`Записывает оставшиеся случаи как $6k+1$ и $6(k+1)-1$ и делает вывод.`,
+        r`Writes the remaining cases as $6k+1$ and $6(k+1)-1$ and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`$p>3$ tub sonni $6$ ga qoldiqli bo'lamiz: $p=6k+s$, bunda $k\ge0$ butun, $s$ esa $0$, $1$, $2$, $3$, $4$, $5$ sonlaridan biri.`,
+        r`Agar $s$ soni $0$, $2$ yoki $4$ bo'lsa, $p=2\left(3k+\frac{s}{2}\right)$ juft son; $p>2$ bo'lgani uchun u tub emas.`,
+        r`Agar $s=3$ bo'lsa, $p=6k+3=3(2k+1)$ soni $3$ ga bo'linadi; $p>3$ bo'lgani uchun u tub emas.`,
+        r`Demak, $s=1$ yoki $s=5$: $p=6k+1$ yoki $p=6k+5=6(k+1)-1$.`,
+        r`$p>3$ dan ikkala holda ham $6$ ga ko'paytirilgan son natural ($p=6k+1$ da $p\ge7$, shuning uchun $k\ge1$). Demak, $p$ soni $6k+1$ yoki $6k-1$ ko'rinishida.`,
+      ],
+      [
+        r`Разделим простое $p>3$ с остатком на $6$: $p=6k+s$, где $k\ge0$ — целое, а $s$ — одно из чисел $0$, $1$, $2$, $3$, $4$, $5$.`,
+        r`Если $s$ равно $0$, $2$ или $4$, то $p=2\left(3k+\frac{s}{2}\right)$ — чётное число; так как $p>2$, оно не простое.`,
+        r`Если $s=3$, то $p=6k+3=3(2k+1)$ делится на $3$; так как $p>3$, оно не простое.`,
+        r`Значит, $s=1$ или $s=5$: $p=6k+1$ или $p=6k+5=6(k+1)-1$.`,
+        r`Так как $p>3$, в обоих случаях множитель при $6$ натуральный (при $p=6k+1$ имеем $p\ge7$, поэтому $k\ge1$). Итак, $p$ имеет вид $6k+1$ или $6k-1$.`,
+      ],
+      [
+        r`Divide the prime $p>3$ by $6$ with remainder: $p=6k+s$, where $k\ge0$ is an integer and $s$ is one of $0$, $1$, $2$, $3$, $4$, $5$.`,
+        r`If $s$ is $0$, $2$ or $4$, then $p=2\left(3k+\frac{s}{2}\right)$ is even; since $p>2$, it is not prime.`,
+        r`If $s=3$, then $p=6k+3=3(2k+1)$ is divisible by $3$; since $p>3$, it is not prime.`,
+        r`Hence $s=1$ or $s=5$: $p=6k+1$ or $p=6k+5=6(k+1)-1$.`,
+        r`Because $p>3$, the multiplier of $6$ is a natural number in both cases (for $p=6k+1$ we have $p\ge7$, so $k\ge1$). Thus $p$ has the form $6k+1$ or $6k-1$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`$6$ ga bo'lgandagi barcha mumkin bo'lgan qoldiqlarni ko'rib chiqing.`,
+        r`Переберите все возможные остатки от деления на $6$.`,
+        r`Go through all possible remainders modulo $6$.`,
+      ),
+      L(
+        r`Qaysi qoldiqlarda son $2$ ga, qaysilarida $3$ ga bo'linadi?`,
+        r`При каких остатках число делится на $2$, а при каких — на $3$?`,
+        r`For which remainders is the number divisible by $2$, and for which by $3$?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g6-chocolate-breaks',
+    skillId: 'g5-natural-ops',
+    grade: 6,
+    difficulty: 2,
+    method: 'invariant',
+    statement: L(
+      r`Shokolad plitkasi $6\times8$ ta bo'lakchadan iborat to'g'ri to'rtburchak. Bir yurishda bitta bo'lakni olib, uni bo'lakchalar orasidagi chiziq bo'ylab ikkiga sindirish mumkin. Plitkani $48$ ta alohida bo'lakchaga ajratish uchun, qanday tartibda sindirilishidan qat'i nazar, doim aynan $47$ ta yurish kerak bo'lishini isbotlang.`,
+      r`Шоколадка — прямоугольник из $6\times8$ долек. За один ход можно взять один кусок и разломить его по линии между дольками на два куска. Докажите, что для того чтобы разломить шоколадку на $48$ отдельных долек, при любом порядке действий понадобится ровно $47$ ходов.`,
+      r`A chocolate bar is a $6\times8$ rectangle of squares. In one move you take one piece and break it along a line between squares into two pieces. Prove that breaking the bar into $48$ single squares always takes exactly $47$ moves, whatever the order of breaks.`,
+    ),
+    rubric: [
+      pt(
+        2,
+        r`Har bir yurishda bo'laklar soni aynan $1$ taga ortishini ko'rsatadi.`,
+        r`Показывает, что каждый ход увеличивает число кусков ровно на $1$.`,
+        r`Shows that each move increases the number of pieces by exactly $1$.`,
+      ),
+      pt(
+        1,
+        r`Boshida $1$ ta bo'lak, oxirida $48$ ta bo'lak borligini qayd etadi.`,
+        r`Отмечает, что вначале $1$ кусок, а в конце $48$ кусков.`,
+        r`Notes that there is $1$ piece at the start and $48$ pieces at the end.`,
+      ),
+      pt(
+        1,
+        r`$1+n=48$ dan $n=47$ ni topadi va bu sindirish tartibiga bog'liq emasligini aytadi.`,
+        r`Из $1+n=48$ находит $n=47$ и отмечает, что это не зависит от порядка.`,
+        r`From $1+n=48$ finds $n=47$ and notes that this does not depend on the order.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Bo'laklar sonini kuzatamiz. Boshida bitta bo'lak — butun plitka.`,
+        r`Har bir yurishda bitta bo'lak ikkita bo'lakka almashtiriladi, shuning uchun bo'laklar soni aynan $1$ taga ortadi.`,
+        r`Demak, $n$ ta yurishdan keyin, qanday tartibda sindirilganidan qat'i nazar, $1+n$ ta bo'lak bo'ladi.`,
+        r`Oxirida $6\cdot8=48$ ta bo'lak bo'lishi kerak: $1+n=48$, bundan $n=47$.`,
+      ],
+      [
+        r`Будем следить за числом кусков. Вначале кусок один — вся шоколадка.`,
+        r`Каждый ход заменяет один кусок двумя, поэтому число кусков увеличивается ровно на $1$.`,
+        r`Значит, после $n$ ходов, в каком бы порядке ни ломали, кусков будет $1+n$.`,
+        r`В конце должно быть $6\cdot8=48$ кусков: $1+n=48$, откуда $n=47$.`,
+      ],
+      [
+        r`Keep track of the number of pieces. At the start there is one piece, the whole bar.`,
+        r`Each move replaces one piece by two, so the number of pieces increases by exactly $1$.`,
+        r`Hence after $n$ moves there are $1+n$ pieces, whatever the order of breaks.`,
+        r`At the end there must be $6\cdot8=48$ pieces, so $1+n=48$ and $n=47$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Har bir yurishdan keyin aniq qanday o'zgaradigan kattalikni toping.`,
+        r`Найдите величину, которая после каждого хода меняется строго определённым образом.`,
+        r`Find a quantity that changes in a completely predictable way after every move.`,
+      ),
+      L(
+        r`Bitta sindirishdan keyin bo'laklar soni qanchaga ortadi?`,
+        r`На сколько увеличивается число кусков после одного разлома?`,
+        r`By how much does the number of pieces grow after one break?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g7-n-cubed-minus-n-div-6',
+    skillId: 'g7-factoring',
+    grade: 7,
+    difficulty: 2,
+    method: 'algebraic',
+    statement: L(
+      r`Istalgan butun $n$ uchun $n^3-n$ soni $6$ ga bo'linishini isbotlang.`,
+      r`Докажите, что при любом целом $n$ число $n^3-n$ делится на $6$.`,
+      r`Prove that $n^3-n$ is divisible by $6$ for every integer $n$.`,
+    ),
+    rubric: [
+      pt(
+        2,
+        r`Ko'paytuvchilarga ajratadi: $n^3-n=(n-1)n(n+1)$.`,
+        r`Раскладывает на множители: $n^3-n=(n-1)n(n+1)$.`,
+        r`Factors the expression: $n^3-n=(n-1)n(n+1)$.`,
+      ),
+      pt(
+        1,
+        r`Ikki ketma-ket butun sondan biri juft ekanidan ko'paytma $2$ ga bo'linishini asoslaydi.`,
+        r`Обосновывает делимость на $2$: из двух последовательных целых одно чётно.`,
+        r`Justifies divisibility by $2$: one of two consecutive integers is even.`,
+      ),
+      pt(
+        1,
+        r`Uchta ketma-ket butun sondan biri $3$ ga bo'linishini asoslaydi.`,
+        r`Обосновывает, что из трёх последовательных целых одно делится на $3$.`,
+        r`Justifies that one of three consecutive integers is divisible by $3$.`,
+      ),
+      pt(
+        1,
+        r`$2$ va $3$ o'zaro tub bo'lgani uchun $6$ ga bo'linishini xulosa qiladi.`,
+        r`Делает вывод о делимости на $6$, так как $2$ и $3$ взаимно просты.`,
+        r`Concludes divisibility by $6$ because $2$ and $3$ are coprime.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Ko'paytuvchilarga ajratamiz: $n^3-n=n(n^2-1)=(n-1)n(n+1)$.`,
+        r`Bu — uchta ketma-ket butun son ko'paytmasi.`,
+        r`Ikki ketma-ket butun sondan biri juft, shuning uchun ko'paytma $2$ ga bo'linadi.`,
+        r`Ketma-ket butun sonlarning $3$ ga bo'lgandagi qoldiqlari $0$, $1$, $2$ tartibida takrorlanadi, shuning uchun uchta ketma-ket sondan biri $3$ ga bo'linadi; demak, ko'paytma $3$ ga bo'linadi.`,
+        r`Son $2$ ga ham, $3$ ga ham bo'linadi, $2$ va $3$ esa o'zaro tub, shuning uchun u $6$ ga bo'linadi.`,
+      ],
+      [
+        r`Разложим на множители: $n^3-n=n(n^2-1)=(n-1)n(n+1)$.`,
+        r`Это произведение трёх последовательных целых чисел.`,
+        r`Из двух последовательных целых чисел одно чётно, поэтому произведение делится на $2$.`,
+        r`Остатки последовательных целых чисел при делении на $3$ повторяются по кругу $0$, $1$, $2$, поэтому одно из трёх последовательных чисел делится на $3$; значит, произведение делится на $3$.`,
+        r`Число делится и на $2$, и на $3$, а $2$ и $3$ взаимно просты, поэтому оно делится на $6$.`,
+      ],
+      [
+        r`Factor: $n^3-n=n(n^2-1)=(n-1)n(n+1)$.`,
+        r`This is the product of three consecutive integers.`,
+        r`Of two consecutive integers one is even, so the product is divisible by $2$.`,
+        r`Remainders of consecutive integers modulo $3$ cycle through $0$, $1$, $2$, so one of three consecutive integers is divisible by $3$; hence the product is divisible by $3$.`,
+        r`The number is divisible by both $2$ and $3$, which are coprime, so it is divisible by $6$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Ifodani ko'paytuvchilarga ajrating: $n$ ni qavsdan chiqaring va kvadratlar ayirmasi formulasini qo'llang.`,
+        r`Разложите выражение на множители: вынесите $n$ и примените формулу разности квадратов.`,
+        r`Factor the expression: take out $n$ and use the difference of squares.`,
+      ),
+      L(
+        r`$(n-1)n(n+1)$ — ketma-ket sonlar ko'paytmasi; $2$ ga va $3$ ga bo'linishni alohida tekshiring.`,
+        r`$(n-1)n(n+1)$ — произведение последовательных чисел; проверьте делимость на $2$ и на $3$ отдельно.`,
+        r`$(n-1)n(n+1)$ is a product of consecutive integers; check divisibility by $2$ and by $3$ separately.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g8-sqrt2-irrational',
+    skillId: 'g8-square-roots',
+    grade: 8,
+    difficulty: 2,
+    method: 'contradiction',
+    statement: L(
+      r`$\sqrt2$ irratsional son ekanini isbotlang.`,
+      r`Докажите, что число $\sqrt2$ иррационально.`,
+      r`Prove that $\sqrt2$ is irrational.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Teskarisini faraz qiladi: $\sqrt2=\frac{p}{q}$, bunda kasr qisqarmas.`,
+        r`Предполагает противное: $\sqrt2=\frac{p}{q}$, где дробь несократима.`,
+        r`Assumes the opposite: $\sqrt2=\frac{p}{q}$ with the fraction in lowest terms.`,
+      ),
+      pt(
+        1,
+        r`Kvadratga ko'tarib, $p^2=2q^2$ ni hosil qiladi.`,
+        r`Возводя в квадрат, получает $p^2=2q^2$.`,
+        r`Squares to get $p^2=2q^2$.`,
+      ),
+      pt(
+        1,
+        r`$p$ juft ekanini asoslaydi (toq sonning kvadrati toq).`,
+        r`Обосновывает, что $p$ чётно (квадрат нечётного числа нечётен).`,
+        r`Justifies that $p$ is even (the square of an odd number is odd).`,
+      ),
+      pt(
+        1,
+        r`$p=2k$ ni qo'yib, $q^2=2k^2$ va $q$ ham juft ekanini ko'rsatadi.`,
+        r`Подставляя $p=2k$, получает $q^2=2k^2$ и чётность $q$.`,
+        r`Substitutes $p=2k$, gets $q^2=2k^2$ and that $q$ is even.`,
+      ),
+      pt(
+        1,
+        r`Kasr qisqarmasligiga zidlikni ko'rsatib, xulosa chiqaradi.`,
+        r`Указывает противоречие с несократимостью и делает вывод.`,
+        r`Points out the contradiction with lowest terms and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Faraz qilaylik, $\sqrt2$ ratsional: $\sqrt2=\frac{p}{q}$, bunda $p$, $q$ — natural sonlar va kasr qisqarmas.`,
+        r`Kvadratga ko'taramiz: $2=\frac{p^2}{q^2}$, ya'ni $p^2=2q^2$.`,
+        r`Demak, $p^2$ juft. Agar $p$ toq bo'lsa, $p=2m+1$ va $p^2=4m^2+4m+1$ toq bo'lardi. Shuning uchun $p$ juft: $p=2k$.`,
+        r`Qo'yamiz: $4k^2=2q^2$, ya'ni $q^2=2k^2$. Xuddi shunday, $q^2$ juft, demak $q$ ham juft.`,
+        r`$p$ ham, $q$ ham juft, ya'ni $\frac{p}{q}$ kasrni $2$ ga qisqartirish mumkin — bu kasr qisqarmas degan farazga zid. Demak, $\sqrt2$ irratsional.`,
+      ],
+      [
+        r`Предположим, что $\sqrt2$ рационально: $\sqrt2=\frac{p}{q}$, где $p$, $q$ — натуральные числа и дробь несократима.`,
+        r`Возведём в квадрат: $2=\frac{p^2}{q^2}$, то есть $p^2=2q^2$.`,
+        r`Значит, $p^2$ чётно. Если бы $p$ было нечётным, $p=2m+1$, то $p^2=4m^2+4m+1$ было бы нечётным. Поэтому $p$ чётно: $p=2k$.`,
+        r`Подставим: $4k^2=2q^2$, то есть $q^2=2k^2$. Аналогично $q^2$ чётно, значит, и $q$ чётно.`,
+        r`Оба числа $p$ и $q$ чётны, то есть дробь $\frac{p}{q}$ сократима на $2$, — противоречие с несократимостью. Следовательно, $\sqrt2$ иррационально.`,
+      ],
+      [
+        r`Suppose $\sqrt2$ is rational: $\sqrt2=\frac{p}{q}$, where $p$, $q$ are natural numbers and the fraction is in lowest terms.`,
+        r`Squaring gives $2=\frac{p^2}{q^2}$, i.e. $p^2=2q^2$.`,
+        r`So $p^2$ is even. If $p$ were odd, $p=2m+1$, then $p^2=4m^2+4m+1$ would be odd. Hence $p$ is even: $p=2k$.`,
+        r`Substituting, $4k^2=2q^2$, so $q^2=2k^2$. In the same way $q^2$ is even, hence $q$ is even.`,
+        r`Both $p$ and $q$ are even, so $\frac{p}{q}$ can be reduced by $2$, contradicting lowest terms. Therefore $\sqrt2$ is irrational.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Teskarisidan faraz qiling: $\sqrt2$ qisqarmas kasr ko'rinishida yozilsin.`,
+        r`Рассуждайте от противного: пусть $\sqrt2$ записан несократимой дробью.`,
+        r`Argue by contradiction: write $\sqrt2$ as a fraction in lowest terms.`,
+      ),
+      L(
+        r`$p^2=2q^2$ tenglikdan $p$ ning, so'ngra $q$ ning juftligini keltirib chiqaring.`,
+        r`Из равенства $p^2=2q^2$ выведите чётность $p$, а затем $q$.`,
+        r`From $p^2=2q^2$ deduce that $p$ is even, and then that $q$ is even.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g8-sqrt2-plus-sqrt3-irrational',
+    skillId: 'g8-square-roots',
+    grade: 8,
+    difficulty: 3,
+    method: 'contradiction',
+    statement: L(
+      r`$\sqrt2+\sqrt3$ irratsional son ekanini isbotlang.`,
+      r`Докажите, что число $\sqrt2+\sqrt3$ иррационально.`,
+      r`Prove that $\sqrt2+\sqrt3$ is irrational.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Teskarisini faraz qiladi: $\sqrt2+\sqrt3=t$, $t$ — ratsional.`,
+        r`Предполагает противное: $\sqrt2+\sqrt3=t$, $t$ рационально.`,
+        r`Assumes the opposite: $\sqrt2+\sqrt3=t$ with $t$ rational.`,
+      ),
+      pt(
+        2,
+        r`Kvadratga ko'tarib, $\sqrt6=\frac{t^2-5}{2}$ ratsional bo'lishini keltirib chiqaradi.`,
+        r`Возводя в квадрат, выводит, что $\sqrt6=\frac{t^2-5}{2}$ рационально.`,
+        r`Squares and deduces that $\sqrt6=\frac{t^2-5}{2}$ is rational.`,
+      ),
+      pt(
+        2,
+        r`$\sqrt6$ irratsional ekanini to'liq isbotlaydi ($p^2=6q^2$ dan $p$ va $q$ juftligi).`,
+        r`Полностью доказывает иррациональность $\sqrt6$ (из $p^2=6q^2$ — чётность $p$ и $q$).`,
+        r`Fully proves that $\sqrt6$ is irrational (from $p^2=6q^2$, both $p$ and $q$ are even).`,
+      ),
+      pt(
+        1,
+        r`Ziddiyatni ko'rsatib, xulosa chiqaradi.`,
+        r`Указывает противоречие и делает вывод.`,
+        r`States the contradiction and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Faraz qilaylik, $\sqrt2+\sqrt3=t$, bunda $t$ — ratsional son.`,
+        r`Kvadratga ko'taramiz: $t^2=2+2\sqrt6+3=5+2\sqrt6$, bundan $\sqrt6=\frac{t^2-5}{2}$. Ratsional sonlar ustida arifmetik amallar ratsional son beradi, demak $\sqrt6$ ratsional bo'lib chiqadi.`,
+        r`$\sqrt6$ irratsional ekanini ko'rsatamiz. Faraz qilaylik, $\sqrt6=\frac{p}{q}$ — qisqarmas kasr. U holda $p^2=6q^2$, demak $p^2$ juft va $p$ juft (toq sonning kvadrati toq): $p=2k$.`,
+        r`Qo'yamiz: $4k^2=6q^2$, ya'ni $2k^2=3q^2$. Chap tomon juft, shuning uchun $3q^2$ juft; $3$ toq bo'lgani uchun $q^2$ juft va $q$ juft.`,
+        r`$p$ va $q$ ikkalasi juft — kasr qisqarmas degan farazga zid. Demak, $\sqrt6$ irratsional.`,
+        r`Bu 2-qadamdagi xulosaga zid. Demak, $\sqrt2+\sqrt3$ irratsional.`,
+      ],
+      [
+        r`Предположим, что $\sqrt2+\sqrt3=t$, где $t$ — рациональное число.`,
+        r`Возведём в квадрат: $t^2=2+2\sqrt6+3=5+2\sqrt6$, откуда $\sqrt6=\frac{t^2-5}{2}$. Арифметические действия над рациональными числами дают рациональное число, значит, $\sqrt6$ рационально.`,
+        r`Покажем, что $\sqrt6$ иррационально. Пусть $\sqrt6=\frac{p}{q}$ — несократимая дробь. Тогда $p^2=6q^2$, значит, $p^2$ чётно и $p$ чётно (квадрат нечётного числа нечётен): $p=2k$.`,
+        r`Подставим: $4k^2=6q^2$, то есть $2k^2=3q^2$. Левая часть чётна, поэтому $3q^2$ чётно; так как $3$ нечётно, $q^2$ чётно и $q$ чётно.`,
+        r`Оба числа $p$ и $q$ чётны — противоречие с несократимостью. Значит, $\sqrt6$ иррационально.`,
+        r`Это противоречит выводу шага 2. Следовательно, $\sqrt2+\sqrt3$ иррационально.`,
+      ],
+      [
+        r`Suppose $\sqrt2+\sqrt3=t$, where $t$ is rational.`,
+        r`Squaring: $t^2=2+2\sqrt6+3=5+2\sqrt6$, so $\sqrt6=\frac{t^2-5}{2}$. Arithmetic operations on rational numbers give rational numbers, so $\sqrt6$ would be rational.`,
+        r`We show that $\sqrt6$ is irrational. Let $\sqrt6=\frac{p}{q}$ in lowest terms. Then $p^2=6q^2$, so $p^2$ is even and $p$ is even (the square of an odd number is odd): $p=2k$.`,
+        r`Substituting: $4k^2=6q^2$, i.e. $2k^2=3q^2$. The left side is even, so $3q^2$ is even; since $3$ is odd, $q^2$ is even and $q$ is even.`,
+        r`Both $p$ and $q$ are even, contradicting lowest terms. Hence $\sqrt6$ is irrational.`,
+        r`This contradicts step 2. Therefore $\sqrt2+\sqrt3$ is irrational.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Yig'indini $t$ bilan belgilab, kvadratga ko'taring — ildizlardan biri yo'qoladi.`,
+        r`Обозначьте сумму через $t$ и возведите в квадрат — останется один корень.`,
+        r`Call the sum $t$ and square it: only one root will remain.`,
+      ),
+      L(
+        r`Masala $\sqrt6$ irratsionalligiga keladi; uni $\sqrt2$ uchun qilingani kabi isbotlang.`,
+        r`Задача сводится к иррациональности $\sqrt6$; докажите её так же, как для $\sqrt2$.`,
+        r`It reduces to the irrationality of $\sqrt6$; prove it the same way as for $\sqrt2$.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g9-five-points-square',
+    skillId: 'g9-combinatorics',
+    grade: 9,
+    difficulty: 2,
+    method: 'counting',
+    statement: L(
+      r`Tomoni $2$ ga teng kvadratning ichida yoki chegarasida $5$ ta nuqta belgilangan. Ulardan qandaydir ikkitasi orasidagi masofa $\sqrt2$ dan oshmasligini isbotlang.`,
+      r`Внутри или на границе квадрата со стороной $2$ отмечено $5$ точек. Докажите, что расстояние между какими-то двумя из них не больше $\sqrt2$.`,
+      r`Five points are marked inside or on the boundary of a square with side $2$. Prove that some two of them are at distance at most $\sqrt2$.`,
+    ),
+    figure: L(
+      r`Tomoni $2$ bo'lgan kvadrat qarama-qarshi tomonlar o'rtalarini tutashtiruvchi ikki kesma bilan tomoni $1$ bo'lgan to'rtta kvadratchaga bo'lingan; ichida $5$ ta nuqta.`,
+      r`Квадрат со стороной $2$ разбит двумя отрезками, соединяющими середины противоположных сторон, на четыре квадратика со стороной $1$; внутри $5$ точек.`,
+      r`A square of side $2$ split by the two segments joining midpoints of opposite sides into four unit squares; five points inside.`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Kvadratni tomoni $1$ bo'lgan to'rtta kvadratchaga bo'ladi.`,
+        r`Разбивает квадрат на четыре квадратика со стороной $1$.`,
+        r`Divides the square into four unit squares.`,
+      ),
+      pt(
+        2,
+        r`Dirixle prinsipini qo'llaydi: $5$ ta nuqta, $4$ ta kvadratcha — ikkita nuqta bitta kvadratchada.`,
+        r`Применяет принцип Дирихле: $5$ точек, $4$ квадратика — две точки в одном квадратике.`,
+        r`Applies the pigeonhole principle: $5$ points, $4$ squares, so two points lie in one square.`,
+      ),
+      pt(
+        2,
+        r`Tomoni $1$ bo'lgan kvadrat ichidagi ikki nuqta orasidagi masofa $\sqrt2$ dan oshmasligini asoslaydi.`,
+        r`Обосновывает, что расстояние между двумя точками единичного квадрата не больше $\sqrt2$.`,
+        r`Justifies that two points of a unit square are at distance at most $\sqrt2$.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Qarama-qarshi tomonlar o'rtalarini tutashtiruvchi kesmalar kvadratni tomoni $1$ bo'lgan to'rtta kvadratchaga bo'ladi (bo'luvchi chiziqdagi nuqtani qo'shni kvadratchalarning istalganiga kiritamiz).`,
+        r`Nuqtalar $5$ ta, kvadratchalar $4$ ta. Agar har bir kvadratchada ko'pi bilan bitta nuqta bo'lsa, nuqtalar ko'pi bilan $4$ ta bo'lardi. Demak, qandaydir kvadratchada kamida ikkita nuqta bor.`,
+        r`Koordinata o'qlarini shu kvadratcha tomonlariga parallel qilib olamiz va bu ikki nuqtani $(x_1; y_1)$, $(x_2; y_2)$ deb belgilaymiz; u holda $|x_1-x_2|\le1$ va $|y_1-y_2|\le1$.`,
+        r`Pifagor teoremasiga ko'ra ular orasidagi masofa uchun: $d^2=(x_1-x_2)^2+(y_1-y_2)^2\le1+1=2$.`,
+        r`Demak, $d\le\sqrt2$, ya'ni shu ikki nuqta orasidagi masofa $\sqrt2$ dan oshmaydi.`,
+      ],
+      [
+        r`Отрезки, соединяющие середины противоположных сторон, делят квадрат на четыре квадратика со стороной $1$ (точку на линии разреза относим к любому из соседних квадратиков).`,
+        r`Точек $5$, квадратиков $4$. Если бы в каждом квадратике было не больше одной точки, то точек было бы не больше $4$. Значит, в каком-то квадратике не меньше двух точек.`,
+        r`Введём координаты так, чтобы стороны квадратика были параллельны осям, и пусть эти точки $(x_1; y_1)$ и $(x_2; y_2)$; тогда $|x_1-x_2|\le1$ и $|y_1-y_2|\le1$.`,
+        r`По теореме Пифагора для расстояния между ними: $d^2=(x_1-x_2)^2+(y_1-y_2)^2\le1+1=2$.`,
+        r`Значит, $d\le\sqrt2$, то есть расстояние между этими двумя точками не больше $\sqrt2$.`,
+      ],
+      [
+        r`The segments joining midpoints of opposite sides divide the square into four squares of side $1$ (a point on a dividing line is assigned to either neighbouring square).`,
+        r`There are $5$ points and $4$ small squares. If each small square contained at most one point, there would be at most $4$ points. So some small square contains at least two points.`,
+        r`Choose coordinates with axes parallel to the sides of that small square and call the two points $(x_1, y_1)$ and $(x_2, y_2)$; then $|x_1-x_2|\le1$ and $|y_1-y_2|\le1$.`,
+        r`By the Pythagorean theorem the distance between them satisfies $d^2=(x_1-x_2)^2+(y_1-y_2)^2\le1+1=2$.`,
+        r`Hence $d\le\sqrt2$: these two points are at distance at most $\sqrt2$.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Kvadratni $4$ ta teng qismga bo'lib, Dirixle prinsipini qo'llang.`,
+        r`Разбейте квадрат на $4$ равные части и примените принцип Дирихле.`,
+        r`Split the square into $4$ equal parts and use the pigeonhole principle.`,
+      ),
+      L(
+        r`Tomoni $1$ bo'lgan kvadratdagi eng uzoq ikki nuqta — diagonal uchlari.`,
+        r`Самые далёкие точки единичного квадрата — концы диагонали.`,
+        r`The two farthest points of a unit square are the ends of a diagonal.`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g9-domino-chessboard',
+    skillId: 'g9-combinatorics',
+    grade: 9,
+    difficulty: 3,
+    method: 'invariant',
+    statement: L(
+      r`$8\times8$ shaxmat taxtasidan ikki qarama-qarshi burchak kataklari kesib olindi. Qolgan $62$ ta katakni $31$ ta domino ($1\times2$ to'g'ri to'rtburchak) bilan ustma-ust tushirmasdan qoplab bo'lmasligini isbotlang.`,
+      r`Из шахматной доски $8\times8$ вырезали две противоположные угловые клетки. Докажите, что оставшиеся $62$ клетки нельзя покрыть $31$ доминошкой (прямоугольником $1\times2$) без наложений.`,
+      r`Two opposite corner squares are cut out of an $8\times8$ chessboard. Prove that the remaining $62$ squares cannot be covered by $31$ dominoes ($1\times2$ rectangles) without overlaps.`,
+    ),
+    figure: L(
+      r`$8\times8$ shaxmat taxtasi, a1 va h8 burchak kataklari olib tashlangan (ikkalasi bir xil rangda).`,
+      r`Шахматная доска $8\times8$ без угловых клеток a1 и h8 (обе одного цвета).`,
+      r`An $8\times8$ chessboard with corner squares a1 and h8 removed (both of the same colour).`,
+    ),
+    rubric: [
+      pt(
+        1,
+        r`Taxtani shaxmat tartibida bo'yashdan foydalanadi.`,
+        r`Использует шахматную раскраску доски.`,
+        r`Uses the chessboard colouring.`,
+      ),
+      pt(
+        2,
+        r`Har bir domino bitta qora va bitta oq katakni qoplashini asoslaydi.`,
+        r`Обосновывает, что каждая доминошка покрывает одну чёрную и одну белую клетку.`,
+        r`Justifies that every domino covers one black and one white square.`,
+      ),
+      pt(
+        1,
+        r`$31$ ta domino aynan $31$ ta qora va $31$ ta oq katakni qoplashini aytadi.`,
+        r`Отмечает, что $31$ доминошка покрывает ровно $31$ чёрную и $31$ белую клетку.`,
+        r`Notes that $31$ dominoes cover exactly $31$ black and $31$ white squares.`,
+      ),
+      pt(
+        1,
+        r`Olib tashlangan kataklar bir xil rangda ekanini va bir rangdan $32$, ikkinchisidan $30$ ta katak qolishini ko'rsatadi.`,
+        r`Показывает, что вырезанные клетки одного цвета и осталось $32$ клетки одного цвета и $30$ другого.`,
+        r`Shows the removed squares have the same colour, leaving $32$ squares of one colour and $30$ of the other.`,
+      ),
+      pt(
+        1,
+        r`Ziddiyatni ko'rsatib, xulosa chiqaradi.`,
+        r`Указывает противоречие и делает вывод.`,
+        r`States the contradiction and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Taxtani shaxmat tartibida bo'yaymiz: $32$ ta qora va $32$ ta oq katak.`,
+        r`Qarama-qarshi burchak kataklari bitta katta diagonalda yotadi, diagonal kataklari esa bir xil rangda (aytaylik, qora). Demak, $30$ ta qora va $32$ ta oq katak qoladi.`,
+        r`Faraz qilaylik, qoplash mavjud. Domino ikkita qo'shni katakni qoplaydi, qo'shni kataklar esa har xil rangda, shuning uchun har bir domino bitta qora va bitta oq katakni qoplaydi.`,
+        r`U holda $31$ ta domino aynan $31$ ta qora va $31$ ta oq katakni qoplaydi.`,
+        r`Lekin qora kataklar $30$ ta, oqlari $32$ ta — ziddiyat. Demak, bunday qoplash mumkin emas.`,
+      ],
+      [
+        r`Раскрасим доску в шахматном порядке: $32$ чёрные и $32$ белые клетки.`,
+        r`Противоположные угловые клетки лежат на одной большой диагонали, а клетки диагонали одного цвета (скажем, чёрного). Значит, осталось $30$ чёрных и $32$ белых клетки.`,
+        r`Предположим, что покрытие существует. Доминошка покрывает две соседние клетки, а соседние клетки разного цвета, поэтому каждая доминошка покрывает одну чёрную и одну белую клетку.`,
+        r`Тогда $31$ доминошка покрывает ровно $31$ чёрную и $31$ белую клетку.`,
+        r`Но чёрных клеток $30$, а белых $32$ — противоречие. Значит, такого покрытия нет.`,
+      ],
+      [
+        r`Colour the board in the chess pattern: $32$ black and $32$ white squares.`,
+        r`The opposite corner squares lie on one long diagonal, and squares of a diagonal share a colour (say black). So $30$ black and $32$ white squares remain.`,
+        r`Suppose a covering exists. A domino covers two adjacent squares, and adjacent squares have different colours, so each domino covers one black and one white square.`,
+        r`Then $31$ dominoes cover exactly $31$ black and $31$ white squares.`,
+        r`But there are $30$ black and $32$ white squares, a contradiction. So no such covering exists.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Taxtaning odatiy shaxmat rangiga e'tibor bering.`,
+        r`Обратите внимание на обычную шахматную раскраску доски.`,
+        r`Pay attention to the usual chess colouring of the board.`,
+      ),
+      L(
+        r`Bitta domino nechta qora va nechta oq katakni qoplaydi? Kesilgan kataklar qanday rangda?`,
+        r`Сколько чёрных и белых клеток покрывает одна доминошка? Какого цвета вырезанные клетки?`,
+        r`How many black and white squares does one domino cover? What colour are the removed squares?`,
+      ),
+    ],
+  },
+  {
+    id: 'proof-g9-tournament-king',
+    skillId: 'g9-combinatorics',
+    grade: 9,
+    difficulty: 3,
+    method: 'extremal',
+    statement: L(
+      r`Bir davrali turnirda har ikki ishtirokchi bir martadan o'ynadi, durang bo'lmadi. Shunday $A$ ishtirokchi borligini isbotlangki, istalgan boshqa $B$ ishtirokchi uchun yo $A$ $B$ ni yutgan, yo $A$ $B$ ni yutgan kimnidir yutgan.`,
+      r`В однокруговом турнире каждые два участника сыграли по одной партии, ничьих не было. Докажите, что найдётся участник $A$ такой, что для любого другого участника $B$ либо $A$ выиграл у $B$, либо $A$ выиграл у кого-то, кто выиграл у $B$.`,
+      r`In a round-robin tournament every two players met once and there were no draws. Prove that there is a player $A$ such that for every other player $B$, either $A$ beat $B$, or $A$ beat someone who beat $B$.`,
+    ),
+    rubric: [
+      pt(
+        2,
+        r`Eng ko'p g'alaba qozongan $A$ ishtirokchini tanlaydi (ekstremal prinsip).`,
+        r`Выбирает участника $A$ с наибольшим числом побед (принцип крайнего).`,
+        r`Chooses the player $A$ with the most wins (extremal principle).`,
+      ),
+      pt(
+        1,
+        r`$A$ $B$ ni yutgan holni darhol yopadi va $B$ $A$ ni yutgan holga o'tadi.`,
+        r`Сразу закрывает случай, когда $A$ выиграл у $B$, и переходит к случаю, когда $B$ выиграл у $A$.`,
+        r`Settles the case where $A$ beat $B$ and moves to the case where $B$ beat $A$.`,
+      ),
+      pt(
+        2,
+        r`Agar $B$ $A$ yutganlarning hammasini yutgan bo'lsa, $B$ ning g'alabalari $A$ nikidan ko'p bo'lishini ko'rsatadi — tanlovga zid.`,
+        r`Показывает: если $B$ выиграл у всех, у кого выиграл $A$, то у $B$ побед больше, чем у $A$, — противоречие с выбором.`,
+        r`Shows that if $B$ beat everyone $A$ beat, then $B$ has more wins than $A$, contradicting the choice.`,
+      ),
+      pt(
+        1,
+        r`$A\to C\to B$ zanjirini topib, xulosa chiqaradi.`,
+        r`Находит цепочку $A\to C\to B$ и делает вывод.`,
+        r`Finds the chain $A\to C\to B$ and concludes.`,
+      ),
+    ],
+    modelProof: steps(
+      [
+        r`Ishtirokchilar chekli, shuning uchun eng ko'p g'alaba qozongan ishtirokchi bor; uni $A$ deb olamiz.`,
+        r`$B$ — ixtiyoriy boshqa ishtirokchi. Agar $A$ $B$ ni yutgan bo'lsa, shart bajariladi.`,
+        r`Endi $B$ $A$ ni yutgan bo'lsin. Faraz qilaylik, $B$ $A$ yutgan barcha ishtirokchilarni ham yutgan.`,
+        r`U holda $B$ $A$ yutgan hammani va yana $A$ ning o'zini yutgan, ya'ni $B$ ning g'alabalari $A$ nikidan kamida bittaga ko'p.`,
+        r`Bu $A$ eng ko'p g'alabali ekaniga zid. Demak, $A$ yutgan qandaydir $C$ ishtirokchi $B$ ni yutgan: $A$ $C$ ni, $C$ esa $B$ ni yutgan.`,
+        r`Shunday qilib, istalgan $B$ uchun shart bajariladi va $A$ izlangan ishtirokchi.`,
+      ],
+      [
+        r`Участников конечное число, поэтому есть участник с наибольшим числом побед; назовём его $A$.`,
+        r`Пусть $B$ — любой другой участник. Если $A$ выиграл у $B$, условие выполнено.`,
+        r`Пусть теперь $B$ выиграл у $A$. Предположим, что $B$ выиграл и у всех, у кого выиграл $A$.`,
+        r`Тогда $B$ выиграл у всех, у кого выиграл $A$, и ещё у самого $A$, то есть у $B$ хотя бы на одну победу больше, чем у $A$.`,
+        r`Это противоречит тому, что у $A$ больше всех побед. Значит, некий участник $C$, проигравший $A$, выиграл у $B$: $A$ выиграл у $C$, а $C$ — у $B$.`,
+        r`Итак, условие выполнено для любого $B$, и $A$ — искомый участник.`,
+      ],
+      [
+        r`There are finitely many players, so some player has the largest number of wins; call him $A$.`,
+        r`Let $B$ be any other player. If $A$ beat $B$, the condition holds.`,
+        r`Now let $B$ have beaten $A$. Suppose that $B$ also beat everyone whom $A$ beat.`,
+        r`Then $B$ beat all of $A$'s victims and $A$ himself, so $B$ has at least one more win than $A$.`,
+        r`This contradicts the choice of $A$ as the player with the most wins. Hence some player $C$ beaten by $A$ beat $B$: $A$ beat $C$ and $C$ beat $B$.`,
+        r`So the condition holds for every $B$, and $A$ is the required player.`,
+      ],
+    ),
+    hints: [
+      L(
+        r`Eng ko'p g'alaba qozongan ishtirokchini qarang.`,
+        r`Рассмотрите участника с наибольшим числом побед.`,
+        r`Consider the player with the most wins.`,
+      ),
+      L(
+        r`Agar $B$ uni yutgan va u yutganlarning hammasini ham yutgan bo'lsa, $B$ ning g'alabalari nechta bo'ladi?`,
+        r`Если $B$ выиграл у него и у всех, кого он победил, сколько побед у $B$?`,
+        r`If $B$ beat him and everyone he beat, how many wins would $B$ have?`,
+      ),
+    ],
+  },
+];

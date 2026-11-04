@@ -8,3 +8,4 @@ export * from './mock-tests';
 export * from './templates';
 export * from './base/meta';
 export * from './base/programs';
+export * from './proofs';

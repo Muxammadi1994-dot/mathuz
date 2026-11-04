@@ -59,7 +59,8 @@
     "products": "Products",
     "guide": "Guide",
     "lessons": "Lessons",
-    "studentCourses": "Courses (student)"
+    "studentCourses": "Courses (student)",
+    "proofs": "Proofs"
   },
   "roles": {
     "student": "Student",
@@ -238,7 +239,8 @@
     "boardCtaHint": "Written by hand, explained by voice, from simple to complex — like in class",
     "showAnswer": "Show the right answer",
     "conceptLessons": "Chapter lessons: {n} (one concept each)",
-    "conceptReady": "ready"
+    "conceptReady": "ready",
+    "proofs": "Proof tasks: {n}"
   },
   "admin": {
     "usageTitle": "AI costs",
@@ -1112,5 +1114,52 @@
     "pendingHint": "When the payment is received press “Confirm” — the plan is active for 30 days.",
     "confirm": "Confirm",
     "reject": "Reject"
+  },
+  "proofs": {
+    "title": "Prove it",
+    "listTitle": "Proof tasks",
+    "listHint": "Write the proof yourself (or in your notebook and take a photo) — the AI grades it against the criteria like a teacher, shows the first gap and asks a guiding question.",
+    "grade": "Grade",
+    "gradeN": "Grade {n}",
+    "all": "All",
+    "none": "No proof tasks for this grade yet.",
+    "figure": "Figure",
+    "rubricTitle": "Grading criteria ({max} points)",
+    "points": "{n} pt",
+    "yourProof": "Your proof",
+    "placeholder": "For example: AB = AC (given), AM is a median, so BM = MC. … Write formulas inside $...$.",
+    "preview": "Preview",
+    "submit": "Check",
+    "grading": "Grading…",
+    "photo": "Send a photo of the notebook",
+    "hint": "Hint {n}",
+    "score": "{score} / {max} points",
+    "lastScore": "Last result: {score}/{max}",
+    "unreadable": "The proof could not be read — write more clearly or take the photo closer.",
+    "firstGap": "First gap",
+    "modelProof": "Show a model proof",
+    "error": {
+      "limit": "You have reached the AI request limit (proof checking is part of a subscription).",
+      "empty": "Write the proof or send a photo.",
+      "too_large": "The photo is too large.",
+      "refused": "Could not check it.",
+      "not_found": "Task not found."
+    },
+    "difficulty": {
+      "1": "easy",
+      "2": "medium",
+      "3": "hard"
+    },
+    "method": {
+      "direct": "direct",
+      "contradiction": "by contradiction",
+      "induction": "induction",
+      "congruence": "congruence",
+      "similarity": "similarity",
+      "algebraic": "algebraic",
+      "counting": "counting",
+      "invariant": "invariant",
+      "extremal": "extremal principle"
+    }
   }
 }
