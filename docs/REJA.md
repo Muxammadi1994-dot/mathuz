@@ -46,7 +46,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Milliy sertifikat ochiq qismi a)/b) formatida (rasmiy spetsifikatsiya bo'yicha)
 - [x] Savollar banki: EKUB/EKUK, tg/ctg, (x; y) yozuvi, shablon qoldiqlari, javobni ochib qo'yadigan maslahatlar; murakkablik darajasini real natijalar bo'yicha kalibrlash
 - [x] Isbot yozish topshiriqlari (66 ta, AI rubrika bo'yicha baholaydi), olimpiada yo'nalishi boshlandi
-- [ ] Masala yechish usullari (Polya, qisqa yozuv, teskari yo'l) — darslarda alohida mavzu sifatida
+- [x] Masala yechish usullari (Polya, qisqa yozuv, jadval, teskari yo'l, olimpiada usullari) — 4–9-sinflarda alohida bo'lim
 - [ ] Murakkablik darajasini real o'quvchi natijalari bo'yicha kalibrlash (o'quvchilar kelgach)
 - [ ] Bob darslarining eng muhimlari uchun oltin versiyalar
 
@@ -56,10 +56,11 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Log aylanishi, xatolar monitoringi, uptime ogohlantirish
 - [x] Fon vazifalari navbatini mustahkamlash, indekslar, AI xarajatini aniq hisoblash
 
-### 5-bosqich. Huquqiy va bolalar xavfsizligi (sizning qaroringiz kerak)
-- Maxfiylik siyosati va foydalanish shartlari, ota-ona roziligi, hisobni o'chirish
-- Ustozlarni tasdiqlash (har kim ustoz bo'lib ro'yxatdan o'ta olmasin)
-- Shaxsiy ma'lumotlar qonuni (lokalizatsiya) bo'yicha yurist maslahati
+### 5-bosqich. Huquqiy va bolalar xavfsizligi
+- [x] Maxfiylik siyosati va foydalanish shartlari (loyiha), ro'yxatdan o'tishda rozilik, hisobni o'chirish
+- [x] Ustozlarni tasdiqlash (yangi ustoz admin tasdiqlaguncha bolalar bilan ishlay olmaydi)
+- [ ] Yurist ko'rib chiqishi (ZRU-547, ma'lumotlar lokalizatsiyasi); `SUPPORT_EMAIL`, `LEGAL_OPERATOR` ni to'ldirish
+- [ ] Butun sayt uchun Content-Security-Policy (nonce bilan)
 
 ### 6-bosqich. Ishga tushirish
 - Payme/Click (merchant kalitlari kerak)
