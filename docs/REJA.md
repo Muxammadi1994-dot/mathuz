@@ -48,7 +48,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Isbot yozish topshiriqlari (66 ta, AI rubrika bo'yicha baholaydi), olimpiada yo'nalishi boshlandi
 - [x] Masala yechish usullari (Polya, qisqa yozuv, jadval, teskari yo'l, olimpiada usullari) — 4–9-sinflarda alohida bo'lim
 - [ ] Murakkablik darajasini real o'quvchi natijalari bo'yicha kalibrlash (o'quvchilar kelgach)
-- [ ] Bob darslarining eng muhimlari uchun oltin versiyalar
+- [x] 12 ta markaziy tushuncha uchun oltin darslar (uz + ru); keyingi qadam: qolgan tushunchalar va inglizcha versiyalar
 
 ### 4-bosqich. Operatsiya
 - [x] Serverga faqat CI'dan o'tgan versiya; orqaga qaytarish (rollback)
@@ -60,7 +60,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Maxfiylik siyosati va foydalanish shartlari (loyiha), ro'yxatdan o'tishda rozilik, hisobni o'chirish
 - [x] Ustozlarni tasdiqlash (yangi ustoz admin tasdiqlaguncha bolalar bilan ishlay olmaydi)
 - [ ] Yurist ko'rib chiqishi (ZRU-547, ma'lumotlar lokalizatsiyasi); `SUPPORT_EMAIL`, `LEGAL_OPERATOR` ni to'ldirish
-- [ ] Butun sayt uchun Content-Security-Policy (nonce bilan)
+- [x] Butun sayt uchun Content-Security-Policy (keyingi qadam: inline skriptlar uchun nonce, Excalidraw shriftlarini to'liq o'z serverimizdan berish)
 
 ### 6-bosqich. Ishga tushirish
 - Payme/Click (merchant kalitlari kerak)
