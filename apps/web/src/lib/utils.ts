@@ -25,3 +25,8 @@ export function locList(value: unknown, locale: string): string[] {
 export function todayUtc(d = new Date()): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
 }
+
+/** Official exam task number for display: paired open tasks "36a" → "36 a)", others unchanged. */
+export function taskLabel(no: string): string {
+  return no.replace(/^(\d+)([a-z])$/, '$1 $2)');
+}

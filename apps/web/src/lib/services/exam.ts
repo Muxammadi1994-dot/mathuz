@@ -53,6 +53,101 @@ export function resolvePool(
   return out;
 }
 
+/** A bank question as the exam builder sees it. */
+export interface ExamBankQuestion {
+  id: string;
+  skillId: string;
+  type: Question['type'];
+  difficulty: number;
+  tags: string[];
+}
+
+const PAIR_TAG = /^pair:/;
+
+/**
+ * Picks one question per task (no repeats within an attempt). Paired open tasks (Milliy sertifikat
+ * 36–45: "Na" and "Nb" in the same part) get the two parts of one paired bank item — tags
+ * `pair:<id>` + `part:a` / `part:b` — so b) continues a) with the same condition; the a) question is
+ * taken from the task's pool when possible, else from any paired skill. Without a pair, both tasks
+ * fall back to independent picks. Tasks without such a/b numbering (EGE, OGE, …) are unaffected.
+ */
+export function pickExamTasks(
+  format: ExamFormat,
+  skills: { id: string; gradeFrom: number | null; area: string | null }[],
+  bank: ExamBankQuestion[],
+  random: () => number = Math.random,
+): ExamSection[] {
+  const used = new Set<string>();
+  // pair id -> its b) question
+  const partB = new Map<string, ExamBankQuestion>();
+  for (const q of bank)
+    if (q.tags.includes('part:b')) {
+      const pair = q.tags.find((t) => PAIR_TAG.test(t));
+      if (pair) partB.set(pair, q);
+    }
+  const pairOf = (q: ExamBankQuestion) => q.tags.find((t) => PAIR_TAG.test(t));
+  return format.parts.map((part) => {
+    const tasks: ExamSection['tasks'] = [];
+    const byNo = new Map(part.tasks.map((t) => [t.no, t]));
+    /** task "Nb" -> the partner question chosen together with "Na" */
+    const reserved = new Map<string, string>();
+    for (const task of part.tasks) {
+      const pool = resolvePool(task, skills);
+      const score = (q: ExamBankQuestion, difficulty = task.difficulty ?? 3) =>
+        (pool.has(q.skillId) ? 0 : 100) +
+        (TYPE_MATCH[task.type].includes(q.type) ? 0 : 20) +
+        Math.abs(q.difficulty - difficulty) * 5 +
+        random() * 4;
+      const best = (qs: ExamBankQuestion[], difficulty?: number) =>
+        qs
+          .map((q) => ({ q, s: score(q, difficulty) }))
+          .sort((a, b) => a.s - b.s)
+          .map((x) => x.q)[0];
+      const take = (q: ExamBankQuestion) => {
+        used.add(q.id);
+        tasks.push({ no: task.no, points: task.points, questionId: q.id });
+      };
+      const pre = reserved.get(task.no);
+      if (pre) {
+        tasks.push({ no: task.no, points: task.points, questionId: pre });
+        continue;
+      }
+      const m = /^(\d+)a$/.exec(task.no);
+      const bTask = m ? byNo.get(`${m[1]}b`) : undefined;
+      if (bTask) {
+        // one level for the whole pair: between the a) and b) difficulties
+        const level = ((task.difficulty ?? 3) + (bTask.difficulty ?? 3)) / 2;
+        const a = best(
+          bank.filter((q) => {
+            if (used.has(q.id) || !q.tags.includes('part:a')) return false;
+            const pair = pairOf(q);
+            const b = pair ? partB.get(pair) : undefined;
+            return !!b && !used.has(b.id);
+          }),
+          level,
+        );
+        if (a) {
+          const b = partB.get(pairOf(a)!)!;
+          take(a);
+          used.add(b.id);
+          reserved.set(bTask.no, b.id);
+          continue;
+        }
+      }
+      const q = best(bank.filter((x) => !used.has(x.id)));
+      if (q) take(q);
+    }
+    // keep the official order (a reserved b) is pushed when its own task comes up)
+    return {
+      id: part.id,
+      title: part.title,
+      minutes: format.minutes,
+      questionIds: tasks.map((t) => t.questionId),
+      tasks,
+    };
+  });
+}
+
 /** Builds a fresh mock exam from the program's format and the question bank (no repeats within an attempt). */
 export async function buildExam(slug: string) {
   const track = await db.track.findUniqueOrThrow({ where: { slug } });
@@ -65,31 +160,9 @@ export async function buildExam(slug: string) {
   }));
   const bank = await db.question.findMany({
     where: { skillId: { in: skills.map((s) => s.id) }, reviewStatus: { in: [...PUBLISHED] } },
-    select: { id: true, skillId: true, type: true, difficulty: true },
+    select: { id: true, skillId: true, type: true, difficulty: true, tags: true },
   });
-  const used = new Set<string>();
-  const sections: ExamSection[] = format.parts.map((part) => {
-    const tasks: ExamSection['tasks'] = [];
-    for (const task of part.tasks) {
-      const pool = resolvePool(task, skills);
-      const score = (q: (typeof bank)[number]) =>
-        (pool.has(q.skillId) ? 0 : 100) +
-        (TYPE_MATCH[task.type].includes(q.type) ? 0 : 20) +
-        Math.abs(q.difficulty - (task.difficulty ?? 3)) * 5 +
-        Math.random() * 4;
-      const best = bank.filter((q) => !used.has(q.id)).sort((a, b) => score(a) - score(b))[0];
-      if (!best) continue;
-      used.add(best.id);
-      tasks.push({ no: task.no, points: task.points, questionId: best.id });
-    }
-    return {
-      id: part.id,
-      title: part.title,
-      minutes: format.minutes,
-      questionIds: tasks.map((t) => t.questionId),
-      tasks,
-    };
-  });
+  const sections = pickExamTasks(format, skills, bank);
   return { track, format, sections };
 }
 

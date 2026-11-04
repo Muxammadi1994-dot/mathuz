@@ -7,7 +7,7 @@ import { Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { QuestionView } from '@/components/practice/question-view';
-import { cn } from '@/lib/utils';
+import { cn, taskLabel } from '@/lib/utils';
 import type { PublicQuestion } from '@/lib/services/practice';
 import { saveMockAnswerAction, submitMockModuleAction } from '@/app/[locale]/(app)/mock/actions';
 
@@ -39,7 +39,7 @@ export function MockRunner({
   saveAction?: (resultId: string, questionId: string, response: string) => Promise<void>;
   submitAction?: (resultId: string) => Promise<string>;
   resultPath?: string;
-  /** Official task numbers (e.g. EGE "13") shown instead of 1..n. */
+  /** Official task numbers (e.g. EGE "13", Milliy sertifikat "36a" → "36 a)") shown instead of 1..n. */
   taskLabels?: string[];
 }) {
   const t = useTranslations('mock');
@@ -109,7 +109,7 @@ export function MockRunner({
             aria-label={t('question', { n: n + 1 })}
             aria-current={n === i ? 'step' : undefined}
             className={cn(
-              'h-8 w-8 rounded-md border text-xs',
+              'h-8 min-w-8 rounded-md border px-1 text-xs',
               n === i
                 ? 'border-primary bg-primary text-primary-foreground'
                 : (responses[x.id] ?? '').trim()
@@ -117,13 +117,13 @@ export function MockRunner({
                   : 'border-border',
             )}
           >
-            {taskLabels?.[n] ?? n + 1}
+            {taskLabels?.[n] ? taskLabel(taskLabels[n]) : n + 1}
           </button>
         ))}
       </nav>
       <Card className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          {t('question', { n: taskLabels?.[i] ?? i + 1 })}
+          {t('question', { n: taskLabels?.[i] ? taskLabel(taskLabels[i]) : i + 1 })}
         </p>
         <QuestionView
           key={q.id}

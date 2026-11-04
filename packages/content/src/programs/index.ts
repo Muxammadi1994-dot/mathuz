@@ -5,6 +5,7 @@ import { examSkills } from './exam';
 import { nationalAlgebraSkills } from './national-algebra';
 import { nationalAnalysisSkills } from './national-analysis';
 import { nationalGeometrySkills } from './national-geometry';
+import { nationalPairSkills } from './national-pairs';
 import { nationalWordSkills } from './national-word';
 
 /**
@@ -19,5 +20,6 @@ export const programSkills: SkillDef[] = [
   ...nationalAlgebraSkills,
   ...nationalGeometrySkills,
   ...nationalAnalysisSkills,
+  ...nationalPairSkills,
   ...abituriyentSkills,
 ];

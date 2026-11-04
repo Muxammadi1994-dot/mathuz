@@ -60,6 +60,28 @@ export function draftToQuestion(
   };
 }
 
+/**
+ * A draft as stored questions: one question, or two for a paired task (`partB`): ids `<id>a` /
+ * `<id>b`, tags `pair:<id>` + `part:a` / `part:b`, so the exam builder can give task "Nb" the partner
+ * of "Na".
+ */
+export function draftToQuestions(
+  d: Draft & { verify?: string; verifyTarget?: string },
+  skillId: string,
+  level: Level,
+  idx: number,
+  rng: Rng,
+): GeneratedQuestion[] {
+  const q = draftToQuestion(d, skillId, level, idx, rng);
+  if (!d.partB) return [q];
+  const b = draftToQuestion(d.partB, skillId, level, idx, rng);
+  const pair = `pair:${q.id}`;
+  return [
+    { ...q, id: `${q.id}a`, tags: [...q.tags, pair, 'part:a'] },
+    { ...b, id: `${b.id}b`, tags: [...b.tags, pair, 'part:b'] },
+  ];
+}
+
 function localizeSteps(st: Draft['steps']): Draft['steps'] {
   return {
     uz: st.uz.map((x) => localizeMath(x, 'uz')),
@@ -99,7 +121,7 @@ export function generateSkillQuestions(skill: SkillDef): GeneratedQuestion[] {
       const draft = skill.templates[level](rng, level);
       if (seen.has(draft.stem.en)) continue;
       seen.add(draft.stem.en);
-      out.push(draftToQuestion(draft, skill.id, level, made, rng));
+      out.push(...draftToQuestions(draft, skill.id, level, made, rng));
       made++;
     }
   }
@@ -116,6 +138,7 @@ function rawWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[]
     for (let i = 0; i < 100; i++) {
       const d = skill.templates[level](new Rng(`${skill.id}:example:${level}:${i}`), level);
       if (avoid.has(d.stem.en)) continue;
+      if (d.partB) return pairExample(d, d.partB);
       let answer = d.answer;
       let problem = d.stem;
       if (d.type === 'multiple_choice' && d.options) {
@@ -144,6 +167,29 @@ function rawWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[]
     }
     throw new Error(`no unique example for ${skill.id}`);
   });
+}
+
+/** A paired task as one worked example: "condition a) … b) …", both solutions, both answers. */
+function pairExample(a: Draft, b: Draft): WorkedExample {
+  const lab = { uz: ['a', 'b'], ru: ['а', 'б'], en: ['a', 'b'] } as const;
+  const part = (p: string, st: string[]) => st.map((x, i) => (i === 0 ? `${p}) ${x}` : x));
+  const per = (f: (l: keyof Localized, x: string, y: string) => string): Localized => ({
+    uz: f('uz', ...lab.uz),
+    ru: f('ru', ...lab.ru),
+    en: f('en', ...lab.en),
+  });
+  const ans = per((_l, x, y) => `${x}) ${a.answer}; ${y}) ${b.answer}`);
+  return {
+    problem: a.pairStem ?? per((l, x, y) => `${x}) ${a.stem[l]} ${y}) ${b.stem[l]}`),
+    steps: {
+      uz: [...part('a', a.steps.uz), ...part('b', b.steps.uz)],
+      ru: [...part('а', a.steps.ru), ...part('б', b.steps.ru)],
+      en: [...part('a', a.steps.en), ...part('b', b.steps.en)],
+    },
+    answer: ans.en,
+    // per-language labels and decimal comma (localizeExample localizes the numbers)
+    answerLocalized: ans,
+  };
 }
 
 export interface BuiltContent {

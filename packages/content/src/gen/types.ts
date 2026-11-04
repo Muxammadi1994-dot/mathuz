@@ -15,6 +15,13 @@ export interface Draft {
   steps: LocalizedSteps;
   hints: [Localized, Localized, Localized];
   tags?: string[];
+  /**
+   * Paired open task (Milliy sertifikat 36–45 a/b): part b) with the same condition. The builder
+   * stores the draft as two questions `<id>a` / `<id>b` tagged `pair:<id>` and `part:a` / `part:b`.
+   */
+  partB?: Draft;
+  /** Paired task: the whole statement "condition a) … b) …" (worked examples show it). */
+  pairStem?: Localized;
 }
 
 export type Template = (rng: Rng, level: Level) => Draft;

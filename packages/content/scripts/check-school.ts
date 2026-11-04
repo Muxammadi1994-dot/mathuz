@@ -26,6 +26,7 @@ const PROGRAM_FILES = [
   'programs/national-algebra',
   'programs/national-geometry',
   'programs/national-analysis',
+  'programs/national-pairs',
   'programs/abituriyent',
 ];
 const args = process.argv.slice(2).flatMap((a) => (a === 'programs' ? PROGRAM_FILES : [a]));

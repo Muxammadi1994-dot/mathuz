@@ -11,7 +11,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Rng } from '../src/gen/rng';
-import { draftToQuestion, LEVELS } from '../src/gen/build';
+import { draftToQuestions, LEVELS } from '../src/gen/build';
 import { checkAnswer } from '../src/check';
 import type { SkillDef } from '../src/gen/types';
 import { lintQuestion } from './lint-text';
@@ -33,29 +33,33 @@ for (const f of args) {
           const rng = new Rng(`stress:${id}`);
           const d = s.templates[level](rng, level);
           stems.add(d.stem.en);
-          const q = draftToQuestion(d, s.id, level, i, rng);
-          if (!checkAnswer(q.answerCheck, q.answer).correct) errors.push(`${id}: self-check`);
-          if (q.type === 'multiple_choice') {
-            const t = q.choices!.map((c) => JSON.stringify(c.text));
-            if (new Set(t).size !== 4) errors.push(`${id}: options not distinct ${t.join(' | ')}`);
+          for (const q of draftToQuestions(d, s.id, level, i, rng)) {
+            if (!checkAnswer(q.answerCheck, q.answer).correct) errors.push(`${id}: self-check`);
+            if (q.type === 'multiple_choice') {
+              const t = q.choices!.map((c) => JSON.stringify(c.text));
+              if (new Set(t).size !== 4)
+                errors.push(`${id}: options not distinct ${t.join(' | ')}`);
+            }
+            for (const e of lintQuestion(q))
+              (/ hint[12] contains the answer/.test(e) ? warnings : errors).push(`${id}: ${e}`);
+            const text = JSON.stringify([q.stem, q.solutionSteps, q.hints, q.choices ?? []]);
+            if ((text.match(/(?<!\\)\$/g) ?? []).length % 2) errors.push(`${id}: unbalanced $`);
+            if (/NaN|undefined|Infinity|\[object|\$\{/.test(text))
+              errors.push(`${id}: bad text ${q.stem.en}`);
+            for (const l of ['uz', 'ru', 'en'] as const)
+              for (const st of q.solutionSteps[l]) if (!st.trim()) errors.push(`${id}: empty step`);
+            if (!q.verify) errors.push(`${id}: no verify`);
+            else
+              ver.push({
+                id: `${id} [${q.stem.en.slice(0, 70)}]`,
+                verify: q.verify,
+                expected:
+                  q.type === 'multiple_choice'
+                    ? (q.verifyTarget ?? '')
+                    : Number(q.answerCheck.value),
+                mc: q.type === 'multiple_choice',
+              });
           }
-          for (const e of lintQuestion(q))
-            (/ hint[12] contains the answer/.test(e) ? warnings : errors).push(`${id}: ${e}`);
-          const text = JSON.stringify([q.stem, q.solutionSteps, q.hints, q.choices ?? []]);
-          if ((text.match(/(?<!\\)\$/g) ?? []).length % 2) errors.push(`${id}: unbalanced $`);
-          if (/NaN|undefined|Infinity|\[object|\$\{/.test(text))
-            errors.push(`${id}: bad text ${q.stem.en}`);
-          for (const l of ['uz', 'ru', 'en'] as const)
-            for (const st of q.solutionSteps[l]) if (!st.trim()) errors.push(`${id}: empty step`);
-          if (!q.verify) errors.push(`${id}: no verify`);
-          else
-            ver.push({
-              id: `${id} [${q.stem.en.slice(0, 70)}]`,
-              verify: q.verify,
-              expected:
-                q.type === 'multiple_choice' ? (q.verifyTarget ?? '') : Number(q.answerCheck.value),
-              mc: q.type === 'multiple_choice',
-            });
         } catch (e) {
           errors.push(`${id}: ${(e as Error).message}`);
         }

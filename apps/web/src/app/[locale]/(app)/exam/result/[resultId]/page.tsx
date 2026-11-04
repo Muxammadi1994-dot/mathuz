@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { loadExam } from '@/lib/services/exam';
-import { loc } from '@/lib/utils';
+import { loc, taskLabel } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
@@ -45,7 +45,7 @@ export default async function ExamResult({
               tone={x.correct ? 'success' : 'danger'}
               title={x.correct ? t('correct') : t('wrong')}
             >
-              {x.no}
+              {taskLabel(x.no)}
             </Badge>
           ))}
         </div>
