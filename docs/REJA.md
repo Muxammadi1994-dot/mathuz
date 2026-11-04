@@ -21,37 +21,37 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 ## Reja
 
 ### 1-bosqich. Xavfsizlik — real foydalanuvchilardan oldin (hozir)
-- [ ] To'lov: production'da tarif darhol yoqilmaydi — so'rov «to'lov kutilmoqda» bo'ladi, admin tasdiqlaydi (Payme/Click ulanguncha); muddati o'tgan tarif bepulga qaytadi
-- [ ] Maxfiy kalit: production'da standart yoki zaif `AUTH_SECRET` ishlatilmaydi (avtomatik kuchli kalit); demo hisoblar faqat `SEED_DEMO_USERS=true` da; parolni o'zgartirish; login sahifasidan demo parollar olib tashlanadi
-- [ ] Formula XSS, verifier DoS, mathjs cheklovi
-- [ ] AI xarajat himoyasi: ustoz savol generatsiyasi, TTS/STT uchun limitlar; audio kesh chegarasi
-- [ ] Imtihon vaqtida yechim/maslahat berilmaydi
-- [ ] Bog'liqliklar yangilanadi (jspdf, next, mathjs, katex…)
+- [x] To'lov: production'da tarif darhol yoqilmaydi — so'rov «to'lov kutilmoqda» bo'ladi, admin tasdiqlaydi (Payme/Click ulanguncha); muddati o'tgan tarif bepulga qaytadi
+- [x] Maxfiy kalit: production'da standart yoki zaif `AUTH_SECRET` ishlatilmaydi (avtomatik kuchli kalit); demo hisoblar faqat `SEED_DEMO_USERS=true` da; parolni o'zgartirish; login sahifasidan demo parollar olib tashlanadi
+- [x] Formula XSS, verifier DoS, mathjs cheklovi
+- [x] AI xarajat himoyasi: ustoz savol generatsiyasi, TTS/STT uchun limitlar; audio kesh chegarasi
+- [x] Imtihon vaqtida yechim/maslahat berilmaydi
+- [x] Bog'liqliklar yangilanadi (jspdf, next, mathjs; kritik zaiflik qolmadi — zod 4 ga o'tish alohida)
 
 ### 2-bosqich. O'quvchi yo'li
-- [ ] Reja va yo'l dastur boshlanadigan sinfdan; onboardingda sinf majburiy, standart maqsad — Milliy sertifikat / maktab
-- [ ] «Mock test» va dashboard o'quvchining o'z dasturiga olib boradi
-- [ ] Imtihonni yakunlashda tasdiqlash oynasi
-- [ ] Bitta narxlar ro'yxati (profil faqat joriy tarifni ko'rsatadi)
-- [ ] O'zbekcha sanalar, jadval sahifasidagi xato
-- [ ] Telefonda dars: savol va «savol berish» doim ko'rinadi, doska matni sig'adi
-- [ ] Bosh sahifa telefonda yon tomonga siljimaydi; tarjima qilinmagan matnlar; o'zbekcha 404
-- [ ] Dars ichidagi qo'shimcha misol boshqa sonlar bilan, javobni oldindan ochmasdan
-- [ ] Ustoz: to'g'ri taklif havolasi + nusxalash, ko'nikma qidiruvi; test ma'lumotlarini tozalash
+- [x] Reja va yo'l dastur boshlanadigan sinfdan; onboardingda sinf majburiy, standart maqsad — Milliy sertifikat / maktab
+- [x] «Mock test» va dashboard o'quvchining o'z dasturiga olib boradi
+- [x] Imtihonni yakunlashda tasdiqlash oynasi
+- [x] Bitta narxlar ro'yxati (profil faqat joriy tarifni ko'rsatadi)
+- [x] O'zbekcha sanalar, jadval sahifasidagi xato
+- [x] Telefonda dars: savol va «savol berish» doim ko'rinadi, doska matni sig'adi
+- [x] Bosh sahifa telefonda yon tomonga siljimaydi; tarjima qilinmagan matnlar; o'zbekcha 404
+- [x] Dars ichidagi qo'shimcha misol boshqa sonlar bilan, javobni oldindan ochmasdan
+- [x] Ustoz: to'g'ri taklif havolasi + nusxalash, ko'nikma qidiruvi; test ma'lumotlarini tozalash
 
 ### 3-bosqich. Mazmun
-- [ ] Har bob 4–10 ta bitta-tushunchali darsga bo'linadi (hozirgi darslar — bob sharhi)
-- [ ] Har darsda A/B/C darajali mashq bloki
+- [x] Har bob bitta-tushunchali darslarga bo'linadi (AI yozadi, oltin dars namunasida; bob darsi — sharh). Keyingi qadam: ularning oltin versiyalari
+- [x] Har darsda A/B/C darajali mashq bloki
 - [ ] Yetishmayotgan mavzular: modul, parametrli tenglamalar, $y=k/x$, trigonometrik grafiklar va tengsizliklar, limit, ko'phadlar (Bezu), stereometriyada kesimlar
 - [ ] Milliy sertifikat ochiq qismi a)/b) formatida (rasmiy spetsifikatsiya bo'yicha)
 - [ ] Savollar banki: EKUB/EKUK, tg/ctg, (x; y) yozuvi, shablon qoldiqlari, javobni ochib qo'yadigan maslahatlar; murakkablik darajasini real natijalar bo'yicha kalibrlash
 - [ ] Isbot yozish topshiriqlari (AI baholaydi), masala yechish usullari, olimpiada yo'nalishi
 
 ### 4-bosqich. Operatsiya
-- [ ] Serverga faqat CI'dan o'tgan versiya; orqaga qaytarish (rollback)
-- [ ] Migratsiyadan oldin zaxira; zaxira boshqa joyga ham
-- [ ] Log aylanishi, xatolar monitoringi, uptime ogohlantirish
-- [ ] Fon vazifalari navbatini mustahkamlash, indekslar, AI xarajatini aniq hisoblash
+- [x] Serverga faqat CI'dan o'tgan versiya; orqaga qaytarish (rollback)
+- [x] Migratsiyadan oldin zaxira; zaxira boshqa joyga ham
+- [x] Log aylanishi, xatolar monitoringi, uptime ogohlantirish
+- [x] Fon vazifalari navbatini mustahkamlash, indekslar, AI xarajatini aniq hisoblash
 
 ### 5-bosqich. Huquqiy va bolalar xavfsizligi (sizning qaroringiz kerak)
 - Maxfiylik siyosati va foydalanish shartlari, ota-ona roziligi, hisobni o'chirish
