@@ -2,6 +2,7 @@ export * from './schema';
 export { buildCurriculum, TRACK_ORDER, type Curriculum } from './tracks';
 export type { GeneratedQuestion } from './gen/build';
 export { Rng } from './gen/rng';
+export { displayNumber, localizeMath } from './gen/locale';
 export * from './check';
 export * from './mock-tests';
 export * from './templates';

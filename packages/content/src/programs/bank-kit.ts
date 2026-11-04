@@ -6,7 +6,7 @@
 import type { Localized } from '../schema';
 import type { Draft, Template } from '../gen/types';
 import type { Rng } from '../gen/rng';
-import { fmt, frac, fracPlain, gcd } from '../gen/text';
+import { fmt, frac, fracPlain, gcd, pN, cv } from '../gen/text';
 import { mc, num, opt, T, type Hints3 } from '../school/kit';
 
 export { mc, num, opt, T, frac, fracPlain, gcd, fmt };
@@ -30,7 +30,7 @@ export const CTG: Record<Lang, string> = {
   ru: '\\operatorname{ctg}',
   en: '\\cot',
 };
-export const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+export const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 /** Decimal for math mode: uz/ru use a decimal comma. */
 export const dcm = (n: number, l: Lang) => (l === 'en' ? fmt(n) : fmt(n).replace('.', '{,}'));
 /** A numeric option: integers language-neutral, decimals localized. */
@@ -97,9 +97,9 @@ export function mcn(
 }
 
 /** Option "k·π" (or k·√n …) for a numeric coefficient. */
-export const piOpt = (k: number) => (k === 1 ? '$\\pi$' : `$${k}\\pi$`);
+export const piOpt = (k: number) => (k === 1 ? '$\\pi$' : `$${cv(k, '\\pi')}$`);
 export const sqOpt = (k: number, n: number) =>
-  n === 1 ? `$${k}$` : k === 1 ? `$\\sqrt{${n}}$` : `$${k}\\sqrt{${n}}$`;
+  n === 1 ? `$${k}$` : k === 1 ? `$\\sqrt{${n}}$` : `$${cv(k, '\\sqrt')}{${n}}$`;
 
 /** Fraction multiple choice: values as [num, den]; equal values are merged. */
 export function mcf(
@@ -139,7 +139,7 @@ export const FACT = '(lambda g: lambda m: g(g, m))(lambda g, m: 1 if m < 2 else 
 /** Sum of a list with 0, 1 or 2 elements. */
 export const sumOf = (list: string) => `(lambda t: t[0] + t[1])(${list} + [0, 0])`;
 /** Integer remainder a mod m in mathcore syntax (no %). */
-export const modPy = (a: string, m: number) => `(${a}) - ${m}*((${a})//${m})`;
+export const modPy = (a: string, m: number) => `${pN(a)} - ${m}*(${pN(a)}//${m})`;
 
 export const C = (n: number, k: number): number => {
   if (k < 0 || k > n) return 0;

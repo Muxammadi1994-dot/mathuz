@@ -1,5 +1,5 @@
 import { m, numeric } from '../gen/helpers';
-import { L, frac, fracPlain, steps } from '../gen/text';
+import { L, frac, fracPlain, steps, pN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
 
 export const areaVolume: SkillDef = {
@@ -67,9 +67,9 @@ export const areaVolume: SkillDef = {
             `${m(`V = \\pi r^2 h = \\pi\\cdot ${rad}^2\\cdot ${h}`)}`,
           ),
           L(
-            `${m(`= ${k}\\pi`)}, ${m(`k = ${k}`)}`,
-            `${m(`= ${k}\\pi`)}, ${m(`k = ${k}`)}`,
-            `${m(`= ${k}\\pi`)}, so ${m(`k = ${k}`)}`,
+            `${m(`= ${cv(k, '\\pi')}`)}, ${m(`k = ${k}`)}`,
+            `${m(`= ${cv(k, '\\pi')}`)}, ${m(`k = ${k}`)}`,
+            `${m(`= ${cv(k, '\\pi')}`)}, so ${m(`k = ${k}`)}`,
           ),
         ),
         [
@@ -118,9 +118,9 @@ export const areaVolume: SkillDef = {
             'All three dimensions grow — by what factor does volume change?',
           ),
           L(
-            `${m(`(${k}a)(${k}b)(${k}c) = ${k ** 3}abc`)}.`,
-            `${m(`(${k}a)(${k}b)(${k}c) = ${k ** 3}abc`)}.`,
-            `${m(`(${k}l)(${k}w)(${k}h) = ${k ** 3}lwh`)}.`,
+            `${m(`(${cv(k, 'a')})(${cv(k, 'b')})(${cv(k, 'c')}) = ${k ** 3}abc`)}.`,
+            `${m(`(${cv(k, 'a')})(${cv(k, 'b')})(${cv(k, 'c')}) = ${k ** 3}abc`)}.`,
+            `${m(`(${cv(k, 'l')})(${cv(k, 'w')})(${cv(k, 'h')}) = ${k ** 3}lwh`)}.`,
           ),
           L(
             `${m(V)} ni ${m(k ** 3)} ga ko'paytiring.`,
@@ -378,9 +378,9 @@ export const rightTriangles: SkillDef = {
             `Leg opposite ${m('30^\\circ')}: ${m(`\\frac{${h}}{2} = ${k}`)}`,
           ),
           L(
-            `${m('60^\\circ')} qarshisidagi katet: ${m(`${k}\\sqrt{3}`)}, ${m(`k = ${k}`)}`,
-            `Катет против ${m('60^\\circ')}: ${m(`${k}\\sqrt{3}`)}, ${m(`k = ${k}`)}`,
-            `Leg opposite ${m('60^\\circ')}: ${m(`${k}\\sqrt{3}`)}, so ${m(`k = ${k}`)}`,
+            `${m('60^\\circ')} qarshisidagi katet: ${m(`${cv(k, '\\sqrt')}{3}`)}, ${m(`k = ${k}`)}`,
+            `Катет против ${m('60^\\circ')}: ${m(`${cv(k, '\\sqrt')}{3}`)}, ${m(`k = ${k}`)}`,
+            `Leg opposite ${m('60^\\circ')}: ${m(`${cv(k, '\\sqrt')}{3}`)}, so ${m(`k = ${k}`)}`,
           ),
         ),
         [
@@ -426,9 +426,9 @@ export const circles: SkillDef = {
         2 * rad,
         steps(
           L(
-            `${m(`C = 2\\pi\\cdot ${rad} = ${2 * rad}\\pi`)}`,
-            `${m(`C = 2\\pi\\cdot ${rad} = ${2 * rad}\\pi`)}`,
-            `${m(`C = 2\\pi\\cdot ${rad} = ${2 * rad}\\pi`)}`,
+            `${m(`C = 2\\pi\\cdot ${rad} = ${cv(2 * rad, '\\pi')}`)}`,
+            `${m(`C = 2\\pi\\cdot ${rad} = ${cv(2 * rad, '\\pi')}`)}`,
+            `${m(`C = 2\\pi\\cdot ${rad} = ${cv(2 * rad, '\\pi')}`)}`,
           ),
         ),
         [
@@ -451,7 +451,7 @@ export const circles: SkillDef = {
       const E = -2 * k;
       const F = h * h + k * k - rad * rad;
       const eq =
-        `x^2 + y^2 ${D < 0 ? '-' : '+'} ${Math.abs(D)}x ${E < 0 ? '-' : '+'} ${Math.abs(E)}y ${F < 0 ? '-' : '+'} ${Math.abs(F)} = 0`.replace(
+        `x^2 + y^2 ${D < 0 ? '-' : '+'} ${cv(Math.abs(D), 'x')} ${E < 0 ? '-' : '+'} ${cv(Math.abs(E), 'y')} ${F < 0 ? '-' : '+'} ${Math.abs(F)} = 0`.replace(
           '+ 0 = 0',
           '= 0',
         );
@@ -481,14 +481,14 @@ export const circles: SkillDef = {
             'Rewrite in the form $(x-h)^2+(y-k)^2=r^2$.',
           ),
           L(
-            `$x$ uchun: ${m(`x^2 ${D < 0 ? '-' : '+'} ${Math.abs(D)}x = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
-            `Для $x$: ${m(`x^2 ${D < 0 ? '-' : '+'} ${Math.abs(D)}x = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
-            `For $x$: ${m(`x^2 ${D < 0 ? '-' : '+'} ${Math.abs(D)}x = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
+            `$x$ uchun: ${m(`x^2 ${D < 0 ? '-' : '+'} ${cv(Math.abs(D), 'x')} = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
+            `Для $x$: ${m(`x^2 ${D < 0 ? '-' : '+'} ${cv(Math.abs(D), 'x')} = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
+            `For $x$: ${m(`x^2 ${D < 0 ? '-' : '+'} ${cv(Math.abs(D), 'x')} = (x ${h < 0 ? '+' : '-'} ${Math.abs(h)})^2 - ${h * h}`)}.`,
           ),
           L(
-            `O'ng tomonda ${m(`${h * h} + ${k * k} - (${F})`)} hosil bo'ladi.`,
-            `Справа получится ${m(`${h * h} + ${k * k} - (${F})`)}.`,
-            `The right side becomes ${m(`${h * h} + ${k * k} - (${F})`)}.`,
+            `O'ng tomonda ${m(`${h * h} + ${k * k} -${pN(F)}`)} hosil bo'ladi.`,
+            `Справа получится ${m(`${h * h} + ${k * k} -${pN(F)}`)}.`,
+            `The right side becomes ${m(`${h * h} + ${k * k} -${pN(F)}`)}.`,
           ),
         ],
         { verify: `sqrt(${h * h + k * k - F})` },
@@ -512,9 +512,9 @@ export const circles: SkillDef = {
             `${m(`\\frac{${theta}}{360}\\cdot 2\\pi\\cdot ${rad}`)}`,
           ),
           L(
-            `${m(`= ${frac(num, 360)}\\pi`)}`,
-            `${m(`= ${frac(num, 360)}\\pi`)}`,
-            `${m(`= ${frac(num, 360)}\\pi`)}`,
+            `${m(`= ${cv(frac(num, 360), '\\pi')}`)}`,
+            `${m(`= ${cv(frac(num, 360), '\\pi')}`)}`,
+            `${m(`= ${cv(frac(num, 360), '\\pi')}`)}`,
           ),
         ),
         [
@@ -524,9 +524,9 @@ export const circles: SkillDef = {
             'What fraction of the circle is the arc?',
           ),
           L(
-            `${m(`\\frac{${theta}}{360}`)} qismi. Butun aylana ${m(`${2 * rad}\\pi`)}.`,
-            `${m(`\\frac{${theta}}{360}`)} часть. Вся окружность ${m(`${2 * rad}\\pi`)}.`,
-            `${m(`\\frac{${theta}}{360}`)} of it. The whole circle is ${m(`${2 * rad}\\pi`)}.`,
+            `${m(`\\frac{${theta}}{360}`)} qismi. Butun aylana ${m(`${cv(2 * rad, '\\pi')}`)}.`,
+            `${m(`\\frac{${theta}}{360}`)} часть. Вся окружность ${m(`${cv(2 * rad, '\\pi')}`)}.`,
+            `${m(`\\frac{${theta}}{360}`)} of it. The whole circle is ${m(`${cv(2 * rad, '\\pi')}`)}.`,
           ),
           L(
             `${m(`\\frac{${theta}}{360}\\cdot ${2 * rad}`)} ni hisoblang.`,

@@ -4,7 +4,7 @@
  */
 import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
-import { poly } from '../gen/text';
+import { poly, pN, sN, cv } from '../gen/text';
 import {
   BANK,
   C,
@@ -93,6 +93,12 @@ function lastDigitPow(r: Rng): Draft {
   );
 }
 
+/** Largest divisor of n smaller than n (a common divisor that is not the greatest). */
+const properDiv = (n: number) => {
+  for (let d = Math.floor(n / 2); d > 1; d--) if (n % d === 0) return d;
+  return 1;
+};
+
 function gcdLcmPair(r: Rng): Draft {
   for (;;) {
     const g = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 12, 15]);
@@ -110,9 +116,13 @@ function gcdLcmPair(r: Rng): Draft {
         `Find the ${askL ? 'LCM' : 'GCD'} of $${A}$ and $${B}$.`,
       ),
       askL ? L : g,
+      // Named mistakes. LCM: multiplying without dividing by the GCD (A·B), answering the GCD,
+      // a common multiple that is not the least (2L), the larger number times the other cofactor.
+      // GCD: answering the LCM, a common divisor that is not the greatest, the difference A−B
+      // (a half-done Euclid step), the smaller number.
       askL
-        ? [A * B, g, L / 2, L * 2, A + B]
-        : [L, g * 2, g / 2, Math.abs(A - B) === g ? g + 1 : Math.abs(A - B), 1],
+        ? [A * B, g, L * 2, Math.max(A, B) * Math.min(u, v), L / 2]
+        : [L, properDiv(g), Math.abs(A - B), Math.min(A, B), g * 2].filter((d) => d > 1),
       [
         S(`$${A} = ${g}\\cdot ${u},\\quad ${B} = ${g}\\cdot ${v}$, $\\gcd(${u}, ${v}) = 1$`),
         askL
@@ -134,8 +144,28 @@ function gcdLcmPair(r: Rng): Draft {
           'Запишите числа через общий множитель.',
           'Write both numbers via a common factor.',
         ),
-        S(`$${A} = ${g}\\cdot ${u}$`),
-        S('$\\gcd\\cdot\\operatorname{lcm} = ab$'),
+        askL
+          ? T(
+              `$${Math.max(A, B)}$ ning karralilarini yozing: $${Math.max(A, B)},\\ 2\\cdot ${Math.max(A, B)},\\ 3\\cdot ${Math.max(A, B)},\\ \\dots$ — qaysi biri birinchi bo'lib $${Math.min(A, B)}$ ga bo'linadi?`,
+              `Выписывайте кратные $${Math.max(A, B)}$: $${Math.max(A, B)},\\ 2\\cdot ${Math.max(A, B)},\\ 3\\cdot ${Math.max(A, B)},\\ \\dots$ — какое первым делится на $${Math.min(A, B)}$?`,
+              `List multiples of $${Math.max(A, B)}$: $${Math.max(A, B)},\\ 2\\cdot ${Math.max(A, B)},\\ 3\\cdot ${Math.max(A, B)},\\ \\dots$ — which is the first one divisible by $${Math.min(A, B)}$?`,
+            )
+          : T(
+              `$${Math.min(A, B)}$ ning bo'luvchilarini kattasidan boshlab $${Math.max(A, B)}$ ga bo'linishini tekshiring.`,
+              `Проверяйте делители $${Math.min(A, B)}$, начиная с наибольшего: делится ли на них $${Math.max(A, B)}$?`,
+              `Test the divisors of $${Math.min(A, B)}$, largest first: which one also divides $${Math.max(A, B)}$?`,
+            ),
+        askL
+          ? T(
+              `$\\frac{${A}}{${B}}$ ni qisqartiring: $\\frac{${u}}{${v}}$. EKUK $= ${A}\\cdot ${v}$.`,
+              `Сократите $\\frac{${A}}{${B}}$ до $\\frac{${u}}{${v}}$. НОК $= ${A}\\cdot ${v}$.`,
+              `Reduce $\\frac{${A}}{${B}}$ to $\\frac{${u}}{${v}}$. Then LCM $= ${A}\\cdot ${v}$.`,
+            )
+          : T(
+              `$\\frac{${A}}{${B}}$ ni qisqartiring: $\\frac{${u}}{${v}}$ — qanday songa qisqardi?`,
+              `Сократите $\\frac{${A}}{${B}}$ до $\\frac{${u}}{${v}}$ — на какое число сократили?`,
+              `Reduce $\\frac{${A}}{${B}}$ to $\\frac{${u}}{${v}}$ — which number did you cancel?`,
+            ),
       ),
       askL ? `S(${A}).lcm(${B})` : `S(${A}).gcd(${B})`,
       { pos: true },
@@ -153,14 +183,16 @@ function remainderLinear(r: Rng): Draft {
   const x0 = m * 7 + rem;
   return mcn(
     T(
-      `$n$ sonini $${m}$ ga bo'lganda qoldiq $${rem}$ chiqadi. $${k}n + ${s}$ ni $${m}$ ga bo'lgandagi qoldiqni toping.`,
-      `Число $n$ при делении на $${m}$ даёт остаток $${rem}$. Найдите остаток от деления $${k}n + ${s}$ на $${m}$.`,
-      `When $n$ is divided by $${m}$ the remainder is $${rem}$. Find the remainder when $${k}n + ${s}$ is divided by $${m}$.`,
+      `$n$ sonini $${m}$ ga bo'lganda qoldiq $${rem}$ chiqadi. $${cv(k, 'n')} + ${s}$ ni $${m}$ ga bo'lgandagi qoldiqni toping.`,
+      `Число $n$ при делении на $${m}$ даёт остаток $${rem}$. Найдите остаток от деления $${cv(k, 'n')} + ${s}$ на $${m}$.`,
+      `When $n$ is divided by $${m}$ the remainder is $${rem}$. Find the remainder when $${cv(k, 'n')} + ${s}$ is divided by $${m}$.`,
     ),
     ans,
     digitsOf([raw, (rem + s) % m, (k * rem) % m, (ans + 1) % m]).filter((d) => d < m),
     [
-      S(`$n = ${m}q + ${rem} \\Rightarrow ${k}n + ${s} = ${m}\\cdot ${k}q + ${raw}$`),
+      S(
+        `$n = ${cv(m, 'q')} + ${rem} \\Rightarrow ${cv(k, 'n')} + ${s} = ${m}\\cdot ${cv(k, 'q')} + ${raw}$`,
+      ),
       S(`$${raw} = ${m}\\cdot ${Math.floor(raw / m)} + ${ans}$`),
       tip(
         `$n$ o'rniga eng kichik mos son $n = ${rem}$ ni qo'yish kifoya: $${k}\\cdot ${rem} + ${s} = ${raw}$, qoldig'i $${ans}$.`,
@@ -169,7 +201,7 @@ function remainderLinear(r: Rng): Draft {
       ),
     ],
     H(
-      S(`$n = ${m}q + ${rem}$`),
+      S(`$n = ${cv(m, 'q')} + ${rem}$`),
       T(
         `$${m}$ ga karrali qismni tashlab yuboring.`,
         `Отбросьте часть, кратную $${m}$.`,
@@ -338,7 +370,7 @@ function absSymmetric(r: Rng): Draft {
       T('Simmetriya markazi qayerda?', 'Где центр симметрии?', 'Where is the centre of symmetry?'),
       S(`$x = ${c}$`),
     ),
-    sumOf(`solve((${k}*x - (${a}))**2 - ${b * b}, x)`),
+    sumOf(`solve((${k}*x -${pN(a)})**2 - ${b * b}, x)`),
   );
 }
 
@@ -351,7 +383,7 @@ function sqrtSubst(r: Rng): Draft {
     const pr = p * q;
     const roots = [p, q].filter((t) => t >= 0).map((t) => t * t);
     const ans = roots.reduce((a, b) => a + b, 0);
-    const eq = `x ${s > 0 ? '-' : '+'} ${Math.abs(s) === 1 ? '' : Math.abs(s)}\\sqrt{x} ${pr >= 0 ? '+' : '-'} ${Math.abs(pr)} = 0`;
+    const eq = `x ${s > 0 ? '-' : '+'} ${cv(Math.abs(s) === 1 ? '' : Math.abs(s), '\\sqrt')}{x} ${pr >= 0 ? '+' : '-'} ${Math.abs(pr)} = 0`;
     if (s === 0) continue;
     return mcn(
       T(
@@ -385,7 +417,7 @@ function sqrtSubst(r: Rng): Draft {
         ),
       ],
       H(S('$t = \\sqrt{x}$'), S('$t \\ge 0$'), S('$x = t^2$')),
-      sumOf(`[v**2 for v in solve(t**2 - (${s})*t + (${pr}), t) if v >= 0]`),
+      sumOf(`[v**2 for v in solve(t**2 -${pN(s)}*t ${sN(pr)}, t) if v >= 0]`),
     );
   }
 }
@@ -557,7 +589,9 @@ function gcdWord(r: Rng): Draft {
           `Identical gift bags are made from $${A}$ apples and $${B}$ pears (all fruit is used). What is the greatest number of bags?`,
         ),
         g,
-        [lcm(A, B), u + v, g / 2, 2 * g, Math.abs(A - B)],
+        // Mistakes: the LCM instead of the GCD, the fruit per bag (u + v), a common divisor that
+        // is not the greatest, the difference A − B.
+        [lcm(A, B), u + v, properDiv(g), Math.abs(A - B), 2 * g].filter((d) => d > 1),
         [
           T(
             "Sovg'alar soni ikkala sonning umumiy bo'luvchisi; eng kattasi — EKUB.",
@@ -577,8 +611,16 @@ function gcdWord(r: Rng): Draft {
             '«Наибольшее число равных групп» — НОД.',
             '"Greatest number of equal groups" means GCD.',
           ),
-          S(`$${A} = ${g}\\cdot ${u}$`),
-          S(`$${B} = ${g}\\cdot ${v}$`),
+          T(
+            `$${A}$ va $${B}$ ning umumiy bo'luvchilarini kattasidan boshlab tekshiring.`,
+            `Проверяйте общие делители $${A}$ и $${B}$, начиная с наибольшего.`,
+            `Test common divisors of $${A}$ and $${B}$, starting from the largest.`,
+          ),
+          T(
+            `Sovg'alar soni topilgach, har biridagi olma va nok soni butun chiqishini tekshiring.`,
+            `Найдя число подарков, проверьте, что яблок и груш в каждом — целое число.`,
+            `Once you have the number of bags, check that each gets a whole number of apples and pears.`,
+          ),
         ),
         `S(${A}).gcd(${B})`,
         { pos: true },
@@ -775,7 +817,7 @@ function absTwo(r: Rng): Draft {
           'Remove the moduli on each piece.',
         ),
       ),
-      `(lambda v: v[0]${askProd ? '*' : ' + '}v[1])([w for w in solve(2*x - (${a + b}) - ${c}, x) + solve((${a + b}) - 2*x - ${c}, x) if Abs(w - (${a})) + Abs(w - (${b})) == ${c}])`,
+      `(lambda v: v[0]${cv(askProd ? '*' : ' + ', 'v')}[1])([w for w in solve(2*x -${pN(a + b)} - ${c}, x) + solve(${pN(a + b)} - 2*x - ${c}, x) if Abs(w -${pN(a)}) + Abs(w -${pN(b)}) == ${c}])`,
     );
   }
 }
@@ -820,7 +862,7 @@ function sqrtTwo(r: Rng): Draft {
         S(`$u + v = ${c},\\ u^2 - v^2 = ${u * u - v * v}$`),
         S(`$u - v = ${u - v}$`),
       ),
-      `solve(sqrt(x + (${a})) + sqrt(x + (${b})) - ${c}, x)[0]`,
+      `solve(sqrt(x ${sN(a)}) + sqrt(x ${sN(b)}) - ${c}, x)[0]`,
     );
   }
 }
@@ -1364,7 +1406,7 @@ function twoDraws(r: Rng): Draft {
       S(`$\\frac{${red}}{${n}}\\cdot\\frac{${red - 1}}{${n - 1}}$`),
       T('Kasrni qisqartiring.', 'Сократите дробь.', 'Reduce the fraction.'),
     ),
-    withF(`S(${Cpy(red, 2)})/(${Cpy(n, 2)})`),
+    withF(`S(${Cpy(red, 2)})/${pN(Cpy(n, 2))}`),
   );
 }
 
@@ -1814,7 +1856,7 @@ function anagram(r: Rng): Draft {
       S('$\\frac{n!}{k_1!\\,k_2!\\cdots}$'),
       S(`$${n}! = ${fact(n)}$`),
     ),
-    withF(`${F(n)}//(${reps.length ? reps.map((v) => F(v)).join('*') : '1'})`),
+    withF(`${F(n)}//${pN(reps.length ? reps.map((v) => F(v)).join('*') : '1')}`),
     { pos: true },
   );
 }

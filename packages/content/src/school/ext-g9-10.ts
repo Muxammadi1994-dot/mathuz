@@ -1,7 +1,7 @@
 import type { SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
 import type { Localized } from '../schema';
-import { fmt, frac, fracPlain, poly, term } from '../gen/text';
+import { fmt, frac, fracPlain, poly, term, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from './kit';
 
 /* ---------- small local helpers ---------- */
@@ -10,7 +10,7 @@ const S = (s: string) => T(s, s, s);
 const D = '^\\circ';
 /** signed constant: ' + 3' / ' - 3' */
 const sg = (n: number) => term(n, '') || ' + 0';
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 /** \\frac{n}{d}, followed by its reduced form when that differs */
 const fr = (n: number, d: number) => {
   const red = frac(n, d);
@@ -20,9 +20,9 @@ const fr = (n: number, d: number) => {
 const ptL = (name: string, ...c: number[]) =>
   T(`${name}(${c.join('; ')})`, `${name}(${c.join('; ')})`, `${name}(${c.join(', ')})`);
 /** (x - a) factor, plain x when a = 0 */
-const fac = (v: string, a: number) => (a === 0 ? v : `(${poly([1, v], [-a, ''])})`);
+const fac = (v: string, a: number) => (a === 0 ? v : `${pN(poly([1, v], [-a, '']))}`);
 /** (x - a)^2 */
-const sq = (v: string, a: number) => (a === 0 ? `${v}^2` : `(${poly([1, v], [-a, ''])})^2`);
+const sq = (v: string, a: number) => (a === 0 ? `${v}^2` : `${pN(poly([1, v], [-a, '']))}^2`);
 const TRI: [number, number, number][] = [
   [3, 4, 5],
   [4, 3, 5],
@@ -68,15 +68,15 @@ const functionProps: SkillDef = {
       if (kind === 0) {
         f = poly([a, 'x^4'], [b, 'x^2'], [c, '']);
         fm = f;
-        sp = `${a}*x**4+(${b})*x**2+(${c})`;
+        sp = `${a}*x**4${sN(b)}*x**2${sN(c)}`;
       } else if (kind === 1) {
         f = poly([a, 'x^3'], [b, 'x']);
         fm = poly([-a, 'x^3'], [-b, 'x']);
-        sp = `${a}*x**3+(${b})*x`;
+        sp = `${a}*x**3${sN(b)}*x`;
       } else {
         f = poly([a, 'x^2'], [b, 'x'], [c, '']);
         fm = poly([a, 'x^2'], [-b, 'x'], [c, '']);
-        sp = `${a}*x**2+(${b})*x+(${c})`;
+        sp = `${a}*x**2${sN(b)}*x${sN(c)}`;
       }
       const concl = [
         T(
@@ -85,9 +85,9 @@ const functionProps: SkillDef = {
           `$f(-x)=f(x)$ for all $x$, so the function is even.`,
         ),
         T(
-          `$f(-x)=-(${f})=-f(x)$, demak funksiya toq.`,
-          `$f(-x)=-(${f})=-f(x)$, значит функция нечётная.`,
-          `$f(-x)=-(${f})=-f(x)$, so the function is odd.`,
+          `$f(-x)=-${pN(f)}=-f(x)$, demak funksiya toq.`,
+          `$f(-x)=-${pN(f)}=-f(x)$, значит функция нечётная.`,
+          `$f(-x)=-${pN(f)}=-f(x)$, so the function is odd.`,
         ),
         T(
           `$f(-x)\\ne f(x)$ va $f(-x)\\ne -f(x)$ ($x$ li had ishorasini o'zgartiradi, $x^2$ li had esa yo'q), demak juft ham, toq ham emas.`,
@@ -151,7 +151,7 @@ const functionProps: SkillDef = {
             `${odd ? '$f(-x)=-f(x)$' : '$f(-x)=f(x)$'}, so $f(${-m})=${odd ? '-' : ''}f(${m})$.`,
           ),
           S(`$f(${m})=${m * m}${sg(p * m)}${sg(q)}=${gm}$`),
-          S(`$f(${-m})=${odd ? `-(${gm})=` : ''}${v}$`),
+          S(`$f(${-m})=${odd ? `-${pN(gm)}=` : ''}${v}$`),
         ],
         [
           T(
@@ -170,7 +170,7 @@ const functionProps: SkillDef = {
             `Compute $f(${m})$ with the formula valid for $x>0$.`,
           ),
         ],
-        `${odd ? '-' : ''}(x**2+(${p})*x+(${q})).subs(x,${m})`,
+        `${odd ? '-' : ''}(x**2${sN(p)}*x${sN(q)}).subs(x,${m})`,
       );
     },
     hard: (r) => {
@@ -193,16 +193,16 @@ const functionProps: SkillDef = {
       const vals = `g(${p})=${g(p)},\\ g(${q})=${g(q)}${inside ? `,\\ g(${h})=${g(h)}` : ''}`;
       return num(
         T(
-          `$f$ — butun son o'qida aniqlangan toq funksiya, $x\\ge0$ da $f(x)=x^2-${k}x$. $f$ ning $[${-q}; ${-p}]$ kesmadagi ${w.uz} qiymatini toping.`,
-          `$f$ — нечётная функция, определённая на всей прямой, и при $x\\ge0$ $f(x)=x^2-${k}x$. Найдите ${w.ru} значение $f$ на отрезке $[${-q}; ${-p}]$.`,
-          `$f$ is an odd function defined on all reals with $f(x)=x^2-${k}x$ for $x\\ge0$. Find the ${w.en} value of $f$ on $[${-q}, ${-p}]$.`,
+          `$f$ — butun son o'qida aniqlangan toq funksiya, $x\\ge0$ da $f(x)=x^2-${cv(k, 'x')}$. $f$ ning $[${-q}; ${-p}]$ kesmadagi ${w.uz} qiymatini toping.`,
+          `$f$ — нечётная функция, определённая на всей прямой, и при $x\\ge0$ $f(x)=x^2-${cv(k, 'x')}$. Найдите ${w.ru} значение $f$ на отрезке $[${-q}; ${-p}]$.`,
+          `$f$ is an odd function defined on all reals with $f(x)=x^2-${cv(k, 'x')}$ for $x\\ge0$. Find the ${w.en} value of $f$ on $[${-q}, ${-p}]$.`,
         ),
         v,
         [
           T(
-            `$x<0$ da $f(x)=-f(-x)=-\\left((-x)^2+${k}x\\right)=-x^2-${k}x$. $t=-x\\in[${p}; ${q}]$ desak, $f(x)=-g(t)$, bunda $g(t)=t^2-${k}t$.`,
-            `При $x<0$ $f(x)=-f(-x)=-\\left((-x)^2+${k}x\\right)=-x^2-${k}x$. Если $t=-x\\in[${p}; ${q}]$, то $f(x)=-g(t)$, где $g(t)=t^2-${k}t$.`,
-            `For $x<0$: $f(x)=-f(-x)=-\\left((-x)^2+${k}x\\right)=-x^2-${k}x$. With $t=-x\\in[${p}, ${q}]$ we get $f(x)=-g(t)$, where $g(t)=t^2-${k}t$.`,
+            `$x<0$ da $f(x)=-f(-x)=-\\left((-x)^2+${cv(k, 'x')}\\right)=-x^2-${cv(k, 'x')}$. $t=-x\\in[${p}; ${q}]$ desak, $f(x)=-g(t)$, bunda $g(t)=t^2-${cv(k, 't')}$.`,
+            `При $x<0$ $f(x)=-f(-x)=-\\left((-x)^2+${cv(k, 'x')}\\right)=-x^2-${cv(k, 'x')}$. Если $t=-x\\in[${p}; ${q}]$, то $f(x)=-g(t)$, где $g(t)=t^2-${cv(k, 't')}$.`,
+            `For $x<0$: $f(x)=-f(-x)=-\\left((-x)^2+${cv(k, 'x')}\\right)=-x^2-${cv(k, 'x')}$. With $t=-x\\in[${p}, ${q}]$ we get $f(x)=-g(t)$, where $g(t)=t^2-${cv(k, 't')}$.`,
           ),
           T(
             `$g$ parabolasining uchi $t_0=${h}$${inside ? ' kesmaga tegishli' : ' kesmadan tashqarida'}: $${vals}$.`,
@@ -211,14 +211,14 @@ const functionProps: SkillDef = {
           ),
           askMax
             ? T(
-                `$f$ ning eng katta qiymati $= -(\\min g) = -(${gMin}) = ${v}$.`,
-                `Наибольшее значение $f$ равно $-(\\min g) = -(${gMin}) = ${v}$.`,
-                `The greatest value of $f$ is $-(\\min g) = -(${gMin}) = ${v}$.`,
+                `$f$ ning eng katta qiymati $= -(\\min g) = -${pN(gMin)} = ${v}$.`,
+                `Наибольшее значение $f$ равно $-(\\min g) = -${pN(gMin)} = ${v}$.`,
+                `The greatest value of $f$ is $-(\\min g) = -${pN(gMin)} = ${v}$.`,
               )
             : T(
-                `$f$ ning eng kichik qiymati $= -(\\max g) = -(${gMax}) = ${v}$.`,
-                `Наименьшее значение $f$ равно $-(\\max g) = -(${gMax}) = ${v}$.`,
-                `The least value of $f$ is $-(\\max g) = -(${gMax}) = ${v}$.`,
+                `$f$ ning eng kichik qiymati $= -(\\max g) = -${pN(gMax)} = ${v}$.`,
+                `Наименьшее значение $f$ равно $-(\\max g) = -${pN(gMax)} = ${v}$.`,
+                `The least value of $f$ is $-(\\max g) = -${pN(gMax)} = ${v}$.`,
               ),
         ],
         [
@@ -288,9 +288,9 @@ const intervalMethod: SkillDef = {
             `The fraction is negative between the points: $x\\in${set(',')}$.`,
           ),
           T(
-            `Butun yechimlar $${iLo}$ dan $${iHi}$ gacha: $${iHi}-(${iLo})+1=${cnt}$ ta.`,
-            `Целые решения от $${iLo}$ до $${iHi}$: $${iHi}-(${iLo})+1=${cnt}$.`,
-            `Integer solutions run from $${iLo}$ to $${iHi}$: $${iHi}-(${iLo})+1=${cnt}$.`,
+            `Butun yechimlar $${iLo}$ dan $${iHi}$ gacha: $${iHi}-${pN(iLo)}+1=${cnt}$ ta.`,
+            `Целые решения от $${iLo}$ до $${iHi}$: $${iHi}-${pN(iLo)}+1=${cnt}$.`,
+            `Integer solutions run from $${iLo}$ to $${iHi}$: $${iHi}-${pN(iLo)}+1=${cnt}$.`,
           ),
         ],
         [
@@ -310,7 +310,7 @@ const intervalMethod: SkillDef = {
             'The fraction is negative when numerator and denominator have opposite signs — between the two points.',
           ),
         ],
-        `Abs(solve(x-(${a}),x)[0]-solve(x-(${b}),x)[0])${strict ? '-1' : ''}`,
+        `Abs(solve(x-${pN(a)},x)[0]-solve(x-${pN(b)},x)[0])${strict ? '-1' : ''}`,
       );
     },
     medium: (r) => {
@@ -355,9 +355,9 @@ const intervalMethod: SkillDef = {
               )
             : kind === 1
               ? T(
-                  `$[${r1}; ${r3}]$ dagi barcha butun sonlar: $${r3}-(${r1})+1=${cnt}$.`,
-                  `Все целые числа отрезка $[${r1}; ${r3}]$: $${r3}-(${r1})+1=${cnt}$.`,
-                  `All integers in $[${r1}, ${r3}]$: $${r3}-(${r1})+1=${cnt}$.`,
+                  `$[${r1}; ${r3}]$ dagi barcha butun sonlar: $${r3}-${pN(r1)}+1=${cnt}$.`,
+                  `Все целые числа отрезка $[${r1}; ${r3}]$: $${r3}-${pN(r1)}+1=${cnt}$.`,
+                  `All integers in $[${r1}, ${r3}]$: $${r3}-${pN(r1)}+1=${cnt}$.`,
                 )
               : T(
                   `$(${r1}; ${r3})$ dagi $${r3 - r1 - 1}$ ta butun sondan $${r2}$ chiqariladi (ifoda $0$ ga teng, tengsizlik qat'iy): $${cnt}$.`,
@@ -382,7 +382,7 @@ const intervalMethod: SkillDef = {
             `Check separately whether $x=${r2}$ belongs to the answer.`,
           ),
         ],
-        `(lambda t: Max(*t)-Min(*t)${kind === 0 ? '' : kind === 1 ? '+1' : '-2'})(solve((x-(${r1}))*(x-(${r3})),x))`,
+        `(lambda t: Max(*t)-Min(*t)${kind === 0 ? '' : kind === 1 ? '+1' : '-2'})(solve((x-${pN(r1)})*(x-${pN(r3)}),x))`,
       );
     },
     hard: (r) => {
@@ -453,7 +453,7 @@ const intervalMethod: SkillDef = {
             'Intersect the answer with $[-10, 10]$ and count the integers.',
           ),
         ],
-        `[((v**2-(${s})*v+(${pr}))/(v-(${c})) ${ge ? '>=' : '<='} 0) for v in [${list.join(',')}]].count(True)`,
+        `[((v**2-${pN(s)}*v${sN(pr)})/(v-${pN(c)}) ${ge ? '>=' : '<='} 0) for v in [${list.join(',')}]].count(True)`,
       );
     },
   },
@@ -481,7 +481,7 @@ const lineEquation: SkillDef = {
       const askK = r.int(0, 1) === 0;
       const A = ptL('A', x1, y1);
       const B = ptL('B', x2, y2);
-      const kS = `Rational((${y2})-(${y1}),(${x2})-(${x1}))`;
+      const kS = `Rational(${pN(y2)}-${pN(y1)},${pN(x2)}-${pN(x1)})`;
       return num(
         T(
           `To'g'ri chiziq $${A.uz}$ va $${B.uz}$ nuqtalardan o'tadi, uning tenglamasi $y=kx+b$. $${askK ? 'k' : 'b'}$ ni toping.`,
@@ -491,9 +491,9 @@ const lineEquation: SkillDef = {
         askK ? k : b,
         [
           S(
-            `$k=\\frac{y_2-y_1}{x_2-x_1}=\\frac{${y2}-(${y1})}{${x2}-(${x1})}=\\frac{${y2 - y1}}{${x2 - x1}}=${k}$`,
+            `$k=\\frac{y_2-y_1}{x_2-x_1}=\\frac{${y2}-${pN(y1)}}{${x2}-${pN(x1)}}=\\frac{${y2 - y1}}{${x2 - x1}}=${k}$`,
           ),
-          S(`$b=y_1-kx_1=${y1}-(${k})\\cdot(${x1})=${b}$`),
+          S(`$b=y_1-kx_1=${y1}-${pN(k)}\\cdot ${pN(x1)}=${b}$`),
           T(
             `Tenglama: $y=${poly([k, 'x'], [b, ''])}$.`,
             `Уравнение: $y=${poly([k, 'x'], [b, ''])}$.`,
@@ -506,14 +506,14 @@ const lineEquation: SkillDef = {
             'Угловой коэффициент — отношение разности ординат к разности абсцисс.',
             'The slope is the change in $y$ divided by the change in $x$.',
           ),
-          S(`$k=\\frac{${y2}-(${y1})}{${x2}-(${x1})}$`),
+          S(`$k=\\frac{${y2}-${pN(y1)}}{${x2}-${pN(x1)}}$`),
           T(
             `$b$ ni topish uchun $A$ nuqtani $y=kx+b$ ga qo'ying.`,
             'Чтобы найти $b$, подставьте точку $A$ в $y=kx+b$.',
             'To find $b$, substitute point $A$ into $y=kx+b$.',
           ),
         ],
-        askK ? kS : `(${y1})-${kS}*(${x1})`,
+        askK ? kS : `${pN(y1)}-${kS}*${pN(x1)}`,
       );
     },
     medium: (r) => {
@@ -542,16 +542,18 @@ const lineEquation: SkillDef = {
         [
           perp
             ? T(
-                `Perpendikulyarlik: $k\\cdot${k < 0 ? `(${k})` : k}=-1$, $k=${kTex}$.`,
-                `Перпендикулярность: $k\\cdot${k < 0 ? `(${k})` : k}=-1$, $k=${kTex}$.`,
-                `Perpendicular: $k\\cdot${k < 0 ? `(${k})` : k}=-1$, so $k=${kTex}$.`,
+                `Perpendikulyarlik: $k\\cdot${k < 0 ? `${pN(k)}` : k}=-1$, $k=${kTex}$.`,
+                `Перпендикулярность: $k\\cdot${k < 0 ? `${pN(k)}` : k}=-1$, $k=${kTex}$.`,
+                `Perpendicular: $k\\cdot${k < 0 ? `${pN(k)}` : k}=-1$, so $k=${kTex}$.`,
               )
             : T(
                 `Parallel to'g'ri chiziqlarda burchak koeffitsiyentlari teng: $k=${k}$.`,
                 `У параллельных прямых угловые коэффициенты равны: $k=${k}$.`,
                 `Parallel lines have equal slopes: $k=${k}$.`,
               ),
-          S(`$${y0}=${kP}\\cdot(${x0})+b \\Rightarrow b=${y0}-${kP}\\cdot(${x0})=${frac(bN, bD)}$`),
+          S(
+            `$${y0}=${kP}\\cdot ${pN(x0)}+b \\Rightarrow b=${y0}-${kP}\\cdot ${pN(x0)}=${frac(bN, bD)}$`,
+          ),
         ],
         [
           perp
@@ -572,7 +574,7 @@ const lineEquation: SkillDef = {
             'Substitute the coordinates of $M$ into $y=kx+b$.',
           ),
         ],
-        `(${y0})-(${perp ? `Rational(-1,${k})` : k})*(${x0})`,
+        `${pN(y0)}-(${perp ? `Rational(-1,${k})` : k})*${pN(x0)}`,
         fracPlain(bN, bD),
       );
     },
@@ -599,7 +601,7 @@ const lineEquation: SkillDef = {
           [
             S(`$d=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$`),
             S(
-              `$|${a}\\cdot(${x0})${sg(b)}\\cdot(${y0})${sg(c)}|=|${val}|=${Math.abs(val)},\\ \\sqrt{${a * a}+${b * b}}=${h}$`,
+              `$|${a}\\cdot ${pN(x0)}${sg(b)}\\cdot ${pN(y0)}${sg(c)}|=|${val}|=${Math.abs(val)},\\ \\sqrt{${a * a}+${b * b}}=${h}$`,
             ),
             S(`$d=${frac(Math.abs(val), h)}$`),
           ],
@@ -616,7 +618,7 @@ const lineEquation: SkillDef = {
               'Substitute the point into the expression inside the absolute value.',
             ),
           ],
-          `Abs((${a})*(${x0})+(${b})*(${y0})+(${c}))/sqrt((${a})**2+(${b})**2)`,
+          `Abs(${pN(a)}*${pN(x0)}${sN(b)}*${pN(y0)}${sN(c)})/sqrt(${pN(a)}**2+${pN(b)}**2)`,
           fracPlain(Math.abs(val), h),
         );
       }
@@ -656,7 +658,7 @@ const lineEquation: SkillDef = {
           ),
           S('$S=\\frac12|x_0|\\cdot|y_0|$'),
         ],
-        `Abs(solve((${a})*x+(${c}),x)[0]*solve((${b})*y+(${c}),y)[0])/2`,
+        `Abs(solve(${pN(a)}*x${sN(c)},x)[0]*solve(${pN(b)}*y${sN(c)},y)[0])/2`,
         fracPlain(c * c, 2 * Math.abs(a * b)),
       );
     },
@@ -709,28 +711,46 @@ const circleEquation: SkillDef = {
                 `Mind the sign: ${ask === 1 ? `in $${sq('x', a)}$, $a=${a}$` : `in $${sq('y', b)}$, $b=${b}$`}.`,
               ),
         ],
-        [
-          T(
-            'Aylananing standart tenglamasini eslang.',
-            'Вспомните стандартное уравнение окружности.',
-            'Recall the standard equation of a circle.',
-          ),
-          T(
-            `$(x-a)^2$ dagi $a$ — markaz abssissasi; $(x+3)^2$ da $a=-3$.`,
-            'В $(x-a)^2$ число $a$ — абсцисса центра; в $(x+3)^2$ $a=-3$.',
-            'In $(x-a)^2$, $a$ is the centre’s $x$-coordinate; in $(x+3)^2$, $a=-3$.',
-          ),
-          T(
-            "O'ng tomonda $R^2$ turadi, $R$ emas.",
-            'Справа стоит $R^2$, а не $R$.',
-            'The right side is $R^2$, not $R$.',
-          ),
-        ],
+        ask === 0
+          ? [
+              T(
+                `$${eq}$ ni $(x-a)^2+(y-b)^2=R^2$ bilan solishtiring: o'ng tomondagi son nima?`,
+                `Сравните $${eq}$ с $(x-a)^2+(y-b)^2=R^2$: что стоит в правой части?`,
+                `Compare $${eq}$ with $(x-a)^2+(y-b)^2=R^2$: what is on the right side?`,
+              ),
+              T(
+                `O'ng tomonda $R^2=${R * R}$ turadi, $R$ emas.`,
+                `Справа стоит $R^2=${R * R}$, а не $R$.`,
+                `The right side is $R^2=${R * R}$, not $R$.`,
+              ),
+              T(
+                `Radius musbat: $${R * R}$ dan kvadrat ildiz chiqaring.`,
+                `Радиус положителен: извлеките корень из $${R * R}$.`,
+                `The radius is positive: take the square root of $${R * R}$.`,
+              ),
+            ]
+          : [
+              T(
+                `$${eq}$ ni $(x-a)^2+(y-b)^2=R^2$ bilan solishtiring: markaz — $(a; b)$.`,
+                `Сравните $${eq}$ с $(x-a)^2+(y-b)^2=R^2$: центр — $(a; b)$.`,
+                `Compare $${eq}$ with $(x-a)^2+(y-b)^2=R^2$: the centre is $(a, b)$.`,
+              ),
+              T(
+                `$${ask === 1 ? sq('x', a) : sq('y', b)}$ qavsni $(${ask === 1 ? 'x' : 'y'}-\\ldots)^2$ ko'rinishida yozing.`,
+                `Запишите $${ask === 1 ? sq('x', a) : sq('y', b)}$ в виде $(${ask === 1 ? 'x' : 'y'}-\\ldots)^2$.`,
+                `Write $${ask === 1 ? sq('x', a) : sq('y', b)}$ in the form $(${ask === 1 ? 'x' : 'y'}-\\ldots)^2$.`,
+              ),
+              T(
+                'Markaz koordinatasi qavsdagi sonning qarama-qarshi ishorasi bilan olinadi.',
+                'Координата центра берётся с противоположным знаком к числу в скобке.',
+                'The centre coordinate has the opposite sign of the number in the bracket.',
+              ),
+            ],
         ask === 0
           ? `sqrt(${R * R})`
           : ask === 1
-            ? `solve(((x-(${a}))**2).diff(x),x)[0]`
-            : `solve(((y-(${b}))**2).diff(y),y)[0]`,
+            ? `solve(((x-${pN(a)})**2).diff(x),x)[0]`
+            : `solve(((y-${pN(b)})**2).diff(y),y)[0]`,
       );
     },
     medium: (r) => {
@@ -778,7 +798,9 @@ const circleEquation: SkillDef = {
             'Centre $\\left(-\\frac D2, -\\frac E2\\right)$, $R^2=\\frac{D^2+E^2}{4}-F$.',
           ),
         ],
-        askR ? `sqrt(Rational((${Dc})**2+(${Ec})**2,4)-(${F}))` : `-Rational((${Dc})+(${Ec}),2)`,
+        askR
+          ? `sqrt(Rational(${pN(Dc)}**2+${pN(Ec)}**2,4)-${pN(F)})`
+          : `-Rational(${pN(Dc)}${sN(Ec)},2)`,
       );
     },
     hard: (r) => {
@@ -808,7 +830,7 @@ const circleEquation: SkillDef = {
               'A tangent is perpendicular to the radius, so $R$ is the distance from the centre to the line.',
             ),
             S(
-              `$R=\\frac{|${p}\\cdot(${a})${sg(q)}\\cdot(${b})${sg(c)}|}{\\sqrt{${p * p}+${q * q}}}=\\frac{${Math.abs(val)}}{${h}}=${R}$`,
+              `$R=\\frac{|${p}\\cdot ${pN(a)}${sg(q)}\\cdot ${pN(b)}${sg(c)}|}{\\sqrt{${p * p}+${q * q}}}=\\frac{${Math.abs(val)}}{${h}}=${R}$`,
             ),
           ],
           [
@@ -824,7 +846,7 @@ const circleEquation: SkillDef = {
             ),
             S(`$\\sqrt{${p * p}+${q * q}}=${h}$`),
           ],
-          `Abs((${p})*(${a})+(${q})*(${b})+(${c}))/sqrt((${p})**2+(${q})**2)`,
+          `Abs(${pN(p)}*${pN(a)}${sN(q)}*${pN(b)}${sN(c)})/sqrt(${pN(p)}**2+${pN(q)}**2)`,
         );
       }
       const [w0, d0, R0] = r.pick(TRI);
@@ -841,9 +863,9 @@ const circleEquation: SkillDef = {
         2 * w,
         [
           T(
-            `Markaz $${O.uz}$, $R=${R}$. Markazdan $y=${yl}$ gacha masofa $d=|${yl}-(${b})|=${d}$.`,
-            `Центр $${O.ru}$, $R=${R}$. Расстояние от центра до $y=${yl}$: $d=|${yl}-(${b})|=${d}$.`,
-            `Centre $${O.en}$, $R=${R}$. Distance from the centre to $y=${yl}$: $d=|${yl}-(${b})|=${d}$.`,
+            `Markaz $${O.uz}$, $R=${R}$. Markazdan $y=${yl}$ gacha masofa $d=|${yl}-${pN(b)}|=${d}$.`,
+            `Центр $${O.ru}$, $R=${R}$. Расстояние от центра до $y=${yl}$: $d=|${yl}-${pN(b)}|=${d}$.`,
+            `Centre $${O.en}$, $R=${R}$. Distance from the centre to $y=${yl}$: $d=|${yl}-${pN(b)}|=${d}$.`,
           ),
           T(
             `Vatar yarmi: $\\sqrt{R^2-d^2}=\\sqrt{${R * R}-${d * d}}=${w}$, vatar $=2\\cdot${w}=${2 * w}$.`,
@@ -864,7 +886,7 @@ const circleEquation: SkillDef = {
           ),
           S('$\\frac{\\ell}{2}=\\sqrt{R^2-d^2}$'),
         ],
-        `(lambda s: Max(*s)-Min(*s))(solve((x-(${a}))**2+(${yl}-(${b}))**2-${R * R},x))`,
+        `(lambda s: Max(*s)-Min(*s))(solve((x-${pN(a)})**2+(${yl}-${pN(b)})**2-${R * R},x))`,
       );
     },
   },
@@ -904,7 +926,7 @@ const circleMeasure: SkillDef = {
             `Find the area of a disc of radius ${R} cm (in cm²). ${kPi.en}`,
           ),
           R * R,
-          [S('$S=\\pi R^2$'), S(`$S=\\pi\\cdot${R}^2=${R * R}\\pi$`)],
+          [S('$S=\\pi R^2$'), S(`$S=\\pi\\cdot${R}^2=${cv(R * R, '\\pi')}$`)],
           [
             T(
               'Doira yuzi formulasini eslang.',
@@ -924,7 +946,7 @@ const circleMeasure: SkillDef = {
             `Find the circumference of a circle of radius ${R} cm (in cm). ${kPi.en}`,
           ),
           2 * R,
-          [S('$C=2\\pi R$'), S(`$C=2\\pi\\cdot${R}=${2 * R}\\pi$`)],
+          [S('$C=2\\pi R$'), S(`$C=2\\pi\\cdot${R}=${cv(2 * R, '\\pi')}$`)],
           [
             T(
               'Aylana uzunligi formulasini eslang.',
@@ -951,7 +973,7 @@ const circleMeasure: SkillDef = {
               `Радиус $R=\\frac{${d}}{2}=${R}$.`,
               `Radius $R=\\frac{${d}}{2}=${R}$.`,
             ),
-            S(`$S=\\pi R^2=${R * R}\\pi$`),
+            S(`$S=\\pi R^2=${cv(R * R, '\\pi')}$`),
           ],
           [
             T(
@@ -967,19 +989,19 @@ const circleMeasure: SkillDef = {
       }
       return num(
         T(
-          `Aylana uzunligi $${2 * R}\\pi$ sm. Uning radiusini toping (sm).`,
-          `Длина окружности равна $${2 * R}\\pi$ см. Найдите её радиус (в см).`,
-          `A circle has circumference $${2 * R}\\pi$ cm. Find its radius (in cm).`,
+          `Aylana uzunligi $${cv(2 * R, '\\pi')}$ sm. Uning radiusini toping (sm).`,
+          `Длина окружности равна $${cv(2 * R, '\\pi')}$ см. Найдите её радиус (в см).`,
+          `A circle has circumference $${cv(2 * R, '\\pi')}$ cm. Find its radius (in cm).`,
         ),
         R,
-        [S(`$2\\pi R=${2 * R}\\pi$`), S(`$R=\\frac{${2 * R}\\pi}{2\\pi}=${R}$`)],
+        [S(`$2\\pi R=${cv(2 * R, '\\pi')}$`), S(`$R=\\frac{${cv(2 * R, '\\pi')}}{2\\pi}=${R}$`)],
         [
           T(
             'Aylana uzunligi formulasini yozing.',
             'Запишите формулу длины окружности.',
             'Write the circumference formula.',
           ),
-          S(`$2\\pi R=${2 * R}\\pi$`),
+          S(`$2\\pi R=${cv(2 * R, '\\pi')}$`),
           T(
             'Ikkala tomonni $2\\pi$ ga bo‘ling.',
             'Разделите обе части на $2\\pi$.',
@@ -1012,8 +1034,8 @@ const circleMeasure: SkillDef = {
           S(sector ? '$S=\\frac{\\pi R^2\\alpha}{360}$' : '$\\ell=\\frac{\\pi R\\alpha}{180}$'),
           S(
             sector
-              ? `$S=\\frac{\\pi\\cdot${R * R}\\cdot${al}}{360}=${frac(n, d)}\\pi$`
-              : `$\\ell=\\frac{\\pi\\cdot${R}\\cdot${al}}{180}=${frac(n, d)}\\pi$`,
+              ? `$S=\\frac{\\pi\\cdot${R * R}\\cdot${al}}{360}=${cv(frac(n, d), '\\pi')}$`
+              : `$\\ell=\\frac{\\pi\\cdot${R}\\cdot${al}}{180}=${cv(frac(n, d), '\\pi')}$`,
           ),
         ],
         [
@@ -1063,7 +1085,7 @@ const circleMeasure: SkillDef = {
               'The centre, the midpoint of a side and a vertex form a right triangle: $R^2=r^2+\\left(\\frac a2\\right)^2$.',
             ),
             S(
-              `$S=\\pi(R^2-r^2)=\\pi\\cdot\\frac{a^2}{4}=\\frac{${a * a}}{4}\\pi=${frac(a * a, 4)}\\pi$`,
+              `$S=\\pi(R^2-r^2)=\\pi\\cdot\\frac{a^2}{4}=\\frac{${a * a}}{4}\\pi=${cv(frac(a * a, 4), '\\pi')}$`,
             ),
           ],
           [
@@ -1104,7 +1126,7 @@ const circleMeasure: SkillDef = {
               `Hypotenuse $c=\\sqrt{${A}^2+${B}^2}=${C}$.`,
             ),
             S(`$r=\\frac{a+b-c}{2}=\\frac{${A}+${B}-${C}}{2}=${rr}$`),
-            S(`$S=\\pi r^2=${rr * rr}\\pi$`),
+            S(`$S=\\pi r^2=${cv(rr * rr, '\\pi')}$`),
           ],
           [
             T(
@@ -1119,7 +1141,7 @@ const circleMeasure: SkillDef = {
             ),
             S('$S=\\pi r^2$'),
           ],
-          `((${A})+(${B})-sqrt(${A}**2+${B}**2))**2/4`,
+          `(${pN(A)}${sN(B)}-sqrt(${A}**2+${B}**2))**2/4`,
         );
       }
       const al = r.pick(ANGLES);
@@ -1128,9 +1150,9 @@ const circleMeasure: SkillDef = {
       const sT = frac(al * R * R, 360);
       return num(
         T(
-          `Sektor yoyining uzunligi $${lT}\\pi$ sm, sektor yuzi $${sT}\\pi$ sm². Doira radiusini toping (sm).`,
-          `Длина дуги сектора равна $${lT}\\pi$ см, площадь сектора $${sT}\\pi$ см². Найдите радиус круга (в см).`,
-          `A sector has arc length $${lT}\\pi$ cm and area $${sT}\\pi$ cm². Find the radius (in cm).`,
+          `Sektor yoyining uzunligi $${cv(lT, '\\pi')}$ sm, sektor yuzi $${cv(sT, '\\pi')}$ sm². Doira radiusini toping (sm).`,
+          `Длина дуги сектора равна $${cv(lT, '\\pi')}$ см, площадь сектора $${cv(sT, '\\pi')}$ см². Найдите радиус круга (в см).`,
+          `A sector has arc length $${cv(lT, '\\pi')}$ cm and area $${cv(sT, '\\pi')}$ cm². Find the radius (in cm).`,
         ),
         R,
         [
@@ -1139,7 +1161,7 @@ const circleMeasure: SkillDef = {
             `$S=\\frac{\\pi R^2\\alpha}{360}=\\frac{R}{2}\\cdot\\frac{\\pi R\\alpha}{180}=\\frac{\\ell R}{2}$.`,
             `$S=\\frac{\\pi R^2\\alpha}{360}=\\frac{R}{2}\\cdot\\frac{\\pi R\\alpha}{180}=\\frac{\\ell R}{2}$.`,
           ),
-          S(`$R=\\frac{2S}{\\ell}=\\frac{2\\cdot${sT}\\pi}{${lT}\\pi}=${R}$`),
+          S(`$R=\\frac{2S}{\\ell}=\\frac{2\\cdot${sT}\\pi}{${cv(lT, '\\pi')}}=${R}$`),
         ],
         [
           T(
@@ -1185,8 +1207,12 @@ const transformations: SkillDef = {
       const askX = r.int(0, 1) === 0;
       const X = [x0, -x0, -x0, y0, x0 + p][kind] as number;
       const Y = [-y0, y0, -y0, x0, y0 + q][kind] as number;
-      const XS = [`(${x0})`, `-(${x0})`, `-(${x0})`, `(${y0})`, `(${x0})+(${p})`][kind] as string;
-      const YS = [`-(${y0})`, `(${y0})`, `-(${y0})`, `(${x0})`, `(${y0})+(${q})`][kind] as string;
+      const XS = [`${pN(x0)}`, `-${pN(x0)}`, `-${pN(x0)}`, `${pN(y0)}`, `${pN(x0)}${sN(p)}`][
+        kind
+      ] as string;
+      const YS = [`-${pN(y0)}`, `${pN(y0)}`, `-${pN(y0)}`, `${pN(x0)}`, `${pN(y0)}${sN(q)}`][
+        kind
+      ] as string;
       const name = [
         T(
           "$Ox$ o'qiga nisbatan simmetriya",
@@ -1291,7 +1317,7 @@ const transformations: SkillDef = {
             ? `(u${s} v)\\to(v${s} -u)`
             : `(u${s} v)\\to(-u${s} -v)`;
       const Cn = origin ? 'O' : 'C';
-      const rad = `pi*(${th})/180`;
+      const rad = `pi*${pN(th)}/180`;
       return num(
         T(
           `$${A.uz}$ nuqta ${centre.uz} atrofida ${dir.uz} burildi. Hosil bo'lgan $A'$ nuqtaning ${askX ? 'abssissasini' : 'ordinatasini'} toping.`,
@@ -1334,8 +1360,8 @@ const transformations: SkillDef = {
           ),
         ],
         askX
-          ? `(${cx})+((${x0})-(${cx}))*cos(${rad})-((${y0})-(${cy}))*sin(${rad})`
-          : `(${cy})+((${x0})-(${cx}))*sin(${rad})+((${y0})-(${cy}))*cos(${rad})`,
+          ? `${pN(cx)}+(${pN(x0)}-${pN(cx)})*cos(${rad})-(${pN(y0)}-${pN(cy)})*sin(${rad})`
+          : `${pN(cy)}+(${pN(x0)}-${pN(cx)})*sin(${rad})+(${pN(y0)}-${pN(cy)})*cos(${rad})`,
       );
     },
     hard: (r) => {
@@ -1364,14 +1390,14 @@ const transformations: SkillDef = {
           askX ? cx : cy,
           [
             T(
-              `$O_1$ — $AA'$ ning o'rtasi: $A'=(2\\cdot${par(o1x)}-(${ax}); 2\\cdot${par(o1y)}-(${ay}))=(${bx}; ${by})$.`,
-              `$O_1$ — середина $AA'$: $A'=(2\\cdot${par(o1x)}-(${ax}); 2\\cdot${par(o1y)}-(${ay}))=(${bx}; ${by})$.`,
-              `$O_1$ is the midpoint of $AA'$: $A'=(2\\cdot${par(o1x)}-(${ax}), 2\\cdot${par(o1y)}-(${ay}))=(${bx}, ${by})$.`,
+              `$O_1$ — $AA'$ ning o'rtasi: $A'=(2\\cdot${par(o1x)}-${pN(ax)}; 2\\cdot${par(o1y)}-${pN(ay)})=(${bx}; ${by})$.`,
+              `$O_1$ — середина $AA'$: $A'=(2\\cdot${par(o1x)}-${pN(ax)}; 2\\cdot${par(o1y)}-${pN(ay)})=(${bx}; ${by})$.`,
+              `$O_1$ is the midpoint of $AA'$: $A'=(2\\cdot${par(o1x)}-${pN(ax)}, 2\\cdot${par(o1y)}-${pN(ay)})=(${bx}, ${by})$.`,
             ),
             T(
-              `$A''=(2\\cdot${par(o2x)}-(${bx}); 2\\cdot${par(o2y)}-(${by}))=(${cx}; ${cy})$.`,
-              `$A''=(2\\cdot${par(o2x)}-(${bx}); 2\\cdot${par(o2y)}-(${by}))=(${cx}; ${cy})$.`,
-              `$A''=(2\\cdot${par(o2x)}-(${bx}), 2\\cdot${par(o2y)}-(${by}))=(${cx}, ${cy})$.`,
+              `$A''=(2\\cdot${par(o2x)}-${pN(bx)}; 2\\cdot${par(o2y)}-${pN(by)})=(${cx}; ${cy})$.`,
+              `$A''=(2\\cdot${par(o2x)}-${pN(bx)}; 2\\cdot${par(o2y)}-${pN(by)})=(${cx}; ${cy})$.`,
+              `$A''=(2\\cdot${par(o2x)}-${pN(bx)}, 2\\cdot${par(o2y)}-${pN(by)})=(${cx}, ${cy})$.`,
             ),
             T(
               `Tekshiruv: $A''=A+2\\overrightarrow{O_1O_2}$ — kompozitsiya parallel ko'chirishdir.`,
@@ -1392,7 +1418,7 @@ const transformations: SkillDef = {
               "Or in one step: $A''=A+2\\overrightarrow{O_1O_2}$.",
             ),
           ],
-          askX ? `2*(${o2x})-(2*(${o1x})-(${ax}))` : `2*(${o2y})-(2*(${o1y})-(${ay}))`,
+          askX ? `2*${pN(o2x)}-(2*${pN(o1x)}-${pN(ax)})` : `2*${pN(o2y)}-(2*${pN(o1y)}-${pN(ay)})`,
         );
       }
       const p = r.nz(-5, 5);
@@ -1425,7 +1451,7 @@ const transformations: SkillDef = {
           ),
           S('$|\\vec a|^2=m^2+n^2$'),
         ],
-        `(lambda v: v**2+((x**2+(${b})*x+(${c})).subs(x,v))**2)(solve((x**2+(${b})*x+(${c})).diff(x),x)[0])`,
+        `(lambda v: v**2+((x**2${sN(b)}*x${sN(c)}).subs(x,v))**2)(solve((x**2${sN(b)}*x${sN(c)}).diff(x),x)[0])`,
       );
     },
   },
@@ -1483,13 +1509,13 @@ function arc(r: Rng): Arc {
     [val, s] = row;
     deg = fn === 0 ? row[2] : row[3];
   }
-  const arg = val.length > 2 ? `\\left(${val}\\right)` : `(${val})`;
+  const arg = val.length > 2 ? `\\left(${val}\\right)` : `(${val})`; // a function argument keeps its brackets
   return {
     fn,
     val,
     u: `${ARC_U[fn]}${arg}`,
     e: `${ARC_E[fn]}${arg}`,
-    sp: `Min(*solve(${['sin', 'cos', 'tan'][fn]}(t)-(${s}),t))`,
+    sp: `Min(*solve(${['sin', 'cos', 'tan'][fn]}(t)-${pN(s)},t))`,
     deg,
   };
 }
@@ -1719,7 +1745,7 @@ const irrationalEq: SkillDef = {
           x0,
           [
             S(`$${ins}=${c}^2=${c * c}$`),
-            S(`$${a === 1 ? '' : a}x=${c * c}${sg(-b)}=${a * x0} \\Rightarrow x=${x0}$`),
+            S(`$${cv(a === 1 ? '' : a, 'x')}=${c * c}${sg(-b)}=${a * x0} \\Rightarrow x=${x0}$`),
             T(
               `Tekshiruv: $\\sqrt{${c * c}}=${c}$ — to'g'ri.`,
               `Проверка: $\\sqrt{${c * c}}=${c}$ — верно.`,
@@ -1739,7 +1765,7 @@ const irrationalEq: SkillDef = {
               'Solve the linear equation and check.',
             ),
           ],
-          `solve(sqrt(${a}*x+(${b}))-${c},x)[0]`,
+          `solve(sqrt(${a}*x${sN(b)})-${c},x)[0]`,
         );
       }
       const c = r.nz(-4, 4);
@@ -1753,8 +1779,8 @@ const irrationalEq: SkillDef = {
         ),
         x0,
         [
-          S(`$${ins}=(${c})^3=${c * c * c}$`),
-          S(`$${a === 1 ? '' : a}x=${c * c * c}${sg(-b)}=${a * x0} \\Rightarrow x=${x0}$`),
+          S(`$${ins}=${pN(c)}^3=${c * c * c}$`),
+          S(`$${cv(a === 1 ? '' : a, 'x')}=${c * c * c}${sg(-b)}=${a * x0} \\Rightarrow x=${x0}$`),
           T(
             "Kub ildizda chet ildiz paydo bo'lmaydi.",
             'Для кубического корня посторонних корней не бывает.',
@@ -1763,14 +1789,14 @@ const irrationalEq: SkillDef = {
         ],
         [
           T("Ikkala tomonni kubga ko'taring.", 'Возведите обе части в куб.', 'Cube both sides.'),
-          S(`$(${c})^3=${c * c * c}$`),
+          S(`$${ins}=${pN(c)}^3$`),
           T(
             'Chiziqli tenglamani yeching.',
             'Решите линейное уравнение.',
             'Solve the linear equation.',
           ),
         ],
-        `solve(${a}*x+(${b})-(${c})**3,x)[0]`,
+        `solve(${a}*x${sN(b)}-${pN(c)}**3,x)[0]`,
       );
     },
     medium: (r) => {
@@ -1808,22 +1834,22 @@ const irrationalEq: SkillDef = {
         ],
         [
           T(
-            "O'ng tomon nomanfiy bo'lishi kerak.",
-            'Правая часть должна быть неотрицательной.',
-            'The right side must be non-negative.',
+            `Ildiz manfiy bo'lmaydi, demak $${rhs}\\ge0$, ya'ni $x\\ge${n}$ bo'lishi kerak.`,
+            `Корень неотрицателен, поэтому нужно $${rhs}\\ge0$, т.е. $x\\ge${n}$.`,
+            `A square root is never negative, so we need $${rhs}\\ge0$, i.e. $x\\ge${n}$.`,
           ),
           T(
-            "Kvadratga ko'tarib, kvadrat tenglama hosil qiling.",
-            'Возведите в квадрат и получите квадратное уравнение.',
-            'Square to get a quadratic equation.',
+            `Kvadratga ko'taring: $${poly([1, 'x'], [m, ''])}=${sq('x', n)}$ — kvadrat tenglama hosil bo'ladi.`,
+            `Возведите в квадрат: $${poly([1, 'x'], [m, ''])}=${sq('x', n)}$ — получится квадратное уравнение.`,
+            `Square both sides: $${poly([1, 'x'], [m, ''])}=${sq('x', n)}$ gives a quadratic equation.`,
           ),
           T(
-            'Har bir ildizni dastlabki tenglamaga qo‘yib tekshiring.',
-            'Проверьте каждый корень подстановкой в исходное уравнение.',
-            'Check each root in the original equation.',
+            `Uning ildizlaridan faqat $x\\ge${n}$ shartini qanoatlantiradiganini qoldiring.`,
+            `Из его корней оставьте только тот, что удовлетворяет условию $x\\ge${n}$.`,
+            `Of its roots keep only the one with $x\\ge${n}$.`,
           ),
         ],
-        `Max(*solve(sqrt(x+(${m}))-(x-(${n})),x))`,
+        `Max(*solve(sqrt(x${sN(m)})-(x-${pN(n)}),x))`,
       );
     },
     hard: (r) => {
@@ -1848,14 +1874,14 @@ const irrationalEq: SkillDef = {
         x0,
         [
           T(
-            `$P=${A}$, $Q=${B}$ desak: $P^2-Q^2=${a}-(${b})=${a - b}$.`,
-            `Пусть $P=${A}$, $Q=${B}$: $P^2-Q^2=${a}-(${b})=${a - b}$.`,
-            `Let $P=${A}$, $Q=${B}$: $P^2-Q^2=${a}-(${b})=${a - b}$.`,
+            `$P=${A}$, $Q=${B}$ desak: $P^2-Q^2=${a}-${pN(b)}=${a - b}$.`,
+            `Пусть $P=${A}$, $Q=${B}$: $P^2-Q^2=${a}-${pN(b)}=${a - b}$.`,
+            `Let $P=${A}$, $Q=${B}$: $P^2-Q^2=${a}-${pN(b)}=${a - b}$.`,
           ),
           T(
-            `$P${diff ? '-' : '+'}Q=${c}$ bo'lgani uchun $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Qo'shib: $2P=${c}${diff ? '+' : '+'}(${other})$, $P=${u}$.`,
-            `Так как $P${diff ? '-' : '+'}Q=${c}$, то $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Складывая: $2P=${c}+(${other})$, $P=${u}$.`,
-            `Since $P${diff ? '-' : '+'}Q=${c}$, we get $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Adding: $2P=${c}+(${other})$, $P=${u}$.`,
+            `$P${diff ? '-' : '+'}Q=${c}$ bo'lgani uchun $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Qo'shib: $2P=${c}${sN(other)}$, $P=${u}$.`,
+            `Так как $P${diff ? '-' : '+'}Q=${c}$, то $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Складывая: $2P=${c}${sN(other)}$, $P=${u}$.`,
+            `Since $P${diff ? '-' : '+'}Q=${c}$, we get $P${diff ? '+' : '-'}Q=\\frac{${a - b}}{${c}}=${other}$. Adding: $2P=${c}${sN(other)}$, $P=${u}$.`,
           ),
           T(
             `$${poly([1, 'x'], [a, ''])}=${u * u} \\Rightarrow x=${x0}$. Tekshiruv: $\\sqrt{${u * u}}${diff ? '-' : '+'}\\sqrt{${v * v}}=${c}$ — to'g'ri.`,
@@ -1876,7 +1902,7 @@ const irrationalEq: SkillDef = {
             'Knowing $P+Q$ and $P-Q$, find $P$ and then $x$.',
           ),
         ],
-        `solve(sqrt(x+(${a}))${diff ? '-' : '+'}sqrt(x+(${b}))-${c},x)[0]`,
+        `solve(sqrt(x${sN(a)})${diff ? '-' : '+'}sqrt(x${sN(b)})-${c},x)[0]`,
       );
     },
   },
@@ -1960,7 +1986,7 @@ const expIneq: SkillDef = {
             'For a strict inequality the boundary is excluded.',
           ),
         ],
-        `log(${pwS(b, e)},${Bs})-(${k})+(${delta})`,
+        `log(${pwS(b, e)},${Bs})-${pN(k)}${sN(delta)}`,
       );
     },
     medium: (r) => {
@@ -2053,9 +2079,9 @@ const expIneq: SkillDef = {
         cnt,
         [
           T(
-            `$${B * B}^x=(${B}^x)^2$. $t=${B}^x>0$: $t^2-${Ssum}t+${P} ${op} 0$, ildizlar $t_1=${B ** p}$, $t_2=${B ** q}$.`,
-            `$${B * B}^x=(${B}^x)^2$. Пусть $t=${B}^x>0$: $t^2-${Ssum}t+${P} ${op} 0$, корни $t_1=${B ** p}$, $t_2=${B ** q}$.`,
-            `$${B * B}^x=(${B}^x)^2$. Let $t=${B}^x>0$: $t^2-${Ssum}t+${P} ${op} 0$ with roots $t_1=${B ** p}$, $t_2=${B ** q}$.`,
+            `$${B * B}^x=(${B}^x)^2$. $t=${B}^x>0$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$, ildizlar $t_1=${B ** p}$, $t_2=${B ** q}$.`,
+            `$${B * B}^x=(${B}^x)^2$. Пусть $t=${B}^x>0$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$, корни $t_1=${B ** p}$, $t_2=${B ** q}$.`,
+            `$${B * B}^x=(${B}^x)^2$. Let $t=${B}^x>0$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$ with roots $t_1=${B ** p}$, $t_2=${B ** q}$.`,
           ),
           S(
             `$${B ** p} ${op} ${B}^x ${op} ${B ** q} \\iff ${B}^{${p}} ${op} ${B}^x ${op} ${B}^{${q}} \\iff ${p} ${op} x ${op} ${q}$`,
@@ -2566,7 +2592,7 @@ const QUAD: [number, number, number, number][] = [
 ];
 const vecL = (name: string, v: number[]) =>
   T(`${name}(${v.join('; ')})`, `${name}(${v.join('; ')})`, `${name}(${v.join(', ')})`);
-const dotS = (a: number[], b: number[]) => a.map((ai, i) => `(${ai})*(${b[i]})`).join('+');
+const dotS = (a: number[], b: number[]) => a.map((ai, i) => `${pN(ai)}*${pN(b[i])}`).join('+');
 const dot = (a: number[], b: number[]) => a.reduce((s, ai, i) => s + ai * (b[i] as number), 0);
 
 const spaceVectors: SkillDef = {
@@ -2600,7 +2626,7 @@ const spaceVectors: SkillDef = {
         [
           T(`$${AB.uz}$`, `$${AB.ru}$`, `$${AB.en}$`),
           S(
-            `$|AB|=\\sqrt{${d.map((c) => `${c < 0 ? `(${c})` : c}^2`).join('+')}}=\\sqrt{${L * L}}=${L}$`,
+            `$|AB|=\\sqrt{${d.map((c) => `${c < 0 ? `${pN(c)}` : c}^2`).join('+')}}=\\sqrt{${L * L}}=${L}$`,
           ),
         ],
         [
@@ -2616,7 +2642,7 @@ const spaceVectors: SkillDef = {
             'Do not forget the $z$-coordinate.',
           ),
         ],
-        `sqrt(${A.map((a, i) => `((${B[i]})-(${a}))**2`).join('+')})`,
+        `sqrt(${A.map((a, i) => `(${pN(B[i])}-${pN(a)})**2`).join('+')})`,
       );
     },
     medium: (r) => {
@@ -2642,7 +2668,7 @@ const spaceVectors: SkillDef = {
           -s / b2,
           [
             S(
-              `$\\vec a\\cdot\\vec b=${par(a1)}\\cdot(${b1})+m\\cdot(${b2})+${par(a3)}\\cdot(${b3})=${s}${term(b2, 'm')}$`,
+              `$\\vec a\\cdot\\vec b=${par(a1)}\\cdot ${pN(b1)}+m\\cdot ${pN(b2)}+${par(a3)}\\cdot ${pN(b3)}=${s}${term(b2, 'm')}$`,
             ),
             S(`$${s}${term(b2, 'm')}=0 \\Rightarrow m=${frac(-s, b2)}$`),
           ],
@@ -2659,7 +2685,7 @@ const spaceVectors: SkillDef = {
               'Solve the linear equation for $m$.',
             ),
           ],
-          `solve((${a1})*(${b1})+m*(${b2})+(${a3})*(${b3}),m)[0]`,
+          `solve(${pN(a1)}*${pN(b1)}+m*${pN(b2)}${sN(a3)}*${pN(b3)},m)[0]`,
           fracPlain(-s, b2),
         );
       }
@@ -2680,9 +2706,9 @@ const spaceVectors: SkillDef = {
         aa - bb,
         [
           T(
-            `$\\vec a+\\vec b=(${sum.join('; ')})$, $\\vec a-\\vec b=(${dif.join('; ')})$.`,
-            `$\\vec a+\\vec b=(${sum.join('; ')})$, $\\vec a-\\vec b=(${dif.join('; ')})$.`,
-            `$\\vec a+\\vec b=(${sum.join(', ')})$, $\\vec a-\\vec b=(${dif.join(', ')})$.`,
+            `$\\vec a+\\vec b=${pN(sum.join('; '))}$, $\\vec a-\\vec b=${pN(dif.join('; '))}$.`,
+            `$\\vec a+\\vec b=${pN(sum.join('; '))}$, $\\vec a-\\vec b=${pN(dif.join('; '))}$.`,
+            `$\\vec a+\\vec b=${pN(sum.join(', '))}$, $\\vec a-\\vec b=${pN(dif.join(', '))}$.`,
           ),
           S(
             `$(\\vec a+\\vec b)\\cdot(\\vec a-\\vec b)=|\\vec a|^2-|\\vec b|^2=${aa}-${bb}=${aa - bb}$`,
@@ -2754,7 +2780,7 @@ const spaceVectors: SkillDef = {
               'A negative cosine means an obtuse angle.',
             ),
           ],
-          `Min(*solve(cos(t)-(${dotS(a, b)})/sqrt((${dotS(a, a)})*(${dotS(b, b)})),t))*180/pi`,
+          `Min(*solve(cos(t)-${pN(dotS(a, b))}/sqrt(${pN(dotS(a, a))}*${pN(dotS(b, b))}),t))*180/pi`,
         );
       }
       const [q0, q1, q2, L] = r.pick(QUAD);
@@ -2775,7 +2801,7 @@ const spaceVectors: SkillDef = {
         [
           S('$d=\\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$'),
           S(
-            `$|${n.map((c, i) => `${c < 0 ? `(${c})` : c}\\cdot${(P[i] as number) < 0 ? `(${P[i]})` : P[i]}`).join('+')}${sg(d0)}|=${Math.abs(val)},\\ \\sqrt{${n.map((c) => c * c).join('+')}}=${L}$`,
+            `$|${n.map((c, i) => `${c < 0 ? `${pN(c)}` : c}\\cdot${(P[i] as number) < 0 ? `${pN(P[i])}` : P[i]}`).join('+')}${sg(d0)}|=${Math.abs(val)},\\ \\sqrt{${n.map((c) => c * c).join('+')}}=${L}$`,
           ),
           S(`$d=${frac(Math.abs(val), L)}$`),
         ],
@@ -2792,7 +2818,7 @@ const spaceVectors: SkillDef = {
             'Substitute the point inside the absolute value.',
           ),
         ],
-        `Abs(${dotS(n, P)}+(${d0}))/sqrt(${n.map((c) => `(${c})**2`).join('+')})`,
+        `Abs(${dotS(n, P)}${sN(d0)})/sqrt(${n.map((c) => `${pN(c)}**2`).join('+')})`,
         fracPlain(Math.abs(val), L),
       );
     },

@@ -1,6 +1,9 @@
 import type { SkillDef } from '../gen/types';
-import { frac, fracPlain, gcd, poly, term } from '../gen/text';
+import { frac, fracPlain, gcd, poly, term, pN, sN, cv } from '../gen/text';
 import { num, T } from './kit';
+
+/** n-th root sign; the square root is written without an index. */
+const rootN = (n: number) => (n === 2 ? '\\sqrt' : `\\sqrt[${n}]`);
 
 /* ---------- small local helpers ---------- */
 const D = '^\\circ';
@@ -82,9 +85,9 @@ const trigFunctions: SkillDef = {
             `From the table: $\\sin ${al}${D}=${half(s)}$, $\\cos ${be}${D}=${half(c)}$.`,
           ),
           T(
-            `$${a}\\cdot(${half(s)})+(${b})\\cdot(${half(c)})=${half(v)}$`,
-            `$${a}\\cdot(${half(s)})+(${b})\\cdot(${half(c)})=${half(v)}$`,
-            `$${a}\\cdot(${half(s)})+(${b})\\cdot(${half(c)})=${half(v)}$`,
+            `$${a}\\cdot ${pN(half(s))}${sN(b)}\\cdot ${pN(half(c))}=${half(v)}$`,
+            `$${a}\\cdot ${pN(half(s))}${sN(b)}\\cdot ${pN(half(c))}=${half(v)}$`,
+            `$${a}\\cdot ${pN(half(s))}${sN(b)}\\cdot ${pN(half(c))}=${half(v)}$`,
           ),
         ],
         [
@@ -104,7 +107,7 @@ const trigFunctions: SkillDef = {
             `$\\sin ${al}${D}=${half(s)}$; now multiply and add.`,
           ),
         ],
-        `${a}*sin(pi*${al}/180)+(${b})*cos(pi*${be}/180)`,
+        `${a}*sin(pi*${al}/180)${sN(b)}*cos(pi*${be}/180)`,
         fracPlain(Math.round(v * 2), 2),
       );
     },
@@ -127,7 +130,7 @@ const trigFunctions: SkillDef = {
       const ansDen = askTan ? cNum : c;
       const G = `Rational(${gNum},${c})`;
       const other = `${oSign}*sqrt(1-${G}**2)`;
-      const verify = askTan ? (givenSin ? `${G}/(${other})` : `(${other})/${G}`) : other;
+      const verify = askTan ? (givenSin ? `${G}/${pN(other)}` : `${pN(other)}/${G}`) : other;
       const st = `$${gF}\\alpha=${frac(gNum, c)}$, $${QUARTER[Q]}$`;
       const signW =
         oSign > 0 ? T('musbat', 'положителен', 'positive') : T('manfiy', 'отрицателен', 'negative');
@@ -186,10 +189,10 @@ const trigFunctions: SkillDef = {
       if (Math.abs(m) > 7) m = m > 0 ? 7 : -7;
       const askMax = r.int(0, 1) === 0;
       const y = `y=${co(k)}\\cos 2x${term(m, '\\sin x')}`;
-      const quad = `-${2 * k}t^2${term(m, 't')}+${k}`;
+      const quad = `-${cv(2 * k, 't')}^2${term(m, 't')}+${k}`;
       const maxN = 8 * k * k + m * m;
       const minV = -k - Math.abs(m);
-      const f = `(${k}*(1-2*t**2)+(${m})*t)`;
+      const f = `(${k}*(1-2*t**2)${sN(m)}*t)`;
       const verify = askMax
         ? `maximum(${f}, t)`
         : `Min(*[${f}.subs(t,v) for v in [-1,1]+solve(${f}.diff(t),t)])`;
@@ -283,7 +286,7 @@ const trigIdentities: SkillDef = {
         // 2θ: 30,150,210,330,90,270 → sin: 1/2,1/2,-1/2,-1/2,1,-1 (105→210, 165→330, 135→270)
         e = `${2 * k}\\sin ${th}${D}\\cos ${th}${D}`;
         fml = `${k}\\cdot 2\\sin ${th}${D}\\cos ${th}${D}=${k}\\sin ${2 * th}${D}`;
-        res = `${k}\\cdot(${half(v)})`;
+        res = `${k}\\cdot ${pN(half(v))}`;
         val = k * v;
         verify = `${2 * k}*sin(${rad(th)})*cos(${rad(th)})`;
       } else if (kind === 1) {
@@ -296,7 +299,7 @@ const trigIdentities: SkillDef = {
         ] as [number, number][]);
         e = `${k}(\\cos^2 ${th}${D}-\\sin^2 ${th}${D})`;
         fml = `${k}\\cos ${2 * th}${D}`;
-        res = `${k}\\cdot(${half(v)})`;
+        res = `${k}\\cdot ${pN(half(v))}`;
         val = k * v;
         verify = `${k}*(cos(${rad(th)})**2-sin(${rad(th)})**2)`;
       } else if (kind === 2) {
@@ -310,7 +313,7 @@ const trigIdentities: SkillDef = {
         const b = S - a;
         e = `${k}(\\sin ${a}${D}\\cos ${b}${D}+\\cos ${a}${D}\\sin ${b}${D})`;
         fml = `${k}\\sin(${a}${D}+${b}${D})=${k}\\sin ${S}${D}`;
-        res = `${k}\\cdot(${half(v)})`;
+        res = `${k}\\cdot ${pN(half(v))}`;
         val = k * v;
         verify = `${k}*(sin(${rad(a)})*cos(${rad(b)})+cos(${rad(a)})*sin(${rad(b)}))`;
       } else if (kind === 3) {
@@ -324,7 +327,7 @@ const trigIdentities: SkillDef = {
         const b = S - a;
         e = `${k}(\\cos ${a}${D}\\cos ${b}${D}-\\sin ${a}${D}\\sin ${b}${D})`;
         fml = `${k}\\cos(${a}${D}+${b}${D})=${k}\\cos ${S}${D}`;
-        res = `${k}\\cdot(${half(v)})`;
+        res = `${k}\\cdot ${pN(half(v))}`;
         val = k * v;
         verify = `${k}*(cos(${rad(a)})*cos(${rad(b)})-sin(${rad(a)})*sin(${rad(b)}))`;
       } else {
@@ -392,7 +395,7 @@ const trigIdentities: SkillDef = {
       const dd = C * tp + Dd * tq;
       const tl = frac(tp, tq);
       const e = `\\frac{${co(A)}\\sin\\alpha${term(B, '\\cos\\alpha')}}{${co(C)}\\sin\\alpha${term(Dd, '\\cos\\alpha')}}`;
-      const tt = `\\frac{${A}\\cdot(${tl})${term(B, '')}}{${C}\\cdot(${tl})${term(Dd, '')}}`;
+      const tt = `\\frac{${A}\\cdot ${pN(tl)}${term(B, '')}}{${C}\\cdot ${pN(tl)}${term(Dd, '')}}`;
       const R = `sqrt(${tp * tp + tq * tq})`;
       return num(
         T(
@@ -426,7 +429,7 @@ const trigIdentities: SkillDef = {
             `Substitute $\\frac{\\sin\\alpha}{\\cos\\alpha}=\\tan\\alpha=${tl}$.`,
           ),
         ],
-        `(${A}*${tp}/${R}+(${B})*${tq}/${R})/(${C}*${tp}/${R}+(${Dd})*${tq}/${R})`,
+        `(${A}*${tp}/${R}${sN(B)}*${tq}/${R})/(${C}*${tp}/${R}${sN(Dd)}*${tq}/${R})`,
         fracPlain(nn, dd),
       );
     },
@@ -457,9 +460,9 @@ const trigIdentities: SkillDef = {
               `$\\tan(\\alpha${sgn}\\beta)=\\frac{\\tan\\alpha${sgn}\\tan\\beta}{1${isg}\\tan\\alpha\\tan\\beta}$`,
             ),
             T(
-              `$=\\frac{${p}${sgn}(${q})}{1${isg}(${p})(${q})}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
-              `$=\\frac{${p}${sgn}(${q})}{1${isg}(${p})(${q})}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
-              `$=\\frac{${p}${sgn}(${q})}{1${isg}(${p})(${q})}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
+              `$=\\frac{${p}${sgn}${pN(q)}}{1${isg}${pN(p)}\\cdot ${pN(q)}}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
+              `$=\\frac{${p}${sgn}${pN(q)}}{1${isg}${pN(p)}\\cdot ${pN(q)}}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
+              `$=\\frac{${p}${sgn}${pN(q)}}{1${isg}${pN(p)}\\cdot ${pN(q)}}=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
             ),
           ],
           [
@@ -505,7 +508,7 @@ const trigIdentities: SkillDef = {
       const st = `$${gF}\\alpha=${frac(gNum, c)}$, $${QUARTER[Q]}$`;
       const aF = askSin ? '\\sin 2\\alpha' : '\\cos 2\\alpha';
       const last = askSin
-        ? `\\sin2\\alpha=2\\cdot(${frac(sNum, c)})\\cdot(${frac(cNum, c)})=${frac(ansN, ansD)}`
+        ? `\\sin2\\alpha=2\\cdot ${pN(frac(sNum, c))}\\cdot ${pN(frac(cNum, c))}=${frac(ansN, ansD)}`
         : `\\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha=\\frac{${cNum * cNum}-${sNum * sNum}}{${ansD}}=${frac(ansN, ansD)}`;
       return num(
         T(
@@ -657,7 +660,7 @@ const trigEquations: SkillDef = {
     medium: (r) => {
       const e = r.pick(BASE_EQ);
       const m = r.int(2, 6);
-      const { tex, sym, val } = eqParts(e, 1, `${m}x`, `${m}*x`);
+      const { tex, sym, val } = eqParts(e, 1, `${cv(m, 'x')}`, `${m}*x`);
       const P = e.f === 'tan' ? `pi/${m}` : `2*pi/${m}`;
       const ans = e.root / m;
       const ansTex = frac(e.root, m);
@@ -670,9 +673,9 @@ const trigEquations: SkillDef = {
         ans,
         [
           T(
-            `$u=${m}x$ deymiz: $\\${e.f} u=${val}$, eng kichik musbat $u=${e.root}${D}$.`,
-            `Пусть $u=${m}x$: $\\${e.f} u=${val}$, наименьшее положительное $u=${e.root}${D}$.`,
-            `Let $u=${m}x$: $\\${e.f} u=${val}$; the smallest positive $u$ is $${e.root}${D}$.`,
+            `$u=${cv(m, 'x')}$ deymiz: $\\${e.f} u=${val}$, eng kichik musbat $u=${e.root}${D}$.`,
+            `Пусть $u=${cv(m, 'x')}$: $\\${e.f} u=${val}$, наименьшее положительное $u=${e.root}${D}$.`,
+            `Let $u=${cv(m, 'x')}$: $\\${e.f} u=${val}$; the smallest positive $u$ is $${e.root}${D}$.`,
           ),
           T(
             `$x=\\frac{u}{${m}}=\\frac{${e.root}${D}}{${m}}=${ansTex}${D}$`,
@@ -681,7 +684,11 @@ const trigEquations: SkillDef = {
           ),
         ],
         [
-          T(`$u=${m}x$ belgilash kiriting.`, `Введите замену $u=${m}x$.`, `Introduce $u=${m}x$.`),
+          T(
+            `$u=${cv(m, 'x')}$ belgilash kiriting.`,
+            `Введите замену $u=${cv(m, 'x')}$.`,
+            `Introduce $u=${cv(m, 'x')}$.`,
+          ),
           T(
             `$\\${e.f} u=${val}$ ning eng kichik musbat yechimini toping.`,
             `Найдите наименьшее положительное решение $\\${e.f} u=${val}$.`,
@@ -743,7 +750,7 @@ const trigEquations: SkillDef = {
       const all = ok.flatMap(roots).sort((a, b) => a - b);
       const sum = all.reduce((a, b) => a + b, 0);
       const tl = [r1, r2].map(half).join(';\\ ');
-      const verify = `180/pi*(x+y).func(*[s+2*pi if s<0 else s for w in solve(Eq(${A2}*(1-t**2)+(${B2})*t+(${C2}),0),t) if Abs(w)<=1 for L in [solve(Eq(${fam}(x),w),x)] for s in L if s<2*pi and not (s<0 and s+2*pi in L)])`;
+      const verify = `180/pi*(x+y).func(*[s+2*pi if s<0 else s for w in solve(Eq(${A2}*(1-t**2)${sN(B2)}*t${sN(C2)},0),t) if Abs(w)<=1 for L in [solve(Eq(${fam}(x),w),x)] for s in L if s<2*pi and not (s<0 and s+2*pi in L)])`;
       return num(
         T(
           `$${eq}$ tenglamaning $[0^\\circ;360^\\circ)$ oraliqdagi ildizlari yig'indisini (gradusda) toping.`,
@@ -845,15 +852,21 @@ const powersRoots: SkillDef = {
             `Write $${a}$ as a power of some number with exponent $${n}$.`,
           ),
           T(
-            `$\\sqrt[${n}]{${a}}=${b}$. Darajani darajaga ko'tarishda ko'rsatkichlar ko'paytiriladi.`,
-            `$\\sqrt[${n}]{${a}}=${b}$. При возведении степени в степень показатели перемножаются.`,
-            `$\\sqrt[${n}]{${a}}=${b}$. A power of a power multiplies the exponents.`,
+            `$${a}^{${exp}}=\\left(${b}^{${n}}\\right)^{${exp}}$: darajani darajaga ko'tarishda ko'rsatkichlar ko'paytiriladi.`,
+            `$${a}^{${exp}}=\\left(${b}^{${n}}\\right)^{${exp}}$: при возведении степени в степень показатели перемножаются.`,
+            `$${a}^{${exp}}=\\left(${b}^{${n}}\\right)^{${exp}}$: a power of a power multiplies the exponents.`,
           ),
-          T(
-            `$${n}\\cdot${exp}=${p}$; manfiy ko'rsatkich teskari sonni beradi.`,
-            `$${n}\\cdot${exp}=${p}$; отрицательный показатель даёт обратное число.`,
-            `$${n}\\cdot${exp}=${p}$; a negative exponent gives the reciprocal.`,
-          ),
+          p < 0
+            ? T(
+                `$${n}\\cdot${pN(exp)}=${p}$; manfiy ko'rsatkich teskari sonni beradi: $${b}^{${p}}=\\frac{1}{${b}^{${-p}}}$.`,
+                `$${n}\\cdot${pN(exp)}=${p}$; отрицательный показатель даёт обратное число: $${b}^{${p}}=\\frac{1}{${b}^{${-p}}}$.`,
+                `$${n}\\cdot${pN(exp)}=${p}$; a negative exponent gives the reciprocal: $${b}^{${p}}=\\frac{1}{${b}^{${-p}}}$.`,
+              )
+            : T(
+                `$${n}\\cdot${exp}=${p}$: qoldi $${b}^{${p}}$ ni hisoblash.`,
+                `$${n}\\cdot${exp}=${p}$: осталось вычислить $${b}^{${p}}$.`,
+                `$${n}\\cdot${exp}=${p}$: it remains to compute $${b}^{${p}}$.`,
+              ),
         ],
         `Integer(${a})**Rational(${p},${n})`,
         fracPlain(vNum, vDen),
@@ -870,15 +883,15 @@ const powersRoots: SkillDef = {
       if (div) {
         // k * root(c^(n+i)) / root(c^i) = k*c
         const big = c ** (n + i);
-        const e = `\\frac{${co(k)}\\sqrt[${n}]{${big}}}{\\sqrt[${n}]{${a}}}`;
+        const e = `\\frac{${co(k)}${rootN(n)}{${big}}}{${rootN(n)}{${a}}}`;
         return num(
           T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
           k * c,
           [
             T(
-              `$\\frac{\\sqrt[${n}]{x}}{\\sqrt[${n}]{y}}=\\sqrt[${n}]{\\frac{x}{y}}$: $\\sqrt[${n}]{\\frac{${big}}{${a}}}=\\sqrt[${n}]{${c ** n}}=${c}$.`,
-              `$\\frac{\\sqrt[${n}]{x}}{\\sqrt[${n}]{y}}=\\sqrt[${n}]{\\frac{x}{y}}$: $\\sqrt[${n}]{\\frac{${big}}{${a}}}=\\sqrt[${n}]{${c ** n}}=${c}$.`,
-              `$\\frac{\\sqrt[${n}]{x}}{\\sqrt[${n}]{y}}=\\sqrt[${n}]{\\frac{x}{y}}$: $\\sqrt[${n}]{\\frac{${big}}{${a}}}=\\sqrt[${n}]{${c ** n}}=${c}$.`,
+              `$\\frac{${rootN(n)}{x}}{${rootN(n)}{y}}=${rootN(n)}{\\frac{x}{y}}$: $${rootN(n)}{\\frac{${big}}{${a}}}=${rootN(n)}{${c ** n}}=${c}$.`,
+              `$\\frac{${rootN(n)}{x}}{${rootN(n)}{y}}=${rootN(n)}{\\frac{x}{y}}$: $${rootN(n)}{\\frac{${big}}{${a}}}=${rootN(n)}{${c ** n}}=${c}$.`,
+              `$\\frac{${rootN(n)}{x}}{${rootN(n)}{y}}=${rootN(n)}{\\frac{x}{y}}$: $${rootN(n)}{\\frac{${big}}{${a}}}=${rootN(n)}{${c ** n}}=${c}$.`,
             ),
             k === 1
               ? T(`Javob: $${c}$`, `Ответ: $${c}$`, `Answer: $${c}$`)
@@ -904,15 +917,15 @@ const powersRoots: SkillDef = {
           `${k}*Integer(${big})**Rational(1,${n})/Integer(${a})**Rational(1,${n})`,
         );
       }
-      const e = `${co(k)}\\sqrt[${n}]{${a}}\\cdot\\sqrt[${n}]{${b}}`;
+      const e = `${co(k)}${rootN(n)}{${a}}\\cdot${rootN(n)}{${b}}`;
       return num(
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         k * c,
         [
           T(
-            `$\\sqrt[${n}]{${a}}\\cdot\\sqrt[${n}]{${b}}=\\sqrt[${n}]{${a}\\cdot${b}}=\\sqrt[${n}]{${c ** n}}=${c}$`,
-            `$\\sqrt[${n}]{${a}}\\cdot\\sqrt[${n}]{${b}}=\\sqrt[${n}]{${a}\\cdot${b}}=\\sqrt[${n}]{${c ** n}}=${c}$`,
-            `$\\sqrt[${n}]{${a}}\\cdot\\sqrt[${n}]{${b}}=\\sqrt[${n}]{${a}\\cdot${b}}=\\sqrt[${n}]{${c ** n}}=${c}$`,
+            `$${rootN(n)}{${a}}\\cdot${rootN(n)}{${b}}=${rootN(n)}{${a}\\cdot${b}}=${rootN(n)}{${c ** n}}=${c}$`,
+            `$${rootN(n)}{${a}}\\cdot${rootN(n)}{${b}}=${rootN(n)}{${a}\\cdot${b}}=${rootN(n)}{${c ** n}}=${c}$`,
+            `$${rootN(n)}{${a}}\\cdot${rootN(n)}{${b}}=${rootN(n)}{${a}\\cdot${b}}=${rootN(n)}{${c ** n}}=${c}$`,
           ),
           k === 1
             ? T(`Javob: $${c}$`, `Ответ: $${c}$`, `Answer: $${c}$`)
@@ -929,9 +942,9 @@ const powersRoots: SkillDef = {
             'Roots of the same index can be multiplied.',
           ),
           T(
-            `$\\sqrt[${n}]{x}\\cdot\\sqrt[${n}]{y}=\\sqrt[${n}]{xy}$, $${a}\\cdot${b}=${c ** n}$.`,
-            `$\\sqrt[${n}]{x}\\cdot\\sqrt[${n}]{y}=\\sqrt[${n}]{xy}$, $${a}\\cdot${b}=${c ** n}$.`,
-            `$\\sqrt[${n}]{x}\\cdot\\sqrt[${n}]{y}=\\sqrt[${n}]{xy}$, and $${a}\\cdot${b}=${c ** n}$.`,
+            `$${rootN(n)}{x}\\cdot${rootN(n)}{y}=${rootN(n)}{xy}$, $${a}\\cdot${b}=${c ** n}$.`,
+            `$${rootN(n)}{x}\\cdot${rootN(n)}{y}=${rootN(n)}{xy}$, $${a}\\cdot${b}=${c ** n}$.`,
+            `$${rootN(n)}{x}\\cdot${rootN(n)}{y}=${rootN(n)}{xy}$, and $${a}\\cdot${b}=${c ** n}$.`,
           ),
           T(`$${c ** n}=${c}^{${n}}$.`, `$${c ** n}=${c}^{${n}}$.`, `$${c ** n}=${c}^{${n}}$.`),
         ],
@@ -998,9 +1011,9 @@ const powersRoots: SkillDef = {
             `$${c * c}^{${ex2}}=${c}^{${m}}$, $${c ** 3}^{${ex3}}=${c}^{${n}}$.`,
           ),
           T(
-            `$${c}^{${m}+${n}-(${k})}=${c}^{${eT}}=${pw(c, eT)}$`,
-            `$${c}^{${m}+${n}-(${k})}=${c}^{${eT}}=${pw(c, eT)}$`,
-            `$${c}^{${m}+${n}-(${k})}=${c}^{${eT}}=${pw(c, eT)}$`,
+            `$${c}^{${m}+${n}-${pN(k)}}=${c}^{${eT}}=${pw(c, eT)}$`,
+            `$${c}^{${m}+${n}-${pN(k)}}=${c}^{${eT}}=${pw(c, eT)}$`,
+            `$${c}^{${m}+${n}-${pN(k)}}=${c}^{${eT}}=${pw(c, eT)}$`,
           ),
         ],
         [
@@ -1020,7 +1033,7 @@ const powersRoots: SkillDef = {
             'Exponents add when multiplying and subtract when dividing.',
           ),
         ],
-        `Integer(${c * c})**Rational(${m},2)*Integer(${c ** 3})**Rational(${n},3)/Integer(${c})**(${k})`,
+        `Integer(${c * c})**Rational(${m},2)*Integer(${c ** 3})**Rational(${n},3)/Integer(${c})**${pN(k)}`,
         eT >= 0 ? undefined : `1/${c ** -eT}`,
       );
     },
@@ -1087,7 +1100,7 @@ const exponential: SkillDef = {
           ),
           T(`$${ex}=${e}$ ni yeching.`, `Решите $${ex}=${e}$.`, `Solve $${ex}=${e}$.`),
         ],
-        `[w for w in solve(Eq(${b}**(${kx}*x+(${s})),${pwS(b, e)}),x) if w.is_real][0]`,
+        `[w for w in solve(Eq(${b}**(${kx}*x${sN(s)}),${pwS(b, e)}),x) if w.is_real][0]`,
       );
     },
     medium: (r) => {
@@ -1124,7 +1137,7 @@ const exponential: SkillDef = {
       const rBase = sig === 1 ? `${R}` : `\\left(\\frac{1}{${R}}\\right)`;
       const rBaseS = sig === 1 ? `${R}` : `Rational(1,${R})`;
       const eq = `${L}^{${leftE}}=${rBase}^{${rightE}}`;
-      const mulE = (c: number, e: string) => (c === 1 ? e : c === -1 ? `-(${e})` : `${c}(${e})`);
+      const mulE = (c: number, e: string) => (c === 1 ? e : c === -1 ? `-${pN(e)}` : `${c}(${e})`);
       const lhsE = mulE(p, leftE);
       const rhsE = mulE(sig * q, rightE);
       return num(
@@ -1159,7 +1172,7 @@ const exponential: SkillDef = {
             'Equate the exponents and solve the linear equation.',
           ),
         ],
-        `solve(Eq((x+(${m}))*log(${L}),(x+(${n}))*log(${rBaseS})),x)[0]`,
+        `solve(Eq((x${sN(m)})*log(${L}),(x${sN(n)})*log(${rBaseS})),x)[0]`,
       );
     },
     hard: (r) => {
@@ -1226,7 +1239,7 @@ const exponential: SkillDef = {
             'We need $t>0$ — discard a negative root.',
           ),
         ],
-        `(x+y).func(*[w for w in solve(Eq(${b * b}**x-(${S})*${b}**x+(${P}),0),x) if w.is_real])`,
+        `(x+y).func(*[w for w in solve(Eq(${b * b}**x-${pN(S)}*${b}**x${sN(P)},0),x) if w.is_real])`,
       );
     },
   },
@@ -1271,9 +1284,9 @@ const logarithms: SkillDef = {
             `$${base}=${c}^{${u}}$, $${N}=${c}^{${w}}$.`,
           ),
           T(
-            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${u}x=${w}\\Rightarrow x=${frac(w, u)}$`,
-            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${u}x=${w}\\Rightarrow x=${frac(w, u)}$`,
-            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${u}x=${w}\\Rightarrow x=${frac(w, u)}$`,
+            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${cv(u, 'x')}=${w}\\Rightarrow x=${frac(w, u)}$`,
+            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${cv(u, 'x')}=${w}\\Rightarrow x=${frac(w, u)}$`,
+            `$(${c}^{${u}})^{x}=${c}^{${w}}\\Rightarrow ${cv(u, 'x')}=${w}\\Rightarrow x=${frac(w, u)}$`,
           ),
         ],
         [
@@ -1287,7 +1300,7 @@ const logarithms: SkillDef = {
             `Запишите оба числа как степени $${c}$.`,
             `Write both numbers as powers of $${c}$.`,
           ),
-          T(`$${u}x=${w}$.`, `$${u}x=${w}$.`, `$${u}x=${w}$.`),
+          T(`$${cv(u, 'x')}=${w}$.`, `$${cv(u, 'x')}=${w}$.`, `$${cv(u, 'x')}=${w}$.`),
         ],
         `log(${pwS(c, w)},${base})`,
         fracPlain(w, u),
@@ -1447,9 +1460,9 @@ const logarithms: SkillDef = {
               `$\\log_{a^{${p}}}X=\\frac{1}{${p}}\\log_a X$ and $\\log_a\\left(${arg}\\right)=${q}${term(s, '\\log_a b')}$.`,
             ),
             T(
-              `$\\frac{${q}+(${s})\\cdot(${k})}{${p}}=${frac(nn, p)}$`,
-              `$\\frac{${q}+(${s})\\cdot(${k})}{${p}}=${frac(nn, p)}$`,
-              `$\\frac{${q}+(${s})\\cdot(${k})}{${p}}=${frac(nn, p)}$`,
+              `$\\frac{${q}${sN(s)}\\cdot ${pN(k)}}{${p}}=${frac(nn, p)}$`,
+              `$\\frac{${q}${sN(s)}\\cdot ${pN(k)}}{${p}}=${frac(nn, p)}$`,
+              `$\\frac{${q}${sN(s)}\\cdot ${pN(k)}}{${p}}=${frac(nn, p)}$`,
             ),
           ],
           [
@@ -1469,7 +1482,7 @@ const logarithms: SkillDef = {
               `Substitute $\\log_a a=1$ and $\\log_a b=${k}$.`,
             ),
           ],
-          `log(Integer(2)**${q}*(Integer(2)**(${k}))**(${s}),Integer(2)**${p})`,
+          `log(Integer(2)**${q}*(Integer(2)**${pN(k)})**${pN(s)},Integer(2)**${p})`,
           fracPlain(nn, p),
         );
       }
@@ -1559,9 +1572,9 @@ const logEquations: SkillDef = {
             `By definition $${inner}=${b}^{${k}}=${b ** k}$.`,
           ),
           T(
-            `$${co(a)}x=${b ** k - c}\\Rightarrow x=${x0}$ (tekshirish: $${b ** k}>0$).`,
-            `$${co(a)}x=${b ** k - c}\\Rightarrow x=${x0}$ (проверка: $${b ** k}>0$).`,
-            `$${co(a)}x=${b ** k - c}\\Rightarrow x=${x0}$ (check: $${b ** k}>0$).`,
+            `$${cv(co(a), 'x')}=${b ** k - c}\\Rightarrow x=${x0}$ (tekshirish: $${b ** k}>0$).`,
+            `$${cv(co(a), 'x')}=${b ** k - c}\\Rightarrow x=${x0}$ (проверка: $${b ** k}>0$).`,
+            `$${cv(co(a), 'x')}=${b ** k - c}\\Rightarrow x=${x0}$ (check: $${b ** k}>0$).`,
           ),
         ],
         [
@@ -1577,7 +1590,7 @@ const logEquations: SkillDef = {
             `Linear equation: $${inner}=${b ** k}$.`,
           ),
         ],
-        `solve(Eq(log(${a}*x+(${c}),${b}),${k}),x)[0]`,
+        `solve(Eq(log(${a}*x${sN(c)},${b}),${k}),x)[0]`,
       );
     },
     medium: (r) => {
@@ -1630,7 +1643,7 @@ const logEquations: SkillDef = {
             'Check both roots of the quadratic against the domain.',
           ),
         ],
-        `Max(*solve(Eq((x+(${p}))*(x+(${q})),${b ** k}),x))`,
+        `Max(*solve(Eq((x${sN(p)})*(x${sN(q)}),${b ** k}),x))`,
       );
     },
     hard: (r) => {
@@ -1747,7 +1760,7 @@ const logEquations: SkillDef = {
             `$x_1x_2=${b}^{t_1}\\cdot${b}^{t_2}=${b}^{t_1+t_2}$.`,
           ),
         ],
-        `(x*y).func(*[Integer(${b})**w for w in solve(Eq(t**2+(${B})*t+(${C}),0),t)])`,
+        `(x*y).func(*[Integer(${b})**w for w in solve(Eq(t**2${sN(B)}*t${sN(C)},0),t)])`,
         s >= 0 ? undefined : `1/${b ** -s}`,
       );
     },

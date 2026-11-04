@@ -6,6 +6,7 @@ import type { Localized } from '../schema';
 import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
 import { BANK, H, S, T, deg, kinds, mc, mcf, mcn, piOpt, sqOpt, type Hints3 } from './bank-kit';
+import { cv } from '../gen/text';
 
 const TRIPLE: [number, number, number][] = [
   [3, 4, 5],
@@ -284,13 +285,16 @@ function circleArea(r: Rng): Draft {
   if (kind === 2)
     return mcp(
       T(
-        `Aylananing uzunligi $${2 * R}\\pi$. Doira yuzini toping.`,
-        `Длина окружности равна $${2 * R}\\pi$. Найдите площадь круга.`,
-        `The circumference of a circle is $${2 * R}\\pi$. Find the area of the disc.`,
+        `Aylananing uzunligi $${cv(2 * R, '\\pi')}$. Doira yuzini toping.`,
+        `Длина окружности равна $${cv(2 * R, '\\pi')}$. Найдите площадь круга.`,
+        `The circumference of a circle is $${cv(2 * R, '\\pi')}$. Find the area of the disc.`,
       ),
       piOpt(R * R),
       [piOpt(4 * R * R), piOpt(2 * R), piOpt(2 * R * R)],
-      [S(`$2\\pi R = ${2 * R}\\pi \\Rightarrow R = ${R}$`), S(`$S = \\pi R^2 = ${R * R}\\pi$`)],
+      [
+        S(`$2\\pi R = ${cv(2 * R, '\\pi')} \\Rightarrow R = ${R}$`),
+        S(`$S = \\pi R^2 = ${cv(R * R, '\\pi')}$`),
+      ],
       H(
         T('Avval radiusni toping.', 'Сначала найдите радиус.', 'Find the radius first.'),
         S('$C = 2\\pi R$'),
@@ -319,14 +323,14 @@ function circleArea(r: Rng): Draft {
     diam
       ? [
           S(`$R = \\frac{${2 * R}}{2} = ${R}$`),
-          S(`$S = \\pi R^2 = ${R * R}\\pi$`),
+          S(`$S = \\pi R^2 = ${cv(R * R, '\\pi')}$`),
           T(
-            `Tuzoq: diametrni kvadratga ko'tarish ($${4 * R * R}\\pi$).`,
-            `Ловушка: возвести в квадрат диаметр ($${4 * R * R}\\pi$).`,
-            `Trap: squaring the diameter ($${4 * R * R}\\pi$).`,
+            `Tuzoq: diametrni kvadratga ko'tarish ($${cv(4 * R * R, '\\pi')}$).`,
+            `Ловушка: возвести в квадрат диаметр ($${cv(4 * R * R, '\\pi')}$).`,
+            `Trap: squaring the diameter ($${cv(4 * R * R, '\\pi')}$).`,
           ),
         ]
-      : [S(`$C = 2\\pi R = 2\\pi\\cdot ${R} = ${2 * R}\\pi$`)],
+      : [S(`$C = 2\\pi R = 2\\pi\\cdot ${R} = ${cv(2 * R, '\\pi')}$`)],
     H(
       diam
         ? T(
@@ -336,7 +340,7 @@ function circleArea(r: Rng): Draft {
           )
         : S('$C = 2\\pi R$'),
       diam ? S('$S = \\pi R^2$') : S(`$2\\cdot ${R}$`),
-      diam ? S(`$${R}^2\\pi$`) : S(`$${2 * R}\\pi$`),
+      diam ? S(`$${R}^2\\pi$`) : S(`$${cv(2 * R, '\\pi')}$`),
     ),
     diam ? `pi*(S(${2 * R})/2)**2` : `2*pi*${R}`,
     diam ? `${R * R}*pi` : `${2 * R}*pi`,
@@ -354,7 +358,9 @@ function inscribedAngle(r: Rng): Draft {
         `A central angle of a circle is $${deg(c)}$. Find the inscribed angle subtending the same arc.`,
       ),
       c / 2,
-      [c, 2 * c, 180 - c, 180 - c / 2],
+      // Mistakes: not halving (c), doubling instead (2c), the inscribed angle on the other arc
+      // (180 − c/2), the supplement of the central angle (180 − c); only angles below 180°.
+      [c, 180 - c / 2, 2 * c, 180 - c].filter((d) => d > 0 && d < 180),
       [
         T(
           'Ichki chizilgan burchak shu yoyga tiralgan markaziy burchakning yarmiga teng.',
@@ -385,7 +391,10 @@ function inscribedAngle(r: Rng): Draft {
         `$AB$ is a diameter and $C$ lies on the circle. If $\\angle CAB = ${deg(a)}$, find $\\angle CBA$.`,
       ),
       90 - a,
-      [180 - a, a, 180 - 2 * a, 90 + a],
+      // Mistakes (all still possible angles of a right triangle, i.e. below 90°): taking the
+      // triangle as isosceles (a), using the central angle 2a, assuming a 45°–45° right triangle,
+      // and subtracting a twice (90 − 2a).
+      [a, 2 * a, 45, 90 - 2 * a].filter((d) => d > 0 && d < 90),
       [
         T(
           "Diametrga tiralgan ichki chizilgan burchak to'g'ri: $\\angle ACB = 90^\\circ$.",
@@ -1072,11 +1081,11 @@ function cube(r: Rng): Draft {
     sqOpt(a, 3),
     [sqOpt(a, 2), sqOpt(3 * a, 1), sqOpt(2 * a, 1)],
     [
-      S(`$d^2 = a^2 + a^2 + a^2 = 3a^2 \\Rightarrow d = a\\sqrt3 = ${a}\\sqrt3$`),
+      S(`$d^2 = a^2 + a^2 + a^2 = 3a^2 \\Rightarrow d = a\\sqrt3 = ${cv(a, '\\sqrt')}3$`),
       T(
-        `$${a}\\sqrt2$ — yog' diagonali, kub diagonali emas.`,
-        `$${a}\\sqrt2$ — диагональ грани, а не куба.`,
-        `$${a}\\sqrt2$ is a face diagonal, not the space diagonal.`,
+        `$${cv(a, '\\sqrt')}2$ — yog' diagonali, kub diagonali emas.`,
+        `$${cv(a, '\\sqrt')}2$ — диагональ грани, а не куба.`,
+        `$${cv(a, '\\sqrt')}2$ is a face diagonal, not the space diagonal.`,
       ),
     ],
     H(
@@ -1086,7 +1095,7 @@ function cube(r: Rng): Draft {
         'Pythagoras in three dimensions.',
       ),
       S('$d^2 = a^2 + b^2 + c^2$'),
-      S(`$d = ${a}\\sqrt3$`),
+      S(`$d = ${cv(a, '\\sqrt')}3$`),
     ),
     `sqrt(3*${a}**2)`,
     `${a}*sqrt(3)`,
@@ -1167,9 +1176,9 @@ function cylinder(r: Rng): Draft {
       [piOpt(R * h), piOpt(R * R * h), piOpt(2 * R * h + 2 * R * R)],
       [
         T(
-          `$S_{\\text{yon}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${2 * R * h}\\pi$`,
-          `$S_{\\text{бок}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${2 * R * h}\\pi$`,
-          `$S_{\\text{lat}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${2 * R * h}\\pi$`,
+          `$S_{\\text{yon}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${cv(2 * R * h, '\\pi')}$`,
+          `$S_{\\text{бок}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${cv(2 * R * h, '\\pi')}$`,
+          `$S_{\\text{lat}} = 2\\pi Rh = 2\\pi\\cdot ${R}\\cdot ${h} = ${cv(2 * R * h, '\\pi')}$`,
         ),
       ],
       H(
@@ -1196,15 +1205,15 @@ function cylinder(r: Rng): Draft {
     ),
     piOpt(R * R * h),
     [piOpt(2 * R * h), piOpt(R * h), piOpt(4 * R * R * h)],
-    [S(`$V = \\pi R^2h = \\pi\\cdot ${R * R}\\cdot ${h} = ${R * R * h}\\pi$`)],
+    [S(`$V = \\pi R^2h = \\pi\\cdot ${R * R}\\cdot ${h} = ${cv(R * R * h, '\\pi')}$`)],
     H(
       T(
         'Hajm = asos yuzi × balandlik.',
         'Объём = площадь основания × высота.',
         'Volume = base area × height.',
       ),
-      S(`$\\pi R^2 = ${R * R}\\pi$`),
-      S(`$${R * R}\\pi\\cdot ${h}$`),
+      S(`$\\pi R^2 = ${cv(R * R, '\\pi')}$`),
+      S(`$${cv(R * R, '\\pi')}\\cdot ${h}$`),
     ),
     `pi*${R}**2*${h}`,
     `${R * R * h}*pi`,
@@ -1228,11 +1237,11 @@ function cone(r: Rng): Draft {
     piOpt(V),
     [piOpt(R * R * h), piOpt(2 * V), piOpt(R * h)],
     [
-      S(`$V = \\frac13\\pi R^2h = \\frac13\\pi\\cdot ${R * R}\\cdot ${h} = ${V}\\pi$`),
+      S(`$V = \\frac13\\pi R^2h = \\frac13\\pi\\cdot ${R * R}\\cdot ${h} = ${cv(V, '\\pi')}$`),
       T(
-        `Tuzoq: $\\frac13$ ni unutish ($${R * R * h}\\pi$ — silindr hajmi).`,
-        `Ловушка: забыть $\\frac13$ ($${R * R * h}\\pi$ — объём цилиндра).`,
-        `Trap: forgetting the $\\frac13$ ($${R * R * h}\\pi$ is the cylinder volume).`,
+        `Tuzoq: $\\frac13$ ni unutish ($${cv(R * R * h, '\\pi')}$ — silindr hajmi).`,
+        `Ловушка: забыть $\\frac13$ ($${cv(R * R * h, '\\pi')}$ — объём цилиндра).`,
+        `Trap: forgetting the $\\frac13$ ($${cv(R * R * h, '\\pi')}$ is the cylinder volume).`,
       ),
     ],
     H(
@@ -1262,7 +1271,7 @@ function sphere(r: Rng): Draft {
       ),
       piOpt(V),
       [piOpt(4 * R * R), piOpt(R ** 3), piOpt(V * 2)],
-      [S(`$V = \\frac43\\pi R^3 = \\frac43\\pi\\cdot ${R ** 3} = ${V}\\pi$`)],
+      [S(`$V = \\frac43\\pi R^3 = \\frac43\\pi\\cdot ${R ** 3} = ${cv(V, '\\pi')}$`)],
       H(
         S('$V = \\frac43\\pi R^3$'),
         S(`$${R}^3 = ${R ** 3}$`),
@@ -1281,7 +1290,7 @@ function sphere(r: Rng): Draft {
     ),
     piOpt(4 * R * R),
     [piOpt(R * R), piOpt(2 * R * R), piOpt(8 * R * R)],
-    [S(`$S = 4\\pi R^2 = 4\\pi\\cdot ${R * R} = ${4 * R * R}\\pi$`)],
+    [S(`$S = 4\\pi R^2 = 4\\pi\\cdot ${R * R} = ${cv(4 * R * R, '\\pi')}$`)],
     H(
       T(
         "Sfera yuzi to'rtta katta doira yuziga teng.",
@@ -1289,7 +1298,7 @@ function sphere(r: Rng): Draft {
         'A sphere has the area of four great circles.',
       ),
       S('$S = 4\\pi R^2$'),
-      S(`$4\\cdot ${R * R}\\pi$`),
+      S(`$4\\cdot ${cv(R * R, '\\pi')}$`),
     ),
     `4*pi*${R}**2`,
     `${4 * R * R}*pi`,
@@ -1308,7 +1317,7 @@ function coneSlant(r: Rng): Draft {
       ),
       piOpt(R * l),
       [piOpt(R * h), piOpt(2 * R * l), piOpt(R * l + R * R)],
-      [S(`$S = \\pi Rl = \\pi\\cdot ${R}\\cdot ${l} = ${R * l}\\pi$`)],
+      [S(`$S = \\pi Rl = \\pi\\cdot ${R}\\cdot ${l} = ${cv(R * l, '\\pi')}$`)],
       H(
         S('$S_{yon} = \\pi Rl$'),
         T(
@@ -1330,7 +1339,7 @@ function coneSlant(r: Rng): Draft {
       ),
       piOpt(R * (R + l)),
       [piOpt(R * l), piOpt(R * (R + h)), piOpt(2 * R * (R + l))],
-      [S(`$S = \\pi R(R + l) = \\pi\\cdot ${R}\\cdot(${R} + ${l}) = ${R * (R + l)}\\pi$`)],
+      [S(`$S = \\pi R(R + l) = \\pi\\cdot ${R}\\cdot(${R} + ${l}) = ${cv(R * (R + l), '\\pi')}$`)],
       H(
         T(
           "To'la sirt = yon sirt + asos.",
@@ -1338,7 +1347,7 @@ function coneSlant(r: Rng): Draft {
           'Total surface = lateral + base.',
         ),
         S(`$\\pi Rl + \\pi R^2$`),
-        S(`$${R * l}\\pi + ${R * R}\\pi$`),
+        S(`$${cv(R * l, '\\pi')} + ${cv(R * R, '\\pi')}$`),
       ),
       `pi*${R}*${l} + pi*${R}**2`,
       `${R * (R + l)}*pi`,
@@ -1529,7 +1538,7 @@ function axialSquare(r: Rng): Draft {
         `The axial section is a rectangle with sides $2R$ and $h$; a square means $h = 2R$.`,
       ),
       S(`$(2R)^2 = ${Sq} \\Rightarrow 2R = ${2 * R},\\ R = ${R},\\ h = ${2 * R}$`),
-      S(`$V = \\pi R^2h = \\pi\\cdot ${R * R}\\cdot ${2 * R} = ${2 * R ** 3}\\pi$`),
+      S(`$V = \\pi R^2h = \\pi\\cdot ${R * R}\\cdot ${2 * R} = ${cv(2 * R ** 3, '\\pi')}$`),
     ],
     H(
       T(
@@ -1623,11 +1632,11 @@ function inscribedSolid(r: Rng): Draft {
       [piOpt(8 * V), piOpt(4 * V), piOpt(a * a)],
       [
         S(`$R = \\frac{a}{2} = ${a / 2}$`),
-        S(`$V = \\frac43\\pi R^3 = \\frac43\\pi\\cdot ${(a / 2) ** 3} = ${V}\\pi$`),
+        S(`$V = \\frac43\\pi R^3 = \\frac43\\pi\\cdot ${(a / 2) ** 3} = ${cv(V, '\\pi')}$`),
         T(
-          `Tuzoq: $R = a = ${a}$ deb olish ($${8 * V}\\pi$).`,
-          `Ловушка: взять $R = a = ${a}$ ($${8 * V}\\pi$).`,
-          `Trap: taking $R = a = ${a}$ ($${8 * V}\\pi$).`,
+          `Tuzoq: $R = a = ${a}$ deb olish ($${cv(8 * V, '\\pi')}$).`,
+          `Ловушка: взять $R = a = ${a}$ ($${cv(8 * V, '\\pi')}$).`,
+          `Trap: taking $R = a = ${a}$ ($${cv(8 * V, '\\pi')}$).`,
         ),
       ],
       H(
@@ -1656,7 +1665,7 @@ function inscribedSolid(r: Rng): Draft {
       [piOpt(a ** 3), piOpt(V * 2), piOpt(V * 3)],
       [
         S(`$R = \\frac{a}{2} = ${a / 2},\\ h = a = ${a}$`),
-        S(`$V = \\pi R^2h = \\pi\\cdot ${(a / 2) ** 2}\\cdot ${a} = ${V}\\pi$`),
+        S(`$V = \\pi R^2h = \\pi\\cdot ${(a / 2) ** 2}\\cdot ${a} = ${cv(V, '\\pi')}$`),
       ],
       H(
         T(
@@ -1691,9 +1700,9 @@ function inscribedSolid(r: Rng): Draft {
     [
       S(`$R = ${R},\\ h = 2R = ${h}$`),
       S(
-        `$V_{c} = \\pi R^2\\cdot 2R = ${Vc}\\pi,\\quad V_{s} = \\frac43\\pi R^3 = ${frac2(Vb)}\\pi$`,
+        `$V_{c} = \\pi R^2\\cdot 2R = ${cv(Vc, '\\pi')},\\quad V_{s} = \\frac43\\pi R^3 = ${cv(frac2(Vb), '\\pi')}$`,
       ),
-      S(`$\\frac{${Vc}\\pi}{${frac2(Vb)}\\pi} = \\frac32$`),
+      S(`$\\frac{${cv(Vc, '\\pi')}}{${cv(frac2(Vb), '\\pi')}} = \\frac32$`),
     ],
     H(
       T(
@@ -1731,11 +1740,11 @@ function pyramidEdge(r: Rng): Draft {
     [(a * a * b) / 3, a * a * h, (a * a * h) / 2, V + a],
     [
       T(
-        `Asos diagonalining yarmi: $\\frac{${a}\\sqrt2}{2} = ${m}\\sqrt2$; balandlik asos markaziga tushadi.`,
-        `Половина диагонали основания: $\\frac{${a}\\sqrt2}{2} = ${m}\\sqrt2$; высота падает в центр основания.`,
-        `Half the base diagonal: $\\frac{${a}\\sqrt2}{2} = ${m}\\sqrt2$; the height lands at the centre of the base.`,
+        `Asos diagonalining yarmi: $\\frac{${cv(a, '\\sqrt')}2}{2} = ${cv(m, '\\sqrt')}2$; balandlik asos markaziga tushadi.`,
+        `Половина диагонали основания: $\\frac{${cv(a, '\\sqrt')}2}{2} = ${cv(m, '\\sqrt')}2$; высота падает в центр основания.`,
+        `Half the base diagonal: $\\frac{${cv(a, '\\sqrt')}2}{2} = ${cv(m, '\\sqrt')}2$; the height lands at the centre of the base.`,
       ),
-      S(`$h = \\sqrt{${b}^2 - (${m}\\sqrt2)^2} = \\sqrt{${b * b} - ${2 * m * m}} = ${h}$`),
+      S(`$h = \\sqrt{${b}^2 - (${cv(m, '\\sqrt')}2)^2} = \\sqrt{${b * b} - ${2 * m * m}} = ${h}$`),
       S(`$V = \\frac13\\cdot ${a}^2\\cdot ${h} = ${V}$`),
     ],
     H(
@@ -1744,7 +1753,7 @@ function pyramidEdge(r: Rng): Draft {
         'Боковое ребро, высота и половина диагонали образуют прямоугольный треугольник.',
         'The lateral edge, the height and half the diagonal form a right triangle.',
       ),
-      S(`$\\frac{d}{2} = ${m}\\sqrt2$`),
+      S(`$\\frac{d}{2} = ${cv(m, '\\sqrt')}2$`),
       S('$V = \\frac13 a^2h$'),
     ),
     `S(${a})**2*sqrt(${b}**2 - 2*${m}**2)/3`,

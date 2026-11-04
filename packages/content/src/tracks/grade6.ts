@@ -232,11 +232,15 @@ export const fractionOfNumber: SkillDef = {
             'How do you multiply fractions?',
           ),
           L(
-            'Surat × surat, maxraj × maxraj.',
-            'Числитель × числитель, знаменатель × знаменатель.',
-            'Numerator × numerator, denominator × denominator.',
+            `Surat × surat, maxraj × maxraj: ${m(`\\frac{${a}\\cdot ${c}}{${b}\\cdot ${d}}`)}.`,
+            `Числитель × числитель, знаменатель × знаменатель: ${m(`\\frac{${a}\\cdot ${c}}{${b}\\cdot ${d}}`)}.`,
+            `Numerator × numerator, denominator × denominator: ${m(`\\frac{${a}\\cdot ${c}}{${b}\\cdot ${d}}`)}.`,
           ),
-          L('Natijani qisqartiring.', 'Сократите результат.', 'Simplify the result.'),
+          L(
+            "Ko'paytirishdan oldin surat va maxrajdagi umumiy ko'paytuvchilarni qisqartirib oling.",
+            'Сократите общие множители числителей и знаменателей ещё до умножения.',
+            'Cancel common factors of the numerators and denominators before multiplying.',
+          ),
         ],
         { answer: fracPlain(a * c, b * d), verify: `Rational(${a},${b})*Rational(${c},${d})` },
       );

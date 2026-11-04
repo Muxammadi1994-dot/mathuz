@@ -1,5 +1,6 @@
-import type { SkillDef } from '../gen/types';
-import { fmt, frac, fracPlain, poly } from '../gen/text';
+import type { Draft, SkillDef } from '../gen/types';
+import type { Rng } from '../gen/rng';
+import { fmt, frac, fracPlain, poly, pN, sN, cv } from '../gen/text';
 import { num, T } from './kit';
 
 /* ---------- small local helpers ---------- */
@@ -19,11 +20,141 @@ const C = (n: number, k: number) => {
   return v;
 };
 /** Wraps a negative number in parentheses for products. */
-const pr = (v: number) => (v < 0 ? `(${v})` : String(v));
+const pr = (v: number) => (v < 0 ? `${pN(v)}` : String(v));
 
 /* =====================================================================
  * Function study
  * ===================================================================== */
+/** Local extremum of a cubic: derivative, critical points, sign change, value (a full study). */
+function cubicExtremum(r: Rng): Draft {
+  const a = r.int(1, 4);
+  const c = r.int(-6, 6);
+  const s = r.pick([1, -1]);
+  const ask = r.int(0, 3);
+  const f = poly([s, 'x^3'], [-3 * s * a * a, 'x'], [c, '']);
+  const fp = poly([3 * s, 'x^2'], [-3 * s * a * a, '']);
+  const sy = `${pN(s)}*(x**3-${3 * a * a}*x)${sN(c)}`;
+  const xmax = -s * a;
+  const xmin = s * a;
+  const fmax = 2 * a ** 3 + c;
+  const fmin = -2 * a ** 3 + c;
+  const what = [
+    T('maksimum nuqtasini', 'точку максимума', 'the point of local maximum'),
+    T('minimum nuqtasini', 'точку минимума', 'the point of local minimum'),
+    T(
+      'maksimumini (maksimum nuqtadagi qiymatini)',
+      'максимум (значение в точке максимума)',
+      'the local maximum value',
+    ),
+    T(
+      'minimumini (minimum nuqtadagi qiymatini)',
+      'минимум (значение в точке минимума)',
+      'the local minimum value',
+    ),
+  ][ask]!;
+  const value = [xmax, xmin, fmax, fmin][ask]!;
+  const verify = [
+    `${s === 1 ? 'min' : 'max'}(solve(${pN(sy)}.diff(x),x))`,
+    `${s === 1 ? 'max' : 'min'}(solve(${pN(sy)}.diff(x),x))`,
+    `${pN(sy)}.subs(x,${xmax})`,
+    `${pN(sy)}.subs(x,${xmin})`,
+  ][ask]!;
+  const signs = s === 1 ? '+,\\ -,\\ +' : '-,\\ +,\\ -';
+  return num(
+    T(
+      `$f(x)=${f}$ funksiyaning ${what.uz} toping.`,
+      `Найдите ${what.ru} функции $f(x)=${f}$.`,
+      `Find ${what.en} of $f(x)=${f}$.`,
+    ),
+    value,
+    [
+      T(
+        `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
+        `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
+        `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
+      ),
+      T(
+        `$f'$ ishoralari: $${signs}$. Maksimum nuqtasi $x=${xmax}$, minimum nuqtasi $x=${xmin}$.`,
+        `Знаки $f'$: $${signs}$. Точка максимума $x=${xmax}$, точка минимума $x=${xmin}$.`,
+        `Signs of $f'$: $${signs}$. Maximum at $x=${xmax}$, minimum at $x=${xmin}$.`,
+      ),
+      Z(`$f(${xmax})=${fmax}$, $f(${xmin})=${fmin}$.`),
+    ],
+    [
+      T(
+        'Hosilani topib, nolga tenglang.',
+        'Найдите производную и приравняйте её к нулю.',
+        'Find the derivative and set it equal to zero.',
+      ),
+      T(
+        "Kritik nuqtalar atrofida $f'$ ishorasini aniqlang: $+\\to-$ maksimum, $-\\to+$ minimum.",
+        "Определите знак $f'$ около критических точек: $+\\to-$ — максимум, $-\\to+$ — минимум.",
+        "Check the sign of $f'$ around the critical points: $+\\to-$ is a maximum, $-\\to+$ a minimum.",
+      ),
+      ask < 2
+        ? T(
+            'Javob — $x$ ning qiymati (nuqta), funksiya qiymati emas.',
+            'Ответ — значение $x$ (точка), а не значение функции.',
+            'The answer is the value of $x$ (the point), not the function value.',
+          )
+        : T(
+            "Topilgan nuqtani $f(x)$ ga qo'ying.",
+            'Подставьте найденную точку в $f(x)$.',
+            'Substitute the point into $f(x)$.',
+          ),
+    ],
+    verify,
+  );
+}
+
+/** Necessary condition of an extremum: f'(x0) = 0 gives the parameter (one substitution). */
+function extremumParam(r: Rng): Draft {
+  const x0 = r.nz(-3, 3);
+  let a = r.int(-6, 6);
+  if (a === -3 * x0) a += 1;
+  const b = -3 * x0 * x0 - 2 * a * x0;
+  const f = `x^3+ax^2${b === 0 ? '' : b < 0 ? `-${cv(-b, 'x')}` : `+${cv(b, 'x')}`}`;
+  return num(
+    T(
+      `$f(x)=${f}$ funksiya $x=${x0}$ nuqtada ekstremumga ega. $a$ ni toping.`,
+      `Функция $f(x)=${f}$ имеет экстремум в точке $x=${x0}$. Найдите $a$.`,
+      `The function $f(x)=${f}$ has an extremum at $x=${x0}$. Find $a$.`,
+    ),
+    a,
+    [
+      Z(`$f'(x)=3x^2+2ax${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}$.`),
+      T(
+        `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
+        `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
+        `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
+      ),
+      T(
+        `Tekshiruv: ikkinchi kritik nuqta $x=${frac(b, 3 * x0)}\\ne${x0}$, demak $f'$ ishorasi $x=${x0}$ da o'zgaradi.`,
+        `Проверка: вторая критическая точка $x=${frac(b, 3 * x0)}\\ne${x0}$, значит знак $f'$ в $x=${x0}$ меняется.`,
+        `Check: the other critical point is $x=${frac(b, 3 * x0)}\\ne${x0}$, so $f'$ changes sign at $x=${x0}$.`,
+      ),
+    ],
+    [
+      T(
+        'Ekstremum nuqtasida hosila nolga teng (zaruriy shart).',
+        'В точке экстремума производная равна нулю (необходимое условие).',
+        'At an extremum point the derivative is zero (necessary condition).',
+      ),
+      T(
+        `$f'(x)$ ni toping va $x=${x0}$ ni qo'ying.`,
+        `Найдите $f'(x)$ и подставьте $x=${x0}$.`,
+        `Find $f'(x)$ and substitute $x=${x0}$.`,
+      ),
+      T(
+        "Hosil bo'lgan chiziqli tenglamani $a$ ga nisbatan yeching va $f'$ ishorasi o'zgarishini tekshiring.",
+        "Решите полученное линейное уравнение относительно $a$ и проверьте смену знака $f'$.",
+        "Solve the resulting linear equation for $a$ and check that $f'$ changes sign.",
+      ),
+    ],
+    `solve(Eq((x**3+a*x**2${sN(b)}*x).diff(x).subs(x,${x0}),0),a)[0]`,
+  );
+}
+
 const functionStudy: SkillDef = {
   id: 'g11-function-study',
   title: T(
@@ -37,86 +168,8 @@ const functionStudy: SkillDef = {
     "Plan for analysing a function: 1) domain $D(f)$; 2) even/odd symmetry; 3) zeros and intervals of constant sign; 4) derivative $f'(x)$ and critical points ($f'(x)=0$ or $f'$ undefined); 5) intervals of increase ($f'>0$) and decrease ($f'<0$); 6) extrema: if $f'$ changes sign from $+$ to $-$ it is a maximum, from $-$ to $+$ a minimum; 7) asymptotes and a sketch. The greatest and least values on a closed interval are chosen among the values at interior critical points and at the endpoints. Example: $f(x)=x^3-3x$, $f'(x)=3x^2-3=0\\Rightarrow x=\\pm1$; the signs of $f'$ are $+,-,+$, so $x=-1$ is a local maximum point with $f(-1)=2$ and $x=1$ is a local minimum point with $f(1)=-2$. The function increases on $(-\\infty,-1]$ and $[1,+\\infty)$ and decreases on $[-1,1]$. Typical mistakes: assuming $f'(x_0)=0$ always gives an extremum ($f(x)=x^3$ has a critical point at $x=0$ but no extremum); confusing the extremum point ($x$) with the extremum value ($f(x)$); forgetting to check the endpoints of the interval.",
   ),
   templates: {
-    easy: (r) => {
-      const a = r.int(1, 4);
-      const c = r.int(-6, 6);
-      const s = r.pick([1, -1]);
-      const ask = r.int(0, 3);
-      const f = poly([s, 'x^3'], [-3 * s * a * a, 'x'], [c, '']);
-      const fp = poly([3 * s, 'x^2'], [-3 * s * a * a, '']);
-      const sy = `(${s})*(x**3-${3 * a * a}*x)+(${c})`;
-      const xmax = -s * a;
-      const xmin = s * a;
-      const fmax = 2 * a ** 3 + c;
-      const fmin = -2 * a ** 3 + c;
-      const what = [
-        T('maksimum nuqtasini', 'точку максимума', 'the point of local maximum'),
-        T('minimum nuqtasini', 'точку минимума', 'the point of local minimum'),
-        T(
-          'maksimumini (maksimum nuqtadagi qiymatini)',
-          'максимум (значение в точке максимума)',
-          'the local maximum value',
-        ),
-        T(
-          'minimumini (minimum nuqtadagi qiymatini)',
-          'минимум (значение в точке минимума)',
-          'the local minimum value',
-        ),
-      ][ask]!;
-      const value = [xmax, xmin, fmax, fmin][ask]!;
-      const verify = [
-        `${s === 1 ? 'min' : 'max'}(solve((${sy}).diff(x),x))`,
-        `${s === 1 ? 'max' : 'min'}(solve((${sy}).diff(x),x))`,
-        `(${sy}).subs(x,${xmax})`,
-        `(${sy}).subs(x,${xmin})`,
-      ][ask]!;
-      const signs = s === 1 ? '+,\\ -,\\ +' : '-,\\ +,\\ -';
-      return num(
-        T(
-          `$f(x)=${f}$ funksiyaning ${what.uz} toping.`,
-          `Найдите ${what.ru} функции $f(x)=${f}$.`,
-          `Find ${what.en} of $f(x)=${f}$.`,
-        ),
-        value,
-        [
-          T(
-            `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
-            `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
-            `$f'(x)=${fp}=0\\Rightarrow x^2=${a * a}$, $x=\\pm${a}$.`,
-          ),
-          T(
-            `$f'$ ishoralari: $${signs}$. Maksimum nuqtasi $x=${xmax}$, minimum nuqtasi $x=${xmin}$.`,
-            `Знаки $f'$: $${signs}$. Точка максимума $x=${xmax}$, точка минимума $x=${xmin}$.`,
-            `Signs of $f'$: $${signs}$. Maximum at $x=${xmax}$, minimum at $x=${xmin}$.`,
-          ),
-          Z(`$f(${xmax})=${fmax}$, $f(${xmin})=${fmin}$.`),
-        ],
-        [
-          T(
-            'Hosilani topib, nolga tenglang.',
-            'Найдите производную и приравняйте её к нулю.',
-            'Find the derivative and set it equal to zero.',
-          ),
-          T(
-            "Kritik nuqtalar atrofida $f'$ ishorasini aniqlang: $+\\to-$ maksimum, $-\\to+$ minimum.",
-            "Определите знак $f'$ около критических точек: $+\\to-$ — максимум, $-\\to+$ — минимум.",
-            "Check the sign of $f'$ around the critical points: $+\\to-$ is a maximum, $-\\to+$ a minimum.",
-          ),
-          ask < 2
-            ? T(
-                'Javob — $x$ ning qiymati (nuqta), funksiya qiymati emas.',
-                'Ответ — значение $x$ (точка), а не значение функции.',
-                'The answer is the value of $x$ (the point), not the function value.',
-              )
-            : T(
-                "Topilgan nuqtani $f(x)$ ga qo'ying.",
-                'Подставьте найденную точку в $f(x)$.',
-                'Substitute the point into $f(x)$.',
-              ),
-        ],
-        verify,
-      );
-    },
+    // easy: one derivative and one substitution; the full study of a cubic is a hard task.
+    easy: (r) => extremumParam(r),
     medium: (r) => {
       if (r.int(0, 1) === 0) {
         const p = r.int(-4, 3);
@@ -125,7 +178,7 @@ const functionStudy: SkillDef = {
         const b = (-3 * (p + q)) / 2;
         const f = poly([1, 'x^3'], [b, 'x^2'], [3 * p * q, 'x'], [c, '']);
         const fp = poly([3, 'x^2'], [2 * b, 'x'], [3 * p * q, '']);
-        const sy = `(x**3+(${b})*x**2+(${3 * p * q})*x+(${c})).diff(x)`;
+        const sy = `(x**3${sN(b)}*x**2${sN(3 * p * q)}*x${sN(c)}).diff(x)`;
         return num(
           T(
             `$f(x)=${f}$ funksiya kamayadigan oraliqda nechta butun son bor?`,
@@ -136,9 +189,9 @@ const functionStudy: SkillDef = {
           [
             Z(`$f'(x)=${fp}=3(${poly([1, 'x'], [-p, ''])})(${poly([1, 'x'], [-q, ''])})$.`),
             T(
-              `$f'(x)\\le0$ oraliq: $[${p};${q}]$. Butun sonlar: $${q}-(${p})+1=${q - p + 1}$ ta.`,
-              `$f'(x)\\le0$ на $[${p};${q}]$. Целых чисел: $${q}-(${p})+1=${q - p + 1}$.`,
-              `$f'(x)\\le0$ on $[${p},${q}]$. Integers: $${q}-(${p})+1=${q - p + 1}$.`,
+              `$f'(x)\\le0$ oraliq: $[${p};${q}]$. Butun sonlar: $${q}-${pN(p)}+1=${q - p + 1}$ ta.`,
+              `$f'(x)\\le0$ на $[${p};${q}]$. Целых чисел: $${q}-${pN(p)}+1=${q - p + 1}$.`,
+              `$f'(x)\\le0$ on $[${p},${q}]$. Integers: $${q}-${pN(p)}+1=${q - p + 1}$.`,
             ),
           ],
           [
@@ -169,7 +222,7 @@ const functionStudy: SkillDef = {
       const fa = -2 * a ** 3 + c;
       const fM = M ** 3 - 3 * a * a * M + c;
       const value = askMax ? Math.max(c, fM) : fa;
-      const sy = `x**3-${3 * a * a}*x+(${c})`;
+      const sy = `x**3-${3 * a * a}*x${sN(c)}`;
       return num(
         T(
           `$f(x)=${f}$ funksiyaning $[0;${M}]$ kesmadagi eng ${askMax ? 'katta' : 'kichik'} qiymatini toping.`,
@@ -207,7 +260,7 @@ const functionStudy: SkillDef = {
             `Choose the ${askMax ? 'largest' : 'smallest'} of the three numbers.`,
           ),
         ],
-        `${askMax ? 'Max' : 'Min'}(*[(${sy}).subs(x,t) for t in [0,${a},${M}]])`,
+        `${askMax ? 'Max' : 'Min'}(*[${pN(sy)}.subs(x,t) for t in [0,${a},${M}]])`,
       );
     },
     hard: (r) => {
@@ -254,14 +307,14 @@ const functionStudy: SkillDef = {
               `Count how many times the horizontal line $y=${k}$ meets the graph.`,
             ),
           ],
-          `(x**3-${3 * a * a}*x-(${k})).as_poly().count_roots()`,
+          `(x**3-${3 * a * a}*x-${pN(k)}).as_poly().count_roots()`,
         );
       }
       if (kind === 1) {
         const a = r.int(1, 5);
         const t = r.int(1, 6);
         const b = a * t * t;
-        const f = `${a === 1 ? '' : a}x+\\frac{${b}}{x}`;
+        const f = `${cv(a === 1 ? '' : a, 'x')}+\\frac{${b}}{x}`;
         const sy = `(${a}*x+${b}/x)`;
         return num(
           T(
@@ -302,50 +355,7 @@ const functionStudy: SkillDef = {
           `${sy}.subs(x,max(solve(${sy}.diff(x),x)))`,
         );
       }
-      const x0 = r.nz(-3, 3);
-      let a = r.int(-6, 6);
-      if (a === -3 * x0) a += 1;
-      const b = -3 * x0 * x0 - 2 * a * x0;
-      const f = `x^3+ax^2${b === 0 ? '' : b < 0 ? `-${-b}x` : `+${b}x`}`;
-      return num(
-        T(
-          `$f(x)=${f}$ funksiya $x=${x0}$ nuqtada ekstremumga ega. $a$ ni toping.`,
-          `Функция $f(x)=${f}$ имеет экстремум в точке $x=${x0}$. Найдите $a$.`,
-          `The function $f(x)=${f}$ has an extremum at $x=${x0}$. Find $a$.`,
-        ),
-        a,
-        [
-          Z(`$f'(x)=3x^2+2ax${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}$.`),
-          T(
-            `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
-            `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
-            `$f'(${x0})=${3 * x0 * x0}${2 * x0 < 0 ? '' : '+'}${2 * x0}a${b === 0 ? '' : b < 0 ? `-${-b}` : `+${b}`}=0\\Rightarrow a=${a}$.`,
-          ),
-          T(
-            `Tekshiruv: ikkinchi kritik nuqta $x=${frac(b, 3 * x0)}\\ne${x0}$, demak $f'$ ishorasi $x=${x0}$ da o'zgaradi.`,
-            `Проверка: вторая критическая точка $x=${frac(b, 3 * x0)}\\ne${x0}$, значит знак $f'$ в $x=${x0}$ меняется.`,
-            `Check: the other critical point is $x=${frac(b, 3 * x0)}\\ne${x0}$, so $f'$ changes sign at $x=${x0}$.`,
-          ),
-        ],
-        [
-          T(
-            'Ekstremum nuqtasida hosila nolga teng (zaruriy shart).',
-            'В точке экстремума производная равна нулю (необходимое условие).',
-            'At an extremum point the derivative is zero (necessary condition).',
-          ),
-          T(
-            `$f'(x)$ ni toping va $x=${x0}$ ni qo'ying.`,
-            `Найдите $f'(x)$ и подставьте $x=${x0}$.`,
-            `Find $f'(x)$ and substitute $x=${x0}$.`,
-          ),
-          T(
-            "Hosil bo'lgan chiziqli tenglamani $a$ ga nisbatan yeching va $f'$ ishorasi o'zgarishini tekshiring.",
-            "Решите полученное линейное уравнение относительно $a$ и проверьте смену знака $f'$.",
-            "Solve the resulting linear equation for $a$ and check that $f'$ changes sign.",
-          ),
-        ],
-        `solve(Eq((x**3+a*x**2+(${b})*x).diff(x).subs(x,${x0}),0),a)[0]`,
-      );
+      return cubicExtremum(r);
     },
   },
 };
@@ -469,7 +479,7 @@ const integralArea: SkillDef = {
               `Intersection: $x^2=${line}\\Rightarrow x=${p}$, $x=${q}$.`,
             ),
             Z(
-              `$S=\\int_{${p}}^{${q}}(${line}-x^2)\\,dx=\\int_{${p}}^{${q}}(x-(${p}))(${q}-x)\\,dx=\\frac{(${q}-(${p}))^3}{6}=${frac(d ** 3, 6)}$`,
+              `$S=\\int_{${p}}^{${q}}(${line}-x^2)\\,dx=\\int_{${p}}^{${q}}(x-${pN(p)})(${q}-x)\\,dx=\\frac{(${q}-${pN(p)})^3}{6}=${frac(d ** 3, 6)}$`,
             ),
           ],
           [
@@ -489,7 +499,7 @@ const integralArea: SkillDef = {
               'Area $=\\int(\\text{top}-\\text{bottom})\\,dx$.',
             ),
           ],
-          `((${p + q})*x-(${p * q})-x**2).integrate((x,${p},${q}))`,
+          `(${pN(p + q)}*x-${pN(p * q)}-x**2).integrate((x,${p},${q}))`,
           fracPlain(d ** 3, 6),
         );
       }
@@ -502,7 +512,7 @@ const integralArea: SkillDef = {
         const k = r.int(1, 4);
         const h = r.int(1, 5);
         const nn = k * k * h ** 3;
-        const f = k === 1 ? 'x' : `${k}x`;
+        const f = k === 1 ? 'x' : `${cv(k, 'x')}`;
         return num(
           T(
             `$y=${f}$, $y=0$, $x=${h}$ chiziqlar bilan chegaralangan figura $Ox$ o'qi atrofida aylantirildi. Hosil bo'lgan jism hajmini toping. ${piHint.uz}`,
@@ -514,7 +524,7 @@ const integralArea: SkillDef = {
             Z(
               `$V=\\pi\\int_0^{${h}}(${f})^2\\,dx=\\pi\\cdot${k * k}\\cdot\\frac{x^3}{3}\\Big|_0^{${h}}$`,
             ),
-            Z(`$V=${frac(nn, 3)}\\pi$, $c=${frac(nn, 3)}$`),
+            Z(`$V=${cv(frac(nn, 3), '\\pi')}$, $c=${frac(nn, 3)}$`),
           ],
           [
             T(
@@ -523,9 +533,9 @@ const integralArea: SkillDef = {
               'Volume of revolution: $V=\\pi\\int_a^b f^2(x)\\,dx$.',
             ),
             T(
-              `Chegaralar: $0$ dan $${h}$ gacha; $f^2=${k * k}x^2$.`,
-              `Пределы: от $0$ до $${h}$; $f^2=${k * k}x^2$.`,
-              `Limits: from $0$ to $${h}$; $f^2=${k * k}x^2$.`,
+              `Chegaralar: $0$ dan $${h}$ gacha; $f^2=${cv(k * k, 'x')}^2$.`,
+              `Пределы: от $0$ до $${h}$; $f^2=${cv(k * k, 'x')}^2$.`,
+              `Limits: from $0$ to $${h}$; $f^2=${cv(k * k, 'x')}^2$.`,
             ),
             T(
               'Tekshiruv: bu konus, $V=\\frac13\\pi R^2H$.',
@@ -540,7 +550,7 @@ const integralArea: SkillDef = {
       const a = r.int(1, 4);
       const b = r.int(1, 5);
       const nn = a * b * b;
-      const f = a === 1 ? '\\sqrt{x}' : `\\sqrt{${a}x}`;
+      const f = a === 1 ? '\\sqrt{x}' : `\\sqrt{${cv(a, 'x')}}`;
       return num(
         T(
           `$y=${f}$, $y=0$, $x=${b}$ chiziqlar bilan chegaralangan figura $Ox$ o'qi atrofida aylantirildi. Jism hajmini toping. ${piHint.uz}`,
@@ -550,7 +560,9 @@ const integralArea: SkillDef = {
         nn / 2,
         [
           Z(`$V=\\pi\\int_0^{${b}}(${f})^2\\,dx=\\pi\\int_0^{${b}}${a === 1 ? '' : a}x\\,dx$`),
-          Z(`$V=\\pi\\cdot${a}\\cdot\\frac{${b}^2}{2}=${frac(nn, 2)}\\pi$, $c=${frac(nn, 2)}$`),
+          Z(
+            `$V=\\pi\\cdot${a}\\cdot\\frac{${b}^2}{2}=${cv(frac(nn, 2), '\\pi')}$, $c=${frac(nn, 2)}$`,
+          ),
         ],
         [
           T(
@@ -559,9 +571,9 @@ const integralArea: SkillDef = {
             'Formula: $V=\\pi\\int_a^b f^2(x)\\,dx$.',
           ),
           T(
-            `Ildiz kvadrati: $(${f})^2=${a === 1 ? '' : a}x$.`,
-            `Квадрат корня: $(${f})^2=${a === 1 ? '' : a}x$.`,
-            `Squaring the root: $(${f})^2=${a === 1 ? '' : a}x$.`,
+            `Ildiz kvadrati: $(${f})^2=${cv(a === 1 ? '' : a, 'x')}$.`,
+            `Квадрат корня: $(${f})^2=${cv(a === 1 ? '' : a, 'x')}$.`,
+            `Squaring the root: $(${f})^2=${cv(a === 1 ? '' : a, 'x')}$.`,
           ),
           T(
             `$\\int x\\,dx=\\frac{x^2}{2}$; chegaralar $0$ va $${b}$.`,
@@ -580,19 +592,19 @@ const integralArea: SkillDef = {
         const v = k ** 4;
         return num(
           T(
-            `$y=x^3$ va $y=${k === 1 ? '' : k * k}x$ chiziqlar bilan chegaralangan figuraning yuzini toping.`,
-            `Найдите площадь фигуры, ограниченной линиями $y=x^3$ и $y=${k === 1 ? '' : k * k}x$.`,
-            `Find the area of the region bounded by $y=x^3$ and $y=${k === 1 ? '' : k * k}x$.`,
+            `$y=x^3$ va $y=${cv(k === 1 ? '' : k * k, 'x')}$ chiziqlar bilan chegaralangan figuraning yuzini toping.`,
+            `Найдите площадь фигуры, ограниченной линиями $y=x^3$ и $y=${cv(k === 1 ? '' : k * k, 'x')}$.`,
+            `Find the area of the region bounded by $y=x^3$ and $y=${cv(k === 1 ? '' : k * k, 'x')}$.`,
           ),
           v / 2,
           [
             T(
-              `Kesishish: $x^3=${k * k}x\\Rightarrow x=0,\\ \\pm${k}$. Figura ikki simmetrik bo'lakdan iborat.`,
-              `Пересечение: $x^3=${k * k}x\\Rightarrow x=0,\\ \\pm${k}$. Фигура состоит из двух симметричных частей.`,
-              `Intersection: $x^3=${k * k}x\\Rightarrow x=0,\\ \\pm${k}$. The region has two symmetric parts.`,
+              `Kesishish: $x^3=${cv(k * k, 'x')}\\Rightarrow x=0,\\ \\pm${k}$. Figura ikki simmetrik bo'lakdan iborat.`,
+              `Пересечение: $x^3=${cv(k * k, 'x')}\\Rightarrow x=0,\\ \\pm${k}$. Фигура состоит из двух симметричных частей.`,
+              `Intersection: $x^3=${cv(k * k, 'x')}\\Rightarrow x=0,\\ \\pm${k}$. The region has two symmetric parts.`,
             ),
             Z(
-              `$S=2\\int_0^{${k}}(${k * k}x-x^3)\\,dx=2\\left(\\frac{${k ** 4}}{2}-\\frac{${k ** 4}}{4}\\right)=${frac(v, 2)}$`,
+              `$S=2\\int_0^{${k}}(${cv(k * k, 'x')}-x^3)\\,dx=2\\left(\\frac{${k ** 4}}{2}-\\frac{${k ** 4}}{4}\\right)=${frac(v, 2)}$`,
             ),
           ],
           [
@@ -602,9 +614,9 @@ const integralArea: SkillDef = {
               'Find all intersection points — there are three.',
             ),
             T(
-              `$[0;${k}]$ da $${k * k}x\\ge x^3$, $[-${k};0]$ da aksincha.`,
-              `На $[0;${k}]$ $${k * k}x\\ge x^3$, на $[-${k};0]$ наоборот.`,
-              `On $[0,${k}]$, $${k * k}x\\ge x^3$; on $[-${k},0]$ it is the other way round.`,
+              `$[0;${k}]$ da $${cv(k * k, 'x')}\\ge x^3$, $[-${k};0]$ da aksincha.`,
+              `На $[0;${k}]$ $${cv(k * k, 'x')}\\ge x^3$, на $[-${k};0]$ наоборот.`,
+              `On $[0,${k}]$, $${cv(k * k, 'x')}\\ge x^3$; on $[-${k},0]$ it is the other way round.`,
             ),
             T(
               "Ikkala funksiya toq — yuzalar teng, bittasini ikkiga ko'paytiring.",
@@ -622,14 +634,16 @@ const integralArea: SkillDef = {
         const Sv = (a * b ** 3) / 3;
         return num(
           T(
-            `$y=${a}x^2$, $y=0$, $x=0$, $x=b$ ($b>0$) chiziqlar bilan chegaralangan figura yuzi $${Sv}$ ga teng. $b$ ni toping.`,
-            `Площадь фигуры, ограниченной линиями $y=${a}x^2$, $y=0$, $x=0$, $x=b$ ($b>0$), равна $${Sv}$. Найдите $b$.`,
-            `The region bounded by $y=${a}x^2$, $y=0$, $x=0$, $x=b$ ($b>0$) has area $${Sv}$. Find $b$.`,
+            `$y=${cv(a, 'x')}^2$, $y=0$, $x=0$, $x=b$ ($b>0$) chiziqlar bilan chegaralangan figura yuzi $${Sv}$ ga teng. $b$ ni toping.`,
+            `Площадь фигуры, ограниченной линиями $y=${cv(a, 'x')}^2$, $y=0$, $x=0$, $x=b$ ($b>0$), равна $${Sv}$. Найдите $b$.`,
+            `The region bounded by $y=${cv(a, 'x')}^2$, $y=0$, $x=0$, $x=b$ ($b>0$) has area $${Sv}$. Find $b$.`,
           ),
           b,
           [
-            Z(`$\\int_0^b ${a}x^2\\,dx=${a === 3 ? '' : a / 3}b^3$`),
-            Z(`$${a === 3 ? '' : a / 3}b^3=${Sv}\\Rightarrow b^3=${b ** 3}\\Rightarrow b=${b}$`),
+            Z(`$\\int_0^b ${cv(a, 'x')}^2\\,dx=${cv(a === 3 ? '' : a / 3, 'b')}^3$`),
+            Z(
+              `$${cv(a === 3 ? '' : a / 3, 'b')}^3=${Sv}\\Rightarrow b^3=${b ** 3}\\Rightarrow b=${b}$`,
+            ),
           ],
           [
             T(
@@ -638,9 +652,9 @@ const integralArea: SkillDef = {
               'Express the area in terms of $b$ using an integral.',
             ),
             T(
-              `$\\int ${a}x^2dx=${a === 3 ? '' : a / 3}x^3$.`,
-              `$\\int ${a}x^2dx=${a === 3 ? '' : a / 3}x^3$.`,
-              `$\\int ${a}x^2dx=${a === 3 ? '' : a / 3}x^3$.`,
+              `$\\int ${cv(a, 'x')}^2dx=${cv(a === 3 ? '' : a / 3, 'x')}^3$.`,
+              `$\\int ${cv(a, 'x')}^2dx=${cv(a === 3 ? '' : a / 3, 'x')}^3$.`,
+              `$\\int ${cv(a, 'x')}^2dx=${cv(a === 3 ? '' : a / 3, 'x')}^3$.`,
             ),
             T(
               'Tenglamani yeching va kub ildiz chiqaring.',
@@ -654,7 +668,7 @@ const integralArea: SkillDef = {
       if (kind === 2) {
         const m = r.int(1, 3);
         const nn = 2 * m ** 5;
-        const line = m === 1 ? 'x' : `${m}x`;
+        const line = m === 1 ? 'x' : `${cv(m, 'x')}`;
         return num(
           T(
             `$y=${line}$ va $y=x^2$ chiziqlar bilan chegaralangan figura $Ox$ o'qi atrofida aylantirildi. Hosil bo'lgan jism hajmini toping. Javobni $\\pi$ ga bo'lib yozing.`,
@@ -664,12 +678,12 @@ const integralArea: SkillDef = {
           nn / 15,
           [
             T(
-              `Kesishish: $x=0$, $x=${m}$. Jism — "konusdan paraboloid olib tashlangan" shakl: $V=\\pi\\int_0^{${m}}\\left((${line})^2-x^4\\right)dx$.`,
-              `Пересечение: $x=0$, $x=${m}$. Тело — «конус без параболоида»: $V=\\pi\\int_0^{${m}}\\left((${line})^2-x^4\\right)dx$.`,
-              `Intersection: $x=0$, $x=${m}$. The solid is a cone with a paraboloid removed: $V=\\pi\\int_0^{${m}}\\left((${line})^2-x^4\\right)dx$.`,
+              `Kesishish: $x=0$, $x=${m}$. Jism — "konusdan paraboloid olib tashlangan" shakl: $V=\\pi\\int_0^{${m}}\\left(${pN(line)}^2-x^4\\right)dx$.`,
+              `Пересечение: $x=0$, $x=${m}$. Тело — «конус без параболоида»: $V=\\pi\\int_0^{${m}}\\left(${pN(line)}^2-x^4\\right)dx$.`,
+              `Intersection: $x=0$, $x=${m}$. The solid is a cone with a paraboloid removed: $V=\\pi\\int_0^{${m}}\\left(${pN(line)}^2-x^4\\right)dx$.`,
             ),
             Z(
-              `$V=\\pi\\left(\\frac{${m * m}\\cdot${m ** 3}}{3}-\\frac{${m ** 5}}{5}\\right)=${frac(nn, 15)}\\pi$`,
+              `$V=\\pi\\left(\\frac{${m * m}\\cdot${m ** 3}}{3}-\\frac{${m ** 5}}{5}\\right)=${cv(frac(nn, 15), '\\pi')}$`,
             ),
           ],
           [
@@ -728,9 +742,9 @@ const integralArea: SkillDef = {
             `Between them, $y=${f2}$ is on top.`,
           ),
           T(
-            `Ayirma: $(${f2})-(${f1})=${2 * s * s}-2x^2$; juftlikdan foydalaning.`,
-            `Разность: $(${f2})-(${f1})=${2 * s * s}-2x^2$; используйте чётность.`,
-            `Difference: $(${f2})-(${f1})=${2 * s * s}-2x^2$; use symmetry.`,
+            `Ayirma: $(${f2})-${pN(f1)}=${2 * s * s}-2x^2$; juftlikdan foydalaning.`,
+            `Разность: $(${f2})-${pN(f1)}=${2 * s * s}-2x^2$; используйте чётность.`,
+            `Difference: $(${f2})-${pN(f1)}=${2 * s * s}-2x^2$; use symmetry.`,
           ),
         ],
         `(${q}-x**2-(x**2-${p})).integrate((x,-${s},${s}))`,
@@ -801,7 +815,7 @@ const binomial: SkillDef = {
         const a = r.int(1, 3);
         const b = r.nz(-2, 3);
         const n = r.int(3, 6);
-        const e = `(${poly([a, 'x'], [b, ''])})^{${n}}`;
+        const e = `${pN(poly([a, 'x'], [b, '']))}^{${n}}`;
         return num(
           T(
             `$${e}$ yoyilmasidagi barcha koeffitsiyentlar yig'indisini toping.`,
@@ -834,12 +848,12 @@ const binomial: SkillDef = {
               `Substitute $x=1$: $(${a}+${pr(b)})^{${n}}$.`,
             ),
           ],
-          `((${a}*x+(${b}))**${n}).subs(x,1)`,
+          `((${a}*x${sN(b)})**${n}).subs(x,1)`,
         );
       }
       const n = r.int(4, 10);
       const b = r.nz(-5, 5);
-      const e = `(${poly([1, 'x'], [b, ''])})^{${n}}`;
+      const e = `${pN(poly([1, 'x'], [b, '']))}^{${n}}`;
       return num(
         T(
           `$${e}$ yoyilmasida $x^{${n - 1}}$ oldidagi koeffitsiyentni toping.`,
@@ -848,7 +862,7 @@ const binomial: SkillDef = {
         ),
         n * b,
         [
-          Z(`$T_2=C_{${n}}^{1}x^{${n - 1}}\\cdot(${b})^1$`),
+          Z(`$T_2=C_{${n}}^{1}x^{${n - 1}}\\cdot ${pN(b)}^1$`),
           T(
             `Koeffitsiyent: $${n}\\cdot${pr(b)}=${n * b}$.`,
             `Коэффициент: $${n}\\cdot${pr(b)}=${n * b}$.`,
@@ -872,7 +886,7 @@ const binomial: SkillDef = {
             `$C_{${n}}^1=${n}$; keep the sign of $b$.`,
           ),
         ],
-        `((x+(${b}))**${n}).expand().coeff(x,${n - 1})`,
+        `((x${sN(b)})**${n}).expand().coeff(x,${n - 1})`,
       );
     },
     medium: (r) => {
@@ -883,7 +897,7 @@ const binomial: SkillDef = {
         const k = r.int(1, n - 1);
         const j = n - k;
         const v = C(n, j) * a ** k * b ** j;
-        const e = `(${poly([a, 'x'], [b, ''])})^{${n}}`;
+        const e = `${pN(poly([a, 'x'], [b, '']))}^{${n}}`;
         const xk = k === 1 ? 'x' : `x^{${k}}`;
         return num(
           T(
@@ -893,16 +907,16 @@ const binomial: SkillDef = {
           ),
           v,
           [
-            Z(`$T_{${j + 1}}=C_{${n}}^{${j}}(${a}x)^{${k}}\\cdot(${b})^{${j}}$`),
+            Z(`$T_{${j + 1}}=C_{${n}}^{${j}}(${cv(a, 'x')})^{${k}}\\cdot ${pN(b)}^{${j}}$`),
             Z(
               `$C_{${n}}^{${j}}\\cdot${pr(a)}^{${k}}\\cdot${pr(b)}^{${j}}=${C(n, j)}\\cdot${pr(a ** k)}\\cdot${pr(b ** j)}=${v}$`,
             ),
           ],
           [
             T(
-              `Umumiy had: $T_{j+1}=C_{${n}}^{j}(${a}x)^{${n}-j}(${b})^{j}$.`,
-              `Общий член: $T_{j+1}=C_{${n}}^{j}(${a}x)^{${n}-j}(${b})^{j}$.`,
-              `General term: $T_{j+1}=C_{${n}}^{j}(${a}x)^{${n}-j}(${b})^{j}$.`,
+              `Umumiy had: $T_{j+1}=C_{${n}}^{j}(${cv(a, 'x')})^{${n}-j}(${b})^{j}$.`,
+              `Общий член: $T_{j+1}=C_{${n}}^{j}(${cv(a, 'x')})^{${n}-j}(${b})^{j}$.`,
+              `General term: $T_{j+1}=C_{${n}}^{j}(${cv(a, 'x')})^{${n}-j}(${b})^{j}$.`,
             ),
             T(
               `$x$ ning darajasi $${n}-j=${k}$, demak $j=${j}$.`,
@@ -915,7 +929,7 @@ const binomial: SkillDef = {
               `The coefficient also includes $${pr(a)}^{${k}}$ and $${pr(b)}^{${j}}$.`,
             ),
           ],
-          `((${a}*x+(${b}))**${n}).expand().coeff(x,${k})`,
+          `((${a}*x${sN(b)})**${n}).expand().coeff(x,${k})`,
         );
       }
       const B = r.int(5, 9);
@@ -1043,12 +1057,12 @@ const binomial: SkillDef = {
             'In the constant term the power of $x$ is $0$.',
           ),
           T(
-            `$k$ ni topib, $C_{${n}}^{k}\\cdot(${c})^k$ ni hisoblang.`,
-            `Найдите $k$ и вычислите $C_{${n}}^{k}\\cdot(${c})^k$.`,
-            `Find $k$ and compute $C_{${n}}^{k}\\cdot(${c})^k$.`,
+            `$k$ ni topib, $C_{${n}}^{k}\\cdot ${pN(c)}^k$ ni hisoblang.`,
+            `Найдите $k$ и вычислите $C_{${n}}^{k}\\cdot ${pN(c)}^k$.`,
+            `Find $k$ and compute $C_{${n}}^{k}\\cdot ${pN(c)}^k$.`,
           ),
         ],
-        `((${sq ? 'x**2' : 'x'}+(${c})/x)**${n}).expand().coeff(x,0)`,
+        `((${sq ? 'x**2' : 'x'}${sN(c)}/x)**${n}).expand().coeff(x,0)`,
       );
     },
   },
@@ -1062,12 +1076,12 @@ const SD_PATTERNS: [number[], number][] = [
   [[-7, -1, 1, 7], 5],
   [[-1, -1, 1, 1], 1],
   [[-6, -2, 0, 2, 6], 4],
-  [[-2, -1, -1, 1, 1, 2], 1],
+  [[-2, -2, -2, 2, 2, 2], 2], // (was [-2,-1,-1,1,1,2] with σ = 1, but its σ is √2)
 ];
 const listUz = (v: number[]) => v.join('; ');
 const listEn = (v: number[]) => v.join(', ');
 const meanSqVerify = (v: number[]) =>
-  `(S(0)+${v.map((x) => `${x}**2`).join('+')})/${v.length}-((S(0)+${v.join('+')})/${v.length})**2`;
+  `(S(0)+${v.map((x) => `(${x})**2`).join('+')})/${v.length}-((S(0)+${v.join('+')})/${v.length})**2`;
 
 const dispersion: SkillDef = {
   id: 'g11-dispersion',
@@ -1210,7 +1224,7 @@ const dispersion: SkillDef = {
               '$D(aX)=a^2D(X)$ — the factor comes out squared.',
             ),
           ],
-          `(${a})**2*${D}`,
+          `${pN(a)}**2*${D}`,
         );
       }
       const n = r.pick([10, 20, 25, 50]);
@@ -1279,9 +1293,9 @@ const dispersion: SkillDef = {
               `$p=1-${fmt(p1 / 10)}-${fmt(p2 / 10)}=${fmt(p3 / 10)}$; $M(X)=${fmt(M10 / 10)}$.`,
             ),
             T(
-              `$M(X^2)=${dc(E2 / 10)}$; $D(X)=${dc(E2 / 10)}-${dc(M10 / 10)}^2=${dc(Dn / 100)}$.`,
-              `$M(X^2)=${dc(E2 / 10)}$; $D(X)=${dc(E2 / 10)}-${dc(M10 / 10)}^2=${dc(Dn / 100)}$.`,
-              `$M(X^2)=${fmt(E2 / 10)}$; $D(X)=${fmt(E2 / 10)}-${fmt(M10 / 10)}^2=${fmt(Dn / 100)}$.`,
+              `$M(X^2)=${dc(E2 / 10)}$; $D(X)=${dc(E2 / 10)}-${pN(dc(M10 / 10))}^2=${dc(Dn / 100)}$.`,
+              `$M(X^2)=${dc(E2 / 10)}$; $D(X)=${dc(E2 / 10)}-${pN(dc(M10 / 10))}^2=${dc(Dn / 100)}$.`,
+              `$M(X^2)=${fmt(E2 / 10)}$; $D(X)=${fmt(E2 / 10)}-${pN(fmt(M10 / 10))}^2=${fmt(Dn / 100)}$.`,
             ),
           ],
           [

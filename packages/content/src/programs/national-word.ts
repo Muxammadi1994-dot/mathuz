@@ -5,6 +5,7 @@
 import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
 import { BANK, H, S, T, kinds, lcm, mcn, par } from './bank-kit';
+import { pN, sN, cv } from '../gen/text';
 
 // ───────────────────────────── 1. Word problems ─────────────────────────────
 
@@ -173,9 +174,9 @@ function priceBefore(r: Rng): Draft {
     [(P * (100 - p)) / 100, P - p, P - (orig * p) / 200, orig + 1000],
     [
       T(
-        `Oldingi narxni $x$ deb olamiz. Oshirilgandan keyin u $x$ ning $${100 + p}\\%$ i: $${(100 + p) / 100}x = ${P}$.`,
-        `Пусть прежняя цена $x$. После повышения это $${100 + p}\\%$ от $x$: $${(100 + p) / 100}x = ${P}$.`,
-        `Let the old price be $x$. After the increase it is $${100 + p}\\%$ of $x$: $${(100 + p) / 100}x = ${P}$.`,
+        `Oldingi narxni $x$ deb olamiz. Oshirilgandan keyin u $x$ ning $${100 + p}\\%$ i: $${cv((100 + p) / 100, 'x')} = ${P}$.`,
+        `Пусть прежняя цена $x$. После повышения это $${100 + p}\\%$ от $x$: $${cv((100 + p) / 100, 'x')} = ${P}$.`,
+        `Let the old price be $x$. After the increase it is $${100 + p}\\%$ of $x$: $${cv((100 + p) / 100, 'x')} = ${P}$.`,
       ),
       S(`$x = \\frac{${P}}{${(100 + p) / 100}} = ${orig}$`),
       T(
@@ -579,7 +580,7 @@ function alloy(r: Rng): Draft {
           `Copper now: $${m}\\cdot ${p / 100} = ${(m * p) / 100}$ kg. After adding $x$ kg: copper $${(m * p) / 100} + x$, alloy $${m} + x$.`,
         ),
         S(
-          `$${(m * p) / 100} + x = ${q / 100}(${m} + x) \\Rightarrow ${(100 - q) / 100}x = ${(m * (q - p)) / 100} \\Rightarrow x = ${x}$`,
+          `$${(m * p) / 100} + x = ${q / 100}(${m} + x) \\Rightarrow ${cv((100 - q) / 100, 'x')} = ${(m * (q - p)) / 100} \\Rightarrow x = ${x}$`,
         ),
         T(
           `$${(m * (q - p)) / 100}$ — qotishma massasi o'zgarishini hisobga olmaslik xatosi.`,
@@ -757,7 +758,7 @@ function backwards(r: Rng): Draft {
       [(F * 100) / (100 + p - q), (F * (100 - p) * (100 + q)) / 10000, F, orig + 1000],
       [
         S(`$x\\cdot ${(100 + p) / 100}\\cdot ${(100 - q) / 100} = ${F}$`),
-        S(`$${((100 + p) * (100 - q)) / 10000}x = ${F} \\Rightarrow x = ${orig}$`),
+        S(`$${cv(((100 + p) * (100 - q)) / 10000, 'x')} = ${F} \\Rightarrow x = ${orig}$`),
         T(
           `Teskari foizlarni qo'llash (avval ${q}% qo'shish, so'ng ${p}% ayirish) noto'g'ri — koeffitsiyentlarga bo'lish kerak.`,
           `Применять «обратные» проценты (прибавить ${q}%, вычесть ${p}%) неверно — нужно делить на коэффициенты.`,
@@ -799,11 +800,11 @@ function mixTarget(r: Rng): Draft {
       [M - x, M / 2, (M * (c - a)) / (b - a) + 0, x + 5],
       [
         T(
-          `${a}% li eritmadan $x$ l, ${b}% lidan $${M} - x$ l: $${a / 100}x + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
-          `Возьмём $x$ л ${a}%-го и $${M} - x$ л ${b}%-го: $${a / 100}x + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
-          `Take $x$ L of ${a}% and $${M} - x$ L of ${b}%: $${a / 100}x + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
+          `${a}% li eritmadan $x$ l, ${b}% lidan $${M} - x$ l: $${cv(a / 100, 'x')} + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
+          `Возьмём $x$ л ${a}%-го и $${M} - x$ л ${b}%-го: $${cv(a / 100, 'x')} + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
+          `Take $x$ L of ${a}% and $${M} - x$ L of ${b}%: $${cv(a / 100, 'x')} + ${b / 100}(${M} - x) = ${c / 100}\\cdot ${M}$.`,
         ),
-        S(`$${(b - a) / 100}x = ${(M * (b - c)) / 100} \\Rightarrow x = ${x}$`),
+        S(`$${cv((b - a) / 100, 'x')} = ${(M * (b - c)) / 100} \\Rightarrow x = ${x}$`),
         T(
           `Tezkor usul («xoch» qoidasi): ulushlar nisbati $(${b} - ${c}) : (${c} - ${a}) = ${b - c} : ${c - a}$.`,
           `Быстрый способ («правило креста»): доли относятся как $(${b} - ${c}) : (${c} - ${a}) = ${b - c} : ${c - a}$.`,
@@ -816,7 +817,7 @@ function mixTarget(r: Rng): Draft {
           'Составьте уравнение по количеству чистой кислоты.',
           'Write an equation for the amount of pure acid.',
         ),
-        S(`$${a}x + ${b}(${M} - x) = ${c}\\cdot ${M}$`),
+        S(`$${cv(a, 'x')} + ${b}(${M} - x) = ${c}\\cdot ${M}$`),
         S(`$x : (${M} - x) = ${b - c} : ${c - a}$`),
       ),
       `solve(Eq(${a}*x + ${b}*(${M} - x), ${c}*${M}), x)[0]`,
@@ -882,7 +883,7 @@ function apTerm(r: Rng): Draft {
       ),
       S(`$${a1} + ${n - 1}\\cdot ${par(d)}$`),
     ),
-    `${a1} + (${n} - 1)*(${d})`,
+    `${a1} + (${n} - 1)*${pN(d)}`,
   );
 }
 
@@ -923,7 +924,7 @@ function gpTerm(r: Rng): Draft {
       S(`$b_{${n}} = b_1q^{${n - 1}}$`),
       S(`$${par(q)}^{${n - 1}} = ${q ** (n - 1)}$`),
     ),
-    `${b1}*(${q})**(${n} - 1)`,
+    `${b1}*${pN(q)}**(${n} - 1)`,
   );
 }
 
@@ -944,7 +945,9 @@ function apDiff(r: Rng): Draft {
     [(ak - am) / (k - m + 1), ak - am, -d, (ak - am) / (k - m - 1)],
     [
       S(`$a_{${k}} - a_{${m}} = (${k} - ${m})d$`),
-      S(`$${ak} - ${par(am)} = ${k - m}d \\Rightarrow d = \\frac{${ak - am}}{${k - m}} = ${d}$`),
+      S(
+        `$${ak} - ${par(am)} = ${cv(k - m, 'd')} \\Rightarrow d = \\frac{${ak - am}}{${k - m}} = ${d}$`,
+      ),
     ],
     H(
       T(
@@ -1056,7 +1059,7 @@ function gpSum(r: Rng): Draft {
       S(`$${par(q)}^{${n}} = ${q ** n}$`),
       S(`$\\frac{${b1}(${q ** n} - 1)}{${q - 1}}$`),
     ),
-    `${b1}*((${q})**${n} - 1)/S(${q} - 1)`,
+    `${b1}*(${pN(q)}**${n} - 1)/S(${q} - 1)`,
   );
 }
 
@@ -1107,7 +1110,7 @@ function gpRatio(r: Rng): Draft {
       S(`$q^{${gap}} = ${q ** gap}$`),
     ),
     odd
-      ? `[v for v in solve(x**3 - (${q ** 3}), x) if v.is_real][0]`
+      ? `[v for v in solve(x**3 -${pN(q ** 3)}, x) if v.is_real][0]`
       : `[v for v in solve(x**2 - ${q * q}, x) if v ${q < 0 ? '<' : '>'} 0][0]`,
   );
 }
@@ -1241,7 +1244,7 @@ function infiniteGp(r: Rng): Draft {
         '$|q| < 1$ — the sum is finite.',
       ),
       S(`$S = \\frac{b_1}{1 - q}$`),
-      S(`$1 - (${qT}) = \\frac{${sDen}}{${m}}$`),
+      S(`$1 -${pN(qT)} = \\frac{${sDen}}{${m}}$`),
     ),
     `${b1}/(1 - (${neg ? '-' : ''}S(1)/${m}))`,
     { pos: true },
@@ -1254,7 +1257,7 @@ function apFromSn(r: Rng): Draft {
   const k = r.int(4, 15);
   const Sn = (n: number) => A * n * n + B * n;
   const ak = Sn(k) - Sn(k - 1);
-  const f = `${A === 1 ? '' : A === -1 ? '-' : A}n^2${B === 0 ? '' : B > 0 ? ` + ${B === 1 ? '' : B}n` : ` - ${B === -1 ? '' : -B}n`}`;
+  const f = `${cv(A === 1 ? '' : A === -1 ? '-' : A, 'n')}^2${B === 0 ? '' : B > 0 ? ` + ${cv(B === 1 ? '' : B, 'n')}` : ` - ${cv(B === -1 ? '' : -B, 'n')}`}`;
   return mcn(
     T(
       `Arifmetik progressiyaning dastlabki $n$ ta hadi yig'indisi $S_n = ${f}$ formula bilan berilgan. $a_{${k}}$ ni toping.`,
@@ -1294,7 +1297,7 @@ function apParam(r: Rng): Draft {
     const s = v1 + d - rr * x0;
     const w = v1 + 2 * d - u * x0;
     const e = (c: number, k: number) =>
-      `${c === 1 ? '' : c === -1 ? '-' : c}x${k === 0 ? '' : k > 0 ? ` + ${k}` : ` - ${-k}`}`;
+      `${cv(c === 1 ? '' : c === -1 ? '-' : c, 'x')}${k === 0 ? '' : k > 0 ? ` + ${k}` : ` - ${-k}`}`;
     const t1 = e(p, q);
     const t2 = e(rr, s);
     const t3 = e(u, w);
@@ -1312,8 +1315,8 @@ function apParam(r: Rng): Draft {
           'Средний член — среднее арифметическое соседних: $2a_2 = a_1 + a_3$.',
           'The middle term is the mean of its neighbours: $2a_2 = a_1 + a_3$.',
         ),
-        S(`$2(${t2}) = (${t1}) + (${t3})$`),
-        S(`$${2 * rr - p - u}x = ${q + w - 2 * s} \\Rightarrow x = ${x0}$`),
+        S(`$2(${t2}) = ${pN(t1)} ${sN(t3)}$`),
+        S(`$${cv(2 * rr - p - u, 'x')} = ${q + w - 2 * s} \\Rightarrow x = ${x0}$`),
         T(
           `Tekshiruv: $${v1}$; $${v1 + d}$; $${v1 + 2 * d}$ — ayirma $${d}$.`,
           `Проверка: $${v1}$; $${v1 + d}$; $${v1 + 2 * d}$ — разность $${d}$.`,
@@ -1322,15 +1325,15 @@ function apParam(r: Rng): Draft {
       ],
       H(
         T(
-          'Arifmetik progressiyaning xarakteristik xossasi.',
-          'Характеристическое свойство арифметической прогрессии.',
-          'The characteristic property of an arithmetic progression.',
+          "Arifmetik progressiyada o'rta had qo'shnilarining o'rta arifmetigi: $2a_2 = a_1 + a_3$.",
+          'В арифметической прогрессии средний член — среднее арифметическое соседних: $2a_2 = a_1 + a_3$.',
+          'In an arithmetic progression the middle term is the mean of its neighbours: $2a_2 = a_1 + a_3$.',
         ),
-        S('$2a_2 = a_1 + a_3$'),
+        S(`$2(${t2}) = ${pN(t1)} ${sN(t3)}$`),
         T(
-          'Chiziqli tenglamani yeching.',
-          'Решите линейное уравнение.',
-          'Solve the linear equation.',
+          "Qavsni oching va $x$ li hadlarni chapga, sonlarni o'ngga o'tkazing.",
+          'Раскройте скобки, члены с $x$ перенесите влево, числа — вправо.',
+          'Expand, move the $x$ terms to the left and the numbers to the right.',
         ),
       ),
       `solve(Eq(2*(${rr}*x + ${s}), (${p}*x + ${q}) + (${u}*x + ${w})), x)[0]`,

@@ -1,11 +1,11 @@
 import type { Localized } from '../schema';
 import type { Draft, SkillDef } from '../gen/types';
-import { frac, poly } from '../gen/text';
+import { frac, poly, pN, cv } from '../gen/text';
 import { mc, num, opt, T } from '../school/kit';
 
 /** Same text in all three languages (pure formulas). */
 const S = (s: string) => T(s, s, s);
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 const m$ = (v: number | string) => `$${v}$`;
 /** "between n and n+1" option. */
 const between = (n: number) =>
@@ -47,9 +47,9 @@ const msClosed: SkillDef = {
           [m$(-q), m$(-p), m$(s)],
           [
             T(
-              `Manfiy variantlar chiqadi: $x<0$ da $x^2$, $-${s}x$ va $${p * q}$ hammasi musbat, yig'indi $0$ bo'lmaydi.`,
-              `Отрицательные варианты отпадают: при $x<0$ слагаемые $x^2$, $-${s}x$ и $${p * q}$ положительны, сумма не равна $0$.`,
-              `Negative choices drop out: for $x<0$ the terms $x^2$, $-${s}x$ and $${p * q}$ are all positive, so the sum is not $0$.`,
+              `Manfiy variantlar chiqadi: $x<0$ da $x^2$, $-${cv(s, 'x')}$ va $${p * q}$ hammasi musbat, yig'indi $0$ bo'lmaydi.`,
+              `Отрицательные варианты отпадают: при $x<0$ слагаемые $x^2$, $-${cv(s, 'x')}$ и $${p * q}$ положительны, сумма не равна $0$.`,
+              `Negative choices drop out: for $x<0$ the terms $x^2$, $-${cv(s, 'x')}$ and $${p * q}$ are all positive, so the sum is not $0$.`,
             ),
             T(
               `$x = ${s}$: $${s}^2 - ${s}\\cdot ${s} + ${p * q} = ${p * q} \\ne 0$. $x = ${q}$: $${q * q} - ${s * q} + ${p * q} = 0$ — to'g'ri.`,
@@ -381,7 +381,7 @@ const msOpen: SkillDef = {
         while (q === s) q = r.int(-6, 9);
         const both = q > s;
         const ans = both ? q + s : s;
-        const eq = `(${poly([1, 'x'], [-q, ''])})\\sqrt{${poly([1, 'x'], [-s, ''])}} = 0`;
+        const eq = `${cv(pN(poly([1, 'x'], [-q, ''])), '\\sqrt')}{${poly([1, 'x'], [-s, ''])}} = 0`;
         return num(
           T(
             `$${eq}$ tenglamaning ildizlari yig'indisini toping.`,
@@ -489,9 +489,9 @@ const msOpen: SkillDef = {
           root,
           [
             T(
-              `Soha: $${R} \\ge 0$. Kvadratga ko'taramiz: $${L} = (${R})^2$, ya'ni $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$, ildizlar $${ext}$ va $${root}$.`,
-              `Условие: $${R} \\ge 0$. Возводим в квадрат: $${L} = (${R})^2$, т.е. $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$, корни $${ext}$ и $${root}$.`,
-              `Condition: $${R} \\ge 0$. Squaring: $${L} = (${R})^2$, i.e. $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$ with roots $${ext}$ and $${root}$.`,
+              `Soha: $${R} \\ge 0$. Kvadratga ko'taramiz: $${L} = ${pN(R)}^2$, ya'ni $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$, ildizlar $${ext}$ va $${root}$.`,
+              `Условие: $${R} \\ge 0$. Возводим в квадрат: $${L} = ${pN(R)}^2$, т.е. $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$, корни $${ext}$ и $${root}$.`,
+              `Condition: $${R} \\ge 0$. Squaring: $${L} = ${pN(R)}^2$, i.e. $${poly([1, 'x^2'], [-(2 * b + 1), 'x'], [b * b - a, ''])} = 0$ with roots $${ext}$ and $${root}$.`,
             ),
             T(
               `Tekshiruv: $x = ${ext}$ da o'ng tomon $${ext - b} < 0$ — chet ildiz; $x = ${root}$: $\\sqrt{${k * k}} = ${k}$ — to'g'ri. Javob: $${root}$.`,
@@ -506,14 +506,14 @@ const msOpen: SkillDef = {
               'Before squaring, write the condition that the right side is non-negative.',
             ),
             T(
-              `Kvadratga ko'tarilgach ildizlar: $${ext}$ va $${root}$.`,
-              `После возведения в квадрат корни: $${ext}$ и $${root}$.`,
-              `After squaring the roots are $${ext}$ and $${root}$.`,
+              `Kvadratga ko'taring: $${L} = ${pN(R)}^2$ — bu kvadrat tenglama, uning ikkala ildizini toping.`,
+              `Возведите в квадрат: $${L} = ${pN(R)}^2$ — это квадратное уравнение; найдите оба его корня.`,
+              `Square both sides: $${L} = ${pN(R)}^2$ is a quadratic equation; find both of its roots.`,
             ),
             T(
-              `$x = ${ext}$ ni dastlabki tenglamaga qo'yib tekshiring.`,
-              `Подставьте $x = ${ext}$ в исходное уравнение.`,
-              `Substitute $x = ${ext}$ into the original equation.`,
+              `Har bir ildizni $${R} \\ge 0$ shartiga qo'yib tekshiring: kichik ildiz $${ext}$ chet ildiz bo'lib chiqadi.`,
+              `Проверьте каждый корень условием $${R} \\ge 0$: меньший корень $${ext}$ окажется посторонним.`,
+              `Check each root against $${R} \\ge 0$: the smaller root $${ext}$ turns out to be extraneous.`,
             ),
           ],
           sumOf(`solve(sqrt(x + ${par(a)}) - (x - ${b}), x)`),
@@ -633,9 +633,9 @@ const msOpen: SkillDef = {
             `Domain: base $x > 0$, $x \\ne 1$, argument $${arg} > 0$. By definition $x^2 = ${arg}$, i.e. $${poly([1, 'x^2'], [-A, 'x'], [B, ''])} = 0$ with roots $${other}$ and $${root}$.`,
           ),
           T(
-            `$x = ${other}$ asos bo'la olmaydi (${other === 1 ? 'asos $1$ ga teng' : 'asos manfiy'}). $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — to'g'ri. Javob: $${root}$.`,
-            `$x = ${other}$ не может быть основанием (${other === 1 ? 'основание равно $1$' : 'основание отрицательно'}). $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — верно. Ответ: $${root}$.`,
-            `$x = ${other}$ cannot be a base (${other === 1 ? 'the base equals $1$' : 'the base is negative'}). $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — correct. Answer: $${root}$.`,
+            `$x = ${other}$ asos bo'la olmaydi ${pN(other === 1 ? 'asos $1$ ga teng' : 'asos manfiy')}. $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — to'g'ri. Javob: $${root}$.`,
+            `$x = ${other}$ не может быть основанием ${pN(other === 1 ? 'основание равно $1$' : 'основание отрицательно')}. $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — верно. Ответ: $${root}$.`,
+            `$x = ${other}$ cannot be a base ${pN(other === 1 ? 'the base equals $1$' : 'the base is negative')}. $x = ${root}$: $\\log_{${root}} ${root * root} = 2$ — correct. Answer: $${root}$.`,
           ),
         ],
         [
@@ -834,15 +834,15 @@ const abStrategy: SkillDef = {
         const e = `(x + ${a})^2 - (x - ${a})^2`;
         return mc(
           T(`Ifodani soddalashtiring: $${e}$.`, `Упростите выражение $${e}$.`, `Simplify $${e}$.`),
-          m$(`${4 * a}x`),
-          [m$(`${2 * a}x`), m$(`${2 * a * a}`), m$(`${4 * a}x^2`)],
+          m$(`${cv(4 * a, 'x')}`),
+          [m$(`${cv(2 * a, 'x')}`), m$(`${2 * a * a}`), m$(`${cv(4 * a, 'x')}^2`)],
           [
             T(
-              `Maxsus qiymat: $x = 1$ ni qo'yamiz: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. Variantlar: $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — $x = 2$ bilan ham tekshiramiz: $${(2 + a) ** 2 - (2 - a) ** 2}$, bu faqat $${4 * a}x$ ga mos.`,
-              `Частное значение: подставим $x = 1$: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. Варианты дают $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — проверим ещё $x = 2$: $${(2 + a) ** 2 - (2 - a) ** 2}$, подходит только $${4 * a}x$.`,
-              `Special value: plug in $x = 1$: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. The options give $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — check $x = 2$ too: $${(2 + a) ** 2 - (2 - a) ** 2}$, which only $${4 * a}x$ matches.`,
+              `Maxsus qiymat: $x = 1$ ni qo'yamiz: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. Variantlar: $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — $x = 2$ bilan ham tekshiramiz: $${(2 + a) ** 2 - (2 - a) ** 2}$, bu faqat $${cv(4 * a, 'x')}$ ga mos.`,
+              `Частное значение: подставим $x = 1$: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. Варианты дают $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — проверим ещё $x = 2$: $${(2 + a) ** 2 - (2 - a) ** 2}$, подходит только $${cv(4 * a, 'x')}$.`,
+              `Special value: plug in $x = 1$: $${(1 + a) ** 2} - ${(1 - a) ** 2} = ${4 * a}$. The options give $${4 * a}$, $${2 * a}$, $${2 * a * a}$, $${4 * a}$ — check $x = 2$ too: $${(2 + a) ** 2 - (2 - a) ** 2}$, which only $${cv(4 * a, 'x')}$ matches.`,
             ),
-            S(`$(x + ${a})^2 - (x - ${a})^2 = (2x)(${2 * a}) = ${4 * a}x$`),
+            S(`$(x + ${a})^2 - (x - ${a})^2 = (2x)(${2 * a}) = ${cv(4 * a, 'x')}$`),
           ],
           [
             T(
@@ -865,14 +865,14 @@ const abStrategy: SkillDef = {
       return mc(
         T(`Ifodani soddalashtiring: $${e}$.`, `Упростите выражение $${e}$.`, `Simplify $${e}$.`),
         m$(a * a),
-        [m$(`${2 * a}x`), m$(`${a * a} + ${2 * a}x`), m$(0)],
+        [m$(`${cv(2 * a, 'x')}`), m$(`${a * a} + ${cv(2 * a, 'x')}`), m$(0)],
         [
           T(
-            `Maxsus qiymat: $x = 0$ da ifoda $${a * a} - 0 = ${a * a}$; bu $${2 * a}x$ va $0$ ni chiqaradi. $x = 1$ da: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — $${a * a} + ${2 * a}x$ ham chiqadi.`,
-            `Частное значение: при $x = 0$ выражение равно $${a * a} - 0 = ${a * a}$; это исключает $${2 * a}x$ и $0$. При $x = 1$: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — отпадает и $${a * a} + ${2 * a}x$.`,
-            `Special value: at $x = 0$ the expression is $${a * a} - 0 = ${a * a}$, ruling out $${2 * a}x$ and $0$. At $x = 1$: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — so $${a * a} + ${2 * a}x$ is out too.`,
+            `Maxsus qiymat: $x = 0$ da ifoda $${a * a} - 0 = ${a * a}$; bu $${cv(2 * a, 'x')}$ va $0$ ni chiqaradi. $x = 1$ da: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — $${a * a} + ${cv(2 * a, 'x')}$ ham chiqadi.`,
+            `Частное значение: при $x = 0$ выражение равно $${a * a} - 0 = ${a * a}$; это исключает $${cv(2 * a, 'x')}$ и $0$. При $x = 1$: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — отпадает и $${a * a} + ${cv(2 * a, 'x')}$.`,
+            `Special value: at $x = 0$ the expression is $${a * a} - 0 = ${a * a}$, ruling out $${cv(2 * a, 'x')}$ and $0$. At $x = 1$: $${(1 + a) ** 2} - ${1 + 2 * a} = ${a * a}$ — so $${a * a} + ${cv(2 * a, 'x')}$ is out too.`,
           ),
-          S(`$x^2 + ${2 * a}x + ${a * a} - x^2 - ${2 * a}x = ${a * a}$`),
+          S(`$x^2 + ${cv(2 * a, 'x')} + ${a * a} - x^2 - ${cv(2 * a, 'x')} = ${a * a}$`),
         ],
         [
           T("$x = 0$ ni qo'yib ko'ring.", 'Подставьте $x = 0$.', 'Plug in $x = 0$.'),
@@ -881,7 +881,7 @@ const abStrategy: SkillDef = {
             'Оставшиеся варианты проверьте при $x = 1$.',
             'Check the remaining options at $x = 1$.',
           ),
-          S(`$(x + ${a})^2 = x^2 + ${2 * a}x + ${a * a}$`),
+          S(`$(x + ${a})^2 = x^2 + ${cv(2 * a, 'x')} + ${a * a}$`),
         ],
         `((x + ${a})**2 - x*(x + ${2 * a})).subs(x, 1)`,
         String(a * a),
@@ -1067,7 +1067,7 @@ const QC_NAME: Record<number, Localized> = {
 };
 const sgnCode = 'lambda d: 1 if d > 0 else (2 if d < 0 else 3)';
 /** Code of A − B for a constant difference. */
-const qc1 = (diff: string) => `(${sgnCode})(${diff})`;
+const qc1 = (diff: string) => `${pN(sgnCode)}(${diff})`;
 /** Code from A − B evaluated at two admissible points: 4 when the signs differ. */
 const qc2 = (vars: string, diff: string, s1: string, s2: string) =>
   `(lambda c, f: (lambda s, t: 4 if s != t else s)(c(f(${s1})), c(f(${s2}))))(${sgnCode}, lambda ${vars}: ${diff})`;
@@ -1357,14 +1357,14 @@ const greQC: SkillDef = {
         if (sub === 0) {
           return qc(
             cond,
-            m$(`${c}x^2`),
-            m$(`${c}x^3`),
+            m$(`${cv(c, 'x')}^2`),
+            m$(`${cv(c, 'x')}^3`),
             1,
             [
               T(
-                `$x < 0$ da $x^2 > 0$, $x^3 < 0$, demak $${c}x^2 > 0 > ${c}x^3$.`,
-                `При $x < 0$: $x^2 > 0$, $x^3 < 0$, значит $${c}x^2 > 0 > ${c}x^3$.`,
-                `For $x < 0$: $x^2 > 0$ and $x^3 < 0$, so $${c}x^2 > 0 > ${c}x^3$.`,
+                `$x < 0$ da $x^2 > 0$, $x^3 < 0$, demak $${cv(c, 'x')}^2 > 0 > ${cv(c, 'x')}^3$.`,
+                `При $x < 0$: $x^2 > 0$, $x^3 < 0$, значит $${cv(c, 'x')}^2 > 0 > ${cv(c, 'x')}^3$.`,
+                `For $x < 0$: $x^2 > 0$ and $x^3 < 0$, so $${cv(c, 'x')}^2 > 0 > ${cv(c, 'x')}^3$.`,
               ),
             ],
             [
@@ -1383,13 +1383,13 @@ const greQC: SkillDef = {
           return qc(
             cond,
             m$(`${c}|x|`),
-            m$(`-${c}x`),
+            m$(`-${cv(c, 'x')}`),
             3,
             [
               T(
-                `$x < 0$ da $|x| = -x$, demak $${c}|x| = -${c}x$.`,
-                `При $x < 0$: $|x| = -x$, значит $${c}|x| = -${c}x$.`,
-                `For $x < 0$: $|x| = -x$, so $${c}|x| = -${c}x$.`,
+                `$x < 0$ da $|x| = -x$, demak $${c}|x| = -${cv(c, 'x')}$.`,
+                `При $x < 0$: $|x| = -x$, значит $${c}|x| = -${cv(c, 'x')}$.`,
+                `For $x < 0$: $|x| = -x$, so $${c}|x| = -${cv(c, 'x')}$.`,
               ),
             ],
             [
@@ -1407,13 +1407,13 @@ const greQC: SkillDef = {
         return qc(
           cond,
           m$('x^2'),
-          m$(`-${c}x`),
+          m$(`-${cv(c, 'x')}`),
           4,
           [
             T(
-              `$x^2 - (-${c}x) = x(x + ${c})$. $x = -${2 * c}$ da musbat ($A$ katta), $x = -\\frac{${c}}{2}$ da manfiy ($B$ katta).`,
-              `$x^2 - (-${c}x) = x(x + ${c})$. При $x = -${2 * c}$ положительно (A больше), при $x = -\\frac{${c}}{2}$ отрицательно (B больше).`,
-              `$x^2 - (-${c}x) = x(x + ${c})$. At $x = -${2 * c}$ it is positive (A greater); at $x = -\\frac{${c}}{2}$ it is negative (B greater).`,
+              `$x^2 - (-${cv(c, 'x')}) = x(x + ${c})$. $x = -${2 * c}$ da musbat ($A$ katta), $x = -\\frac{${c}}{2}$ da manfiy ($B$ katta).`,
+              `$x^2 - (-${cv(c, 'x')}) = x(x + ${c})$. При $x = -${2 * c}$ положительно (A больше), при $x = -\\frac{${c}}{2}$ отрицательно (B больше).`,
+              `$x^2 - (-${cv(c, 'x')}) = x(x + ${c})$. At $x = -${2 * c}$ it is positive (A greater); at $x = -\\frac{${c}}{2}$ it is negative (B greater).`,
             ),
           ],
           [
@@ -1538,7 +1538,7 @@ const greQC: SkillDef = {
           },
         ];
         const c = conds[mode]!;
-        const ky = k === 1 ? 'y' : `${k}y`;
+        const ky = k === 1 ? 'y' : `${cv(k, 'y')}`;
         return qc(
           c.t,
           m$(`(x + ${ky})^2`),
@@ -1631,7 +1631,7 @@ const greQC: SkillDef = {
             `Possible values of A: $\\pm ${k}$.`,
           ),
         ],
-        qc2('n', `${k}*(-1)**n - (${m})`, c.s[0]!, c.s[1]!),
+        qc2('n', `${k}*(-1)**n -${pN(m)}`, c.s[0]!, c.s[1]!),
       );
     },
   },
@@ -1675,10 +1675,10 @@ const DS_NAME: Record<number, Localized> = {
 const dsDecide = 'lambda u, v, c: 4 if u and v else (1 if u else (2 if v else (3 if c else 5)))';
 /** "What is x?" — sufficient iff every solution gives the same x. */
 const dsX = (e1: string, e2: string) =>
-  `(lambda g: (${dsDecide})(g([${e1}]), g([${e2}]), g([${e1}, ${e2}])))(lambda e: (lambda t: Max(*t) == Min(*t))([s[x] for s in solve(e, x, dict=True)]))`;
+  `(lambda g: ${pN(dsDecide)}(g([${e1}]), g([${e2}]), g([${e1}, ${e2}])))(lambda e: (lambda t: Max(*t) == Min(*t))([s[x] for s in solve(e, x, dict=True)]))`;
 /** Target in x, y — sufficient iff the target has no free symbols after solving. */
 const dsXY = (target: string, e1: string, e2: string) =>
-  `(lambda g: (${dsDecide})(g([${e1}]), g([${e2}]), g([${e1}, ${e2}])))(lambda e: not (${target}).subs(solve(e, [x, y], dict=True)[0]).free_symbols)`;
+  `(lambda g: ${pN(dsDecide)}(g([${e1}]), g([${e2}]), g([${e1}, ${e2}])))(lambda e: not ${pN(target)}.subs(solve(e, [x, y], dict=True)[0]).free_symbols)`;
 
 function ds(
   r: { shuffle: <U>(a: readonly U[]) => U[] },
@@ -1748,7 +1748,7 @@ const gmatDS: SkillDef = {
         e: `x**2 - ${par(x0 + o)}*x + ${par(x0 * o)}`,
       };
       const t3 = r.int(2, 5);
-      const sq3 = { t: S(`$${t3}x^2 = ${t3 * k * k}$`), e: `${t3}*x**2 - ${t3 * k * k}` };
+      const sq3 = { t: S(`$${cv(t3, 'x')}^2 = ${t3 * k * k}$`), e: `${t3}*x**2 - ${t3 * k * k}` };
       const variant = r.int(0, 4);
       const [s1, s2, code] = (
         [
@@ -1833,7 +1833,7 @@ const gmatDS: SkillDef = {
         const tt = r.int(1, 4);
         const X = p * tt;
         const Y = q * tt;
-        const e1 = { t: S(`$${q}x = ${p}y$`), e: `${q}*x - ${p}*y` };
+        const e1 = { t: S(`$${cv(q, 'x')} = ${cv(p, 'y')}$`), e: `${q}*x - ${p}*y` };
         const e2 = { t: S(`$x + y = ${X + Y}$`), e: `x + y - ${par(X + Y)}` };
         const swap = r.int(0, 1) === 1;
         const [s1, s2] = swap ? [e2, e1] : [e1, e2];
@@ -1849,9 +1849,9 @@ const gmatDS: SkillDef = {
           swap ? 2 : 1,
           [
             T(
-              `$${q}x = ${p}y \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — yetarli.`,
-              `$${q}x = ${p}y \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — достаточно.`,
-              `$${q}x = ${p}y \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — sufficient.`,
+              `$${cv(q, 'x')} = ${cv(p, 'y')} \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — yetarli.`,
+              `$${cv(q, 'x')} = ${cv(p, 'y')} \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — достаточно.`,
+              `$${cv(q, 'x')} = ${cv(p, 'y')} \\Rightarrow \\frac{x}{y} = ${frac(p, q)}$ — sufficient.`,
             ),
             T(
               `$x + y = ${X + Y}$ dan nisbat aniqlanmaydi (masalan, $x = ${X + Y - 1}, y = 1$ yoki $x = 1, y = ${X + Y - 1}$).`,
@@ -1865,7 +1865,7 @@ const gmatDS: SkillDef = {
               'Вопрос об отношении — сами $x$ и $y$ не нужны.',
               'The question asks for a ratio — $x$ and $y$ themselves are not needed.',
             ),
-            S(`$${q}x = ${p}y \\Rightarrow \\frac{x}{y} = \\frac{${p}}{${q}}$`),
+            S(`$${cv(q, 'x')} = ${cv(p, 'y')} \\Rightarrow \\frac{x}{y} = \\frac{${p}}{${q}}$`),
             T(
               "Yig'indi nisbatni aniqlaydimi? Ikki misol keltiring.",
               'Определяет ли сумма отношение? Приведите два примера.',
@@ -2027,7 +2027,7 @@ const gmatDS: SkillDef = {
               'How many of the roots are positive?',
             ),
           ],
-          `(${dsDecide})((lambda t: Max(*t) == Min(*t))(solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x)), 1 > 2, (lambda t: Max(*t) == Min(*t))([v for v in solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x) if v > 0]))`,
+          `${pN(dsDecide)}((lambda t: Max(*t) == Min(*t))(solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x)), 1 > 2, (lambda t: Max(*t) == Min(*t))([v for v in solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x) if v > 0]))`,
         );
       }
       const xv = r.int(3, 15);
@@ -2091,8 +2091,8 @@ const gmatDS: SkillDef = {
           second.code === 3
             ? T(
                 `Birgalikda: $x = ${xv}$, $y = ${yv}$ (yoki ${variant === 0 ? "o'rin almashgan" : 'yagona'}), yuz $${xv * yv}$ — yetarli.`,
-                `Вместе: $x = ${xv}$, $y = ${yv}$ (${variant === 0 ? 'или наоборот' : 'единственно'}), площадь $${xv * yv}$ — достаточно.`,
-                `Together: $x = ${xv}$, $y = ${yv}$ (${variant === 0 ? 'or swapped' : 'uniquely'}), area $${xv * yv}$ — sufficient.`,
+                `Вместе: $x = ${xv}$, $y = ${yv}$ ${pN(variant === 0 ? 'или наоборот' : 'единственно')}, площадь $${xv * yv}$ — достаточно.`,
+                `Together: $x = ${xv}$, $y = ${yv}$ ${pN(variant === 0 ? 'or swapped' : 'uniquely')}, area $${xv * yv}$ — sufficient.`,
               )
             : T(
                 "(2) — bu (1) ning boshqacha ifodasi: birgalikda ham yangi ma'lumot yo'q.",

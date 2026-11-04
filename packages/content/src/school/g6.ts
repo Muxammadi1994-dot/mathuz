@@ -1,6 +1,6 @@
 import type { SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
-import { fmt, frac, fracPlain, gcd } from '../gen/text';
+import { fmt, frac, fracPlain, gcd, pN, sN, cv } from '../gen/text';
 import { mc, num, T } from './kit';
 
 /** Decimal for uz/ru (comma) and en (point). */
@@ -14,7 +14,7 @@ const mx = (w: number, n: number, d: number) =>
 /** a/b, followed by its reduced form when different. */
 const fred = (a: number, b: number) =>
   fr(a, b) === frac(a, b) ? fr(a, b) : `${fr(a, b)} = ${frac(a, b)}`;
-const pn = (x: number) => (x < 0 ? `(${x})` : `${x}`);
+const pn = (x: number) => (x < 0 ? `${pN(x)}` : `${x}`);
 const properFrac = (r: Rng, dMin = 2, dMax = 9): [number, number] => {
   for (;;) {
     const d = r.int(dMin, dMax);
@@ -925,7 +925,7 @@ const absolute: SkillDef = {
             'Find both absolute values and subtract.',
           ),
         ],
-        `Abs(${a}) - Abs(${b} - (${c}))`,
+        `Abs(${a}) - Abs(${b} -${pN(c)})`,
       );
     },
     hard: (r) => {
@@ -1042,21 +1042,21 @@ const rationalOps: SkillDef = {
       const b = r.int(-60, -1);
       const plus = r.int(0, 1) === 0;
       const v = plus ? a + b : a - b;
-      const e = `${a} ${plus ? '+' : '-'} (${b})`;
+      const e = `${a} ${plus ? '+' : '-'} ${pN(b)}`;
       return num(
         T(`Hisoblang: $${e}$`, `Вычислите: $${e}$`, `Compute $${e}$.`),
         v,
         [
           plus
             ? T(
-                `Manfiy sonni qo'shish: $${a} + (${b}) = ${a} - ${-b}$`,
-                `Прибавить отрицательное: $${a} + (${b}) = ${a} - ${-b}$`,
-                `Adding a negative: $${a} + (${b}) = ${a} - ${-b}$`,
+                `Manfiy sonni qo'shish: $${a} ${sN(b)} = ${a} - ${-b}$`,
+                `Прибавить отрицательное: $${a} ${sN(b)} = ${a} - ${-b}$`,
+                `Adding a negative: $${a} ${sN(b)} = ${a} - ${-b}$`,
               )
             : T(
-                `Ayirish — qarama-qarshini qo'shish: $${a} - (${b}) = ${a} + ${-b}$`,
-                `Вычитание — сложение с противоположным: $${a} - (${b}) = ${a} + ${-b}$`,
-                `Subtracting is adding the opposite: $${a} - (${b}) = ${a} + ${-b}$`,
+                `Ayirish — qarama-qarshini qo'shish: $${a} -${pN(b)} = ${a} + ${-b}$`,
+                `Вычитание — сложение с противоположным: $${a} -${pN(b)} = ${a} + ${-b}$`,
+                `Subtracting is adding the opposite: $${a} -${pN(b)} = ${a} + ${-b}$`,
               ),
           T(`$= ${v}$`, `$= ${v}$`, `$= ${v}$`),
         ],
@@ -1077,13 +1077,15 @@ const rationalOps: SkillDef = {
             'Evaluate using the sign rules.',
           ),
         ],
-        `${a} ${plus ? '+' : '-'} (${b})`,
+        `${a} ${plus ? '+' : '-'} ${pN(b)}`,
       );
     },
     medium: (r) => {
       const a = r.nz(-9, 9);
-      const b = r.nz(-9, 9);
-      const d = r.nz(-9, 9);
+      let b = r.nz(-9, 9);
+      if (Math.abs(b) === 1) b = 2 * b; // "9·1" is not a multiplication exercise
+      let d = r.nz(-9, 9);
+      if (Math.abs(d) === 1) d = 3 * d; // nor ": 1" a division one
       const k = r.nz(-9, 9);
       const c = d * k;
       const v = a * b + k;
@@ -1120,7 +1122,7 @@ const rationalOps: SkillDef = {
             `Add $${a * b}$ and $${k}$.`,
           ),
         ],
-        `(${a})*(${b}) + Rational(${c}, ${d})`,
+        `${pN(a)}*${pN(b)} + Rational(${c}, ${d})`,
       );
     },
     hard: (r) => {
@@ -1245,7 +1247,7 @@ const equations: SkillDef = {
       const x = r.nz(-10, 10);
       const b = r.nz(-20, 20);
       const c = a * x + b;
-      const lhs = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
+      const lhs = `${cv(a, 'x')} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
       return num(
         T(
           `Tenglamani yeching: $${lhs} = ${c}$`,
@@ -1255,9 +1257,9 @@ const equations: SkillDef = {
         x,
         [
           T(
-            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
-            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
-            `$${a}x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+            `$${cv(a, 'x')} = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+            `$${cv(a, 'x')} = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
+            `$${cv(a, 'x')} = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${c - b}$`,
           ),
           T(
             `$x = ${c - b} : ${pn(a)} = ${x}$`,
@@ -1282,7 +1284,7 @@ const equations: SkillDef = {
             `Divide both sides by $${a}$.`,
           ),
         ],
-        `solve(${a}*x + (${b}) - (${c}), x)[0]`,
+        `solve(${a}*x ${sN(b)} -${pN(c)}, x)[0]`,
       );
     },
     medium: (r) => {
@@ -1293,8 +1295,8 @@ const equations: SkillDef = {
         if (c === a) c += 1;
         const b = r.nz(-15, 15);
         const d = a * x + b - c * x;
-        const L = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
-        const R = `${c === 1 ? '' : c}x ${d < 0 ? '-' : '+'} ${Math.abs(d)}`;
+        const L = `${cv(a, 'x')} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
+        const R = `${cv(c === 1 ? '' : c, 'x')} ${d < 0 ? '-' : '+'} ${Math.abs(d)}`;
         return num(
           T(
             `Tenglamani yeching: $${L} = ${R}$`,
@@ -1304,14 +1306,14 @@ const equations: SkillDef = {
           x,
           [
             T(
-              `Noma'lumlarni chapga, sonlarni o'ngga: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
-              `Неизвестные влево, числа вправо: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
-              `Unknowns left, numbers right: $${a}x - ${c}x = ${d} - ${pn(b)}$`,
+              `Noma'lumlarni chapga, sonlarni o'ngga: $${cv(a, 'x')} - ${cv(c, 'x')} = ${d} - ${pn(b)}$`,
+              `Неизвестные влево, числа вправо: $${cv(a, 'x')} - ${cv(c, 'x')} = ${d} - ${pn(b)}$`,
+              `Unknowns left, numbers right: $${cv(a, 'x')} - ${cv(c, 'x')} = ${d} - ${pn(b)}$`,
             ),
             T(
-              `$${a - c}x = ${d - b}$, $x = ${x}$`,
-              `$${a - c}x = ${d - b}$, $x = ${x}$`,
-              `$${a - c}x = ${d - b}$, so $x = ${x}$`,
+              `$${cv(a - c, 'x')} = ${d - b}$, $x = ${x}$`,
+              `$${cv(a - c, 'x')} = ${d - b}$, $x = ${x}$`,
+              `$${cv(a - c, 'x')} = ${d - b}$, so $x = ${x}$`,
             ),
           ],
           [
@@ -1321,17 +1323,17 @@ const equations: SkillDef = {
               'Collect the $x$ terms on one side.',
             ),
             T(
-              `$${c}x$ ni chapga, $${b}$ ni o'ngga ishorasini o'zgartirib o'tkazing.`,
-              `Перенесите $${c}x$ влево, а $${b}$ вправо, меняя знаки.`,
-              `Move $${c}x$ left and $${b}$ right, changing signs.`,
+              `$${cv(c, 'x')}$ ni chapga, $${b}$ ni o'ngga ishorasini o'zgartirib o'tkazing.`,
+              `Перенесите $${cv(c, 'x')}$ влево, а $${b}$ вправо, меняя знаки.`,
+              `Move $${cv(c, 'x')}$ left and $${b}$ right, changing signs.`,
             ),
             T(
-              `$${a - c}x = ${d - b}$ — endi bo'ling.`,
-              `$${a - c}x = ${d - b}$ — теперь разделите.`,
-              `$${a - c}x = ${d - b}$ — now divide.`,
+              `$${cv(a - c, 'x')} = ${d - b}$ — endi bo'ling.`,
+              `$${cv(a - c, 'x')} = ${d - b}$ — теперь разделите.`,
+              `$${cv(a - c, 'x')} = ${d - b}$ — now divide.`,
             ),
           ],
-          `solve(${a}*x + (${b}) - (${c}*x + (${d})), x)[0]`,
+          `solve(${a}*x ${sN(b)} - (${c}*x ${sN(d)}), x)[0]`,
         );
       }
       const a = r.int(2, 9);
@@ -1374,7 +1376,7 @@ const equations: SkillDef = {
             `Then move $${b}$ to the right, changing its sign.`,
           ),
         ],
-        `solve(${a}*(x + (${b})) - (${c}), x)[0]`,
+        `solve(${a}*(x ${sN(b)}) -${pN(c)}, x)[0]`,
       );
     },
     hard: (r) => {
@@ -1403,14 +1405,14 @@ const equations: SkillDef = {
           x,
           [
             T(
-              `Ikkala tomonni $${L}$ ga ko'paytiramiz: $${L / a}x + ${L / b}x = ${c * L}$`,
-              `Умножаем обе части на $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`,
-              `Multiply both sides by $${L}$: $${L / a}x + ${L / b}x = ${c * L}$`,
+              `Ikkala tomonni $${L}$ ga ko'paytiramiz: $${cv(L / a, 'x')} + ${cv(L / b, 'x')} = ${c * L}$`,
+              `Умножаем обе части на $${L}$: $${cv(L / a, 'x')} + ${cv(L / b, 'x')} = ${c * L}$`,
+              `Multiply both sides by $${L}$: $${cv(L / a, 'x')} + ${cv(L / b, 'x')} = ${c * L}$`,
             ),
             T(
-              `$${L / a + L / b}x = ${c * L}$, $x = ${x}$`,
-              `$${L / a + L / b}x = ${c * L}$, $x = ${x}$`,
-              `$${L / a + L / b}x = ${c * L}$, so $x = ${x}$`,
+              `$${cv(L / a + L / b, 'x')} = ${c * L}$, $x = ${x}$`,
+              `$${cv(L / a + L / b, 'x')} = ${c * L}$, $x = ${x}$`,
+              `$${cv(L / a + L / b, 'x')} = ${c * L}$, so $x = ${x}$`,
             ),
           ],
           [
@@ -1430,7 +1432,7 @@ const equations: SkillDef = {
               'Combine like terms and divide by the coefficient.',
             ),
           ],
-          `solve(x/Integer(${a}) + x/Integer(${b}) - (${c}), x)[0]`,
+          `solve(x/Integer(${a}) + x/Integer(${b}) -${pN(c)}, x)[0]`,
         );
       }
       if (kind === 1) {
@@ -1447,14 +1449,14 @@ const equations: SkillDef = {
           x,
           [
             T(
-              `Tenglama: $${a}x - ${b} = ${c}$`,
-              `Уравнение: $${a}x - ${b} = ${c}$`,
-              `Equation: $${a}x - ${b} = ${c}$`,
+              `Tenglama: $${cv(a, 'x')} - ${b} = ${c}$`,
+              `Уравнение: $${cv(a, 'x')} - ${b} = ${c}$`,
+              `Equation: $${cv(a, 'x')} - ${b} = ${c}$`,
             ),
             T(
-              `$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
-              `$${a}x = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
-              `$${a}x = ${c} + ${b} = ${c + b}$, so $x = ${x}$`,
+              `$${cv(a, 'x')} = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
+              `$${cv(a, 'x')} = ${c} + ${b} = ${c + b}$, $x = ${x}$`,
+              `$${cv(a, 'x')} = ${c} + ${b} = ${c + b}$, so $x = ${x}$`,
             ),
           ],
           [
@@ -1463,14 +1465,18 @@ const equations: SkillDef = {
               'Обозначьте число через $x$ и составьте уравнение.',
               'Call the number $x$ and write an equation.',
             ),
-            T(`$${a}x - ${b} = ${c}$`, `$${a}x - ${b} = ${c}$`, `$${a}x - ${b} = ${c}$`),
+            T(
+              `$${cv(a, 'x')} - ${b} = ${c}$`,
+              `$${cv(a, 'x')} - ${b} = ${c}$`,
+              `$${cv(a, 'x')} - ${b} = ${c}$`,
+            ),
             T(
               `$${b}$ ni o'ngga o'tkazib, $${a}$ ga bo'ling.`,
               `Перенесите $${b}$ вправо и разделите на $${a}$.`,
               `Move $${b}$ to the right and divide by $${a}$.`,
             ),
           ],
-          `solve(${a}*x - ${b} - (${c}), x)[0]`,
+          `solve(${a}*x - ${b} -${pN(c)}, x)[0]`,
         );
       }
       const n = r.int(-20, 40);
@@ -1511,7 +1517,7 @@ const equations: SkillDef = {
             `Solve $x + (x+1) + (x+2) = ${S}$.`,
           ),
         ],
-        `solve(3*x + 3 - (${S}), x)[0]`,
+        `solve(3*x + 3 -${pN(S)}, x)[0]`,
       );
     },
   },
@@ -1575,7 +1581,7 @@ const coordPlane: SkillDef = {
             `Compute $|${x2} - ${pn(x1)}|$.`,
           ),
         ],
-        `Abs(${x2} - (${x1}))`,
+        `Abs(${x2} -${pN(x1)})`,
       );
     },
     medium: (r) => {
@@ -1637,8 +1643,8 @@ const coordPlane: SkillDef = {
           ),
         ],
         per
-          ? `2*(Abs(${x2} - (${x1})) + Abs(${y2} - (${y1})))`
-          : `Abs(${x2} - (${x1}))*Abs(${y2} - (${y1}))`,
+          ? `2*(Abs(${x2} -${pN(x1)}) + Abs(${y2} -${pN(y1)}))`
+          : `Abs(${x2} -${pN(x1)})*Abs(${y2} -${pN(y1)})`,
       );
     },
     hard: (r) => {
@@ -1687,7 +1693,7 @@ const coordPlane: SkillDef = {
               'Area = half the product of the legs.',
             ),
           ],
-          `Abs(${x2} - (${x1}))*Abs(${y3} - (${y1}))/Integer(2)`,
+          `Abs(${x2} -${pN(x1)})*Abs(${y3} -${pN(y1)})/Integer(2)`,
         );
       }
       const a = r.nz(-9, 9);
@@ -1745,7 +1751,7 @@ const coordPlane: SkillDef = {
             '$A$ and $B$ are equally far from the axis — the distance doubles.',
           ),
         ],
-        axis === 'x' ? `Abs(${b} - (${-b}))` : `Abs(${a} - (${-a}))`,
+        axis === 'x' ? `Abs(${b} -${pN(-b)})` : `Abs(${a} -${pN(-a)})`,
       );
     },
   },

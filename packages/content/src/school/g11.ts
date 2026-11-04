@@ -1,6 +1,6 @@
 import type { Rng } from '../gen/rng';
 import type { SkillDef } from '../gen/types';
-import { frac, fracPlain, gcd, poly, term } from '../gen/text';
+import { frac, fracPlain, gcd, poly, term, pN, sN, cv, subst } from '../gen/text';
 import { mc, num, T } from './kit';
 
 /* ---------- small local helpers ---------- */
@@ -15,7 +15,7 @@ for (let x = 1; x <= 40; x++)
 /** π-coefficient option: 12 → "$12\pi$", 7/3 → "$\frac{7}{3}\pi$". */
 const piT = (n: number, d = 1) => {
   const f = frac(n, d);
-  return `$${f === '1' ? '' : f}\\pi$`;
+  return `$${cv(f === '1' ? '' : f, '\\pi')}$`;
 };
 const piS = (n: number, d = 1) => {
   const g = gcd(n, d);
@@ -65,9 +65,9 @@ const derivative: SkillDef = {
         [
           T(`$f'(x)=${fp}$`, `$f'(x)=${fp}$`, `$f'(x)=${fp}$`),
           T(
-            `$f'(${x0})=${3 * a}\\cdot(${x0})^2+${2 * b}\\cdot(${x0})+(${c})=${v}$`,
-            `$f'(${x0})=${3 * a}\\cdot(${x0})^2+${2 * b}\\cdot(${x0})+(${c})=${v}$`,
-            `$f'(${x0})=${3 * a}\\cdot(${x0})^2+${2 * b}\\cdot(${x0})+(${c})=${v}$`,
+            `$f'(${x0})=${subst([3 * a, `\\cdot ${pN(x0)}^2`], [2 * b, `\\cdot ${pN(x0)}`], [c, ''])}=${v}$`,
+            `$f'(${x0})=${subst([3 * a, `\\cdot ${pN(x0)}^2`], [2 * b, `\\cdot ${pN(x0)}`], [c, ''])}=${v}$`,
+            `$f'(${x0})=${subst([3 * a, `\\cdot ${pN(x0)}^2`], [2 * b, `\\cdot ${pN(x0)}`], [c, ''])}=${v}$`,
           ),
         ],
         [
@@ -87,7 +87,7 @@ const derivative: SkillDef = {
             `Substitute $x=${x0}$ into $f'(x)$.`,
           ),
         ],
-        `(${a}*x**3+(${b})*x**2+(${c})*x+(${d})).diff(x).subs(x,${x0})`,
+        `(${a}*x**3${sN(b)}*x**2${sN(c)}*x${sN(d)}).diff(x).subs(x,${x0})`,
       );
     },
     medium: (r) => {
@@ -102,21 +102,21 @@ const derivative: SkillDef = {
         const v = n * a * u ** (n - 1);
         return num(
           T(
-            `$f(x)=(${inner})^{${n}}$ bo'lsa, $f'(${x0})$ ni toping.`,
-            `Найдите $f'(${x0})$, если $f(x)=(${inner})^{${n}}$.`,
-            `Given $f(x)=(${inner})^{${n}}$, find $f'(${x0})$.`,
+            `$f(x)=${pN(inner)}^{${n}}$ bo'lsa, $f'(${x0})$ ni toping.`,
+            `Найдите $f'(${x0})$, если $f(x)=${pN(inner)}^{${n}}$.`,
+            `Given $f(x)=${pN(inner)}^{${n}}$, find $f'(${x0})$.`,
           ),
           v,
           [
             T(
-              `Murakkab funksiya: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot(${a})$.`,
-              `Сложная функция: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot(${a})$.`,
-              `Chain rule: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot(${a})$.`,
+              `Murakkab funksiya: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot ${pN(a)}$.`,
+              `Сложная функция: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot ${pN(a)}$.`,
+              `Chain rule: $f'(x)=${n}(${inner})^{${n - 1}}\\cdot ${pN(a)}$.`,
             ),
             T(
-              `$x=${x0}$ da ichki ifoda $${u}$: $f'(${x0})=${n}\\cdot(${u})^{${n - 1}}\\cdot(${a})=${v}$.`,
-              `При $x=${x0}$ внутреннее выражение равно $${u}$: $f'(${x0})=${n}\\cdot(${u})^{${n - 1}}\\cdot(${a})=${v}$.`,
-              `At $x=${x0}$ the inner expression is $${u}$: $f'(${x0})=${n}\\cdot(${u})^{${n - 1}}\\cdot(${a})=${v}$.`,
+              `$x=${x0}$ da ichki ifoda $${u}$: $f'(${x0})=${n}\\cdot ${pN(u)}^{${n - 1}}\\cdot ${pN(a)}=${v}$.`,
+              `При $x=${x0}$ внутреннее выражение равно $${u}$: $f'(${x0})=${n}\\cdot ${pN(u)}^{${n - 1}}\\cdot ${pN(a)}=${v}$.`,
+              `At $x=${x0}$ the inner expression is $${u}$: $f'(${x0})=${n}\\cdot ${pN(u)}^{${n - 1}}\\cdot ${pN(a)}=${v}$.`,
             ),
           ],
           [
@@ -136,7 +136,7 @@ const derivative: SkillDef = {
               `The inner derivative is $${a}$.`,
             ),
           ],
-          `(((${a})*x+(${b}))**${n}).diff(x).subs(x,${x0})`,
+          `((${pN(a)}*x${sN(b)})**${n}).diff(x).subs(x,${x0})`,
         );
       }
       if (kind === 1) {
@@ -159,9 +159,9 @@ const derivative: SkillDef = {
           nn / dd,
           [
             T(
-              `$f'(x)=\\frac{${a}(${den})-(${numr})\\cdot1}{(${den})^2}=\\frac{${nn}}{(${den})^2}$`,
-              `$f'(x)=\\frac{${a}(${den})-(${numr})\\cdot1}{(${den})^2}=\\frac{${nn}}{(${den})^2}$`,
-              `$f'(x)=\\frac{${a}(${den})-(${numr})\\cdot1}{(${den})^2}=\\frac{${nn}}{(${den})^2}$`,
+              `$f'(x)=\\frac{${a}(${den})-${pN(numr)}\\cdot1}{${pN(den)}^2}=\\frac{${nn}}{${pN(den)}^2}$`,
+              `$f'(x)=\\frac{${a}(${den})-${pN(numr)}\\cdot1}{${pN(den)}^2}=\\frac{${nn}}{${pN(den)}^2}$`,
+              `$f'(x)=\\frac{${a}(${den})-${pN(numr)}\\cdot1}{${pN(den)}^2}=\\frac{${nn}}{${pN(den)}^2}$`,
             ),
             T(
               `$f'(${x0})=\\frac{${nn}}{${dd}}=${frac(nn, dd)}$`,
@@ -186,7 +186,7 @@ const derivative: SkillDef = {
               `The $x$ terms in the numerator cancel, leaving $${nn}$.`,
             ),
           ],
-          `((${a}*x+(${b}))/(x+(${d}))).diff(x).subs(x,${x0})`,
+          `((${a}*x${sN(b)})/(x${sN(d)})).diff(x).subs(x,${x0})`,
           fracPlain(nn, dd),
         );
       }
@@ -227,7 +227,7 @@ const derivative: SkillDef = {
             `At $x=${x0}$, $u=${s * s}$.`,
           ),
         ],
-        `sqrt(${a}*x+(${b})).diff(x).subs(x,${x0})`,
+        `sqrt(${a}*x${sN(b)}).diff(x).subs(x,${x0})`,
         fracPlain(a, 2 * s),
       );
     },
@@ -242,21 +242,21 @@ const derivative: SkillDef = {
         const ex = poly([1, 'x'], [-c, '']);
         return num(
           T(
-            `$f(x)=(${lin})e^{${ex}}$ bo'lsa, $f'(${c})$ ni toping.`,
-            `Найдите $f'(${c})$, если $f(x)=(${lin})e^{${ex}}$.`,
-            `Given $f(x)=(${lin})e^{${ex}}$, find $f'(${c})$.`,
+            `$f(x)=${cv(pN(lin), 'e')}^{${ex}}$ bo'lsa, $f'(${c})$ ni toping.`,
+            `Найдите $f'(${c})$, если $f(x)=${cv(pN(lin), 'e')}^{${ex}}$.`,
+            `Given $f(x)=${cv(pN(lin), 'e')}^{${ex}}$, find $f'(${c})$.`,
           ),
           v,
           [
             T(
-              `Ko'paytma hosilasi: $f'(x)=${a}e^{${ex}}+(${lin})e^{${ex}}=(${poly([a, 'x'], [a + b, ''])})e^{${ex}}$.`,
-              `Производная произведения: $f'(x)=${a}e^{${ex}}+(${lin})e^{${ex}}=(${poly([a, 'x'], [a + b, ''])})e^{${ex}}$.`,
-              `Product rule: $f'(x)=${a}e^{${ex}}+(${lin})e^{${ex}}=(${poly([a, 'x'], [a + b, ''])})e^{${ex}}$.`,
+              `Ko'paytma hosilasi: $f'(x)=${cv(a, 'e')}^{${ex}}${sN(lin)}e^{${ex}}=${cv(pN(poly([a, 'x'], [a + b, ''])), 'e')}^{${ex}}$.`,
+              `Производная произведения: $f'(x)=${cv(a, 'e')}^{${ex}}${sN(lin)}e^{${ex}}=${cv(pN(poly([a, 'x'], [a + b, ''])), 'e')}^{${ex}}$.`,
+              `Product rule: $f'(x)=${cv(a, 'e')}^{${ex}}${sN(lin)}e^{${ex}}=${cv(pN(poly([a, 'x'], [a + b, ''])), 'e')}^{${ex}}$.`,
             ),
             T(
-              `$x=${c}$ da $e^{0}=1$: $f'(${c})=${a}\\cdot(${c})+(${a + b})=${v}$.`,
-              `При $x=${c}$ $e^{0}=1$: $f'(${c})=${a}\\cdot(${c})+(${a + b})=${v}$.`,
-              `At $x=${c}$, $e^{0}=1$: $f'(${c})=${a}\\cdot(${c})+(${a + b})=${v}$.`,
+              `$x=${c}$ da $e^{0}=1$: $f'(${c})=${a}\\cdot ${pN(c)}${sN(a + b)}=${v}$.`,
+              `При $x=${c}$ $e^{0}=1$: $f'(${c})=${a}\\cdot ${pN(c)}${sN(a + b)}=${v}$.`,
+              `At $x=${c}$, $e^{0}=1$: $f'(${c})=${a}\\cdot ${pN(c)}${sN(a + b)}=${v}$.`,
             ),
           ],
           [
@@ -276,7 +276,7 @@ const derivative: SkillDef = {
               `At $x=${c}$ the exponent equals $0$.`,
             ),
           ],
-          `((${a}*x+(${b}))*exp(x-(${c}))).diff(x).subs(x,${c})`,
+          `((${a}*x${sN(b)})*exp(x-${pN(c)})).diff(x).subs(x,${c})`,
         );
       }
       if (kind === 1) {
@@ -303,9 +303,9 @@ const derivative: SkillDef = {
               `$f'(x)=\\frac{${a}\\cdot${b}}{${inner}}${term(2 * k, 'x')}$`,
             ),
             T(
-              `$f'(${x0})=\\frac{${a * b}}{${den}}+${2 * k}\\cdot${x0}=${frac(nn, den)}$`,
-              `$f'(${x0})=\\frac{${a * b}}{${den}}+${2 * k}\\cdot${x0}=${frac(nn, den)}$`,
-              `$f'(${x0})=\\frac{${a * b}}{${den}}+${2 * k}\\cdot${x0}=${frac(nn, den)}$`,
+              `$f'(${x0})=\\frac{${a * b}}{${den}}${sN(2 * k)}\\cdot ${pN(x0)}=${frac(nn, den)}$`,
+              `$f'(${x0})=\\frac{${a * b}}{${den}}${sN(2 * k)}\\cdot ${pN(x0)}=${frac(nn, den)}$`,
+              `$f'(${x0})=\\frac{${a * b}}{${den}}${sN(2 * k)}\\cdot ${pN(x0)}=${frac(nn, den)}$`,
             ),
           ],
           [
@@ -316,12 +316,12 @@ const derivative: SkillDef = {
             ),
             T(`$u=${inner}$, $u'=${b}$.`, `$u=${inner}$, $u'=${b}$.`, `$u=${inner}$, $u'=${b}$.`),
             T(
-              `$x=${x0}$ da $u=${den}$; ikkinchi hadning hosilasi $${2 * k}x$.`,
-              `При $x=${x0}$ $u=${den}$; производная второго слагаемого $${2 * k}x$.`,
-              `At $x=${x0}$, $u=${den}$; the second term differentiates to $${2 * k}x$.`,
+              `$x=${x0}$ da $u=${den}$; ikkinchi hadning hosilasi $${cv(2 * k, 'x')}$.`,
+              `При $x=${x0}$ $u=${den}$; производная второго слагаемого $${cv(2 * k, 'x')}$.`,
+              `At $x=${x0}$, $u=${den}$; the second term differentiates to $${cv(2 * k, 'x')}$.`,
             ),
           ],
-          `(${a}*log(${b}*x+(${c}))+(${k})*x**2).diff(x).subs(x,${x0})`,
+          `(${a}*log(${b}*x${sN(c)})${sN(k)}*x**2).diff(x).subs(x,${x0})`,
           fracPlain(nn, den),
         );
       }
@@ -347,7 +347,7 @@ const derivative: SkillDef = {
         v = val(j, k, m);
       }
       v = Math.round(v * 2) / 2;
-      const arg = (c: number) => (c === 1 ? 'x' : `${c}x`);
+      const arg = (c: number) => (c === 1 ? 'x' : `${cv(c, 'x')}`);
       const f = `${co(a)}\\sin ${arg(k)}${term(b, `\\cos ${arg(m)}`)}`;
       const fp = `${a * k}\\cos ${arg(k)}${term(-b * m, `\\sin ${arg(m)}`)}`;
       const X = PI_LABEL[j] as string;
@@ -379,7 +379,7 @@ const derivative: SkillDef = {
             `Evaluate at the angles $${k}\\cdot${X}$ and $${m}\\cdot${X}$.`,
           ),
         ],
-        `(${a}*sin(${k}*x)+(${b})*cos(${m}*x)).diff(x).subs(x,pi/${j})`,
+        `(${a}*sin(${k}*x)${sN(b)}*cos(${m}*x)).diff(x).subs(x,pi/${j})`,
         fracPlain(Math.round(v * 2), 2),
       );
     },
@@ -404,7 +404,7 @@ function cubic(r: Rng) {
   const Dd = r.int(-9, 9);
   const f = (x: number) => sg * x ** 3 + B * x * x + C * x + Dd;
   const tex = poly([sg, 'x^3'], [B, 'x^2'], [C, 'x'], [Dd, '']);
-  const sym = `(${sg}*x**3+(${B})*x**2+(${C})*x+(${Dd}))`;
+  const sym = `(${sg}*x**3${sN(B)}*x**2${sN(C)}*x${sN(Dd)})`;
   const fp = poly([3 * sg, 'x^2'], [2 * B, 'x'], [C, '']);
   return { r1, r2, sg, f, tex, sym, fp, B, C, Dd };
 }
@@ -428,7 +428,7 @@ const derivativeApps: SkillDef = {
       const k = 2 * a * x0 + b;
       const y0 = a * x0 * x0 + b * x0 + c;
       const m = y0 - k * x0;
-      const sym = `(${a}*x**2+(${b})*x+(${c}))`;
+      const sym = `(${a}*x**2${sN(b)}*x${sN(c)})`;
       const what = askK ? 'k' : 'm';
       return num(
         T(
@@ -444,9 +444,9 @@ const derivativeApps: SkillDef = {
             `$f'(x)=${poly([2 * a, 'x'], [b, ''])}$, $k=f'(${x0})=${k}$; $f(${x0})=${y0}$.`,
           ),
           T(
-            `$y=${y0}+(${k})(x-(${x0}))=${poly([k, 'x'], [m, ''])}$, ya'ni $k=${k}$, $m=${m}$.`,
-            `$y=${y0}+(${k})(x-(${x0}))=${poly([k, 'x'], [m, ''])}$, т.е. $k=${k}$, $m=${m}$.`,
-            `$y=${y0}+(${k})(x-(${x0}))=${poly([k, 'x'], [m, ''])}$, so $k=${k}$, $m=${m}$.`,
+            `$y=${y0}${sN(k)}(x-${pN(x0)})=${poly([k, 'x'], [m, ''])}$, ya'ni $k=${k}$, $m=${m}$.`,
+            `$y=${y0}${sN(k)}(x-${pN(x0)})=${poly([k, 'x'], [m, ''])}$, т.е. $k=${k}$, $m=${m}$.`,
+            `$y=${y0}${sN(k)}(x-${pN(x0)})=${poly([k, 'x'], [m, ''])}$, so $k=${k}$, $m=${m}$.`,
           ),
         ],
         [
@@ -488,9 +488,9 @@ const derivativeApps: SkillDef = {
         ans,
         [
           T(
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$; kritik nuqtalar $x=${r1}$, $x=${r2}$.`,
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$; критические точки $x=${r1}$, $x=${r2}$.`,
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$; critical points $x=${r1}$, $x=${r2}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$; kritik nuqtalar $x=${r1}$, $x=${r2}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$; критические точки $x=${r1}$, $x=${r2}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$; critical points $x=${r1}$, $x=${r2}$.`,
           ),
           T(
             `$f'$ ishoralari: $${signs}$. Maksimum: $x=${maxPt}$, minimum: $x=${minPt}$.`,
@@ -551,9 +551,9 @@ const derivativeApps: SkillDef = {
         ans,
         [
           T(
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$, kritik nuqtalar: $${r1}$ va $${r2}$; kesmaga tegishlilari: $${crit.join(',\\ ') || '—'}$.`,
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$, критические точки: $${r1}$ и $${r2}$; на отрезке: $${crit.join(',\\ ') || '—'}$.`,
-            `$f'(x)=${fp}=${3 * sg}(x-(${r1}))(x-(${r2}))$, critical points $${r1}$ and $${r2}$; inside the interval: $${crit.join(',\\ ') || '—'}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$, kritik nuqtalar: $${r1}$ va $${r2}$; kesmaga tegishlilari: $${crit.join(',\\ ') || '—'}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$, критические точки: $${r1}$ и $${r2}$; на отрезке: $${crit.join(',\\ ') || '—'}$.`,
+            `$f'(x)=${fp}=${3 * sg}(x-${pN(r1)})(x-${pN(r2)})$, critical points $${r1}$ and $${r2}$; inside the interval: $${crit.join(',\\ ') || '—'}$.`,
           ),
           T(`Qiymatlar: $${list}$.`, `Значения: $${list}$.`, `Values: $${list}$.`),
           T(`Javob: $${ans}$.`, `Ответ: $${ans}$.`, `Answer: $${ans}$.`),
@@ -604,7 +604,7 @@ const integral: SkillDef = {
       const fT = poly([3 * a, 'x^2'], [2 * b, 'x'], [c, '']);
       const FT = poly([a, 'x^3'], [b, 'x^2'], [c, 'x']);
       const F = (x: number) => a * x ** 3 + b * x * x + c * x;
-      const fS = `(${3 * a}*x**2+(${2 * b})*x+(${c}))`;
+      const fS = `(${3 * a}*x**2${sN(2 * b)}*x${sN(c)})`;
       if (r.int(0, 1) === 0 || fT === '0') {
         const p = r.int(-2, 1);
         const q = p + r.int(1, 3);
@@ -623,9 +623,9 @@ const integral: SkillDef = {
               `Antiderivative: $F(x)=${FT}$.`,
             ),
             T(
-              `$F(${q})-F(${p})=${F(q)}-(${F(p)})=${v}$`,
-              `$F(${q})-F(${p})=${F(q)}-(${F(p)})=${v}$`,
-              `$F(${q})-F(${p})=${F(q)}-(${F(p)})=${v}$`,
+              `$F(${q})-F(${p})=${F(q)}-${pN(F(p))}=${v}$`,
+              `$F(${q})-F(${p})=${F(q)}-${pN(F(p))}=${v}$`,
+              `$F(${q})-F(${p})=${F(q)}-${pN(F(p))}=${v}$`,
             ),
           ],
           [
@@ -664,9 +664,9 @@ const integral: SkillDef = {
             `$F(x)=${FT}+C$; $F(${x1})=${F(x1)}+C=${y1}\\Rightarrow C=${C0}$.`,
           ),
           T(
-            `$F(${x2})=${F(x2)}+(${C0})=${v}$`,
-            `$F(${x2})=${F(x2)}+(${C0})=${v}$`,
-            `$F(${x2})=${F(x2)}+(${C0})=${v}$`,
+            `$F(${x2})=${F(x2)}${sN(C0)}=${v}$`,
+            `$F(${x2})=${F(x2)}${sN(C0)}=${v}$`,
+            `$F(${x2})=${F(x2)}${sN(C0)}=${v}$`,
           ),
         ],
         [
@@ -686,7 +686,7 @@ const integral: SkillDef = {
             `Then substitute $x=${x2}$.`,
           ),
         ],
-        `${fS}.integrate(x).subs(x,${x2})-${fS}.integrate(x).subs(x,${x1})+(${y1})`,
+        `${fS}.integrate(x).subs(x,${x2})-${fS}.integrate(x).subs(x,${x1})${sN(y1)}`,
       );
     },
     medium: (r) => {
@@ -709,14 +709,14 @@ const integral: SkillDef = {
         L ** 3 / 6,
         [
           T(
-            `Kesishish: $${par}=${line}\\Rightarrow (x-(${r1}))(x-(${r2}))=0$, $x=${r1}$, $x=${r2}$.`,
-            `Пересечения: $${par}=${line}\\Rightarrow (x-(${r1}))(x-(${r2}))=0$, $x=${r1}$, $x=${r2}$.`,
-            `Intersections: $${par}=${line}\\Rightarrow (x-(${r1}))(x-(${r2}))=0$, so $x=${r1}$, $x=${r2}$.`,
+            `Kesishish: $${par}=${line}\\Rightarrow (x-${pN(r1)})(x-${pN(r2)})=0$, $x=${r1}$, $x=${r2}$.`,
+            `Пересечения: $${par}=${line}\\Rightarrow (x-${pN(r1)})(x-${pN(r2)})=0$, $x=${r1}$, $x=${r2}$.`,
+            `Intersections: $${par}=${line}\\Rightarrow (x-${pN(r1)})(x-${pN(r2)})=0$, so $x=${r1}$, $x=${r2}$.`,
           ),
           T(
-            `Oraliqda to'g'ri chiziq yuqorida: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-(${r1}))^3}{6}=${frac(L ** 3, 6)}$.`,
-            `На отрезке прямая выше: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-(${r1}))^3}{6}=${frac(L ** 3, 6)}$.`,
-            `The line is on top in between: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-(${r1}))^3}{6}=${frac(L ** 3, 6)}$.`,
+            `Oraliqda to'g'ri chiziq yuqorida: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-${pN(r1)})^3}{6}=${frac(L ** 3, 6)}$.`,
+            `На отрезке прямая выше: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-${pN(r1)})^3}{6}=${frac(L ** 3, 6)}$.`,
+            `The line is on top in between: $S=\\int_{${r1}}^{${r2}}(${diff})\\,dx=\\frac{(${r2}-${pN(r1)})^3}{6}=${frac(L ** 3, 6)}$.`,
           ),
         ],
         [
@@ -731,12 +731,12 @@ const integral: SkillDef = {
             'Which graph is on top between the intersections? (Test a middle point.)',
           ),
           T(
-            `$S=\\int_{${r1}}^{${r2}}\\big((${line})-(${par})\\big)dx$.`,
-            `$S=\\int_{${r1}}^{${r2}}\\big((${line})-(${par})\\big)dx$.`,
-            `$S=\\int_{${r1}}^{${r2}}\\big((${line})-(${par})\\big)dx$.`,
+            `$S=\\int_{${r1}}^{${r2}}\\big(${pN(line)}-${pN(par)}\\big)dx$.`,
+            `$S=\\int_{${r1}}^{${r2}}\\big(${pN(line)}-${pN(par)}\\big)dx$.`,
+            `$S=\\int_{${r1}}^{${r2}}\\big(${pN(line)}-${pN(par)}\\big)dx$.`,
           ),
         ],
-        `((${Dl}*x+(${E}))-(x**2+(${B})*x+(${C}))).integrate((x,${r1},${r2}))`,
+        `((${Dl}*x${sN(E)})-(x**2${sN(B)}*x${sN(C)})).integrate((x,${r1},${r2}))`,
         fracPlain(L ** 3, 6),
       );
     },
@@ -834,7 +834,7 @@ const integral: SkillDef = {
               `Take the difference of values at $x=${o.upT}$ and $x=0$.`,
             ),
           ],
-          `(${o.s(a)}).integrate((x,0,${o.up}))`,
+          `${pN(o.s(a))}.integrate((x,0,${o.up}))`,
           fracPlain(a * o.n, o.d),
         );
       }
@@ -893,9 +893,9 @@ const integral: SkillDef = {
           a * (k - 1),
           [
             T(
-              `Boshlang'ich: $${a}e^x$.`,
-              `Первообразная: $${a}e^x$.`,
-              `Antiderivative: $${a}e^x$.`,
+              `Boshlang'ich: $${cv(a, 'e')}^x$.`,
+              `Первообразная: $${cv(a, 'e')}^x$.`,
+              `Antiderivative: $${cv(a, 'e')}^x$.`,
             ),
             T(
               `$${a}(e^{\\ln ${k}}-e^0)=${a}(${k}-1)=${a * (k - 1)}$`,
@@ -960,7 +960,7 @@ const integral: SkillDef = {
             'Take the positive root of the resulting quadratic.',
           ),
         ],
-        `Max(*solve(Eq((2*x+(${p})).integrate((x,0,t)),${m}),t))`,
+        `Max(*solve(Eq((2*x${sN(p)}).integrate((x,0,t)),${m}),t))`,
       );
     },
   },
@@ -1199,17 +1199,21 @@ const solidsRevolution: SkillDef = {
         ]),
         [
           T(
-            `$S_{yon}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${lat}\\pi$`,
-            `$S_{бок}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${lat}\\pi$`,
-            `$S_{lat}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${lat}\\pi$`,
+            `$S_{yon}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${cv(lat, '\\pi')}$`,
+            `$S_{бок}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${cv(lat, '\\pi')}$`,
+            `$S_{lat}=2\\pi rh=2\\pi\\cdot${rr}\\cdot${h}=${cv(lat, '\\pi')}$`,
           ),
           total
             ? T(
-                `$S=S_{yon}+2\\pi r^2=${lat}\\pi+${2 * rr * rr}\\pi=${tot}\\pi$`,
-                `$S=S_{бок}+2\\pi r^2=${lat}\\pi+${2 * rr * rr}\\pi=${tot}\\pi$`,
-                `$S=S_{lat}+2\\pi r^2=${lat}\\pi+${2 * rr * rr}\\pi=${tot}\\pi$`,
+                `$S=S_{yon}+2\\pi r^2=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}=${cv(tot, '\\pi')}$`,
+                `$S=S_{бок}+2\\pi r^2=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}=${cv(tot, '\\pi')}$`,
+                `$S=S_{lat}+2\\pi r^2=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}=${cv(tot, '\\pi')}$`,
               )
-            : T(`Javob: $${lat}\\pi$.`, `Ответ: $${lat}\\pi$.`, `Answer: $${lat}\\pi$.`),
+            : T(
+                `Javob: $${cv(lat, '\\pi')}$.`,
+                `Ответ: $${cv(lat, '\\pi')}$.`,
+                `Answer: $${cv(lat, '\\pi')}$.`,
+              ),
         ],
         [
           T(
@@ -1287,9 +1291,9 @@ const solidsRevolution: SkillDef = {
         [
           miss,
           T(
-            `$S_{yon}=\\pi rl=${lat}\\pi$${total ? `, $S=\\pi r(r+l)=${v}\\pi$` : ''}.`,
-            `$S_{бок}=\\pi rl=${lat}\\pi$${total ? `, $S=\\pi r(r+l)=${v}\\pi$` : ''}.`,
-            `$S_{lat}=\\pi rl=${lat}\\pi$${total ? `, $S=\\pi r(r+l)=${v}\\pi$` : ''}.`,
+            `$S_{yon}=\\pi rl=${cv(lat, '\\pi')}$${total ? `, $S=\\pi r(r+l)=${cv(v, '\\pi')}$` : ''}.`,
+            `$S_{бок}=\\pi rl=${cv(lat, '\\pi')}$${total ? `, $S=\\pi r(r+l)=${cv(v, '\\pi')}$` : ''}.`,
+            `$S_{lat}=\\pi rl=${cv(lat, '\\pi')}$${total ? `, $S=\\pi r(r+l)=${cv(v, '\\pi')}$` : ''}.`,
           ),
         ],
         [
@@ -1321,9 +1325,9 @@ const solidsRevolution: SkillDef = {
         const v = 4 * R2;
         return mc(
           T(
-            `Sharni markazidan $${d}$ masofada o'tgan tekislik bilan kesganda yuzi $${rho * rho}\\pi$ bo'lgan doira hosil bo'ldi. Sfera yuzini toping.`,
-            `Сечение шара плоскостью, удалённой от центра на $${d}$, имеет площадь $${rho * rho}\\pi$. Найдите площадь сферы.`,
-            `A plane at distance $${d}$ from the centre of a ball cuts a disc of area $${rho * rho}\\pi$. Find the area of the sphere.`,
+            `Sharni markazidan $${d}$ masofada o'tgan tekislik bilan kesganda yuzi $${cv(rho * rho, '\\pi')}$ bo'lgan doira hosil bo'ldi. Sfera yuzini toping.`,
+            `Сечение шара плоскостью, удалённой от центра на $${d}$, имеет площадь $${cv(rho * rho, '\\pi')}$. Найдите площадь сферы.`,
+            `A plane at distance $${d}$ from the centre of a ball cuts a disc of area $${cv(rho * rho, '\\pi')}$. Find the area of the sphere.`,
           ),
           piT(v),
           piOpts([
@@ -1336,11 +1340,15 @@ const solidsRevolution: SkillDef = {
           ]),
           [
             T(
-              `Kesim radiusi: $\\pi\\rho^2=${rho * rho}\\pi\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
-              `Радиус сечения: $\\pi\\rho^2=${rho * rho}\\pi\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
-              `Section radius: $\\pi\\rho^2=${rho * rho}\\pi\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
+              `Kesim radiusi: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
+              `Радиус сечения: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
+              `Section radius: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}\\Rightarrow\\rho=${rho}$; $R^2=\\rho^2+d^2=${rho * rho}+${d * d}=${R2}$.`,
             ),
-            T(`$S=4\\pi R^2=${v}\\pi$`, `$S=4\\pi R^2=${v}\\pi$`, `$S=4\\pi R^2=${v}\\pi$`),
+            T(
+              `$S=4\\pi R^2=${cv(v, '\\pi')}$`,
+              `$S=4\\pi R^2=${cv(v, '\\pi')}$`,
+              `$S=4\\pi R^2=${cv(v, '\\pi')}$`,
+            ),
           ],
           [
             T(
@@ -1387,9 +1395,9 @@ const solidsRevolution: SkillDef = {
             `The solid is a cone: $h=${a}$, $r=${b}$, slant height $l=\\sqrt{${a * a}+${b * b}}=${c}$.`,
           ),
           T(
-            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${v}\\pi$`,
-            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${v}\\pi$`,
-            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${v}\\pi$`,
+            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${cv(v, '\\pi')}$`,
+            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${cv(v, '\\pi')}$`,
+            `$S=\\pi r(r+l)=\\pi\\cdot${b}\\cdot(${b}+${c})=${cv(v, '\\pi')}$`,
           ),
         ],
         [
@@ -1551,9 +1559,9 @@ const volumes: SkillDef = {
               `$h=\\sqrt{l^2-r^2}=\\sqrt{${l * l}-${rr * rr}}=${h}$.`,
             ),
             T(
-              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${frac(n, 3)}\\pi$`,
-              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${frac(n, 3)}\\pi$`,
-              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${frac(n, 3)}\\pi$`,
+              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${cv(frac(n, 3), '\\pi')}$`,
+              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${cv(frac(n, 3), '\\pi')}$`,
+              `$V=\\frac13\\pi r^2h=\\frac13\\pi\\cdot${rr * rr}\\cdot${h}=${cv(frac(n, 3), '\\pi')}$`,
             ),
           ],
           [
@@ -1577,9 +1585,9 @@ const volumes: SkillDef = {
       const n = 4 * R ** 3;
       return mc(
         T(
-          `Sfera yuzi $${4 * R * R}\\pi$ ga teng. Shar hajmini toping.`,
-          `Площадь сферы равна $${4 * R * R}\\pi$. Найдите объём шара.`,
-          `A sphere has area $${4 * R * R}\\pi$. Find the volume of the ball.`,
+          `Sfera yuzi $${cv(4 * R * R, '\\pi')}$ ga teng. Shar hajmini toping.`,
+          `Площадь сферы равна $${cv(4 * R * R, '\\pi')}$. Найдите объём шара.`,
+          `A sphere has area $${cv(4 * R * R, '\\pi')}$. Find the volume of the ball.`,
         ),
         piT(n, 3),
         [
@@ -1592,14 +1600,14 @@ const volumes: SkillDef = {
         ],
         [
           T(
-            `$4\\pi R^2=${4 * R * R}\\pi\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
-            `$4\\pi R^2=${4 * R * R}\\pi\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
-            `$4\\pi R^2=${4 * R * R}\\pi\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
+            `$4\\pi R^2=${cv(4 * R * R, '\\pi')}\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
+            `$4\\pi R^2=${cv(4 * R * R, '\\pi')}\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
+            `$4\\pi R^2=${cv(4 * R * R, '\\pi')}\\Rightarrow R^2=${R * R}$, $R=${R}$.`,
           ),
           T(
-            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${frac(n, 3)}\\pi$`,
-            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${frac(n, 3)}\\pi$`,
-            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${frac(n, 3)}\\pi$`,
+            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${cv(frac(n, 3), '\\pi')}$`,
+            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${cv(frac(n, 3), '\\pi')}$`,
+            `$V=\\frac43\\pi R^3=\\frac43\\pi\\cdot${R ** 3}=${cv(frac(n, 3), '\\pi')}$`,
           ),
         ],
         [

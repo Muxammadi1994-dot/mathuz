@@ -1,6 +1,6 @@
 import type { Localized } from '../schema';
 import type { SkillDef } from '../gen/types';
-import { fmt, gcd } from '../gen/text';
+import { fmt, gcd, pN, sN, cv } from '../gen/text';
 import { num, T } from '../school/kit';
 
 /* ---------- small local helpers ---------- */
@@ -21,7 +21,7 @@ function rad(deg: number): string {
   const n = deg / g;
   const d = 180 / g;
   const a = Math.abs(n);
-  const top = a === 1 ? '\\pi' : `${a}\\pi`;
+  const top = a === 1 ? '\\pi' : `${cv(a, '\\pi')}`;
   const s = n < 0 ? '-' : '';
   return d === 1 ? `${s}${top}` : `${s}\\frac{${top}}{${d}}`;
 }
@@ -680,7 +680,7 @@ const parameter: SkillDef = {
           ),
           value,
           [
-            Z(`$D=(${p})^2-4a=${p * p}-4a$`),
+            Z(`$D=${pN(p)}^2-4a=${p * p}-4a$`),
             T(
               `Yagona ildiz $\\iff D=0$: $a=${value}$.`,
               `Единственный корень $\\iff D=0$: $a=${value}$.`,
@@ -700,7 +700,7 @@ const parameter: SkillDef = {
             ),
             Z(`$${p * p}-4a=0$`),
           ],
-          `solve(Eq((${p})**2-4*a,0),a)[0]`,
+          `solve(Eq(${pN(p)}**2-4*a,0),a)[0]`,
         );
       }
       if (kind === 1) {
@@ -719,14 +719,14 @@ const parameter: SkillDef = {
           value,
           [
             T(
-              `$a=0$: $${b}x${pm(c)}=0$ — chiziqli, bitta ildiz. Demak $a=0$ mos.`,
-              `$a=0$: $${b}x${pm(c)}=0$ — линейное, один корень. Значит, $a=0$ подходит.`,
-              `$a=0$: $${b}x${pm(c)}=0$ is linear with one root, so $a=0$ works.`,
+              `$a=0$: $${cv(b, 'x')}${pm(c)}=0$ — chiziqli, bitta ildiz. Demak $a=0$ mos.`,
+              `$a=0$: $${cv(b, 'x')}${pm(c)}=0$ — линейное, один корень. Значит, $a=0$ подходит.`,
+              `$a=0$: $${cv(b, 'x')}${pm(c)}=0$ is linear with one root, so $a=0$ works.`,
             ),
             T(
-              `$a\\ne0$: $D=${b * b}-4a\\cdot(${c})=0\\Rightarrow a=${value}$. Yig'indi: $0+(${value})=${value}$.`,
-              `$a\\ne0$: $D=${b * b}-4a\\cdot(${c})=0\\Rightarrow a=${value}$. Сумма: $0+(${value})=${value}$.`,
-              `$a\\ne0$: $D=${b * b}-4a\\cdot(${c})=0\\Rightarrow a=${value}$. Sum: $0+(${value})=${value}$.`,
+              `$a\\ne0$: $D=${b * b}-4a\\cdot ${pN(c)}=0\\Rightarrow a=${value}$. Yig'indi: $0${sN(value)}=${value}$.`,
+              `$a\\ne0$: $D=${b * b}-4a\\cdot ${pN(c)}=0\\Rightarrow a=${value}$. Сумма: $0${sN(value)}=${value}$.`,
+              `$a\\ne0$: $D=${b * b}-4a\\cdot ${pN(c)}=0\\Rightarrow a=${value}$. Sum: $0${sN(value)}=${value}$.`,
             ),
           ],
           [
@@ -746,7 +746,7 @@ const parameter: SkillDef = {
               `For $a\\ne0$ write the condition $D=0$.`,
             ),
           ],
-          `0+solve(Eq((${b})**2-4*a*(${c}),0),a)[0]`,
+          `0+solve(Eq(${pN(b)}**2-4*a*${pN(c)},0),a)[0]`,
         );
       }
       const p = r.nz(-9, 9);
@@ -768,9 +768,9 @@ const parameter: SkillDef = {
             `$D=${p * p}-4a>0\\iff a<${p * p}/4=${dp((p * p) / 4)}$.`,
           ),
           T(
-            `Butun $a$: $${L}\\le a\\le${Math.min(R, top)}$, soni $${Math.min(R, top)}-(${L})+1=${value}$.`,
-            `Целые $a$: $${L}\\le a\\le${Math.min(R, top)}$, их $${Math.min(R, top)}-(${L})+1=${value}$.`,
-            `Integers: $${L}\\le a\\le${Math.min(R, top)}$, that is $${Math.min(R, top)}-(${L})+1=${value}$.`,
+            `Butun $a$: $${L}\\le a\\le${Math.min(R, top)}$, soni $${Math.min(R, top)}-${pN(L)}+1=${value}$.`,
+            `Целые $a$: $${L}\\le a\\le${Math.min(R, top)}$, их $${Math.min(R, top)}-${pN(L)}+1=${value}$.`,
+            `Integers: $${L}\\le a\\le${Math.min(R, top)}$, that is $${Math.min(R, top)}-${pN(L)}+1=${value}$.`,
           ),
         ],
         [
@@ -786,7 +786,7 @@ const parameter: SkillDef = {
             `Count the integers with $a<${dp((p * p) / 4)}$ and $a\\ge${L}$.`,
           ),
         ],
-        `Min(${R},ceiling(Rational(${p * p},4))-1)-(${L})+1`,
+        `Min(${R},ceiling(Rational(${p * p},4))-1)-${pN(L)}+1`,
       );
     },
     medium: (r) => {
@@ -815,14 +815,14 @@ const parameter: SkillDef = {
             Z(`$${L}\\le a-${k},\\ a+${k}\\le${R}\\Rightarrow ${lo}\\le a\\le${hi}$`),
             T(
               askSum
-                ? `Yig'indi: $\\frac{(${lo}+${hi})\\cdot${cnt}}{2}=${value}$.`
-                : `Butun qiymatlar soni: $${hi}-(${lo})+1=${value}$.`,
+                ? `Yig'indi: $\\frac{(${lo}${sN(hi)})\\cdot${cnt}}{2}=${value}$.`
+                : `Butun qiymatlar soni: $${hi}-${pN(lo)}+1=${value}$.`,
               askSum
-                ? `Сумма: $\\frac{(${lo}+${hi})\\cdot${cnt}}{2}=${value}$.`
-                : `Количество целых: $${hi}-(${lo})+1=${value}$.`,
+                ? `Сумма: $\\frac{(${lo}${sN(hi)})\\cdot${cnt}}{2}=${value}$.`
+                : `Количество целых: $${hi}-${pN(lo)}+1=${value}$.`,
               askSum
-                ? `Sum: $\\frac{(${lo}+${hi})\\cdot${cnt}}{2}=${value}$.`
-                : `Number of integers: $${hi}-(${lo})+1=${value}$.`,
+                ? `Sum: $\\frac{(${lo}${sN(hi)})\\cdot${cnt}}{2}=${value}$.`
+                : `Number of integers: $${hi}-${pN(lo)}+1=${value}$.`,
             ),
           ],
           [
@@ -860,9 +860,9 @@ const parameter: SkillDef = {
           value,
           [
             T(
-              `Viyet: $x_1+x_2=${neg ? -m : m}$ (${neg ? 'manfiy' : 'musbat'}), $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
-              `Виет: $x_1+x_2=${neg ? -m : m}$ (${neg ? 'отрицательна' : 'положительна'}), $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
-              `Vieta: $x_1+x_2=${neg ? -m : m}$ (${neg ? 'negative' : 'positive'}), $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
+              `Viyet: $x_1+x_2=${neg ? -m : m}$ ${pN(neg ? 'manfiy' : 'musbat')}, $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
+              `Виет: $x_1+x_2=${neg ? -m : m}$ ${pN(neg ? 'отрицательна' : 'положительна')}, $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
+              `Vieta: $x_1+x_2=${neg ? -m : m}$ ${pN(neg ? 'negative' : 'positive')}, $x_1x_2=a${pm(-c).replace('+0', '').replace('-0', '')}>0\\Rightarrow a>${c}$.`,
             ),
             T(
               `$D=${m * m}-4(a${pm(-c).replace('+0', '').replace('-0', '')})>0\\Rightarrow a<${c}+${dc((m * m) / 4)}$. Butun $a$: $${c + 1},\\dots,${c + value}$ — jami $${value}$ ta.`,
@@ -928,7 +928,7 @@ const parameter: SkillDef = {
             `At what height does a horizontal line meet the graph 3 times?`,
           ),
         ],
-        `Abs((x**2-2*(${m})*x).subs(x,${m}))`,
+        `Abs((x**2-2*${pN(m)}*x).subs(x,${m}))`,
       );
     },
     hard: (r) => {
@@ -942,7 +942,7 @@ const parameter: SkillDef = {
         const N = D2 + r.int(5, 30);
         const value = sub === 0 ? N - D2 : (D2 * (D2 - 1)) / 2;
         const f = `x^2${cx(-(p + q))}${p * q === 0 ? '' : pm(p * q)}`;
-        const fS = `(x**2-(${p + q})*x+(${p * q}))`;
+        const fS = `(x**2-${pN(p + q)}*x${sN(p * q)})`;
         const qq =
           sub === 0
             ? T(
@@ -1093,7 +1093,7 @@ const parameter: SkillDef = {
             `$x=${mm}$ — всегда корень ($${mm}\\ne${c}$). Ровно один корень: $a=${mm}$ (корни совпали) или $a=${c}$ (корень выколот).`,
             `$x=${mm}$ is always a root ($${mm}\\ne${c}$). Exactly one root: $a=${mm}$ (roots coincide) or $a=${c}$ (the root is excluded).`,
           ),
-          Z(askProd ? `$${mm}\\cdot(${c})=${value}$` : `$${mm}+(${c})=${value}$`),
+          Z(askProd ? `$${mm}\\cdot ${pN(c)}=${value}$` : `$${mm}${sN(c)}=${value}$`),
         ],
         [
           T(
@@ -1112,7 +1112,7 @@ const parameter: SkillDef = {
             `Consider two cases: the roots coincide, or one of them makes the denominator zero.`,
           ),
         ],
-        askProd ? `(${mm})*(${c})` : `(${mm})+(${c})`,
+        askProd ? `${pN(mm)}*${pN(c)}` : `${pN(mm)}${sN(c)}`,
       );
     },
   },
@@ -1266,13 +1266,13 @@ const numberTheory: SkillDef = {
               `Эти числа — арифметическая прогрессия: первое $${first}$, последнее $${last}$, разность $${k}$; количество $\\frac{${last}-${first}}{${k}}+1=${cnt}$.`,
               `These numbers form an arithmetic progression: first $${first}$, last $${last}$, difference $${k}$; count $\\frac{${last}-${first}}{${k}}+1=${cnt}$.`,
             ),
-            Z(`$S=\\frac{(${first}+${last})\\cdot${cnt}}{2}=${value}$`),
+            Z(`$S=\\frac{(${first}${sN(last)})\\cdot${cnt}}{2}=${value}$`),
           ],
           [
             T(
-              `Sonlar $${k}m+${rem}$ ko'rinishida — arifmetik progressiya.`,
-              `Числа имеют вид $${k}m+${rem}$ — арифметическая прогрессия.`,
-              `The numbers have the form $${k}m+${rem}$ — an arithmetic progression.`,
+              `Sonlar $${cv(k, 'm')}+${rem}$ ko'rinishida — arifmetik progressiya.`,
+              `Числа имеют вид $${cv(k, 'm')}+${rem}$ — арифметическая прогрессия.`,
+              `The numbers have the form $${cv(k, 'm')}+${rem}$ — an arithmetic progression.`,
             ),
             T(
               `$100$ dan katta yoki teng eng kichigini va $999$ dan kichik yoki teng eng kattasini toping.`,
@@ -1319,14 +1319,14 @@ const numberTheory: SkillDef = {
           value,
           [
             T(
-              `$${m1}k+${r1}$ ko'rinishidagi sonlarni tekshiramiz: $${n0}$ ni $${m2}$ ga bo'lganda qoldiq $${r2}$ — mos.`,
-              `Перебираем числа вида $${m1}k+${r1}$: $${n0}$ при делении на $${m2}$ даёт остаток $${r2}$ — подходит.`,
-              `Check numbers of the form $${m1}k+${r1}$: $${n0}$ leaves remainder $${r2}$ mod $${m2}$ — it works.`,
+              `$${cv(m1, 'k')}+${r1}$ ko'rinishidagi sonlarni tekshiramiz: $${n0}$ ni $${m2}$ ga bo'lganda qoldiq $${r2}$ — mos.`,
+              `Перебираем числа вида $${cv(m1, 'k')}+${r1}$: $${n0}$ при делении на $${m2}$ даёт остаток $${r2}$ — подходит.`,
+              `Check numbers of the form $${cv(m1, 'k')}+${r1}$: $${n0}$ leaves remainder $${r2}$ mod $${m2}$ — it works.`,
             ),
             T(
-              `Barcha yechimlar: $${n0}+${M}t$ (chunki $\\mathrm{EKUK}(${m1},${m2})=${M}$)${three ? `; $100$ dan katta eng kichigi $${value}$` : ''}.`,
-              `Все решения: $${n0}+${M}t$ (так как $\\text{НОК}(${m1},${m2})=${M}$)${three ? `; наименьшее трёхзначное — $${value}$` : ''}.`,
-              `All solutions: $${n0}+${M}t$ (since $\\mathrm{lcm}(${m1},${m2})=${M}$)${three ? `; the smallest three-digit one is $${value}$` : ''}.`,
+              `Barcha yechimlar: $${n0}+${cv(M, 't')}$ (chunki $\\mathrm{EKUK}(${m1},${m2})=${M}$)${three ? `; $100$ dan katta eng kichigi $${value}$` : ''}.`,
+              `Все решения: $${n0}+${cv(M, 't')}$ (так как $\\text{НОК}(${m1},${m2})=${M}$)${three ? `; наименьшее трёхзначное — $${value}$` : ''}.`,
+              `All solutions: $${n0}+${cv(M, 't')}$ (since $\\mathrm{lcm}(${m1},${m2})=${M}$)${three ? `; the smallest three-digit one is $${value}$` : ''}.`,
             ),
           ],
           [

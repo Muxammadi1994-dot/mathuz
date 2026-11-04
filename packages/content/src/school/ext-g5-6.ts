@@ -1,5 +1,5 @@
 import type { SkillDef } from '../gen/types';
-import { fmt, frac, fracPlain } from '../gen/text';
+import { fmt, frac, fracPlain, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from './kit';
 
 /** Russian noun agreement with a count: 1 ученик, 2 ученика, 5 учеников. */
@@ -17,7 +17,7 @@ const dp = (x: number) => fmt(x);
 /** Signed number inside a sum: 3 → "+ 3", -3 → "- 3". */
 const sg = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
 /** Number in brackets when negative. */
-const pb = (n: number) => (n < 0 ? `(${n})` : `${n}`);
+const pb = (n: number) => (n < 0 ? `${pN(n)}` : `${n}`);
 
 // ───────────────────────────── Triangles and their types ─────────────────────────────
 const triangleTypes: SkillDef = {
@@ -415,7 +415,7 @@ const equations5: SkillDef = {
         ver = `${x + a} - ${a}`;
       } else if (kind === 3) {
         const k = r.int(2, 9);
-        eq = `${k}x = ${k * x}`;
+        eq = `${cv(k, 'x')} = ${k * x}`;
         step = `x = ${k * x} : ${k} = ${x}`;
         rule = [
           "Ko'paytuvchi = ko'paytma : ko'paytuvchi.",
@@ -468,12 +468,12 @@ const equations5: SkillDef = {
       let s1 = '';
       let ver = '';
       if (kind === 0) {
-        eq = `${k}x + ${b} = ${k * x + b}`;
-        s1 = `${k}x = ${k * x + b} - ${b} = ${k * x}`;
+        eq = `${cv(k, 'x')} + ${b} = ${k * x + b}`;
+        s1 = `${cv(k, 'x')} = ${k * x + b} - ${b} = ${k * x}`;
         ver = `(${k * x + b} - ${b})/${k}`;
       } else if (kind === 1) {
-        eq = `${k}x - ${b} = ${k * x - b}`;
-        s1 = `${k}x = ${k * x - b} + ${b} = ${k * x}`;
+        eq = `${cv(k, 'x')} - ${b} = ${k * x - b}`;
+        s1 = `${cv(k, 'x')} = ${k * x - b} + ${b} = ${k * x}`;
         ver = `(${k * x - b} + ${b})/${k}`;
       } else if (kind === 2) {
         eq = `(x + ${b})\\cdot ${k} = ${(x + b) * k}`;
@@ -526,26 +526,34 @@ const equations5: SkillDef = {
         const b = r.int(2, 9);
         const c = r.int(5, 60);
         const d = (a + b) * x - c;
-        eq = `${a}x + ${b}x - ${c} = ${d}`;
-        st = [`${a + b}x - ${c} = ${d}`, `${a + b}x = ${d + c}`, `x = ${d + c} : ${a + b} = ${x}`];
+        eq = `${cv(a, 'x')} + ${cv(b, 'x')} - ${c} = ${d}`;
+        st = [
+          `${cv(a + b, 'x')} - ${c} = ${d}`,
+          `${cv(a + b, 'x')} = ${d + c}`,
+          `x = ${d + c} : ${a + b} = ${x}`,
+        ];
         ver = `(${d} + ${c})/(${a} + ${b})`;
       } else if (kind === 1) {
         const b = r.int(2, 7);
         const a = r.int(b + 2, 15);
         const c = r.int(5, 60);
         const d = (a - b) * x + c;
-        eq = `${a}x - ${b}x + ${c} = ${d}`;
-        st = [`${a - b}x + ${c} = ${d}`, `${a - b}x = ${d - c}`, `x = ${d - c} : ${a - b} = ${x}`];
+        eq = `${cv(a, 'x')} - ${cv(b, 'x')} + ${c} = ${d}`;
+        st = [
+          `${cv(a - b, 'x')} + ${c} = ${d}`,
+          `${cv(a - b, 'x')} = ${d - c}`,
+          `x = ${d - c} : ${a - b} = ${x}`,
+        ];
         ver = `(${d} - ${c})/(${a} - ${b})`;
       } else {
         const k = r.int(2, 6);
         const m = r.int(2, 9);
         const b = r.int(1, m * x - 1);
         const c = k * (m * x - b);
-        eq = `${k}\\cdot (${m}x - ${b}) = ${c}`;
+        eq = `${k}\\cdot (${cv(m, 'x')} - ${b}) = ${c}`;
         st = [
-          `${m}x - ${b} = ${c} : ${k} = ${m * x - b}`,
-          `${m}x = ${m * x - b} + ${b} = ${m * x}`,
+          `${cv(m, 'x')} - ${b} = ${c} : ${k} = ${m * x - b}`,
+          `${cv(m, 'x')} = ${m * x - b} + ${b} = ${m * x}`,
           `x = ${m * x} : ${m} = ${x}`,
         ];
         ver = `(${c}/${k} + ${b})/${m}`;
@@ -878,7 +886,7 @@ const charts: SkillDef = {
       return num(
         T(
           `Ustunli diagrammada do'konda bir kunda sotilgan mevalar ko'rsatilgan: ${list(0)}. ${items[hi]![0]} ${items[lo]![0]}dan necha kg ko'p sotilgan?`,
-          `Столбчатая диаграмма показывает, сколько фруктов продал магазин за день: ${listRu}. На сколько кг больше продано (${items[hi]![1]}), чем (${items[lo]![1]})?`,
+          `Столбчатая диаграмма показывает, сколько фруктов продал магазин за день: ${listRu}. На сколько кг больше продано ${pN(items[hi]![1])}, чем ${pN(items[lo]![1])}?`,
           `A bar chart shows fruit sold by a shop in one day: ${list(2)}. How many more kg of ${items[hi]![2]} than ${items[lo]![2]} were sold?`,
         ),
         dif,
@@ -1081,7 +1089,7 @@ const mean: SkillDef = {
           T(`Nechta son bor? — ${n} ta.`, `Сколько чисел? — ${n}.`, `How many numbers? — ${n}.`),
           S(`$${sum} : ${n}$`),
         ],
-        `(${vals.join(' + ')})/${n}`,
+        `${pN(vals.join(' + '))}/${n}`,
       );
     },
     medium: (r) => {
@@ -1379,21 +1387,21 @@ const symmetry: SkillDef = {
         stemRu = `Найдите сумму координат точки $B$, симметричной точке $A(${a};\\,${b})$ относительно точки $M(${p};\\,${q})$.`;
         stemEn = `Find the sum of the coordinates of point $B$ symmetric to $A(${a};\\,${b})$ about the point $M(${p};\\,${q})$.`;
         rule = `B = (2\\cdot ${pb(p)} - ${pb(a)};\\ 2\\cdot ${pb(q)} - ${pb(b)})`;
-        ver = `2*(${p}) - (${a}) + 2*(${q}) - (${b})`;
+        ver = `2*${pN(p)} -${pN(a)} + 2*${pN(q)} -${pN(b)}`;
       } else if (mode === 1) {
         img = [2 * p - a, b];
         stemUz = `$A(${a};\\,${b})$ nuqtaga $x = ${p}$ to'g'ri chiziqqa nisbatan simmetrik $B$ nuqta koordinatalari yig'indisini toping.`;
         stemRu = `Найдите сумму координат точки $B$, симметричной точке $A(${a};\\,${b})$ относительно прямой $x = ${p}$.`;
         stemEn = `Find the sum of the coordinates of point $B$ symmetric to $A(${a};\\,${b})$ about the line $x = ${p}$.`;
         rule = `B = (2\\cdot ${pb(p)} - ${pb(a)};\\ ${b})`;
-        ver = `2*(${p}) - (${a}) + (${b})`;
+        ver = `2*${pN(p)} -${pN(a)} ${sN(b)}`;
       } else {
         img = [a, 2 * q - b];
         stemUz = `$A(${a};\\,${b})$ nuqtaga $y = ${q}$ to'g'ri chiziqqa nisbatan simmetrik $B$ nuqta koordinatalari yig'indisini toping.`;
         stemRu = `Найдите сумму координат точки $B$, симметричной точке $A(${a};\\,${b})$ относительно прямой $y = ${q}$.`;
         stemEn = `Find the sum of the coordinates of point $B$ symmetric to $A(${a};\\,${b})$ about the line $y = ${q}$.`;
         rule = `B = (${a};\\ 2\\cdot ${pb(q)} - ${pb(b)})`;
-        ver = `(${a}) + 2*(${q}) - (${b})`;
+        ver = `${pN(a)} + 2*${pN(q)} -${pN(b)}`;
       }
       const sum = img[0] + img[1];
       return num(
@@ -1579,7 +1587,7 @@ const perpParallel: SkillDef = {
         ),
         small,
         [
-          S(`$${m}k + ${n}k = 180$, $k = ${180 / (m + n)}$`),
+          S(`$${cv(m, 'k')} + ${cv(n, 'k')} = 180$, $k = ${180 / (m + n)}$`),
           S(`$${m}\\cdot ${180 / (m + n)} = ${small}$`),
         ],
         [
@@ -1589,9 +1597,9 @@ const perpParallel: SkillDef = {
             'Co-interior angles add up to $180^\\circ$.',
           ),
           T(
-            `Burchaklarni $${m}k$ va $${n}k$ deb belgilang.`,
-            `Обозначьте углы $${m}k$ и $${n}k$.`,
-            `Write the angles as $${m}k$ and $${n}k$.`,
+            `Burchaklarni $${cv(m, 'k')}$ va $${cv(n, 'k')}$ deb belgilang.`,
+            `Обозначьте углы $${cv(m, 'k')}$ и $${cv(n, 'k')}$.`,
+            `Write the angles as $${cv(m, 'k')}$ and $${cv(n, 'k')}$.`,
           ),
           S(`$180 : ${m + n}$`),
         ],
@@ -1653,9 +1661,9 @@ const perpParallel: SkillDef = {
         v,
         [
           T(
-            `Vertikal burchaklar teng, demak bular qo'shni burchaklar: $x + ${k}x = 180$.`,
-            `Вертикальные углы равны, значит, это смежные углы: $x + ${k}x = 180$.`,
-            `Vertical angles are equal, so these are adjacent angles: $x + ${k}x = 180$.`,
+            `Vertikal burchaklar teng, demak bular qo'shni burchaklar: $x + ${cv(k, 'x')} = 180$.`,
+            `Вертикальные углы равны, значит, это смежные углы: $x + ${cv(k, 'x')} = 180$.`,
+            `Vertical angles are equal, so these are adjacent angles: $x + ${cv(k, 'x')} = 180$.`,
           ),
           S(`$x = 180 : ${k + 1} = ${v}$`),
         ],
@@ -1670,7 +1678,7 @@ const perpParallel: SkillDef = {
             'Они смежные: в сумме $180^\\circ$.',
             'They are adjacent: they add up to $180^\\circ$.',
           ),
-          S(`$x + ${k}x = 180$`),
+          S(`$x + ${cv(k, 'x')} = 180$`),
         ],
         `180/(${k} + 1)`,
       );
@@ -1701,13 +1709,15 @@ const expressions: SkillDef = {
       const v = coef * k;
       return num(
         T(
-          `Ifodani soddalashtiring va $x = ${k}$ dagi qiymatini toping: $${a}x + ${b}x - ${c}x$`,
-          `Упростите выражение и найдите его значение при $x = ${k}$: $${a}x + ${b}x - ${c}x$`,
-          `Simplify and find the value at $x = ${k}$: $${a}x + ${b}x - ${c}x$`,
+          `Ifodani soddalashtiring va $x = ${k}$ dagi qiymatini toping: $${cv(a, 'x')} + ${cv(b, 'x')} - ${cv(c, 'x')}$`,
+          `Упростите выражение и найдите его значение при $x = ${k}$: $${cv(a, 'x')} + ${cv(b, 'x')} - ${cv(c, 'x')}$`,
+          `Simplify and find the value at $x = ${k}$: $${cv(a, 'x')} + ${cv(b, 'x')} - ${cv(c, 'x')}$`,
         ),
         v,
         [
-          S(`$${a}x + ${b}x - ${c}x = (${a} + ${b} - ${c})x = ${coef}x$`),
+          S(
+            `$${cv(a, 'x')} + ${cv(b, 'x')} - ${cv(c, 'x')} = (${a} + ${b} - ${c})x = ${cv(coef, 'x')}$`,
+          ),
           S(`$${coef}\\cdot ${k} = ${v}$`),
         ],
         [
@@ -1721,7 +1731,7 @@ const expressions: SkillDef = {
             'Сложите и вычтите коэффициенты.',
             'Add and subtract the coefficients.',
           ),
-          S(`$${coef}x$, $x = ${k}$`),
+          S(`$${cv(coef, 'x')}$, $x = ${k}$`),
         ],
         `(${a}*x + ${b}*x - ${c}*x).subs(x, ${k})`,
       );
@@ -1735,10 +1745,10 @@ const expressions: SkillDef = {
       const d = r.int(1, 9);
       const A = p * a - q * c;
       const B = p * b + q * d;
-      const expr = `${p}(${a === 1 ? '' : a}x + ${b}) - ${q}(${c === 1 ? '' : c}x - ${d})`;
+      const expr = `${p}(${cv(a === 1 ? '' : a, 'x')} + ${b}) - ${q}(${cv(c === 1 ? '' : c, 'x')} - ${d})`;
       const askCoef = r.int(0, 1) === 0;
-      const sx = `${p * a}x + ${p * b} - ${q * c}x + ${q * d}`;
-      const res = `${A === 0 ? '' : `${A === 1 ? '' : A === -1 ? '-' : A}x `}${A === 0 ? B : sg(B)}`;
+      const sx = `${cv(p * a, 'x')} + ${p * b} - ${cv(q * c, 'x')} + ${q * d}`;
+      const res = `${A === 0 ? '' : `${cv(A === 1 ? '' : A === -1 ? '-' : A, 'x')} `}${A === 0 ? B : sg(B)}`;
       if (askCoef)
         return num(
           T(
@@ -1759,7 +1769,7 @@ const expressions: SkillDef = {
               `После «−» знаки меняются: $-${q}\\cdot(-${d}) = +${q * d}$.`,
               `After "−" signs flip: $-${q}\\cdot(-${d}) = +${q * d}$.`,
             ),
-            S(`$${p * a}x - ${q * c}x$`),
+            S(`$${cv(p * a, 'x')} - ${cv(q * c, 'x')}$`),
           ],
           `expand(${p}*(${a}*x + ${b}) - ${q}*(${c}*x - ${d})).coeff(x)`,
         );
@@ -1803,17 +1813,19 @@ const expressions: SkillDef = {
         const cst = -a * b + c * e;
         return num(
           T(
-            `$p$ ning qanday qiymatida $${a}(px - ${b}) - ${c}(${d}x - ${e})$ ifodaning qiymati $x$ ga bog'liq bo'lmaydi?`,
-            `При каком значении $p$ значение выражения $${a}(px - ${b}) - ${c}(${d}x - ${e})$ не зависит от $x$?`,
-            `For which value of $p$ does the value of $${a}(px - ${b}) - ${c}(${d}x - ${e})$ not depend on $x$?`,
+            `$p$ ning qanday qiymatida $${a}(px - ${b}) - ${c}(${cv(d, 'x')} - ${e})$ ifodaning qiymati $x$ ga bog'liq bo'lmaydi?`,
+            `При каком значении $p$ значение выражения $${a}(px - ${b}) - ${c}(${cv(d, 'x')} - ${e})$ не зависит от $x$?`,
+            `For which value of $p$ does the value of $${a}(px - ${b}) - ${c}(${cv(d, 'x')} - ${e})$ not depend on $x$?`,
           ),
           p,
           [
-            S(`$${a}px - ${a * b} - ${c * d}x + ${c * e} = (${a}p - ${c * d})x ${sg(cst)}$`),
+            S(
+              `$${a}px - ${a * b} - ${cv(c * d, 'x')} + ${c * e} = (${cv(a, 'p')} - ${c * d})x ${sg(cst)}$`,
+            ),
             T(
-              `$x$ oldidagi koeffitsiyent nol bo'lishi kerak: $${a}p = ${c * d}$, $p = ${p}$.`,
-              `Коэффициент при $x$ должен быть нулём: $${a}p = ${c * d}$, $p = ${p}$.`,
-              `The coefficient of $x$ must be zero: $${a}p = ${c * d}$, $p = ${p}$.`,
+              `$x$ oldidagi koeffitsiyent nol bo'lishi kerak: $${cv(a, 'p')} = ${c * d}$, $p = ${p}$.`,
+              `Коэффициент при $x$ должен быть нулём: $${cv(a, 'p')} = ${c * d}$, $p = ${p}$.`,
+              `The coefficient of $x$ must be zero: $${cv(a, 'p')} = ${c * d}$, $p = ${p}$.`,
             ),
           ],
           [
@@ -1843,18 +1855,20 @@ const expressions: SkillDef = {
       const v = A * k + B;
       return num(
         T(
-          `Ifodani soddalashtiring va $x = ${k}$ dagi qiymatini toping: $${a} - (${b}x - (${c} - ${d}x))$`,
-          `Упростите выражение и найдите его значение при $x = ${k}$: $${a} - (${b}x - (${c} - ${d}x))$`,
-          `Simplify and evaluate at $x = ${k}$: $${a} - (${b}x - (${c} - ${d}x))$`,
+          `Ifodani soddalashtiring va $x = ${k}$ dagi qiymatini toping: $${a} - (${cv(b, 'x')} - (${c} - ${cv(d, 'x')}))$`,
+          `Упростите выражение и найдите его значение при $x = ${k}$: $${a} - (${cv(b, 'x')} - (${c} - ${cv(d, 'x')}))$`,
+          `Simplify and evaluate at $x = ${k}$: $${a} - (${cv(b, 'x')} - (${c} - ${cv(d, 'x')}))$`,
         ),
         v,
         [
           T(
-            `Ichki qavsdan boshlaymiz: $${b}x - (${c} - ${d}x) = ${b}x - ${c} + ${d}x = ${b + d}x - ${c}$.`,
-            `Начинаем с внутренней скобки: $${b}x - (${c} - ${d}x) = ${b}x - ${c} + ${d}x = ${b + d}x - ${c}$.`,
-            `Start with the inner bracket: $${b}x - (${c} - ${d}x) = ${b}x - ${c} + ${d}x = ${b + d}x - ${c}$.`,
+            `Ichki qavsdan boshlaymiz: $${cv(b, 'x')} - (${c} - ${cv(d, 'x')}) = ${cv(b, 'x')} - ${c} + ${cv(d, 'x')} = ${cv(b + d, 'x')} - ${c}$.`,
+            `Начинаем с внутренней скобки: $${cv(b, 'x')} - (${c} - ${cv(d, 'x')}) = ${cv(b, 'x')} - ${c} + ${cv(d, 'x')} = ${cv(b + d, 'x')} - ${c}$.`,
+            `Start with the inner bracket: $${cv(b, 'x')} - (${c} - ${cv(d, 'x')}) = ${cv(b, 'x')} - ${c} + ${cv(d, 'x')} = ${cv(b + d, 'x')} - ${c}$.`,
           ),
-          S(`$${a} - (${b + d}x - ${c}) = ${a} - ${b + d}x + ${c} = ${B} - ${b + d}x$`),
+          S(
+            `$${a} - (${cv(b + d, 'x')} - ${c}) = ${a} - ${cv(b + d, 'x')} + ${c} = ${B} - ${cv(b + d, 'x')}$`,
+          ),
           S(`$${B} - ${b + d}\\cdot ${pb(k)} = ${v}$`),
         ],
         [
@@ -1868,7 +1882,7 @@ const expressions: SkillDef = {
             'При каждом «−(...)» меняются все знаки внутри.',
             'Every "−(...)" flips all signs inside.',
           ),
-          S(`$${B} - ${b + d}x$`),
+          S(`$${B} - ${cv(b + d, 'x')}$`),
         ],
         `(${a} - (${b}*x - (${c} - ${d}*x))).subs(x, ${k})`,
       );
@@ -1937,11 +1951,11 @@ const equationProblems: SkillDef = {
         x,
         [
           T(
-            `Kichik son $x$, katta son $${k}x$: $x + ${k}x = ${Ssum}$.`,
-            `Меньшее $x$, большее $${k}x$: $x + ${k}x = ${Ssum}$.`,
-            `Smaller $x$, larger $${k}x$: $x + ${k}x = ${Ssum}$.`,
+            `Kichik son $x$, katta son $${cv(k, 'x')}$: $x + ${cv(k, 'x')} = ${Ssum}$.`,
+            `Меньшее $x$, большее $${cv(k, 'x')}$: $x + ${cv(k, 'x')} = ${Ssum}$.`,
+            `Smaller $x$, larger $${cv(k, 'x')}$: $x + ${cv(k, 'x')} = ${Ssum}$.`,
           ),
-          S(`$${k + 1}x = ${Ssum}$, $x = ${x}$`),
+          S(`$${cv(k + 1, 'x')} = ${Ssum}$, $x = ${x}$`),
         ],
         [
           T(
@@ -1949,8 +1963,12 @@ const equationProblems: SkillDef = {
             'Обозначьте меньшее число через $x$.',
             'Let the smaller number be $x$.',
           ),
-          T(`Katta son — $${k}x$.`, `Большее — $${k}x$.`, `The larger is $${k}x$.`),
-          S(`$${k + 1}x = ${Ssum}$`),
+          T(
+            `Katta son — $${cv(k, 'x')}$.`,
+            `Большее — $${cv(k, 'x')}$.`,
+            `The larger is $${cv(k, 'x')}$.`,
+          ),
+          S(`$${cv(k + 1, 'x')} = ${Ssum}$`),
         ],
         `${Ssum}/(${k} + 1)`,
       );
@@ -1970,11 +1988,11 @@ const equationProblems: SkillDef = {
           x,
           [
             T(
-              `Ikkinchi javonda $x$, birinchisida $${a}x$: $${a}x - ${m} = x + ${n}$.`,
-              `На второй $x$, на первой $${a}x$: $${a}x - ${m} = x + ${n}$.`,
-              `Second shelf $x$, first $${a}x$: $${a}x - ${m} = x + ${n}$.`,
+              `Ikkinchi javonda $x$, birinchisida $${cv(a, 'x')}$: $${cv(a, 'x')} - ${m} = x + ${n}$.`,
+              `На второй $x$, на первой $${cv(a, 'x')}$: $${cv(a, 'x')} - ${m} = x + ${n}$.`,
+              `Second shelf $x$, first $${cv(a, 'x')}$: $${cv(a, 'x')} - ${m} = x + ${n}$.`,
             ),
-            S(`$${a - 1}x = ${m + n}$, $x = ${x}$`),
+            S(`$${cv(a - 1, 'x')} = ${m + n}$, $x = ${x}$`),
           ],
           [
             T(
@@ -1987,7 +2005,7 @@ const equationProblems: SkillDef = {
               'Запишите количества после изменений и приравняйте.',
               'Write both amounts after the changes and set them equal.',
             ),
-            S(`$${a}x - ${m} = x + ${n}$`),
+            S(`$${cv(a, 'x')} - ${m} = x + ${n}$`),
           ],
           `(${m} + ${n})/(${a} - 1)`,
         );
@@ -2022,7 +2040,9 @@ const equationProblems: SkillDef = {
             `Через $x$ лет: $${a} + x = ${k}(${b} + x)$.`,
             `In $x$ years: $${a} + x = ${k}(${b} + x)$.`,
           ),
-          S(`$${a} + x = ${k * b} + ${k}x$, $${k - 1}x = ${a - k * b}$, $x = ${x}$`),
+          S(
+            `$${a} + x = ${k * b} + ${cv(k, 'x')}$, $${cv(k - 1, 'x')} = ${a - k * b}$, $x = ${x}$`,
+          ),
         ],
         [
           T(
@@ -2059,7 +2079,9 @@ const equationProblems: SkillDef = {
               `Купюр по 5000 — $x$, по ${small} — $${nTot} - x$: $5000x + ${small}(${nTot} - x) = ${C}$.`,
               `$x$ notes of 5000 and $${nTot} - x$ of ${small}: $5000x + ${small}(${nTot} - x) = ${C}$.`,
             ),
-            S(`$${5000 - small}x = ${C} - ${small * nTot} = ${C - small * nTot}$, $x = ${y}$`),
+            S(
+              `$${cv(5000 - small, 'x')} = ${C} - ${small * nTot} = ${C - small * nTot}$, $x = ${y}$`,
+            ),
           ],
           [
             T(
@@ -2102,8 +2124,10 @@ const equationProblems: SkillDef = {
         ),
         x,
         [
-          S(`$x + (x + ${d}) + (${k}x${eTerm ? ` - ${e}` : ''}) = ${P}$`),
-          S(`$${k + 2}x ${sg(d - eTerm)} = ${P}$, $${k + 2}x = ${P - d + eTerm}$, $x = ${x}$`),
+          S(`$x + (x + ${d}) + (${cv(k, 'x')}${eTerm ? ` - ${e}` : ''}) = ${P}$`),
+          S(
+            `$${cv(k + 2, 'x')} ${sg(d - eTerm)} = ${P}$, $${cv(k + 2, 'x')} = ${P - d + eTerm}$, $x = ${x}$`,
+          ),
         ],
         [
           T(
@@ -2116,7 +2140,7 @@ const equationProblems: SkillDef = {
             'Выразите остальные стороны через $x$ и сложите.',
             'Express the other sides through $x$ and add them.',
           ),
-          S(`$${k + 2}x ${sg(d - eTerm)} = ${P}$`),
+          S(`$${cv(k + 2, 'x')} ${sg(d - eTerm)} = ${P}$`),
         ],
         `(${P} - ${d} + ${eTerm})/(${k} + 2)`,
       );

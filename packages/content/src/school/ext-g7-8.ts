@@ -1,11 +1,11 @@
 import type { Localized } from '../schema';
 import type { SkillDef } from '../gen/types';
-import { fmt, poly } from '../gen/text';
+import { fmt, poly, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from './kit';
 
 /** Same text in all three languages (pure formulas). */
 const S = (s: string) => T(s, s, s);
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 const sumOf = (a: number[]) => a.reduce((s, v) => s + v, 0);
 
 /** A two-row frequency table rendered with KaTeX `array`, headers localized. */
@@ -834,7 +834,7 @@ const functionConcept: SkillDef = {
             ),
             S(`$${a}\\cdot ${par(x0)}$`),
           ],
-          `${a}*(${x0}) + (${b})`,
+          `${a}*${pN(x0)} ${sN(b)}`,
         );
       }
       const a = r.nz(-3, 3);
@@ -865,7 +865,7 @@ const functionConcept: SkillDef = {
           ),
           S(`$${par(x0)}^2 = ${x0 * x0}$`),
         ],
-        `${a}*(${x0})**2 + (${c})`,
+        `${a}*${pN(x0)}**2 ${sN(c)}`,
       );
     },
     medium: (r) => {
@@ -896,7 +896,7 @@ const functionConcept: SkillDef = {
               `Move the constant to the right and divide by $${k}$.`,
             ),
           ],
-          `solve(${k}*x + (${b}) - (${v}), x)[0]`,
+          `solve(${k}*x ${sN(b)} -${pN(v)}, x)[0]`,
         );
       }
       const p = r.nz(-6, 6);
@@ -914,7 +914,7 @@ const functionConcept: SkillDef = {
             `Подставляем координаты точки: $${q} = a\\cdot ${par(p)} ${b < 0 ? '-' : '+'} ${Math.abs(b)}$.`,
             `Substitute the point: $${q} = a\\cdot ${par(p)} ${b < 0 ? '-' : '+'} ${Math.abs(b)}$.`,
           ),
-          S(`$${p}a = ${q - b} \\Rightarrow a = ${k}$`),
+          S(`$${cv(p, 'a')} = ${q - b} \\Rightarrow a = ${k}$`),
         ],
         [
           T(
@@ -923,9 +923,9 @@ const functionConcept: SkillDef = {
             'If a point is on the graph, its coordinates satisfy the formula.',
           ),
           T(
-            `$x = ${p}$, $y = ${q}$ ni qo'ying.`,
-            `Подставьте $x = ${p}$, $y = ${q}$.`,
-            `Substitute $x = ${p}$, $y = ${q}$.`,
+            `$(${p}; ${q})$ nuqtaning koordinatalarini $y = ax ${b < 0 ? '-' : '+'} ${Math.abs(b)}$ ga qo'ying.`,
+            `Подставьте координаты точки $(${p}; ${q})$ в $y = ax ${b < 0 ? '-' : '+'} ${Math.abs(b)}$.`,
+            `Put the coordinates of $(${p}, ${q})$ into $y = ax ${b < 0 ? '-' : '+'} ${Math.abs(b)}$.`,
           ),
           T(
             '$a$ ga nisbatan tenglamani yeching.',
@@ -933,7 +933,7 @@ const functionConcept: SkillDef = {
             'Solve the equation for $a$.',
           ),
         ],
-        `solve(a*(${p}) + (${b}) - (${q}), a)[0]`,
+        `solve(a*${pN(p)} ${sN(b)} -${pN(q)}, a)[0]`,
       );
     },
     hard: (r) => {
@@ -955,7 +955,7 @@ const functionConcept: SkillDef = {
           v,
           [
             S(`$f(x) = kx + b$, $k = \\frac{${fn} - ${par(fm)}}{${n} - ${par(m)}} = ${k}$`),
-            S(`$b = ${fm} - ${k}\\cdot ${par(m)} = ${b}$`),
+            S(`$b = ${fm} ${k < 0 ? '+' : '-'} ${Math.abs(k)}\\cdot ${par(m)} = ${b}$`),
             S(`$f(${t}) = ${k}\\cdot ${par(t)} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${v}$`),
           ],
           [
@@ -971,7 +971,7 @@ const functionConcept: SkillDef = {
             ),
             S(`$k = \\frac{f(${n}) - f(${m})}{${n} - ${par(m)}}$`),
           ],
-          `(lambda s: s[x]*(${t}) + s[y])(solve([x*(${m}) + y - (${fm}), x*(${n}) + y - (${fn})], [x, y]))`,
+          `(lambda s: s[x]*${pN(t)} + s[y])(solve([x*${pN(m)} + y -${pN(fm)}, x*${pN(n)} + y -${pN(fn)}], [x, y]))`,
         );
       }
       const a = r.int(-6, 6);
@@ -1023,7 +1023,7 @@ const functionConcept: SkillDef = {
             `$f(${c}) = ${u}$; now find $f(${u})$.`,
           ),
         ],
-        `(lambda f: f(f(${c})))(lambda t: (2*t + (${a})) if t < 1 else (t**2 - ${b}))`,
+        `(lambda f: f(f(${c})))(lambda t: (2*t ${sN(a)}) if t < 1 else (t**2 - ${b}))`,
       );
     },
   },
@@ -1064,7 +1064,7 @@ const directVariation: SkillDef = {
           S('$k = \\frac{y}{x}$'),
           T("Ishoraga e'tibor bering.", 'Следите за знаком.', 'Watch the sign.'),
         ],
-        `solve(k*(${a}) - (${b}), k)[0]`,
+        `solve(k*${pN(a)} -${pN(b)}, k)[0]`,
       );
     },
     medium: (r) => {
@@ -1104,7 +1104,7 @@ const directVariation: SkillDef = {
           ),
           S(`$y = k\\cdot ${par(c)}$`),
         ],
-        `Rational(${b}, ${a})*(${c})`,
+        `Rational(${b}, ${a})*${pN(c)}`,
       );
     },
     hard: (r) => {
@@ -1114,9 +1114,9 @@ const directVariation: SkillDef = {
         const v = (Math.abs(k) * c * c) / 2;
         return num(
           T(
-            `$y = ${k === 1 ? '' : k === -1 ? '-' : k}x$ to'g'ri chiziq, $x$ o'qi va $x = ${c}$ to'g'ri chiziq bilan chegaralangan uchburchak yuzini toping.`,
-            `Найдите площадь треугольника, ограниченного прямой $y = ${k === 1 ? '' : k === -1 ? '-' : k}x$, осью $x$ и прямой $x = ${c}$.`,
-            `Find the area of the triangle bounded by the line $y = ${k === 1 ? '' : k === -1 ? '-' : k}x$, the $x$-axis and the line $x = ${c}$.`,
+            `$y = ${cv(k === 1 ? '' : k === -1 ? '-' : k, 'x')}$ to'g'ri chiziq, $x$ o'qi va $x = ${c}$ to'g'ri chiziq bilan chegaralangan uchburchak yuzini toping.`,
+            `Найдите площадь треугольника, ограниченного прямой $y = ${cv(k === 1 ? '' : k === -1 ? '-' : k, 'x')}$, осью $x$ и прямой $x = ${c}$.`,
+            `Find the area of the triangle bounded by the line $y = ${cv(k === 1 ? '' : k === -1 ? '-' : k, 'x')}$, the $x$-axis and the line $x = ${c}$.`,
           ),
           v,
           [
@@ -1138,9 +1138,9 @@ const directVariation: SkillDef = {
               'Sketch the graph: it passes through the origin.',
             ),
             T(
-              `$x = ${c}$ da $y = ${k * c}$.`,
-              `При $x = ${c}$ $y = ${k * c}$.`,
-              `At $x = ${c}$, $y = ${k * c}$.`,
+              `Uchinchi uch $x = ${c}$ to'g'ri chiziqda yotadi: katet uzunligi $|y(${c})|$.`,
+              `Третья вершина лежит на прямой $x = ${c}$: длина катета $|y(${c})|$.`,
+              `The third vertex lies on $x = ${c}$: the leg length is $|y(${c})|$.`,
             ),
             T(
               "Uzunlik manfiy bo'lmaydi — modulni oling.",
@@ -1185,7 +1185,7 @@ const directVariation: SkillDef = {
           ),
           S('$k = \\frac{y_0}{x_0}$'),
         ],
-        `(lambda s: s[y]/s[x])(solve([y - (${a})*x - (${b}), y - (${c})*x - (${d})], [x, y]))`,
+        `(lambda s: s[y]/s[x])(solve([y -${pN(a)}*x -${pN(b)}, y -${pN(c)}*x -${pN(d)}], [x, y]))`,
       );
     },
   },
@@ -1240,7 +1240,7 @@ const powerProps: SkillDef = {
               'При умножении показатели складываются, при делении вычитаются.',
               'Multiplying adds exponents; dividing subtracts them.',
             ),
-            S(`$${m} + ${n} - ${p} = ${e}$`),
+            S(`$${m} + ${n} ${p < 0 ? '+' : '-'} ${Math.abs(p)} = ${e}$`),
           ],
           `${b}**${m}*${b}**${n}/${b}**${p}`,
         );
@@ -1496,9 +1496,9 @@ const rootProps: SkillDef = {
           v,
           [
             S(
-              `$\\sqrt{${a * a * q}} = ${a}\\sqrt{${q}}$, $\\sqrt{${b * b * q}} = ${b}\\sqrt{${q}}$, $\\sqrt{${c * c * q}} = ${c === 1 ? '' : c}\\sqrt{${q}}$`,
+              `$\\sqrt{${a * a * q}} = ${cv(a, '\\sqrt')}{${q}}$, $\\sqrt{${b * b * q}} = ${cv(b, '\\sqrt')}{${q}}$, $\\sqrt{${c * c * q}} = ${cv(c === 1 ? '' : c, '\\sqrt')}{${q}}$`,
             ),
-            S(`$(${a} + ${b} - ${c})\\sqrt{${q}} = ${v}\\sqrt{${q}}$`),
+            S(`$(${a} + ${b} - ${c})\\sqrt{${q}} = ${cv(v, '\\sqrt')}{${q}}$`),
           ],
           [
             T(
@@ -1643,7 +1643,7 @@ const reducibleEq: SkillDef = {
       const q = r.int(p + 1, 9);
       const B = p * p + q * q;
       const C = p * p * q * q;
-      const eq = `x^4 - ${B}x^2 + ${C} = 0`;
+      const eq = `x^4 - ${cv(B, 'x')}^2 + ${C} = 0`;
       const largest = r.int(0, 1) === 0;
       const v = largest ? q : p * q;
       return num(
@@ -1655,9 +1655,9 @@ const reducibleEq: SkillDef = {
         v,
         [
           T(
-            `$t = x^2$: $t^2 - ${B}t + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
-            `$t = x^2$: $t^2 - ${B}t + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
-            `Let $t = x^2$: $t^2 - ${B}t + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
+            `$t = x^2$: $t^2 - ${cv(B, 't')} + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
+            `$t = x^2$: $t^2 - ${cv(B, 't')} + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
+            `Let $t = x^2$: $t^2 - ${cv(B, 't')} + ${C} = 0$, $t_1 = ${p * p}$, $t_2 = ${q * q}$.`,
           ),
           T(
             `$x = \\pm ${p}$, $x = \\pm ${q}$. ${largest ? `Eng kattasi $${q}$.` : `$${p}\\cdot ${q} = ${p * q}$.`}`,
@@ -1735,7 +1735,7 @@ const reducibleEq: SkillDef = {
             'Check the denominator at each root.',
           ),
         ],
-        `(lambda t: (t + [0])[0] + (t + [0, 0])[1])(solve((${top.replace(/\^/g, '**').replace(/(\d)x/g, '$1*x')})/(${den}), x))`,
+        `(lambda t: (t + [0])[0] + (t + [0, 0])[1])(solve(${pN(top.replace(/\^/g, '**').replace(/(\d)x/g, '$1*x'))}/${pN(den)}, x))`,
       );
     },
     hard: (r) => {
@@ -1746,13 +1746,13 @@ const reducibleEq: SkillDef = {
       while (t2 === 0 || t2 === t1 || t2 === -t1 || b * b + 4 * t2 === 0) t2 = r.int(-8, 12);
       const ok = [t1, t2].filter((t) => b * b + 4 * t > 0);
       const v = -b * ok.length;
-      const u = `x^2 ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x`;
+      const u = `x^2 ${b < 0 ? '-' : '+'} ${cv(Math.abs(b) === 1 ? '' : Math.abs(b), 'x')}`;
       const s = t1 + t2;
       const p = t1 * t2;
-      const eq = `(${u})^2 ${s < 0 ? '+' : '-'} ${Math.abs(s) === 1 ? '' : Math.abs(s)}(${u}) ${p < 0 ? '-' : '+'} ${Math.abs(p)} = 0`;
+      const eq = `${pN(u)}^2 ${s < 0 ? '+' : '-'} ${Math.abs(s) === 1 ? '' : Math.abs(s)}(${u}) ${p < 0 ? '-' : '+'} ${Math.abs(p)} = 0`;
       const eqS = eq;
       const tq = poly([1, 't^2'], [-s, 't'], [p, '']);
-      const U = `(x**2 + (${b})*x)`;
+      const U = `(x**2 ${sN(b)}*x)`;
       return num(
         T(
           `$${eqS}$ tenglamaning barcha haqiqiy ildizlari yig'indisini toping.`,
@@ -1794,7 +1794,7 @@ const reducibleEq: SkillDef = {
             'For each $t$ check $D \\ge 0$ — with a negative discriminant there are no real roots.',
           ),
         ],
-        `(x + y).func(*[q for q in solve(${U}**2 - (${s})*${U} + (${p}), x) if q.is_real])`,
+        `(x + y).func(*[q for q in solve(${U}**2 -${pN(s)}*${U} ${sN(p)}, x) if q.is_real])`,
       );
     },
   },
@@ -2128,14 +2128,14 @@ const numericIneq: SkillDef = {
         [
           k > 0
             ? T(
-                `$${k} > 0$ ga ko'paytiramiz, belgi saqlanadi: $${k * a} \\le ${k}x \\le ${k * b}$.`,
-                `Умножаем на $${k} > 0$, знак сохраняется: $${k * a} \\le ${k}x \\le ${k * b}$.`,
-                `Multiply by $${k} > 0$, the signs stay: $${k * a} \\le ${k}x \\le ${k * b}$.`,
+                `$${k} > 0$ ga ko'paytiramiz, belgi saqlanadi: $${k * a} \\le ${cv(k, 'x')} \\le ${k * b}$.`,
+                `Умножаем на $${k} > 0$, знак сохраняется: $${k * a} \\le ${cv(k, 'x')} \\le ${k * b}$.`,
+                `Multiply by $${k} > 0$, the signs stay: $${k * a} \\le ${cv(k, 'x')} \\le ${k * b}$.`,
               )
             : T(
-                `$${k} < 0$ ga ko'paytiramiz, belgilar almashadi: $${k * b} \\le ${k}x \\le ${k * a}$.`,
-                `Умножаем на $${k} < 0$, знаки меняются: $${k * b} \\le ${k}x \\le ${k * a}$.`,
-                `Multiply by $${k} < 0$, the signs flip: $${k * b} \\le ${k}x \\le ${k * a}$.`,
+                `$${k} < 0$ ga ko'paytiramiz, belgilar almashadi: $${k * b} \\le ${cv(k, 'x')} \\le ${k * a}$.`,
+                `Умножаем на $${k} < 0$, знаки меняются: $${k * b} \\le ${cv(k, 'x')} \\le ${k * a}$.`,
+                `Multiply by $${k} < 0$, the signs flip: $${k * b} \\le ${cv(k, 'x')} \\le ${k * a}$.`,
               ),
           S(`$${lo} \\le ${e} \\le ${hi}$`),
         ],
@@ -2158,7 +2158,7 @@ const numericIneq: SkillDef = {
               ),
           T(`So'ng $${m}$ ni qo'shing.`, `Затем прибавьте $${m}$.`, `Then add $${m}$.`),
         ],
-        `${max ? 'Max' : 'Min'}(${k}*(${a}) + (${m}), ${k}*(${b}) + (${m}))`,
+        `${max ? 'Max' : 'Min'}(${k}*${pN(a)} ${sN(m)}, ${k}*${pN(b)} ${sN(m)})`,
       );
     },
     medium: (r) => {
@@ -2422,14 +2422,14 @@ const ineqSystems: SkillDef = {
         v,
         [
           T(
-            `Birinchisi: $-${a}x < ${c - b}$, $-${a}$ ga bo'lib belgini almashtiramiz: $x > ${fr(N1, a)}$.`,
-            `Первое: $-${a}x < ${c - b}$, делим на $-${a}$ и меняем знак: $x > ${fr(N1, a)}$.`,
-            `First: $-${a}x < ${c - b}$; dividing by $-${a}$ flips the sign: $x > ${fr(N1, a)}$.`,
+            `Birinchisi: $-${cv(a, 'x')} < ${c - b}$, $-${a}$ ga bo'lib belgini almashtiramiz: $x > ${fr(N1, a)}$.`,
+            `Первое: $-${cv(a, 'x')} < ${c - b}$, делим на $-${a}$ и меняем знак: $x > ${fr(N1, a)}$.`,
+            `First: $-${cv(a, 'x')} < ${c - b}$; dividing by $-${a}$ flips the sign: $x > ${fr(N1, a)}$.`,
           ),
           T(
-            `Ikkinchisi: $${d}x \\le ${N2}$, $x \\le ${fr(N2, d)}$.`,
-            `Второе: $${d}x \\le ${N2}$, $x \\le ${fr(N2, d)}$.`,
-            `Second: $${d}x \\le ${N2}$, so $x \\le ${fr(N2, d)}$.`,
+            `Ikkinchisi: $${cv(d, 'x')} \\le ${N2}$, $x \\le ${fr(N2, d)}$.`,
+            `Второе: $${cv(d, 'x')} \\le ${N2}$, $x \\le ${fr(N2, d)}$.`,
+            `Second: $${cv(d, 'x')} \\le ${N2}$, so $x \\le ${fr(N2, d)}$.`,
           ),
           T(
             `Butun yechimlar: $${Math.floor(L) + 1}$ dan $${Math.floor(N2 / d)}$ gacha — $${v}$ ta.`,
@@ -2454,7 +2454,7 @@ const ineqSystems: SkillDef = {
             'The bounds may be fractions — count the integers between them.',
           ),
         ],
-        `floor(Rational(${f} + ${e}, ${d})) - floor(Rational(${b} - (${c}), ${a}))`,
+        `floor(Rational(${f} + ${e}, ${d})) - floor(Rational(${b} -${pN(c)}, ${a}))`,
       );
     },
     hard: (r) => {
@@ -2478,7 +2478,7 @@ const ineqSystems: SkillDef = {
           [
             S(`$-${p * rr} < ${poly([k, 'x'], [-q, ''])} \\le ${s * rr}$`),
             S(
-              `$${Ln} < ${k}x \\le ${Un} \\Rightarrow \\frac{${Ln}}{${k}} < x \\le \\frac{${Un}}{${k}}$`,
+              `$${Ln} < ${cv(k, 'x')} \\le ${Un} \\Rightarrow \\frac{${Ln}}{${k}} < x \\le \\frac{${Un}}{${k}}$`,
             ),
             T(
               `Butun yechimlar: $${Math.floor(Ln / k) + 1}$ dan $${Math.floor(Un / k)}$ gacha — $${v}$ ta.`,
@@ -2549,7 +2549,7 @@ const ineqSystems: SkillDef = {
             `The $${k}$-th integer solution must not exceed $a$.`,
           ),
         ],
-        `floor(Rational(${m} + (${c}), 2)) + ${k}`,
+        `floor(Rational(${m} ${sN(c)}, 2)) + ${k}`,
       );
     },
   },
@@ -2700,9 +2700,9 @@ const circleAngles: SkillDef = {
           v,
           [
             T(
-              `$${s}k = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$, eng katta yoy $${t[2]}k = ${fmt(2 * v)}^\\circ$.`,
-              `$${s}k = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$, наибольшая дуга $${t[2]}k = ${fmt(2 * v)}^\\circ$.`,
-              `$${s}k = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$; the largest arc is $${t[2]}k = ${fmt(2 * v)}^\\circ$.`,
+              `$${cv(s, 'k')} = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$, eng katta yoy $${cv(t[2], 'k')} = ${fmt(2 * v)}^\\circ$.`,
+              `$${cv(s, 'k')} = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$, наибольшая дуга $${cv(t[2], 'k')} = ${fmt(2 * v)}^\\circ$.`,
+              `$${cv(s, 'k')} = 360^\\circ \\Rightarrow k = ${fmt(360 / s)}^\\circ$; the largest arc is $${cv(t[2], 'k')} = ${fmt(2 * v)}^\\circ$.`,
             ),
             T(
               `Unga tiralgan ichki chizilgan burchak: $\\frac{${fmt(2 * v)}^\\circ}{2} = ${fmt(v)}^\\circ$.`,

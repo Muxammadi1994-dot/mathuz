@@ -2,7 +2,10 @@
  * Validates hand-authored school skills without touching shared data files.
  *   pnpm --filter @mathuz/content exec tsx scripts/check-school.ts [g5 g7 …]
  * Checks: 15 unique questions (5/level), 3 worked examples, checker self-consistency, MC options,
- * hints/steps in all languages, ids exist in base/school.ts, and SymPy re-computation of `verify`.
+ * hints/steps in all languages, ids exist in base/school.ts, SymPy re-computation of `verify`, and the
+ * methodology lint (scripts/lint-text.ts): \tan/\cot/\gcd/lcm in uz/ru, "(4)" / "+(-3)" / "1x"
+ * template artifacts, a hint 1–2 that gives the answer away, options with equal values.
+ * Program banks: pass e.g. programs/national-word programs/abituriyent (or `programs` for all of them).
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -14,9 +17,20 @@ import { questionSchema } from '../src/schema';
 import { SCHOOL } from '../src/base/school';
 import { PROGRAMS } from '../src/base/programs';
 import type { SkillDef } from '../src/gen/types';
+import { lintQuestion } from './lint-text';
 
-const files = process.argv.slice(2).length
-  ? process.argv.slice(2)
+const PROGRAM_FILES = [
+  'programs/exam',
+  'programs/ege',
+  'programs/national-word',
+  'programs/national-algebra',
+  'programs/national-geometry',
+  'programs/national-analysis',
+  'programs/abituriyent',
+];
+const args = process.argv.slice(2).flatMap((a) => (a === 'programs' ? PROGRAM_FILES : [a]));
+const files = args.length
+  ? args
   : [
       'primary',
       'g5',
@@ -46,7 +60,7 @@ const verifiable: { id: string; verify: string; expected: number | string; mc: b
 let count = 0;
 for (const f of files) {
   const mod = (await import(
-    f.startsWith('programs/') ? `../src/${f}.ts` : `../src/school/${f}.ts`
+    /^(programs|sat|tracks)\//.test(f) ? `../src/${f}.ts` : `../src/school/${f}.ts`
   )) as Record<string, SkillDef[]>;
   const skills = Object.values(mod).find(Array.isArray) ?? [];
   for (const s of skills) {
@@ -71,6 +85,7 @@ for (const f of files) {
           const t = q.choices!.map((c) => JSON.stringify(c.text));
           if (new Set(t).size !== 4) errors.push(`${q.id}: options not distinct`);
         }
+        errors.push(...lintQuestion(q));
         const text = JSON.stringify([q.stem, q.solutionSteps, q.hints, q.choices ?? []]);
         if ((text.match(/(?<!\\)\$/g) ?? []).length % 2) errors.push(`${q.id}: unbalanced $`);
         if (q.verify)

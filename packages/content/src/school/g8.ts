@@ -1,11 +1,11 @@
 import type { SkillDef } from '../gen/types';
-import { fmt, frac, fracPlain, poly } from '../gen/text';
+import { fmt, frac, fracPlain, poly, pN, sN, cv } from '../gen/text';
 import { mc, num, T } from './kit';
 
 /** Same text in all three languages (pure formulas). */
 const S = (s: string) => T(s, s, s);
 const lin = (a: number, b: number) => poly([a, 'x'], [b, '']);
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 
 /** n = c^2 * m with m square-free. */
 function surd(n: number): [number, number] {
@@ -23,7 +23,7 @@ function rad(c0: number, n: number): string {
   const [c, m] = surd(n);
   const k = c0 * c;
   if (m === 1 || k === 0) return String(m === 1 ? k : 0);
-  return `${k === 1 ? '' : k === -1 ? '-' : k}\\sqrt{${m}}`;
+  return `${cv(k === 1 ? '' : k === -1 ? '-' : k, '\\sqrt')}{${m}}`;
 }
 
 // ───────────────────────────── Rational expressions ─────────────────────────────
@@ -45,14 +45,21 @@ const rationalExpr: SkillDef = {
       return mc(
         T(`Kasrni qisqartiring: $${e}$`, `Сократите дробь: $${e}$`, `Simplify: $${e}$`),
         `$${lin(1, p)}$`,
-        [lin(1, -p), lin(1, q), lin(1, -q), lin(1, p * q), lin(1, p + q), lin(1, 2 * p)].map(
-          (s) => `$${s}$`,
-        ),
+        [
+          lin(1, -p),
+          lin(1, q),
+          lin(1, -q),
+          lin(1, p * q),
+          lin(1, p + q),
+          lin(1, 2 * p),
+          lin(1, p + 1),
+          lin(1, p - 1),
+        ].map((s) => `$${s}$`),
         [
           T(
-            `Suratni ko'paytuvchilarga ajratamiz: $${numr} = (${lin(1, p)})(${lin(1, q)})$.`,
-            `Раскладываем числитель: $${numr} = (${lin(1, p)})(${lin(1, q)})$.`,
-            `Factor the numerator: $${numr} = (${lin(1, p)})(${lin(1, q)})$.`,
+            `Suratni ko'paytuvchilarga ajratamiz: $${numr} = ${pN(lin(1, p))}(${lin(1, q)})$.`,
+            `Раскладываем числитель: $${numr} = ${pN(lin(1, p))}(${lin(1, q)})$.`,
+            `Factor the numerator: $${numr} = ${pN(lin(1, p))}(${lin(1, q)})$.`,
           ),
           T(
             `$${lin(1, q)}$ ga qisqartiramiz: natija $${lin(1, p)}$ (bunda $x \\ne ${-q}$).`,
@@ -77,7 +84,7 @@ const rationalExpr: SkillDef = {
             `$m\\cdot ${par(q)} = ${p * q}$.`,
           ),
         ],
-        `((x**2 + (${p + q})*x + (${p * q}))/(x + (${q}))).subs(x, 20)`,
+        `((x**2 ${sN(p + q)}*x ${sN(p * q)})/(x ${sN(q)})).subs(x, 20)`,
         String(20 + p),
       );
     },
@@ -88,21 +95,21 @@ const rationalExpr: SkillDef = {
       const minus = r.int(0, 1) === 0;
       const e = `\\frac{${b}}{x - ${a}} ${minus ? '-' : '+'} \\frac{${b}}{x + ${a}}`;
       const den = `x^2 - ${A}`;
-      const correct = minus ? `\\frac{${2 * a * b}}{${den}}` : `\\frac{${2 * b}x}{${den}}`;
+      const correct = minus ? `\\frac{${2 * a * b}}{${den}}` : `\\frac{${cv(2 * b, 'x')}}{${den}}`;
       const dis = minus
         ? [
             `\\frac{${2 * a * b}}{x^2 + ${A}}`,
-            `\\frac{${2 * b}x}{${den}}`,
+            `\\frac{${cv(2 * b, 'x')}}{${den}}`,
             `-\\frac{${2 * a * b}}{${den}}`,
             `\\frac{${2 * b}}{${den}}`,
             `\\frac{${b}}{${den}}`,
           ]
         : [
             `\\frac{${2 * a * b}}{${den}}`,
-            `\\frac{${2 * b}x}{x^2 + ${A}}`,
-            `\\frac{${b === 1 ? '' : b}x}{${den}}`,
+            `\\frac{${cv(2 * b, 'x')}}{x^2 + ${A}}`,
+            `\\frac{${cv(b === 1 ? '' : b, 'x')}}{${den}}`,
             `\\frac{${2 * b}}{${den}}`,
-            `\\frac{${2 * b}x}{x - ${a}}`,
+            `\\frac{${cv(2 * b, 'x')}}{x - ${a}}`,
           ];
       const numer = minus ? `${b}(x + ${a}) - ${b}(x - ${a})` : `${b}(x + ${a}) + ${b}(x - ${a})`;
       return mc(
@@ -116,9 +123,9 @@ const rationalExpr: SkillDef = {
             `Common denominator: $(x - ${a})(x + ${a}) = ${den}$.`,
           ),
           T(
-            `Surat: $${numer} = ${minus ? 2 * a * b : `${2 * b}x`}$.`,
-            `Числитель: $${numer} = ${minus ? 2 * a * b : `${2 * b}x`}$.`,
-            `Numerator: $${numer} = ${minus ? 2 * a * b : `${2 * b}x`}$.`,
+            `Surat: $${numer} = ${minus ? 2 * a * b : `${cv(2 * b, 'x')}`}$.`,
+            `Числитель: $${numer} = ${minus ? 2 * a * b : `${cv(2 * b, 'x')}`}$.`,
+            `Numerator: $${numer} = ${minus ? 2 * a * b : `${cv(2 * b, 'x')}`}$.`,
           ),
           S(`$${e} = ${correct}$`),
         ],
@@ -160,9 +167,9 @@ const rationalExpr: SkillDef = {
           2 * a,
           [
             S(
-              `$\\frac{${a}}{x - ${a}} + \\frac{${a}}{x + ${a}} = \\frac{${a}(x + ${a}) + ${a}(x - ${a})}{x^2 - ${A}} = \\frac{${2 * a}x}{x^2 - ${A}}$`,
+              `$\\frac{${a}}{x - ${a}} + \\frac{${a}}{x + ${a}} = \\frac{${a}(x + ${a}) + ${a}(x - ${a})}{x^2 - ${A}} = \\frac{${cv(2 * a, 'x')}}{x^2 - ${A}}$`,
             ),
-            S(`$\\frac{${2 * a}x}{x^2 - ${A}}\\cdot \\frac{x^2 - ${A}}{x} = ${2 * a}$`),
+            S(`$\\frac{${cv(2 * a, 'x')}}{x^2 - ${A}}\\cdot \\frac{x^2 - ${A}}{x} = ${2 * a}$`),
             T(
               `Ifoda $x$ ga bog'liq emas, shuning uchun $x = ${k}$ da ham qiymat $${2 * a}$.`,
               `Выражение не зависит от $x$, поэтому и при $x = ${k}$ значение равно $${2 * a}$.`,
@@ -181,9 +188,9 @@ const rationalExpr: SkillDef = {
               'Combine the fractions in brackets.',
             ),
             T(
-              `Qavs ichi $\\frac{${2 * a}x}{x^2 - ${A}}$ ga teng; endi ko'paytiring.`,
-              `В скобках получается $\\frac{${2 * a}x}{x^2 - ${A}}$; теперь умножьте.`,
-              `The bracket equals $\\frac{${2 * a}x}{x^2 - ${A}}$; now multiply.`,
+              `Qavs ichi $\\frac{${cv(2 * a, 'x')}}{x^2 - ${A}}$ ga teng; endi ko'paytiring.`,
+              `В скобках получается $\\frac{${cv(2 * a, 'x')}}{x^2 - ${A}}$; теперь умножьте.`,
+              `The bracket equals $\\frac{${cv(2 * a, 'x')}}{x^2 - ${A}}$; now multiply.`,
             ),
           ],
           `((${a}/(x - ${a}) + ${a}/(x + ${a}))*(x**2 - ${A})/x).subs(x, ${k})`,
@@ -311,9 +318,9 @@ const squareRoots: SkillDef = {
             'Take a perfect-square factor out of each root.',
           ),
           T(
-            `Hamma ildizlarda $\\sqrt{${k}}$ qoladi.`,
-            `Во всех корнях останется $\\sqrt{${k}}$.`,
-            `Each root leaves $\\sqrt{${k}}$.`,
+            `Masalan, $${k * v * v} = ${v * v}\\cdot ${k}$, demak $\\sqrt{${k * v * v}} = \\sqrt{${v * v}}\\cdot\\sqrt{${k}}$.`,
+            `Например, $${k * v * v} = ${v * v}\\cdot ${k}$, поэтому $\\sqrt{${k * v * v}} = \\sqrt{${v * v}}\\cdot\\sqrt{${k}}$.`,
+            `For example, $${k * v * v} = ${v * v}\\cdot ${k}$, so $\\sqrt{${k * v * v}} = \\sqrt{${v * v}}\\cdot\\sqrt{${k}}$.`,
           ),
           T(
             `Koeffitsiyentlarni qo'shing: $${u} + ${v} - ${ww}$.`,
@@ -425,7 +432,7 @@ const vieta: SkillDef = {
     easy: (r) => {
       const [u, v] = roots(r);
       const e = `${poly([1, 'x^2'], [-(u + v), 'x'], [u * v, ''])} = 0`;
-      const pyE = `x**2 + (${-(u + v)})*x + (${u * v})`;
+      const pyE = `x**2 ${sN(-(u + v))}*x ${sN(u * v)}`;
       const sum = r.int(0, 1) === 0;
       return num(
         T(
@@ -463,7 +470,7 @@ const vieta: SkillDef = {
       const s = u + v;
       const p = u * v;
       const e = `${poly([1, 'x^2'], [-s, 'x'], [p, ''])} = 0`;
-      const pyE = `x**2 + (${-s})*x + (${p})`;
+      const pyE = `x**2 ${sN(-s)}*x ${sN(p)}`;
       const sq = r.int(0, 1) === 0;
       const val = sq ? s * s - 2 * p : (u - v) ** 2;
       return num(
@@ -541,7 +548,7 @@ const vieta: SkillDef = {
               '$c$ is the product of the roots.',
             ),
           ],
-          `(lambda t: t[x]*t[y])(solve([x + y - (${s}), x - y - (${d})], [x, y]))`,
+          `(lambda t: t[x]*t[y])(solve([x + y -${pN(s)}, x - y -${pN(d)}], [x, y]))`,
         );
       }
       const [u, v] = roots(r);
@@ -549,7 +556,7 @@ const vieta: SkillDef = {
         const s = u + v;
         const p = u * v;
         const e = `${poly([1, 'x^2'], [-s, 'x'], [p, ''])} = 0`;
-        const pyE = `x**2 + (${-s})*x + (${p})`;
+        const pyE = `x**2 ${sN(-s)}*x ${sN(p)}`;
         const numr = s * s - 2 * p;
         return num(
           T(
@@ -610,7 +617,7 @@ const vieta: SkillDef = {
           ),
           S('$b = -(x_1 + x_2)$'),
         ],
-        `solve(Eq((${u})**2 + y*(${u}) + (${q}), 0), y)[0]`,
+        `solve(Eq(${pN(u)}**2 + y*${pN(u)} ${sN(q)}, 0), y)[0]`,
       );
     },
   },
@@ -829,11 +836,13 @@ const quadrilaterals: SkillDef = {
         m * t,
         [
           T(
-            `$\\triangle ABK$ teng yonli, shuning uchun $AB = BK = ${m}t$, $BC = ${m + n}t$.`,
-            `$\\triangle ABK$ равнобедренный, поэтому $AB = BK = ${m}t$, $BC = ${m + n}t$.`,
-            `$\\triangle ABK$ is isosceles, so $AB = BK = ${m}t$ and $BC = ${m + n}t$.`,
+            `$\\triangle ABK$ teng yonli, shuning uchun $AB = BK = ${cv(m, 't')}$, $BC = ${cv(m + n, 't')}$.`,
+            `$\\triangle ABK$ равнобедренный, поэтому $AB = BK = ${cv(m, 't')}$, $BC = ${cv(m + n, 't')}$.`,
+            `$\\triangle ABK$ is isosceles, so $AB = BK = ${cv(m, 't')}$ and $BC = ${cv(m + n, 't')}$.`,
           ),
-          S(`$2(${m}t + ${m + n}t) = ${P} \\Rightarrow ${2 * (2 * m + n)}t = ${P},\\ t = ${t}$`),
+          S(
+            `$2(${cv(m, 't')} + ${cv(m + n, 't')}) = ${P} \\Rightarrow ${cv(2 * (2 * m + n), 't')} = ${P},\\ t = ${t}$`,
+          ),
           S(`$AB = ${m}\\cdot ${t} = ${m * t}$`),
         ],
         [
@@ -843,9 +852,9 @@ const quadrilaterals: SkillDef = {
             'The bisector and parallel sides create an isosceles triangle.',
           ),
           T(
-            `$BK = ${m}t$, $KC = ${n}t$ deb oling.`,
-            `Положите $BK = ${m}t$, $KC = ${n}t$.`,
-            `Let $BK = ${m}t$, $KC = ${n}t$.`,
+            `$BK = ${cv(m, 't')}$, $KC = ${cv(n, 't')}$ deb oling.`,
+            `Положите $BK = ${cv(m, 't')}$, $KC = ${cv(n, 't')}$.`,
+            `Let $BK = ${cv(m, 't')}$, $KC = ${cv(n, 't')}$.`,
           ),
           T(
             '$AB = BK$; perimetr orqali $t$ ni toping.',
@@ -1254,7 +1263,7 @@ const pythagoras: SkillDef = {
             ),
             S('$d^2 = a^2 + b^2$'),
             T(
-              `$${N}$ ni soddalashtirish mumkinmi?`,
+              `$\\sqrt{${N}}$ ni soddalashtirish mumkinmi?`,
               `Можно ли упростить $\\sqrt{${N}}$?`,
               `Can $\\sqrt{${N}}$ be simplified?`,
             ),

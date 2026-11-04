@@ -1,4 +1,5 @@
 import type { Localized, Question, Track, WorkedExample } from '../schema';
+import { localizeL, localizeMath, localizeOption } from './locale';
 import { Rng } from './rng';
 import { LEVEL_DIFFICULTY, type Draft, type Level, type SkillDef, type UnitDef } from './types';
 
@@ -34,7 +35,7 @@ export function draftToQuestion(
     const order = rng.shuffle(d.options.map((_, i) => i));
     choices = order.map((oi, pos) => ({
       id: LETTERS[pos] as string,
-      text: parseOption(d.options![oi] as string),
+      text: localizeOption(parseOption(d.options![oi] as string)),
     }));
     const correctPos = order.indexOf(0);
     answer = LETTERS[correctPos] as string;
@@ -45,17 +46,41 @@ export function draftToQuestion(
     skillId,
     difficulty: LEVEL_DIFFICULTY[level],
     type: d.type,
-    stem: d.stem,
+    stem: localizeL(d.stem),
     choices,
     answer,
     answerCheck: check,
-    solutionSteps: d.steps,
-    hints: d.hints,
+    solutionSteps: localizeSteps(d.steps),
+    hints: d.hints.map(localizeL) as Draft['hints'],
     tags: [level, ...(d.tags ?? [])],
     source: 'generated',
     reviewStatus: 'auto_verified',
     ...(d.verify ? { verify: d.verify } : {}),
     ...(d.verifyTarget ? { verifyTarget: d.verifyTarget } : {}),
+  };
+}
+
+function localizeSteps(st: Draft['steps']): Draft['steps'] {
+  return {
+    uz: st.uz.map((x) => localizeMath(x, 'uz')),
+    ru: st.ru.map((x) => localizeMath(x, 'ru')),
+    en: st.en,
+  };
+}
+
+/** Localizes a worked example (uz/ru notation, see gen/locale.ts). */
+function localizeExample(ex: WorkedExample): WorkedExample {
+  const answerLocalized = ex.answerLocalized
+    ? localizeL(ex.answerLocalized)
+    : (() => {
+        const o = localizeOption(ex.answer);
+        return typeof o === 'string' ? undefined : o;
+      })();
+  return {
+    ...ex,
+    problem: localizeL(ex.problem),
+    steps: localizeSteps(ex.steps),
+    ...(answerLocalized ? { answerLocalized } : {}),
   };
 }
 
@@ -83,6 +108,10 @@ export function generateSkillQuestions(skill: SkillDef): GeneratedQuestion[] {
 
 /** Three worked examples (one per level) that do not repeat practice stems. */
 export function generateWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[] {
+  return rawWorkedExamples(skill, avoid).map(localizeExample);
+}
+
+function rawWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[] {
   return LEVELS.map((level) => {
     for (let i = 0; i < 100; i++) {
       const d = skill.templates[level](new Rng(`${skill.id}:example:${level}:${i}`), level);
@@ -153,7 +182,7 @@ export function toTrackTree(
         skills: t.skills.map((s) => ({
           id: s.id,
           title: s.title,
-          theory: s.theory,
+          theory: localizeL(s.theory),
           examples: examples[s.id] ?? [],
         })),
       })),

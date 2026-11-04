@@ -1,10 +1,11 @@
-import type { SkillDef } from '../gen/types';
-import { fmt, frac, fracPlain, poly } from '../gen/text';
+import type { Draft, SkillDef } from '../gen/types';
+import type { Rng } from '../gen/rng';
+import { fmt, frac, fracPlain, poly, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from './kit';
 
 /** Same text in all three languages (pure formulas). */
 const S = (s: string) => T(s, s, s);
-const par = (n: number) => (n < 0 ? `(${n})` : String(n));
+const par = (n: number) => (n < 0 ? `${pN(n)}` : String(n));
 
 function surd(n: number): [number, number] {
   let c = 1;
@@ -21,7 +22,7 @@ function rad(c0: number, n: number): string {
   const [c, m] = surd(n);
   const k = c0 * c;
   if (m === 1 || k === 0) return String(m === 1 ? k : 0);
-  return `${k === 1 ? '' : k === -1 ? '-' : k}\\sqrt{${m}}`;
+  return `${cv(k === 1 ? '' : k === -1 ? '-' : k, '\\sqrt')}{${m}}`;
 }
 
 // ───────────────────────────── Quadratic inequalities ─────────────────────────────
@@ -92,7 +93,7 @@ const quadIneq: SkillDef = {
             'Where is the parabola below the $x$-axis and where above?',
           ),
         ],
-        `Min(*solve(x**2 - (${p + q})*x + (${p * q}), x))`,
+        `Min(*solve(x**2 -${pN(p + q)}*x ${sN(p * q)}, x))`,
         String(p),
       );
     },
@@ -106,7 +107,7 @@ const quadIneq: SkillDef = {
       const shown = neg
         ? `${poly([-1, 'x^2'], [p + q, 'x'], [-p * q, ''])} ${strict ? '>' : '\\ge'} 0`
         : `${pos} ${strict ? '<' : '\\le'} 0`;
-      const E = `x**2 - (${p + q})*x + (${p * q})`;
+      const E = `x**2 -${pN(p + q)}*x ${sN(p * q)}`;
       const cnt = strict ? q - p - 1 : q - p + 1;
       const sum = ((p + q) * (q - p + 1)) / 2;
       const v = ask === 2 ? sum : cnt;
@@ -182,7 +183,7 @@ const quadIneq: SkillDef = {
       const N = 4 * a * c;
       const B = Math.sqrt(N);
       const cnt = Number.isInteger(B) ? 2 * B - 1 : 2 * Math.floor(B) + 1;
-      const ax = a === 1 ? 'x^2' : `${a}x^2`;
+      const ax = a === 1 ? 'x^2' : `${cv(a, 'x')}^2`;
       const noRoots = r.int(0, 1) === 0;
       const lead = noRoots
         ? T(
@@ -300,14 +301,18 @@ const nonlinearSystems: SkillDef = {
             'Даны сумма и произведение — вспомните теорему Виета.',
             "Sum and product are given — think of Vieta's formulas.",
           ),
-          S(`$t^2 - (${s})t + (${p}) = 0$`),
+          T(
+            `$x$ va $y$ — $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$ tenglamaning ildizlari.`,
+            `$x$ и $y$ — корни уравнения $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`,
+            `$x$ and $y$ are the roots of $${poly([1, 't^2'], [-s, 't'], [p, ''])} = 0$.`,
+          ),
           T(
             "Ikkala yechimni ham yozing: $x$ va $y$ o'rin almashishi mumkin.",
             'Запишите оба решения: $x$ и $y$ можно поменять местами.',
             'Write both solutions: $x$ and $y$ can swap.',
           ),
         ],
-        `Max(*[t[0] for t in solve([x + y - (${s}), x*y - (${p})], [x, y])])`,
+        `Max(*[t[0] for t in solve([x + y -${pN(s)}, x*y -${pN(p)}], [x, y])])`,
       );
     },
     medium: (r) => {
@@ -340,7 +345,7 @@ const nonlinearSystems: SkillDef = {
           ),
           S('$x^2 + y^2 = (x+y)^2 - 2xy$'),
         ],
-        `(lambda t: t[0][0]*t[0][1])(solve([x**2 + y**2 - ${A}, x + y - (${s})], [x, y]))`,
+        `(lambda t: t[0][0]*t[0][1])(solve([x**2 + y**2 - ${A}, x + y -${pN(s)}], [x, y]))`,
       );
     },
     hard: (r) => {
@@ -385,7 +390,7 @@ const nonlinearSystems: SkillDef = {
               'Solve the resulting linear system.',
             ),
           ],
-          `(lambda t: t[0][0]*t[0][1])(solve([x**2 - y**2 - (${A}), x - y - (${d})], [x, y]))`,
+          `(lambda t: t[0][0]*t[0][1])(solve([x**2 - y**2 -${pN(A)}, x - y -${pN(d)}], [x, y]))`,
         );
       }
       const p = u * v;
@@ -421,7 +426,7 @@ const nonlinearSystems: SkillDef = {
             'The square root gives two values of opposite sign.',
           ),
         ],
-        `Max(*[t[0] + t[1] for t in solve([x*y - (${p}), x**2 + y**2 - ${A}], [x, y])])`,
+        `Max(*[t[0] + t[1] for t in solve([x*y -${pN(p)}, x**2 + y**2 - ${A}], [x, y])])`,
       );
     },
   },
@@ -463,7 +468,7 @@ const arithProg: SkillDef = {
           ),
           S(`$${a1} + ${n - 1}\\cdot ${par(d)}$`),
         ],
-        `${a1} + (${n} - 1)*(${d})`,
+        `${a1} + (${n} - 1)*${pN(d)}`,
       );
     },
     medium: (r) => {
@@ -484,9 +489,9 @@ const arithProg: SkillDef = {
         v,
         [
           S(
-            `$a_{${k}} - a_{${m}} = ${k - m}d \\Rightarrow ${ak - am} = ${k - m}d \\Rightarrow d = ${d}$`,
+            `$a_{${k}} - a_{${m}} = ${cv(k - m, 'd')} \\Rightarrow ${ak - am} = ${cv(k - m, 'd')} \\Rightarrow d = ${d}$`,
           ),
-          S(`$a_{${n}} = a_{${k}} + ${n - k}d = ${ak} + ${n - k}\\cdot ${par(d)} = ${v}$`),
+          S(`$a_{${n}} = a_{${k}} + ${cv(n - k, 'd')} = ${ak} + ${n - k}\\cdot ${par(d)} = ${v}$`),
         ],
         [
           T(
@@ -501,7 +506,7 @@ const arithProg: SkillDef = {
             `Find $d$, then step $${n - k}$ times from $a_{${k}}$.`,
           ),
         ],
-        `(lambda t: t[x] + (${n} - 1)*t[y])(solve([x + ${m - 1}*y - (${am}), x + ${k - 1}*y - (${ak})], [x, y]))`,
+        `(lambda t: t[x] + (${n} - 1)*t[y])(solve([x + ${m - 1}*y -${pN(am)}, x + ${k - 1}*y -${pN(ak)}], [x, y]))`,
       );
     },
     hard: (r) => {
@@ -570,9 +575,9 @@ const arithProg: SkillDef = {
         ),
         v,
         [
-          S(`$${k - m}d = ${ak} - ${par(am)} = ${ak - am} \\Rightarrow d = ${d}$`),
+          S(`$${cv(k - m, 'd')} = ${ak} - ${par(am)} = ${ak - am} \\Rightarrow d = ${d}$`),
           S(
-            `$a_1 = a_{${m}} - ${m - 1}d = ${a1}$, $a_{${n}} = ${a1} + ${n - 1}\\cdot ${par(d)} = ${an}$`,
+            `$a_1 = a_{${m}} - ${cv(m - 1, 'd')} = ${a1}$, $a_{${n}} = ${a1} + ${n - 1}\\cdot ${par(d)} = ${an}$`,
           ),
           S(`$S_{${n}} = \\frac{${a1} + ${par(an)}}{2}\\cdot ${n} = ${v}$`),
         ],
@@ -585,7 +590,7 @@ const arithProg: SkillDef = {
           ),
           S('$S_n = \\frac{a_1 + a_n}{2}\\cdot n$'),
         ],
-        `(lambda t: ${n}*(2*t[x] + (${n} - 1)*t[y])/2)(solve([x + ${m - 1}*y - (${am}), x + ${k - 1}*y - (${ak})], [x, y]))`,
+        `(lambda t: ${n}*(2*t[x] + (${n} - 1)*t[y])/2)(solve([x + ${m - 1}*y -${pN(am)}, x + ${k - 1}*y -${pN(ak)}], [x, y]))`,
       );
     },
   },
@@ -638,7 +643,7 @@ const geomProg: SkillDef = {
               )
             : S(`$${q}^{${n - 1}} = ${q ** (n - 1)}$`),
         ],
-        `${b1}*(${q})**(${n} - 1)`,
+        `${b1}*${pN(q)}**(${n} - 1)`,
       );
     },
     medium: (r) => {
@@ -713,7 +718,7 @@ const geomProg: SkillDef = {
               `Denominator: $q - 1 = ${q - 1}$.`,
             ),
           ],
-          `${b1}*((${q})**${n} - 1)/(${q} - 1)`,
+          `${b1}*(${pN(q)}**${n} - 1)/(${q} - 1)`,
         );
       }
       if (kind === 1) {
@@ -743,9 +748,9 @@ const geomProg: SkillDef = {
               `$|q| < 1$, so the infinite sum exists.`,
             ),
             S('$S = \\frac{b_1}{1 - q}$'),
-            S(`$1 - (${qL}) = \\frac{${den}}{${m}}$`),
+            S(`$1 -${pN(qL)} = \\frac{${den}}{${m}}$`),
           ],
-          `${b1}/(1 - (${sgn})*Rational(1, ${m}))`,
+          `${b1}/(1 -${pN(sgn)}*Rational(1, ${m}))`,
           fracPlain(b1 * m, den),
         );
       }
@@ -803,7 +808,7 @@ function comb(n: number, k: number): [number, string, string] {
   return [
     top / bot,
     `\\frac{${topS}}{${botS}}`,
-    `(${topS.replace(/\\cdot /g, '*')})/(${botS.replace(/\\cdot /g, '*')})`,
+    `${pN(topS.replace(/\\cdot /g, '*'))}/${pN(botS.replace(/\\cdot /g, '*'))}`,
   ];
 }
 
@@ -1131,7 +1136,7 @@ const vectors: SkillDef = {
             S('$|\\vec{a}| = \\sqrt{a_1^2 + a_2^2}$'),
             S(`$\\sqrt{${dx * dx} + ${dy * dy}}$`),
           ],
-          `sqrt((${x2} - (${x1}))**2 + (${y2} - (${y1}))**2)`,
+          `sqrt((${x2} -${pN(x1)})**2 + (${y2} -${pN(y1)})**2)`,
         );
       }
       const a1 = r.int(-5, 6);
@@ -1169,7 +1174,7 @@ const vectors: SkillDef = {
           S('$k\\vec{a} + l\\vec{b} = (ka_1 + lb_1;\\ ka_2 + lb_2)$'),
           S(`$${k}\\cdot ${par(first ? a1 : a2)} + ${par(l)}\\cdot ${par(first ? b1 : b2)}$`),
         ],
-        `${k}*(${first ? a1 : a2}) + (${l})*(${first ? b1 : b2})`,
+        `${k}*${pN(first ? a1 : a2)} ${sN(l)}*${pN(first ? b1 : b2)}`,
       );
     },
     medium: (r) => {
@@ -1205,7 +1210,7 @@ const vectors: SkillDef = {
             ),
             S(`$${a1 * b1} + ${par(a2 * b2)}$`),
           ],
-          `${a1}*(${b1}) + (${a2})*(${b2})`,
+          `${a1}*${pN(b1)} ${sN(a2)}*${pN(b2)}`,
         );
       }
       const a2 = r.nz(-6, 6);
@@ -1226,7 +1231,7 @@ const vectors: SkillDef = {
             'Perpendicular means $\\vec{a}\\cdot\\vec{b} = 0$.',
           ),
           S(
-            `$${b1}m + ${par(a2)}\\cdot ${par(b2)} = 0 \\Rightarrow ${b1}m = ${-a2 * b2} \\Rightarrow m = ${frac(-a2 * b2, b1)}$`,
+            `$${cv(b1, 'm')} + ${par(a2)}\\cdot ${par(b2)} = 0 \\Rightarrow ${cv(b1, 'm')} = ${-a2 * b2} \\Rightarrow m = ${frac(-a2 * b2, b1)}$`,
           ),
         ],
         [
@@ -1242,7 +1247,7 @@ const vectors: SkillDef = {
             'Solve the resulting linear equation.',
           ),
         ],
-        `solve(y*(${b1}) + (${a2})*(${b2}), y)[0]`,
+        `solve(y*${pN(b1)} ${sN(a2)}*${pN(b2)}, y)[0]`,
         fracPlain(-a2 * b2, b1),
       );
     },
@@ -1314,6 +1319,73 @@ const COS_TRI: [number, number, 60 | 120, number][] = [
   [6, 10, 120, 14],
 ];
 
+/** Law of cosines: the third side from two sides and the included angle (60° or 120°). */
+function cosLawSide(r: Rng): Draft {
+  const [a0, b0, C, c0] = r.pick(COS_TRI);
+  const k = r.int(1, 3);
+  const [a, b, c] = [a0 * k, b0 * k, c0 * k];
+  const cos = C === 60 ? '\\frac{1}{2}' : '\\left(-\\frac{1}{2}\\right)';
+  return num(
+    T(
+      `Uchburchakda $a = ${a}$, $b = ${b}$, ular orasidagi burchak $C = ${C}^\\circ$. $c$ tomonni toping.`,
+      `В треугольнике $a = ${a}$, $b = ${b}$, угол между ними $C = ${C}^\\circ$. Найдите сторону $c$.`,
+      `In a triangle $a = ${a}$, $b = ${b}$ and the included angle is $C = ${C}^\\circ$. Find side $c$.`,
+    ),
+    c,
+    [
+      S(
+        `$c^2 = a^2 + b^2 - 2ab\\cos C = ${a * a} + ${b * b} - 2\\cdot ${a}\\cdot ${b}\\cdot ${cos}$`,
+      ),
+      S(`$c^2 = ${a * a + b * b} ${C === 60 ? '-' : '+'} ${a * b} = ${c * c}$, $c = ${c}$`),
+    ],
+    [
+      T(
+        'Kosinuslar teoremasini yozing.',
+        'Запишите теорему косинусов.',
+        'Write the law of cosines.',
+      ),
+      S(`$\\cos ${C}^\\circ = ${C === 60 ? '\\frac{1}{2}' : '-\\frac{1}{2}'}$`),
+      S(`$2ab\\cos C = ${C === 60 ? '' : '-'}${a * b}$`),
+    ],
+    `sqrt(${a}**2 + ${b}**2 - 2*${a}*${b}*cos(${C}*pi/180))`,
+  );
+}
+
+/** Area from two sides and the included angle (30° or 150°): one formula. */
+function areaSAS(r: Rng): Draft {
+  const a = r.int(3, 16);
+  const b = r.int(3, 16);
+  const C = r.pick([30, 150]);
+  const v = (a * b) / 4;
+  return num(
+    T(
+      `Uchburchakning ikki tomoni $${a}$ va $${b}$, ular orasidagi burchak $${C}^\\circ$. Uchburchak yuzini toping.`,
+      `Две стороны треугольника равны $${a}$ и $${b}$, угол между ними $${C}^\\circ$. Найдите площадь треугольника.`,
+      `Two sides of a triangle are $${a}$ and $${b}$ with an included angle of $${C}^\\circ$. Find its area.`,
+    ),
+    v,
+    [
+      S(
+        `$S = \\frac{1}{2}ab\\sin C$, $\\sin ${C}^\\circ = \\frac{1}{2}$${C === 150 ? ' $(\\sin 150^\\circ = \\sin 30^\\circ)$' : ''}`,
+      ),
+      S(`$S = \\frac{1}{2}\\cdot ${a}\\cdot ${b}\\cdot \\frac{1}{2} = ${fmt(v)}$`),
+    ],
+    [
+      T(
+        'Ikki tomon va ular orasidagi burchak orqali yuza formulasini eslang.',
+        'Вспомните формулу площади через две стороны и угол между ними.',
+        'Recall the area formula with two sides and the included angle.',
+      ),
+      S('$S = \\frac{1}{2}ab\\sin C$'),
+      C === 150
+        ? S('$\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\frac{1}{2}$')
+        : S('$\\sin 30^\\circ = \\frac{1}{2}$'),
+    ],
+    `Rational(1, 2)*${a}*${b}*sin(${C}*pi/180)`,
+    fracPlain(a * b, 4),
+  );
+}
+
 const sineCosineLaw: SkillDef = {
   id: 'g9-sine-cosine-law',
   title: T(
@@ -1327,36 +1399,8 @@ const sineCosineLaw: SkillDef = {
     'Law of cosines: in any triangle $c^2=a^2+b^2-2ab\\cos C$. It gives the third side from two sides and the included angle, and an angle from three sides: $\\cos C=\\frac{a^2+b^2-c^2}{2ab}$. If $\\cos C<0$, angle $C$ is obtuse. Law of sines: $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$, where $R$ is the circumradius. Area: $S=\\frac12ab\\sin C$. Key values: $\\sin30^\\circ=\\frac12$, $\\sin45^\\circ=\\frac{\\sqrt2}{2}$, $\\sin60^\\circ=\\frac{\\sqrt3}{2}$, $\\cos60^\\circ=\\frac12$, $\\cos120^\\circ=-\\frac12$, $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$. Example: $a=3$, $b=5$, $C=120^\\circ$ give $c^2=9+25-2\\cdot3\\cdot5\\cdot(-\\frac12)=49$, so $c=7$. Typical mistakes: dropping the minus sign of $\\cos120^\\circ$, and pairing a side with the wrong angle in the law of sines (it must be the opposite angle). These laws "solve" any triangle, measure distances indirectly (surveying, navigation) and appear in exam geometry problems.',
   ),
   templates: {
-    easy: (r) => {
-      const [a0, b0, C, c0] = r.pick(COS_TRI);
-      const k = r.int(1, 3);
-      const [a, b, c] = [a0 * k, b0 * k, c0 * k];
-      const cos = C === 60 ? '\\frac{1}{2}' : '\\left(-\\frac{1}{2}\\right)';
-      return num(
-        T(
-          `Uchburchakda $a = ${a}$, $b = ${b}$, ular orasidagi burchak $C = ${C}^\\circ$. $c$ tomonni toping.`,
-          `В треугольнике $a = ${a}$, $b = ${b}$, угол между ними $C = ${C}^\\circ$. Найдите сторону $c$.`,
-          `In a triangle $a = ${a}$, $b = ${b}$ and the included angle is $C = ${C}^\\circ$. Find side $c$.`,
-        ),
-        c,
-        [
-          S(
-            `$c^2 = a^2 + b^2 - 2ab\\cos C = ${a * a} + ${b * b} - 2\\cdot ${a}\\cdot ${b}\\cdot ${cos}$`,
-          ),
-          S(`$c^2 = ${a * a + b * b} ${C === 60 ? '-' : '+'} ${a * b} = ${c * c}$, $c = ${c}$`),
-        ],
-        [
-          T(
-            'Kosinuslar teoremasini yozing.',
-            'Запишите теорему косинусов.',
-            'Write the law of cosines.',
-          ),
-          S(`$\\cos ${C}^\\circ = ${C === 60 ? '\\frac{1}{2}' : '-\\frac{1}{2}'}$`),
-          S(`$2ab\\cos C = ${C === 60 ? '' : '-'}${a * b}$`),
-        ],
-        `sqrt(${a}**2 + ${b}**2 - 2*${a}*${b}*cos(${C}*pi/180))`,
-      );
-    },
+    // easy: one area formula; the law of cosines (two steps, a 120° trap) is a hard task.
+    easy: (r) => areaSAS(r),
     medium: (r) => {
       const [A, B] = r.pick([
         [30, 45],
@@ -1477,37 +1521,7 @@ const sineCosineLaw: SkillDef = {
           fracPlain(numr, den),
         );
       }
-      const a = r.int(3, 16);
-      const b = r.int(3, 16);
-      const C = r.pick([30, 150]);
-      const v = (a * b) / 4;
-      return num(
-        T(
-          `Uchburchakning ikki tomoni $${a}$ va $${b}$, ular orasidagi burchak $${C}^\\circ$. Uchburchak yuzini toping.`,
-          `Две стороны треугольника равны $${a}$ и $${b}$, угол между ними $${C}^\\circ$. Найдите площадь треугольника.`,
-          `Two sides of a triangle are $${a}$ and $${b}$ with an included angle of $${C}^\\circ$. Find its area.`,
-        ),
-        v,
-        [
-          S(
-            `$S = \\frac{1}{2}ab\\sin C$, $\\sin ${C}^\\circ = \\frac{1}{2}$${C === 150 ? ' $(\\sin 150^\\circ = \\sin 30^\\circ)$' : ''}`,
-          ),
-          S(`$S = \\frac{1}{2}\\cdot ${a}\\cdot ${b}\\cdot \\frac{1}{2} = ${fmt(v)}$`),
-        ],
-        [
-          T(
-            'Ikki tomon va ular orasidagi burchak orqali yuza formulasini eslang.',
-            'Вспомните формулу площади через две стороны и угол между ними.',
-            'Recall the area formula with two sides and the included angle.',
-          ),
-          S('$S = \\frac{1}{2}ab\\sin C$'),
-          C === 150
-            ? S('$\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\frac{1}{2}$')
-            : S('$\\sin 30^\\circ = \\frac{1}{2}$'),
-        ],
-        `Rational(1, 2)*${a}*${b}*sin(${C}*pi/180)`,
-        fracPlain(a * b, 4),
-      );
+      return cosLawSide(r);
     },
   },
 };
@@ -1706,9 +1720,9 @@ const regularPolygons: SkillDef = {
           ),
           steps: [
             T(
-              `Balandlik $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; markaz uni $2:1$ nisbatda bo'ladi.`,
-              `Высота $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; центр делит её в отношении $2:1$.`,
-              `The height is $h = \\frac{${6 * k}\\sqrt{3}}{2} = ${rad(3 * k, 3)}$; the centre divides it in ratio $2:1$.`,
+              `Balandlik $h = \\frac{${cv(6 * k, '\\sqrt')}{3}}{2} = ${rad(3 * k, 3)}$; markaz uni $2:1$ nisbatda bo'ladi.`,
+              `Высота $h = \\frac{${cv(6 * k, '\\sqrt')}{3}}{2} = ${rad(3 * k, 3)}$; центр делит её в отношении $2:1$.`,
+              `The height is $h = \\frac{${cv(6 * k, '\\sqrt')}{3}}{2} = ${rad(3 * k, 3)}$; the centre divides it in ratio $2:1$.`,
             ),
             S(`$r = \\frac{h}{3} = \\frac{a\\sqrt{3}}{6} = ${rad(k, 3)}$`),
           ],

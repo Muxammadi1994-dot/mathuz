@@ -1,6 +1,7 @@
-import type { SkillDef } from '../gen/types';
+import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
 import { mc, num, opt, T } from './kit';
+import { pN } from '../gen/text';
 
 /* ---------- small helpers for primary-grade word problems ---------- */
 
@@ -465,41 +466,49 @@ const add10: SkillDef = {
       );
     },
     medium: (r) => {
+      // Two additions in a row (a word problem with three addends): harder than one sum.
       const k = r.pick(KIDS);
       const o = r.pick(OBJ);
-      const a = r.int(2, 7);
-      const b = r.int(1, 10 - a);
-      const s = a + b;
+      const a = r.int(2, 5);
+      const b = r.int(1, 8 - a);
+      const c = r.int(1, 10 - a - b);
+      const ab = a + b;
+      const s = ab + c;
       return num(
         T(
-          `${k.uz}da ${a} ta ${o.uz} bor edi. Onasi yana ${b} ta ${o.uz} berdi. Endi ${k.uz}da nechta ${o.uz} bor?`,
-          `У ${k.gen} было ${ruN(a, o.ru)}. Мама дала ещё ${ruN(b, o.ru)}. Сколько ${o.ru[2]} стало у ${k.gen}?`,
-          `${k.uz} had ${enN(a, o.en)}. Mom gave ${him(k)} ${b} more. How many ${o.en[1]} does ${he(k)} have now?`,
+          `${k.uz}da ${a} ta ${o.uz} bor edi. Onasi yana ${b} ta, buvisi esa yana ${c} ta ${o.uz} berdi. Endi ${k.uz}da nechta ${o.uz} bor?`,
+          `У ${k.gen} было ${ruN(a, o.ru)}. Мама дала ещё ${ruN(b, o.ru)}, а бабушка — ещё ${ruN(c, o.ru)}. Сколько ${o.ru[2]} стало у ${k.gen}?`,
+          `${k.uz} had ${enN(a, o.en)}. Mom gave ${him(k)} ${b} more, and Grandma gave ${him(k)} ${c} more. How many ${o.en[1]} does ${he(k)} have now?`,
         ),
         s,
         [
           T(
-            "«Yana berdi» — demak, ko'paydi, qo'shamiz.",
-            '«Дала ещё» — стало больше, значит, складываем.',
-            '"Gave more" means there are more now, so we add.',
+            "Ikki marta «yana berdi» — ikki marta qo'shamiz.",
+            'Дважды «дали ещё» — складываем два раза.',
+            '"Gave more" twice — we add twice.',
           ),
-          S(`$${a}+${b}=${s}$`),
+          S(`$${a}+${b}=${ab}$`),
+          S(`$${ab}+${c}=${s}$`),
           T(`Javob: ${s} ta ${o.uz}.`, `Ответ: ${ruN(s, o.ru)}.`, `Answer: ${enN(s, o.en)}.`),
         ],
         [
           T(
-            "Narsalar ko'paydimi yoki kamaydimi?",
-            'Предметов стало больше или меньше?',
-            'Did the number of things grow or shrink?',
+            "Narsalar necha marta qo'shildi?",
+            'Сколько раз добавляли предметы?',
+            'How many times were things added?',
           ),
           T(
-            `Bor bo'lganiga berilganini qo'shing.`,
-            'К тому, что было, прибавьте то, что дали.',
-            'Add what was given to what there was.',
+            `Avval onasi berganini qo'shing: $${a}+${b}$.`,
+            `Сначала прибавьте то, что дала мама: $${a}+${b}$.`,
+            `First add what Mom gave: $${a}+${b}$.`,
           ),
-          S(`$${a}+${b}$`),
+          T(
+            `Hosil bo'lgan songa buvisi berganini qo'shing: $${ab}+${c}$.`,
+            `К полученному прибавьте то, что дала бабушка: $${ab}+${c}$.`,
+            `Then add what Grandma gave: $${ab}+${c}$.`,
+          ),
         ],
-        `${a}+${b}`,
+        `${a}+${b}+${c}`,
       );
     },
     hard: (r) => {
@@ -741,7 +750,8 @@ const numbers20: SkillDef = {
           `10+${n}`,
         );
       }
-      const m = 11 + n;
+      // 11…19: in 20 the "ones besides the ten" would be a second ten.
+      const m = 11 + (n % 9);
       return num(
         T(
           `$${m}$ sonida o'nlikdan tashqari nechta birlik bor?`,
@@ -1574,7 +1584,7 @@ const placeValue: SkillDef = {
     },
     medium: (r) => {
       const t = r.int(1, 9);
-      const o = r.int(0, 9);
+      const o = r.int(t === 1 ? 1 : 0, 9);
       const n = 10 * t + o;
       return num(
         T(
@@ -1970,7 +1980,7 @@ const times25: SkillDef = {
         `${x}*${y}`,
       );
     },
-    medium: (r) => {
+    hard: (r) => {
       const a = r.int(2, 5);
       const b = r.int(2, 10);
       const p = a * b;
@@ -2009,7 +2019,8 @@ const times25: SkillDef = {
         `${p}/${a}`,
       );
     },
-    hard: (r) => {
+    // A one-step word problem (medium); the missing factor needs division thinking (hard).
+    medium: (r) => {
       const ctx = r.pick([
         {
           a: 2,
@@ -2070,9 +2081,9 @@ const times25: SkillDef = {
       if (div)
         return num(
           T(
-            `Jami ${p} ta ${ctx.wuz} sanaldi (${ctx.uz}). Nechta ${ctx.quz} bor?`,
-            `Всего насчитали ${ruN(p, ctx.wF)} (${ctx.ru}). Сколько здесь ${ctx.qru[2]}?`,
-            `In all, ${p} ${ctx.wen} were counted (${ctx.en}). How many ${ctx.qen} are there?`,
+            `Jami ${p} ta ${ctx.wuz} sanaldi ${pN(ctx.uz)}. Nechta ${ctx.quz} bor?`,
+            `Всего насчитали ${ruN(p, ctx.wF)} ${pN(ctx.ru)}. Сколько здесь ${ctx.qru[2]}?`,
+            `In all, ${p} ${ctx.wen} were counted ${pN(ctx.en)}. How many ${ctx.qen} are there?`,
           ),
           k,
           [
@@ -2235,7 +2246,8 @@ const time: SkillDef = {
     hard: (r) => {
       const h = r.int(7, 17);
       const m1 = 5 * r.int(6, 11);
-      const m2 = 5 * r.int(0, 6);
+      // m2 < m1, so the session is shorter than an hour (60 would be read off the hint).
+      const m2 = 5 * r.int(0, 5);
       const d = 60 - m1 + m2;
       return num(
         T(
@@ -2439,6 +2451,68 @@ const perimeter: SkillDef = {
 
 /* =============================== GRADE 3 =============================== */
 
+const compare4 = (r: Rng): Draft => {
+  const [a, b, c] = distinct(r, 1, 9, 3) as [number, number, number];
+  const perms = [
+    [a, b, c],
+    [a, c, b],
+    [b, a, c],
+    [b, c, a],
+    [c, a, b],
+    [c, b, a],
+  ].map(([x, y, z]) => 100 * x! + 10 * y! + z!);
+  const xs = r.shuffle(perms).slice(0, 4);
+  const big = r.int(0, 1) === 1;
+  const ans = big ? Math.max(...xs) : Math.min(...xs);
+  const sorted = [...xs].sort((p, q) => p - q);
+  return mc(
+    big
+      ? T(
+          `Eng katta sonni toping: $${seqTex(xs)}$`,
+          `Найдите самое большое число: $${seqTex(xs)}$`,
+          `Find the greatest number: $${seqTex(xs)}$`,
+        )
+      : T(
+          `Eng kichik sonni toping: $${seqTex(xs)}$`,
+          `Найдите самое маленькое число: $${seqTex(xs)}$`,
+          `Find the smallest number: $${seqTex(xs)}$`,
+        ),
+    `$${ans}$`,
+    xs.filter((x) => x !== ans).map((x) => `$${x}$`),
+    [
+      T(
+        "Avval yuzliklarni, teng bo'lsa o'nliklarni, so'ng birliklarni solishtiramiz.",
+        'Сравниваем сотни, при равенстве — десятки, затем единицы.',
+        'Compare hundreds; if equal, tens; then ones.',
+      ),
+      T(
+        `Tartib: $${sorted.join('<')}$, javob $${ans}$.`,
+        `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`,
+        `Order: $${sorted.join('<')}$, answer $${ans}$.`,
+      ),
+    ],
+    [
+      T(
+        'Hamma sonlar bir xil raqamlardan tuzilgan — xonalarga qarang.',
+        'Все числа из одних и тех же цифр — смотрите на разряды.',
+        'All numbers use the same digits — look at the places.',
+      ),
+      T(
+        'Yuzliklar raqami eng muhim.',
+        'Цифра сотен важнее всего.',
+        'The hundreds digit matters most.',
+      ),
+      T(
+        "Yuzliklari bir xil sonlarni o'nliklar bo'yicha solishtiring.",
+        'Числа с одинаковыми сотнями сравните по десяткам.',
+        'Compare numbers with equal hundreds by their tens.',
+      ),
+    ],
+    `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
+    String(ans),
+  );
+};
+
 const numbers1000: SkillDef = {
   id: 'g3-numbers-1000',
   title: T('1000 gacha sonlar', 'Числа до 1000', 'Numbers to 1000'),
@@ -2485,6 +2559,7 @@ const numbers1000: SkillDef = {
       );
     },
     medium: (r) => {
+      if (r.int(0, 2) === 0) return compare4(r);
       const after = r.int(0, 1) === 1;
       const base = 100 * r.int(1, 9) + 10 * r.int(0, 9);
       const n = after ? base + r.pick([9, 9, r.int(0, 8)]) : base + r.pick([0, 0, r.int(1, 9)]);
@@ -2539,64 +2614,90 @@ const numbers1000: SkillDef = {
       );
     },
     hard: (r) => {
-      const [a, b, c] = distinct(r, 1, 9, 3) as [number, number, number];
+      // Build a number from given digits, one of them 0: the 0 cannot stand first.
+      const [a, b] = distinct(r, 1, 9, 2) as [number, number];
+      const lo = Math.min(a, b);
+      const hi = Math.max(a, b);
+      const small = r.int(0, 1) === 1;
+      const ans = small ? 100 * lo + hi : 100 * hi + 10 * lo;
       const perms = [
-        [a, b, c],
-        [a, c, b],
-        [b, a, c],
-        [b, c, a],
-        [c, a, b],
-        [c, b, a],
-      ].map(([x, y, z]) => 100 * x! + 10 * y! + z!);
-      const xs = r.shuffle(perms).slice(0, 4);
-      const big = r.int(0, 1) === 1;
-      const ans = big ? Math.max(...xs) : Math.min(...xs);
-      const sorted = [...xs].sort((p, q) => p - q);
-      return mc(
-        big
+        [a, b, 0],
+        [a, 0, b],
+        [b, a, 0],
+        [b, 0, a],
+        [0, a, b],
+        [0, b, a],
+      ];
+      return num(
+        small
           ? T(
-              `Eng katta sonni toping: $${seqTex(xs)}$`,
-              `Найдите самое большое число: $${seqTex(xs)}$`,
-              `Find the greatest number: $${seqTex(xs)}$`,
+              `$${a}$, $${b}$ va $0$ raqamlaridan (har birini bir martadan) eng kichik uch xonali sonni tuzing.`,
+              `Из цифр $${a}$, $${b}$ и $0$ (каждую по одному разу) составьте наименьшее трёхзначное число.`,
+              `Using the digits $${a}$, $${b}$ and $0$ once each, make the smallest three-digit number.`,
             )
           : T(
-              `Eng kichik sonni toping: $${seqTex(xs)}$`,
-              `Найдите самое маленькое число: $${seqTex(xs)}$`,
-              `Find the smallest number: $${seqTex(xs)}$`,
+              `$${a}$, $${b}$ va $0$ raqamlaridan (har birini bir martadan) eng katta uch xonali sonni tuzing.`,
+              `Из цифр $${a}$, $${b}$ и $0$ (каждую по одному разу) составьте наибольшее трёхзначное число.`,
+              `Using the digits $${a}$, $${b}$ and $0$ once each, make the greatest three-digit number.`,
             ),
-        `$${ans}$`,
-        xs.filter((x) => x !== ans).map((x) => `$${x}$`),
+        ans,
+        small
+          ? [
+              T(
+                `Yuzliklar xonasiga $0$ qo'yib bo'lmaydi, shuning uchun u yerga eng kichik noldan farqli raqam — $${lo}$ yoziladi.`,
+                `В разряд сотен нельзя поставить $0$, поэтому туда пишем наименьшую ненулевую цифру — $${lo}$.`,
+                `The hundreds place cannot hold $0$, so it gets the smallest non-zero digit, $${lo}$.`,
+              ),
+              T(
+                `Keyin $0$, oxirida $${hi}$: $${ans}$.`,
+                `Затем $0$, в конце $${hi}$: $${ans}$.`,
+                `Then $0$, and $${hi}$ last: $${ans}$.`,
+              ),
+            ]
+          : [
+              T(
+                `Eng katta raqamni yuzliklarga qo'yamiz: $${hi}$, keyin $${lo}$, oxirida $0$.`,
+                `Самую большую цифру ставим в сотни: $${hi}$, затем $${lo}$, в конце $0$.`,
+                `Put the largest digit in the hundreds: $${hi}$, then $${lo}$, and $0$ last.`,
+              ),
+              S(`$${ans}$`),
+            ],
         [
-          T(
-            "Avval yuzliklarni, teng bo'lsa o'nliklarni, so'ng birliklarni solishtiramiz.",
-            'Сравниваем сотни, при равенстве — десятки, затем единицы.',
-            'Compare hundreds; if equal, tens; then ones.',
-          ),
-          T(
-            `Tartib: $${sorted.join('<')}$, javob $${ans}$.`,
-            `Порядок: $${sorted.join('<')}$, ответ $${ans}$.`,
-            `Order: $${sorted.join('<')}$, answer $${ans}$.`,
-          ),
+          small
+            ? T(
+                'Eng kichik son uchun kichik raqamlar chapda turishi kerak. Lekin $0$ bilan son boshlanadimi?',
+                'Для наименьшего числа слева нужны маленькие цифры. Но может ли число начинаться с $0$?',
+                'For the smallest number the small digits go on the left. But can a number start with $0$?',
+              )
+            : T(
+                'Eng katta son uchun katta raqamlar chapda turishi kerak.',
+                'Для наибольшего числа большие цифры должны стоять слева.',
+                'For the greatest number the big digits go on the left.',
+              ),
+          small
+            ? T(
+                `Yuzliklar xonasiga $${lo}$ yoki $${hi}$ dan birini qo'yish mumkin — qaysi biri kichik?`,
+                `В сотни можно поставить $${lo}$ или $${hi}$ — какая цифра меньше?`,
+                `The hundreds digit can be $${lo}$ or $${hi}$ — which is smaller?`,
+              )
+            : T(
+                `Yuzliklarga $${a}$ va $${b}$ dan kattasini qo'ying.`,
+                `В сотни поставьте большую из цифр $${a}$ и $${b}$.`,
+                `Put the larger of $${a}$ and $${b}$ in the hundreds.`,
+              ),
+          small
+            ? T(
+                `Qolgan ikki raqamni o'sish tartibida yozing.`,
+                'Оставшиеся две цифры запишите по возрастанию.',
+                'Write the remaining two digits in increasing order.',
+              )
+            : T(
+                `Qolgan ikki raqamni kamayish tartibida yozing.`,
+                'Оставшиеся две цифры запишите по убыванию.',
+                'Write the remaining two digits in decreasing order.',
+              ),
         ],
-        [
-          T(
-            'Hamma sonlar bir xil raqamlardan tuzilgan — xonalarga qarang.',
-            'Все числа из одних и тех же цифр — смотрите на разряды.',
-            'All numbers use the same digits — look at the places.',
-          ),
-          T(
-            'Yuzliklar raqami eng muhim.',
-            'Цифра сотен важнее всего.',
-            'The hundreds digit matters most.',
-          ),
-          T(
-            "Yuzliklari bir xil sonlarni o'nliklar bo'yicha solishtiring.",
-            'Числа с одинаковыми сотнями сравните по десяткам.',
-            'Compare numbers with equal hundreds by their tens.',
-          ),
-        ],
-        `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
-        String(ans),
+        `${small ? 'Min' : 'Max'}(*[100*x + 10*y + z for x, y, z in [${perms.map((q) => `(${q.join(', ')})`).join(', ')}] if x > 0])`,
       );
     },
   },
@@ -4304,7 +4405,8 @@ const angles: SkillDef = {
     'An angle is made by two rays starting from one point, and it is measured in degrees ($^\\circ$). A right angle is $90^\\circ$ (like the corner of a page). An angle smaller than a right angle is acute (more than $0^\\circ$, less than $90^\\circ$); an angle bigger than a right angle but less than $180^\\circ$ is obtuse. A straight angle is $180^\\circ$ — its sides form one straight line. For example, $35^\\circ$ is acute and $120^\\circ$ is obtuse. The angles of a triangle add up to $180^\\circ$: if two angles are $50^\\circ$ and $60^\\circ$, the third is $180-50-60=70^\\circ$. Typical mistake: calling a $90^\\circ$ angle acute.',
   ),
   templates: {
-    easy: (r) => {
+    // Classifying an angle (easy) comes before computing a missing part (medium).
+    medium: (r) => {
       const a = 5 * r.int(2, 16);
       const straight = r.int(0, 1) === 1;
       const tot = straight ? 180 : 90;
@@ -4352,7 +4454,7 @@ const angles: SkillDef = {
         `${tot}-${a2}`,
       );
     },
-    medium: (r) => {
+    easy: (r) => {
       const kind = r.pick(['acute', 'obtuse', 'right', 'straight'] as const);
       const a =
         kind === 'acute'
@@ -4393,9 +4495,9 @@ const angles: SkillDef = {
         ],
         [
           T(
-            "To'g'ri burchak necha gradus?",
-            'Сколько градусов в прямом угле?',
-            'How many degrees is a right angle?',
+            "Burchak turi uning $90^\\circ$ va $180^\\circ$ bilan solishtirilishiga bog'liq.",
+            'Вид угла определяется сравнением с $90^\\circ$ и $180^\\circ$.',
+            'The type of an angle depends on how it compares with $90^\\circ$ and $180^\\circ$.',
           ),
           T(
             `$${a}$ ni $90$ va $180$ bilan solishtiring.`,

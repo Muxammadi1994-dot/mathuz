@@ -1,4 +1,5 @@
 import 'server-only';
+import { displayNumber } from '@mathuz/content';
 import type { Question } from '@prisma/client';
 import type { AnswerCheck } from '@mathuz/content';
 import { db } from '../db';
@@ -164,7 +165,8 @@ export function displayAnswer(q: Question, locale: string): string {
     const c = (q.choices as { id: string; text: unknown }[] | null)?.find((x) => x.id === q.answer);
     return c ? `${c.id}) ${loc(c.text, locale)}` : q.answer;
   }
-  return q.type === 'expression' ? `$${q.answer}$` : q.answer;
+  // numbers as the stem writes them: decimal comma in uz/ru, a/b as a fraction
+  return q.type === 'expression' ? `$${q.answer}$` : displayNumber(q.answer, locale);
 }
 
 /** BKT update applied on the first attempt of a question only (later attempts are learning, not evidence). */

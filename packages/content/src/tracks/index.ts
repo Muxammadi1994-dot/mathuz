@@ -1,5 +1,6 @@
 import { buildUnits, toTrackTree, type GeneratedQuestion } from '../gen/build';
 import { L } from '../gen/text';
+import { localizeL } from '../gen/locale';
 import type { SkillDef } from '../gen/types';
 import type { Skill, Track, TrackSlug, Unit } from '../schema';
 import { satUnits } from '../sat';
@@ -196,7 +197,10 @@ export function buildCurriculum(): Curriculum {
   const prog = buildUnits([programUnit]);
   const programContent: Curriculum['programContent'] = {
     skills: Object.fromEntries(
-      programSkills.map((s) => [s.id, { theory: s.theory, examples: prog.examples[s.id] ?? [] }]),
+      programSkills.map((s) => [
+        s.id,
+        { theory: localizeL(s.theory), examples: prog.examples[s.id] ?? [] },
+      ]),
     ),
     questions: prog.questions,
   };

@@ -1,5 +1,5 @@
 import { choice, expression, m, numeric } from '../gen/helpers';
-import { L, poly, steps } from '../gen/text';
+import { L, poly, steps, term, pN, sN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
 
 const sgn = (n: number) => (n < 0 ? `- ${Math.abs(n)}` : `+ ${n}`);
@@ -47,14 +47,14 @@ export const equivalentExpressions: SkillDef = {
             'Distribute each set of parentheses separately.',
           ),
           L(
-            `$x$ li hadlar: ${m(`${a}x + ${c}x`)}.`,
-            `Члены с $x$: ${m(`${a}x + ${c}x`)}.`,
-            `The $x$ terms are ${m(`${a}x + ${c}x`)}.`,
+            `$x$ li hadlar: ${m(`${cv(a, 'x')} + ${cv(c, 'x')}`)}.`,
+            `Члены с $x$: ${m(`${cv(a, 'x')} + ${cv(c, 'x')}`)}.`,
+            `The $x$ terms are ${m(`${cv(a, 'x')} + ${cv(c, 'x')}`)}.`,
           ),
           L(
-            `Ozod hadlar: ${m(`${a * b} + (${c * d})`)}.`,
-            `Свободные члены: ${m(`${a * b} + (${c * d})`)}.`,
-            `The constants are ${m(`${a * b} + (${c * d})`)}.`,
+            `Ozod hadlar: ${m(`${a * b} ${sN(c * d)}`)}.`,
+            `Свободные члены: ${m(`${a * b} ${sN(c * d)}`)}.`,
+            `The constants are ${m(`${a * b} ${sN(c * d)}`)}.`,
           ),
         ],
       );
@@ -75,9 +75,9 @@ export const equivalentExpressions: SkillDef = {
         ['x'],
         steps(
           L(
-            `${m(`x\\cdot x + ${a}x + ${b}x + (${a})(${b})`)}`,
-            `${m(`x\\cdot x + ${a}x + ${b}x + (${a})(${b})`)}`,
-            `${m(`x\\cdot x + ${a}x + ${b}x + (${a})(${b})`)}`,
+            `${m(`x\\cdot x${term(b, 'x')}${term(a, 'x')} ${a < 0 ? '-' : '+'} ${Math.abs(a)}\\cdot ${pN(b)}`)}`,
+            `${m(`x\\cdot x${term(b, 'x')}${term(a, 'x')} ${a < 0 ? '-' : '+'} ${Math.abs(a)}\\cdot ${pN(b)}`)}`,
+            `${m(`x\\cdot x${term(b, 'x')}${term(a, 'x')} ${a < 0 ? '-' : '+'} ${Math.abs(a)}\\cdot ${pN(b)}`)}`,
           ),
           L(`${m(ans)}`, `${m(ans)}`, `${m(ans)}`),
         ),
@@ -88,14 +88,14 @@ export const equivalentExpressions: SkillDef = {
             'Multiply each term in the first factor by each term in the second.',
           ),
           L(
-            `$x$ oldidagi koeffitsiyent: ${m(`${a} + (${b})`)}.`,
-            `Коэффициент при $x$: ${m(`${a} + (${b})`)}.`,
-            `The $x$ coefficient is ${m(`${a} + (${b})`)}.`,
+            `$x$ oldidagi koeffitsiyent: ${m(`${a} ${sN(b)} = ${a + b}`)}.`,
+            `Коэффициент при $x$: ${m(`${a} ${sN(b)} = ${a + b}`)}.`,
+            `The $x$ coefficient is ${m(`${a} ${sN(b)} = ${a + b}`)}.`,
           ),
           L(
-            `Ozod had: ${m(`(${a})(${b}) = ${a * b}`)}.`,
-            `Свободный член: ${m(`(${a})(${b}) = ${a * b}`)}.`,
-            `The constant term is ${m(`(${a})(${b}) = ${a * b}`)}.`,
+            `Ozod had: ${m(`${pN(a)}\\cdot ${pN(b)} = ${a * b}`)}.`,
+            `Свободный член: ${m(`${pN(a)}\\cdot ${pN(b)} = ${a * b}`)}.`,
+            `The constant term is ${m(`${pN(a)}\\cdot ${pN(b)} = ${a * b}`)}.`,
           ),
         ],
       );
@@ -168,9 +168,9 @@ export const nonlinearEquations: SkillDef = {
       const rhs = k * s * s;
       return numeric(
         L(
-          `${m(`${k === 1 ? '' : k}x^2 = ${rhs}`)} tenglamaning musbat yechimini toping.`,
-          `Найдите положительное решение уравнения ${m(`${k === 1 ? '' : k}x^2 = ${rhs}`)}.`,
-          `What is the positive solution to ${m(`${k === 1 ? '' : k}x^2 = ${rhs}`)}?`,
+          `${m(`${cv(k === 1 ? '' : k, 'x')}^2 = ${rhs}`)} tenglamaning musbat yechimini toping.`,
+          `Найдите положительное решение уравнения ${m(`${cv(k === 1 ? '' : k, 'x')}^2 = ${rhs}`)}.`,
+          `What is the positive solution to ${m(`${cv(k === 1 ? '' : k, 'x')}^2 = ${rhs}`)}?`,
         ),
         s,
         steps(
@@ -243,7 +243,7 @@ export const nonlinearEquations: SkillDef = {
             `They are ${m(p)} and ${m(q)}.`,
           ),
         ],
-        { verify: `max(solve(x**2 + (${b})*x + (${c}), x))` },
+        { verify: `max(solve(x**2 ${sN(b)}*x ${sN(c)}, x))` },
       );
     },
     hard: (r) => {
@@ -295,7 +295,7 @@ export const nonlinearEquations: SkillDef = {
             `Solve ${m(`${poly([1, 'x^2'], [-mm, 'x'], [c - d, ''])} = 0`)}.`,
           ),
         ],
-        { verify: `max(solve(Eq(x**2 + (${c}), ${mm}*x + (${d})), x))` },
+        { verify: `max(solve(Eq(x**2 ${sN(c)}, ${mm}*x ${sN(d)}), x))` },
       );
     },
   },
@@ -325,9 +325,9 @@ export const nonlinearFunctions: SkillDef = {
         v,
         steps(
           L(
-            `${m(`f(${k}) = ${a}\\cdot(${k})^2 ${sgn(b)}`)}`,
-            `${m(`f(${k}) = ${a}\\cdot(${k})^2 ${sgn(b)}`)}`,
-            `${m(`f(${k}) = ${a}\\cdot(${k})^2 ${sgn(b)}`)}`,
+            `${m(`f(${k}) = ${a}\\cdot ${pN(k)}^2 ${b === 0 ? '' : sgn(b)}`)}`,
+            `${m(`f(${k}) = ${a}\\cdot ${pN(k)}^2 ${b === 0 ? '' : sgn(b)}`)}`,
+            `${m(`f(${k}) = ${a}\\cdot ${pN(k)}^2 ${b === 0 ? '' : sgn(b)}`)}`,
           ),
           L(
             `${m(`= ${a}\\cdot ${k * k} ${sgn(b)} = ${v}`)}`,
@@ -342,9 +342,9 @@ export const nonlinearFunctions: SkillDef = {
             `Substitute ${m(k)} for $x$.`,
           ),
           L(
-            `Avval darajani hisoblang: ${m(`(${k})^2 = ${k * k}`)}.`,
-            `Сначала степень: ${m(`(${k})^2 = ${k * k}`)}.`,
-            `Do the exponent first: ${m(`(${k})^2 = ${k * k}`)}.`,
+            `Avval darajani hisoblang: ${m(`${pN(k)}^2 = ${k * k}`)}.`,
+            `Сначала степень: ${m(`${pN(k)}^2 = ${k * k}`)}.`,
+            `Do the exponent first: ${m(`${pN(k)}^2 = ${k * k}`)}.`,
           ),
           L(
             `${m(`${a}\\cdot ${k * k} = ${a * k * k}`)}, endi ${m(b)} ni qo'shing.`,
@@ -352,7 +352,7 @@ export const nonlinearFunctions: SkillDef = {
             `${m(`${a}\\cdot ${k * k} = ${a * k * k}`)}; now add ${m(b)}.`,
           ),
         ],
-        { verify: `${a}*(${k})**2 + (${b})` },
+        { verify: `${a}*${pN(k)}**2 ${sN(b)}` },
       );
     },
     medium: (r) => {
@@ -415,7 +415,8 @@ export const nonlinearFunctions: SkillDef = {
           `What is the minimum value of the function ${m(`f(x) = ${f}`)}?`,
         ),
         m(k),
-        [c, h, -h, k + a, c - k === k ? k - 1 : c - k].map(m),
+        // f(0) instead of the vertex value, the vertex x instead of y (and its sign), sign of k.
+        [c, h, -h, -k, k + a, c - k === k ? k - 1 : c - k, k - a, k + 2 * a, k - 2 * a].map(m),
         steps(
           L(
             `Uchining $x$ koordinatasi: ${m(`-\\frac{${b}}{2\\cdot ${a}} = ${h}`)}`,
@@ -445,7 +446,7 @@ export const nonlinearFunctions: SkillDef = {
             `Evaluate the function at ${m(`x = ${h}`)}.`,
           ),
         ],
-        { verify: `minimum(${a}*x**2 + (${b})*x + (${c}), x)`, target: String(k) },
+        { verify: `minimum(${a}*x**2 ${sN(b)}*x ${sN(c)}, x)`, target: String(k) },
       );
     },
   },

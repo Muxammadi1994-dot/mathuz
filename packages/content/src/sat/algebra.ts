@@ -1,5 +1,5 @@
 import { choice, m, numeric } from '../gen/helpers';
-import { L, frac, fracPlain, poly, steps } from '../gen/text';
+import { L, frac, fracPlain, poly, steps, pN, sN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
 
 export const linearOneVar: SkillDef = {
@@ -29,11 +29,17 @@ export const linearOneVar: SkillDef = {
         ),
         s,
         steps(
-          L(
-            `Ikkala tomondan ${m(b)} ni ayiramiz: ${m(`${a}x = ${c - b}`)}`,
-            `Вычитаем ${m(b)} из обеих частей: ${m(`${a}x = ${c - b}`)}`,
-            `Subtract ${m(b)} from both sides: ${m(`${a}x = ${c - b}`)}`,
-          ),
+          b > 0
+            ? L(
+                `Ikkala tomondan ${m(b)} ni ayiramiz: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+                `Вычитаем ${m(b)} из обеих частей: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+                `Subtract ${m(b)} from both sides: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+              )
+            : L(
+                `Ikkala tomonga ${m(-b)} ni qo'shamiz: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+                `Прибавляем ${m(-b)} к обеим частям: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+                `Add ${m(-b)} to both sides: ${m(`${cv(a, 'x')} = ${c - b}`)}`,
+              ),
           L(
             `${m(a)} ga bo'lamiz: ${m(`x = ${s}`)}`,
             `Делим на ${m(a)}: ${m(`x = ${s}`)}`,
@@ -42,22 +48,28 @@ export const linearOneVar: SkillDef = {
         ),
         [
           L(
-            "$x$ ni yolg'iz qoldirish uchun qaysi son xalaqit beryapti?",
-            'Какое число мешает оставить $x$ одного?',
-            'Which number is keeping $x$ from being alone?',
+            `Chap tomonda ${m(`${cv(a, 'x')}`)} ${b > 0 ? 'ga' : 'dan'} ${m(Math.abs(b))} ${b > 0 ? "qo'shilgan" : 'ayirilgan'}: $x$ ni yolg'iz qoldirish uchun avval shu sonni yo'qoting.`,
+            `Слева к ${m(`${cv(a, 'x')}`)} ${b > 0 ? `прибавлено ${m(b)}` : `вычитается ${m(-b)}`}: чтобы оставить $x$ одного, сначала уберите это число.`,
+            `On the left, ${m(b > 0 ? b : -b)} is ${b > 0 ? 'added to' : 'subtracted from'} ${m(`${cv(a, 'x')}`)}: remove it first to get $x$ alone.`,
           ),
+          b > 0
+            ? L(
+                `Avval ikkala tomondan ${m(b)} ni ayiring.`,
+                `Сначала вычтите ${m(b)} из обеих частей.`,
+                `First subtract ${m(b)} from both sides.`,
+              )
+            : L(
+                `Avval ikkala tomonga ${m(-b)} ni qo'shing.`,
+                `Сначала прибавьте ${m(-b)} к обеим частям.`,
+                `First add ${m(-b)} to both sides.`,
+              ),
           L(
-            `Avval ikkala tomondan ${m(b)} ni ayiring.`,
-            `Сначала вычтите ${m(b)} из обеих частей.`,
-            `First subtract ${m(b)} from both sides.`,
-          ),
-          L(
-            `${m(`${a}x = ${c - b}`)}. Endi ${m(a)} ga bo'ling.`,
-            `${m(`${a}x = ${c - b}`)}. Теперь разделите на ${m(a)}.`,
-            `${m(`${a}x = ${c - b}`)}. Now divide by ${m(a)}.`,
+            `${m(`${cv(a, 'x')} = ${c - b}`)}. Endi ${m(a)} ga bo'ling.`,
+            `${m(`${cv(a, 'x')} = ${c - b}`)}. Теперь разделите на ${m(a)}.`,
+            `${m(`${cv(a, 'x')} = ${c - b}`)}. Now divide by ${m(a)}.`,
           ),
         ],
-        { verify: `solve(Eq(${a}*x + (${b}), ${c}), x)[0]` },
+        { verify: `solve(Eq(${a}*x ${sN(b)}, ${c}), x)[0]` },
       );
     },
     medium: (r) => {
@@ -84,9 +96,9 @@ export const linearOneVar: SkillDef = {
             `Distribute: ${m(`${poly([a, 'x'], [a * b, ''])} = ${rhs}`)}`,
           ),
           L(
-            `$x$ li hadlarni chapga, sonlarni o'ngga: ${m(`${a - c}x = ${d - a * b}`)}`,
-            `Переносим: ${m(`${a - c}x = ${d - a * b}`)}`,
-            `Collect terms: ${m(`${a - c}x = ${d - a * b}`)}`,
+            `$x$ li hadlarni chapga, sonlarni o'ngga: ${m(`${poly([a - c, 'x'])} = ${d - a * b}`)}`,
+            `Переносим: ${m(`${poly([a - c, 'x'])} = ${d - a * b}`)}`,
+            `Collect terms: ${m(`${poly([a - c, 'x'])} = ${d - a * b}`)}`,
           ),
           L(`${m(`x = ${s}`)}`, `${m(`x = ${s}`)}`, `${m(`x = ${s}`)}`),
         ),
@@ -98,19 +110,19 @@ export const linearOneVar: SkillDef = {
             'Get all the $x$ terms on one side.',
           ),
           L(
-            `${m(`${a - c}x = ${d - a * b}`)} ni yeching.`,
-            `Решите ${m(`${a - c}x = ${d - a * b}`)}.`,
-            `Solve ${m(`${a - c}x = ${d - a * b}`)}.`,
+            `${m(`${poly([a - c, 'x'])} = ${d - a * b}`)} ni yeching.`,
+            `Решите ${m(`${poly([a - c, 'x'])} = ${d - a * b}`)}.`,
+            `Solve ${m(`${poly([a - c, 'x'])} = ${d - a * b}`)}.`,
           ),
         ],
-        { verify: `solve(Eq(${a}*(x + (${b})), ${c}*x + (${d})), x)[0]`, target: String(s) },
+        { verify: `solve(Eq(${a}*(x ${sN(b)}), ${c}*x ${sN(d)}), x)[0]`, target: String(s) },
       );
     },
     hard: (r) => {
       const p = r.int(2, 9);
       const mm = r.nz(-7, 9);
       const n = p * mm;
-      const eq = `p(x ${mm < 0 ? '-' : '+'} ${Math.abs(mm)}) = ${p}x + n`;
+      const eq = `p(x ${mm < 0 ? '-' : '+'} ${Math.abs(mm)}) = ${cv(p, 'x')} + n`;
       return numeric(
         L(
           `${m(eq)} tenglama cheksiz ko'p yechimga ega, bu yerda $p$ va $n$ — o'zgarmaslar. $n$ ning qiymati nechaga teng?`,
@@ -120,9 +132,9 @@ export const linearOneVar: SkillDef = {
         n,
         steps(
           L(
-            `Chap tomon: ${m(`px ${mm < 0 ? '-' : '+'} ${Math.abs(mm)}p`)}.`,
-            `Левая часть: ${m(`px ${mm < 0 ? '-' : '+'} ${Math.abs(mm)}p`)}.`,
-            `Left side: ${m(`px ${mm < 0 ? '-' : '+'} ${Math.abs(mm)}p`)}.`,
+            `Chap tomon: ${m(`px ${mm < 0 ? '-' : '+'} ${cv(Math.abs(mm) === 1 ? '' : Math.abs(mm), 'p')}`)}.`,
+            `Левая часть: ${m(`px ${mm < 0 ? '-' : '+'} ${cv(Math.abs(mm) === 1 ? '' : Math.abs(mm), 'p')}`)}.`,
+            `Left side: ${m(`px ${mm < 0 ? '-' : '+'} ${cv(Math.abs(mm) === 1 ? '' : Math.abs(mm), 'p')}`)}.`,
           ),
           L(
             `Cheksiz yechim uchun koeffitsiyentlar teng: ${m(`p = ${p}`)}.`,
@@ -152,7 +164,7 @@ export const linearOneVar: SkillDef = {
             `So ${m(`p=${p}`)}; now match the constants.`,
           ),
         ],
-        { verify: `${p}*(${mm})` },
+        { verify: `${p}*${pN(mm)}` },
       );
     },
   },
@@ -182,9 +194,9 @@ export const linearFunctions: SkillDef = {
         v,
         steps(
           L(
-            `$x$ o'rniga ${m(k)} qo'yamiz: ${m(`f(${k}) = ${a}\\cdot(${k}) ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
-            `Подставляем ${m(k)}: ${m(`f(${k}) = ${a}\\cdot(${k}) ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
-            `Substitute ${m(k)}: ${m(`f(${k}) = ${a}\\cdot(${k}) ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
+            `$x$ o'rniga ${m(k)} qo'yamiz: ${m(`f(${k}) = ${a}\\cdot ${pN(k)} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
+            `Подставляем ${m(k)}: ${m(`f(${k}) = ${a}\\cdot ${pN(k)} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
+            `Substitute ${m(k)}: ${m(`f(${k}) = ${a}\\cdot ${pN(k)} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`)}`,
           ),
           L(`${m(`= ${v}`)}`, `${m(`= ${v}`)}`, `${m(`= ${v}`)}`),
         ),
@@ -200,12 +212,12 @@ export const linearFunctions: SkillDef = {
             `Replace $x$ with ${m(k)} in the formula.`,
           ),
           L(
-            `${m(`${a}\\cdot(${k}) = ${a * k}`)}; endi ${m(b)} ni qo'shing.`,
-            `${m(`${a}\\cdot(${k}) = ${a * k}`)}; теперь прибавьте ${m(b)}.`,
-            `${m(`${a}\\cdot(${k}) = ${a * k}`)}; now add ${m(b)}.`,
+            `${m(`${a}\\cdot ${pN(k)} = ${a * k}`)}; endi ${m(b)} ni qo'shing.`,
+            `${m(`${a}\\cdot ${pN(k)} = ${a * k}`)}; теперь прибавьте ${m(b)}.`,
+            `${m(`${a}\\cdot ${pN(k)} = ${a * k}`)}; now add ${m(b)}.`,
           ),
         ],
-        { verify: `(${a})*(${k}) + (${b})` },
+        { verify: `${pN(a)}*${pN(k)} ${sN(b)}` },
       );
     },
     medium: (r) => {
@@ -231,9 +243,9 @@ export const linearFunctions: SkillDef = {
             `${m(`m = \\frac{y_2-y_1}{x_2-x_1}`)}`,
           ),
           L(
-            `${m(`m = \\frac{${y2}-(${y1})}{${x2}-(${x1})} = ${frac(dy, dx)}`)}`,
-            `${m(`m = \\frac{${y2}-(${y1})}{${x2}-(${x1})} = ${frac(dy, dx)}`)}`,
-            `${m(`m = \\frac{${y2}-(${y1})}{${x2}-(${x1})} = ${frac(dy, dx)}`)}`,
+            `${m(`m = \\frac{${y2}-${pN(y1)}}{${x2}-${pN(x1)}} = ${frac(dy, dx)}`)}`,
+            `${m(`m = \\frac{${y2}-${pN(y1)}}{${x2}-${pN(x1)}} = ${frac(dy, dx)}`)}`,
+            `${m(`m = \\frac{${y2}-${pN(y1)}}{${x2}-${pN(x1)}} = ${frac(dy, dx)}`)}`,
           ),
         ),
         [
@@ -243,9 +255,9 @@ export const linearFunctions: SkillDef = {
             'Slope is the change in y divided by the change in x.',
           ),
           L(
-            `y o'zgarishi: ${m(`${y2}-(${y1})`)}.`,
-            `Изменение y: ${m(`${y2}-(${y1})`)}.`,
-            `Change in y: ${m(`${y2}-(${y1})`)}.`,
+            `y o'zgarishi: ${m(`${y2}-${pN(y1)}`)}.`,
+            `Изменение y: ${m(`${y2}-${pN(y1)}`)}.`,
+            `Change in y: ${m(`${y2}-${pN(y1)}`)}.`,
           ),
           L(
             `x o'zgarishi: ${m(dx)}. Endi bo'ling.`,
@@ -331,7 +343,7 @@ export const linearTwoVar: SkillDef = {
       const x = r.int(-5, 8);
       const y = r.int(-6, 9);
       const c = a * x + b * y;
-      const eq = `${a}x + ${b}y = ${c}`;
+      const eq = `${cv(a, 'x')} + ${cv(b, 'y')} = ${c}`;
       return numeric(
         L(
           `${m(eq)} tenglamada ${m(`x = ${x}`)} bo'lsa, $y$ nechaga teng?`,
@@ -341,14 +353,14 @@ export const linearTwoVar: SkillDef = {
         y,
         steps(
           L(
-            `${m(`${a}\\cdot(${x}) + ${b}y = ${c}`)}`,
-            `${m(`${a}\\cdot(${x}) + ${b}y = ${c}`)}`,
-            `${m(`${a}\\cdot(${x}) + ${b}y = ${c}`)}`,
+            `${m(`${a}\\cdot ${pN(x)} + ${cv(b, 'y')} = ${c}`)}`,
+            `${m(`${a}\\cdot ${pN(x)} + ${cv(b, 'y')} = ${c}`)}`,
+            `${m(`${a}\\cdot ${pN(x)} + ${cv(b, 'y')} = ${c}`)}`,
           ),
           L(
-            `${m(`${b}y = ${c - a * x}`)}, ${m(`y = ${y}`)}`,
-            `${m(`${b}y = ${c - a * x}`)}, ${m(`y = ${y}`)}`,
-            `${m(`${b}y = ${c - a * x}`)}, so ${m(`y = ${y}`)}`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)}, ${m(`y = ${y}`)}`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)}, ${m(`y = ${y}`)}`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)}, so ${m(`y = ${y}`)}`,
           ),
         ),
         [
@@ -358,17 +370,17 @@ export const linearTwoVar: SkillDef = {
             'Substitute the value of $x$.',
           ),
           L(
-            `${m(`${a}\\cdot(${x}) = ${a * x}`)}. Uni o'ng tomonga o'tkazing.`,
-            `${m(`${a}\\cdot(${x}) = ${a * x}`)}. Перенесите это вправо.`,
-            `${m(`${a}\\cdot(${x}) = ${a * x}`)}. Move it to the right side.`,
+            `${m(`${a}\\cdot ${pN(x)} = ${a * x}`)}. Uni o'ng tomonga o'tkazing.`,
+            `${m(`${a}\\cdot ${pN(x)} = ${a * x}`)}. Перенесите это вправо.`,
+            `${m(`${a}\\cdot ${pN(x)} = ${a * x}`)}. Move it to the right side.`,
           ),
           L(
-            `${m(`${b}y = ${c - a * x}`)} — endi ${m(b)} ga bo'ling.`,
-            `${m(`${b}y = ${c - a * x}`)} — разделите на ${m(b)}.`,
-            `${m(`${b}y = ${c - a * x}`)} — divide by ${m(b)}.`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)} — endi ${m(b)} ga bo'ling.`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)} — разделите на ${m(b)}.`,
+            `${m(`${cv(b, 'y')} = ${c - a * x}`)} — divide by ${m(b)}.`,
           ),
         ],
-        { verify: `solve(Eq(${a}*(${x}) + ${b}*y, ${c}), y)[0]` },
+        { verify: `solve(Eq(${a}*${pN(x)} + ${b}*y, ${c}), y)[0]` },
       );
     },
     medium: (r) => {
@@ -376,7 +388,7 @@ export const linearTwoVar: SkillDef = {
       const b = r.pick([2, 3, 4, 5, 6, 8]);
       const c = r.nz(-30, 30);
       const yi = fracPlain(c, b);
-      const eq = `${a}x + ${b}y = ${c}`;
+      const eq = `${cv(a, 'x')} + ${cv(b, 'y')} = ${c}`;
       return choice(
         L(
           `${m(eq)} to'g'ri chiziq $y$ o'qini qaysi nuqtada kesadi? ($y$ koordinatasini tanlang)`,
@@ -387,9 +399,9 @@ export const linearTwoVar: SkillDef = {
         [frac(c, a), frac(-c, b), frac(b, c), String(c), frac(c + a, b)].map(m),
         steps(
           L(
-            `$y$ o'qida ${m('x = 0')}: ${m(`${b}y = ${c}`)}`,
-            `На оси $y$: ${m('x = 0')}, ${m(`${b}y = ${c}`)}`,
-            `On the y-axis ${m('x = 0')}, so ${m(`${b}y = ${c}`)}`,
+            `$y$ o'qida ${m('x = 0')}: ${m(`${cv(b, 'y')} = ${c}`)}`,
+            `На оси $y$: ${m('x = 0')}, ${m(`${cv(b, 'y')} = ${c}`)}`,
+            `On the y-axis ${m('x = 0')}, so ${m(`${cv(b, 'y')} = ${c}`)}`,
           ),
           L(`${m(`y = ${frac(c, b)}`)}`, `${m(`y = ${frac(c, b)}`)}`, `${m(`y = ${frac(c, b)}`)}`),
         ),
@@ -401,9 +413,9 @@ export const linearTwoVar: SkillDef = {
           ),
           L("$x=0$ ni qo'ying.", 'Подставьте $x=0$.', 'Substitute $x=0$.'),
           L(
-            `${m(`${b}y = ${c}`)} ni yeching.`,
-            `Решите ${m(`${b}y = ${c}`)}.`,
-            `Solve ${m(`${b}y = ${c}`)}.`,
+            `${m(`${cv(b, 'y')} = ${c}`)} ni yeching.`,
+            `Решите ${m(`${cv(b, 'y')} = ${c}`)}.`,
+            `Solve ${m(`${cv(b, 'y')} = ${c}`)}.`,
           ),
         ],
         { verify: `Rational(${c}, ${b})`, target: yi },
@@ -425,14 +437,14 @@ export const linearTwoVar: SkillDef = {
         nb,
         steps(
           L(
-            `${m(`${pa}a + ${pb}p = ${total}`)}, bu yerda ${m(`a = ${na}`)}`,
-            `${m(`${pa}a + ${pb}p = ${total}`)}, где ${m(`a = ${na}`)}`,
-            `${m(`${pa}a + ${pb}p = ${total}`)} with ${m(`a = ${na}`)}`,
+            `${m(`${cv(pa, 'a')} + ${cv(pb, 'p')} = ${total}`)}, bu yerda ${m(`a = ${na}`)}`,
+            `${m(`${cv(pa, 'a')} + ${cv(pb, 'p')} = ${total}`)}, где ${m(`a = ${na}`)}`,
+            `${m(`${cv(pa, 'a')} + ${cv(pb, 'p')} = ${total}`)} with ${m(`a = ${na}`)}`,
           ),
           L(
-            `${m(`${pb}p = ${total - pa * na}`)}`,
-            `${m(`${pb}p = ${total - pa * na}`)}`,
-            `${m(`${pb}p = ${total - pa * na}`)}`,
+            `${m(`${cv(pb, 'p')} = ${total - pa * na}`)}`,
+            `${m(`${cv(pb, 'p')} = ${total - pa * na}`)}`,
+            `${m(`${cv(pb, 'p')} = ${total - pa * na}`)}`,
           ),
           L(`${m(`p = ${nb}`)}`, `${m(`p = ${nb}`)}`, `${m(`p = ${nb}`)}`),
         ),
@@ -567,7 +579,7 @@ export const systems: SkillDef = {
           ),
         ],
         {
-          verify: `(lambda s: s[x] + s[y])(solve([Eq(${a1}*x + (${b1})*y, ${c1}), Eq(${a2}*x + (${b2})*y, ${c2})], [x, y]))`,
+          verify: `(lambda s: s[x] + s[y])(solve([Eq(${a1}*x ${sN(b1)}*y, ${c1}), Eq(${a2}*x ${sN(b2)}*y, ${c2})], [x, y]))`,
         },
       );
     },
@@ -581,9 +593,9 @@ export const systems: SkillDef = {
       const kk = k * b1;
       return numeric(
         L(
-          `${m(`${a1}x + ${b1}y = ${c1}`)} va ${m(`${a2}x + ky = ${c2}`)} sistemaning yechimi yo'q, bu yerda $k$ — o'zgarmas. $k$ ni toping.`,
-          `Система ${m(`${a1}x + ${b1}y = ${c1}`)} и ${m(`${a2}x + ky = ${c2}`)}, где $k$ — константа, не имеет решений. Найдите $k$.`,
-          `In the system ${m(`${a1}x + ${b1}y = ${c1}`)} and ${m(`${a2}x + ky = ${c2}`)}, $k$ is a constant. If the system has no solution, what is the value of $k$?`,
+          `${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} va ${m(`${cv(a2, 'x')} + ky = ${c2}`)} sistemaning yechimi yo'q, bu yerda $k$ — o'zgarmas. $k$ ni toping.`,
+          `Система ${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} и ${m(`${cv(a2, 'x')} + ky = ${c2}`)}, где $k$ — константа, не имеет решений. Найдите $k$.`,
+          `In the system ${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} and ${m(`${cv(a2, 'x')} + ky = ${c2}`)}, $k$ is a constant. If the system has no solution, what is the value of $k$?`,
         ),
         kk,
         steps(
@@ -650,7 +662,11 @@ export const inequalities: SkillDef = {
         ),
         ans,
         steps(
-          L(`${m(`${a}x < ${c - b}`)}`, `${m(`${a}x < ${c - b}`)}`, `${m(`${a}x < ${c - b}`)}`),
+          L(
+            `${m(`${cv(a, 'x')} < ${c - b}`)}`,
+            `${m(`${cv(a, 'x')} < ${c - b}`)}`,
+            `${m(`${cv(a, 'x')} < ${c - b}`)}`,
+          ),
           L(
             `${m(`x < ${frac(c - b, a)}`)}`,
             `${m(`x < ${frac(c - b, a)}`)}`,
@@ -687,7 +703,7 @@ export const inequalities: SkillDef = {
       const b = r.int(-10, 10);
       const k = r.nz(-6, 6);
       const c = b - a * k;
-      const ineq = `${b} - ${a}x \\ge ${c}`;
+      const ineq = `${b} - ${cv(a, 'x')} \\ge ${c}`;
       return choice(
         L(
           `${m(ineq)} tengsizlikning yechimi qaysi?`,
@@ -698,9 +714,9 @@ export const inequalities: SkillDef = {
         [`$x \\ge ${k}$`, `$x \\le ${-k}$`, `$x \\ge ${-k}$`, `$x < ${k}$`, `$x \\le ${k + 1}$`],
         steps(
           L(
-            `${m(`-${a}x \\ge ${c - b}`)}`,
-            `${m(`-${a}x \\ge ${c - b}`)}`,
-            `${m(`-${a}x \\ge ${c - b}`)}`,
+            `${m(`-${cv(a, 'x')} \\ge ${c - b}`)}`,
+            `${m(`-${cv(a, 'x')} \\ge ${c - b}`)}`,
+            `${m(`-${cv(a, 'x')} \\ge ${c - b}`)}`,
           ),
           L(
             `Manfiy ${m(-a)} ga bo'lamiz — belgi o'zgaradi: ${m(`x \\le ${k}`)}`,
@@ -741,9 +757,9 @@ export const inequalities: SkillDef = {
         n,
         steps(
           L(
-            `${m(`${fee} + ${price}n \\le ${budget}`)}`,
-            `${m(`${fee} + ${price}n \\le ${budget}`)}`,
-            `${m(`${fee} + ${price}n \\le ${budget}`)}`,
+            `${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
+            `${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
+            `${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
           ),
           L(
             `${m(`n \\le ${frac(budget - fee, price)}`)}`,
@@ -763,9 +779,9 @@ export const inequalities: SkillDef = {
             'Express the total cost in terms of $n$.',
           ),
           L(
-            `"Ko'pi bilan" — ${m('\\le')}. ${m(`${fee} + ${price}n \\le ${budget}`)}`,
-            `«Не более» — ${m('\\le')}. ${m(`${fee} + ${price}n \\le ${budget}`)}`,
-            `"At most" means ${m('\\le')}: ${m(`${fee} + ${price}n \\le ${budget}`)}`,
+            `"Ko'pi bilan" — ${m('\\le')}. ${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
+            `«Не более» — ${m('\\le')}. ${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
+            `"At most" means ${m('\\le')}: ${m(`${fee} + ${cv(price, 'n')} \\le ${budget}`)}`,
           ),
           L(
             'Yeching va natijani pastga yaxlitlang.',

@@ -1,5 +1,5 @@
 import { choice, m, numeric } from '../gen/helpers';
-import { L, fmt, frac, fracPlain, steps } from '../gen/text';
+import { L, fmt, frac, fracPlain, steps, pN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
 import type { Localized } from '../schema';
 
@@ -123,19 +123,19 @@ export const ratios: SkillDef = {
         ),
         [
           L(
-            `O'g'il bolalar ${m(`${a}k`)}, qizlar ${m(`${b}k`)} deb oling.`,
-            `Пусть мальчиков ${m(`${a}k`)}, девочек ${m(`${b}k`)}.`,
-            `Let the boys be ${m(`${a}k`)} and the girls ${m(`${b}k`)}.`,
+            `O'g'il bolalar ${m(`${cv(a, 'k')}`)}, qizlar ${m(`${cv(b, 'k')}`)} deb oling.`,
+            `Пусть мальчиков ${m(`${cv(a, 'k')}`)}, девочек ${m(`${cv(b, 'k')}`)}.`,
+            `Let the boys be ${m(`${cv(a, 'k')}`)} and the girls ${m(`${cv(b, 'k')}`)}.`,
           ),
           L(
-            `Farq ${m(`${b - a}k = ${diff}`)}.`,
-            `Разность ${m(`${b - a}k = ${diff}`)}.`,
-            `The difference is ${m(`${b - a}k = ${diff}`)}.`,
+            `Farq ${m(`${cv(b - a, 'k')} = ${diff}`)}.`,
+            `Разность ${m(`${cv(b - a, 'k')} = ${diff}`)}.`,
+            `The difference is ${m(`${cv(b - a, 'k')} = ${diff}`)}.`,
           ),
           L(
-            `${m(`k = ${u}`)}; jami ${m(`${a + b}k`)}.`,
-            `${m(`k = ${u}`)}; всего ${m(`${a + b}k`)}.`,
-            `${m(`k = ${u}`)}; the total is ${m(`${a + b}k`)}.`,
+            `${m(`k = ${u}`)}; jami ${m(`${cv(a + b, 'k')}`)}.`,
+            `${m(`k = ${u}`)}; всего ${m(`${cv(a + b, 'k')}`)}.`,
+            `${m(`k = ${u}`)}; the total is ${m(`${cv(a + b, 'k')}`)}.`,
           ),
         ],
         { verify: `(${a}+${b})*${diff}/(${b}-${a})` },
@@ -249,9 +249,9 @@ export const percentages: SkillDef = {
         orig,
         steps(
           L(
-            `${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}`,
-            `${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}`,
-            `${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}`,
+            `${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}`,
+            `${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}`,
+            `${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}`,
           ),
           L(
             `${m(`x = ${fmt(sale)} \\div ${fmt((100 - p) / 100)} = ${orig}`)}`,
@@ -266,9 +266,9 @@ export const percentages: SkillDef = {
             `The sale price is what percent of the original price?`,
           ),
           L(
-            `${m(`${100 - p}\\%`)}. Tenglama tuzing: ${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}.`,
-            `${m(`${100 - p}\\%`)}. Составьте уравнение: ${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}.`,
-            `${m(`${100 - p}\\%`)}. Set up ${m(`${fmt((100 - p) / 100)}x = ${fmt(sale)}`)}.`,
+            `${m(`${100 - p}\\%`)}. Tenglama tuzing: ${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}.`,
+            `${m(`${100 - p}\\%`)}. Составьте уравнение: ${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}.`,
+            `${m(`${100 - p}\\%`)}. Set up ${m(`${cv(fmt((100 - p) / 100), 'x')} = ${fmt(sale)}`)}.`,
           ),
           L(
             `${m(fmt((100 - p) / 100))} ga bo'ling — ${m(p)}% ni qo'shib qo'ymang!`,
@@ -469,9 +469,9 @@ export const twoVarData: SkillDef = {
       const v = a + b * k;
       return numeric(
         L(
-          `Eng yaxshi moslik chizig'i ${m(`y = ${a} + ${fmt(b)}x`)}. ${m(`x = ${k}`)} da $y$ ning taxminiy qiymati qancha?`,
-          `Линия наилучшего соответствия: ${m(`y = ${a} + ${fmt(b)}x`)}. Каково предсказанное значение $y$ при ${m(`x = ${k}`)}?`,
-          `A line of best fit is ${m(`y = ${a} + ${fmt(b)}x`)}. What is the predicted value of $y$ when ${m(`x = ${k}`)}?`,
+          `Eng yaxshi moslik chizig'i ${m(`y = ${a} + ${cv(fmt(b), 'x')}`)}. ${m(`x = ${k}`)} da $y$ ning taxminiy qiymati qancha?`,
+          `Линия наилучшего соответствия: ${m(`y = ${a} + ${cv(fmt(b), 'x')}`)}. Каково предсказанное значение $y$ при ${m(`x = ${k}`)}?`,
+          `A line of best fit is ${m(`y = ${a} + ${cv(fmt(b), 'x')}`)}. What is the predicted value of $y$ when ${m(`x = ${k}`)}?`,
         ),
         v,
         steps(
@@ -510,7 +510,7 @@ export const twoVarData: SkillDef = {
         (l) =>
           ({
             uz: `Har ${c.x.uz} sayin ${c.what.uz} taxminan ${fmt(b)} ${c.unit.uz} ga oshadi.`,
-            ru: `За каждую единицу (${c.x.ru}) ${c.what.ru} увеличивается примерно на ${fmt(b)} ${c.unit.ru}.`,
+            ru: `За каждую единицу ${pN(c.x.ru)} ${c.what.ru} увеличивается примерно на ${fmt(b)} ${c.unit.ru}.`,
             en: `For each additional unit of ${c.x.en}, the ${c.what.en} increases by about ${fmt(b)} ${c.unit.en}.`,
           })[l],
       );
@@ -526,7 +526,7 @@ export const twoVarData: SkillDef = {
         (l) =>
           ({
             uz: `Har ${c.x.uz} sayin ${c.what.uz} taxminan ${a} ${c.unit.uz} ga oshadi.`,
-            ru: `За каждую единицу (${c.x.ru}) ${c.what.ru} увеличивается примерно на ${a} ${c.unit.ru}.`,
+            ru: `За каждую единицу ${pN(c.x.ru)} ${c.what.ru} увеличивается примерно на ${a} ${c.unit.ru}.`,
             en: `For each additional unit of ${c.x.en}, the ${c.what.en} increases by about ${a} ${c.unit.en}.`,
           })[l],
       );
@@ -540,9 +540,9 @@ export const twoVarData: SkillDef = {
       );
       const q = choice(
         L(
-          `${m(`y = ${a} + ${fmt(b)}x`)} modeli ${c.what.uz} ni $x$ (${c.x.uz}) ga bog'laydi. ${m(fmt(b))} ning ma'nosi nima?`,
-          `Модель ${m(`y = ${a} + ${fmt(b)}x`)} связывает ${c.what.ru} с $x$ (${c.x.ru}). Что означает число ${m(fmt(b))}?`,
-          `The model ${m(`y = ${a} + ${fmt(b)}x`)} estimates the ${c.what.en} after $x$ ${c.x.en}. What is the best interpretation of ${m(fmt(b))}?`,
+          `${m(`y = ${a} + ${cv(fmt(b), 'x')}`)} modeli ${c.what.uz} ni $x$ ${pN(c.x.uz)} ga bog'laydi. ${m(fmt(b))} ning ma'nosi nima?`,
+          `Модель ${m(`y = ${a} + ${cv(fmt(b), 'x')}`)} связывает ${c.what.ru} с $x$ ${pN(c.x.ru)}. Что означает число ${m(fmt(b))}?`,
+          `The model ${m(`y = ${a} + ${cv(fmt(b), 'x')}`)} estimates the ${c.what.en} after $x$ ${c.x.en}. What is the best interpretation of ${m(fmt(b))}?`,
         ),
         'c',
         ['d1', 'd2', 'd3'],
@@ -1054,7 +1054,7 @@ export const evaluatingClaims: SkillDef = {
       return choice(
         L(
           `Tadqiqot ${c.pop.uz} orasidan ${n} kishilik tasodifiy tanlanma bilan o'tkazildi va ${c.act.uz} hamda ${c.out.uz} o'rtasida bog'liqlik topildi. Natijalarni qaysi guruhga umumlashtirish mumkin?`,
-          `Исследование провели на случайной выборке из ${n} человек (${c.pop.ru}) и нашли связь между: ${c.act.ru} и ${c.out.ru}. На какую группу можно обобщить результаты?`,
+          `Исследование провели на случайной выборке из ${n} человек ${pN(c.pop.ru)} и нашли связь между: ${c.act.ru} и ${c.out.ru}. На какую группу можно обобщить результаты?`,
           `A study used a random sample of ${n} ${c.pop.en} and found an association between ${c.act.en} and ${c.out.en}. To which group can the results be generalized?`,
         ),
         J(L(`Faqat ${c.pop.uz}`, `Только: ${c.pop.ru}`, `Only ${c.pop.en}`)),

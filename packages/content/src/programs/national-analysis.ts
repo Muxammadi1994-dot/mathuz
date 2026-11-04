@@ -4,7 +4,7 @@
  */
 import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
-import { poly } from '../gen/text';
+import { poly, pN, sN, cv, subst } from '../gen/text';
 import {
   BANK,
   H,
@@ -27,11 +27,11 @@ const sumList = (list: string) =>
 const cubic = (a: number, b: number, c: number, d: number) =>
   poly([a, 'x^3'], [b, 'x^2'], [c, 'x'], [d, '']);
 const cubicPy = (a: number, b: number, c: number, d: number) =>
-  `(${a}*x**3 + (${b})*x**2 + (${c})*x + (${d}))`;
+  `(${a}*x**3 ${sN(b)}*x**2 ${sN(c)}*x ${sN(d)})`;
 /** Linear factor (x − p) with tidy signs. */
 const xm = (p: number) => (p === 0 ? 'x' : p < 0 ? `(x + ${-p})` : `(x - ${p})`);
 const quad = (a: number, b: number, c: number) => poly([a, 'x^2'], [b, 'x'], [c, '']);
-const quadPy = (a: number, b: number, c: number) => `(${a}*x**2 + (${b})*x + (${c}))`;
+const quadPy = (a: number, b: number, c: number) => `(${a}*x**2 ${sN(b)}*x ${sN(c)})`;
 
 // ───────────────────────────── 7. Functions & derivative ─────────────────────────────
 
@@ -110,7 +110,7 @@ function derivValue(r: Rng): Draft {
     [
       S(`$f'(x) = ${quad(3 * a, 2 * b, c)}$`),
       S(
-        `$f'(${x0}) = ${3 * a}\\cdot ${par(x0)}^2 + ${par(2 * b)}\\cdot ${par(x0)} + ${par(c)} = ${fp}$`,
+        `$f'(${x0}) = ${subst([3 * a, `\\cdot ${par(x0)}^2`], [2 * b, `\\cdot ${par(x0)}`], [c, ''])} = ${fp}$`,
       ),
       T(
         `Tuzoq: $f(${x0}) = ${f}$ — funksiya qiymati, hosila emas.`,
@@ -164,7 +164,7 @@ function parallelTangent(r: Rng): Draft {
       S(`$k = ${k}$`),
       S(`$${poly([2 * a, 'x'], [b, ''])} = ${k}$`),
     ),
-    `solve(${quadPy(a, b, c)}.diff(x) - (${k}), x)[0]`,
+    `solve(${quadPy(a, b, c)}.diff(x) -${pN(k)}, x)[0]`,
   );
 }
 
@@ -216,9 +216,9 @@ function simpleIntegral(r: Rng): Draft {
   const f = (t: number) => a * t * t + b * t + c;
   return mcn(
     T(
-      `Hisoblang: $\\int_{${lo}}^{${hi}} (${quad(a, b, c)})\\,dx$.`,
-      `Вычислите $\\int_{${lo}}^{${hi}} (${quad(a, b, c)})\\,dx$.`,
-      `Evaluate $\\int_{${lo}}^{${hi}} (${quad(a, b, c)})\\,dx$.`,
+      `Hisoblang: $\\int_{${lo}}^{${hi}} ${pN(quad(a, b, c))}\\,dx$.`,
+      `Вычислите $\\int_{${lo}}^{${hi}} ${pN(quad(a, b, c))}\\,dx$.`,
+      `Evaluate $\\int_{${lo}}^{${hi}} ${pN(quad(a, b, c))}\\,dx$.`,
     ),
     val,
     [f(hi) - f(lo), F(hi), F(hi) + F(lo), val + c],
@@ -367,7 +367,7 @@ function tangentLine(r: Rng): Draft {
       ),
     ],
     H(S("$y = f(x_0) + f'(x_0)(x - x_0)$"), S(`$f(${x0}) = ${y0}$`), S(`$f'(${x0}) = ${k}$`)),
-    `(lambda f, k: f.subs(x, ${x0}) - k*(${x0}))(${quadPy(a, b, c)}, ${quadPy(a, b, c)}.diff(x).subs(x, ${x0}))`,
+    `(lambda f, k: f.subs(x, ${x0}) - k*${pN(x0)})(${quadPy(a, b, c)}, ${quadPy(a, b, c)}.diff(x).subs(x, ${x0}))`,
   );
 }
 
@@ -457,9 +457,9 @@ function areaParabola(r: Rng): Draft {
     const k = r.int(1, 6);
     return mcf(
       T(
-        `$y = x^2$ va $y = ${k === 1 ? '' : k}x$ chiziqlar bilan chegaralangan figuraning yuzini toping.`,
-        `Найдите площадь фигуры, ограниченной линиями $y = x^2$ и $y = ${k === 1 ? '' : k}x$.`,
-        `Find the area bounded by $y = x^2$ and $y = ${k === 1 ? '' : k}x$.`,
+        `$y = x^2$ va $y = ${cv(k === 1 ? '' : k, 'x')}$ chiziqlar bilan chegaralangan figuraning yuzini toping.`,
+        `Найдите площадь фигуры, ограниченной линиями $y = x^2$ и $y = ${cv(k === 1 ? '' : k, 'x')}$.`,
+        `Find the area bounded by $y = x^2$ and $y = ${cv(k === 1 ? '' : k, 'x')}$.`,
       ),
       [k ** 3, 6],
       [
@@ -468,9 +468,9 @@ function areaParabola(r: Rng): Draft {
         [k * k, 2],
       ],
       [
-        S(`$x^2 = ${k}x \\Rightarrow x = 0,\\ x = ${k}$`),
+        S(`$x^2 = ${cv(k, 'x')} \\Rightarrow x = 0,\\ x = ${k}$`),
         S(
-          `$S = \\int_0^{${k}} (${k}x - x^2)\\,dx = \\left(\\frac{${k}x^2}{2} - \\frac{x^3}{3}\\right)\\Big|_0^{${k}} = \\frac{${k ** 3}}{2} - \\frac{${k ** 3}}{3} = ${frac(k ** 3, 6)}$`,
+          `$S = \\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx = \\left(\\frac{${cv(k, 'x')}^2}{2} - \\frac{x^3}{3}\\right)\\Big|_0^{${k}} = \\frac{${k ** 3}}{2} - \\frac{${k ** 3}}{3} = ${frac(k ** 3, 6)}$`,
         ),
       ],
       H(
@@ -484,7 +484,7 @@ function areaParabola(r: Rng): Draft {
           'Из верхней функции вычтите нижнюю.',
           'Subtract the lower function from the upper one.',
         ),
-        S(`$\\int_0^{${k}} (${k}x - x^2)\\,dx$`),
+        S(`$\\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx$`),
       ),
       `(${k}*x - x**2).integrate((x, 0, ${k}))`,
     );
@@ -539,7 +539,7 @@ function paramExtremum(r: Rng): Draft {
       [
         S(`$f'(x) = 3x^2 + 2ax ${c < 0 ? '-' : '+'} ${Math.abs(c)}$`),
         S(
-          `$f'(${p}) = ${3 * p * p} ${2 * p < 0 ? '-' : '+'} ${Math.abs(2 * p)}a ${c < 0 ? '-' : '+'} ${Math.abs(c)} = 0 \\Rightarrow a = ${a}$`,
+          `$f'(${p}) = ${3 * p * p} ${2 * p < 0 ? '-' : '+'} ${cv(Math.abs(2 * p), 'a')} ${c < 0 ? '-' : '+'} ${Math.abs(c)} = 0 \\Rightarrow a = ${a}$`,
         ),
         T(
           `Tekshiruv: $f'(x) = 3${xm(p)}${xm(c / (3 * p))}$ — $x = ${p}$ da ishora almashadi, ekstremum bor.`,
@@ -560,7 +560,7 @@ function paramExtremum(r: Rng): Draft {
           'Solve the linear equation.',
         ),
       ),
-      `solve((x**3 + t*x**2 + (${c})*x).diff(x).subs(x, ${p}), t)[0]`,
+      `solve((x**3 + t*x**2 ${sN(c)}*x).diff(x).subs(x, ${p}), t)[0]`,
     );
   }
 }
@@ -608,7 +608,7 @@ function areaBetween(r: Rng): Draft {
       ),
       S('$S = \\frac{(x_2 - x_1)^3}{6}$'),
     ),
-    `((${k})*x + (${m}) - x**2).integrate((x, ${r1}, ${r2}))`,
+    `(${pN(k)}*x ${sN(m)} - x**2).integrate((x, ${r1}, ${r2}))`,
   );
 }
 
@@ -650,7 +650,7 @@ function antiderivative(r: Rng): Draft {
       ),
       S(`$F(${x1})$`),
     ),
-    `(lambda F: F.subs(x, ${x1}) - F.subs(x, ${x0}) + (${y0}))(${quadPy(3 * a, 2 * b, c)}.integrate(x))`,
+    `(lambda F: F.subs(x, ${x1}) - F.subs(x, ${x0}) ${sN(y0)})(${quadPy(3 * a, 2 * b, c)}.integrate(x))`,
   );
 }
 
@@ -733,8 +733,8 @@ function optimize(r: Rng): Draft {
     ans,
     [(Sm / 2) ** 3, Sm ** 3 / 9, (Sm / 3) ** 3, ans / 2],
     [
-      S(`$f(y) = (${Sm} - y)y^2 = ${Sm}y^2 - y^3$`),
-      S(`$f'(y) = ${2 * Sm}y - 3y^2 = 0 \\Rightarrow y = ${(2 * Sm) / 3}$`),
+      S(`$f(y) = (${Sm} - y)y^2 = ${cv(Sm, 'y')}^2 - y^3$`),
+      S(`$f'(y) = ${cv(2 * Sm, 'y')} - 3y^2 = 0 \\Rightarrow y = ${(2 * Sm) / 3}$`),
       S(`$f\\left(${(2 * Sm) / 3}\\right) = ${Sm / 3}\\cdot ${((2 * Sm) / 3) ** 2} = ${ans}$`),
     ],
     H(
@@ -760,7 +760,7 @@ function monotoneParam(r: Rng): Draft {
     ans,
     [ans - 1, b * b, ans + 1, 3 * b * b],
     [
-      S(`$f'(x) = 3x^2 ${b < 0 ? '-' : '+'} ${Math.abs(2 * b)}x + c \\ge 0$`),
+      S(`$f'(x) = 3x^2 ${b < 0 ? '-' : '+'} ${cv(Math.abs(2 * b), 'x')} + c \\ge 0$`),
       T(
         `Kvadrat uchhad doim manfiy emas $\\iff D \\le 0$: $\\frac{D}{4} = ${b * b} - 3c \\le 0 \\Rightarrow c \\ge ${frac(b * b, 3)}$.`,
         `Квадратный трёхчлен неотрицателен всюду $\\iff D \\le 0$: $\\frac{D}{4} = ${b * b} - 3c \\le 0 \\Rightarrow c \\ge ${frac(b * b, 3)}$.`,
@@ -888,7 +888,7 @@ function linFrac(r: Rng): Draft {
         ),
         S(`$${n}(${t1}) - ${m}(${t2}) = ${k * m * n}$`),
       ),
-      `solve(Eq((x + (${p}))/S(${m}) - (x - (${q}))/S(${n}), ${k}), x)[0]`,
+      `solve(Eq((x ${sN(p)})/S(${m}) - (x -${pN(q)})/S(${n}), ${k}), x)[0]`,
     );
   }
 }
@@ -943,7 +943,7 @@ function linSystem(r: Rng): Draft {
           'Check both values by substitution.',
         ),
       ),
-      `(lambda s: s[x]${askProd ? '*' : ' + '}s[y])(solve([${a}*x + (${b})*y - (${e}), ${c}*x + (${d})*y - (${f})], [x, y]))`,
+      `(lambda s: s[x]${cv(askProd ? '*' : ' + ', 's')}[y])(solve([${a}*x ${sN(b)}*y -${pN(e)}, ${c}*x ${sN(d)}*y -${pN(f)}], [x, y]))`,
     );
   }
 }
@@ -1069,8 +1069,12 @@ function vieta(r: Rng): Draft {
       ],
       H(
         S('$(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2$'),
-        T('Viyet teoremasi.', 'Теорема Виета.', "Vieta's theorem."),
-        S(`$${b * b} - ${4 * c}$`),
+        T(
+          `Viyet teoremasi: $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+          `Теорема Виета: $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+          `Vieta: $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+        ),
+        S(`$${par(-b)}^2 - 4\\cdot ${par(c)}$`),
       ),
       `(lambda v: (v[0] - v[1])**2)(solve(${quadPy(1, b, c)}, x))`,
     );
@@ -1097,7 +1101,7 @@ function absEq(r: Rng): Draft {
       ),
       S(`$${poly([1, 'x'], [-a, ''])} = ${rhs} \\Rightarrow x = ${-a - b}$`),
       S(
-        `$${poly([1, 'x'], [-a, ''])} = -(${rhs}) \\Rightarrow 3x = ${a - b} \\Rightarrow x = ${rt}$`,
+        `$${poly([1, 'x'], [-a, ''])} = -${pN(rhs)} \\Rightarrow 3x = ${a - b} \\Rightarrow x = ${rt}$`,
       ),
       T(
         `$x = ${-a - b}$ da o'ng tomon $${2 * (-a - b) + b} < 0$ — chet ildiz. Javob: $${rt}$.`,
@@ -1114,7 +1118,7 @@ function absEq(r: Rng): Draft {
       T("Ikki holatni ko'ring.", 'Рассмотрите два случая.', 'Consider two cases.'),
       T('Har bir ildizni tekshiring.', 'Проверьте каждый корень.', 'Check each root.'),
     ),
-    `[v for v in solve(x - (${a}) - (2*x + (${b})), x) + solve((${a}) - x - (2*x + (${b})), x) if Abs(v - (${a})) == 2*v + (${b})][0]`,
+    `[v for v in solve(x -${pN(a)} - (2*x ${sN(b)}), x) + solve(${pN(a)} - x - (2*x ${sN(b)}), x) if Abs(v -${pN(a)}) == 2*v ${sN(b)}][0]`,
   );
 }
 
@@ -1285,7 +1289,7 @@ function ratIneqCount(r: Rng): Draft {
         'Exclude the number that zeroes the denominator.',
       ),
     ),
-    `[1 for v in ${pyRange(a - 3, b + 3)} if v != ${c} and (v - (${a}))*(v - (${b})) <= 0].count(1)`,
+    `[1 for v in ${pyRange(a - 3, b + 3)} if v != ${c} and (v -${pN(a)})*(v -${pN(b)}) <= 0].count(1)`,
   );
 }
 
@@ -1323,7 +1327,7 @@ function composition(r: Rng): Draft {
         'Plug the result into the outer function.',
       ),
     ),
-    `(lambda f, g: ${fg ? `f(g(${k}))` : `g(f(${k}))`})(lambda t: ${a}*t + (${b}), lambda t: t**2 - (${c}))`,
+    `(lambda f, g: ${fg ? `f(g(${k}))` : `g(f(${k}))`})(lambda t: ${a}*t ${sN(b)}, lambda t: t**2 -${pN(c)})`,
   );
 }
 
@@ -1364,7 +1368,7 @@ function shoelace(r: Rng): Draft {
         ),
         S('$\\frac12|x_1y_2 - x_2y_1|$'),
       ),
-      `Abs(${x1}*(${y2} - (${y3})) + ${x2}*(${y3} - (${y1})) + ${x3}*(${y1} - (${y2})))/S(2)`,
+      `Abs(${x1}*(${y2} -${pN(y3)}) + ${x2}*(${y3} -${pN(y1)}) + ${x3}*(${y1} -${pN(y2)}))/S(2)`,
     );
   }
 }
@@ -1392,7 +1396,7 @@ function logSystem(r: Rng): Draft {
           `Domain: $x > 0$, $y > 0$. The first equation gives $xy = 2^{${s}} = ${2 ** s}$.`,
         ),
         S(
-          `$x = y + ${d} \\Rightarrow y^2 + ${d}y - ${2 ** s} = 0 \\Rightarrow y = ${y0}\\ (y = ${-x0} < 0)$`,
+          `$x = y + ${d} \\Rightarrow y^2 + ${cv(d, 'y')} - ${2 ** s} = 0 \\Rightarrow y = ${y0}\\ (y = ${-x0} < 0)$`,
         ),
         S(`$x = ${x0},\\ y = ${y0},\\ x + y = ${x0 + y0}$`),
       ],

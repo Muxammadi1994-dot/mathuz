@@ -860,7 +860,8 @@ const divisibility: SkillDef = {
       );
     },
     hard: (r) => {
-      const k = r.pick([12, 15, 18, 24, 25, 36, 45, 14, 16]);
+      // None of these divides 1000 or 999, so "next multiple" is always a real step.
+      const k = r.pick([12, 15, 18, 24, 35, 36, 45, 14, 16]);
       if (r.int(0, 1) === 0) {
         const q = Math.floor(1000 / k);
         const rem = 1000 - q * k;
@@ -1191,19 +1192,19 @@ const gcdLcm: SkillDef = {
         ],
         [
           T(
-            "Ikkala sonni ham bo'ladigan sonlarni qidiring.",
-            'Ищите числа, на которые делятся оба.',
-            'Look for numbers that divide both.',
+            `$${Math.min(a, b)}$ ning bo'luvchilarini kattasidan boshlab sanang: qaysi biri $${Math.max(a, b)}$ ni ham bo'ladi?`,
+            `Перебирайте делители $${Math.min(a, b)}$, начиная с наибольшего: какой из них делит и $${Math.max(a, b)}$?`,
+            `Go through the divisors of $${Math.min(a, b)}$, largest first: which one also divides $${Math.max(a, b)}$?`,
           ),
           T(
-            "Sonlarni tub ko'paytuvchilarga ajrating.",
-            'Разложите числа на простые множители.',
-            'Factor both numbers into primes.',
+            `Yoki $${a}$ va $${b}$ ni tub ko'paytuvchilarga ajrating.`,
+            `Или разложите $${a}$ и $${b}$ на простые множители.`,
+            `Or factor $${a}$ and $${b}$ into primes.`,
           ),
           T(
-            "Umumiy ko'paytuvchilarni eng kichik darajada ko'paytiring.",
-            'Перемножьте общие множители в наименьшей степени.',
-            'Multiply the common factors with the smallest exponents.',
+            "Umumiy tub ko'paytuvchilarni eng kichik darajada ko'paytiring.",
+            'Перемножьте общие простые множители в наименьшей степени.',
+            'Multiply the common prime factors with the smallest exponents.',
           ),
         ],
         `${b}/Rational(${a}, ${b}).q`,
@@ -1402,7 +1403,10 @@ const fractionReduce: SkillDef = {
         [a * k, b + k],
         [a + k, b * k],
         [b * k, a * k + b],
-      ].filter(([x, y]) => x! * b !== y! * a);
+      ]
+        .filter(([x, y]) => x! * b !== y! * a)
+        // two distractors with the same value (16/18 and 24/27) would be one option twice
+        .filter((d, i, all) => all.findIndex((e) => e[0]! * d[1]! === d[0]! * e[1]!) === i);
       return mc(
         T(
           `Qaysi kasr $${fr(a, b)}$ ga teng?`,
@@ -1931,7 +1935,8 @@ const decimalOps: SkillDef = {
       }
       let B = r.int(2, 29);
       if (B % 10 === 0) B += 1;
-      const q = r.int(3, 40);
+      const q0 = r.int(3, 40);
+      const q = q0 === 10 ? 11 : q0; // "multiply by 10" in the hint must not read as the answer
       const A = B * q;
       return num(
         T(
@@ -2485,9 +2490,9 @@ const anglesMeasure: SkillDef = {
         ],
         [
           T(
-            'Minut mili 1 daqiqada necha gradus buriladi? ($360:60$)',
-            'На сколько градусов поворачивается минутная стрелка за 1 минуту? ($360:60$)',
-            'How many degrees does the minute hand turn per minute? ($360:60$)',
+            `Minut mili har daqiqada $6^\\circ$ ga, soat mili har soatda $30^\\circ$ ga buriladi. $${h}{:}${mm}$ da har biri 12 dan qancha burilgan?`,
+            `Минутная стрелка поворачивается на $6^\\circ$ в минуту, часовая — на $30^\\circ$ в час. На сколько каждая отошла от 12 в $${h}{:}${mm}$?`,
+            `The minute hand turns $6^\\circ$ per minute, the hour hand $30^\\circ$ per hour. How far from 12 is each at $${h}{:}${mm}$?`,
           ),
           T(
             'Soat mili soatiga $30^\\circ$, daqiqasiga $0{,}5^\\circ$ siljiydi.',

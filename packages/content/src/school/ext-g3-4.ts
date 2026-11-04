@@ -3,6 +3,7 @@ import type { Rng } from '../gen/rng';
 import type { Localized } from '../schema';
 import { mc, num, opt, T } from './kit';
 import type { Hints3 } from './kit';
+import { pN } from '../gen/text';
 
 /* ---------- helpers ---------- */
 
@@ -255,10 +256,11 @@ const mult2: SkillDef = {
   ),
   templates: {
     easy: (r) => {
-      const n = r.int(12, 49);
+      // A non-zero ones digit: "40·4 = 40·4 + 0·4" is not a split.
+      const t = r.int(1, 4);
+      const u = r.int(1, 9);
+      const n = 10 * t + u;
       const k = r.int(2, 4);
-      const t = Math.floor(n / 10);
-      const u = n % 10;
       return num(
         T(
           `Hisoblang: $${n}\\cdot ${k}$`,
@@ -283,10 +285,10 @@ const mult2: SkillDef = {
       );
     },
     medium: (r) => {
-      const n = r.int(13, 98);
+      const t = r.int(1, 9);
+      const u = r.int(t === 1 ? 3 : 1, 9);
+      const n = 10 * t + u;
       const k = r.int(3, 9);
-      const t = Math.floor(n / 10);
-      const u = n % 10;
       const ctx = r.pick(['sack', 'bus', 'pages'] as const);
       const stem =
         ctx === 'sack'
@@ -437,7 +439,10 @@ const div2: SkillDef = {
   templates: {
     easy: (r) => {
       const k = r.int(2, 9);
-      const q = r.int(10, Math.floor(99 / k));
+      const qMax = Math.floor(99 / k);
+      let q = r.int(10, qMax);
+      // A quotient ending in 0 makes the split "80:8 + 0:8" meaningless.
+      if (q % 10 === 0) q = q + 1 <= qMax ? q + 1 : q - 1;
       const n = k * q;
       const tq = Math.floor(q / 10);
       const uq = q % 10;
@@ -1077,7 +1082,7 @@ const tablesCharts: SkillDef = {
             'Subtract that sum from the total.',
           ),
         ],
-        `${tot}-(${known.join('+')})`,
+        `${tot}-${pN(known.join('+'))}`,
       );
     },
   },
@@ -2701,7 +2706,7 @@ const dataMean: SkillDef = {
             `Divide the sum by $${n}$.`,
           ),
         ],
-        `(${xs.join('+')})/${n}`,
+        `${pN(xs.join('+'))}/${n}`,
       );
     },
     medium: (r) => {
@@ -2750,7 +2755,7 @@ const dataMean: SkillDef = {
           ),
           T(`$${s}$ ni $5$ ga bo'ling.`, `Разделите $${s}$ на $5$.`, `Divide $${s}$ by $5$.`),
         ],
-        `(${xs.join('+')})/5`,
+        `${pN(xs.join('+'))}/5`,
       );
     },
     hard: (r) => {
@@ -2795,7 +2800,7 @@ const dataMean: SkillDef = {
               'Subtract the known numbers from the sum.',
             ),
           ],
-          `${n}*${m}-(${known.join('+')})`,
+          `${n}*${m}-${pN(known.join('+'))}`,
         );
       }
       const n = r.int(3, 9);

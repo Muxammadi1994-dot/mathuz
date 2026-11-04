@@ -1,11 +1,11 @@
 import type { SkillDef } from '../gen/types';
-import { poly } from '../gen/text';
+import { poly, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from './kit';
 
 /** Same text in all three languages (pure formulas). */
 const S = (s: string) => T(s, s, s);
 /** Sympy form of a quadratic with coefficients [a, b, c]. */
-const py = (c: number[]) => `(${c[0]})*x**2 + (${c[1]})*x + (${c[2]})`;
+const py = (c: number[]) => `${pN(c[0])}*x**2 ${sN(c[1])}*x ${sN(c[2])}`;
 const lin = (a: number, b: number) => poly([a, 'x'], [b, '']);
 
 // ───────────────────────────── Monomials and polynomials ─────────────────────────────
@@ -28,7 +28,7 @@ const polynomials: SkillDef = {
       const ps = poly([P[0]!, 'x^2'], [P[1]!, 'x'], [P[2]!, '']);
       const qs = poly([Q[0]!, 'x^2'], [Q[1]!, 'x'], [Q[2]!, '']);
       const res = poly([R[0]!, 'x^2'], [R[1]!, 'x'], [R[2]!, '']);
-      const expr = `(${ps}) ${minus ? '-' : '+'} (${qs})`;
+      const expr = `${pN(ps)} ${minus ? '-' : '+'} ${pN(qs)}`;
       const what = [
         T('$x^2$ oldidagi koeffitsiyentini', 'коэффициент при $x^2$', 'the coefficient of $x^2$'),
         T('$x$ oldidagi koeffitsiyentini', 'коэффициент при $x$', 'the coefficient of $x$'),
@@ -75,12 +75,12 @@ const polynomials: SkillDef = {
                 `Change the signs of the second polynomial: $${poly([-Q[0]!, 'x^2'], [-Q[1]!, 'x'], [-Q[2]!, ''])}$.`,
               )
             : T(
-                `Mos koeffitsiyentlarni qo'shing: masalan, $${P[k]} + ${Q[k]}$.`,
-                `Сложите соответствующие коэффициенты: например, $${P[k]} + ${Q[k]}$.`,
-                `Add matching coefficients, e.g. $${P[k]} + ${Q[k]}$.`,
+                `Kerakli hadning koeffitsiyentlarini qo'shing: $${P[k]}${sN(Q[k])}$.`,
+                `Сложите коэффициенты нужного члена: $${P[k]}${sN(Q[k])}$.`,
+                `Add the coefficients of that term: $${P[k]}${sN(Q[k])}$.`,
               ),
         ],
-        `expand(${py(P)} ${minus ? '-' : '+'} (${py(Q)})).coeff(x, ${2 - k})`,
+        `expand(${py(P)} ${minus ? '-' : '+'} ${pN(py(Q))}).coeff(x, ${2 - k})`,
       );
     },
     medium: (r) => {
@@ -100,7 +100,7 @@ const polynomials: SkillDef = {
         poly([ac, 'x^2'], [mid, 'x'], [-bd, '']),
         poly([ac, 'x^2'], [a * d, 'x'], [bd, '']),
       ];
-      const e = `(${lin(a, b)})(${lin(c, d)})`;
+      const e = `${pN(lin(a, b))}(${lin(c, d)})`;
       return mc(
         T(
           `Ko'paytmani ko'phad shaklida yozing: $${e}$`,
@@ -111,14 +111,14 @@ const polynomials: SkillDef = {
         dis.map((s) => `$${s}$`),
         [
           T(
-            `Birinchi qavsning har bir hadini ikkinchi qavsning har bir hadiga ko'paytiramiz: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${Math.abs(b * c)}x${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
-            `Умножаем каждый член первой скобки на каждый член второй: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${Math.abs(b * c)}x${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
-            `Multiply each term of the first bracket by each term of the second: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${Math.abs(b * c)}x${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
+            `Birinchi qavsning har bir hadini ikkinchi qavsning har bir hadiga ko'paytiramiz: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${cv(Math.abs(b * c), 'x')}${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
+            `Умножаем каждый член первой скобки на каждый член второй: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${cv(Math.abs(b * c), 'x')}${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
+            `Multiply each term of the first bracket by each term of the second: $${poly([ac, 'x^2'], [a * d, 'x'])}${b * c < 0 ? ' - ' : ' + '}${cv(Math.abs(b * c), 'x')}${bd < 0 ? ' - ' : ' + '}${Math.abs(bd)}$.`,
           ),
           T(
-            `$x$ li hadlarni ixchamlaymiz: $${a * d} + (${b * c}) = ${mid}$, natija $${correct}$.`,
-            `Приводим члены с $x$: $${a * d} + (${b * c}) = ${mid}$, получаем $${correct}$.`,
-            `Combine the $x$ terms: $${a * d} + (${b * c}) = ${mid}$, giving $${correct}$.`,
+            `$x$ li hadlarni ixchamlaymiz: $${a * d} ${sN(b * c)} = ${mid}$, natija $${correct}$.`,
+            `Приводим члены с $x$: $${a * d} ${sN(b * c)} = ${mid}$, получаем $${correct}$.`,
+            `Combine the $x$ terms: $${a * d} ${sN(b * c)} = ${mid}$, giving $${correct}$.`,
           ),
         ],
         [
@@ -128,17 +128,17 @@ const polynomials: SkillDef = {
             'Use both terms of each bracket — there are 4 products in total.',
           ),
           T(
-            `Ozod had: $${b}\\cdot ${d < 0 ? `(${d})` : d} = ${bd}$.`,
-            `Свободный член: $${b}\\cdot ${d < 0 ? `(${d})` : d} = ${bd}$.`,
-            `Constant term: $${b}\\cdot ${d < 0 ? `(${d})` : d} = ${bd}$.`,
+            `Ozod had: $${b}\\cdot ${d < 0 ? `${pN(d)}` : d} = ${bd}$.`,
+            `Свободный член: $${b}\\cdot ${d < 0 ? `${pN(d)}` : d} = ${bd}$.`,
+            `Constant term: $${b}\\cdot ${d < 0 ? `${pN(d)}` : d} = ${bd}$.`,
           ),
           T(
-            `$x$ oldidagi koeffitsiyent: $${a}\\cdot ${d < 0 ? `(${d})` : d} + ${b < 0 ? `(${b})` : b}\\cdot ${c}$.`,
-            `Коэффициент при $x$: $${a}\\cdot ${d < 0 ? `(${d})` : d} + ${b < 0 ? `(${b})` : b}\\cdot ${c}$.`,
-            `Coefficient of $x$: $${a}\\cdot ${d < 0 ? `(${d})` : d} + ${b < 0 ? `(${b})` : b}\\cdot ${c}$.`,
+            `$x$ oldidagi koeffitsiyent: $${a}\\cdot ${d < 0 ? `${pN(d)}` : d} + ${b < 0 ? `${pN(b)}` : b}\\cdot ${c}$.`,
+            `Коэффициент при $x$: $${a}\\cdot ${d < 0 ? `${pN(d)}` : d} + ${b < 0 ? `${pN(b)}` : b}\\cdot ${c}$.`,
+            `Coefficient of $x$: $${a}\\cdot ${d < 0 ? `${pN(d)}` : d} + ${b < 0 ? `${pN(b)}` : b}\\cdot ${c}$.`,
           ),
         ],
-        `expand((${a}*x + (${b}))*(${c}*x + (${d}))).subs(x, 2)`,
+        `expand((${a}*x ${sN(b)})*(${c}*x ${sN(d)})).subs(x, 2)`,
         String(4 * ac + 2 * mid + bd),
       );
     },
@@ -151,7 +151,7 @@ const polynomials: SkillDef = {
       const L1 = a + b - (c - d);
       const C0 = a * b + c * d;
       const v = L1 * k + C0;
-      const e = `(${lin(1, a)})(${lin(1, b)}) - (${lin(1, c)})(${lin(1, -d)})`;
+      const e = `${pN(lin(1, a))}(${lin(1, b)}) -${pN(lin(1, c))}(${lin(1, -d)})`;
       const simp = poly([L1, 'x'], [C0, '']);
       return num(
         T(
@@ -172,9 +172,9 @@ const polynomials: SkillDef = {
             `Subtracting, the $x^2$ terms cancel: $${simp}$.`,
           ),
           T(
-            `$x = ${k}$ da: $${L1}\\cdot (${k}) + (${C0}) = ${v}$.`,
-            `При $x = ${k}$: $${L1}\\cdot (${k}) + (${C0}) = ${v}$.`,
-            `At $x = ${k}$: $${L1}\\cdot (${k}) + (${C0}) = ${v}$.`,
+            `$x = ${k}$ da: $${L1}\\cdot ${pN(k)} ${sN(C0)} = ${v}$.`,
+            `При $x = ${k}$: $${L1}\\cdot ${pN(k)} ${sN(C0)} = ${v}$.`,
+            `At $x = ${k}$: $${L1}\\cdot ${pN(k)} ${sN(C0)} = ${v}$.`,
           ),
         ],
         [
@@ -194,7 +194,7 @@ const polynomials: SkillDef = {
             `The result is linear: $${simp}$. Now substitute $x = ${k}$.`,
           ),
         ],
-        `expand((x + (${a}))*(x + (${b})) - (x + (${c}))*(x - (${d}))).subs(x, ${k})`,
+        `expand((x ${sN(a)})*(x ${sN(b)}) - (x ${sN(c)})*(x -${pN(d)})).subs(x, ${k})`,
       );
     },
   },
@@ -214,7 +214,7 @@ const specialProducts: SkillDef = {
       const a = r.int(1, 4);
       const b = r.nz(-9, 9);
       const A = a * a;
-      const ax = a === 1 ? 'x' : `${a}x`;
+      const ax = a === 1 ? 'x' : `${cv(a, 'x')}`;
       if (r.int(0, 2) === 0) {
         const bb = Math.abs(b);
         const correct = poly([A, 'x^2'], [-bb * bb, '']);
@@ -251,7 +251,7 @@ const specialProducts: SkillDef = {
         );
       }
       const correct = poly([A, 'x^2'], [2 * a * b, 'x'], [b * b, '']);
-      const e = `(${lin(a, b)})^2`;
+      const e = `${pN(lin(a, b))}^2`;
       return mc(
         T(`Qavslarni oching: $${e}$`, `Раскройте скобки: $${e}$`, `Expand: $${e}$`),
         `$${correct}$`,
@@ -283,12 +283,12 @@ const specialProducts: SkillDef = {
             "The middle term is twice the product, $2ab$ — don't forget it.",
           ),
           T(
-            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${Math.abs(2 * a * b)}x$.`,
-            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${Math.abs(2 * a * b)}x$.`,
-            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${Math.abs(2 * a * b)}x$.`,
+            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${cv(Math.abs(2 * a * b), 'x')}$.`,
+            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${cv(Math.abs(2 * a * b), 'x')}$.`,
+            `$2\\cdot ${ax}\\cdot ${Math.abs(b)} = ${cv(Math.abs(2 * a * b), 'x')}$.`,
           ),
         ],
-        `expand((${a}*x + (${b}))**2).subs(x, 3)`,
+        `expand((${a}*x ${sN(b)})**2).subs(x, 3)`,
         String(9 * A + 6 * a * b + b * b),
       );
     },
@@ -388,12 +388,12 @@ const specialProducts: SkillDef = {
       const s = x0 + y0;
       const p = x0 * y0;
       const kind = r.int(0, 2);
-      const sp = s < 0 ? `(${s})` : String(s);
+      const sp = s < 0 ? `${pN(s)}` : String(s);
       const data = [
         {
           ask: 'a^2 + b^2',
           v: s * s - 2 * p,
-          f: `(a+b)^2 - 2ab = ${sp}^2 - 2\\cdot (${p})`,
+          f: `(a+b)^2 - 2ab = ${sp}^2 - 2\\cdot ${pN(p)}`,
           ver: 'r[0][0]**2 + r[0][1]**2',
           h: T(
             '$(a+b)^2$ ni oching — unda $a^2+b^2$ qatnashadi.',
@@ -405,7 +405,7 @@ const specialProducts: SkillDef = {
         {
           ask: '(a - b)^2',
           v: s * s - 4 * p,
-          f: `(a+b)^2 - 4ab = ${sp}^2 - 4\\cdot (${p})`,
+          f: `(a+b)^2 - 4ab = ${sp}^2 - 4\\cdot ${pN(p)}`,
           ver: '(r[0][0] - r[0][1])**2',
           h: T(
             "$(a-b)^2$ va $(a+b)^2$ faqat o'rta had bilan farq qiladi.",
@@ -417,7 +417,7 @@ const specialProducts: SkillDef = {
         {
           ask: 'a^3 + b^3',
           v: s ** 3 - 3 * p * s,
-          f: `(a+b)^3 - 3ab(a+b) = ${sp}^3 - 3\\cdot (${p})\\cdot ${sp}`,
+          f: `(a+b)^3 - 3ab(a+b) = ${sp}^3 - 3\\cdot ${pN(p)}\\cdot ${sp}`,
           ver: 'r[0][0]**3 + r[0][1]**3',
           h: T(
             '$(a+b)^3$ ni oching va $a^3+b^3$ ni ajrating.',
@@ -447,7 +447,7 @@ const specialProducts: SkillDef = {
           data.h,
           S(`$${data.id}$`),
         ],
-        `(lambda r: ${data.ver})(solve([x + y - (${s}), x*y - (${p})], [x, y]))`,
+        `(lambda r: ${data.ver})(solve([x + y -${pN(s)}, x*y -${pN(p)}], [x, y]))`,
       );
     },
   },
@@ -494,9 +494,9 @@ const factoring: SkillDef = {
             `The GCD of $${g * u}$ and $${g * v}$ is $${g}$, and both terms contain $x$.`,
           ),
           T(
-            `Har bir hadni $${g}x$ ga bo'lamiz: $${correct}$.`,
-            `Делим каждый член на $${g}x$: $${correct}$.`,
-            `Divide each term by $${g}x$: $${correct}$.`,
+            `Har bir hadni $${cv(g, 'x')}$ ga bo'lamiz: $${correct}$.`,
+            `Делим каждый член на $${cv(g, 'x')}$: $${correct}$.`,
+            `Divide each term by $${cv(g, 'x')}$: $${correct}$.`,
           ),
         ],
         [
@@ -506,9 +506,9 @@ const factoring: SkillDef = {
             'Find the common number and letter of both terms.',
           ),
           T(
-            `Umumiy ko'paytuvchi: $${g}x$.`,
-            `Общий множитель: $${g}x$.`,
-            `The common factor is $${g}x$.`,
+            `Umumiy ko'paytuvchi: $${cv(g, 'x')}$.`,
+            `Общий множитель: $${cv(g, 'x')}$.`,
+            `The common factor is $${cv(g, 'x')}$.`,
           ),
           T(
             'Javobni qavslarni ochib tekshiring.',
@@ -516,7 +516,7 @@ const factoring: SkillDef = {
             'Check by expanding.',
           ),
         ],
-        `(${g * u}*x**2 + (${g * v})*x).subs(x, 2)`,
+        `(${g * u}*x**2 ${sN(g * v)}*x).subs(x, 2)`,
         String(2 * g * (2 * u + v)),
       );
     },
@@ -526,7 +526,7 @@ const factoring: SkillDef = {
       while (Math.abs(p) === Math.abs(q)) q = r.nz(-9, 9);
       if (p > q) [p, q] = [q, p];
       const e = poly([1, 'x^2'], [p + q, 'x'], [p * q, '']);
-      const f = (m: number, n: number) => `(${lin(1, m)})(${lin(1, n)})`;
+      const f = (m: number, n: number) => `${pN(lin(1, m))}(${lin(1, n)})`;
       const correct = f(p, q);
       return mc(
         T(`Ko'paytuvchilarga ajrating: $${e}$`, `Разложите на множители: $${e}$`, `Factor: $${e}$`),
@@ -557,7 +557,7 @@ const factoring: SkillDef = {
             `Try factor pairs of $${p * q}$, paying attention to signs.`,
           ),
         ],
-        `factor(x**2 + (${p + q})*x + (${p * q})).subs(x, 10)`,
+        `factor(x**2 ${sN(p + q)}*x ${sN(p * q)}).subs(x, 10)`,
         String((10 + p) * (10 + q)),
       );
     },
@@ -618,7 +618,7 @@ const factoring: SkillDef = {
               `Выносим общий множитель $xy$: $x^2y - xy^2 = xy(x - y)$.`,
               `Factor out $xy$: $x^2y - xy^2 = xy(x - y)$.`,
             ),
-            S(`$= ${p}\\cdot (${d}) = ${v}$`),
+            S(`$= ${p}\\cdot ${pN(d)} = ${v}$`),
           ],
           [
             T(
@@ -633,7 +633,7 @@ const factoring: SkillDef = {
             ),
             S('$x^2y - xy^2 = xy(x-y)$'),
           ],
-          `(lambda r: r[0][0]**2*r[0][1] - r[0][0]*r[0][1]**2)(solve([x - y - (${d}), x*y - (${p})], [x, y]))`,
+          `(lambda r: r[0][0]**2*r[0][1] - r[0][0]*r[0][1]**2)(solve([x - y -${pN(d)}, x*y -${pN(p)}], [x, y]))`,
         );
       }
       const s = x0 + y0;
@@ -653,7 +653,7 @@ const factoring: SkillDef = {
             `Factor: $x^3y + xy^3 = xy(x^2 + y^2)$.`,
           ),
           S(
-            `$x^2 + y^2 = (x+y)^2 - 2xy = ${s * s} - ${2 * p < 0 ? `(${2 * p})` : 2 * p} = ${s * s - 2 * p}$`,
+            `$x^2 + y^2 = (x+y)^2 - 2xy = ${s * s} - ${2 * p < 0 ? `${pN(2 * p)}` : 2 * p} = ${s * s - 2 * p}$`,
           ),
           S(`$xy(x^2+y^2) = ${p}\\cdot ${s * s - 2 * p} = ${v}$`),
         ],
@@ -670,7 +670,7 @@ const factoring: SkillDef = {
           ),
           S('$x^2+y^2 = (x+y)^2 - 2xy$'),
         ],
-        `(lambda r: r[0][0]**3*r[0][1] + r[0][0]*r[0][1]**3)(solve([x + y - (${s}), x*y - (${p})], [x, y]))`,
+        `(lambda r: r[0][0]**3*r[0][1] + r[0][0]*r[0][1]**3)(solve([x + y -${pN(s)}, x*y -${pN(p)}], [x, y]))`,
       );
     },
   },
@@ -787,17 +787,17 @@ const geomBasics: SkillDef = {
           v,
           [
             T(
-              `Burchaklar $${m}k$ va $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
-              `Углы $${m}k$ и $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
-              `The angles are $${m}k$ and $${n}k$: $${m + n}k = 180^\\circ$, $k = ${unit}^\\circ$.`,
+              `Burchaklar $${cv(m, 'k')}$ va $${cv(n, 'k')}$: $${cv(m + n, 'k')} = 180^\\circ$, $k = ${unit}^\\circ$.`,
+              `Углы $${cv(m, 'k')}$ и $${cv(n, 'k')}$: $${cv(m + n, 'k')} = 180^\\circ$, $k = ${unit}^\\circ$.`,
+              `The angles are $${cv(m, 'k')}$ and $${cv(n, 'k')}$: $${cv(m + n, 'k')} = 180^\\circ$, $k = ${unit}^\\circ$.`,
             ),
             S(`$${n}\\cdot ${unit}^\\circ = ${v}^\\circ$`),
           ],
           [
             T(
-              `Burchaklarni $${m}k$ va $${n}k$ deb belgilang.`,
-              `Обозначьте углы как $${m}k$ и $${n}k$.`,
-              `Write the angles as $${m}k$ and $${n}k$.`,
+              `Burchaklarni $${cv(m, 'k')}$ va $${cv(n, 'k')}$ deb belgilang.`,
+              `Обозначьте углы как $${cv(m, 'k')}$ и $${cv(n, 'k')}$.`,
+              `Write the angles as $${cv(m, 'k')}$ and $${cv(n, 'k')}$.`,
             ),
             T(
               `Ularning yig'indisi $180^\\circ$.`,
@@ -1285,9 +1285,9 @@ const triangleAngleSum: SkillDef = {
           v,
           [
             S(
-              `$${t[0]}k + ${t[1]}k + ${t[2]}k = 180^\\circ \\Rightarrow ${s}k = 180^\\circ,\\ k = ${fmtN(u)}^\\circ$`,
+              `$${cv(t[0], 'k')} + ${cv(t[1], 'k')} + ${cv(t[2], 'k')} = 180^\\circ \\Rightarrow ${cv(s, 'k')} = 180^\\circ,\\ k = ${fmtN(u)}^\\circ$`,
             ),
-            S(`$${t[2]}k = ${t[2]}\\cdot ${fmtN(u)}^\\circ = ${fmtN(v)}^\\circ$`),
+            S(`$${cv(t[2], 'k')} = ${t[2]}\\cdot ${fmtN(u)}^\\circ = ${fmtN(v)}^\\circ$`),
           ],
           [
             T(

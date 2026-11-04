@@ -5,7 +5,7 @@
 import type { Localized } from '../schema';
 import type { Draft, SkillDef } from '../gen/types';
 import type { Rng } from '../gen/rng';
-import { poly } from '../gen/text';
+import { cv, poly, pN, sN } from '../gen/text';
 import {
   BANK,
   CTG,
@@ -84,7 +84,7 @@ function expSimple(r: Rng): Draft {
       S(`$${rhs} = ${a}^{${k}}$`),
       S(`$${lin(p, q)} = ${k}$`),
     ),
-    `(log(${powPy(a, k)}, ${a}) - (${q}))/${p}`,
+    `(log(${powPy(a, k)}, ${a}) -${pN(q)})/${p}`,
   );
 }
 
@@ -170,7 +170,9 @@ function logEq(r: Rng): Draft {
           `По определению логарифма: $${lin(p, q)} = ${b}^{${k}} = ${b ** k}$.`,
           `By the definition of a logarithm: $${lin(p, q)} = ${b}^{${k}} = ${b ** k}$.`,
         ),
-        S(`$${p === 1 ? '' : p}x = ${b ** k} - ${par(q)} = ${p * x0} \\Rightarrow x = ${x0}$`),
+        S(
+          `$${cv(p === 1 ? '' : p, 'x')} = ${b ** k} - ${par(q)} = ${p * x0} \\Rightarrow x = ${x0}$`,
+        ),
         T(
           `Tekshiruv: argument $${b ** k} > 0$ — ildiz mos keladi. Tuzoq: $${b}\\cdot ${k}$ yoki $${k}^{${b}}$ deb hisoblash.`,
           `Проверка: аргумент $${b ** k} > 0$ — корень подходит. Ловушка: считать $${b}\\cdot ${k}$ или $${k}^{${b}}$.`,
@@ -296,7 +298,7 @@ function expQuad(r: Rng): Draft {
         'Find $x$ from each positive $t$.',
       ),
     ),
-    sumOf(`[log(v, ${a}) for v in solve(t**2 - (${s})*t + (${pr}), t) if v > 0]`),
+    sumOf(`[log(v, ${a}) for v in solve(t**2 -${pN(s)}*t ${sN(pr)}, t) if v > 0]`),
   );
 }
 
@@ -463,9 +465,9 @@ function expIneqHalf(r: Rng): Draft {
     [
       S(`$\\left(\\frac{1}{${a}}\\right)^{${e}} = ${a}^{-(${e})},\\quad ${a ** k} = ${a}^{${k}}$`),
       T(
-        `Asos $${a} > 1$: $-(${e}) > ${k} \\Rightarrow x < ${p - k}$.`,
-        `Основание $${a} > 1$: $-(${e}) > ${k} \\Rightarrow x < ${p - k}$.`,
-        `Base $${a} > 1$: $-(${e}) > ${k} \\Rightarrow x < ${p - k}$.`,
+        `Asos $${a} > 1$: $-${pN(e)} > ${k} \\Rightarrow x < ${p - k}$.`,
+        `Основание $${a} > 1$: $-${pN(e)} > ${k} \\Rightarrow x < ${p - k}$.`,
+        `Base $${a} > 1$: $-${pN(e)} > ${k} \\Rightarrow x < ${p - k}$.`,
       ),
       T(
         `Eng katta butun yechim $${ans}$. Tuzoq: $\\frac{1}{${a}} < 1$ asosda belgini almashtirmaslik ($x > ${p + k}$).`,
@@ -479,7 +481,7 @@ function expIneqHalf(r: Rng): Draft {
         `Запишите $\\frac{1}{${a}} = ${a}^{-1}$.`,
         `Write $\\frac{1}{${a}} = ${a}^{-1}$.`,
       ),
-      S(`$-(${e}) > ${k}$`),
+      S(`$-${pN(e)} > ${k}$`),
       S(`$x < ${p - k}$`),
     ),
     `Max(*[v for v in ${pyRange(p - k - 4, p - k + 3)} if (S(1)/${a})**(v - ${p}) > ${a ** k}])`,
@@ -529,7 +531,7 @@ function logIneqCount(r: Rng): Draft {
         'Count the integers in the interval.',
       ),
     ),
-    `[1 for v in ${pyRange(p - 1, p + N + 2)} if v > ${p} and (log(v - (${p}), ${a}) - ${k}).n() ${strict ? '< -1e-12' : '< 1e-12'}].count(1)`,
+    `[1 for v in ${pyRange(p - 1, p + N + 2)} if v > ${p} and (log(v -${pN(p)}, ${a}) - ${k}).n() ${strict ? '< -1e-12' : '< 1e-12'}].count(1)`,
   );
 }
 
@@ -585,7 +587,7 @@ function logBaseX(r: Rng): Draft {
           'Check both roots against the domain.',
         ),
       ),
-      `[v for v in solve(x**2 - (${p})*x - (${q}), x) if v > 0 and v != 1][0]`,
+      `[v for v in solve(x**2 -${pN(p)}*x -${pN(q)}, x) if v > 0 and v != 1][0]`,
       String(r1),
     );
   }
@@ -635,7 +637,7 @@ function logQuadProduct(r: Rng): Draft {
           'Vieta: $t_1 + t_2 = ' + s + '$.',
         ),
       ),
-      `(lambda v: ${a}**v[0]*${a}**v[1])(solve(t**2 - (${s})*t + (${m * n}), t))`,
+      `(lambda v: ${a}**v[0]*${a}**v[1])(solve(t**2 -${pN(s)}*t ${sN(m * n)}, t))`,
     );
   }
 }
@@ -716,7 +718,7 @@ function logIneqHalfCount(r: Rng): Draft {
       T('Aniqlanish sohasini unutmang.', 'Не забудьте ОДЗ.', 'Do not forget the domain.'),
       S(`$0 < ${e} \\le ${N}$`),
     ),
-    `[1 for v in ${pyRange(p - 1, p + N + 2)} if v > ${p} and (log(v - (${p}), S(1)/${a}) + ${k}).n() > -1e-12].count(1)`,
+    `[1 for v in ${pyRange(p - 1, p + N + 2)} if v > ${p} and (log(v -${pN(p)}, S(1)/${a}) + ${k}).n() > -1e-12].count(1)`,
   );
 }
 
@@ -930,7 +932,7 @@ function combo(r: Rng, pool: TV[], wide: boolean): Draft {
           ),
       TL((l) => `$${val(t1, l)}$`),
     ),
-    `${c1}*${tvPy(t1)} + (${c2})*${tvPy(t2)}`,
+    `${c1}*${tvPy(t1)} ${sN(c2)}*${tvPy(t2)}`,
   );
 }
 
@@ -1100,7 +1102,7 @@ function smallestRoot(r: Rng): Draft {
         'Pick the quadrant by the sign.',
       ),
     ),
-    `Min(*[v for v in ${list} if Abs((${e.py.replace(/X/g, 'pi*v/180')}).n()) < 1e-9])`,
+    `Min(*[v for v in ${list} if Abs(${pN(e.py.replace(/X/g, 'pi*v/180'))}.n()) < 1e-9])`,
     { show: (v) => `$${deg(v)}$`, step: 30, pos: true },
   );
 }
@@ -1212,7 +1214,14 @@ interface Ident {
   py: string;
   ok: (v: string, l: Lang) => string;
   tgt: string;
+  /** Distractors: the result of a named mistake (wrong sign, a half-applied formula, …). */
   ds: ((v: string, l: Lang) => string)[];
+  /** The idea to try (hint 1), in uz / ru / en. */
+  idea: [string, string, string];
+  /** The formula that does the work (hint 2 and the first step). */
+  key: (v: string, l: Lang) => string;
+  /** The expression after applying it, before the last simplification (hint 3, step 2). */
+  mid: (v: string, l: Lang) => string;
 }
 const sinV = (v: string) => `\\sin ${v}`;
 const cosV = (v: string) => `\\cos ${v}`;
@@ -1223,6 +1232,13 @@ const IDS: Ident[] = [
     ok: sinV,
     tgt: 'sin(0.3)',
     ds: [cosV, () => '1', (v) => `\\sin^2 ${v}`],
+    idea: [
+      'Suratni asosiy trigonometrik ayniyat bilan almashtiring.',
+      'Замените числитель с помощью основного тригонометрического тождества.',
+      'Rewrite the numerator with the Pythagorean identity.',
+    ],
+    key: (v) => `1 - \\cos^2 ${v} = \\sin^2 ${v}`,
+    mid: (v) => `\\frac{\\sin^2 ${v}}{\\sin ${v}}`,
   },
   {
     e: (v) => `(\\sin ${v} + \\cos ${v})^2 - 2\\sin ${v}\\cos ${v}`,
@@ -1230,6 +1246,13 @@ const IDS: Ident[] = [
     ok: () => '1',
     tgt: '1',
     ds: [(v) => `\\sin 2${v}`, () => '0', () => '2'],
+    idea: [
+      "Qavsni yig'indi kvadrati formulasi bilan oching.",
+      'Раскройте скобку по формуле квадрата суммы.',
+      'Expand the bracket with the square-of-a-sum formula.',
+    ],
+    key: () => `(a + b)^2 = a^2 + 2ab + b^2`,
+    mid: (v) => `\\sin^2 ${v} + 2\\sin ${v}\\cos ${v} + \\cos^2 ${v} - 2\\sin ${v}\\cos ${v}`,
   },
   {
     e: (v) => `\\frac{\\sin 2${v}}{2\\cos ${v}}`,
@@ -1237,6 +1260,13 @@ const IDS: Ident[] = [
     ok: sinV,
     tgt: 'sin(0.3)',
     ds: [cosV, (v, l) => `${TG[l]}\\, ${v}`, (v) => `2\\sin ${v}`],
+    idea: [
+      'Suratdagi ikkilangan burchak sinusini yoying.',
+      'Распишите синус двойного угла в числителе.',
+      'Expand the double-angle sine in the numerator.',
+    ],
+    key: (v) => `\\sin 2${v} = 2\\sin ${v}\\cos ${v}`,
+    mid: (v) => `\\frac{2\\sin ${v}\\cos ${v}}{2\\cos ${v}}`,
   },
   {
     e: (v) => `\\cos^4 ${v} - \\sin^4 ${v}`,
@@ -1244,6 +1274,13 @@ const IDS: Ident[] = [
     ok: (v) => `\\cos 2${v}`,
     tgt: 'cos(0.6)',
     ds: [() => '1', (v) => `-\\cos 2${v}`, (v) => `\\sin 2${v}`],
+    idea: [
+      'Ifoda — kvadratlar ayirmasi: $\\cos^4 = (\\cos^2)^2$.',
+      'Выражение — разность квадратов: $\\cos^4 = (\\cos^2)^2$.',
+      'This is a difference of squares: $\\cos^4 = (\\cos^2)^2$.',
+    ],
+    key: () => `a^2 - b^2 = (a - b)(a + b)`,
+    mid: (v) => `(\\cos^2 ${v} - \\sin^2 ${v})(\\cos^2 ${v} + \\sin^2 ${v})`,
   },
   {
     e: (v, l) => `\\frac{1}{1 + ${TG[l]}^2 ${v}}`,
@@ -1251,6 +1288,13 @@ const IDS: Ident[] = [
     ok: (v) => `\\cos^2 ${v}`,
     tgt: 'cos(0.3)**2',
     ds: [(v) => `\\sin^2 ${v}`, () => '1', (v, l) => `${CTG[l]}^2 ${v}`],
+    idea: [
+      'Maxrajdagi $1 + \\operatorname{tg}^2$ ni kosinus orqali ifodalang.',
+      'Выразите $1 + \\operatorname{tg}^2$ в знаменателе через косинус.',
+      'Express $1 + \\tan^2$ in the denominator through the cosine.',
+    ],
+    key: (v, l) => `1 + ${TG[l]}^2 ${v} = \\frac{1}{\\cos^2 ${v}}`,
+    mid: (v) => `\\frac{1}{\\frac{1}{\\cos^2 ${v}}}`,
   },
   {
     e: (v, l) => `${TG[l]}\\, ${v}\\cdot\\cos ${v}`,
@@ -1258,6 +1302,13 @@ const IDS: Ident[] = [
     ok: sinV,
     tgt: 'sin(0.3)',
     ds: [cosV, () => '1', (v) => `\\cos^2 ${v}`],
+    idea: [
+      'Tangensni sinus va kosinus orqali yozing.',
+      'Запишите тангенс через синус и косинус.',
+      'Write the tangent through sine and cosine.',
+    ],
+    key: (v, l) => `${TG[l]}\\, ${v} = \\frac{\\sin ${v}}{\\cos ${v}}`,
+    mid: (v) => `\\frac{\\sin ${v}}{\\cos ${v}}\\cdot\\cos ${v}`,
   },
   {
     e: (v) => `\\frac{\\cos 2${v}}{\\cos ${v} - \\sin ${v}}`,
@@ -1265,6 +1316,14 @@ const IDS: Ident[] = [
     ok: (v) => `\\cos ${v} + \\sin ${v}`,
     tgt: 'cos(0.3) + sin(0.3)',
     ds: [(v) => `\\cos ${v} - \\sin ${v}`, () => '1', (v) => `\\cos 2${v}`],
+    idea: [
+      "Suratni ko'paytuvchilarga ajrating: $\\cos 2@V$ — kvadratlar ayirmasi.",
+      'Разложите числитель: $\\cos 2@V$ — разность квадратов.',
+      'Factor the numerator: $\\cos 2@V$ is a difference of squares.',
+    ],
+    key: (v) => `\\cos 2${v} = \\cos^2 ${v} - \\sin^2 ${v}`,
+    mid: (v) =>
+      `\\frac{(\\cos ${v} - \\sin ${v})(\\cos ${v} + \\sin ${v})}{\\cos ${v} - \\sin ${v}}`,
   },
   {
     e: (v) => `2\\sin^2 ${v} + \\cos 2${v}`,
@@ -1272,6 +1331,13 @@ const IDS: Ident[] = [
     ok: () => '1',
     tgt: '1',
     ds: [(v) => `\\cos^2 ${v}`, () => '2', (v) => `4\\sin^2 ${v}`],
+    idea: [
+      '$\\cos 2@V$ ni sinus orqali yozing.',
+      'Запишите $\\cos 2@V$ через синус.',
+      'Write $\\cos 2@V$ through the sine.',
+    ],
+    key: (v) => `\\cos 2${v} = 1 - 2\\sin^2 ${v}`,
+    mid: (v) => `2\\sin^2 ${v} + 1 - 2\\sin^2 ${v}`,
   },
   {
     e: (v) => `1 - 2\\sin^2 ${v}`,
@@ -1279,6 +1345,13 @@ const IDS: Ident[] = [
     ok: (v) => `\\cos 2${v}`,
     tgt: 'cos(0.6)',
     ds: [(v) => `\\sin 2${v}`, (v) => `\\cos^2 ${v}`, (v) => `-\\cos 2${v}`],
+    idea: [
+      "$1$ ni $\\sin^2 + \\cos^2$ ko'rinishida yozing.",
+      'Запишите $1$ как $\\sin^2 + \\cos^2$.',
+      'Write $1$ as $\\sin^2 + \\cos^2$.',
+    ],
+    key: (v) => `1 = \\sin^2 ${v} + \\cos^2 ${v}`,
+    mid: (v) => `\\sin^2 ${v} + \\cos^2 ${v} - 2\\sin^2 ${v} = \\cos^2 ${v} - \\sin^2 ${v}`,
   },
   {
     e: (v, l) => `\\sin^2 ${v}\\,(1 + ${CTG[l]}^2 ${v})`,
@@ -1286,6 +1359,13 @@ const IDS: Ident[] = [
     ok: () => '1',
     tgt: '1',
     ds: [(v) => `\\sin^2 ${v}`, (v) => `\\cos^2 ${v}`, () => '2'],
+    idea: [
+      'Qavsdagi $1 + \\operatorname{ctg}^2$ ni sinus orqali ifodalang.',
+      'Выразите $1 + \\operatorname{ctg}^2$ в скобке через синус.',
+      'Express $1 + \\cot^2$ in the bracket through the sine.',
+    ],
+    key: (v, l) => `1 + ${CTG[l]}^2 ${v} = \\frac{1}{\\sin^2 ${v}}`,
+    mid: (v) => `\\sin^2 ${v}\\cdot\\frac{1}{\\sin^2 ${v}}`,
   },
   {
     e: (v) => `\\frac{\\sin ${v}}{1 + \\cos ${v}} + \\frac{1 + \\cos ${v}}{\\sin ${v}}`,
@@ -1293,6 +1373,14 @@ const IDS: Ident[] = [
     ok: (v) => `\\frac{2}{\\sin ${v}}`,
     tgt: '2*sin(0.3)**(-1)',
     ds: [() => '2', (v) => `2\\sin ${v}`, (v) => `\\frac{1}{\\sin ${v}}`],
+    idea: [
+      'Kasrlarni umumiy maxrajga keltiring: $\\sin @V(1 + \\cos @V)$.',
+      'Приведите дроби к общему знаменателю $\\sin @V(1 + \\cos @V)$.',
+      'Bring the fractions to the common denominator $\\sin @V(1 + \\cos @V)$.',
+    ],
+    key: (v) =>
+      `\\sin^2 ${v} + (1 + \\cos ${v})^2 = \\sin^2 ${v} + \\cos^2 ${v} + 2\\cos ${v} + 1 = 2(1 + \\cos ${v})`,
+    mid: (v) => `\\frac{2(1 + \\cos ${v})}{\\sin ${v}(1 + \\cos ${v})}`,
   },
   {
     e: (v) => `\\sin(60^\\circ + ${v}) + \\sin(60^\\circ - ${v})`,
@@ -1300,6 +1388,13 @@ const IDS: Ident[] = [
     ok: (v) => `\\sqrt{3}\\cos ${v}`,
     tgt: 'sqrt(3)*cos(0.3)',
     ds: [(v) => `\\sqrt{3}\\sin ${v}`, (v) => `\\cos ${v}`, () => '\\sqrt{3}'],
+    idea: [
+      "Ikkala sinusni qo'shish formulasi bilan yoying.",
+      'Распишите оба синуса по формулам сложения.',
+      'Expand both sines with the addition formulas.',
+    ],
+    key: () => `\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b`,
+    mid: (v) => `2\\sin 60^\\circ\\cos ${v}`,
   },
   {
     e: (v) => `\\cos(${v} + 30^\\circ) + \\cos(${v} - 30^\\circ)`,
@@ -1307,12 +1402,20 @@ const IDS: Ident[] = [
     ok: (v) => `\\sqrt{3}\\cos ${v}`,
     tgt: 'sqrt(3)*cos(0.3)',
     ds: [(v) => `\\cos ${v}`, (v) => `2\\cos ${v}`, (v) => `\\sqrt{3}\\sin ${v}`],
+    idea: [
+      "Ikkala kosinusni qo'shish formulasi bilan yoying.",
+      'Распишите оба косинуса по формулам сложения.',
+      'Expand both cosines with the addition formulas.',
+    ],
+    key: () => `\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b`,
+    mid: (v) => `2\\cos ${v}\\cos 30^\\circ`,
   },
 ];
 function identity(r: Rng): Draft {
   const id = r.pick(IDS);
   const v = r.pick(['\\alpha', '\\beta', 'x', '\\varphi']);
   const o = (f: (v: string, l: Lang) => string) => optL((l) => `$${f(v, l)}$`);
+  const idea = (l: Lang) => id.idea[l === 'uz' ? 0 : l === 'ru' ? 1 : 2]!.replace(/@V/g, v);
   return mc(
     TL(
       (l) =>
@@ -1321,12 +1424,9 @@ function identity(r: Rng): Draft {
     o(id.ok),
     id.ds.map(o),
     [
-      T(
-        "Asosiy ayniyatlar: $\\sin^2 + \\cos^2 = 1$, $\\sin 2a = 2\\sin a\\cos a$, $\\cos 2a = \\cos^2 a - \\sin^2 a$, qo'shish formulalari.",
-        'Основные тождества: $\\sin^2 + \\cos^2 = 1$, $\\sin 2a = 2\\sin a\\cos a$, $\\cos 2a = \\cos^2 a - \\sin^2 a$, формулы сложения.',
-        'Basic identities: $\\sin^2 + \\cos^2 = 1$, $\\sin 2a = 2\\sin a\\cos a$, $\\cos 2a = \\cos^2 a - \\sin^2 a$, addition formulas.',
-      ),
-      TL((l) => `$${id.e(v, l)} = ${id.ok(v, l)}$`),
+      TL((l) => `$${id.key(v, l)}$`),
+      TL((l) => `$${id.e(v, l)} = ${id.mid(v, l)}$`),
+      TL((l) => `$${id.mid(v, l)} = ${id.ok(v, l)}$`),
       T(
         "Tezkor tekshiruv: biror qulay burchakni (masalan, $30^\\circ$) qo'yib, variantlarni solishtiring.",
         'Быстрая проверка: подставьте удобный угол (например, $30^\\circ$) и сравните с вариантами.',
@@ -1334,20 +1434,11 @@ function identity(r: Rng): Draft {
       ),
     ],
     H(
-      T(
-        'Qaysi ayniyat bu ifodaga mos keladi?',
-        'Какое тождество подходит к выражению?',
-        'Which identity fits this expression?',
-      ),
-      T(
-        "Kvadratlar ayirmasi yoki ikkilangan burchak formulasini sinab ko'ring.",
-        'Попробуйте разность квадратов или формулу двойного угла.',
-        'Try a difference of squares or a double-angle formula.',
-      ),
-      T(
-        'Javobni $30^\\circ$ da tekshiring.',
-        'Проверьте ответ при $30^\\circ$.',
-        'Check the answer at $30^\\circ$.',
+      TL((l) => idea(l)),
+      TL((l) => `$${id.key(v, l)}$`),
+      TL(
+        (l) =>
+          `${l === 'uz' ? 'Ifoda quyidagiga keladi' : l === 'ru' ? 'Выражение сводится к' : 'The expression becomes'} $${id.mid(v, l)}$ — ${l === 'uz' ? 'endi qisqartiring' : l === 'ru' ? 'осталось упростить' : 'now simplify'}.`,
       ),
     ),
     id.py.replace(/A/g, '0.3'),
@@ -1410,10 +1501,10 @@ function doubleAngle(r: Rng): Draft {
   const [a, b, c] = r.pick(TRIPLES);
   const q = r.int(1, 4) as 1 | 2 | 3 | 4;
   const sv = SIN_SIGN[q] * a;
-  const cv = COS_SIGN[q] * b;
+  const cosV = COS_SIGN[q] * b;
   const askSin = r.int(0, 1) === 0;
   if (askSin) {
-    const ans: [number, number] = [2 * sv * cv, c * c];
+    const ans: [number, number] = [2 * sv * cosV, c * c];
     return mcf(
       T(
         `$\\sin\\alpha = ${frac(sv, c)}$ va $${QRANGE[q]}$. $\\sin 2\\alpha$ ni toping.`,
@@ -1424,18 +1515,18 @@ function doubleAngle(r: Rng): Draft {
       [
         [-ans[0], ans[1]],
         [2 * sv, c],
-        [sv * cv, c * c],
+        [sv * cosV, c * c],
       ],
       [
         TL((l) =>
           l === 'uz'
-            ? `$\\cos\\alpha = ${COS_SIGN[q] > 0 ? '' : '-'}\\sqrt{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cv, c)}$ (${QNAME[q].uz} kosinus ${COS_SIGN[q] > 0 ? 'musbat' : 'manfiy'}).`
+            ? `$\\cos\\alpha = ${(COS_SIGN[q] > 0 ? '' : '-') + '\\sqrt'}{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cosV, c)}$ (${QNAME[q].uz} kosinus ${COS_SIGN[q] > 0 ? 'musbat' : 'manfiy'}).`
             : l === 'ru'
-              ? `$\\cos\\alpha = ${COS_SIGN[q] > 0 ? '' : '-'}\\sqrt{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cv, c)}$ (в ${QNAME[q].ru} косинус ${COS_SIGN[q] > 0 ? 'положителен' : 'отрицателен'}).`
-              : `$\\cos\\alpha = ${COS_SIGN[q] > 0 ? '' : '-'}\\sqrt{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cv, c)}$ (cosine is ${COS_SIGN[q] > 0 ? 'positive' : 'negative'} in ${QNAME[q].en}).`,
+              ? `$\\cos\\alpha = ${(COS_SIGN[q] > 0 ? '' : '-') + '\\sqrt'}{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cosV, c)}$ (в ${QNAME[q].ru} косинус ${COS_SIGN[q] > 0 ? 'положителен' : 'отрицателен'}).`
+              : `$\\cos\\alpha = ${(COS_SIGN[q] > 0 ? '' : '-') + '\\sqrt'}{1 - \\frac{${a * a}}{${c * c}}} = ${frac(cosV, c)}$ (cosine is ${COS_SIGN[q] > 0 ? 'positive' : 'negative'} in ${QNAME[q].en}).`,
         ),
         S(
-          `$\\sin 2\\alpha = 2\\cdot ${frac(sv, c)}\\cdot ${frac(cv, c)} = ${frac(ans[0], ans[1])}$`,
+          `$\\sin 2\\alpha = 2\\cdot ${frac(sv, c)}\\cdot ${frac(cosV, c)} = ${frac(ans[0], ans[1])}$`,
         ),
       ],
       H(
@@ -1445,7 +1536,7 @@ function doubleAngle(r: Rng): Draft {
           'Сначала найдите $\\cos\\alpha$ с учётом знака.',
           'First find $\\cos\\alpha$ with its sign.',
         ),
-        S(`$\\cos\\alpha = ${frac(cv, c)}$`),
+        S(`$\\cos\\alpha = ${frac(cosV, c)}$`),
       ),
       `2*(S(${sv})/${c})*(${COS_SIGN[q]}*sqrt(1 - (S(${a})/${c})**2))`,
     );
@@ -1551,7 +1642,7 @@ function tgRatio(r: Rng): Draft {
         ),
         TL((l) => `$${TG[l]}\\,\\alpha = ${tgv}$`),
       ),
-      `(lambda s, c: (${A}*s + (${B})*c)/(${Cc}*s + (${D})*c))(S(${p})/sqrt(${p * p + q * q}), S(${q})/sqrt(${p * p + q * q}))`,
+      `(lambda s, c: (${A}*s ${sN(B)}*c)/(${Cc}*s ${sN(D)}*c))(S(${p})/sqrt(${p * p + q * q}), S(${q})/sqrt(${p * p + q * q}))`,
     );
   }
 }
@@ -1583,7 +1674,7 @@ function trigQuad(r: Rng): Draft {
     const eq = `${poly([A, `\\${f}^2 x`], [B, `\\${f} x`], [Cc, ''])} = 0`;
     const fake = roots.filter((u) => Math.abs(u) > 1);
     const list = `[30*w for w in ${pyRange(0, 11)}]`;
-    const E = `${A}*${f}(pi*v/180)**2 + (${B})*${f}(pi*v/180) + (${Cc})`;
+    const E = `${A}*${f}(pi*v/180)**2 ${sN(B)}*${f}(pi*v/180) ${sN(Cc)}`;
     const solved = roots.map((u) => `\\${f} x = ${frac(2 * u, 2)}`).join(';\\ ');
     return mcn(
       askCount
@@ -1647,8 +1738,8 @@ function trigQuad(r: Rng): Draft {
         ),
       ),
       askCount
-        ? `[1 for v in ${list} if Abs((${E}).n()) < 1e-9].count(1)`
-        : sum6(`[v for v in ${list} if Abs((${E}).n()) < 1e-9]`),
+        ? `[1 for v in ${list} if Abs(${pN(E)}.n()) < 1e-9].count(1)`
+        : sum6(`[v for v in ${list} if Abs(${pN(E)}.n()) < 1e-9]`),
       { step: askCount ? 1 : 30 },
     );
   }
@@ -1702,14 +1793,18 @@ function maxAB(r: Rng): Draft {
     ],
     H(
       S('$a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\sin(x + \\varphi)$'),
-      S(`$\\sqrt{${a * a} + ${b * b}} = ${R}$`),
       T(
-        `Sinus $-1$ dan $1$ gacha o'zgaradi.`,
-        'Синус меняется от $-1$ до $1$.',
-        'The sine ranges from $-1$ to $1$.',
+        `Amplitudani hisoblang: $\\sqrt{${pN(a)}^2 + ${pN(b)}^2}$.`,
+        `Вычислите амплитуду: $\\sqrt{${pN(a)}^2 + ${pN(b)}^2}$.`,
+        `Compute the amplitude $\\sqrt{${pN(a)}^2 + ${pN(b)}^2}$.`,
+      ),
+      T(
+        `Sinus $-1$ dan $1$ gacha o'zgaradi, shuning uchun ${askMax ? 'eng katta' : 'eng kichik'} qiymat $${c} ${askMax ? '+' : '-'}$ amplituda.`,
+        `Синус меняется от $-1$ до $1$, поэтому ${askMax ? 'наибольшее' : 'наименьшее'} значение равно $${c} ${askMax ? '+' : '-'}$ амплитуда.`,
+        `The sine ranges from $-1$ to $1$, so the ${askMax ? 'greatest' : 'least'} value is $${c} ${askMax ? '+' : '-'}$ the amplitude.`,
       ),
     ),
-    `${askMax ? '' : '-'}sqrt((${a})**2 + (${b})**2) + (${c})`,
+    `${askMax ? '' : '-'}sqrt(${pN(a)}**2 +${pN(b)}**2) ${sN(c)}`,
   );
 }
 
@@ -1861,18 +1956,18 @@ function period(r: Rng): Draft {
             : [2 * k, 1];
   const fx = (l: Lang) =>
     kind === 0
-      ? `y = ${amp}\\sin(${k}x) + ${shift}`
+      ? `y = ${amp}\\sin(${cv(k, 'x')}) + ${shift}`
       : kind === 1
-        ? `y = ${TG[l]}\\,${k}x`
+        ? `y = ${TG[l]}\\,${cv(k, 'x')}`
         : kind === 2
-          ? `y = \\sin ${k}x\\cos ${k}x`
+          ? `y = \\sin ${cv(k, 'x')}\\cos ${cv(k, 'x')}`
           : kind === 3
-            ? `y = \\cos^2 ${k}x`
+            ? `y = \\cos^2 ${cv(k, 'x')}`
             : `y = \\cos\\frac{x}{${k}}`;
   const show = ([a, b]: [number, number]) => {
     const g = gcd(a, b);
     const [n, d] = [a / g, b / g];
-    const top = n === 1 ? '\\pi' : `${n}\\pi`;
+    const top = n === 1 ? '\\pi' : `${cv(n, '\\pi')}`;
     return d === 1 ? `$${top}$` : `$\\frac{${top}}{${d}}$`;
   };
   const val = ([a, b]: [number, number]) => a / b;
@@ -1908,13 +2003,13 @@ function period(r: Rng): Draft {
           )
         : kind === 2
           ? S(
-              `$\\sin ${k}x\\cos ${k}x = \\frac12\\sin ${2 * k}x$, $T = \\frac{2\\pi}{${2 * k}} = \\frac{\\pi}{${k}}$`,
+              `$\\sin ${cv(k, 'x')}\\cos ${cv(k, 'x')} = \\frac12\\sin ${cv(2 * k, 'x')}$, $T = \\frac{2\\pi}{${2 * k}} = \\frac{\\pi}{${k}}$`,
             )
           : kind === 3
             ? S(
-                `$\\cos^2 ${k}x = \\frac{1 + \\cos ${2 * k}x}{2}$, $T = \\frac{2\\pi}{${2 * k}} = \\frac{\\pi}{${k}}$`,
+                `$\\cos^2 ${cv(k, 'x')} = \\frac{1 + \\cos ${cv(2 * k, 'x')}}{2}$, $T = \\frac{2\\pi}{${2 * k}} = \\frac{\\pi}{${k}}$`,
               )
-            : S(`$T = \\frac{2\\pi}{1/${k}} = ${2 * k}\\pi$`);
+            : S(`$T = \\frac{2\\pi}{1/${k}} = ${cv(2 * k, '\\pi')}$`);
   return mc(
     TL((l) =>
       l === 'uz'
