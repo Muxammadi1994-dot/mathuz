@@ -42,10 +42,13 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 ### 3-bosqich. Mazmun
 - [x] Har bob bitta-tushunchali darslarga bo'linadi (AI yozadi, oltin dars namunasida; bob darsi — sharh). Keyingi qadam: ularning oltin versiyalari
 - [x] Har darsda A/B/C darajali mashq bloki
-- [ ] Yetishmayotgan mavzular: modul, parametrli tenglamalar, $y=k/x$, trigonometrik grafiklar va tengsizliklar, limit, ko'phadlar (Bezu), stereometriyada kesimlar
-- [ ] Milliy sertifikat ochiq qismi a)/b) formatida (rasmiy spetsifikatsiya bo'yicha)
-- [ ] Savollar banki: EKUB/EKUK, tg/ctg, (x; y) yozuvi, shablon qoldiqlari, javobni ochib qo'yadigan maslahatlar; murakkablik darajasini real natijalar bo'yicha kalibrlash
-- [ ] Isbot yozish topshiriqlari (AI baholaydi), masala yechish usullari, olimpiada yo'nalishi
+- [x] Yetishmayotgan mavzular: modul, parametrli tenglamalar, $y=k/x$, trigonometrik grafiklar va tengsizliklar, limit, ko'phadlar (Bezu), stereometriyada kesimlar
+- [x] Milliy sertifikat ochiq qismi a)/b) formatida (rasmiy spetsifikatsiya bo'yicha)
+- [x] Savollar banki: EKUB/EKUK, tg/ctg, (x; y) yozuvi, shablon qoldiqlari, javobni ochib qo'yadigan maslahatlar; murakkablik darajasini real natijalar bo'yicha kalibrlash
+- [x] Isbot yozish topshiriqlari (66 ta, AI rubrika bo'yicha baholaydi), olimpiada yo'nalishi boshlandi
+- [ ] Masala yechish usullari (Polya, qisqa yozuv, teskari yo'l) — darslarda alohida mavzu sifatida
+- [ ] Murakkablik darajasini real o'quvchi natijalari bo'yicha kalibrlash (o'quvchilar kelgach)
+- [ ] Bob darslarining eng muhimlari uchun oltin versiyalar
 
 ### 4-bosqich. Operatsiya
 - [x] Serverga faqat CI'dan o'tgan versiya; orqaga qaytarish (rollback)
