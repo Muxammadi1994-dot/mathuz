@@ -398,7 +398,7 @@ Agar bir maxraj ikkinchisiga bo'linsa (masalan, $6$ soni $3$ ga), umumiy maxraj 
           ],
         },
         {
-          say: r`Ikkita foydali kuzatish. Agar bir maxraj ikkinchisiga bo'linsa, umumiy maxraj — kattasi; masalan, 3 va 6 uchun 6. Endi siz: oltidan besh ayiruv to'rtdan bir nechaga teng?`,
+          say: r`Ikkita foydali kuzatish. Agar bir maxraj ikkinchisiga bo'linsa, umumiy maxraj — kattasi; masalan, 3 va 6 uchun 6. Agar maxrajlarning 1 dan boshqa umumiy bo'luvchisi bo'lmasa, umumiy maxraj — ularning ko'paytmasi; masalan, 3 va 4 uchun 12. Endi siz: oltidan besh ayiruv to'rtdan bir nechaga teng?`,
           board: [
             { type: 'write', text: r`$\frac{1}{3} + \frac{1}{6}$: umumiy maxraj $6$` },
             { type: 'write', text: r`$\frac{5}{6} - \frac{1}{4} = \ ?$`, color: RED },

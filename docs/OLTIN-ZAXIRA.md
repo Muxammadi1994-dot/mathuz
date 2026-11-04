@@ -35,7 +35,8 @@ ham olishi mumkin: unda u bo'limning **bitta tushunchasi** bo'yicha chuqur dars 
 yoziladi va `/stage/concept/<conceptId>` sahifasida ko'rsatiladi (`topicId` — shu tushuncha joylashgan maktab bo'limi).
 Fayl nomi: `packages/ai/src/golden/lessons/concept-<conceptId>.<til>.ts`. Har biri faqat o'z tushunchasini o'rgatadi:
 8 qism (eslash → motivatsiya → kashf qilish → ta'rif/teorema isboti bilan → usul → osondan imtihon darajasigacha
-misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol.
+misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol. Har bir tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`)
+tillarida bor: ruscha versiya tuzilishi (qismlar, doska buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu |
 |---|---|---|
@@ -52,7 +53,7 @@ misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol.
 | `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari |
 | `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza |
 
-## Zaxira holati: 263 dars
+## Zaxira holati: 275 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -65,7 +66,7 @@ misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol.
 | GRE | 10 | ingliz | ✅ |
 | GMAT | 5 | ingliz | ✅ |
 | Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
-| Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 12 | o'zbek | ✅ |
+| Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 24 | o'zbek, rus | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
