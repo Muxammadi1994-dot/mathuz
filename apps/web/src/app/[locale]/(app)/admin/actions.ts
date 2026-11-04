@@ -23,3 +23,18 @@ export async function setRoleAction(form: FormData) {
   await setRole(userId, role);
   revalidatePath(`/${await getLocale()}/admin/users`);
 }
+
+/** Payment received (manual mode): the student's plan request becomes active. */
+export async function confirmPurchaseAction(id: string) {
+  await requireUser(['admin']);
+  const { confirmPurchase } = await import('@/lib/services/subscriptions');
+  await confirmPurchase(id);
+  revalidatePath(`/${await getLocale()}/admin/users`);
+}
+
+export async function rejectPurchaseAction(id: string) {
+  await requireUser(['admin']);
+  const { rejectPurchase } = await import('@/lib/services/subscriptions');
+  await rejectPurchase(id);
+  revalidatePath(`/${await getLocale()}/admin/users`);
+}

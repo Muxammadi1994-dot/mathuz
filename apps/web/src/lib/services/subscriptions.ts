@@ -2,6 +2,7 @@ import 'server-only';
 import type { PlanTier, Prisma } from '@prisma/client';
 import { db } from '../db';
 import { PERIOD_DAYS, renew, type Entitlement } from '../booking';
+import { paymentMode } from '../payments';
 
 const TIER_RANK: Record<PlanTier, number> = { free: 0, plus: 1, pro: 2, center: 3 };
 
@@ -61,6 +62,35 @@ export async function subscribe(userId: string, productId: string, trackSlug?: s
   const product = await db.product.findFirstOrThrow({ where: { id: productId, active: true } });
   if (trackSlug && product.programs.length && !product.programs.includes(trackSlug))
     throw new Error('program_not_in_product');
+  if (paymentMode() !== 'instant') {
+    // waits for the admin to confirm the payment (one open request per product)
+    const open = await db.userProduct.findFirst({
+      where: { userId, productId, status: 'pending' },
+    });
+    return (
+      open ??
+      db.userProduct.create({
+        data: {
+          userId,
+          productId,
+          trackSlug: trackSlug ?? null,
+          status: 'pending',
+          validUntil: new Date(),
+          provider: 'manual',
+        },
+      })
+    );
+  }
+  return grant(userId, product, trackSlug ?? null);
+}
+
+/** Gives a product for one period (or extends the active one) and updates the AI tier. */
+async function grant(
+  userId: string,
+  product: { id: string; lessonsPerPeriod: number },
+  trackSlug: string | null,
+) {
+  const productId = product.id;
   const now = new Date();
   return db.$transaction(async (tx) => {
     const existing = await tx.userProduct.findFirst({
@@ -87,6 +117,44 @@ export async function subscribe(userId: string, productId: string, trackSlug?: s
         });
     await syncTier(userId, tx);
     return up;
+  });
+}
+
+/** Plan requests waiting for payment confirmation (admin). */
+export function pendingPurchases() {
+  return db.userProduct.findMany({
+    where: { status: 'pending' },
+    include: {
+      product: true,
+      user: { select: { email: true, username: true, profile: { select: { displayName: true } } } },
+    },
+    orderBy: { createdAt: 'asc' },
+    take: 200,
+  });
+}
+
+/** Admin confirmed the payment: the request becomes an active period (extending an active one). */
+export async function confirmPurchase(id: string) {
+  const req = await db.userProduct.findFirstOrThrow({
+    where: { id, status: 'pending' },
+    include: { product: true },
+  });
+  await db.userProduct.delete({ where: { id } });
+  return grant(req.userId, req.product, req.trackSlug);
+}
+
+export async function rejectPurchase(id: string) {
+  await db.userProduct.updateMany({
+    where: { id, status: 'pending' },
+    data: { status: 'rejected' },
+  });
+}
+
+/** A student's open requests (shown as "awaiting payment confirmation"). */
+export function myPendingPurchases(userId: string) {
+  return db.userProduct.findMany({
+    where: { userId, status: 'pending' },
+    include: { product: true },
   });
 }
 

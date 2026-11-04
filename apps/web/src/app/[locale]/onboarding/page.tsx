@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { programOptions } from '@/lib/services/curriculum';
 import { requireUser } from '@/lib/auth/guard';
+import { db } from '@/lib/db';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Select } from '@/components/ui/input';
@@ -11,6 +12,14 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const t = await getTranslations();
+  // the grade decides where the plan starts; guessed from the birth year when not given yet
+  const profile = await db.profile.findUnique({
+    where: { userId: user.id },
+    select: { birthYear: true },
+  });
+  const guess = profile?.birthYear
+    ? Math.min(11, Math.max(1, new Date().getFullYear() - profile.birthYear - 6))
+    : undefined;
   return (
     <Card className="mx-auto max-w-md space-y-4">
       <CardTitle>{t('onboarding.title')}</CardTitle>
@@ -25,7 +34,11 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
         </div>
         <div>
           <Label htmlFor="trackSlug">{t('onboarding.track')}</Label>
-          <Select id="trackSlug" name="trackSlug" defaultValue={user.trackSlug ?? 'sat'}>
+          <Select
+            id="trackSlug"
+            name="trackSlug"
+            defaultValue={user.trackSlug ?? 'milliy-sertifikat'}
+          >
             {(await programOptions(locale)).map((p) => (
               <option key={p.slug} value={p.slug}>
                 {p.label}
@@ -42,7 +55,8 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
               type="number"
               min={1}
               max={11}
-              defaultValue={user.grade ?? undefined}
+              required
+              defaultValue={user.grade ?? guess}
             />
           </div>
           <div>

@@ -30,7 +30,8 @@
     "close": "Yopish",
     "more": "Yana",
     "collapseMenu": "Menyuni yig'ish",
-    "expandMenu": "Menyuni ochish"
+    "expandMenu": "Menyuni ochish",
+    "skipToContent": "O'tish: asosiy mazmunga"
   },
   "nav": {
     "dashboard": "Bosh sahifa",
@@ -304,7 +305,10 @@
       "sat-adv": "Yuqori matematika",
       "sat-psda": "Ma'lumotlar tahlili",
       "sat-geo": "Geometriya va trigonometriya"
-    }
+    },
+    "confirmUnanswered": "{n} ta savolga hali javob berilmagan. Baribir yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
+    "confirmAll": "Barcha savollarga javob berdingiz. Yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
+    "keepWorking": "Davom etish"
   },
   "plan": {
     "title": "Bugun: {minutes} daqiqa, {count} mavzu",
@@ -381,7 +385,9 @@
     "students": "{n} o'quvchi",
     "unclear": "Keyingi darsda muhokama qilish uchun",
     "unclearHint": "O'quvchilar «Tushunmadim» deb belgilagan dars qismlari va uy vazifasida xato qilgan mavzular (hali hal qilinmagan).",
-    "withLesson": "Avval AI ustoz darsini ko'rish (shu mavzu bo'yicha)"
+    "withLesson": "Avval AI ustoz darsini ko'rish (shu mavzu bo'yicha)",
+    "copyLink": "Nusxalash",
+    "copied": "Nusxalandi"
   },
   "homework": {
     "title": "Uy vazifalari",
@@ -488,7 +494,21 @@
     "perMonth": "{price} so'm / oy",
     "free": "Bepul",
     "unlimited": "cheksiz",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "tiers": {
+      "free": "Bepul",
+      "plus": "Plus",
+      "pro": "Pro",
+      "center": "Markaz"
+    },
+    "allPlans": "Barcha tariflar",
+    "passwordTitle": "Parolni o'zgartirish",
+    "currentPassword": "Joriy parol",
+    "newPassword": "Yangi parol (kamida 8 belgi)",
+    "changePassword": "O'zgartirish",
+    "passwordChanged": "Parol o'zgartirildi. Boshqa qurilmalardagi seanslar yopildi.",
+    "passwordShort": "Yangi parol kamida 8 belgidan iborat bo'lsin.",
+    "passwordWrong": "Joriy parol noto'g'ri (yoki urinishlar juda ko'p)."
   },
   "geo": {
     "toolbar": "Geometriya asboblari",
@@ -783,7 +803,11 @@
       "group": "Guruh",
       "small_group": "Kichik guruh",
       "individual": "Individual"
-    }
+    },
+    "pendingTitle": "To'lov tasdiqlanishi kutilmoqda",
+    "pendingHint": "So'rovingiz qabul qilindi. To'lov tasdiqlangach tarif darhol yoqiladi — administrator siz bilan bog'lanadi.",
+    "waiting": "Tasdiqlash kutilmoqda",
+    "manualNote": "Onlayn to'lov (Payme / Click) tez orada. Hozircha tarif so'rovini yuborasiz, to'lov tasdiqlangach u yoqiladi."
   },
   "schedule": {
     "title": "Dars jadvali",
@@ -1062,5 +1086,11 @@
       "unreadable": "O'qib bo'lmadi",
       "other_problem": "Boshqa masala"
     }
+  },
+  "payments": {
+    "pendingTitle": "Tarif so'rovlari: {n}",
+    "pendingHint": "To'lovni qabul qilgach «Tasdiqlash» — tarif 30 kunga yoqiladi.",
+    "confirm": "Tasdiqlash",
+    "reject": "Rad etish"
   }
 }

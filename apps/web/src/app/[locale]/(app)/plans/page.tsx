@@ -1,6 +1,8 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
-import { activeEntitlements, listProducts } from '@/lib/services/subscriptions';
+import { activeEntitlements, listProducts, myPendingPurchases } from '@/lib/services/subscriptions';
+import { paymentMode } from '@/lib/payments';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import { loc } from '@/lib/utils';
@@ -14,9 +16,10 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const user = await requireUser();
   const t = await getTranslations('plans');
-  const [products, mine, showcase] = await Promise.all([
+  const [products, mine, pending, showcase] = await Promise.all([
     listProducts(),
     activeEntitlements(user.id),
+    myPendingPurchases(user.id),
     db.lesson.findMany({
       where: { showcase: true, locale, level: { startsWith: 'board-' } },
       include: { topic: { select: { title: true } } },
@@ -25,7 +28,7 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
     }),
   ]);
   const tl = await getTranslations('lessonLevels');
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const fmt = { format: (d: Date) => formatDate(d, locale) };
   const money = new Intl.NumberFormat(locale);
   return (
     <div className="space-y-4">
@@ -52,9 +55,21 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
           ))}
         </Card>
       )}
+      {pending.length > 0 && (
+        <Card className="space-y-1 border-warning/50" data-testid="pending-subscriptions">
+          <CardTitle className="text-base">{t('pendingTitle')}</CardTitle>
+          <p className="text-sm text-muted-foreground">{t('pendingHint')}</p>
+          <ul className="text-sm">
+            {pending.map((p) => (
+              <li key={p.id}>• {loc(p.product.title, locale)}</li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => {
           const has = mine.some((m) => m.productId === p.id);
+          const waiting = pending.some((m) => m.productId === p.id);
           return (
             <Card key={p.id} className="flex flex-col gap-2" data-testid={`product-${p.slug}`}>
               <Badge tone="muted" className="self-start">
@@ -70,8 +85,13 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
               )}
               {user.role === 'student' && p.price > 0 && (
                 <form action={subscribeAction.bind(null, p.id)}>
-                  <Button type="submit" size="sm" data-testid={`subscribe-${p.slug}`}>
-                    {has ? t('extend') : t('subscribe')}
+                  <Button
+                    type="submit"
+                    size="sm"
+                    disabled={waiting}
+                    data-testid={`subscribe-${p.slug}`}
+                  >
+                    {waiting ? t('waiting') : has ? t('extend') : t('subscribe')}
                   </Button>
                 </form>
               )}
@@ -108,7 +128,9 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
           </div>
         )}
       </section>
-      <p className="text-xs text-muted-foreground">{t('stub')}</p>
+      <p className="text-xs text-muted-foreground">
+        {paymentMode() === 'manual' ? t('manualNote') : t('stub')}
+      </p>
     </div>
   );
 }

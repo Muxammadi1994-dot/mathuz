@@ -3,7 +3,7 @@ import { AiRefusalError, getAiProvider, reviewWorkPhoto, type WorkPhotoReview } 
 import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage } from '../ai/usage';
 import { loc, locList } from '../utils';
-import { displayAnswer } from './practice';
+import { displayAnswer, inOpenExam } from './practice';
 
 export type PhotoRef = { kind: 'question'; id: string } | { kind: 'book'; id: string };
 export type PhotoMedia = 'image/png' | 'image/jpeg' | 'image/webp';
@@ -43,6 +43,8 @@ export async function checkWorkPhoto(
   locale: 'uz' | 'ru' | 'en',
 ): Promise<PhotoResult> {
   if (imageBase64.length > MAX_PHOTO_BASE64) return { ok: false, error: 'too_large' };
+  if (ref.kind === 'question' && (await inOpenExam(userId, ref.id)))
+    return { ok: false, error: 'not_found' };
   const p = await problemOf(ref, locale);
   if (!p) return { ok: false, error: 'not_found' };
   try {

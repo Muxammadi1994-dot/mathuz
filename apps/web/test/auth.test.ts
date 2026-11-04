@@ -16,7 +16,7 @@ describe('session token', () => {
   const secret = 'a'.repeat(40);
   it('round-trips', async () => {
     const tok = await signSession({ uid: 'u1', role: 'teacher' }, secret);
-    expect(await verifySession(tok, secret)).toEqual({ uid: 'u1', role: 'teacher' });
+    expect(await verifySession(tok, secret)).toEqual({ uid: 'u1', role: 'teacher', v: 0 });
   });
   it('rejects tampered tokens and wrong secret', async () => {
     const tok = await signSession({ uid: 'u1', role: 'student' }, secret);

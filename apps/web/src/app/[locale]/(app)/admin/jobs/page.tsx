@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
@@ -72,9 +73,7 @@ export default async function Jobs({
                       {t(`statuses.${j.status as 'done'}`)}
                     </Badge>
                   </Td>
-                  <Td className="text-xs">
-                    {j.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
-                  </Td>
+                  <Td className="text-xs">{formatDate(j.createdAt, locale, 'dateTime')}</Td>
                   <Td
                     className="max-w-md truncate font-mono text-xs"
                     title={j.error ?? JSON.stringify(j.result)}

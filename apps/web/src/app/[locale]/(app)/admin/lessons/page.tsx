@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
@@ -74,7 +75,7 @@ export default async function AdminLessons({
     ).toString();
     return `/admin/lessons${q ? `?${q}` : ''}`;
   };
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' });
+  const fmt = { format: (d: Date) => formatDate(d, locale, 'dateTime') };
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('title')}</h1>

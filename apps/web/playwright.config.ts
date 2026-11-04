@@ -24,6 +24,11 @@ export default defineConfig({
         url: `http://localhost:${PORT}/uz`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
-        env: { MOCK_AI: 'true', TTS_PROVIDER: 'mock' },
+        env: {
+          MOCK_AI: 'true',
+          TTS_PROVIDER: 'mock',
+          ALLOW_STUB_PAYMENTS: 'true',
+          SEED_DEMO_USERS: 'true',
+        },
       },
 });

@@ -19,7 +19,7 @@ import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage, type AiLimitReason } from '../ai/usage';
 import { checkSegment } from '../lesson/check';
 import { rejectedFacts } from '../verify-numeric';
-import { planPolicy, type LessonLevel } from '../plans';
+import { planPolicy, type LessonLevel, effectiveTier } from '../plans';
 import { loc, locList } from '../utils';
 import { topicSkills } from './curriculum';
 import { enqueueAndStart } from '../jobs/queue';
@@ -280,7 +280,8 @@ export async function resolveTopicStage(
   user: { id: string; role: string },
 ): Promise<StageResolution> {
   const sub = await db.subscription.findUnique({ where: { userId: user.id } });
-  const level: LessonLevel = user.role === 'admin' ? 'deep' : planPolicy(sub?.tier).lessonLevel;
+  const level: LessonLevel =
+    user.role === 'admin' ? 'deep' : planPolicy(effectiveTier(sub)).lessonLevel;
   const stored = await storedLessons(topicId, locale);
   const allowed = DEPTHS.filter((d) => (d === 'deep' ? level === 'deep' : level !== 'basic'));
   const own = allowed.map((d) => [d, stored.get(d)] as const).find(([, v]) => v);
@@ -438,7 +439,7 @@ export async function resolveCourseStage(
   user: { id: string; role: string },
 ): Promise<StageResolution> {
   const sub = await db.subscription.findUnique({ where: { userId: user.id } });
-  const paid = user.role === 'admin' || planPolicy(sub?.tier).lessonLevel !== 'basic';
+  const paid = user.role === 'admin' || planPolicy(effectiveTier(sub)).lessonLevel !== 'basic';
   const hit = await db.courseLessonContent.findUnique({
     where: { lessonId_locale: { lessonId, locale } },
   });

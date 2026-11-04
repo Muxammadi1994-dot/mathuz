@@ -74,3 +74,13 @@ export function levelAllowed(plan: LessonLevel, lesson: LessonLevel): boolean {
 export function tierForLevel(level: LessonLevel): PlanTier {
   return level === 'deep' ? 'pro' : level === 'full' ? 'plus' : 'free';
 }
+
+/** The tier a subscription gives right now: a paid tier whose period has ended counts as free. */
+export function effectiveTier(
+  sub: { tier: PlanTier; validUntil: Date | null } | null | undefined,
+  now = new Date(),
+): PlanTier {
+  if (!sub) return 'free';
+  if (sub.tier !== 'free' && sub.validUntil && sub.validUntil <= now) return 'free';
+  return sub.tier;
+}

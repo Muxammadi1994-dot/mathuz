@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { getAiProvider, AiRefusalError, reviewWhiteboard, type WhiteboardReview } from '@mathuz/ai';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
@@ -20,7 +20,9 @@ export async function createBoardAction(form: FormData) {
     });
     if (q) context = { questionId: q.id, stem: q.stem };
   }
-  const b = await createBoard(user.id, String(form.get('title') ?? ''), context as never);
+  const title =
+    String(form.get('title') ?? '').trim() || (await getTranslations('board'))('untitled');
+  const b = await createBoard(user.id, title, context as never);
   redirect(`/${await getLocale()}/board/${b.id}`);
 }
 

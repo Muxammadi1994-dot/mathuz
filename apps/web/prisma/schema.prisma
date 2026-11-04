@@ -57,6 +57,8 @@ model User {
   passwordHash String?  @map("password_hash")
   /// login name for child accounts created by parent/teacher (no email needed)
   username     String?  @unique
+  /// bumped on password change: older session cookies stop working
+  sessionVersion Int    @default(0) @map("session_version")
   createdAt    DateTime @default(now()) @map("created_at")
   profile      Profile?
 

@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
@@ -65,7 +66,7 @@ export default async function MockList({
             .map((r) => (
               <Card key={r.id} className="flex items-center justify-between">
                 <span>
-                  {r.mockTest.title} · {r.finishedAt!.toISOString().slice(0, 10)}
+                  {r.mockTest.title} · {formatDate(r.finishedAt!, locale)}
                 </span>
                 <Link href={`/mock/result/${r.id}`} className="font-semibold text-primary">
                   {r.scaledScore}

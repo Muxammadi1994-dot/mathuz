@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
@@ -78,7 +79,9 @@ export default async function Homework({
                   <p className="font-medium">{a.title}</p>
                   <p className="text-xs text-muted-foreground">
                     {a.group?.name ?? t('fromLesson')}
-                    {a.dueAt ? ` · ${t('due', { date: a.dueAt.toISOString().slice(0, 10) })}` : ''}
+                    {a.dueAt
+                      ? ` · ${t('due', { date: formatDate(a.dueAt, locale, 'dateTime') })}`
+                      : ''}
                   </p>
                 </div>
                 <Badge tone={s ? 'success' : 'warning'}>

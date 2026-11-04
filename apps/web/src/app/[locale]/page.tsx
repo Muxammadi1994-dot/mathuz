@@ -22,7 +22,7 @@ import { homePathForRole } from '@/lib/auth/roles';
 function BoardPreview({ t }: { t: (k: string) => string }) {
   return (
     <div
-      className="relative mx-auto w-full max-w-xl rounded-2xl border border-border bg-card p-3 shadow-xl"
+      className="relative mx-auto w-full min-w-0 max-w-xl overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-xl"
       aria-hidden
     >
       <div className="mb-2 flex items-center gap-1.5">
@@ -31,15 +31,15 @@ function BoardPreview({ t }: { t: (k: string) => string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
         <span className="ml-2 text-xs text-muted-foreground">{t('previewTitle')}</span>
       </div>
-      <div className="grid grid-cols-5 gap-2">
-        <div className="col-span-2 space-y-2 rounded-lg bg-muted/60 p-2 text-[10px] leading-snug">
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2">
+        <div className="min-w-0 space-y-2 break-words rounded-lg bg-muted/60 p-2 text-[10px] leading-snug">
           <p className="font-semibold">{t('previewDef')}</p>
           <p className="rounded bg-card p-1.5 font-serif italic">a² + b² = c²</p>
           <p className="text-muted-foreground">{t('previewText')}</p>
           <p className="rounded border-l-2 border-primary bg-card p-1.5">3² + 4² = 25 = 5²</p>
         </div>
         <div
-          className="relative col-span-3 overflow-hidden rounded-lg border border-border bg-white p-3 text-slate-800"
+          className="relative min-w-0 overflow-hidden break-words rounded-lg border border-border bg-white p-3 text-slate-800"
           style={{
             backgroundImage:
               'linear-gradient(#eef2f7 1px, transparent 1px), linear-gradient(90deg, #eef2f7 1px, transparent 1px)',
@@ -98,7 +98,7 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
   const programs = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
   return (
     <div className="space-y-16 py-4 sm:py-8">
-      <section className="grid items-center gap-10 lg:grid-cols-2">
+      <section className="grid items-center gap-10 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-5 text-center lg:text-left">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
             <GraduationCap className="h-4 w-4" aria-hidden /> {t('badge')}

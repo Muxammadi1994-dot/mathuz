@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { cache } from 'react';
 import { db } from '../db';
 import { env } from '../env';
+import { authSecret } from './secret';
 import { SESSION_COOKIE, SESSION_MAX_AGE, signSession, verifySession } from './token';
 import { supabaseServer } from './supabase';
 import { hashPassword, verifyPassword } from './password';
@@ -23,7 +24,8 @@ export interface CurrentUser {
 }
 
 async function setLocalSession(uid: string, role: string) {
-  const token = await signSession({ uid, role }, env().AUTH_SECRET);
+  const u = await db.user.findUnique({ where: { id: uid }, select: { sessionVersion: true } });
+  const token = await signSession({ uid, role, v: u?.sessionVersion ?? 0 }, authSecret());
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -35,29 +37,29 @@ async function setLocalSession(uid: string, role: string) {
   });
 }
 
-async function resolveUserId(): Promise<string | null> {
+/** The signed-in user id and, for local sessions, the cookie's session version. */
+async function resolveUserId(): Promise<{ id: string; v?: number } | null> {
   if (env().AUTH_PROVIDER === 'supabase') {
     // Child accounts (username login) always use the local session, even in supabase mode.
-    const local = await verifySession(
-      (await cookies()).get(SESSION_COOKIE)?.value,
-      env().AUTH_SECRET,
-    );
-    if (local) return local.uid;
+    const local = await verifySession((await cookies()).get(SESSION_COOKIE)?.value, authSecret());
+    if (local) return { id: local.uid, v: local.v };
     const sb = await supabaseServer();
     const { data } = await sb.auth.getUser();
     if (!data.user) return null;
     const u = await db.user.findUnique({ where: { authId: data.user.id }, select: { id: true } });
-    return u?.id ?? null;
+    return u ? { id: u.id } : null;
   }
-  const s = await verifySession((await cookies()).get(SESSION_COOKIE)?.value, env().AUTH_SECRET);
-  return s?.uid ?? null;
+  const s = await verifySession((await cookies()).get(SESSION_COOKIE)?.value, authSecret());
+  return s ? { id: s.uid, v: s.v } : null;
 }
 
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const id = await resolveUserId();
-  if (!id) return null;
-  const u = await db.user.findUnique({ where: { id }, include: { profile: true } });
+  const who = await resolveUserId();
+  if (!who) return null;
+  const u = await db.user.findUnique({ where: { id: who.id }, include: { profile: true } });
   if (!u || !u.profile) return null;
+  // a cookie issued before a password change / "log out everywhere" is no longer valid
+  if (who.v !== undefined && who.v !== u.sessionVersion) return null;
   return {
     id: u.id,
     email: u.email,
@@ -164,4 +166,16 @@ export async function signOut() {
       // ignore
     }
   }
+}
+
+/** Changes the password of a local account and signs out every other session (SPEC: account security). */
+export async function changePassword(userId: string, current: string, next: string) {
+  const u = await db.user.findUniqueOrThrow({ where: { id: userId }, include: { profile: true } });
+  if (!u.passwordHash || !(await verifyPassword(current, u.passwordHash)))
+    throw new AuthError('invalid');
+  const updated = await db.user.update({
+    where: { id: userId },
+    data: { passwordHash: await hashPassword(next), sessionVersion: { increment: 1 } },
+  });
+  await setLocalSession(updated.id, u.profile?.role ?? 'student');
 }

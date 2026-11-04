@@ -4,7 +4,7 @@ import type { AnswerCheck, ExamFormat, ExamTask } from '@mathuz/content';
 import { examMaxPoints, scoreExam } from '@mathuz/content';
 import { db } from '../db';
 import { verifyAnswer } from '../verifier';
-import { PLAN_LIMITS } from '../plans';
+import { PLAN_LIMITS, effectiveTier } from '../plans';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { MockLimitError } from './mock';
 import { trackSkillsOrdered } from './curriculum';
@@ -98,7 +98,7 @@ export async function startExam(userId: string, slug: string) {
   const profile = await db.profile.findUnique({ where: { userId }, select: { role: true } });
   const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
   const used = await db.mockTestResult.count({ where: { userId, startedAt: { gte: monthStart } } });
-  if (profile?.role !== 'admin' && used >= PLAN_LIMITS[sub?.tier ?? 'free'].mockTestsPerMonth)
+  if (profile?.role !== 'admin' && used >= PLAN_LIMITS[effectiveTier(sub)].mockTestsPerMonth)
     throw new MockLimitError();
   const { track, sections } = await buildExam(slug);
   const test = await db.mockTest.create({

@@ -15,13 +15,13 @@
     "generate": "tsx scripts/generate.ts"
   },
   "dependencies": {
-    "mathjs": "^14.9.1",
+    "mathjs": "^15.2.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@mathuz/ai": "workspace:*",
     "@types/node": "^22.10.0",
     "tsx": "^4.20.0",
-    "vitest": "^3.2.4",
-    "@mathuz/ai": "workspace:*"
+    "vitest": "^3.2.4"
   }
 }

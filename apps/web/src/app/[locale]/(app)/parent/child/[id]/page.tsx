@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
@@ -25,7 +26,7 @@ export default async function ChildReport({
     : locale;
   const t = await getTranslations({ locale: lang, namespace: 'parent' });
   const r = await weeklyReport(id);
-  const d = (x: Date) => x.toISOString().slice(0, 10);
+  const d = (x: Date) => formatDate(x, lang);
   const stats: [string, string | number][] = [
     [t('questions'), r.questions],
     [t('accuracy'), `${Math.round(r.accuracy * 100)}%`],

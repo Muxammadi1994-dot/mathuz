@@ -23,6 +23,7 @@ jobs:
       AUTH_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
       MOCK_AI: 'true'
       TTS_PROVIDER: mock
+      SEED_DEMO_USERS: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,7 +36,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm db:push && pnpm db:seed
+      # the real migrations (as on the server), not db push — schema drift fails here, not in production
+      - run: pnpm --filter @mathuz/web db:migrate && pnpm db:seed
       - run: pnpm build
       - run: pnpm --filter @mathuz/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e

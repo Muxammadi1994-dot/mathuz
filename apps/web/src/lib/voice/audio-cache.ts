@@ -45,7 +45,9 @@ export async function getOrCreateClip(
   text: string,
   locale: SpeechLocale,
   provider: ServerVoice = 'azure',
-): Promise<{ url: string; cached: boolean }> {
+  /** called before a NEW clip is synthesized (paid); returning false refuses it */
+  allowNew?: () => Promise<boolean> | boolean,
+): Promise<{ url: string; cached: boolean } | null> {
   const e = env();
   const voice = {
     azure: () => `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${e.AZURE_TTS_RATE ?? '0'}`,
@@ -56,6 +58,7 @@ export async function getOrCreateClip(
   const key = clipKey(provider, voice, text);
   const hit = await db.audioClip.findUnique({ where: { key } });
   if (hit) return { url: hit.url, cached: true };
+  if (allowNew && !(await allowNew())) return null;
   const synth: Record<ServerVoice, () => Promise<[Buffer, Format]>> = {
     azure: async () => [await azureSynthesize(text, locale), 'mp3'],
     local: async () => [await localSynthesize(text, locale), 'wav'],

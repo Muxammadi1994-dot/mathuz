@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import {
@@ -121,7 +122,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
                   <span className="truncate">{a.title}</span>
                   <span className="shrink-0 text-xs text-muted-foreground">
                     {t('dashboard.hwCount', { n: a.questionIds.length })}
-                    {a.dueAt ? ` · ${a.dueAt.toISOString().slice(5, 10)}` : ''}
+                    {a.dueAt ? ` · ${formatDate(a.dueAt, locale)}` : ''}
                   </span>
                 </Link>
               </li>

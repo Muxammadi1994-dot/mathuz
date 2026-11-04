@@ -224,3 +224,20 @@ export async function getSolution(questionId: string, locale: string) {
   const q = await db.question.findUniqueOrThrow({ where: { id: questionId } });
   return { steps: locList(q.solutionSteps, locale), answer: displayAnswer(q, locale) };
 }
+
+/**
+ * True while the question is part of the user's unfinished mock / exam (started in the last 6 hours):
+ * hints, solutions, the AI tutor and photo checks must not help during an exam.
+ */
+export async function inOpenExam(userId: string, questionId: string): Promise<boolean> {
+  const open = await db.mockTestResult.findMany({
+    where: { userId, finishedAt: null, startedAt: { gte: new Date(Date.now() - 6 * 3_600_000) } },
+    select: { mockTest: { select: { sections: true } } },
+    take: 5,
+  });
+  return open.some((r) =>
+    ((r.mockTest.sections as { questionIds?: string[] }[] | null) ?? []).some((s) =>
+      s.questionIds?.includes(questionId),
+    ),
+  );
+}

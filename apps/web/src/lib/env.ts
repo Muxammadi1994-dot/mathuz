@@ -39,7 +39,14 @@ const schema = z.object({
   LIVEKIT_API_SECRET: z.string().optional(),
   /** default monthly AI budget (USD) for the whole platform; the admin can change it */
   AI_MONTHLY_BUDGET_USD: z.coerce.number().min(0).default(40),
-  PAYMENT_PROVIDER: z.enum(['stub', 'payme', 'click']).default('stub'),
+  /**
+   * stub — plans are activated instantly (development/tests only; in production it needs ALLOW_STUB_PAYMENTS=true);
+   * manual — a plan request waits until an admin confirms the payment (until Payme/Click are connected)
+   */
+  PAYMENT_PROVIDER: z.enum(['stub', 'manual', 'payme', 'click']).default('stub'),
+  ALLOW_STUB_PAYMENTS: z.enum(['true', 'false']).optional(),
+  /** demo accounts (admin@onlinemath.uz …) are created only when this is 'true' */
+  SEED_DEMO_USERS: z.enum(['true', 'false']).optional(),
 });
 
 export type Env = z.infer<typeof schema>;

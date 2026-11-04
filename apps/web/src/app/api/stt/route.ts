@@ -1,12 +1,18 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
+import { rateLimit } from '@/lib/rate-limit';
 import { azureRecognize } from '@/lib/voice/azure-speech';
 import { voiceProvider } from '@/lib/voice/provider';
 
 /** Speech-to-text via Azure for browsers without the Web Speech recognition API. Body: raw audio (≤1 MB). */
 export async function POST(req: NextRequest) {
-  if (!(await getCurrentUser()))
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  if (
+    !rateLimit(`stt-min:${user.id}`, 10, 60_000) ||
+    !rateLimit(`stt-day:${user.id}`, 300, 86_400_000)
+  )
+    return NextResponse.json({ error: 'limit' }, { status: 429 });
   if (voiceProvider() !== 'azure')
     return NextResponse.json({ error: 'azure_not_configured' }, { status: 400 });
   const locale = req.nextUrl.searchParams.get('locale');

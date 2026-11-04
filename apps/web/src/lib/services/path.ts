@@ -47,12 +47,13 @@ export async function enroll(
 
 /** The student's personal route through a program (with titles and where to learn each concept). */
 export async function studentPath(userId: string, slug: string, today = new Date()) {
-  const [ordered, mastery, edges, enrollment, profile] = await Promise.all([
+  const [ordered, mastery, edges, enrollment, profile, track] = await Promise.all([
     trackSkillsOrdered(slug),
     db.skillMastery.findMany({ where: { userId } }),
     db.skillEdge.findMany({ select: { fromId: true, toId: true } }),
     getProgramEnrollment(userId, slug),
     db.profile.findUnique({ where: { userId } }),
+    db.track.findUnique({ where: { slug }, select: { kind: true, startGrade: true } }),
   ]);
   const m = new Map(mastery.map((x) => [x.skillId, x]));
   const info = new Map<
@@ -112,11 +113,24 @@ export async function studentPath(userId: string, slug: string, today = new Date
       ready: s._count.questions > 0,
     });
   const summary = buildPath(program, edges, {
-    currentGrade: enrollment?.startGrade ?? profile?.grade ?? null,
+    currentGrade:
+      enrollment?.startGrade ?? profile?.grade ?? defaultGrade(track?.kind, track?.startGrade),
     today,
     examDate: enrollment?.examDate,
     weeklyMinutes: enrollment?.weeklyMinutes ?? 150,
     extra: extraRows.map((s) => toConcept(s, 0)),
   });
   return { summary, info, enrollment };
+}
+
+/**
+ * Grade assumed when the student did not give one: exam programs start where they promise (e.g. "from grade 5"),
+ * SAT/GRE/GMAT students are high-school level; school programs start from their first grade. Earlier concepts
+ * then count as known until practice or the placement test shows a gap.
+ */
+export function defaultGrade(kind?: string | null, startGrade?: number | null): number | null {
+  if (startGrade != null) return startGrade;
+  if (kind === 'international') return 8;
+  if (kind === 'exam') return 5;
+  return null;
 }

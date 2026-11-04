@@ -6,7 +6,7 @@ import { freshTemplateQuestions } from '@mathuz/content';
 import { generateQuestions, getAiProvider } from '@mathuz/ai';
 import { db } from '../db';
 import { verifyAnswer } from '../verifier';
-import { recordUsage } from '../ai/usage';
+import { AiLimitError, assertTeacherGenerate, recordUsage } from '../ai/usage';
 import { env } from '../env';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { noteMissed, studentAssignmentWhere } from './review';
@@ -100,6 +100,15 @@ export async function generateAssignmentQuestions(
   const ai = getAiProvider();
   const seed = Date.now().toString(36);
   let questions: ContentQuestion[];
+  if (!ai.isMock) {
+    // quota / budget reached: the homework is still made, from the verified bank
+    try {
+      await assertTeacherGenerate(teacherId);
+    } catch (e) {
+      if (e instanceof AiLimitError) return pickBankQuestions(skillId, count, difficulty);
+      throw e;
+    }
+  }
   if (ai.isMock) {
     questions = freshTemplateQuestions(skillId, count, difficulty, seed);
   } else {

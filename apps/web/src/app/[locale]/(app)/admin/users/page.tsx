@@ -6,7 +6,9 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
 import { Table, Td, Th } from '@/components/ui/table';
-import { setRoleAction } from '../actions';
+import { confirmPurchaseAction, rejectPurchaseAction, setRoleAction } from '../actions';
+import { pendingPurchases } from '@/lib/services/subscriptions';
+import { loc } from '@/lib/utils';
 
 export default async function AdminUsers({
   params,
@@ -20,10 +22,41 @@ export default async function AdminUsers({
   await requireUser(['admin']);
   const t = await getTranslations();
   const q = (await searchParams).q ?? '';
-  const users = await listUsers(q);
+  const [users, pending] = await Promise.all([listUsers(q), pendingPurchases()]);
+  const money = new Intl.NumberFormat(locale);
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('adminq.users')}</h1>
+      {pending.length > 0 && (
+        <Card className="space-y-2 border-warning/50" data-testid="pending-purchases">
+          <p className="font-semibold">{t('payments.pendingTitle', { n: pending.length })}</p>
+          <p className="text-sm text-muted-foreground">{t('payments.pendingHint')}</p>
+          <ul className="divide-y divide-border text-sm">
+            {pending.map((p) => (
+              <li
+                key={p.id}
+                className="flex flex-wrap items-center gap-2 py-2"
+                data-testid="pending-row"
+              >
+                <span className="mr-auto">
+                  <b>{p.user.profile?.displayName}</b> ({p.user.email ?? p.user.username}) —{' '}
+                  {loc(p.product.title, locale)}, {money.format(p.product.price)} so&apos;m
+                </span>
+                <form action={confirmPurchaseAction.bind(null, p.id)}>
+                  <Button size="sm" type="submit" data-testid="confirm-purchase">
+                    {t('payments.confirm')}
+                  </Button>
+                </form>
+                <form action={rejectPurchaseAction.bind(null, p.id)}>
+                  <Button size="sm" variant="ghost" type="submit">
+                    {t('payments.reject')}
+                  </Button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <form className="flex max-w-sm gap-2">
         <Input
           name="q"

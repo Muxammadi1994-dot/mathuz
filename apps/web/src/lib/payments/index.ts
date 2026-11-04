@@ -64,7 +64,20 @@ export async function activate(
   });
 }
 
+/**
+ * How plans are paid for right now. The instant stub never runs in production unless explicitly allowed:
+ * otherwise anyone could give themselves a paid plan.
+ */
+export function paymentMode(): 'instant' | 'manual' | 'payme' | 'click' {
+  const e = env();
+  if (e.PAYMENT_PROVIDER === 'stub')
+    return e.NODE_ENV === 'production' && e.ALLOW_STUB_PAYMENTS !== 'true' ? 'manual' : 'instant';
+  return e.PAYMENT_PROVIDER;
+}
+
 export function paymentProvider(): PaymentProvider {
-  const id = env().PAYMENT_PROVIDER;
-  return id === 'stub' ? new StubPaymentProvider() : new NotImplementedProvider(id);
+  const m = paymentMode();
+  if (m === 'instant') return new StubPaymentProvider();
+  if (m === 'manual') throw new Error('manual payments go through /plans');
+  return new NotImplementedProvider(m);
 }

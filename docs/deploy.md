@@ -48,8 +48,12 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile cad
 ```
 
 Birinchi administrator: `SEED_DEMO_USERS=true` bilan bir marta ishga tushirib `admin@onlinemath.uz` / `demo12345`
-bilan kiring, parolni o'zgartiring (yoki o'z hisobingizni yaratib, bazada `profiles.role = 'admin'` qiling),
-keyin `SEED_DEMO_USERS=false`.
+bilan kiring, **Profil → Parolni o'zgartirish** orqali parolni darhol o'zgartiring (yoki o'z hisobingizni yaratib,
+bazada `profiles.role = 'admin'` qiling), keyin `SEED_DEMO_USERS=false` (demo hisoblar faqat `true` da yaratiladi
+va login sahifasida faqat shunda ko'rsatiladi).
+
+To'lov: Payme/Click ulanguncha tarif so'rovlari «to'lov kutilmoqda» bo'lib turadi; to'lovni olgach
+**Admin → Foydalanuvchilar** sahifasida «Tasdiqlash» bosiladi (tarif 30 kunga yoqiladi).
 
 ### Domensiz yoki serverda boshqa proksi (80/443 band) bo'lsa
 

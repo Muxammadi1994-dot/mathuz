@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Card, CardTitle } from '@/components/ui/card';
 import { LoginForm } from './login-form';
+import { env } from '@/lib/env';
 
 export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -19,7 +20,10 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
           </Link>
         </p>
       </Card>
-      <p className="text-xs text-muted-foreground">{t('demo')}</p>
+      {/* demo accounts exist only on demo installations */}
+      {env().SEED_DEMO_USERS === 'true' && (
+        <p className="text-xs text-muted-foreground">{t('demo')}</p>
+      )}
     </div>
   );
 }

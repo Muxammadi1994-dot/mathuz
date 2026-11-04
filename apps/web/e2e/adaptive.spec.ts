@@ -35,7 +35,9 @@ test('SAT mock test: two modules, routing and an estimated score', async ({ page
   const choice = page.getByTestId('choice-A');
   if (await choice.isVisible().catch(() => false)) await choice.click();
   await page.getByTestId('mock-submit').click();
+  await page.getByTestId('mock-submit-confirm').click();
   await expect(page.getByTestId('mock-module-2')).toBeVisible({ timeout: 15_000 });
   await page.getByTestId('mock-submit').click();
+  await page.getByTestId('mock-submit-confirm').click();
   await expect(page.getByTestId('mock-score')).toHaveText(/^[2-8]\d0$/, { timeout: 15_000 });
 });

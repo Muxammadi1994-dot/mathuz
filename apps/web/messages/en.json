@@ -30,7 +30,8 @@
     "close": "Close",
     "more": "More",
     "collapseMenu": "Collapse menu",
-    "expandMenu": "Expand menu"
+    "expandMenu": "Expand menu",
+    "skipToContent": "Skip to content"
   },
   "nav": {
     "dashboard": "Home",
@@ -304,7 +305,10 @@
       "sat-adv": "Advanced Math",
       "sat-psda": "Problem-Solving & Data Analysis",
       "sat-geo": "Geometry & Trigonometry"
-    }
+    },
+    "confirmUnanswered": "{n} questions are still unanswered. Finish anyway? You cannot change your answers afterwards.",
+    "confirmAll": "You answered every question. Finish? You cannot change your answers afterwards.",
+    "keepWorking": "Keep working"
   },
   "plan": {
     "title": "Today: {minutes} min, {count} topics",
@@ -381,7 +385,9 @@
     "students": "{n, plural, one {# student} other {# students}}",
     "unclear": "To discuss in the next class",
     "unclearHint": "Lesson parts students marked “I don’t get it” and topics with homework mistakes (not yet resolved).",
-    "withLesson": "Watch the AI-teacher lesson on this topic first"
+    "withLesson": "Watch the AI-teacher lesson on this topic first",
+    "copyLink": "Copy",
+    "copied": "Copied"
   },
   "homework": {
     "title": "Homework",
@@ -488,7 +494,21 @@
     "perMonth": "{price} sum / month",
     "free": "Free",
     "unlimited": "unlimited",
-    "settings": "Settings"
+    "settings": "Settings",
+    "tiers": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro",
+      "center": "Centre"
+    },
+    "allPlans": "All plans",
+    "passwordTitle": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password (at least 8 characters)",
+    "changePassword": "Change",
+    "passwordChanged": "Password changed. Sessions on other devices were signed out.",
+    "passwordShort": "The new password must be at least 8 characters.",
+    "passwordWrong": "The current password is wrong (or too many attempts)."
   },
   "geo": {
     "toolbar": "Geometry tools",
@@ -783,7 +803,11 @@
       "group": "Group",
       "small_group": "Small group",
       "individual": "Individual"
-    }
+    },
+    "pendingTitle": "Waiting for payment confirmation",
+    "pendingHint": "Your request was received. The plan turns on as soon as the payment is confirmed — an administrator will contact you.",
+    "waiting": "Awaiting confirmation",
+    "manualNote": "Online payment (Payme / Click) is coming soon. For now you send a plan request; it turns on once the payment is confirmed."
   },
   "schedule": {
     "title": "Lesson schedule",
@@ -1062,5 +1086,11 @@
       "unreadable": "Could not read it",
       "other_problem": "A different problem"
     }
+  },
+  "payments": {
+    "pendingTitle": "Plan requests: {n}",
+    "pendingHint": "When the payment is received press “Confirm” — the plan is active for 30 days.",
+    "confirm": "Confirm",
+    "reject": "Reject"
   }
 }

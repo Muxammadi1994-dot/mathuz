@@ -74,8 +74,9 @@ async function main() {
   console.log(`Programs: ${pr.programs}, base links: ${pr.links}`);
   console.log(`Products: ${await seedProducts(db)}`);
   console.log(`Golden lessons: ${await seedGolden(db)}`);
-  if (process.env.SEED_DEMO_USERS !== 'false') await seedUsers();
-  else console.log('Skipping demo users (SEED_DEMO_USERS=false)');
+  // demo accounts with a public password: only on demo/test installations
+  if (process.env.SEED_DEMO_USERS === 'true') await seedUsers();
+  else console.log('Skipping demo users (set SEED_DEMO_USERS=true to create them)');
   console.log('Seed complete');
 }
 

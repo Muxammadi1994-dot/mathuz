@@ -75,6 +75,13 @@ services:
     build: ../services/verifier
     restart: unless-stopped
     expose: ['8001']
+    environment:
+      VERIFIER_TIMEOUT_S: ${VERIFIER_TIMEOUT_S:-2}
+      VERIFIER_WORKERS: ${VERIFIER_WORKERS:-2}
+    # SymPy runs untrusted student input: cap what a pathological expression can take from the host
+    cpus: ${VERIFIER_CPUS:-1}
+    mem_limit: 1g
+    pids_limit: 128
 
   tts:
     profiles: ['gpu']

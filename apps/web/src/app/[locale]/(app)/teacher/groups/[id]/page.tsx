@@ -4,7 +4,8 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { trackSkillsOrdered } from '@/lib/services/curriculum';
-import { env } from '@/lib/env';
+import { publicOrigin } from '@/lib/origin';
+import { CopyButton } from '@/components/ui/copy-button';
 import { getTeacherGroup, groupAnalytics } from '@/lib/services/groups';
 import { groupOpenNotes } from '@/lib/services/review';
 import { loc } from '@/lib/utils';
@@ -32,7 +33,7 @@ export default async function GroupPage({
   const skills = (await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true })).map(
     (x) => x.skill,
   );
-  const link = `${env().NEXT_PUBLIC_APP_URL}/${locale}/join/${group.inviteCode}`;
+  const link = `${await publicOrigin()}/${locale}/join/${group.inviteCode}`;
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
@@ -57,9 +58,15 @@ export default async function GroupPage({
             {group.inviteCode}
           </span>
         </p>
-        <p className="break-all text-sm text-muted-foreground">
-          {t('inviteLink')}: {link}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p
+            className="min-w-0 flex-1 break-all text-sm text-muted-foreground"
+            data-testid="invite-link"
+          >
+            {t('inviteLink')}: {link}
+          </p>
+          <CopyButton text={link} label={t('copyLink')} done={t('copied')} />
+        </div>
       </Card>
 
       <Card className="space-y-3">

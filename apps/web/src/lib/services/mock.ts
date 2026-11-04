@@ -3,7 +3,7 @@ import type { Prisma } from '@prisma/client';
 import type { AnswerCheck } from '@mathuz/content';
 import { db } from '../db';
 import { verifyAnswer } from '../verifier';
-import { PLAN_LIMITS } from '../plans';
+import { PLAN_LIMITS, effectiveTier } from '../plans';
 import { estimateSatScore, routeModule2 } from '../sat-score';
 import { touchActivity, updateMastery } from './practice';
 
@@ -33,7 +33,7 @@ export async function startMock(userId: string, mockTestId: string) {
   const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
   const used = await db.mockTestResult.count({ where: { userId, startedAt: { gte: monthStart } } });
   const profile = await db.profile.findUnique({ where: { userId }, select: { role: true } });
-  if (profile?.role !== 'admin' && used >= PLAN_LIMITS[sub?.tier ?? 'free'].mockTestsPerMonth)
+  if (profile?.role !== 'admin' && used >= PLAN_LIMITS[effectiveTier(sub)].mockTestsPerMonth)
     throw new MockLimitError();
   const state: MockState = {
     module: 'm1',

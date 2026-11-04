@@ -39,3 +39,60 @@ describe('checkAnswer', () => {
     ).toBe(true);
   });
 });
+
+describe('restricted mathjs', () => {
+  const numeric = (response: string) =>
+    checkAnswer({ kind: 'numeric', value: 4, tolerance: 1e-6 }, response);
+  const expression = (response: string) =>
+    checkAnswer({ kind: 'expression', value: 'x^2', variables: ['x'] }, response);
+
+  it('still evaluates simple expressions', () => {
+    expect(numeric('sqrt(16)').correct).toBe(true);
+    expect(numeric('2*2').correct).toBe(true);
+    expect(numeric('2^2').correct).toBe(true);
+    expect(expression('x*x').correct).toBe(true);
+    expect(expression('y = x^2').correct).toBe(true);
+  });
+
+  it('blocks functions that parse, evaluate or reconfigure', () => {
+    for (const r of [
+      'import(1)',
+      'evaluate(4)',
+      'parse(4)',
+      'compile(4)',
+      'simplify(4)',
+      'derivative(x^3, x)',
+      'createUnit(4)',
+      'resolve(4)',
+      'chain(4)',
+      'f(x) = 4',
+      // would evaluate to 4 on an unrestricted instance
+      'sum(ones(4))',
+      'sum(range(0, 5)) - 11',
+      'sum(identity(4))',
+    ]) {
+      expect(numeric(r), r).toEqual({ correct: false, invalid: true });
+    }
+  });
+
+  it('rejects disallowed characters, oversized input and memory bombs quickly', () => {
+    const t0 = Date.now();
+    for (const r of [
+      'import({}, {override: true})',
+      '"4"',
+      "'4'",
+      '[4][1]',
+      '1:1e9',
+      'zeros(100000, 100000)',
+      'ones(1e8)',
+      'range(1, 1e9)',
+      'matrixFromFunction(1e9, 1)',
+      '4' + '+0'.repeat(200),
+      'x; 4',
+    ]) {
+      expect(numeric(r), r).toEqual({ correct: false, invalid: true });
+    }
+    expect(numeric('9^9^9^9').invalid).toBe(true);
+    expect(Date.now() - t0).toBeLessThan(2000);
+  });
+});

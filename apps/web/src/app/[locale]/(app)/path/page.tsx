@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
@@ -36,7 +37,7 @@ export default async function PathPage({ params }: { params: Promise<{ locale: s
     );
   const { summary: p, info, enrollment } = await studentPath(user.id, slug);
   const title = (id: string) => loc(info.get(id)?.title, locale);
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const fmt = { format: (d: Date) => formatDate(d, locale) };
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">

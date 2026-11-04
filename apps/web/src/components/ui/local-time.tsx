@@ -1,20 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { formatDate, SCHOOL_TZ } from '@/lib/dates';
 
-/** Formats a time in the viewer's own time zone (the server does not know it). */
+/**
+ * A lesson/booking time. The first render uses the school's time zone (same text on the server and in the
+ * browser); after mounting it switches to the viewer's own zone if that differs.
+ */
 export function LocalTime({ iso, locale }: { iso: string; locale: string }) {
-  const fmt = (tz?: string) =>
-    new Intl.DateTimeFormat(locale, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: tz,
-    }).format(new Date(iso));
-  const [text, setText] = useState(() => fmt('UTC'));
-  useEffect(() => setText(fmt()), [iso, locale]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [text, setText] = useState(() => formatDate(iso, locale, 'weekdayTime', SCHOOL_TZ));
+  useEffect(() => {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && tz !== SCHOOL_TZ) setText(formatDate(iso, locale, 'weekdayTime', tz));
+  }, [iso, locale]);
   return <time dateTime={iso}>{text}</time>;
 }
 

@@ -1,26 +1,26 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import type { PlanTier } from '@prisma/client';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { usedToday } from '@/lib/ai/usage';
-import { aiLimitFor, PLAN_LIMITS } from '@/lib/plans';
-import { PLAN_PRICES_UZS } from '@/lib/payments';
+import { aiLimitFor, effectiveTier } from '@/lib/plans';
 import { Card, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { choosePlanAction } from './actions';
-
-const TIERS: PlanTier[] = ['free', 'plus', 'pro'];
+import { ChangePasswordForm } from './change-password-form';
 
 export default async function Profile({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
   const t = await getTranslations();
-  const sub = await db.subscription.findUnique({ where: { userId: user.id } });
-  const tier = sub?.tier ?? 'free';
+  const [sub, account] = await Promise.all([
+    db.subscription.findUnique({ where: { userId: user.id } }),
+    db.user.findUniqueOrThrow({ where: { id: user.id }, select: { passwordHash: true } }),
+  ]);
+  const tier = effectiveTier(sub);
   const limit = aiLimitFor(tier, user.role);
+  const fmt = { format: (d: Date) => formatDate(d, locale) };
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <h1 className="text-2xl font-bold">{t('profile.title')}</h1>
@@ -29,51 +29,39 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
         <p className="text-sm text-muted-foreground">
           {user.email ?? ''} · {t(`roles.${user.role}`)}
         </p>
-        <p className="text-sm" data-testid="ai-usage">
-          {t('profile.usage', {
-            used: await usedToday(user.id),
-            limit: Number.isFinite(limit) ? limit : t('profile.unlimited'),
-          })}
-        </p>
         {user.role === 'student' && (
           <Link href="/onboarding" className="text-sm text-primary underline underline-offset-2">
             {t('profile.settings')}
           </Link>
         )}
       </Card>
-      <h2 className="text-lg font-semibold">{t('profile.plan')}</h2>
-      <p className="text-xs text-muted-foreground">{t('profile.stubNote')}</p>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {TIERS.map((x) => (
-          <Card key={x} className="space-y-2" data-testid={`plan-${x}`}>
-            <CardTitle className="text-base capitalize">{x}</CardTitle>
-            <p className="text-sm">
-              {PLAN_PRICES_UZS[x]
-                ? t('profile.perMonth', { price: PLAN_PRICES_UZS[x].toLocaleString('ru-RU') })
-                : t('profile.free')}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              AI: {PLAN_LIMITS[x].aiRequestsPerDay}/day ·{' '}
-              {t('profile.mocks', { n: PLAN_LIMITS[x].mockTestsPerMonth })}
-            </p>
-            {x === tier ? (
-              <Badge tone="success">{t('profile.current')}</Badge>
-            ) : (
-              <form action={choosePlanAction}>
-                <input type="hidden" name="tier" value={x} />
-                <Button size="sm" type="submit" data-testid={`choose-${x}`}>
-                  {t('profile.upgrade')}
-                </Button>
-              </form>
+      {user.role === 'student' && (
+        <Card className="space-y-2" data-testid="profile-plan">
+          <CardTitle className="text-base">{t('profile.plan')}</CardTitle>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <Badge tone={tier === 'free' ? 'muted' : 'success'}>{t(`profile.tiers.${tier}`)}</Badge>
+            {tier !== 'free' && sub?.validUntil && (
+              <span className="text-muted-foreground">
+                {t('profile.validUntil', { date: fmt.format(sub.validUntil) })}
+              </span>
             )}
-            {x === tier && sub?.validUntil && (
-              <p className="text-xs text-muted-foreground">
-                {t('profile.validUntil', { date: sub.validUntil.toISOString().slice(0, 10) })}
-              </p>
-            )}
-          </Card>
-        ))}
-      </div>
+          </div>
+          {Number.isFinite(limit) && limit > 0 && (
+            <p className="text-sm" data-testid="ai-usage">
+              {t('profile.usage', { used: await usedToday(user.id), limit })}
+            </p>
+          )}
+          <Link href="/plans" className="text-sm text-primary underline underline-offset-2">
+            {t('profile.allPlans')} →
+          </Link>
+        </Card>
+      )}
+      {account.passwordHash && (
+        <Card className="space-y-2">
+          <CardTitle className="text-base">{t('profile.passwordTitle')}</CardTitle>
+          <ChangePasswordForm />
+        </Card>
+      )}
     </div>
   );
 }

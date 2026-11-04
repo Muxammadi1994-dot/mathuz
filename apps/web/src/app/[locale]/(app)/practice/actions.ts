@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/auth/guard';
 import {
   getHint,
+  inOpenExam,
   getSolution,
   pickNextQuestion,
   submitAnswer,
@@ -38,12 +39,14 @@ export async function submitAnswerAction(
 }
 
 export async function hintAction(questionId: string, index: number): Promise<string | null> {
-  await requireUser();
+  const user = await requireUser();
+  if (await inOpenExam(user.id, questionId)) return null;
   return getHint(questionId, Math.max(0, Math.min(2, index)), await getLocale());
 }
 
 export async function solutionAction(questionId: string) {
-  await requireUser();
+  const user = await requireUser();
+  if (await inOpenExam(user.id, questionId)) return { steps: [], answer: '' };
   return getSolution(questionId, await getLocale());
 }
 
@@ -52,6 +55,7 @@ export async function socraticAction(
   studentAnswer: string,
 ): Promise<{ message: string } | { error: 'limit'; reason?: string }> {
   const user = await requireUser();
+  if (await inOpenExam(user.id, questionId)) return { error: 'limit', reason: 'exam' };
   const { socraticHelp } = await import('@/lib/services/tutor');
   const { AiLimitError } = await import('@/lib/ai/usage');
   try {

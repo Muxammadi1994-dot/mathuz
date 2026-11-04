@@ -19,6 +19,7 @@ test('student browses programs, chooses Milliy sertifikat and takes an EGE-forma
   await page.getByTestId('exam-start').click();
   await page.waitForURL(/\/exam\/run\//);
   await page.getByTestId('mock-submit').click();
+  await page.getByTestId('mock-submit-confirm').click();
   await page.waitForURL(/\/exam\/result\//);
   await expect(page.getByTestId('exam-score')).toBeVisible();
   await expect(page.getByTestId('exam-tasks')).toContainText('1');

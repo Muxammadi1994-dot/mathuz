@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
@@ -34,7 +35,7 @@ export default async function Boards({ params }: { params: Promise<{ locale: str
             <Card className="hover:bg-muted">
               <p className="font-medium">{b.title}</p>
               <p className="text-xs text-muted-foreground">
-                {b.updatedAt.toISOString().slice(0, 16).replace('T', ' ')}
+                {formatDate(b.updatedAt, locale, 'dateTime')}
               </p>
             </Card>
           </Link>

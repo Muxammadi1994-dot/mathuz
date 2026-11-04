@@ -1,7 +1,7 @@
 import 'server-only';
 import { costUsd, type AiUsage } from '@mathuz/ai';
 import { db } from '../db';
-import { planPolicy } from '../plans';
+import { planPolicy, effectiveTier } from '../plans';
 import { monthlyBudgetUsd } from '../settings';
 import { todayUtc } from '../utils';
 
@@ -85,7 +85,7 @@ export async function assertWithinLimit(userId: string, kind: 'live' | 'generate
     db.profile.findUnique({ where: { userId }, select: { role: true } }),
   ]);
   if (profile?.role === 'admin') return;
-  const p = planPolicy(sub?.tier);
+  const p = planPolicy(effectiveTier(sub));
   if (kind === 'generate') {
     if (p.newLessonsPerMonth === 0) throw new AiLimitError(0, 'plan');
     const made = await db.aiUsage.count({
@@ -103,4 +103,19 @@ export async function assertWithinLimit(userId: string, kind: 'live' | 'generate
   });
   if (Number(r._sum.costUsd ?? 0) >= p.aiUsdPerMonth)
     throw new AiLimitError(p.aiUsdPerMonth, 'monthly');
+}
+
+/** AI-written homework batches a teacher may order per 30 days (each batch ≤ 20 questions). */
+export const TEACHER_GENERATIONS_PER_MONTH = 20;
+
+/** Platform budget + the teacher's monthly quota for AI-written homework (admins: budget only). */
+export async function assertTeacherGenerate(userId: string) {
+  await assertBudget();
+  const profile = await db.profile.findUnique({ where: { userId }, select: { role: true } });
+  if (profile?.role === 'admin') return;
+  const made = await db.aiUsage.count({
+    where: { userId, createdAt: { gte: days30() }, feature: 'content.generate' },
+  });
+  if (made >= TEACHER_GENERATIONS_PER_MONTH)
+    throw new AiLimitError(TEACHER_GENERATIONS_PER_MONTH, 'monthly');
 }

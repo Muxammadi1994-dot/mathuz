@@ -43,9 +43,11 @@ export function MockRunner({
   taskLabels?: string[];
 }) {
   const t = useTranslations('mock');
+  const [confirming, setConfirming] = useState(false);
   const router = useRouter();
   const [i, setI] = useState(0);
   const [responses, setResponses] = useState(initialResponses);
+  const unanswered = questions.filter((x) => !(responses[x.id] ?? '').trim()).length;
   const [left, setLeft] = useState(deadline - Date.now());
   const [pending, start] = useTransition();
   const submitted = useRef(false);
@@ -142,17 +144,41 @@ export function MockRunner({
           >
             →
           </Button>
-          <Button
-            className="ml-auto"
-            onClick={() => {
-              if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
-              submit();
-            }}
-            disabled={pending}
-            data-testid="mock-submit"
-          >
-            {moduleNo === 1 ? t('submitModule') : t('finish')}
-          </Button>
+        </div>
+        {/* finishing is irreversible: a separate, confirmed step away from the arrows */}
+        <div className="border-t border-border pt-3">
+          {confirming ? (
+            <div className="space-y-2 rounded-lg bg-warning/10 p-3" data-testid="mock-confirm">
+              <p className="text-sm">
+                {unanswered > 0 ? t('confirmUnanswered', { n: unanswered }) : t('confirmAll')}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  onClick={() => {
+                    if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
+                    setConfirming(false);
+                    submit();
+                  }}
+                  disabled={pending}
+                  data-testid="mock-submit-confirm"
+                >
+                  {moduleNo === 1 ? t('submitModule') : t('finish')}
+                </Button>
+                <Button variant="outline" onClick={() => setConfirming(false)}>
+                  {t('keepWorking')}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Button
+              variant="ghost"
+              onClick={() => setConfirming(true)}
+              disabled={pending}
+              data-testid="mock-submit"
+            >
+              {moduleNo === 1 ? t('submitModule') : t('finish')}…
+            </Button>
+          )}
         </div>
       </Card>
     </div>
