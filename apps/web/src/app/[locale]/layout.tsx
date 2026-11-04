@@ -59,6 +59,12 @@ export default async function LocaleLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Excalidraw reads its font location when its module loads: self-hosted fonts, never the esm.sh CDN */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.EXCALIDRAW_ASSET_PATH=location.origin+'/excalidraw-assets/';",
+          }}
+        />
       </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
