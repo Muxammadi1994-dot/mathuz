@@ -51,6 +51,9 @@ const files = args.length
       'ext-dts-g9',
       'ext-dts-g10',
       'ext-dts-g11',
+      'ext-ps-g4-5',
+      'ext-ps-g6-7',
+      'ext-ps-g8-9',
     ];
 const known = new Set([
   ...Object.values(SCHOOL).flatMap((secs) => secs.flatMap((s) => s.concepts.map((c) => c[0]))),

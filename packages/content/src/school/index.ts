@@ -17,6 +17,9 @@ import { dts7_8Skills } from './ext-dts-g7-8';
 import { dts9Skills } from './ext-dts-g9';
 import { dts10Skills } from './ext-dts-g10';
 import { dts11Skills } from './ext-dts-g11';
+import { ps4_5Skills } from './ext-ps-g4-5';
+import { ps6_7Skills } from './ext-ps-g6-7';
+import { ps8_9Skills } from './ext-ps-g8-9';
 
 /**
  * Hand-authored content for the school knowledge-base concepts (grades 1–11): theory, worked
@@ -42,4 +45,7 @@ export const schoolSkills: SkillDef[] = [
   ...dts9Skills,
   ...dts10Skills,
   ...dts11Skills,
+  ...ps4_5Skills,
+  ...ps6_7Skills,
+  ...ps8_9Skills,
 ];

@@ -851,3 +851,126 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
     },
   ],
 };
+
+/**
+ * Problem-solving methods strand (methodology review: teach the methods explicitly, not only topics).
+ * One new section per grade, appended after all other sections so existing topic ids stay stable.
+ * Exam time strategy lives in programs (ms-s4-format), not here.
+ */
+const PS_TITLE: [string, string, string] = [
+  'Masala yechish usullari',
+  'Методы решения задач',
+  'Problem-solving methods',
+];
+export const PROBLEM_SOLVING: Record<number, Concept[]> = {
+  4: [
+    [
+      'g4-segment-models',
+      'Kesmalar modeli bilan masala yechish',
+      'Решение задач с помощью схем отрезками',
+      'Solving problems with segment (bar) models',
+      'arithmetic',
+      ['g2-word-problems', 'g4-long-mult-div'],
+    ],
+  ],
+  5: [
+    [
+      'g5-polya-steps',
+      "Masala yechishning to'rt bosqichi va qisqa yozuv",
+      'Четыре шага решения задачи и краткая запись',
+      "Pólya's four steps and the short condition",
+      'logic',
+      ['g4-segment-models', 'g5-natural-ops'],
+    ],
+    [
+      'g5-table-method',
+      'Jadval yordamida masala yechish: harakat, ish, narx',
+      'Решение задач с помощью таблицы: движение, работа, цена',
+      'Solving problems with a table: motion, work and price',
+      'arithmetic',
+      ['g5-polya-steps', 'g5-motion-problems', 'g3-price-problems'],
+    ],
+    [
+      'g5-working-backwards',
+      'Masalani oxiridan boshlab yechish',
+      'Решение задач с конца',
+      'Working backwards',
+      'logic',
+      ['g5-polya-steps', 'g5-order-ops'],
+    ],
+    [
+      'g5-guess-check',
+      'Tanlash, tekshirish, tuzatish va tartibli sanab chiqish',
+      'Подбор, проверка, уточнение и перебор',
+      'Guess, check, improve and systematic listing',
+      'logic',
+      ['g5-polya-steps', 'g5-natural-ops'],
+    ],
+  ],
+  6: [
+    [
+      'g6-fraction-models',
+      "Bo'laklar va kasrlarga doir masalalar: kesmalar modeli",
+      'Задачи на части и дроби: схемы отрезками',
+      'Parts and fractions with segment models',
+      'arithmetic',
+      ['g4-segment-models', 'g6-frac-mul', 'g6-ratio'],
+    ],
+    [
+      'g6-parity',
+      'Juft-toqlik va invariantlar',
+      'Чётность и инварианты',
+      'Parity and invariants',
+      'logic',
+      ['g5-divisibility', 'g5-guess-check'],
+    ],
+  ],
+  7: [
+    [
+      'g7-word-equations',
+      'Matnli masalalarni tenglama tuzib yechish',
+      'Решение текстовых задач с помощью уравнений',
+      'Solving word problems with equations',
+      'algebra',
+      ['g5-table-method', 'sat-alg-linear-eq-1'],
+    ],
+    [
+      'g7-casework',
+      'Tartibli sanab chiqish va hollarga ajratish',
+      'Систематический перебор и разбор случаев',
+      'Systematic listing and casework',
+      'combinatorics',
+      ['g5-guess-check'],
+    ],
+    [
+      'g7-pigeonhole',
+      'Dirixle prinsipi',
+      'Принцип Дирихле',
+      'The pigeonhole principle',
+      'combinatorics',
+      ['g6-parity', 'g7-casework'],
+    ],
+  ],
+  8: [
+    [
+      'g8-extremal-coloring',
+      "Ekstremal prinsip va bo'yash usuli",
+      'Принцип крайнего и метод раскраски',
+      'The extremal principle and colouring arguments',
+      'logic',
+      ['g7-pigeonhole', 'g6-parity'],
+    ],
+  ],
+  9: [
+    [
+      'g9-estimation-bounds',
+      'Baholash va misol: eng katta va eng kichik qiymatlar',
+      'Оценка плюс пример: наибольшее и наименьшее',
+      'Estimation and bounds: estimate plus example',
+      'logic',
+      ['g8-extremal-coloring', 'g8-numeric-ineq', 'g8-square-roots'],
+    ],
+  ],
+};
+for (const [g, concepts] of Object.entries(PROBLEM_SOLVING))
+  SCHOOL_EXTENSIONS[Number(g)]!.push({ title: PS_TITLE, concepts });
