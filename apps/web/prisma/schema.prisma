@@ -103,6 +103,8 @@ model Profile {
   goal         String?
   trackSlug    String?   @map("track_slug")
   birthYear    Int?      @map("birth_year")
+  /// self-registered teachers / centres wait for an admin (children's safety); everyone else is approved
+  approved     Boolean   @default(true)
   xp           Int       @default(0)
   streak       Int       @default(0)
   lastActiveOn DateTime? @map("last_active_on") @db.Date

@@ -21,6 +21,8 @@ export interface CurrentUser {
   goal: string | null;
   xp: number;
   streak: number;
+  /** false for a self-registered teacher/centre until an admin approves it */
+  approved: boolean;
 }
 
 async function setLocalSession(uid: string, role: string) {
@@ -72,6 +74,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     goal: u.profile.goal,
     xp: u.profile.xp,
     streak: u.profile.streak,
+    approved: u.profile.approved,
   };
 });
 
@@ -122,6 +125,8 @@ export async function createAccount(input: RegisterInput, opts: { startSession: 
           locale: input.locale,
           birthYear: input.birthYear,
           grade: input.grade,
+          // teachers and centres work with children: an admin approves them first
+          approved: input.role !== 'teacher' && input.role !== 'center_admin',
         },
       },
       subscription: { create: { tier: 'free' } },

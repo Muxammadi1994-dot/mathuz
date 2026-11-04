@@ -1196,5 +1196,16 @@
     "updated": "Oxirgi yangilanish: {date}",
     "operator": "Xizmat egasi",
     "contact": "Murojaat uchun"
+  },
+  "pending": {
+    "title": "Hisobingiz tasdiqlanishi kutilmoqda",
+    "text": "Ustoz va o'quv markazi hisoblari bolalar bilan ishlaydi, shuning uchun ularni administrator tasdiqlaydi. Odatda bu bir kun ichida bo'ladi.",
+    "meanwhile": "Tasdiqlangach guruh ochish, uy vazifasi berish va jonli darslar ochiladi. Shu orada darslar va qo'llanmani ko'rib chiqishingiz mumkin.",
+    "contact": "Savollar uchun"
+  },
+  "staff": {
+    "title": "Tasdiqlash kutayotgan ustozlar: {n}",
+    "hint": "Ustoz bolalar bilan ishlaydi — kimligini tekshirib, keyin tasdiqlang.",
+    "approve": "Tasdiqlash"
   }
 }

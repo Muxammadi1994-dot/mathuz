@@ -11,5 +11,8 @@ export async function requireUser(roles?: AppRole[]): Promise<CurrentUser> {
   if (!user) redirect(`/${locale}/login`);
   if (roles && !roles.includes(user.role) && user.role !== 'admin')
     redirect(`/${locale}/forbidden`);
+  // a teacher/centre account works with children only after an admin approved it
+  if (roles && !user.approved && (user.role === 'teacher' || user.role === 'center_admin'))
+    redirect(`/${locale}/pending`);
   return user;
 }

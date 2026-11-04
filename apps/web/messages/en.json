@@ -1196,5 +1196,16 @@
     "updated": "Last updated: {date}",
     "operator": "Operator",
     "contact": "Contact"
+  },
+  "pending": {
+    "title": "Your account is waiting for approval",
+    "text": "Teacher and learning-centre accounts work with children, so an administrator approves them. This usually takes up to a day.",
+    "meanwhile": "Once approved, groups, homework and live lessons open up. Meanwhile you can look at the lessons and the guide.",
+    "contact": "Questions"
+  },
+  "staff": {
+    "title": "Teachers waiting for approval: {n}",
+    "hint": "Teachers work with children — check who they are, then approve.",
+    "approve": "Approve"
   }
 }

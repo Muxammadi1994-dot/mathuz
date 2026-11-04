@@ -6,7 +6,13 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
 import { Table, Td, Th } from '@/components/ui/table';
-import { confirmPurchaseAction, rejectPurchaseAction, setRoleAction } from '../actions';
+import {
+  approveStaffAction,
+  confirmPurchaseAction,
+  rejectPurchaseAction,
+  setRoleAction,
+} from '../actions';
+import { db } from '@/lib/db';
 import { pendingPurchases } from '@/lib/services/subscriptions';
 import { loc } from '@/lib/utils';
 
@@ -22,11 +28,39 @@ export default async function AdminUsers({
   await requireUser(['admin']);
   const t = await getTranslations();
   const q = (await searchParams).q ?? '';
-  const [users, pending] = await Promise.all([listUsers(q), pendingPurchases()]);
+  const [users, pending, staff] = await Promise.all([
+    listUsers(q),
+    pendingPurchases(),
+    db.profile.findMany({
+      where: { approved: false },
+      include: { user: { select: { email: true, createdAt: true } } },
+      take: 100,
+    }),
+  ]);
   const money = new Intl.NumberFormat(locale);
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('adminq.users')}</h1>
+      {staff.length > 0 && (
+        <Card className="space-y-2 border-warning/50" data-testid="pending-staff">
+          <p className="font-semibold">{t('staff.title', { n: staff.length })}</p>
+          <p className="text-sm text-muted-foreground">{t('staff.hint')}</p>
+          <ul className="divide-y divide-border text-sm">
+            {staff.map((p) => (
+              <li key={p.userId} className="flex flex-wrap items-center gap-2 py-2">
+                <span className="mr-auto">
+                  <b>{p.displayName}</b> ({p.user.email}) — {t(`roles.${p.role}`)}
+                </span>
+                <form action={approveStaffAction.bind(null, p.userId)}>
+                  <Button size="sm" type="submit" data-testid="approve-staff">
+                    {t('staff.approve')}
+                  </Button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {pending.length > 0 && (
         <Card className="space-y-2 border-warning/50" data-testid="pending-purchases">
           <p className="font-semibold">{t('payments.pendingTitle', { n: pending.length })}</p>

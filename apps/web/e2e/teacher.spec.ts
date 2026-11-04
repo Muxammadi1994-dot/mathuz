@@ -89,3 +89,32 @@ test('admin approves a generated question from the review queue', async ({ page 
   await page.goto('/en/admin?status=approved');
   await expect(page.getByTestId('queue-item').filter({ hasText: id }).first()).toBeVisible();
 });
+
+test('a self-registered teacher waits for an admin before working with children', async ({
+  browser,
+}) => {
+  const page = await (await browser.newContext()).newPage();
+  const email = `t${Date.now()}@example.com`;
+  await page.goto('/en/register');
+  await page.locator('#role').selectOption('teacher');
+  await page.locator('#displayName').fill('New Teacher');
+  await page.locator('#email').fill(email);
+  await page.locator('#password').fill('password123');
+  await page.locator('#accept').check();
+  await page.locator('main form button[type=submit]').click();
+  await expect(page.getByTestId('pending-approval')).toBeVisible();
+
+  const admin = await (await browser.newContext()).newPage();
+  await login(admin, 'admin@onlinemath.uz', 'en');
+  await admin.goto('/en/admin/users');
+  await admin
+    .getByTestId('pending-staff')
+    .locator('li', { hasText: email })
+    .getByTestId('approve-staff')
+    .click();
+  await expect(admin.getByTestId('pending-staff').locator('li', { hasText: email })).toHaveCount(0);
+
+  await page.goto('/en/teacher');
+  await expect(page.getByTestId('pending-approval')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/en\/teacher/);
+});
