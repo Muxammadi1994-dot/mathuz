@@ -1,5 +1,6 @@
 'use client';
 
+import { useKeepLang } from '@/lib/hooks/keep-lang';
 import '@/components/board/excalidraw-assets';
 import '@excalidraw/excalidraw/index.css';
 import { useState } from 'react';
@@ -24,6 +25,7 @@ export default function StageBoard({
 }) {
   const t = useTranslations('stage');
   const [draw, setDraw] = useState(false);
+  useKeepLang(locale);
   return (
     <div className="relative h-full w-full">
       <button

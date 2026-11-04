@@ -15,11 +15,13 @@ import { checkSegment } from '../lesson/check';
 import { loadStage, stageContext, type StageSource } from './stage';
 
 /** A usable detour: board steps that pass the lesson checker and end with a valid check question. */
-function usable(steps: StageStep[]): boolean {
+function usable(steps: StageStep[], original: string): boolean {
   const last = steps[steps.length - 1];
   const c = last?.check;
   return (
     !!c &&
+    // a new question, not the one the student just answered (its answer is already known)
+    c.question.trim() !== original.trim() &&
     c.answerIndex >= 0 &&
     c.answerIndex < c.choices.length &&
     checkSegment({ materialLatex: '', steps }).length === 0
@@ -61,10 +63,10 @@ export async function remedialFor(
   };
   let res = await writeRemedial(ai, input, () => mockRemedial(input));
   await recordUsage(userId, res.usage);
-  if (!usable(res.data.steps)) {
+  if (!usable(res.data.steps, check.question)) {
     res = await writeRemedial(ai, input, () => mockRemedial(input));
     await recordUsage(userId, res.usage);
-    if (!usable(res.data.steps)) return null;
+    if (!usable(res.data.steps, check.question)) return null;
   }
   await db.stageRemedial.upsert({
     where: { key },

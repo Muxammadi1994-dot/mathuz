@@ -371,8 +371,12 @@ export class BoardRunner {
     const width = st.width || 800;
     const height = st.height || 600;
     const left = NOTES_X - G;
-    const right = FIG_CX + FIG_HALF + G;
-    const zoom = Math.max(0.35, Math.min(1.25, width / (right - left)));
+    // fit what is actually on the page: notes only → their width; with a figure → up to the figure box
+    const contentRight = this.api
+      .getSceneElements()
+      .reduce((m, e) => Math.max(m, e.x + Math.abs(e.width)), NOTES_X + 8 * G);
+    const right = (this.figUsed ? Math.max(FIG_CX + FIG_HALF, contentRight) : contentRight) + G;
+    const zoom = Math.max(0.25, Math.min(1.25, width / (right - left)));
     const bottom = Math.max(this.cursorY, this.figUsed ? this.figTop + 2 * FIG_HALF : 0) + 2 * G;
     const visible = height / zoom;
     const scrollY = bottom > visible - G ? -(bottom - visible + G) : G;

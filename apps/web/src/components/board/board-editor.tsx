@@ -1,5 +1,6 @@
 'use client';
 
+import { useKeepLang } from '@/lib/hooks/keep-lang';
 import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
 
 import '@/components/board/excalidraw-assets';
@@ -52,6 +53,7 @@ export function BoardEditor({
   onSceneChange?: (elements: Elements) => void;
 }) {
   const t = useTranslations('board');
+  useKeepLang(locale);
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const [pages, setPages] = useState(
     initialScene.pages.length ? initialScene.pages : [{ id: 'p1', elements: [] }],

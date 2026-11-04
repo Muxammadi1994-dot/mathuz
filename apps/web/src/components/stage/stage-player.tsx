@@ -540,7 +540,10 @@ export function StagePlayer({
             </div>
           )}
           {status === 'check' && detour && detourCheck && (
-            <Card className="space-y-2 border-primary/40" data-testid="stage-detour-check">
+            <Card
+              className="space-y-2 max-lg:fixed max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-40 max-lg:max-h-[70vh] max-lg:overflow-y-auto max-lg:shadow-2xl border-primary/40"
+              data-testid="stage-detour-check"
+            >
               <p className="text-sm font-medium">{t('detourCheck')}</p>
               <CheckQuestion key="detour" check={detourCheck} index={step} />
               <Button
@@ -553,13 +556,17 @@ export function StagePlayer({
             </Card>
           )}
           {status === 'check' && !detour && current?.check && (
-            <Card className="space-y-2" data-testid="stage-check">
+            <Card
+              className="space-y-2 max-lg:fixed max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-40 max-lg:max-h-[70vh] max-lg:overflow-y-auto max-lg:shadow-2xl"
+              data-testid="stage-check"
+            >
               <p className="text-sm font-medium">{t('check')}</p>
               <CheckQuestion
                 key={`check-${step}`}
                 check={current.check}
                 index={step}
                 onAnswer={onCheckAnswer}
+                holdAnswer
               />
               {remedial === 'loading' && (
                 <p className="text-sm text-muted-foreground" data-testid="stage-remedial-loading">
@@ -604,7 +611,10 @@ export function StagePlayer({
             </Card>
           )}
           {status === 'asking' && (
-            <Card className="space-y-2" data-testid="stage-askbox">
+            <Card
+              className="space-y-2 max-lg:fixed max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-40 max-lg:max-h-[70vh] max-lg:overflow-y-auto max-lg:shadow-2xl"
+              data-testid="stage-askbox"
+            >
               {/* above the answer, so it does not move while the answer streams in */}
               <Button size="sm" variant="outline" onClick={backFromAsk} data-testid="stage-back">
                 {t('backToLesson')}

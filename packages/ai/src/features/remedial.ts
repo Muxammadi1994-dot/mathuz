@@ -81,18 +81,21 @@ const W = {
     say1: "Hechqisi yo'q, bu joyda ko'pchilik adashadi. Keling, sekinroq, boshqa misolda ko'rib chiqamiz.",
     write: 'Yana bir bor, qadamma-qadam',
     say2: "Endi xuddi shunday savolga o'zingiz javob bering.",
+    again: '(demo) Yana bir bor:',
   },
   ru: {
     mis: 'Ученик выбрал не тот вариант.',
     say1: 'Ничего страшного, здесь многие ошибаются. Давайте разберём медленнее, на другом примере.',
     write: 'Ещё раз, по шагам',
     say2: 'Теперь ответьте сами на похожий вопрос.',
+    again: '(демо) Ещё раз:',
   },
   en: {
     mis: 'The student chose a different option than the right one.',
     say1: "No problem — many students slip here. Let's go through it more slowly with another example.",
     write: 'Once more, step by step',
     say2: 'Now answer a similar question yourself.',
+    again: '(demo) Once more:',
   },
 } as const;
 
@@ -106,7 +109,8 @@ export function mockRemedial(input: RemedialInput): Remedial {
     {
       say: `${input.check.explanation} ${w.say2}`,
       board: [{ type: 'write', text: input.check.choices[input.check.answerIndex] ?? '' }],
-      check: input.check,
+      // demo: the same idea asked again (the real teacher writes a new question with other numbers)
+      check: { ...input.check, question: `${w.again} ${input.check.question}` },
     },
   ];
   return { misconception: w.mis, steps };

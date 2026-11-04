@@ -10,15 +10,20 @@ export function CheckQuestion({
   check,
   index,
   onAnswer,
+  holdAnswer = false,
 }: {
   check: Lesson['checks'][number];
   index: number;
   /** called once with the chosen option (the board lesson adapts to it) */
   onAnswer?: (picked: number, correct: boolean) => void;
+  /** after a wrong answer keep the right one hidden (the teacher first works another example) */
+  holdAnswer?: boolean;
 }) {
   const t = useTranslations('lesson');
   const [picked, setPicked] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState(false);
   const ok = picked === check.answerIndex;
+  const show = picked !== null && (ok || !holdAnswer || revealed);
   return (
     <div className="space-y-2" data-testid={`check-${index}`}>
       <MathText as="p" text={check.question} />
@@ -33,20 +38,31 @@ export function CheckQuestion({
               onAnswer?.(i, i === check.answerIndex);
             }}
             className={cn(
-              'rounded-lg border px-3 py-2 text-left text-sm',
+              'rounded-lg border px-3 py-2 text-left text-base',
               picked === null && 'border-border hover:bg-muted',
-              picked !== null && i === check.answerIndex && 'border-success bg-success/10',
+              show && i === check.answerIndex && 'border-success bg-success/10',
               picked === i && i !== check.answerIndex && 'border-danger bg-danger/10',
             )}
           >
-            <MathText text={c} />
+            <MathText text={c.replace(/\\frac/g, '\\dfrac')} />
           </button>
         ))}
       </div>
       {picked !== null && (
         <p className={cn('text-sm', ok ? 'text-success' : 'text-danger')} role="status">
           {ok ? t('right') : t('wrong')}{' '}
-          <MathText text={check.explanation} className="text-muted-foreground" />
+          {show ? (
+            <MathText text={check.explanation} className="text-muted-foreground" />
+          ) : (
+            <button
+              type="button"
+              className="text-primary underline underline-offset-2"
+              onClick={() => setRevealed(true)}
+              data-testid="check-reveal"
+            >
+              {t('showAnswer')}
+            </button>
+          )}
         </p>
       )}
     </div>

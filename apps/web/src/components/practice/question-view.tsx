@@ -53,7 +53,7 @@ export function QuestionView({
               )}
             >
               <span className="font-semibold">{c.id}</span>
-              <MathText text={c.text} />
+              <MathText text={c.text.replace(/\\frac/g, '\\dfrac')} />
             </button>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
@@ -12,12 +12,21 @@ export default async function MockList({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ limit?: string }>;
+  searchParams: Promise<{ limit?: string; all?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const t = await getTranslations('mock');
+  const sp = await searchParams;
+  // a student of an exam program (Milliy sertifikat, abituriyent, EGE…) gets that program's own mock exam
+  if (!sp.all && user.trackSlug && user.trackSlug !== 'sat') {
+    const track = await db.track.findUnique({
+      where: { slug: user.trackSlug },
+      select: { examFormat: true },
+    });
+    if (track?.examFormat) redirect({ href: `/exam/${user.trackSlug}`, locale });
+  }
   const [tests, results] = await Promise.all([
     // program exams (EGE, Milliy sertifikat …) have their own page; their rows are per attempt
     db.mockTest.findMany({
@@ -35,7 +44,7 @@ export default async function MockList({
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       <p className="text-muted-foreground">{t('desc')}</p>
-      {(await searchParams).limit && <p className="text-warning">{t('limit')}</p>}
+      {sp.limit && <p className="text-warning">{t('limit')}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         {tests.map((m) => {
           const open = results.find((r) => r.mockTestId === m.id && !r.finishedAt);

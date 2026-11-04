@@ -39,6 +39,9 @@ export default async function ChildReport({
   ];
   return (
     <article className="mx-auto max-w-2xl space-y-4" lang={lang}>
+      <Link href="/parent" className="text-sm text-primary underline underline-offset-2">
+        ← {t('back')}
+      </Link>
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold" data-testid="report-title">
           {t('reportTitle', { name: r.name })}
@@ -66,6 +69,14 @@ export default async function ChildReport({
               ? t('summaryGood', { name: r.name, days: r.activeDays, questions: r.questions })
               : t('summaryLow', { name: r.name })}
         </p>
+        {r.activeDays < 3 && (
+          // what a parent can do this week (instead of a page of zeros)
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm" data-testid="report-tips">
+            <li>{t('tipRoutine')}</li>
+            <li>{t('tipTogether')}</li>
+            <li>{t('tipPraise')}</li>
+          </ul>
+        )}
       </Card>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([k, v]) => (

@@ -218,10 +218,13 @@ export function BottomBar({ groups }: { groups: NavGroup[] }) {
   const t = useTranslations('nav');
   const tc = useTranslations('common');
   const active = useActiveHref(groups);
+  const path = usePathname();
   const items = groups
     .flatMap((g) => g.items)
     .filter((i) => i.primary)
     .slice(0, 4);
+  // a board lesson needs the whole phone screen (its own controls sit at the bottom)
+  if (/\/stage\/|\/courses\/[^/]+\/lesson\//.test(path)) return null;
   return (
     <nav
       aria-label="tabs"

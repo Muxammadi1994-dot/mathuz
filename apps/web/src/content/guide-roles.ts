@@ -138,7 +138,7 @@ const TEACHER: GuideSection[] = [
   {
     id: 't-live',
     icon: 'presentation',
-    href: '/live/new',
+    href: '/teacher', // a live lesson is started from a group page
     title: s(
       'Jonli dars va umumiy doska',
       'Живой урок и общая доска',

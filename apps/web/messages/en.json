@@ -230,7 +230,8 @@
     "you": "You",
     "tutor": "Tutor",
     "boardCta": "Learn this topic at the board with the AI teacher",
-    "boardCtaHint": "Written by hand, explained by voice, from simple to complex — like in class"
+    "boardCtaHint": "Written by hand, explained by voice, from simple to complex — like in class",
+    "showAnswer": "Show the right answer"
   },
   "admin": {
     "usageTitle": "AI costs",
@@ -320,7 +321,7 @@
     "domainProgress": "Progress by domain",
     "xpTotal": "Total XP",
     "retake": "Retake the diagnostic",
-    "mockCta": "SAT mock test"
+    "mockCta": "Mock exam"
   },
   "board": {
     "title": "Whiteboard",
@@ -441,7 +442,11 @@
     "lessons": "AI lessons completed",
     "homework": "Homework (done / total)",
     "unclear": "Still unclear",
-    "unclearHint": "These come back to your child at the start of the next lessons. Going over them together at home helps it stick faster."
+    "unclearHint": "These come back to your child at the start of the next lessons. Going over them together at home helps it stick faster.",
+    "back": "My children",
+    "tipRoutine": "Agree on 20–30 minutes every day at the same time (for example after dinner).",
+    "tipTogether": "Open the first lesson together: just tap the “Today's plan” card — the system shows what to do.",
+    "tipPraise": "Praise the effort, not the score: a growing streak of days is the best sign."
   },
   "adminq": {
     "queue": "Content review queue",

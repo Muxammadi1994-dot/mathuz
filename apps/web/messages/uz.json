@@ -230,7 +230,8 @@
     "you": "Siz",
     "tutor": "O'qituvchi",
     "boardCta": "Bu mavzuni AI ustoz doskada o'tadi",
-    "boardCtaHint": "Qo'lda yozib, ovoz bilan, soddadan murakkabga — xuddi sinfdagidek"
+    "boardCtaHint": "Qo'lda yozib, ovoz bilan, soddadan murakkabga — xuddi sinfdagidek",
+    "showAnswer": "To'g'ri javobni ko'rsatish"
   },
   "admin": {
     "usageTitle": "AI xarajatlari",
@@ -320,7 +321,7 @@
     "domainProgress": "Bo'limlar bo'yicha progress",
     "xpTotal": "Jami XP",
     "retake": "Diagnostikani qayta topshirish",
-    "mockCta": "SAT mock test"
+    "mockCta": "Mock test (imtihon formatida)"
   },
   "board": {
     "title": "Elektron doska",
@@ -441,7 +442,11 @@
     "lessons": "Tugatilgan AI darslar",
     "homework": "Uy vazifalari (bajarildi / jami)",
     "unclear": "Hali tushunmagan joylari",
-    "unclearHint": "Bular keyingi darslar boshida farzandingizga qayta chiqadi. Uyda birga ko'rib chiqsangiz, tezroq o'zlashtiradi."
+    "unclearHint": "Bular keyingi darslar boshida farzandingizga qayta chiqadi. Uyda birga ko'rib chiqsangiz, tezroq o'zlashtiradi.",
+    "back": "Farzandlarim",
+    "tipRoutine": "Har kuni bir vaqtda 20–30 daqiqa ajratishni kelishib oling (masalan, kechki ovqatdan keyin).",
+    "tipTogether": "Birinchi darsni birga oching: «Bugungi reja» kartasini bosish kifoya — tizim o'zi nima qilishni ko'rsatadi.",
+    "tipPraise": "Natija emas, harakatni maqtang: ketma-ket kunlar soni (streak) o'sib borishi eng yaxshi belgi."
   },
   "adminq": {
     "queue": "Kontent tasdiqlash navbati",

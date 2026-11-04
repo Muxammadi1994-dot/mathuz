@@ -30,9 +30,14 @@ export default async function GroupPage({
   const { members, assignments, hardest } = await groupAnalytics(group.id);
   const unclear = await groupOpenNotes(group.id);
   const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
-  const skills = (await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true })).map(
-    (x) => x.skill,
-  );
+  const ordered = await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true });
+  // the homework picker groups concepts by topic (one long list was hard to use)
+  const byTopic: { title: unknown; skills: (typeof ordered)[number]['skill'][] }[] = [];
+  for (const x of ordered) {
+    const last = byTopic[byTopic.length - 1];
+    if (last && last.title === x.topicTitle) last.skills.push(x.skill);
+    else byTopic.push({ title: x.topicTitle, skills: [x.skill] });
+  }
   const link = `${await publicOrigin()}/${locale}/join/${group.inviteCode}`;
   return (
     <div className="space-y-5">
@@ -144,10 +149,14 @@ export default async function GroupPage({
           <div className="sm:col-span-2">
             <Label htmlFor="a-skill">{t('skill')}</Label>
             <Select id="a-skill" name="skillId">
-              {skills.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {loc(s.title, locale)}
-                </option>
+              {byTopic.map((g, i) => (
+                <optgroup key={i} label={loc(g.title, locale)}>
+                  {g.skills.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {loc(s.title, locale)}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </Select>
           </div>
