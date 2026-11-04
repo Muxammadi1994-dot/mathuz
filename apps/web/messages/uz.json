@@ -126,7 +126,9 @@
     "under13": "13 yoshgacha bo'lgan o'quvchilarni ota-ona yoki o'qituvchi ro'yxatdan o'tkazadi.",
     "weakPassword": "Parol kamida 8 belgidan iborat bo'lsin",
     "demo": "Demo hisoblar: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — parol: demo12345",
-    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining."
+    "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining.",
+    "accept": "<privacy>Maxfiylik siyosati</privacy> va <terms>foydalanish shartlari</terms> bilan tanishdim va roziman.",
+    "acceptError": "Ro'yxatdan o'tish uchun maxfiylik siyosati va shartlarga rozilik kerak."
   },
   "onboarding": {
     "title": "Keling, tanishamiz",
@@ -472,7 +474,10 @@
     "search": "Qidirish",
     "role": "Rol",
     "plan": "Tarif",
-    "save": "Saqlash"
+    "save": "Saqlash",
+    "approvePage": "Sahifadagi {n} tasini tasdiqlash",
+    "approveAllVerified": "SymPy tekshirgan barcha {n} tasini tasdiqlash",
+    "bulkHint": "«Avto-tekshirilgan» — javobini SymPy qayta hisoblagan savollar."
   },
   "live": {
     "title": "Jonli dars",
@@ -522,7 +527,16 @@
     "changePassword": "O'zgartirish",
     "passwordChanged": "Parol o'zgartirildi. Boshqa qurilmalardagi seanslar yopildi.",
     "passwordShort": "Yangi parol kamida 8 belgidan iborat bo'lsin.",
-    "passwordWrong": "Joriy parol noto'g'ri (yoki urinishlar juda ko'p)."
+    "passwordWrong": "Joriy parol noto'g'ri (yoki urinishlar juda ko'p).",
+    "legal": {
+      "privacy": "Maxfiylik siyosati",
+      "terms": "Foydalanish shartlari"
+    },
+    "deleteTitle": "Hisobni o'chirish",
+    "deleteHint": "Hisob va unga tegishli barcha ma'lumotlar o'chiriladi. Buni qaytarib bo'lmaydi. Tasdiqlash uchun DELETE deb yozing.",
+    "deleteConfirmPlaceholder": "DELETE",
+    "deleteButton": "Hisobni butunlay o'chirish",
+    "deleteConfirmWrong": "Tasdiqlash uchun aynan DELETE deb yozing."
   },
   "geo": {
     "toolbar": "Geometriya asboblari",
@@ -899,7 +913,8 @@
     "price": "Narx (so'm / 30 kun)",
     "active": "Faol",
     "save": "Saqlash",
-    "subscribers": "Faol obunachilar: {n}"
+    "subscribers": "Faol obunachilar: {n}",
+    "editSummary": "Tahrirlash — {price} so'm, faol: {active}"
   },
   "guide": {
     "contents": "Mundarija",
@@ -1161,5 +1176,25 @@
       "invariant": "invariant",
       "extremal": "ekstremal prinsip"
     }
+  },
+  "areas": {
+    "arithmetic": "Arifmetika",
+    "algebra": "Algebra",
+    "functions": "Funksiyalar",
+    "geometry": "Geometriya",
+    "trigonometry": "Trigonometriya",
+    "calculus": "Matematik analiz",
+    "probability": "Ehtimollik",
+    "statistics": "Statistika",
+    "combinatorics": "Kombinatorika",
+    "logic": "Mantiq",
+    "sets": "To'plamlar"
+  },
+  "legal": {
+    "privacy": "Maxfiylik siyosati",
+    "terms": "Foydalanish shartlari",
+    "updated": "Oxirgi yangilanish: {date}",
+    "operator": "Xizmat egasi",
+    "contact": "Murojaat uchun"
   }
 }

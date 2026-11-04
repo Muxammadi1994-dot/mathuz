@@ -43,6 +43,9 @@ const schema = z.object({
    * stub — plans are activated instantly (development/tests only; in production it needs ALLOW_STUB_PAYMENTS=true);
    * manual — a plan request waits until an admin confirms the payment (until Payme/Click are connected)
    */
+  /** shown on the privacy policy / terms pages */
+  SUPPORT_EMAIL: z.string().optional(),
+  LEGAL_OPERATOR: z.string().optional(),
   PAYMENT_PROVIDER: z.enum(['stub', 'manual', 'payme', 'click']).default('stub'),
   ALLOW_STUB_PAYMENTS: z.enum(['true', 'false']).optional(),
   /** demo accounts (admin@onlinemath.uz …) are created only when this is 'true' */

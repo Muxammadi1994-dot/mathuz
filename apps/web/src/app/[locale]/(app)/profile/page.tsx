@@ -8,6 +8,7 @@ import { aiLimitFor, effectiveTier } from '@/lib/plans';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ChangePasswordForm } from './change-password-form';
+import { DeleteAccountForm } from './delete-account-form';
 
 export default async function Profile({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -62,6 +63,18 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
           <ChangePasswordForm />
         </Card>
       )}
+      <Card className="space-y-2">
+        <p className="text-sm">
+          <Link href="/privacy" className="text-primary underline underline-offset-2">
+            {t('legal.privacy')}
+          </Link>{' '}
+          ·{' '}
+          <Link href="/terms" className="text-primary underline underline-offset-2">
+            {t('legal.terms')}
+          </Link>
+        </p>
+        <DeleteAccountForm hasPassword={!!account.passwordHash} />
+      </Card>
     </div>
   );
 }

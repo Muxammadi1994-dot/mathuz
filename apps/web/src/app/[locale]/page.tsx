@@ -84,6 +84,7 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
   const user = await getCurrentUser();
   if (user) redirect(`/${locale}${homePathForRole(user.role)}`);
   const t = await getTranslations('landing');
+  const tl = await getTranslations('legal');
   const features = [
     { icon: PenTool, title: t('f1'), desc: t('f1d') },
     { icon: Brain, title: t('f2'), desc: t('f2d') },
@@ -177,6 +178,14 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
           <Link href="/register">{t('start')}</Link>
         </Button>
       </section>
+      <footer className="flex flex-wrap justify-center gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
+        <Link href="/privacy" className="hover:text-primary" data-testid="footer-privacy">
+          {tl('privacy')}
+        </Link>
+        <Link href="/terms" className="hover:text-primary">
+          {tl('terms')}
+        </Link>
+      </footer>
     </div>
   );
 }

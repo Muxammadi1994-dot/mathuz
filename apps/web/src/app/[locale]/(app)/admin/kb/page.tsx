@@ -22,6 +22,7 @@ export default async function KbList({
   setRequestLocale(locale);
   await requireUser(['admin']);
   const t = await getTranslations('kb');
+  const ta = await getTranslations('areas');
   const sp = await searchParams;
   const pageNo = Math.max(0, Number(sp.page ?? 0) || 0);
   const [stats, { items, total }] = await Promise.all([
@@ -65,7 +66,7 @@ export default async function KbList({
           </option>
           {AREAS.map((a) => (
             <option key={a} value={a}>
-              {a}
+              {ta(a)}
             </option>
           ))}
         </Select>
@@ -121,7 +122,7 @@ export default async function KbList({
                   </Link>
                   <span className="block font-mono text-[10px] text-muted-foreground">{c.id}</span>
                 </Td>
-                <Td>{c.area ?? '—'}</Td>
+                <Td>{c.area ? ta(c.area as never) : '—'}</Td>
                 <Td>
                   {c.gradeFrom
                     ? `${c.gradeFrom}${c.gradeTo && c.gradeTo !== c.gradeFrom ? `–${c.gradeTo}` : ''}`

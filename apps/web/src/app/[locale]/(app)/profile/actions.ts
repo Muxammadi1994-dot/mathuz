@@ -45,3 +45,19 @@ export async function changePasswordAction(
     throw e;
   }
 }
+
+/** Deletes (or, when others' records depend on it, anonymises) the signed-in account. */
+export async function deleteAccountAction(
+  _prev: unknown,
+  form: FormData,
+): Promise<{ error: 'wrong' | 'confirm' } | null> {
+  const user = await requireUser();
+  if (String(form.get('confirm') ?? '') !== 'DELETE') return { error: 'confirm' };
+  const { deleteAccount } = await import('@/lib/services/account');
+  const r = await deleteAccount(user.id, String(form.get('password') ?? ''));
+  if (r === 'wrong_password') return { error: 'wrong' };
+  const { cookies } = await import('next/headers');
+  const { SESSION_COOKIE } = await import('@/lib/auth/token');
+  (await cookies()).delete(SESSION_COOKIE);
+  redirect(`/${await getLocale()}`);
+}

@@ -36,6 +36,7 @@ export default async function ConceptPage({
   const c = await getConcept(id);
   if (!c) notFound();
   const t = await getTranslations('kb');
+  const ta = await getTranslations('areas');
   const tracks = await db.track.findMany({
     orderBy: { order: 'asc' },
     select: { id: true, slug: true },
@@ -91,7 +92,7 @@ export default async function ConceptPage({
               <option value="">—</option>
               {AREAS.map((a) => (
                 <option key={a} value={a}>
-                  {a}
+                  {ta(a)}
                 </option>
               ))}
             </Select>

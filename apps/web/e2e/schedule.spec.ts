@@ -78,6 +78,7 @@ test('subscriptions and live lessons: teacher opens a slot, student needs a plan
 test('admin edits a product price; students see it', async ({ page }) => {
   await login(page, 'admin@onlinemath.uz', 'en');
   await page.goto('/en/admin/products');
+  await page.getByTestId('product-edit-small-group').click();
   const form = page.getByTestId('product-form-small-group');
   await form.getByTestId('product-price').fill('459000');
   await form.getByTestId('product-save').click();
@@ -85,6 +86,7 @@ test('admin edits a product price; students see it', async ({ page }) => {
   await expect(page.getByTestId('product-small-group')).toContainText('459,000');
   // restore
   await page.goto('/en/admin/products');
+  await page.getByTestId('product-edit-small-group').click();
   await page.getByTestId('product-form-small-group').getByTestId('product-price').fill('449000');
   await page.getByTestId('product-form-small-group').getByTestId('product-save').click();
 });

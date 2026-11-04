@@ -18,6 +18,7 @@ export async function registerStudent(page: Page, locale = 'en') {
   await page.locator('#birthYear').fill(String(new Date().getFullYear() - 16));
   await page.locator('#email').fill(email);
   await page.locator('#password').fill('password123');
+  await page.locator('#accept').check();
   await page.locator('main form button[type=submit]').click();
   await page.waitForURL(/onboarding/);
   await page.locator('#trackSlug').selectOption('sat');

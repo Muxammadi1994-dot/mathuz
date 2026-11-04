@@ -39,6 +39,8 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
     return { error: pw ? 'weakPassword' : 'invalid' };
   }
   const d = parsed.data;
+  // consent to the privacy policy and the terms is required (the checkbox on the form)
+  if (form.get('accept') !== 'on') return { error: 'acceptError' };
   if (!canSelfRegister(d.role, d.birthYear)) return { error: 'under13' };
   // mass sign-ups (bots using up the free tier and the AI budget)
   if (!rateLimit(`register:${clientIp(await headers())}`, 60, 3_600_000))

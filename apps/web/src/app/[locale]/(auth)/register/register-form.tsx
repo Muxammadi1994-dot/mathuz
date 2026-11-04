@@ -58,6 +58,23 @@ export function RegisterForm() {
           required
         />
       </div>
+      <label className="flex items-start gap-2 text-sm">
+        <input id="accept" name="accept" type="checkbox" required className="mt-1" />
+        <span>
+          {t.rich('auth.accept', {
+            privacy: (c) => (
+              <a href="privacy" className="text-primary underline" target="_blank">
+                {c}
+              </a>
+            ),
+            terms: (c) => (
+              <a href="terms" className="text-primary underline" target="_blank">
+                {c}
+              </a>
+            ),
+          })}
+        </span>
+      </label>
       {state.error && (
         <p role="alert" className="text-sm text-danger">
           {t(`auth.${state.error}` as 'auth.invalid')}

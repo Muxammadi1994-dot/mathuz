@@ -9,7 +9,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { MathText } from '@/components/math/math-text';
-import { reviewAction } from './actions';
+import { approveAllVerifiedAction, bulkReviewAction, reviewAction } from './actions';
 
 const STATUSES: ReviewStatus[] = ['auto_verified', 'draft', 'approved', 'rejected'];
 
@@ -44,6 +44,25 @@ export default async function AdminQueue({
           </Link>
         ))}
       </nav>
+      {items.length > 0 && status !== 'approved' && (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border p-2 text-sm">
+          <form action={bulkReviewAction}>
+            <input type="hidden" name="ids" value={items.map((q) => q.id).join(',')} />
+            <input type="hidden" name="status" value="approved" />
+            <Button size="sm" variant="success" type="submit" data-testid="approve-page">
+              {t('approvePage', { n: items.length })}
+            </Button>
+          </form>
+          {status === 'auto_verified' && (
+            <form action={approveAllVerifiedAction}>
+              <Button size="sm" variant="outline" type="submit" data-testid="approve-all-verified">
+                {t('approveAllVerified', { n: counts.auto_verified ?? 0 })}
+              </Button>
+            </form>
+          )}
+          <span className="text-xs text-muted-foreground">{t('bulkHint')}</span>
+        </div>
+      )}
       {items.length === 0 && <p className="text-muted-foreground">{t('empty')}</p>}
       {items.map((q) => (
         <Card key={q.id} className="space-y-2" data-testid="queue-item">

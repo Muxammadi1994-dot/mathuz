@@ -135,7 +135,21 @@ export default async function AdminProducts({ params }: { params: Promise<{ loca
               {t('subscribers', { n: counts.get(p.id) ?? 0 })}
             </span>
           </div>
-          <ProductForm p={p} />
+          {/* folded: the list stays readable; open a product to edit it */}
+          <details>
+            <summary
+              className="cursor-pointer text-sm text-primary"
+              data-testid={`product-edit-${p.slug}`}
+            >
+              {t('editSummary', {
+                price: p.price.toLocaleString('ru-RU'),
+                active: p.active ? '✓' : '—',
+              })}
+            </summary>
+            <div className="pt-2">
+              <ProductForm p={p} />
+            </div>
+          </details>
         </Card>
       ))}
       <Card className="space-y-2">
