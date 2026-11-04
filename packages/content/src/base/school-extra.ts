@@ -416,6 +416,19 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
         ],
       ],
     },
+    {
+      into: 3,
+      concepts: [
+        [
+          'g7-triangle-ineq',
+          'Uchburchak tengsizligi',
+          'Неравенство треугольника',
+          'The triangle inequality',
+          'geometry',
+          ['g7-triangle-angle-sum', 'g7-isosceles'],
+        ],
+      ],
+    },
   ],
   8: [
     {
@@ -499,6 +512,32 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
         ],
       ],
     },
+    {
+      into: 0,
+      concepts: [
+        [
+          'g8-inverse-variation',
+          'y = k/x funksiya va giperbola',
+          'Функция y = k/x и гипербола',
+          'The function y = k/x and the hyperbola',
+          'functions',
+          ['g7-direct-variation', 'g8-rational-expr'],
+        ],
+      ],
+    },
+    {
+      into: 4,
+      concepts: [
+        [
+          'g8-modulus',
+          'Modul qatnashgan tenglama va tengsizliklar',
+          'Уравнения и неравенства с модулем',
+          'Equations and inequalities with absolute value',
+          'algebra',
+          ['g6-absolute', 'g8-ineq-systems', 'sat-alg-linear-func'],
+        ],
+      ],
+    },
   ],
   9: [
     {
@@ -561,6 +600,31 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
           'Transformations: reflection, rotation, translation',
           'geometry',
           ['g6-symmetry'],
+        ],
+      ],
+    },
+    {
+      title: [
+        "Ko'phadlar va parametrli tenglamalar",
+        'Многочлены и уравнения с параметром',
+        'Polynomials and equations with a parameter',
+      ],
+      concepts: [
+        [
+          'g9-polynomials',
+          "Ko'phadlarni bo'lish, Bezu teoremasi, yuqori darajali tenglamalar",
+          'Деление многочленов, теорема Безу, уравнения высших степеней',
+          "Polynomial division, Bézout's theorem and higher-degree equations",
+          'algebra',
+          ['g7-factoring', 'g8-reducible-eq'],
+        ],
+        [
+          'g9-parameters',
+          'Parametrli tenglamalar',
+          'Уравнения с параметром',
+          'Equations with a parameter',
+          'algebra',
+          ['g8-vieta', 'sat-alg-linear-eq-1', 'g9-quadratic-ineq'],
         ],
       ],
     },
@@ -643,6 +707,57 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
         ],
       ],
     },
+    {
+      into: 0,
+      concepts: [
+        [
+          'g10-trig-graphs',
+          'Trigonometrik funksiyalar grafiklari va xossalari',
+          'Графики и свойства тригонометрических функций',
+          'Graphs and properties of trigonometric functions',
+          'trigonometry',
+          ['g10-trig-functions', 'g9-function-props', 'g9-transformations'],
+        ],
+        [
+          'g10-trig-ineq',
+          'Eng sodda trigonometrik tengsizliklar',
+          'Простейшие тригонометрические неравенства',
+          'Basic trigonometric inequalities',
+          'trigonometry',
+          ['g10-trig-equations', 'g10-trig-graphs', 'g10-inverse-trig'],
+        ],
+      ],
+    },
+    {
+      into: 1,
+      concepts: [
+        [
+          'g10-irrational-ineq',
+          'Irratsional tengsizliklar va murakkabroq irratsional tenglamalar',
+          'Иррациональные неравенства и более сложные иррациональные уравнения',
+          'Radical inequalities and harder radical equations',
+          'algebra',
+          ['g10-irrational-eq', 'g9-interval-method'],
+        ],
+      ],
+    },
+    {
+      title: [
+        'Funksiya limiti va uzluksizligi',
+        'Предел и непрерывность функции',
+        'Limits and continuity',
+      ],
+      concepts: [
+        [
+          'g10-limits',
+          'Funksiya limiti va uzluksizligi',
+          'Предел функции и непрерывность',
+          'The limit of a function and continuity',
+          'calculus',
+          ['g8-rational-expr', 'g9-function-props', 'g10-powers-roots'],
+        ],
+      ],
+    },
   ],
   11: [
     {
@@ -702,6 +817,35 @@ export const SCHOOL_EXTENSIONS: Record<number, Extension[]> = {
           'Compound interest, loans and deposits',
           'arithmetic',
           ['g9-geom-prog'],
+        ],
+      ],
+    },
+    {
+      into: 2,
+      concepts: [
+        [
+          'g11-sections',
+          "Ko'pyoqlarning tekislik bilan kesimlari",
+          'Сечения многогранников плоскостью',
+          'Plane sections of polyhedra',
+          'geometry',
+          ['g11-polyhedra', 'g10-space-parallel'],
+        ],
+        [
+          'g11-frustum',
+          'Kesik piramida va kesik konus',
+          'Усечённая пирамида и усечённый конус',
+          'Frustums of a pyramid and a cone',
+          'geometry',
+          ['g11-volumes', 'g11-sections'],
+        ],
+        [
+          'g11-spheres',
+          'Jismlarga ichki va tashqi chizilgan sharlar',
+          'Вписанные и описанные шары',
+          'Spheres inscribed in and circumscribed about solids',
+          'geometry',
+          ['g11-volumes', 'g8-inscribed-circles'],
         ],
       ],
     },

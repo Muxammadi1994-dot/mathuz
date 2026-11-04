@@ -158,7 +158,10 @@ Format rasmiy spetsifikatsiyaga yaqinlashtirilgan; ballar va chegaralar har yili
           board: [
             { type: 'write', text: 'Milliy sertifikat: 150 daqiqa, 45 topshiriq', color: BLUE },
             { type: 'write', text: "1–35: yopiq — 4 variant, bittasi to'g'ri" },
-            { type: 'write', text: "36–45: ochiq, har biri a) va b) bandli — javobni o'zingiz yozasiz" },
+            {
+              type: 'write',
+              text: "36–45: ochiq, har biri a) va b) bandli — javobni o'zingiz yozasiz",
+            },
             { type: 'underline', color: RED },
           ],
         },

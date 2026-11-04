@@ -158,7 +158,10 @@ export const lesson: GoldenLesson = {
           board: [
             { type: 'write', text: 'Национальный сертификат: 150 минут, 45 заданий', color: BLUE },
             { type: 'write', text: '1–35: закрытые — 4 варианта, верен один' },
-            { type: 'write', text: '36–45: открытые, у каждого пункты а) и б) — ответ пишете сами' },
+            {
+              type: 'write',
+              text: '36–45: открытые, у каждого пункты а) и б) — ответ пишете сами',
+            },
             { type: 'underline', color: RED },
           ],
         },

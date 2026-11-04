@@ -926,7 +926,7 @@ export const SCHOOL: Record<number, Section[]> = {
           'Производная и её вычисление',
           'Derivatives and differentiation rules',
           'calculus',
-          ['g10-trig-functions', 'g10-exponential'],
+          ['g10-trig-functions', 'g10-exponential', 'g10-limits'],
         ],
         [
           'g11-derivative-apps',
