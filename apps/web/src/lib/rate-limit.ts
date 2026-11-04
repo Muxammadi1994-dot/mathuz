@@ -15,3 +15,8 @@ export function rateLimit(key: string, limit: number, windowMs: number, now = Da
   b.count++;
   return b.count <= limit;
 }
+
+/** The visitor's IP behind Caddy (X-Forwarded-For / X-Real-IP), for per-IP limits. */
+export function clientIp(h: Headers): string {
+  return (h.get('x-forwarded-for')?.split(',')[0] ?? h.get('x-real-ip') ?? 'local').trim();
+}

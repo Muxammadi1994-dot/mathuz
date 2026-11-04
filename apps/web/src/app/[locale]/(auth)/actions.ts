@@ -4,7 +4,8 @@ import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { AuthError, createAccount, signIn, signOut } from '@/lib/auth/session';
-import { rateLimit } from '@/lib/rate-limit';
+import { headers } from 'next/headers';
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 import {
   canSelfRegister,
   homePathForRole,
@@ -39,6 +40,9 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
   }
   const d = parsed.data;
   if (!canSelfRegister(d.role, d.birthYear)) return { error: 'under13' };
+  // mass sign-ups (bots using up the free tier and the AI budget)
+  if (!rateLimit(`register:${clientIp(await headers())}`, 60, 3_600_000))
+    return { error: 'tooMany' };
   try {
     await createAccount({ ...d, locale }, { startSession: true });
   } catch (e) {
@@ -53,7 +57,14 @@ export async function loginAction(_prev: FormState, form: FormData): Promise<For
   const login = String(form.get('login') ?? '')
     .trim()
     .toLowerCase();
-  if (!rateLimit(`login:${login}`, 10, 60_000)) return { error: 'tooMany' };
+  // password guessing: per account (minute and day) and per address
+  const ip = clientIp(await headers());
+  if (
+    !rateLimit(`login:${login}`, 10, 60_000) ||
+    !rateLimit(`login-day:${login}`, 100, 86_400_000) ||
+    !rateLimit(`login-ip:${ip}`, 60, 60_000)
+  )
+    return { error: 'tooMany' };
   let role: string;
   try {
     role = await signIn(String(form.get('login') ?? ''), String(form.get('password') ?? ''));
