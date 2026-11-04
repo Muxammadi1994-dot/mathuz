@@ -346,7 +346,7 @@ $x^2 - 4 > 0$: ildizlar $\pm 2$, parabola ildizlardan tashqarida yuqorida: $x < 
           ],
         },
         {
-          say: r`Endi "katta" belgisi bilan. Iks kvadrat minus to'rt noldan katta. Ildizlar minus ikki va ikki. Parabola qayerda o'qdan yuqorida? Siz qanday o'ylaysiz?`,
+          say: r`Endi "katta" belgisi bilan. Iks kvadrat minus to'rt noldan katta. Ildizlar minus ikki va ikki. Parabola qayerda o'qdan yuqorida? Nima deb o'ylaysiz?`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$x^2 - 4 > 0$`, color: BLUE },

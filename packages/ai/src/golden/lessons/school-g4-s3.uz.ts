@@ -262,7 +262,7 @@ Ko'z bilan qarab ba'zan aytish mumkin, lekin aniq solishtirish uchun burchakni \
           ],
         },
         {
-          say: r`Siz qanday o'ylaysiz: qaychining tig'lari ozgina ochilganda hosil bo'lgan burchak daftar burchagidan kichikmi yoki kattami? Tasavvur qiling va javobni tanlang.`,
+          say: r`Sizningcha, qaychining tig'lari ozgina ochilganda hosil bo'lgan burchak daftar burchagidan kichikmi yoki kattami? Tasavvur qiling va javobni tanlang.`,
           board: [{ type: 'write', text: 'Qaychi ozgina ochilgan...', color: RED }],
           check: {
             question:

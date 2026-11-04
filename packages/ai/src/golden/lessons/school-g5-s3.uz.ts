@@ -268,7 +268,7 @@ Kasrning surati va maxrajini bir xil noldan farqli songa ko'paytirsak yoki bo'ls
 \[ \frac{a}{b} = \frac{a \cdot k}{b \cdot k}. \]
 \end{property}
 \begin{definition}
-Surat va maxrajni ularning umumiy bo'luvchisiga bo'lish \textbf{kasrni qisqartirish} deyiladi. Surat va maxraj o'zaro tub bo'lsa, kasr \textbf{qisqarmas} deyiladi.
+Surat va maxrajni ularning $1$ dan farqli umumiy bo'luvchisiga bo'lish \textbf{kasrni qisqartirish} deyiladi. Surat va maxraj o'zaro tub bo'lsa, kasr \textbf{qisqarmas} deyiladi.
 \end{definition}
 \begin{example}
 $\frac{24}{36}$: $\text{EKUB}(24; 36) = 12$, demak $\frac{24}{36} = \frac{24 : 12}{36 : 12} = \frac{2}{3}$.

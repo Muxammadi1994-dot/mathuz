@@ -201,7 +201,7 @@ Doskaga $2 + 3 \cdot 4$ ifoda yozildi. Ali: "$2 + 3 = 5$, $5 \cdot 4 = 20$". Val
 Hayotiy ma'nosi: siz $3$ ta daftarni $4$ ming so'mdan va bitta ruchkani $2$ ming so'mga oldingiz. Jami $2 + 3 \cdot 4 = 14$ ming so'm to'laysiz, $20$ emas. Demak hamma bir xil javob olishi uchun \textbf{amallar tartibi} haqida kelishib olish kerak.`,
       steps: [
         {
-          say: r`Endi qiziq voqea. Doskaga ikki qo'shuv uch karra to'rt yozildi. Ali avval qo'shdi va yigirma oldi. Vali avval ko'paytirdi va o'n to'rt oldi. Bitta ifoda — ikki xil javob! Siz qanday o'ylaysiz, kim haq?`,
+          say: r`Endi qiziq voqea. Doskaga ikki qo'shuv uch karra to'rt yozildi. Ali avval qo'shdi va yigirma oldi. Vali avval ko'paytirdi va o'n to'rt oldi. Bitta ifoda — ikki xil javob! Sizningcha, kim haq?`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Kim haq?', color: BLUE },
@@ -489,7 +489,7 @@ Qavs ichida avval daraja: $4^2 = 16$, $18 - 16 = 2$. So'ng $2^3 = 8$, $2^5 = 32$
           ],
         },
         {
-          say: r`Uchinchisi — hayotiy masala. Yuz o'quvchi, har avtobusda o'ttiz o'rin. Qoldiqli bo'lamiz: yuz — o'ttiz karra uch qo'shuv o'n. Uchta avtobus to'ladi, lekin o'nta o'quvchini qoldirib ketolmaymiz-ku! Siz qanday o'ylaysiz, nechta avtobus kerak?`,
+          say: r`Uchinchisi — hayotiy masala. Yuz o'quvchi, har avtobusda o'ttiz o'rin. Qoldiqli bo'lamiz: yuz — o'ttiz karra uch qo'shuv o'n. Uchta avtobus to'ladi, lekin o'nta o'quvchini qoldirib ketolmaymiz-ku! Sizningcha, nechta avtobus kerak?`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: '3) $100$ o‘quvchi, avtobusda $30$ o‘rin', color: BLUE },

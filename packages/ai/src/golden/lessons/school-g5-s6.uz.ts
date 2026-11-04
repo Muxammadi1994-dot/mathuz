@@ -241,7 +241,7 @@ Ikki shahar orasidagi masofa $360$ km. Ulardan bir vaqtda bir-biriga qarab ikki 
     /* 3. define */
     {
       materialLatex: r`\begin{definition}
-Noma'lum son harf bilan belgilangan tenglik \textbf{tenglama} deyiladi. Tenglikni to'g'ri qiladigan son tenglamaning \textbf{ildizi} deyiladi. Tenglamani yechish — uning ildizini topish.
+Harf bilan belgilangan noma'lum son qatnashgan tenglik \textbf{tenglama} deyiladi. Tenglikni to'g'ri qiladigan son tenglamaning \textbf{ildizi} deyiladi. Tenglamani yechish — uning ildizini topish.
 \end{definition}
 Tenglamani muvozanatdagi tarozi deb tasavvur qilish mumkin: $x + 17 = 45$ da chap pallada $x$ va $17$, o'ng pallada $45$.
 \begin{rule}[noma'lum komponentni topish]

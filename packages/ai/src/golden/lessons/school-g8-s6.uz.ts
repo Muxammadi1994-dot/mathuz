@@ -249,7 +249,7 @@ Tajriba: $\angle AOB = 100^\circ$ bo'lgan aylanani chizamiz va katta yoyda $C$, 
           ],
         },
         {
-          say: r`Siz qanday o'ylaysiz, qanday qonuniyat bor? Markaziy burchak 140 gradus bo'lsa, shu yoyga tiralgan ichki chizilgan burchak necha gradus bo'ladi?`,
+          say: r`Sizningcha, qanday qonuniyat bor? Markaziy burchak 140 gradus bo'lsa, shu yoyga tiralgan ichki chizilgan burchak necha gradus bo'ladi?`,
           board: [{ type: 'write', text: r`$\angle AOB = 140^\circ \Rightarrow \angle ACB = ?$` }],
           check: {
             question: r`Markaziy burchak $140^\circ$. Shu yoyga tiralgan ichki chizilgan burchak?`,

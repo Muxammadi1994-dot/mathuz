@@ -183,7 +183,7 @@ G'ildirak chetini lenta bilan o'lchash noqulay. Bugun bunday masalalarni bitta f
           ],
         },
         {
-          say: r`Ikkinchi savol. Velosiped g'ildiragining diametri 60 santimetr. G'ildirak bir marta aylansa, velosiped qancha yo'l bosadi? Siz qanday o'ylaysiz, 60 santimetrmi yoki ko'proqmi? Dars oxirida aniq javob beramiz.`,
+          say: r`Ikkinchi savol. Velosiped g'ildiragining diametri 60 santimetr. G'ildirak bir marta aylansa, velosiped qancha yo'l bosadi? Sizningcha, 60 santimetrmi yoki ko'proqmi? Dars oxirida aniq javob beramiz.`,
           board: [
             { type: 'circle', center: [0, 0], r: 4 },
             { type: 'line', from: [-4, 0], to: [4, 0], color: RED },

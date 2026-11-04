@@ -232,7 +232,7 @@ Foydali o'nli kasrlar: $0{,}5 = \frac{1}{2}$, $0{,}25 = \frac{1}{4}$, $0{,}75 = 
           ],
         },
         {
-          say: r`Aralash sonlarni ko'paytirish yoki bo'lishdan oldin albatta noto'g'ri kasrga aylantiramiz. Bo'lish — bu teskari kasrga ko'paytirish. Siz qanday o'ylaysiz, ikki butun to'rtdan birni bir butun ikkidan birga bo'lsak nima chiqadi?`,
+          say: r`Aralash sonlarni ko'paytirish yoki bo'lishdan oldin albatta noto'g'ri kasrga aylantiramiz. Bo'lish — bu teskari kasrga ko'paytirish. Sizningcha, ikki butun to'rtdan birni bir butun ikkidan birga bo'lsak nima chiqadi?`,
           board: [
             { type: 'newPage' },
             {

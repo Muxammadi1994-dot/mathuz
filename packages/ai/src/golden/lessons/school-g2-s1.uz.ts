@@ -170,7 +170,7 @@ $16 = 10 + 6$: $1$ ta o'nlik va $6$ ta birlik.
           ],
         },
         {
-          say: r`Endi o'n uchni ko'raylik. O'n uch — bu bitta bog'lam va yana uchta yolg'iz tayoqcha. Ya'ni bitta o'nlik va uchta birlik. Siz qanday o'ylaysiz, o'n oltida nechta o'nlik bor?`,
+          say: r`Endi o'n uchni ko'raylik. O'n uch — bu bitta bog'lam va yana uchta yolg'iz tayoqcha. Ya'ni bitta o'nlik va uchta birlik. Sizningcha, o'n oltida nechta o'nlik bor?`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$13 = 10 + 3$` },

@@ -221,7 +221,7 @@ Tekislikda ikki to'g'ri chiziq yoki kesishadi, yoki parallel bo'ladi. Fazoda esa
           ],
         },
         {
-          say: r`Tekislikda ikki to'g'ri chiziq faqat ikki xil joylashadi: yo kesishadi, yo parallel. Siz qanday o'ylaysiz, fazoda ham shundaymi? Keyingi qadamda xonamizdan misol olamiz.`,
+          say: r`Tekislikda ikki to'g'ri chiziq faqat ikki xil joylashadi: yo kesishadi, yo parallel. Sizningcha, fazoda ham shundaymi? Keyingi qadamda xonamizdan misol olamiz.`,
           board: [
             { type: 'write', text: 'Tekislikda: kesishadi yoki parallel', color: GREEN },
             { type: 'write', text: 'Fazoda: ... ?', color: RED },

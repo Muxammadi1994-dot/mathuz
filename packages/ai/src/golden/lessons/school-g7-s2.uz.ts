@@ -197,7 +197,7 @@ Bundan tashqari, tomoni $a + b$ bo'lgan kvadrat yuzasini $a$ va $b$ orqali qanda
           ],
         },
         {
-          say: r`Yana bir savol: tomoni $a + b$ bo'lgan kvadratning yuzi nimaga teng? $a^2 + b^2$ mi? Siz qanday o'ylaysiz? Javobni tez orada rasm bilan ko'ramiz.`,
+          say: r`Yana bir savol: tomoni $a + b$ bo'lgan kvadratning yuzi nimaga teng? $a^2 + b^2$ mi? Nima deb o'ylaysiz? Javobni tez orada rasm bilan ko'ramiz.`,
           board: [
             {
               type: 'polygon',

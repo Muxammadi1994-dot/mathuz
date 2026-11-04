@@ -247,7 +247,7 @@ Uchburchakning ikki tomoni $a = 3$, $b = 5$ va ular orasidagi burchak $C = 120^\
           ],
         },
         {
-          say: r`Siz qanday o'ylaysiz, Pifagor teoremasi yordam beradimi? Yo'q, chunki uchburchakda to'g'ri burchak yo'q. Bizga istalgan uchburchakda ishlaydigan formula kerak. Uni topish uchun avval yangi vosita — vektorlarni o'rganamiz.`,
+          say: r`Sizningcha, Pifagor teoremasi yordam beradimi? Yo'q, chunki uchburchakda to'g'ri burchak yo'q. Bizga istalgan uchburchakda ishlaydigan formula kerak. Uni topish uchun avval yangi vosita — vektorlarni o'rganamiz.`,
           board: [
             { type: 'write', text: r`$AB = c = \ ?$`, color: RED },
             { type: 'write', text: r`$\angle C \ne 90^\circ$ — Pifagor yaramaydi`, color: RED },

@@ -229,7 +229,7 @@ Doira yuzini topish uchun uni ko'p sondagi ingichka sektorlarga bo'lamiz va ular
           ],
         },
         {
-          say: r`Siz qanday o'ylaysiz: radiusni ikki marta oshirsak, doira yuzi necha marta oshadi? Formulaga qarab javob bering.`,
+          say: r`Sizningcha, radiusni ikki marta oshirsak, doira yuzi necha marta oshadi? Formulaga qarab javob bering.`,
           board: [{ type: 'write', text: r`$R \to 2R$: $S$ = ?`, color: BLUE }],
           check: {
             question: r`Doira radiusi $2$ marta oshirildi. Yuzi necha marta oshadi?`,

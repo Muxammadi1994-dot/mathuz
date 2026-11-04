@@ -251,7 +251,7 @@ Diagonal parallelogrammni ikki teng uchburchakka bo'ladi. Shuning uchun asosi $a
           ],
         },
         {
-          say: r`Endi parallelogrammga diagonal o'tkazsak, u ikkita teng uchburchakka bo'linadi. Demak har bir uchburchakning yuzasi parallelogrammning yarmi. Siz qanday o'ylaysiz, uchburchak yuzasi qanday yoziladi?`,
+          say: r`Endi parallelogrammga diagonal o'tkazsak, u ikkita teng uchburchakka bo'linadi. Demak har bir uchburchakning yuzasi parallelogrammning yarmi. Sizningcha, uchburchak yuzasi qanday yoziladi?`,
           board: [{ type: 'write', text: 'Diagonal → ikki teng uchburchak' }],
           check: {
             question: 'Asosi 8, unga tushirilgan balandligi 4 bo‘lgan uchburchakning yuzasi?',

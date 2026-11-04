@@ -168,7 +168,7 @@ export const lesson: GoldenLesson = {
     /* 1. connect */
     {
       materialLatex: r`To'g'ri burchakli uchburchakda o'tkir burchak $\alpha$ uchun
-\[ \sin\alpha = \frac{\text{qarshi katet}}{\text{gipotenuza}}, \qquad \cos\alpha = \frac{\text{yopishgan katet}}{\text{gipotenuza}}, \qquad \tan\alpha = \frac{\sin\alpha}{\cos\alpha}. \]
+\[ \sin\alpha = \frac{\text{qarshi katet}}{\text{gipotenuza}}, \qquad \cos\alpha = \frac{\text{yopishgan katet}}{\text{gipotenuza}}, \qquad \operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}. \]
 \begin{center}
 \begin{tabular}{ccc}
 $\alpha$ & $\sin\alpha$ & $\cos\alpha$ \\
@@ -178,7 +178,7 @@ $60^\circ$ & $\frac{\sqrt{3}}{2}$ & $\frac{1}{2}$
 \end{tabular}
 \end{center}
 \begin{remark}
-Bu ta'rif faqat $0^\circ < \alpha < 90^\circ$ uchun ma'noga ega: uchburchakda $150^\circ$ li o'tkir burchak yo'q.
+Bu ta'rif faqat $0^\circ < \alpha < 90^\circ$ uchun ma'noga ega: to'g'ri burchakli uchburchakda $150^\circ$ li burchak bo'lmaydi.
 \end{remark}`,
       steps: [
         {
@@ -201,7 +201,7 @@ Bu ta'rif faqat $0^\circ < \alpha < 90^\circ$ uchun ma'noga ega: uchburchakda $1
           say: r`Qarang, $30^\circ$ ning sinusi $60^\circ$ ning kosinusiga teng. Bu tasodif emas: $\sin\alpha = \cos(90^\circ - \alpha)$, chunki bir burchakning qarshi kateti ikkinchisiga yopishgan katet. Endi tez savol.`,
           board: [{ type: 'write', text: r`$\sin\alpha = \cos(90^\circ - \alpha)$`, color: GREEN }],
           check: {
-            question: r`$\cos 30^\circ \cdot \tan 60^\circ$ nimaga teng?`,
+            question: r`$\cos 30^\circ \cdot \operatorname{tg} 60^\circ$ nimaga teng?`,
             choices: [r`$\frac{3}{2}$`, r`$\frac{\sqrt{3}}{2}$`, '$1$', r`$\frac{1}{2}$`],
             answerIndex: 0,
             explanation: r`$\frac{\sqrt{3}}{2} \cdot \sqrt{3} = \frac{3}{2}$.`,
@@ -212,7 +212,7 @@ Bu ta'rif faqat $0^\circ < \alpha < 90^\circ$ uchun ma'noga ega: uchburchakda $1
     /* 2. motivate */
     {
       materialLatex: r`\begin{example}
-Charxpalak radiusi $1$ (yuz metrlarda), markazi koordinatalar boshida. Kabina $(1; 0)$ nuqtadan soat miliga teskari yo'nalishda aylanadi. U $30^\circ$, $150^\circ$, $390^\circ$ ga burilganda markazga nisbatan qanday balandlikda bo'ladi?
+Charxpalak radiusi $100$ m, uni $1$ birlik deb olamiz, markazi koordinatalar boshida. Kabina $(1; 0)$ nuqtadan soat miliga teskari yo'nalishda aylanadi. U $30^\circ$, $150^\circ$, $390^\circ$ ga burilganda markazga nisbatan qanday balandlikda bo'ladi?
 \end{example}
 $30^\circ$ uchun javob $\sin 30^\circ = \frac{1}{2}$. Lekin $150^\circ$ va $390^\circ$ li burchakli to'g'ri burchakli uchburchak yo'q. Shu bilan birga, kabina har to'liq aylanishda ($360^\circ$) o'sha joyga qaytadi — jarayon takrorlanadi. Bunday hollar uchun sinusning yangi, umumiyroq ta'rifi kerak.`,
       steps: [
@@ -250,7 +250,7 @@ Radiusga teng uzunlikdagi yoyga tiralgan markaziy burchak \textbf{1 radian} deyi
 \end{definition}
 \begin{definition}
 Markazi koordinatalar boshida, radiusi $1$ bo'lgan aylana \textbf{birlik aylana} deyiladi. $P_\alpha$ — $(1; 0)$ nuqtani $O$ atrofida $\alpha$ burchakka burishdan hosil bo'lgan nuqta ($\alpha > 0$ — soat miliga teskari). U holda
-\[ \cos\alpha = x_{P_\alpha}, \qquad \sin\alpha = y_{P_\alpha}, \qquad \tan\alpha = \frac{\sin\alpha}{\cos\alpha} \ (\cos\alpha \ne 0). \]
+\[ \cos\alpha = x_{P_\alpha}, \qquad \sin\alpha = y_{P_\alpha}, \qquad \operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha} \ (\cos\alpha \ne 0). \]
 \end{definition}
 \begin{remark}
 $0 < \alpha < \frac{\pi}{2}$ bo'lsa, $P_\alpha$ dan $Ox$ ga perpendikulyar tushirib, gipotenuzasi $1$ bo'lgan to'g'ri burchakli uchburchak olamiz: yangi ta'rif eskisi bilan mos keladi.
@@ -307,7 +307,7 @@ $150^\circ = \frac{5\pi}{6}$; $P_{5\pi/6} = \left(-\frac{\sqrt{3}}{2}; \frac{1}{
             { type: 'write', text: r`$P_\pi = (-1; 0)$: $\ \cos\pi = -1$, $\sin\pi = 0$` },
             {
               type: 'write',
-              text: r`$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$, $\ \cos\alpha \ne 0$`,
+              text: r`$\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$, $\ \cos\alpha \ne 0$`,
               color: BLUE,
             },
           ],
@@ -334,10 +334,10 @@ $150^\circ = \frac{5\pi}{6}$; $P_{5\pi/6} = \left(-\frac{\sqrt{3}}{2}; \frac{1}{
     {
       materialLatex: r`\begin{property}
 \begin{itemize}
-\item Ishoralar: I chorakda $\sin$, $\cos$, $\tan$ musbat; II da faqat $\sin$; III da faqat $\tan$; IV da faqat $\cos$.
+\item Ishoralar: I chorakda hammasi musbat; II da faqat $\sin$; III da faqat $\operatorname{tg}$ va $\operatorname{ctg}$; IV da faqat $\cos$.
 \item $-1 \le \sin x \le 1$, $\ -1 \le \cos x \le 1$ (nuqta birlik aylanada).
 \item $\sin(-x) = -\sin x$ (toq), $\cos(-x) = \cos x$ (juft): $P_{-x}$ nuqta $P_x$ ga $Ox$ o'qqa nisbatan simmetrik.
-\item $\sin(x + 2\pi) = \sin x$, $\cos(x + 2\pi) = \cos x$ — davr $2\pi$; $\tan(x + \pi) = \tan x$ — davr $\pi$.
+\item $\sin(x + 2\pi) = \sin x$, $\cos(x + 2\pi) = \cos x$ — davr $2\pi$; $\operatorname{tg}(x + \pi) = \operatorname{tg} x$ — davr $\pi$.
 \end{itemize}
 \end{property}
 $y = \sin x$ grafigi (sinusoida) $(0; 0)$, $\left(\frac{\pi}{2}; 1\right)$, $(\pi; 0)$, $\left(\frac{3\pi}{2}; -1\right)$, $(2\pi; 0)$ nuqtalardan o'tadi va har $2\pi$ da takrorlanadi; u koordinatalar boshiga nisbatan simmetrik (toq funksiya).`,
@@ -366,7 +366,11 @@ $y = \sin x$ grafigi (sinusoida) $(0; 0)$, $\left(\frac{\pi}{2}; 1\right)$, $(\p
             { type: 'write', text: r`$-1 \le \sin x \le 1$, $\ -1 \le \cos x \le 1$` },
             { type: 'write', text: r`$\sin(-x) = -\sin x$ — toq`, color: BLUE },
             { type: 'write', text: r`$\cos(-x) = \cos x$ — juft`, color: BLUE },
-            { type: 'write', text: r`Davr: $\sin, \cos$ — $2\pi$; $\ \tan$ — $\pi$`, color: RED },
+            {
+              type: 'write',
+              text: r`Davr: $\sin, \cos$ — $2\pi$; $\ \operatorname{tg}$ — $\pi$`,
+              color: RED,
+            },
             { type: 'underline', color: RED },
           ],
         },
@@ -393,7 +397,7 @@ Istalgan $\alpha$ uchun $\sin^2\alpha + \cos^2\alpha = 1$.
 \begin{proof}
 $P_\alpha(\cos\alpha; \sin\alpha)$ nuqta birlik aylanada yotadi, aylana tenglamasi esa $x^2 + y^2 = 1$.
 \end{proof}
-Natija: $1 + \tan^2\alpha = \frac{1}{\cos^2\alpha}$ (ayniyatni $\cos^2\alpha$ ga bo'lamiz).
+Natija: $1 + \operatorname{tg}^2\alpha = \frac{1}{\cos^2\alpha}$ (ayniyatni $\cos^2\alpha$ ga bo'lamiz).
 \begin{theorem}[ayirmaning kosinusi]
 $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$.
 \end{theorem}
@@ -415,7 +419,7 @@ $\beta$ ni $-\beta$ ga almashtirib va $\cos\left(\frac{\pi}{2} - x\right) = \sin
             { type: 'formula', latex: r`\sin^2\alpha + \cos^2\alpha = 1` },
             { type: 'box', color: RED },
             { type: 'write', text: r`$\cos^2\alpha$ ga bo'lamiz:` },
-            { type: 'write', text: r`$1 + \tan^2\alpha = \frac{1}{\cos^2\alpha}$` },
+            { type: 'write', text: r`$1 + \operatorname{tg}^2\alpha = \frac{1}{\cos^2\alpha}$` },
           ],
         },
         {
@@ -469,7 +473,7 @@ $\beta$ ni $-\beta$ ga almashtirib va $\cos\left(\frac{\pi}{2} - x\right) = \sin
 \begin{itemize}
 \item $\sin x = a$, $|a| \le 1$: $\ x = (-1)^n \arcsin a + \pi n$ (ya'ni $x = \arcsin a + 2\pi n$ yoki $x = \pi - \arcsin a + 2\pi n$).
 \item $\cos x = a$, $|a| \le 1$: $\ x = \pm\arccos a + 2\pi n$.
-\item $\tan x = a$: $\ x = \arctan a + \pi n$.
+\item $\operatorname{tg} x = a$: $\ x = \arctan a + \pi n$.
 \item $|a| > 1$ bo'lsa, $\sin x = a$ va $\cos x = a$ yechimga ega emas.
 \end{itemize}
 \end{rule}
@@ -502,7 +506,10 @@ $\sin x = \frac{1}{2}$: $x = \frac{\pi}{6} + 2\pi n$ yoki $x = \frac{5\pi}{6} + 
             { type: 'write', text: r`$n \in \mathbb{Z}$`, color: BLUE },
             { type: 'formula', latex: r`\sin x = a \Rightarrow x = (-1)^n \arcsin a + \pi n` },
             { type: 'formula', latex: r`\cos x = a \Rightarrow x = \pm\arccos a + 2\pi n` },
-            { type: 'formula', latex: r`\tan x = a \Rightarrow x = \arctan a + \pi n` },
+            {
+              type: 'formula',
+              latex: r`\operatorname{tg} x = a \Rightarrow x = \arctan a + \pi n`,
+            },
             { type: 'box', color: RED },
           ],
         },
@@ -531,16 +538,16 @@ $\sin x = \frac{1}{2}$: $x = \frac{\pi}{6} + 2\pi n$ yoki $x = \frac{5\pi}{6} + 
     /* 7. examples */
     {
       materialLatex: r`\begin{example}
-$\sin\alpha = \frac{3}{5}$, $\frac{\pi}{2} < \alpha < \pi$. $\cos\alpha$ va $\tan\alpha$ ni toping.
+$\sin\alpha = \frac{3}{5}$, $\frac{\pi}{2} < \alpha < \pi$. $\cos\alpha$ va $\operatorname{tg}\alpha$ ni toping.
 \end{example}
 \begin{solution}
-$\cos^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$. II chorakda $\cos\alpha < 0$, demak $\cos\alpha = -\frac{4}{5}$, $\tan\alpha = \frac{3/5}{-4/5} = -\frac{3}{4}$.
+$\cos^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$. II chorakda $\cos\alpha < 0$, demak $\cos\alpha = -\frac{4}{5}$, $\operatorname{tg}\alpha = \frac{3/5}{-4/5} = -\frac{3}{4}$.
 \end{solution}
 \begin{example}
-$\tan\alpha = 2$. $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha}$ ni hisoblang.
+$\operatorname{tg}\alpha = 2$. $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha}$ ni hisoblang.
 \end{example}
 \begin{solution}
-Surat va maxrajni $\cos\alpha \ne 0$ ga bo'lamiz: $\frac{\tan\alpha + 1}{\tan\alpha - 1} = \frac{3}{1} = 3$.
+Surat va maxrajni $\cos\alpha \ne 0$ ga bo'lamiz: $\frac{\operatorname{tg}\alpha + 1}{\operatorname{tg}\alpha - 1} = \frac{3}{1} = 3$.
 \end{solution}
 \begin{example}
 $\cos 75^\circ$ ni hisoblang.
@@ -578,7 +585,7 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
             },
             {
               type: 'write',
-              text: r`$\tan\alpha = \frac{3}{5} : \left(-\frac{4}{5}\right) = -\frac{3}{4}$`,
+              text: r`$\operatorname{tg}\alpha = \frac{3}{5} : \left(-\frac{4}{5}\right) = -\frac{3}{4}$`,
               color: GREEN,
             },
           ],
@@ -588,7 +595,7 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
           board: [
             {
               type: 'write',
-              text: r`2) $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha} = \frac{\tan\alpha + 1}{\tan\alpha - 1} = \frac{3}{1} = 3$`,
+              text: r`2) $\frac{\sin\alpha + \cos\alpha}{\sin\alpha - \cos\alpha} = \frac{\operatorname{tg}\alpha + 1}{\operatorname{tg}\alpha - 1} = \frac{3}{1} = 3$`,
               color: GREEN,
             },
             {
@@ -602,7 +609,7 @@ $\cos^2 x = 1 - \sin^2 x$: $2 - 2\sin^2 x - 3\sin x = 0$, ya'ni $2\sin^2 x + 3\s
             },
           ],
           check: {
-            question: r`$\tan\alpha = 3$ bo'lsa, $\frac{2\sin\alpha - \cos\alpha}{\sin\alpha + \cos\alpha}$ nimaga teng?`,
+            question: r`$\operatorname{tg}\alpha = 3$ bo'lsa, $\frac{2\sin\alpha - \cos\alpha}{\sin\alpha + \cos\alpha}$ nimaga teng?`,
             choices: [r`$\frac{5}{4}$`, r`$\frac{5}{2}$`, '$1$', r`$\frac{7}{4}$`],
             answerIndex: 0,
             explanation: r`$\cos\alpha$ ga bo'lamiz: $\frac{2 \cdot 3 - 1}{3 + 1} = \frac{5}{4}$.`,
@@ -708,7 +715,7 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
             choices: [
               r`$\cos x = \frac{\pi}{3}$`,
               r`$\sin x = -\frac{\sqrt{2}}{2}$`,
-              r`$\tan x = 5$`,
+              r`$\operatorname{tg} x = 5$`,
               r`$\cos x = -1$`,
             ],
             answerIndex: 0,
@@ -720,12 +727,12 @@ $\sin x = 2$ yoki yordamchi tenglamaning $t = -2$ ildizidan $x$ izlash: $|\sin x
     /* 9. summary */
     {
       materialLatex: r`\begin{itemize}
-\item $180^\circ = \pi$; $P_\alpha = (\cos\alpha; \sin\alpha)$ — birlik aylana nuqtasi; $\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$.
-\item Ishoralar choraklar bo'yicha; $\sin$ toq, $\cos$ juft; davr $2\pi$ ($\tan$ uchun $\pi$).
+\item $180^\circ = \pi$; $P_\alpha = (\cos\alpha; \sin\alpha)$ — birlik aylana nuqtasi; $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.
+\item Ishoralar choraklar bo'yicha; $\sin$ toq, $\cos$ juft; davr $2\pi$ ($\operatorname{tg}$ uchun $\pi$).
 \item $\sin^2\alpha + \cos^2\alpha = 1$; $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$; $\sin 2\alpha = 2\sin\alpha\cos\alpha$.
 \item $\sin x = a$: $x = (-1)^n\arcsin a + \pi n$; $\cos x = a$: $x = \pm\arccos a + 2\pi n$; $|a| > 1$ da yechim yo'q.
 \end{itemize}
-\textbf{Keyingi mavzular:} trigonometrik tengsizliklar, $y = \cos x$ va $y = \tan x$ grafiklari, garmonik tebranishlar.`,
+\textbf{Keyingi mavzular:} trigonometrik tengsizliklar, $y = \cos x$ va $y = \operatorname{tg} x$ grafiklari, garmonik tebranishlar.`,
       steps: [
         {
           say: r`Xulosa. Birlik aylana — trigonometriyaning yuragi: nuqtaning abssissasi kosinus, ordinatasi sinus. Undan ishoralar, juft-toqlik, davriylik va asosiy ayniyat bevosita kelib chiqadi, qo'shish formulalari esa skalyar ko'paytmadan.`,

@@ -294,7 +294,7 @@ $(x^2 \sin x)' = 2x \sin x + x^2 \cos x$; $(\sin 3x)' = 3\cos 3x$; $\big((2x + 1
 \end{example}`,
       steps: [
         {
-          say: r`Har safar limit hisoblamaslik uchun hosilalar jadvali bor. Daraja formulasi: ko'rsatkich oldinga tushadi va bittaga kamayadi. Sinusning hosilasi kosinus, kosinusniki esa minus sinus. $e^x$ — o'z hosilasiga teng yagona funksiya, $\ln x$ ning hosilasi esa $\frac{1}{x}$.`,
+          say: r`Har safar limit hisoblamaslik uchun hosilalar jadvali bor. Daraja formulasi: ko'rsatkich oldinga tushadi va bittaga kamayadi. Sinusning hosilasi kosinus, kosinusniki esa minus sinus. $e^x$ ning hosilasi o'ziga teng: $(e^x)'=e^x$, $\ln x$ ning hosilasi esa $\frac{1}{x}$.`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Jadval', color: BLUE },

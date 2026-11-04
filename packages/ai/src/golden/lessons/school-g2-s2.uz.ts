@@ -171,7 +171,7 @@ Bir xil sonlarni qo'shish ham shunday sanashdir: $2 + 2 + 2 = 6$, $5 + 5 + 5 = 1
           ],
         },
         {
-          say: r`Qarang, ikki qo'shuv ikki qo'shuv ikki — olti. Bu ikkitalab uch qadam sanash bilan bir xil. Siz qanday o'ylaysiz, besh qo'shuv besh qo'shuv besh nechaga teng?`,
+          say: r`Qarang, ikki qo'shuv ikki qo'shuv ikki — olti. Bu ikkitalab uch qadam sanash bilan bir xil. Sizningcha, besh qo'shuv besh qo'shuv besh nechaga teng?`,
           board: [
             { type: 'write', text: r`$2 + 2 + 2 = 6$`, color: GREEN },
             { type: 'write', text: r`$5 + 5 + 5 = \ ?$`, color: RED },

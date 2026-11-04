@@ -198,7 +198,7 @@ Bu savolga javob berish uchun \textbf{sanash} va \textbf{taqqoslash} kerak: qays
           ],
         },
         {
-          say: r`Har bir mehmonga piyola yetadimi? Siz qanday o'ylaysiz? Buni bilish uchun sanash va taqqoslashni o'rganamiz. Bugungi darsimiz shu haqida!`,
+          say: r`Har bir mehmonga piyola yetadimi? Nima deb o'ylaysiz? Buni bilish uchun sanash va taqqoslashni o'rganamiz. Bugungi darsimiz shu haqida!`,
           board: [
             { type: 'write', text: 'Piyola yetadimi?', color: RED },
             { type: 'underline', color: RED },

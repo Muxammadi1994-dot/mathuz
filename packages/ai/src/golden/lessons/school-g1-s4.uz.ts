@@ -265,7 +265,7 @@ Stolda ikkita qalam turibdi, ular bir-biridan surilib yotibdi. Qaysi biri uzun? 
           ],
         },
         {
-          say: r`Endi ikkita qalamga qarang. Ular surilib yotibdi — qaysi biri uzun? Siz qanday o'ylaysiz? Ko'z bizni aldashi mumkin, shuning uchun bugun uzunlikni chizg'ich bilan o'lchashni ham o'rganamiz.`,
+          say: r`Endi ikkita qalamga qarang. Ular surilib yotibdi — qaysi biri uzun? Nima deb o'ylaysiz? Ko'z bizni aldashi mumkin, shuning uchun bugun uzunlikni chizg'ich bilan o'lchashni ham o'rganamiz.`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: 'Qaysi qalam uzun?', color: BLUE },

@@ -181,7 +181,7 @@ Birinchi qatorda har safar bir xil son \emph{qo'shiladi}, ikkinchisida bir xil s
           ],
         },
         {
-          say: r`Siz qanday o'ylaysiz, qaysi yig'indi kattaroq? Ikkinchisi shunchalik kattaki, butun dunyo hosili ham yetmaydi! Ikkala yig'indini ham bugun bir qatorli formula bilan hisoblaymiz.`,
+          say: r`Sizningcha, qaysi yig'indi kattaroq? Ikkinchisi shunchalik kattaki, butun dunyo hosili ham yetmaydi! Ikkala yig'indini ham bugun bir qatorli formula bilan hisoblaymiz.`,
           board: [
             { type: 'write', text: r`1-qator: har safar $+1$; 2-qator: har safar $\times 2$` },
             { type: 'underline', color: RED },

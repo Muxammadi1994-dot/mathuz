@@ -179,7 +179,7 @@ Eng katta ikki xonali son — $99$. Unga $1$ qo'shsak, birinchi uch xonali son h
           ],
         },
         {
-          say: r`O'nta o'nlik birga — yuz. Eng katta ikki xonali son — to'qson to'qqiz. Siz qanday o'ylaysiz, to'qson to'qqizga bitta qo'shsak, qaysi son chiqadi?`,
+          say: r`O'nta o'nlik birga — yuz. Eng katta ikki xonali son — to'qson to'qqiz. Sizningcha, to'qson to'qqizga bitta qo'shsak, qaysi son chiqadi?`,
           board: [
             { type: 'write', text: r`$10$ ta o'nlik $= 100$`, color: RED },
             { type: 'underline', color: RED },

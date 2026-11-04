@@ -392,7 +392,7 @@ Tuz: $0{,}15 \cdot 200 = 30$ g, keyin $30 + 50 = 80$ g. Eritma: $200 + 50 = 250$
           ],
         },
         {
-          say: r`Endi testning sevimli savoli: narx yigirma foiz oshib, so'ng yigirma foiz kamaydi. Ko'pchilik "o'zgarmadi" deydi — va bu variant albatta bo'ladi! Lekin koeffitsiyentlarni ko'paytiramiz: bir butun o'ndan ikki karra nol butun o'ndan sakkiz. Siz qanday o'ylaysiz, nima chiqadi?`,
+          say: r`Endi testning sevimli savoli: narx yigirma foiz oshib, so'ng yigirma foiz kamaydi. Ko'pchilik "o'zgarmadi" deydi — va bu variant albatta bo'ladi! Lekin koeffitsiyentlarni ko'paytiramiz: bir butun o'ndan ikki karra nol butun o'ndan sakkiz. Sizningcha, nima chiqadi?`,
           board: [
             {
               type: 'write',
