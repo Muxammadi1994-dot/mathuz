@@ -19,3 +19,7 @@ next-env.d.ts
 apps/web/public/audio-cache
 apps/web/public/mathlive
 apps/web/public/excalidraw-assets
+# server state written by deploy/update.sh and deploy/healthcheck.sh
+deploy/.last-good
+deploy/.last-good.tmp
+deploy/.health-state

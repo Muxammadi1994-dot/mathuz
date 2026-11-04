@@ -75,10 +75,33 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env pull && docke
 Bitta buyruq (SSH uzilsa ham to'xtamaydi):
 
 ```bash
-cd ~/mathuz && nohup deploy/update.sh > ~/update.log 2>&1 &
+cd ~/mathuz && nohup bash deploy/update.sh > ~/update.log 2>&1 &
 ```
 
-Jarayonni kuzatish (`Ctrl+C` faqat kuzatishni to'xtatadi): `tail -f ~/onlinemath-update.log` — oxirida `UPDATE OK`.
+Jarayonni kuzatish (`Ctrl+C` faqat kuzatishni to'xtatadi): `tail -f ~/update.log` — oxirida `UPDATE OK`.
+
+`update.sh` xavfsiz ishlaydi — biror qadam o'xshamasa, sayt eski versiyada qoladi:
+
+1. hozir ishlayotgan versiya eslab qolinadi (`deploy/.last-good`, image'lari `:rollback` tegi bilan saqlanadi);
+2. yangi image'lar GitHub'dan yuklanadi (faqat CI testlaridan o'tgan commit'lar uchun yig'iladi);
+3. baza zaxiralanadi (`/var/backups/mathuz/pre-update-*.sql.gz`, oxirgi 5 tasi saqlanadi) — zaxira
+   olinmasa (masalan, disk to'la), yangilash to'xtaydi;
+4. yangi versiya ishga tushadi; 3 daqiqada `/api/health` javob bermasa, avtomatik **eski versiyaga qaytariladi**.
+
+Eslatma: skript yangilanganidan keyingi birinchi ishga tushirish hali eski tartibda ishlaydi (eski fayl o'qiladi);
+yangi himoya keyingi yangilashdan boshlab ishlaydi.
+
+### Eski versiyaga qaytish (rollback)
+
+Yangi versiyada xato chiqsa (sayt ishlayapti, lekin nimadir buzilgan):
+
+```bash
+cd ~/mathuz && bash deploy/rollback.sh
+```
+
+Bu oxirgi yangilashdan oldingi image'larni qaytaradi (baza o'zgarmaydi). Keyingi `update.sh` yana eng yangi
+versiyani yuklaydi. Ma'lum bir commit'ni o'rnatish: `deploy/.env` ga `MATHUZ_VERSION=<commit sha>` (to'liq SHA,
+GitHub'dagi commit sahifasidan) yozib `update.sh` ni ishga tushiring; odatiy holatga qaytish uchun qatorni o'chiring.
 
 Qo'lda:
 
@@ -102,22 +125,84 @@ Worker'lar bir-biriga xalaqit bermaydi (`FOR UPDATE SKIP LOCKED`).
 ## 6. Zaxira nusxa
 
 ```bash
-sudo crontab -e
+crontab -e
 ```
 
-va qo'shing: `15 3 * * * /opt/mathuz/deploy/backup.sh` — har kecha baza va yuklangan fayllar
-`/var/backups/mathuz` ga, 14 kun saqlanadi. Tiklash buyrug'i `deploy/backup.sh` boshida yozilgan.
+va qo'shing (`~/mathuz` — loyiha papkasi; boshqa joyda bo'lsa yo'lni o'zgartiring):
 
-## 7. Tekshirish
+```
+15 3 * * * cd $HOME/mathuz && sh deploy/backup.sh >> $HOME/mathuz-backup.log 2>&1
+```
+
+Har kecha baza (`db-*.sql.gz`) va yuklangan fayllar (`files-*.tgz`: kitoblar, kalit; ovoz keshi kirmaydi — u qayta
+yaratiladi) `/var/backups/mathuz` ga yoziladi va 14 kun saqlanadi. `deploy/.env` dagi ixtiyoriy sozlamalar:
+
+| O'zgaruvchi            | Ma'nosi                                                                   |
+|------------------------|---------------------------------------------------------------------------|
+| `BACKUP_DIR`           | zaxira papkasi (standart `/var/backups/mathuz`)                           |
+| `KEEP_DAYS`            | necha kun saqlansin (standart 14)                                         |
+| `BACKUP_RCLONE_REMOTE` | boshqa joyga nusxa (Google Drive, S3 …) rclone bilan, masalan `gdrive:mathuz` |
+| `BACKUP_SCP_TARGET`    | boshqa serverga nusxa SSH orqali, masalan `backup@1.2.3.4:/srv/mathuz`     |
+| `BACKUP_SSH_KEY`       | `BACKUP_SCP_TARGET` uchun SSH kalit fayli (ixtiyoriy)                     |
+
+Zaxira shu diskda turadi — disk buzilsa, zaxira ham yo'qoladi, shuning uchun boshqa joyga nusxa tavsiya etiladi:
+
+- **rclone**: `sudo apt install rclone`, keyin `rclone config` (masalan, `gdrive` nomli Google Drive ulanishi),
+  `deploy/.env` ga `BACKUP_RCLONE_REMOTE=gdrive:mathuz`.
+- **boshqa server**: `ssh-keygen -t ed25519 -f ~/.ssh/mathuz_backup -N ""`,
+  `ssh-copy-id -i ~/.ssh/mathuz_backup.pub backup@1.2.3.4`, `deploy/.env` ga
+  `BACKUP_SCP_TARGET=backup@1.2.3.4:/srv/mathuz` va `BACKUP_SSH_KEY=/home/<user>/.ssh/mathuz_backup`.
+
+Tekshirish: `sh deploy/backup.sh` qo'lda ishga tushiring — oxirida `backup ok` va `off-site copy ok`.
+
+### Zaxiradan tiklash
+
+Bazani zaxiradan (`db-*.sql.gz` yoki `pre-update-*.sql.gz`) tiklash — hozirgi ma'lumotlar o'chadi:
+
+```bash
+cd ~/mathuz
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env stop web worker
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T db psql -U mathuz -d mathuz -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
+gunzip -c /var/backups/mathuz/FAYL.sql.gz | docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec -T db psql -q -U mathuz -d mathuz
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env start web worker
+```
+
+Fayllarni tiklash: `docker run --rm --pull never --entrypoint tar -v mathuz_appdata:/data -v /var/backups/mathuz:/backup postgres:16 xzf /backup/files-SANA.tgz -C /data`.
+
+## 7. Tekshirish va kuzatish
 
 ```bash
 curl -fsS https://DOMENINGIZ/api/health
 ```
 
-Javob: `{"ok":true}`. Loglar:
+Javob: `{"ok":true,"db":{"ok":true},"verifier":{"ok":true,...},"worker":{"ok":true,...}}`. Baza ishlasa javob kodi
+200; verifier yoki worker to'xtagan bo'lsa ham 200, lekin `"ok":false` va qaysi qism ishlamayotgani ko'rsatiladi.
 
-```bash
-docker compose -f deploy/docker-compose.yml logs -f web worker
+**Avtomatik kuzatish (Telegram ogohlantirish).** `crontab -e` ga qo'shing:
+
+```
+*/5 * * * * cd $HOME/mathuz && sh deploy/healthcheck.sh >> $HOME/mathuz-health.log 2>&1
 ```
 
-Fon vazifalari holati — admin panelda **Vazifalar** (`/admin/jobs`).
+Har 5 daqiqada sayt, baza, verifier, worker va disk (90% dan to'la bo'lsa) tekshiriladi. Telegram'ga xabar olish
+uchun: Telegram'da [@BotFather](https://t.me/BotFather) da bot yarating (token beradi), botga biror xabar yozing,
+`https://api.telegram.org/bot<TOKEN>/getUpdates` sahifasidan `"chat":{"id":...}` raqamini oling va `deploy/.env` ga
+qo'shing:
+
+```
+TELEGRAM_BOT_TOKEN=123456:ABC...
+TELEGRAM_CHAT_ID=123456789
+```
+
+Muammo boshlanganda va tuzalganda xabar keladi (muammo davom etsa — soatiga bir marta). Sinab ko'rish:
+`sh deploy/notify.sh "sinov"`. Telegram sozlanmasa, xabarlar faqat `~/mathuz-health.log` ga yoziladi.
+Yangilash yoki zaxira muvaffaqiyatsiz bo'lsa ham shu yo'l bilan xabar keladi.
+
+Loglar (har bir servis logi 10 MB × 5 fayl bilan cheklangan, disk to'lmaydi):
+
+```bash
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env logs -f --tail 100 web worker
+```
+
+Fon vazifalari holati — admin panelda **Vazifalar** (`/admin/jobs`). Worker to'xtab qolgan vazifani 10 daqiqadan
+keyin qayta navbatga qo'yadi (3 urinishdan keyin «failed»); 30 kundan eski bajarilgan vazifalar avtomatik o'chiriladi.

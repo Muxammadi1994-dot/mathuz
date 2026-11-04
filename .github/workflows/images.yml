@@ -1,10 +1,13 @@
 name: Images
 
-# Builds the server images on GitHub (small servers only pull them): ghcr.io/<owner>/mathuz-web, mathuz-verifier
+# Builds the server images on GitHub (small servers only pull them): ghcr.io/<owner>/mathuz-web, mathuz-verifier.
+# Started by ci.yml as its last job, only after every CI job passed — so a server never pulls an untested build.
+# (A reusable workflow and not `workflow_run`: workflow_run only fires from the default branch's copy of this
+# file, so builds of claude/** deploy branches would silently stop.)
+# Tags: :latest (what deploy/update.sh pulls), :<commit sha> (pin or roll back with MATHUZ_VERSION in deploy/.env)
+# and :<branch> (e.g. :claude-zen-allen-ozuv55).
 on:
-  push:
-    branches: [main, 'claude/**']
-    paths-ignore: ['**.md', 'docs/**']
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -32,7 +35,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: owner
-        run: echo "lc=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "lc=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          slug="$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9._-]/-/g' | cut -c1-120)"
+          echo "branch=${slug}" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
@@ -41,5 +49,9 @@ jobs:
           tags: |
             ghcr.io/${{ steps.owner.outputs.lc }}/${{ matrix.name }}:latest
             ghcr.io/${{ steps.owner.outputs.lc }}/${{ matrix.name }}:${{ github.sha }}
+            ghcr.io/${{ steps.owner.outputs.lc }}/${{ matrix.name }}:${{ steps.owner.outputs.branch }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}

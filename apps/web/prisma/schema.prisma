@@ -49,18 +49,18 @@ enum PlanTier {
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id             String   @id @default(cuid())
   /// Supabase auth user id (null in AUTH_PROVIDER=local mode)
-  authId       String?  @unique @map("auth_id")
-  email        String?  @unique
+  authId         String?  @unique @map("auth_id")
+  email          String?  @unique
   /// scrypt hash, only used in AUTH_PROVIDER=local mode or for child accounts
-  passwordHash String?  @map("password_hash")
+  passwordHash   String?  @map("password_hash")
   /// login name for child accounts created by parent/teacher (no email needed)
-  username     String?  @unique
+  username       String?  @unique
   /// bumped on password change: older session cookies stop working
-  sessionVersion Int    @default(0) @map("session_version")
-  createdAt    DateTime @default(now()) @map("created_at")
-  profile      Profile?
+  sessionVersion Int      @default(0) @map("session_version")
+  createdAt      DateTime @default(now()) @map("created_at")
+  profile        Profile?
 
   parentLinks         ParentChild[]          @relation("parent")
   childLinks          ParentChild[]          @relation("child")
@@ -318,21 +318,24 @@ model BookSkill {
 
 /// Background job queue (book ingestion, base expansion, mass generation). Processed by `pnpm worker`.
 model Job {
-  id        String    @id @default(cuid())
-  type      String
-  payload   Json
+  id          String    @id @default(cuid())
+  type        String
+  payload     Json
   /// queued | running | done | failed
-  status    String    @default("queued")
-  attempts  Int       @default(0)
-  runAt     DateTime  @default(now()) @map("run_at")
-  result    Json?
-  error     String?
-  createdBy String?   @map("created_by")
-  createdAt DateTime  @default(now()) @map("created_at")
-  startedAt DateTime? @map("started_at")
-  endedAt   DateTime? @map("ended_at")
+  status      String    @default("queued")
+  attempts    Int       @default(0)
+  runAt       DateTime  @default(now()) @map("run_at")
+  result      Json?
+  error       String?
+  createdBy   String?   @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  startedAt   DateTime? @map("started_at")
+  endedAt     DateTime? @map("ended_at")
+  /// updated by the process running the job; a running job without a recent heartbeat is stale
+  heartbeatAt DateTime? @map("heartbeat_at")
 
   @@index([status, runAt])
+  @@index([type, status])
   @@map("jobs")
 }
 
@@ -395,6 +398,8 @@ model Attempt {
   question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  @@index([userId, questionId])
+  @@index([userId, context, contextId])
   @@map("attempts")
 }
 
@@ -570,6 +575,7 @@ model AiMessage {
   createdAt      DateTime       @default(now()) @map("created_at")
   conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
+  @@index([conversationId])
   @@map("ai_messages")
 }
 
@@ -651,22 +657,22 @@ enum BookStatus {
 
 /// Uploaded textbook (SPEC-2 §3). Text is extracted per page; the AI builds or detects the lesson plan.
 model Book {
-  id          String      @id @default(cuid())
+  id          String        @id @default(cuid())
   title       String
-  subject     String      @default("math")
+  subject     String        @default("math")
   grade       Int?
-  locale      String      @default("uz")
+  locale      String        @default("uz")
   /// storage key of the PDF (local .data/books or Supabase Storage "books")
-  fileKey     String      @map("file_key")
-  pageCount   Int         @default(0) @map("page_count")
+  fileKey     String        @map("file_key")
+  pageCount   Int           @default(0) @map("page_count")
   /// true if the book had its own table of contents / plan
-  hasPlan     Boolean     @default(false) @map("has_plan")
+  hasPlan     Boolean       @default(false) @map("has_plan")
   /// detected / AI-built lesson plan: { source, lessons: [{ title, objectives, pageFrom, pageTo }] }
   plan        Json?
-  status      BookStatus  @default(uploaded)
+  status      BookStatus    @default(uploaded)
   error       String?
-  createdById String      @map("created_by_id")
-  createdAt   DateTime    @default(now()) @map("created_at")
+  createdById String        @map("created_by_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
   pages       BookPage[]
   courses     Course[]
   skills      BookSkill[]
@@ -876,6 +882,7 @@ model Booking {
   userProduct   UserProduct? @relation(fields: [userProductId], references: [id], onDelete: SetNull)
 
   @@unique([slotId, studentId])
+  @@index([studentId])
   @@map("bookings")
 }
 

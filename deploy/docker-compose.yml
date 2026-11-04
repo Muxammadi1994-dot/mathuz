@@ -5,12 +5,20 @@
 # GPU voice:   add  --profile gpu   (needs the NVIDIA container toolkit)
 name: mathuz
 
+# every container's log is capped (10 MB × 5 files) so logs can never fill the disk
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '5'
+
 x-app: &app # prebuilt on GitHub: MATHUZ_REGISTRY=ghcr.io/<owner>/ and `pull` instead of `--build`
   image: ${MATHUZ_REGISTRY:-}mathuz-web:${MATHUZ_VERSION:-latest}
   build:
     context: ..
     dockerfile: apps/web/Dockerfile
   restart: unless-stopped
+  logging: *logging
   env_file: .env
   environment:
     DATABASE_URL: postgresql://mathuz:${POSTGRES_PASSWORD}@db:5432/mathuz
@@ -31,6 +39,7 @@ services:
   db:
     image: postgres:16
     restart: unless-stopped
+    logging: *logging
     environment:
       POSTGRES_USER: mathuz
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
@@ -67,13 +76,25 @@ services:
   worker:
     <<: *app
     command: ['node', '--conditions=react-server', '--import', 'tsx', 'scripts/worker.ts']
+    # the worker touches /tmp/worker-heartbeat every 30 s (also while a long job runs); 3 min without it = unhealthy
     healthcheck:
-      disable: true
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "process.exit(Date.now() - require('fs').statSync('/tmp/worker-heartbeat').mtimeMs < 180000 ? 0 : 1)",
+        ]
+      interval: 60s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
 
   verifier:
     image: ${MATHUZ_REGISTRY:-}mathuz-verifier:${MATHUZ_VERSION:-latest}
     build: ../services/verifier
     restart: unless-stopped
+    logging: *logging
     expose: ['8001']
     environment:
       VERIFIER_TIMEOUT_S: ${VERIFIER_TIMEOUT_S:-2}
@@ -89,6 +110,7 @@ services:
       context: ../services/tts
       dockerfile: Dockerfile.gpu
     restart: unless-stopped
+    logging: *logging
     expose: ['8002']
     environment:
       TTS_ROUTES: ${TTS_ROUTES:-uz=mms,ru=mms,en=mms}
@@ -110,6 +132,7 @@ services:
     profiles: ['caddy']
     image: caddy:2
     restart: unless-stopped
+    logging: *logging
     ports: ['80:80', '443:443', '443:443/udp']
     environment:
       DOMAIN: ${DOMAIN:-localhost}
