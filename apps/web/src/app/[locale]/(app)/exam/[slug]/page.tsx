@@ -20,7 +20,9 @@ export default async function ExamIntro({
   if (!track?.examFormat) notFound();
   const f = track.examFormat as unknown as ExamFormat;
   const t = await getTranslations('exam');
-  const tasks = f.parts.flatMap((p) => p.tasks).length;
+  // a task with parts a) and b) is one task ("36a", "36b" → 36)
+  const count = (ts: { no: string }[]) => new Set(ts.map((x) => x.no.replace(/[a-z]$/, ''))).size;
+  const tasks = count(f.parts.flatMap((p) => p.tasks));
   const li = ['uz', 'ru', 'en'].indexOf(locale);
   return (
     <Card className="mx-auto max-w-xl space-y-3">
@@ -31,7 +33,7 @@ export default async function ExamIntro({
         <li>{t('tasks', { n: tasks })}</li>
         {f.parts.map((p) => (
           <li key={p.id}>
-            {p.title[li] ?? p.title[0]}: {p.tasks.length}
+            {p.title[li] ?? p.title[0]}: {count(p.tasks)}
           </li>
         ))}
         <li>{t('maxPoints', { n: examMaxPoints(f) })}</li>

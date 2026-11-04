@@ -298,12 +298,13 @@ export const PROGRAMS: ProgramDef[] = [
         {
           id: 'p2',
           title: ['Ochiq topshiriqlar', 'Открытые задания', 'Open tasks'],
-          tasks: rep(10, (i) => ({
-            no: String(36 + i),
-            points: 2,
+          // 10 open tasks, each with parts a) and b) (short numeric answers), one point per part
+          tasks: rep(20, (i) => ({
+            no: `${36 + Math.floor(i / 2)}${i % 2 ? 'b' : 'a'}`,
+            points: 1,
             type: 'numeric',
-            pool: [i < 5 ? 'grade:7-9' : 'grade:10-11'],
-            difficulty: 4,
+            pool: [i < 10 ? 'grade:7-9' : 'grade:10-11'],
+            difficulty: i % 2 ? 4 : 3,
           })),
         },
       ],

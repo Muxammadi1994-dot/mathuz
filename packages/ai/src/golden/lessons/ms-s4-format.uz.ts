@@ -34,7 +34,7 @@ export const lesson: GoldenLesson = {
         goal: 'Testning qismlari, vaqti va baholanishini aniq bilish',
         keyPoints: [
           '150 daqiqa, 45 topshiriq',
-          "1–35: yopiq — 4 variant, bittasi to'g'ri; 36–45: ochiq — javobni o'zingiz yozasiz",
+          "1–35: yopiq — 4 variant, bittasi to'g'ri; 36–45: ochiq, har biri a) va b) bandli — javobni o'zingiz yozasiz",
           "Natija 75 ballik shkalaga o'tkaziladi: C — 46 dan, B — 55 dan, A — 65 dan, A+ — 70 dan",
           "Bir topshiriqqa o'rtacha 3,3 daqiqa",
         ],
@@ -130,7 +130,7 @@ export const lesson: GoldenLesson = {
         title: 'Xulosa: imtihon kuni rejasi',
         goal: 'Strategiyani bitta qisqa rejaga jamlash',
         keyPoints: [
-          'Milliy sertifikat 150 daqiqa davom etadi: 35 ta yopiq va 10 ta ochiq topshiriq, shuning uchun vaqtni oldindan rejalashtiramiz va bitta topshiriqda qotib qolmaymiz.',
+          'Milliy sertifikat 150 daqiqa davom etadi: 35 ta yopiq va a), b) bandli 10 ta ochiq topshiriq, shuning uchun vaqtni oldindan rejalashtiramiz va bitta topshiriqda qotib qolmaymiz.',
           "Yopiq topshiriqlarda variantni qo'yish, chiqarib tashlash, baholash va xususiy qiymat usullari to'liq yechimdan tezroq natija beradi.",
           "Ochiq topshiriqda aniqlanish sohasini yozamiz, har bir ildizni tekshiramiz va aynan so'ralgan narsaga javob beramiz.",
         ],
@@ -158,7 +158,7 @@ Format rasmiy spetsifikatsiyaga yaqinlashtirilgan; ballar va chegaralar har yili
           board: [
             { type: 'write', text: 'Milliy sertifikat: 150 daqiqa, 45 topshiriq', color: BLUE },
             { type: 'write', text: "1–35: yopiq — 4 variant, bittasi to'g'ri" },
-            { type: 'write', text: "36–45: ochiq — javobni o'zingiz yozasiz" },
+            { type: 'write', text: "36–45: ochiq, har biri a) va b) bandli — javobni o'zingiz yozasiz" },
             { type: 'underline', color: RED },
           ],
         },
