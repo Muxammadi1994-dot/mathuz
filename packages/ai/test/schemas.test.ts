@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { zodToJsonSchema } from 'zod-to-json-schema';
-import type { ZodTypeAny } from 'zod';
+import type { ZodType } from 'zod';
 import * as ai from '../src';
-import { sanitizeSchema } from '../src/claude-provider';
+import { toClaudeSchema } from '../src/claude-provider';
 
 /** Every structured-output schema sent to the Claude API must use features the API accepts. */
 const schemas = Object.entries(ai).filter(
   ([name, v]) => name.endsWith('Schema') && v && typeof v === 'object' && 'safeParse' in v,
-) as [string, ZodTypeAny][];
+) as [string, ZodType][];
 
 function problems(node: unknown, path = '$'): string[] {
   if (Array.isArray(node)) return node.flatMap((x, i) => problems(x, `${path}[${i}]`));
@@ -23,6 +22,10 @@ function problems(node: unknown, path = '$'): string[] {
     'minimum',
     'maximum',
     'pattern',
+    'oneOf',
+    '$ref',
+    '$defs',
+    'definitions',
   ])
     if (k in o) out.push(`${path}: unsupported "${k}"`);
   for (const [k, v] of Object.entries(o)) out.push(...problems(v, `${path}.${k}`));
@@ -33,9 +36,7 @@ describe('structured-output schemas', () => {
   it('finds the schemas', () => expect(schemas.length).toBeGreaterThanOrEqual(10));
   for (const [name, schema] of schemas)
     it(`${name} is accepted by the API`, () => {
-      const json = sanitizeSchema(
-        zodToJsonSchema(schema, { target: 'jsonSchema7', $refStrategy: 'none' }),
-      );
+      const json = toClaudeSchema(schema);
       expect(problems(json)).toEqual([]);
     });
   it('a point stays a two-number array for the model and for validation', () => {

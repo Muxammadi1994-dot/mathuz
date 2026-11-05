@@ -26,9 +26,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
 const bodySchema = z.object({
   elements: z
-    .array(
-      z.object({ id: z.string(), version: z.number(), versionNonce: z.number() }).passthrough(),
-    )
+    .array(z.object({ id: z.string(), version: z.number(), versionNonce: z.number() }).loose())
     .max(5000),
   files: z.record(z.string(), z.unknown()).default({}),
 });

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { z } from 'zod';
 import type { AiConfig, ModelTier } from './config';
 import type {
   AiContentPart,
@@ -74,9 +74,24 @@ export function sanitizeSchema(node: unknown): unknown {
       continue;
     }
     if (k === 'additionalItems') continue;
+    // zod 4 emits discriminated unions as "oneOf"; the branches are disjoint, so "anyOf" (which the API accepts) is equivalent
+    if (k === 'oneOf') {
+      out.anyOf = sanitizeSchema(v);
+      continue;
+    }
     out[k] = sanitizeSchema(v);
   }
   return out;
+}
+
+/**
+ * The JSON schema sent to Claude for a structured request: draft-07, everything inlined (no `$ref`), describing
+ * the parsed output shape (objects get `additionalProperties: false`), then stripped of unsupported keywords.
+ */
+export function toClaudeSchema(schema: z.ZodType): Record<string, unknown> {
+  return sanitizeSchema(
+    z.toJSONSchema(schema, { target: 'draft-07', io: 'output', reused: 'inline', cycles: 'throw' }),
+  ) as Record<string, unknown>;
 }
 
 function usageFrom(
@@ -147,9 +162,7 @@ export class ClaudeProvider implements AiProvider {
 
   async structured<T>(req: StructuredRequest<T>): Promise<AiResult<T>> {
     const { model, params } = this.base(req.tier, req.system, req.messages, req.maxTokens ?? 16000);
-    const schema = sanitizeSchema(
-      zodToJsonSchema(req.schema, { target: 'jsonSchema7', $refStrategy: 'none' }),
-    ) as Record<string, unknown>;
+    const schema = toClaudeSchema(req.schema);
     // streamed: long, high-effort answers (lesson plans) must not hit the non-streaming request time limit
     const res = await this.client.beta.messages
       .stream({
