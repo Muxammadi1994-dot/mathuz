@@ -206,3 +206,14 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env logs -f --tai
 
 Fon vazifalari holati — admin panelda **Vazifalar** (`/admin/jobs`). Worker to'xtab qolgan vazifani 10 daqiqadan
 keyin qayta navbatga qo'yadi (3 urinishdan keyin «failed»); 30 kundan eski bajarilgan vazifalar avtomatik o'chiriladi.
+
+### O'quvchi va ota-onalar uchun Telegram bot
+
+1. Telegram'da @BotFather → `/newbot` → nom (masalan, «OnlineMath») va username (masalan, `onlinemath_uz_bot`).
+2. `deploy/.env` ga yozing: `TELEGRAM_APP_BOT_TOKEN=<token>` va `TELEGRAM_APP_BOT_USERNAME=onlinemath_uz_bot`.
+3. `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --no-build web worker`.
+
+Shundan keyin Profil sahifasida «Telegram'ni ulash» tugmasi chiqadi. O'quvchilarga har kuni 17:00 da (agar o'sha
+kuni shug'ullanmagan bo'lsa) eslatma, yangi guruh uy vazifasi haqida xabar; ota-onalarga yakshanba 18:00 da
+haftalik natija keladi. Bot worker ichida ishlaydi (webhook va domen shart emas). Bu bot ogohlantirishlar
+botidan (`TELEGRAM_BOT_TOKEN`) alohida bo'lsin.

@@ -536,7 +536,14 @@
     "deleteHint": "Hisob va unga tegishli barcha ma'lumotlar o'chiriladi. Buni qaytarib bo'lmaydi. Tasdiqlash uchun DELETE deb yozing.",
     "deleteConfirmPlaceholder": "DELETE",
     "deleteButton": "Hisobni butunlay o'chirish",
-    "deleteConfirmWrong": "Tasdiqlash uchun aynan DELETE deb yozing."
+    "deleteConfirmWrong": "Tasdiqlash uchun aynan DELETE deb yozing.",
+    "tgLinked": "Ulangan",
+    "tgOff": "O'chirish",
+    "tgConnect": "Telegram'ni ulash",
+    "tgWhat": {
+      "student": "Kunlik eslatma va yangi uy vazifalari Telegram'ga keladi.",
+      "parent": "Har yakshanba farzandingizning haftalik natijasi Telegram'ga keladi."
+    }
   },
   "geo": {
     "toolbar": "Geometriya asboblari",

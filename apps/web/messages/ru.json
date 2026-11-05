@@ -536,7 +536,14 @@
     "deleteHint": "Аккаунт и все его данные будут удалены. Это нельзя отменить. Для подтверждения введите DELETE.",
     "deleteConfirmPlaceholder": "DELETE",
     "deleteButton": "Удалить аккаунт навсегда",
-    "deleteConfirmWrong": "Для подтверждения введите ровно DELETE."
+    "deleteConfirmWrong": "Для подтверждения введите ровно DELETE.",
+    "tgLinked": "Подключён",
+    "tgOff": "Отключить",
+    "tgConnect": "Подключить Telegram",
+    "tgWhat": {
+      "student": "Ежедневное напоминание и новые домашние задания будут приходить в Telegram.",
+      "parent": "Каждое воскресенье в Telegram придёт недельный итог вашего ребёнка."
+    }
   },
   "geo": {
     "toolbar": "Геометрические инструменты",

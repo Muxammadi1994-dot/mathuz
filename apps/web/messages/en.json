@@ -536,7 +536,14 @@
     "deleteHint": "The account and all its data will be deleted. This cannot be undone. Type DELETE to confirm.",
     "deleteConfirmPlaceholder": "DELETE",
     "deleteButton": "Delete the account permanently",
-    "deleteConfirmWrong": "Type exactly DELETE to confirm."
+    "deleteConfirmWrong": "Type exactly DELETE to confirm.",
+    "tgLinked": "Connected",
+    "tgOff": "Disconnect",
+    "tgConnect": "Connect Telegram",
+    "tgWhat": {
+      "student": "A daily reminder and new homework come to Telegram.",
+      "parent": "Every Sunday your child's weekly summary comes to Telegram."
+    }
   },
   "geo": {
     "toolbar": "Geometry tools",

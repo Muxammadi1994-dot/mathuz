@@ -149,6 +149,10 @@ Maktab darsligi yoki tanlangan kitob asosidagi to'liq kurs. AI o'qituvchi kitobd
 
 Sahifa: `/courses`
 
+### Telegram eslatmalari
+
+Profil sahifasida «Telegram'ni ulash» → Telegram ochiladi → «Start». Shundan keyin o'quvchiga har kuni kechqurun (o'sha kuni hali shug'ullanmagan bo'lsa) eslatma va ustoz bergan yangi uy vazifasi haqida xabar keladi; ota-onaga har yakshanba farzandining haftalik natijasi keladi. O'chirish: botga `/stop` yoki Profil → «O'chirish».
+
 ### 10. Shaxsiy doska
 
 O'zingiz uchun doska: qalam, formulalar, sirkul, chizg'ich, transportir, ko'pburchaklar, koordinata tekisligi va funksiya grafiklari. Masala yechayotganda qoralama sifatida ishlating — AI chizganingizni ko'rib yordam beradi.

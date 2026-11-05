@@ -9,15 +9,19 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ChangePasswordForm } from './change-password-form';
 import { DeleteAccountForm } from './delete-account-form';
+import { Button } from '@/components/ui/button';
+import { botConfigured } from '@/lib/telegram/api';
+import { connectTelegramAction, disconnectTelegramAction } from './actions';
 
 export default async function Profile({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
   const t = await getTranslations();
-  const [sub, account] = await Promise.all([
+  const [sub, account, tg] = await Promise.all([
     db.subscription.findUnique({ where: { userId: user.id } }),
     db.user.findUniqueOrThrow({ where: { id: user.id }, select: { passwordHash: true } }),
+    db.telegramLink.findUnique({ where: { userId: user.id } }),
   ]);
   const tier = effectiveTier(sub);
   const limit = aiLimitFor(tier, user.role);
@@ -55,6 +59,33 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
           <Link href="/plans" className="text-sm text-primary underline underline-offset-2">
             {t('profile.allPlans')} →
           </Link>
+        </Card>
+      )}
+      {botConfigured() && (
+        <Card className="space-y-2" data-testid="telegram-card">
+          <CardTitle className="text-base">Telegram</CardTitle>
+          {tg?.chatId ? (
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Badge tone="success">{t('profile.tgLinked')}</Badge>
+              <span className="text-muted-foreground">
+                {t(`profile.tgWhat.${user.role === 'parent' ? 'parent' : 'student'}`)}
+              </span>
+              <form action={disconnectTelegramAction}>
+                <Button size="sm" variant="ghost" type="submit">
+                  {t('profile.tgOff')}
+                </Button>
+              </form>
+            </div>
+          ) : (
+            <form action={connectTelegramAction} className="space-y-2">
+              <p className="text-sm text-muted-foreground">
+                {t(`profile.tgWhat.${user.role === 'parent' ? 'parent' : 'student'}`)}
+              </p>
+              <Button size="sm" type="submit" data-testid="telegram-connect">
+                {t('profile.tgConnect')}
+              </Button>
+            </form>
+          )}
         </Card>
       )}
       {account.passwordHash && (

@@ -1,0 +1,190 @@
+import 'server-only';
+import { db } from '../db';
+import { env } from '../env';
+import { SCHOOL_TZ } from '../dates';
+import { weeklyReport } from '../services/family';
+import { sendMessage, TelegramError } from './api';
+
+type L = 'uz' | 'ru' | 'en';
+const lang = (l?: string | null): L => (l === 'ru' || l === 'en' ? l : 'uz');
+
+/** Hour, weekday (0 = Sunday) and date in Tashkent. */
+export function schoolClock(now: Date) {
+  const p = new Intl.DateTimeFormat('en-GB', {
+    timeZone: SCHOOL_TZ,
+    hour: '2-digit',
+    hourCycle: 'h23',
+    weekday: 'short',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const get = (t: string) => p.find((x) => x.type === t)?.value ?? '';
+  return {
+    hour: Number(get('hour')),
+    weekday: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday')),
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+  };
+}
+
+const url = (locale: string, path: string) =>
+  `${env().NEXT_PUBLIC_APP_URL.replace(/\/$/, '')}/${locale}${path}`;
+
+const TXT = {
+  remind: {
+    uz: (n: string, streak: number) =>
+      `${n}, bugun hali shug'ullanmadingiz. 15 daqiqa ham yetadi — bugungi reja tayyor.${streak > 1 ? ` Ketma-ket ${streak} kun — uzib qo'ymang!` : ''}`,
+    ru: (n: string, streak: number) =>
+      `${n}, сегодня вы ещё не занимались. Хватит и 15 минут — план на сегодня готов.${streak > 1 ? ` Уже ${streak} дней подряд — не прерывайте!` : ''}`,
+    en: (n: string, streak: number) =>
+      `${n}, you have not practised today yet. 15 minutes is enough — today's plan is ready.${streak > 1 ? ` ${streak} days in a row — keep it going!` : ''}`,
+  },
+  remindBtn: { uz: 'Bugungi reja', ru: 'План на сегодня', en: "Today's plan" },
+  homework: {
+    uz: (t: string, due: string) => `Yangi uy vazifasi: «${t}»${due ? `, muddati ${due}` : ''}.`,
+    ru: (t: string, due: string) => `Новое домашнее задание: «${t}»${due ? `, срок ${due}` : ''}.`,
+    en: (t: string, due: string) => `New homework: “${t}”${due ? `, due ${due}` : ''}.`,
+  },
+  homeworkBtn: { uz: 'Ochish', ru: 'Открыть', en: 'Open' },
+  week: {
+    uz: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} bu hafta: ${days} kun shug'ullandi, ${q} ta masala yechdi, to'g'ri javoblar ${acc}%.`
+        : `${c} bu hafta shug'ullanmadi. Kuniga 20 daqiqa vaqt ajratishni birga kelishib oling.`,
+    ru: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} на этой неделе: занимался(ась) ${days} дн., решил(а) ${q} задач, верных ответов ${acc}%.`
+        : `${c} на этой неделе не занимался(ась). Договоритесь о 20 минутах в день.`,
+    en: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} this week: practised on ${days} days, solved ${q} problems, ${acc}% correct.`
+        : `${c} did not practise this week. Agree on 20 minutes a day together.`,
+  },
+  weekBtn: { uz: "To'liq hisobot", ru: 'Полный отчёт', en: 'Full report' },
+};
+
+/**
+ * Sends a message once per key: the key is written first (a second worker or a rerun skips it); if sending
+ * fails for a temporary reason the key is removed so the next round retries. A blocked bot unlinks the chat.
+ */
+async function once(key: string, chatId: string, send: () => Promise<unknown>) {
+  try {
+    await db.notificationLog.create({ data: { key } });
+  } catch {
+    return false; // already sent
+  }
+  try {
+    await send();
+    return true;
+  } catch (e) {
+    if (e instanceof TelegramError && (e.code === 403 || e.code === 400)) {
+      await db.telegramLink.deleteMany({ where: { chatId } }); // the user blocked the bot / chat is gone
+    } else {
+      await db.notificationLog.delete({ where: { key } }).catch(() => {});
+    }
+    console.error(`[notify] ${key}:`, e instanceof Error ? e.message : e);
+    return false;
+  }
+}
+
+async function linkedUsers(roles: string[]) {
+  const links = await db.telegramLink.findMany({ where: { chatId: { not: null } } });
+  const profiles = await db.profile.findMany({
+    where: { userId: { in: links.map((l) => l.userId) }, role: { in: roles as never[] } },
+  });
+  const chat = new Map(links.map((l) => [l.userId, l.chatId!]));
+  return profiles.map((p) => ({ ...p, chatId: chat.get(p.userId)! }));
+}
+
+/** 17:00–18:00 in Tashkent: students who have not practised today get one reminder. */
+async function dailyReminders(now: Date) {
+  const c = schoolClock(now);
+  if (c.hour !== 17) return 0;
+  let n = 0;
+  for (const p of await linkedUsers(['student'])) {
+    const today = p.lastActiveOn && p.lastActiveOn.toISOString().slice(0, 10) === c.date;
+    if (today || !p.onboarded) continue;
+    const l = lang(p.locale);
+    if (
+      await once(`remind:${c.date}:${p.userId}`, p.chatId, () =>
+        sendMessage(p.chatId, TXT.remind[l](p.displayName, p.streak), {
+          text: TXT.remindBtn[l],
+          url: url(l, '/dashboard'),
+        }),
+      )
+    )
+      n++;
+  }
+  return n;
+}
+
+/** Group homework given in the last day: each linked student of the group is told once. */
+async function newHomework(now: Date) {
+  const since = new Date(now.getTime() - 86_400_000);
+  const list = await db.assignment.findMany({
+    where: { kind: 'group', createdAt: { gte: since }, groupId: { not: null } },
+    select: { id: true, title: true, dueAt: true, groupId: true },
+  });
+  if (!list.length) return 0;
+  const linked = new Map((await linkedUsers(['student'])).map((p) => [p.userId, p]));
+  let n = 0;
+  for (const a of list) {
+    const members = await db.groupMember.findMany({
+      where: { groupId: a.groupId!, role: 'student' },
+      select: { userId: true },
+    });
+    for (const m of members) {
+      const p = linked.get(m.userId);
+      if (!p) continue;
+      const l = lang(p.locale);
+      const due = a.dueAt ? a.dueAt.toISOString().slice(0, 10) : '';
+      if (
+        await once(`hw:${a.id}:${p.userId}`, p.chatId, () =>
+          sendMessage(p.chatId, TXT.homework[l](a.title, due), {
+            text: TXT.homeworkBtn[l],
+            url: url(l, `/homework/${a.id}`),
+          }),
+        )
+      )
+        n++;
+    }
+  }
+  return n;
+}
+
+/** Sunday 18:00–19:00 in Tashkent: every linked parent gets a short weekly summary per child. */
+async function weeklyParents(now: Date) {
+  const c = schoolClock(now);
+  if (c.weekday !== 0 || c.hour !== 18) return 0;
+  let n = 0;
+  for (const p of await linkedUsers(['parent'])) {
+    const kids = await db.parentChild.findMany({
+      where: { parentId: p.userId },
+      select: { childId: true },
+    });
+    const l = lang(p.locale);
+    for (const k of kids) {
+      const r = await weeklyReport(k.childId, now);
+      if (
+        await once(`week:${c.date}:${p.userId}:${k.childId}`, p.chatId, () =>
+          sendMessage(
+            p.chatId,
+            TXT.week[l](r.name, r.questions, Math.round(r.accuracy * 100), r.activeDays),
+            { text: TXT.weekBtn[l], url: url(l, `/parent/child/${k.childId}`) },
+          ),
+        )
+      )
+        n++;
+    }
+  }
+  return n;
+}
+
+/** One round of Telegram notifications (the worker runs it every few minutes). */
+export async function runNotifications(now = new Date()) {
+  return {
+    reminders: await dailyReminders(now),
+    homework: await newHomework(now),
+    weekly: await weeklyParents(now),
+  };
+}

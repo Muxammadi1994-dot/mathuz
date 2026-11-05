@@ -61,3 +61,19 @@ export async function deleteAccountAction(
   (await cookies()).delete(SESSION_COOKIE);
   redirect(`/${await getLocale()}`);
 }
+
+/** Opens the school bot with a one-time code; pressing Start in Telegram links the chat. */
+export async function connectTelegramAction() {
+  const user = await requireUser();
+  const { telegramStartLink } = await import('@/lib/telegram/bot');
+  const link = await telegramStartLink(user.id);
+  if (link) redirect(link);
+}
+
+export async function disconnectTelegramAction() {
+  const user = await requireUser();
+  const { unlinkTelegram } = await import('@/lib/telegram/bot');
+  await unlinkTelegram(user.id);
+  const { revalidatePath } = await import('next/cache');
+  revalidatePath(`/${await getLocale()}/profile`);
+}

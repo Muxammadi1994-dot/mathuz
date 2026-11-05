@@ -43,6 +43,9 @@ const schema = z.object({
    * stub — plans are activated instantly (development/tests only; in production it needs ALLOW_STUB_PAYMENTS=true);
    * manual — a plan request waits until an admin confirms the payment (until Payme/Click are connected)
    */
+  /** the students'/parents' Telegram bot (reminders, homework, weekly reports); not the operator alert bot */
+  TELEGRAM_APP_BOT_TOKEN: z.string().optional(),
+  TELEGRAM_APP_BOT_USERNAME: z.string().optional(),
   /** shown on the privacy policy / terms pages */
   SUPPORT_EMAIL: z.string().optional(),
   LEGAL_OPERATOR: z.string().optional(),
