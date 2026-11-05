@@ -35,25 +35,39 @@ ham olishi mumkin: unda u bo'limning **bitta tushunchasi** bo'yicha chuqur dars 
 yoziladi va `/stage/concept/<conceptId>` sahifasida ko'rsatiladi (`topicId` — shu tushuncha joylashgan maktab bo'limi).
 Fayl nomi: `packages/ai/src/golden/lessons/concept-<conceptId>.<til>.ts`. Har biri faqat o'z tushunchasini o'rgatadi:
 8 qism (eslash → motivatsiya → kashf qilish → ta'rif/teorema isboti bilan → usul → osondan imtihon darajasigacha
-misollar → tipik xatolar → xulosa), 24–27 qadam, 7–8 savol. Har bir tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`)
-tillarida bor: ruscha versiya tuzilishi (qismlar, doska buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
+misollar → tipik xatolar → xulosa), 23–27 qadam, 7–8 savol; geometriya darslarida shakllar doskada chiziladi. Birinchi 12
+tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor: ruscha versiya tuzilishi (qismlar, doska buyruqlari, chizmalar,
+savollar va javoblar) o'zbekchasi bilan bir xil. Keyingi 12 tushuncha (geometriya va imtihonda ko'p uchraydigan mavzular) hozircha
+faqat o'zbek tilida.
 
-| Tushuncha (`conceptId`) | Bo'lim | Mavzu |
-|---|---|---|
-| `g6-frac-add` | `school-g5-s3` | Har xil maxrajli kasrlarni qo'shish va ayirish |
-| `sat-psda-percent` | `school-g5-s4` | Foizlar: uch asosiy masala va foiz o'zgarishi |
-| `sat-alg-linear-eq-1` | `school-g7-s1` | Bir noma'lumli chiziqli tenglama |
-| `g7-special-products` | `school-g7-s2` | Qisqa ko'paytirish formulalari |
-| `sat-adv-nonlinear-eq` | `school-g8-s2` | Kvadrat tenglama va diskriminant |
-| `g8-vieta` | `school-g8-s2` | Viet teoremasi |
-| `sat-adv-nonlinear-func` | `school-g9-s1` | Kvadrat funksiya va uning grafigi |
-| `g9-arith-prog` | `school-g9-s2` | Arifmetik progressiya |
-| `g10-trig-functions` | `school-g10-s1` | Birlik aylana va trigonometrik funksiyalar qiymatlari |
-| `g10-logarithms` | `school-g10-s2` | Logarifm: ta'rifi va xossalari |
-| `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari |
-| `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza |
+| Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
+|---|---|---|---|
+| `g6-frac-add` | `school-g5-s3` | Har xil maxrajli kasrlarni qo'shish va ayirish | uz, ru |
+| `sat-psda-percent` | `school-g5-s4` | Foizlar: uch asosiy masala va foiz o'zgarishi | uz, ru |
+| `sat-alg-linear-eq-1` | `school-g7-s1` | Bir noma'lumli chiziqli tenglama | uz, ru |
+| `g7-special-products` | `school-g7-s2` | Qisqa ko'paytirish formulalari | uz, ru |
+| `sat-alg-systems` | `school-g7-s3` | Ikki noma'lumli chiziqli tenglamalar sistemasi | uz |
+| `sat-adv-nonlinear-eq` | `school-g8-s2` | Kvadrat tenglama va diskriminant | uz, ru |
+| `g8-vieta` | `school-g8-s2` | Viet teoremasi | uz, ru |
+| `g8-areas` | `school-g8-s3` | Parallelogramm, uchburchak va trapetsiya yuzi | uz |
+| `g8-pythagoras` | `school-g8-s4` | Pifagor teoremasi | uz |
+| `g8-similarity` | `school-g8-s4` | O'xshash uchburchaklar | uz |
+| `g8-circle-angles` | `school-g8-s6` | Markaziy va ichki chizilgan burchaklar | uz |
+| `sat-adv-nonlinear-func` | `school-g9-s1` | Kvadrat funksiya va uning grafigi | uz, ru |
+| `g9-interval-method` | `school-g9-s1` | Intervallar usuli | uz |
+| `g9-arith-prog` | `school-g9-s2` | Arifmetik progressiya | uz, ru |
+| `g9-geom-prog` | `school-g9-s2` | Geometrik progressiya | uz |
+| `sat-psda-probability` | `school-g9-s3` | Ehtimollikning klassik ta'rifi | uz |
+| `g9-vectors` | `school-g9-s4` | Vektorlar: koordinatalar va skalyar ko'paytma | uz |
+| `g10-trig-functions` | `school-g10-s1` | Birlik aylana va trigonometrik funksiyalar qiymatlari | uz, ru |
+| `g10-trig-equations` | `school-g10-s1` | Trigonometrik tenglamalar | uz |
+| `g10-exponential` | `school-g10-s2` | Ko'rsatkichli funksiya va ko'rsatkichli tenglamalar | uz |
+| `g10-logarithms` | `school-g10-s2` | Logarifm: ta'rifi va xossalari | uz, ru |
+| `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari | uz, ru |
+| `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza | uz, ru |
+| `g11-volumes` | `school-g11-s3` | Jismlar hajmi: prizma, piramida, silindr, konus | uz |
 
-## Zaxira holati: 275 dars
+## Zaxira holati: 287 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -67,6 +81,7 @@ tillarida bor: ruscha versiya tuzilishi (qismlar, doska buyruqlari, chizmalar, s
 | GMAT | 5 | ingliz | ✅ |
 | Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
 | Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 24 | o'zbek, rus | ✅ |
+| Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 12 | o'zbek | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
