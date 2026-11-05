@@ -248,7 +248,7 @@ $[a; b]$ da $g(x) + C \ge 0$ bo'ladigan $C$ sonni tanlab, ikkala grafikni $C$ bi
 \[ V = \pi\int_a^b f^2(x)\,dx. \]`,
       steps: [
         {
-          say: r`Topganimizni teorema qilib yozamiz. Agar a dan b gacha f grafigi g grafigidan yuqorida bo'lsa, ular orasidagi figura yuzi — f ayiruv g ning integrali. Har bir iks nuqtada figuraning «balandligi» — f ayiruv g, qizil kesma. Integral shu balandliklarni yig'adi.`,
+          say: r`Topganimizni teorema qilib yozamiz. Agar a dan b gacha f grafigi g grafigidan yuqorida bo'lsa, ular orasidagi figura yuzi — f ayiruv g ning integrali. Har bir iks nuqtada figuraning «balandligi» — f ayiruv g, yashil kesma. Integral shu balandliklarni yig'adi.`,
           board: [
             { type: 'newPage' },
             {

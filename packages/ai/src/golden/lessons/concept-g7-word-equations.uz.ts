@@ -458,7 +458,7 @@ $x$ — partalar soni. O'quvchilar soni ikki usulda: $2x + 5 = 3(x - 4)$, $\ 2x 
             { type: 'newPage' },
             { type: 'line', from: [-7, -1], to: [7, -1], color: GRAY },
             { type: 'point', at: [-7, -1], label: 'Start' },
-            { type: 'point', at: [-2.3, -1], label: '24 km' },
+            { type: 'point', at: [2.3, -1], label: '24 km' },
             { type: 'point', at: [7, -1], label: '36 km' },
             { type: 'line', from: [-7, 0], to: [7, 0], color: BLUE },
             { type: 'line', from: [-7, -2], to: [7, -2], color: RED },
