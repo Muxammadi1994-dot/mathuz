@@ -1628,19 +1628,19 @@ const logEquations: SkillDef = {
         ],
         [
           T(
-            'Avval aniqlanish sohasini yozing.',
-            'Сначала запишите ОДЗ.',
-            'First write down the domain.',
+            `Avval AS: $${f1}>0$ va $${f2}>0$, ya'ni $x>${dom}$.`,
+            `Сначала ОДЗ: $${f1}>0$ и $${f2}>0$, т. е. $x>${dom}$.`,
+            `First the domain: $${f1}>0$ and $${f2}>0$, i.e. $x>${dom}$.`,
           ),
           T(
-            "Logarifmlar yig'indisini ko'paytmaning logarifmiga aylantiring.",
-            'Замените сумму логарифмов логарифмом произведения.',
-            'Turn the sum of logs into the log of a product.',
+            `Logarifmlar yig'indisi — ko'paytmaning logarifmi: $(${f1})(${f2})=${b ** k}$.`,
+            `Сумма логарифмов — логарифм произведения: $(${f1})(${f2})=${b ** k}$.`,
+            `The sum of logs is the log of the product: $(${f1})(${f2})=${b ** k}$.`,
           ),
           T(
-            "Kvadrat tenglamaning ikkala ildizini AS bo'yicha tekshiring.",
-            'Проверьте оба корня квадратного уравнения по ОДЗ.',
-            'Check both roots of the quadratic against the domain.',
+            `$${quad}=0$ ni yeching va faqat $x>${dom}$ shartini qanoatlantiruvchi ildizni qoldiring.`,
+            `Решите $${quad}=0$ и оставьте только корень с $x>${dom}$.`,
+            `Solve $${quad}=0$ and keep only the root with $x>${dom}$.`,
           ),
         ],
         `Max(*solve(Eq((x${sN(p)})*(x${sN(q)}),${b ** k}),x))`,
@@ -1691,25 +1691,19 @@ const logEquations: SkillDef = {
           ],
           [
             T(
-              "Logarifm ostidagi ifoda musbat bo'lishi kerak.",
-              'Выражение под логарифмом должно быть положительным.',
-              'The expression under the log must be positive.',
+              `Logarifm ostida $${inner}>0$ bo'lishi shart; asos ${half1 ? `$\\frac{1}{${b}}<1$ — belgi teskari bo'ladi` : `$${b}>1$ — belgi saqlanadi`}.`,
+              `Под логарифмом нужно $${inner}>0$; основание ${half1 ? `$\\frac{1}{${b}}<1$ — знак меняется` : `$${b}>1$ — знак сохраняется`}.`,
+              `The log needs $${inner}>0$; the base ${half1 ? `$\\frac{1}{${b}}<1$, so the sign flips` : `$${b}>1$, so the sign is kept`}.`,
             ),
             T(
-              half1
-                ? "Asos $1$ dan kichik — tengsizlik belgisi teskari bo'ladi."
-                : 'Asos $1$ dan katta — belgi saqlanadi.',
-              half1
-                ? 'Основание меньше $1$ — знак неравенства меняется.'
-                : 'Основание больше $1$ — знак сохраняется.',
-              half1
-                ? 'The base is less than $1$ — the inequality flips.'
-                : 'The base is greater than $1$ — the sign is kept.',
+              `Qo'sh tengsizlik: $0<${inner}${sgnU}${b}^{${k}}$.`,
+              `Двойное неравенство: $0<${inner}${sgnU}${b}^{${k}}$.`,
+              `Double inequality: $0<${inner}${sgnU}${b}^{${k}}$.`,
             ),
             T(
-              "Qo'sh tengsizlikni yeching va oraliqdagi butun sonlarni sanang.",
-              'Решите двойное неравенство и посчитайте целые числа в промежутке.',
-              'Solve the double inequality and count the integers in the interval.',
+              `$${frac(c, a)}<x${sgnU}${frac(U, a)}$ — oraliqdagi butun sonlarni sanang.`,
+              `$${frac(c, a)}<x${sgnU}${frac(U, a)}$ — сосчитайте целые числа в промежутке.`,
+              `$${frac(c, a)}<x${sgnU}${frac(U, a)}$ — count the integers in the interval.`,
             ),
           ],
           verify,
@@ -1745,14 +1739,14 @@ const logEquations: SkillDef = {
         ],
         [
           T(
-            `$t=${lg} x$ almashtirish kiriting.`,
-            `Сделайте замену $t=${lg} x$.`,
-            `Substitute $t=${lg} x$.`,
+            `$t=${lg} x$ almashtirish: $${poly([1, 't^2'], [B, 't'], [C, ''])}=0$.`,
+            `Замена $t=${lg} x$: $${poly([1, 't^2'], [B, 't'], [C, ''])}=0$.`,
+            `Substitute $t=${lg} x$: $${poly([1, 't^2'], [B, 't'], [C, ''])}=0$.`,
           ),
           T(
-            'Kvadrat tenglamadan $t_1$, $t_2$ ni toping (Viyet teoremasi).',
-            'Найдите $t_1$, $t_2$ из квадратного уравнения (теорема Виета).',
-            'Find $t_1$, $t_2$ from the quadratic (Vieta).',
+            `Viyet teoremasi: $t_1+t_2=${s}$; har bir ildiz uchun $x=${b}^t$.`,
+            `По теореме Виета $t_1+t_2=${s}$; для каждого корня $x=${b}^t$.`,
+            `By Vieta $t_1+t_2=${s}$; each root gives $x=${b}^t$.`,
           ),
           T(
             `$x_1x_2=${b}^{t_1}\\cdot${b}^{t_2}=${b}^{t_1+t_2}$.`,

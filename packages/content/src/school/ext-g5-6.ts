@@ -1311,15 +1311,21 @@ const symmetry: SkillDef = {
         ],
         [
           T(
-            'Figurani chizib, uni buklashni tasavvur qiling.',
-            'Нарисуйте фигуру и представьте, что её перегибают.',
-            'Sketch the figure and imagine folding it.',
+            `${uz[0]!.toUpperCase() + uz.slice(1)}ni chizib, uni ikki yarmi ustma-ust tushadigan qilib buklashni tasavvur qiling.`,
+            `Фигура — ${ru}: нарисуйте её и представьте, что её перегибают так, чтобы половины совпали.`,
+            `Sketch ${en} and imagine folding it so that the two halves coincide.`,
           ),
-          T(
-            "Tomonlar o'rtalari va uchlar orqali o'tuvchi chiziqlarni tekshiring.",
-            'Проверьте прямые через середины сторон и через вершины.',
-            'Check lines through midpoints of sides and through vertices.',
-          ),
+          uz === 'kesma'
+            ? T(
+                "Kesmani o'zi yotgan to'g'ri chiziq va o'rtasidan o'tuvchi perpendikulyar bo'yicha buklab ko'ring.",
+                'Попробуйте перегнуть отрезок по прямой, на которой он лежит, и по перпендикуляру через его середину.',
+                'Try folding the segment along its own line and along the perpendicular through its midpoint.',
+              )
+            : T(
+                `Bunday buklash chiziqlarini sanang: ${uz} uchlari, tomonlari o'rtalari va markazi orqali o'tuvchi to'g'ri chiziqlarni tekshiring.`,
+                `Сосчитайте такие линии сгиба: проверьте прямые через вершины, середины сторон и центр фигуры (${ru}).`,
+                `Count such fold lines: check the lines through the vertices, the midpoints of the sides and the centre of ${en}.`,
+              ),
           T(
             "Muntazam $n$-burchakda $n$ ta o'q bor.",
             'У правильного $n$-угольника $n$ осей.',
@@ -1355,15 +1361,19 @@ const symmetry: SkillDef = {
         [S(`$(x;\\,y) \\to ${rule}$`), S(`$A'(${img[0]};\\,${img[1]})$`)],
         [
           T(
-            "Qaysi koordinata ishorasini o'zgartiradi?",
-            'У какой координаты меняется знак?',
-            'Which coordinate changes sign?',
+            `${where[0]!.charAt(0).toUpperCase() + where[0]!.slice(1)} nisbatan simmetriyada $A(${a};\\,${b})$ ning qaysi koordinatasi ishorasini o'zgartiradi?`,
+            `При симметрии относительно ${where[1]} у какой координаты точки $A(${a};\\,${b})$ меняется знак?`,
+            `Under symmetry about ${where[2]}, which coordinate of $A(${a};\\,${b})$ changes sign?`,
           ),
-          S(`$(x;\\,y) \\to ${rule}$`),
           T(
-            `Faqat so'ralgan koordinatani yozing.`,
-            'Запишите только нужную координату.',
-            'Give only the requested coordinate.',
+            `$(x;\\,y) \\to ${rule}$ — buni $A(${a};\\,${b})$ ga qo'llang.`,
+            `$(x;\\,y) \\to ${rule}$ — примените это к $A(${a};\\,${b})$.`,
+            `$(x;\\,y) \\to ${rule}$ — apply it to $A(${a};\\,${b})$.`,
+          ),
+          T(
+            `${askX ? 'Abssissa' : 'Ordinata'} so'ralgan: $A'$ ning ${askX ? 'birinchi' : 'ikkinchi'} koordinatasini oling${(askX ? mode === 0 : mode === 1) ? " — u o'zgarmaydi" : " — uning ishorasi o'zgaradi"}.`,
+            `Спрашивают ${askX ? 'абсциссу' : 'ординату'}: возьмите ${askX ? 'первую' : 'вторую'} координату $A'$${(askX ? mode === 0 : mode === 1) ? ' — она не меняется' : ' — у неё меняется знак'}.`,
+            `The ${askX ? 'abscissa' : 'ordinate'} is asked: take the ${askX ? 'first' : 'second'} coordinate of $A'$${(askX ? mode === 0 : mode === 1) ? ' — it does not change' : ' — its sign changes'}.`,
           ),
         ],
         askX ? `${mode === 0 ? '' : '-'}(${a})` : `${mode === 1 ? '' : '-'}(${b})`,
@@ -1423,21 +1433,31 @@ const symmetry: SkillDef = {
           S(`$${img[0]} ${sg(img[1])} = ${sum}$`),
         ],
         [
-          T(
-            "Simmetriya markazi (yoki chizig'i) kesmaning o'rtasida yotadi.",
-            'Центр (или ось) симметрии лежит посередине отрезка.',
-            'The centre (or line) of symmetry lies in the middle of the segment.',
+          [
+            T(
+              `$M(${p};\\,${q})$ — $AB$ kesmaning o'rtasi.`,
+              `$M(${p};\\,${q})$ — середина отрезка $AB$.`,
+              `$M(${p};\\,${q})$ is the midpoint of $AB$.`,
+            ),
+            T(
+              `$x = ${p}$ to'g'ri chiziq $AB$ ga perpendikulyar va uning o'rtasidan o'tadi: $y$ o'zgarmaydi.`,
+              `Прямая $x = ${p}$ перпендикулярна $AB$ и проходит через его середину: $y$ не меняется.`,
+              `The line $x = ${p}$ is perpendicular to $AB$ through its midpoint: $y$ stays the same.`,
+            ),
+            T(
+              `$y = ${q}$ to'g'ri chiziq $AB$ ga perpendikulyar va uning o'rtasidan o'tadi: $x$ o'zgarmaydi.`,
+              `Прямая $y = ${q}$ перпендикулярна $AB$ и проходит через его середину: $x$ не меняется.`,
+              `The line $y = ${q}$ is perpendicular to $AB$ through its midpoint: $x$ stays the same.`,
+            ),
+          ][mode]!,
+          S(
+            [
+              `$\\frac{${a} + x_B}{2} = ${p}$, $\\frac{${b} + y_B}{2} = ${q}$`,
+              `$\\frac{${a} + x_B}{2} = ${p}$, $y_B = ${b}$`,
+              `$x_B = ${a}$, $\\frac{${b} + y_B}{2} = ${q}$`,
+            ][mode]!,
           ),
-          T(
-            "O'rta nuqta formulasi: $\\frac{x_A + x_B}{2}$.",
-            'Формула середины: $\\frac{x_A + x_B}{2}$.',
-            'Midpoint formula: $\\frac{x_A + x_B}{2}$.',
-          ),
-          T(
-            mode === 2 ? "$x$ o'zgarmaydi, $y_B = 2q - y_A$." : '$x_B = 2p - x_A$.',
-            mode === 2 ? '$x$ не меняется, $y_B = 2q - y_A$.' : '$x_B = 2p - x_A$.',
-            mode === 2 ? '$x$ stays, $y_B = 2q - y_A$.' : '$x_B = 2p - x_A$.',
-          ),
+          S(`$${rule}$`),
         ],
         ver,
       );

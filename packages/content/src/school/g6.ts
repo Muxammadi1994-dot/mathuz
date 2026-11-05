@@ -698,6 +698,8 @@ const integers: SkillDef = {
       const sorted = [...vals].sort((a, b) => a - b);
       const best = want === 'max' ? sorted[3]! : sorted[0]!;
       const list = r.shuffle(vals).join(';\\ ');
+      const negs = vals.filter((v) => v < 0);
+      const poss = vals.filter((v) => v >= 0);
       const word =
         want === 'max'
           ? ['eng kattasini', 'наибольшее', 'greatest']
@@ -720,14 +722,20 @@ const integers: SkillDef = {
         ],
         [
           T(
-            "Koordinata to'g'ri chizig'ini tasavvur qiling.",
-            'Представьте координатную прямую.',
-            'Picture the number line.',
+            `$${list}$ ni koordinata to'g'ri chizig'ida tasavvur qiling: o'ngdagi son katta.`,
+            `Представьте числа $${list}$ на координатной прямой: правее — больше.`,
+            `Picture $${list.replace(/;/g, ',')}$ on the number line: further right is greater.`,
           ),
           T(
-            "O'ngdagi son katta; har qanday manfiy son musbatdan kichik.",
-            'Правее — больше; любое отрицательное меньше положительного.',
-            'Further right is greater; any negative is less than any positive.',
+            negs.length && poss.length
+              ? `Manfiylar ($${negs.join(';\\ ')}$) har qanday musbat yoki noldan ($${poss.join(';\\ ')}$) kichik; ${want === 'max' ? 'eng kattasini musbatlar' : 'eng kichigini manfiylar'} orasidan qidiring.`
+              : `Hammasi ${negs.length ? 'manfiy' : 'manfiy emas'} — ${negs.length ? 'moduli kichigi katta' : 'oddiy sonlar kabi solishtiring'}.`,
+            negs.length && poss.length
+              ? `Отрицательные ($${negs.join(';\\ ')}$) меньше любого неотрицательного ($${poss.join(';\\ ')}$); ищите ${want === 'max' ? 'наибольшее среди неотрицательных' : 'наименьшее среди отрицательных'}.`
+              : `Все числа ${negs.length ? 'отрицательные — больше то, у которого модуль меньше' : 'неотрицательные — сравните как обычно'}.`,
+            negs.length && poss.length
+              ? `The negatives ($${negs.join(',\\ ')}$) are less than every non-negative ($${poss.join(',\\ ')}$); look for the ${want === 'max' ? 'greatest among the non-negatives' : 'least among the negatives'}.`
+              : `All the numbers are ${negs.length ? 'negative — the one with the smaller absolute value is greater' : 'non-negative — compare them as usual'}.`,
           ),
           T(
             'Ikki manfiy sondan moduli kichigi katta: $-3>-7$.',
@@ -815,14 +823,14 @@ const integers: SkillDef = {
         ],
         [
           T(
-            'Sonlarni uch guruhga ajrating: manfiy, nol, musbat.',
-            'Разбейте числа на три группы: отрицательные, нуль, положительные.',
-            'Split into three groups: negatives, zero, positives.',
+            `$-${a}$ dan $${b}$ gacha butun sonlarni uch guruhga ajrating: manfiy, nol, musbat; ${strict ? `$-${a}$ va $${b}$ ning o'zi kirmaydi` : `$-${a}$ va $${b}$ ham kiradi`}.`,
+            `Разбейте целые числа от $-${a}$ до $${b}$ на три группы: отрицательные, нуль, положительные; ${strict ? `сами $-${a}$ и $${b}$ не входят` : `$-${a}$ и $${b}$ входят`}.`,
+            `Split the integers from $-${a}$ to $${b}$ into negatives, zero and positives; ${strict ? `$-${a}$ and $${b}$ themselves are excluded` : `$-${a}$ and $${b}$ are included`}.`,
           ),
           T(
-            strict ? 'Chegaradagi sonlar kirmaydi!' : 'Chegaradagi sonlar ham kiradi!',
-            strict ? 'Концы не входят!' : 'Концы входят!',
-            strict ? 'The endpoints are excluded!' : 'The endpoints are included!',
+            `Manfiylar: $${strict ? -(a - 1) : -a}$ dan $-1$ gacha; musbatlar: $1$ dan $${strict ? b - 1 : b}$ gacha.`,
+            `Отрицательные: от $${strict ? -(a - 1) : -a}$ до $-1$; положительные: от $1$ до $${strict ? b - 1 : b}$.`,
+            `Negatives: from $${strict ? -(a - 1) : -a}$ to $-1$; positives: from $1$ to $${strict ? b - 1 : b}$.`,
           ),
           T(
             'Nolni sanashni unutmang.',

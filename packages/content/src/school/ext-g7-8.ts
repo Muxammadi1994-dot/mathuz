@@ -2914,16 +2914,12 @@ const inscribedCircles: SkillDef = {
           ],
           [
             T(
-              'Gipotenuzani Pifagor teoremasi bilan toping.',
-              'Найдите гипотенузу по теореме Пифагора.',
-              'Find the hypotenuse with Pythagoras.',
+              `To'g'ri burchak diametrga tiraladi, ya'ni gipotenuza — diametr; uni katetlar $${a}$ va $${b}$ dan toping.`,
+              `Прямой угол опирается на диаметр, т. е. гипотенуза — диаметр; найдите её по катетам $${a}$ и $${b}$.`,
+              `The right angle stands on a diameter, so the hypotenuse is a diameter; find it from the legs $${a}$ and $${b}$.`,
             ),
-            T(
-              "To'g'ri burchak diametrga tiraladi.",
-              'Прямой угол опирается на диаметр.',
-              'The right angle stands on a diameter.',
-            ),
-            S('$R = \\frac{c}{2}$'),
+            S(`$c = \\sqrt{${a}^2 + ${b}^2} = \\sqrt{${a * a + b * b}}$`),
+            S(`$c = ${c}$, $R = \\frac{c}{2} = \\frac{${c}}{2}$`),
           ],
           `sqrt(${a}**2 + ${b}**2)/2`,
         );
@@ -2942,16 +2938,12 @@ const inscribedCircles: SkillDef = {
         ],
         [
           T(
-            'Avval gipotenuzani toping.',
-            'Сначала найдите гипотенузу.',
-            'First find the hypotenuse.',
+            `To'g'ri burchakli uchburchakda $r = \\frac{a + b - c}{2}$; katetlar $${a}$, $${b}$ — avval gipotenuzani toping.`,
+            `В прямоугольном треугольнике $r = \\frac{a + b - c}{2}$; катеты $${a}$, $${b}$ — сначала найдите гипотенузу.`,
+            `In a right triangle $r = \\frac{a + b - c}{2}$; the legs are $${a}$, $${b}$ — find the hypotenuse first.`,
           ),
-          T(
-            "Urinma kesmalar: to'g'ri burchak uchidan ikkala kesma $r$ ga teng.",
-            'Отрезки касательных: от вершины прямого угла оба равны $r$.',
-            'Tangent segments from the right-angle vertex are both equal to $r$.',
-          ),
-          S('$r = \\frac{a + b - c}{2}$'),
+          S(`$c = \\sqrt{${a}^2 + ${b}^2} = \\sqrt{${a * a + b * b}}$`),
+          S(`$c = ${c}$, $r = \\frac{${a} + ${b} - ${c}}{2}$`),
         ],
         `(${a} + ${b} - sqrt(${a}**2 + ${b}**2))/2`,
       );
@@ -2973,20 +2965,16 @@ const inscribedCircles: SkillDef = {
           [S('$AB + CD = BC + AD$'), S(`$AD = ${a} + ${c} - ${b} = ${v}$`)],
           [
             T(
-              "Tashqi chizilgan to'rtburchak tomonlari haqida qanday xossa bor?",
-              'Какое свойство у сторон описанного четырёхугольника?',
-              'What property do the sides of a tangential quadrilateral have?',
+              "Aylana ichki chizilgan to'rtburchakda qarama-qarshi tomonlar yig'indilari teng (har bir uchdan ikki urinma kesmasi teng).",
+              'В описанном четырёхугольнике суммы противоположных сторон равны (из каждой вершины два отрезка касательных равны).',
+              'In a quadrilateral with an inscribed circle the sums of opposite sides are equal (the two tangent segments from each vertex are equal).',
             ),
             T(
-              "Qarama-qarshi tomonlar yig'indilari teng.",
-              'Суммы противоположных сторон равны.',
-              'Sums of opposite sides are equal.',
+              `$AB + CD = BC + AD$: $${a} + ${c} = ${b} + AD$.`,
+              `$AB + CD = BC + AD$: $${a} + ${c} = ${b} + AD$.`,
+              `$AB + CD = BC + AD$: $${a} + ${c} = ${b} + AD$.`,
             ),
-            T(
-              "Har bir uchdan o'tkazilgan ikki urinma kesmasi teng — shundan xossa kelib chiqadi.",
-              'Из каждой вершины два отрезка касательных равны — отсюда и свойство.',
-              'The two tangent segments from each vertex are equal — that gives the property.',
-            ),
+            S(`$AD = ${a + c} - ${b}$`),
           ],
           `${a} + ${c} - ${b}`,
         );
@@ -3006,20 +2994,16 @@ const inscribedCircles: SkillDef = {
           [S(`$p = \\frac{${P}}{2} = ${P / 2}$`), S(`$S = pr = ${P / 2}\\cdot ${rr} = ${v}$`)],
           [
             T(
-              "Markazni uchlarga tutashtirib, uchburchakni uchta bo'lakka ajrating.",
-              'Соедините центр с вершинами — получится три треугольника.',
-              'Join the centre to the vertices to get three triangles.',
+              `Markazni uchlarga tutashtiring: uchta uchburchakning har birining balandligi $r = ${rr}$, asoslari yig'indisi — perimetr $${P}$.`,
+              `Соедините центр с вершинами: у трёх треугольников высота $r = ${rr}$, а сумма оснований — периметр $${P}$.`,
+              `Join the centre to the vertices: the three triangles all have height $r = ${rr}$ and their bases add up to the perimeter $${P}$.`,
             ),
             T(
-              "Har bir bo'lakning balandligi $r$.",
-              'Высота каждого из них равна $r$.',
-              'Each has height $r$.',
+              `Shuning uchun $S = pr$, bunda $p$ — yarim perimetr: $p = \\frac{${P}}{2}$.`,
+              `Поэтому $S = pr$, где $p$ — полупериметр: $p = \\frac{${P}}{2}$.`,
+              `So $S = pr$ with the semiperimeter $p = \\frac{${P}}{2}$.`,
             ),
-            T(
-              '$S = pr$, bunda $p$ — yarim perimetr.',
-              '$S = pr$, где $p$ — полупериметр.',
-              '$S = pr$, where $p$ is the semiperimeter.',
-            ),
+            S(`$S = ${P / 2}\\cdot ${rr}$`),
           ],
           `${P}/2*${rr}`,
         );
@@ -3046,16 +3030,16 @@ const inscribedCircles: SkillDef = {
         ],
         [
           T(
-            'Ikki aylana markazi qayerda?',
-            'Где находятся центры двух окружностей?',
-            'Where are the two centres?',
+            `Teng tomonli uchburchakda ikkala aylana markazi medianalar kesishgan nuqtada; $R = ${R}$ — markazdan uchgacha masofa.`,
+            `В равностороннем треугольнике оба центра — точка пересечения медиан; $R = ${R}$ — расстояние от центра до вершины.`,
+            `In an equilateral triangle both centres are at the centroid; $R = ${R}$ is the distance from it to a vertex.`,
           ),
           T(
-            "Medianalar kesishish nuqtasida $2:1$ nisbatda bo'linadi.",
-            'Медианы точкой пересечения делятся в отношении $2:1$.',
-            'The centroid divides each median in the ratio $2:1$.',
+            "Medianalar $2:1$ nisbatda bo'linadi: $r$ — markazdan tomongacha, ya'ni medianing kichik qismi.",
+            'Медианы делятся в отношении $2:1$: $r$ — расстояние от центра до стороны, меньшая часть медианы.',
+            'The centroid splits each median $2:1$: $r$ is the distance to a side, the shorter part of the median.',
           ),
-          S('$R = 2r$'),
+          S(`$R = 2r$, $${R} = 2r$`),
         ],
         `${R}/2`,
       );
@@ -3092,14 +3076,12 @@ const inscribedCircles: SkillDef = {
           ],
           [
             T(
-              "Tashqi chizilgan to'rtburchakda qarama-qarshi tomonlar yig'indilari teng.",
-              'В описанном четырёхугольнике суммы противоположных сторон равны.',
-              'In a tangential quadrilateral opposite sides have equal sums.',
+              `Aylanaga tashqi chizilgan to'rtburchakda qarama-qarshi tomonlar yig'indilari teng: $2c = ${a} + ${b}$ ($c$ — yon tomon).`,
+              `В описанном четырёхугольнике суммы противоположных сторон равны: $2c = ${a} + ${b}$ ($c$ — боковая сторона).`,
+              `In a quadrilateral circumscribed about a circle opposite sides have equal sums: $2c = ${a} + ${b}$ ($c$ is the leg).`,
             ),
-            T(
-              "Balandlik tushirib, to'g'ri burchakli uchburchakda Pifagor teoremasini qo'llang.",
-              'Опустите высоту и примените теорему Пифагора.',
-              'Drop a height and apply Pythagoras.',
+            S(
+              `$c = ${fmt((a + b) / 2)}$, $h = \\sqrt{c^2 - \\left(\\frac{${a} - ${b}}{2}\\right)^2}$`,
             ),
             area
               ? S('$S = \\frac{a + b}{2}\\cdot h$')
@@ -3135,19 +3117,15 @@ const inscribedCircles: SkillDef = {
         ],
         [
           T(
-            "Bir uchdan o'tkazilgan ikki urinma kesmasi teng.",
-            'Два отрезка касательных из одной вершины равны.',
-            'The two tangent segments from one vertex are equal.',
+            "Bir uchdan o'tkazilgan ikki urinma kesmasi teng: $AK = x$, $BK = y$, uchinchi uchdan $z$ deb belgilang.",
+            'Два отрезка касательных из одной вершины равны: обозначьте $AK = x$, $BK = y$, от третьей вершины — $z$.',
+            'The two tangent segments from one vertex are equal: call them $AK = x$, $BK = y$ and $z$ from the third vertex.',
           ),
+          S(`$x + y = ${AB}$, $x + z = ${AC}$, $y + z = ${BC}$`),
           T(
-            "Uchta noma'lumli sistema tuzing.",
-            'Составьте систему с тремя неизвестными.',
-            'Set up a system in three unknowns.',
-          ),
-          T(
-            "Birinchi ikki tenglamani qo'shib, uchinchisini ayiring.",
-            'Сложите первые два уравнения и вычтите третье.',
-            'Add the first two equations and subtract the third.',
+            `Birinchi ikkitasini qo'shib, uchinchisini ayiring: $2x = ${AB} + ${AC} - ${BC}$.`,
+            `Сложите первые два и вычтите третье: $2x = ${AB} + ${AC} - ${BC}$.`,
+            `Add the first two and subtract the third: $2x = ${AB} + ${AC} - ${BC}$.`,
           ),
         ],
         `(${AB} + ${AC} - ${BC})/2`,

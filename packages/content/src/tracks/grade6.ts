@@ -135,19 +135,19 @@ export const fractionAdd: SkillDef = {
         ),
         [
           L(
-            "Aralash sonlarni qanday ko'rinishga keltirgan qulay?",
-            'В какой вид удобно перевести смешанные числа?',
-            'What form makes mixed numbers easier to subtract?',
+            `${m(`${w1}\\frac{${a}}{${d1}}`)} va ${m(`${w2}\\frac{${b}}{${d2}}`)} ni noto'g'ri kasrga o'tkazing: butun qism × maxraj + surat.`,
+            `Переведите ${m(`${w1}\\frac{${a}}{${d1}}`)} и ${m(`${w2}\\frac{${b}}{${d2}}`)} в неправильные дроби: целая часть × знаменатель + числитель.`,
+            `Turn ${m(`${w1}\\frac{${a}}{${d1}}`)} and ${m(`${w2}\\frac{${b}}{${d2}}`)} into improper fractions: whole part × denominator + numerator.`,
           ),
           L(
-            "Noto'g'ri kasrga o'tkazing.",
-            'Переведите в неправильные дроби.',
-            'Convert them to improper fractions.',
+            `${m(`${w1}\\frac{${a}}{${d1}} = \\frac{${w1 * d1 + a}}{${d1}}`)}, ${m(`${w2}\\frac{${b}}{${d2}} = \\frac{${w2 * d2 + b}}{${d2}}`)}; endi umumiy maxraj ${m(den)} ga keltiring.`,
+            `${m(`${w1}\\frac{${a}}{${d1}} = \\frac{${w1 * d1 + a}}{${d1}}`)}, ${m(`${w2}\\frac{${b}}{${d2}} = \\frac{${w2 * d2 + b}}{${d2}}`)}; теперь приведите к знаменателю ${m(den)}.`,
+            `${m(`${w1}\\frac{${a}}{${d1}} = \\frac{${w1 * d1 + a}}{${d1}}`)}, ${m(`${w2}\\frac{${b}}{${d2}} = \\frac{${w2 * d2 + b}}{${d2}}`)}; now bring both to the denominator ${m(den)}.`,
           ),
           L(
-            'Umumiy maxrajga keltiring va ayiring.',
-            'Приведите к общему знаменателю и вычтите.',
-            'Use a common denominator and subtract.',
+            `${m(`\\frac{${(w1 * d1 + a) * d2}}{${den}} - \\frac{${(w2 * d2 + b) * d1}}{${den}}`)} — ayiring va qisqartiring.`,
+            `${m(`\\frac{${(w1 * d1 + a) * d2}}{${den}} - \\frac{${(w2 * d2 + b) * d1}}{${den}}`)} — вычтите и сократите.`,
+            `${m(`\\frac{${(w1 * d1 + a) * d2}}{${den}} - \\frac{${(w2 * d2 + b) * d1}}{${den}}`)} — subtract and simplify.`,
           ),
         ],
         {

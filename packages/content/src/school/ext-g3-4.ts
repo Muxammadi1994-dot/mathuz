@@ -1159,14 +1159,14 @@ const triangles: SkillDef = {
         ],
         [
           T(
-            "Tomonlarga ko'ra turlarni eslang.",
-            'Вспомните виды треугольников по сторонам.',
-            'Recall the types of triangles by sides.',
+            `Uchburchak tomonlar bo'yicha turlarga ajratiladi. Tomonlarni solishtiring: $${a}$ sm, $${b}$ sm, $${c}$ sm.`,
+            `Треугольники различают по сторонам. Сравните стороны: $${a}$ см, $${b}$ см, $${c}$ см.`,
+            `Triangles are classified by their sides. Compare the sides: $${a}$ cm, $${b}$ cm, $${c}$ cm.`,
           ),
           T(
-            'Nechta tomon bir-biriga teng?',
-            'Сколько сторон равны между собой?',
-            'How many sides are equal?',
+            `Juftlarini tekshiring: $${a}$ va $${b}$, $${b}$ va $${c}$, $${a}$ va $${c}$ — nechta tomon teng?`,
+            `Проверьте пары: $${a}$ и $${b}$, $${b}$ и $${c}$, $${a}$ и $${c}$ — сколько сторон равны?`,
+            `Check the pairs: $${a}$ and $${b}$, $${b}$ and $${c}$, $${a}$ and $${c}$ — how many sides are equal?`,
           ),
           T(
             '3 ta teng — teng tomonli, 2 ta — teng yonli, 0 ta — turli tomonli.',
@@ -1233,15 +1233,19 @@ const triangles: SkillDef = {
         ],
         [
           T(
-            "Uchburchak burchaklari yig'indisi nechaga teng?",
-            'Чему равна сумма углов треугольника?',
-            'What do the angles of a triangle add up to?',
+            `Uchburchak burchaklari yig'indisi $180^\\circ$; ikkitasi ma'lum: $${x}^\\circ$ va $${y}^\\circ$.`,
+            `Сумма углов треугольника $180^\\circ$; два угла известны: $${x}^\\circ$ и $${y}^\\circ$.`,
+            `The angles of a triangle add up to $180^\\circ$; two are known: $${x}^\\circ$ and $${y}^\\circ$.`,
           ),
-          T('Uchinchi burchakni toping.', 'Найдите третий угол.', 'Find the third angle.'),
           T(
-            'Eng katta burchakni $90^\\circ$ bilan solishtiring.',
-            'Сравните наибольший угол с $90^\\circ$.',
-            'Compare the largest angle with $90^\\circ$.',
+            `Uchinchi burchak: $180^\\circ-${x}^\\circ-${y}^\\circ$.`,
+            `Третий угол: $180^\\circ-${x}^\\circ-${y}^\\circ$.`,
+            `The third angle: $180^\\circ-${x}^\\circ-${y}^\\circ$.`,
+          ),
+          T(
+            `Uchinchi burchak $${z}^\\circ$; eng katta burchak $${mx}^\\circ$ ni $90^\\circ$ bilan solishtiring.`,
+            `Третий угол $${z}^\\circ$; сравните наибольший угол $${mx}^\\circ$ с $90^\\circ$.`,
+            `The third angle is $${z}^\\circ$; compare the largest angle, $${mx}^\\circ$, with $90^\\circ$.`,
           ),
         ],
         `1 if Max(${x},${y},180-${x}-${y})<90 else (2 if Max(${x},${y},180-${x}-${y})==90 else 3)`,
@@ -1273,19 +1277,19 @@ const triangles: SkillDef = {
           ],
           [
             T(
-              'Ikki xil variant bor: qaysi tomon ikki marta takrorlanadi?',
-              'Есть два варианта: какая сторона повторяется дважды?',
-              'There are two options: which side appears twice?',
+              `Ikki variant: teng tomonlar $${x}$ sm yoki $${y}$ sm.`,
+              `Два варианта: равные стороны по $${x}$ см или по $${y}$ см.`,
+              `Two options: the equal sides are $${x}$ cm each or $${y}$ cm each.`,
             ),
             T(
-              "Har bir tomon qolgan ikkitasining yig'indisidan kichik bo'lishi kerak.",
-              'Каждая сторона должна быть меньше суммы двух других.',
-              'Each side must be less than the sum of the other two.',
+              `Har bir tomon qolgan ikkitasining yig'indisidan kichik: $${x}+${x}$ ni $${y}$ bilan solishtiring.`,
+              `Каждая сторона меньше суммы двух других: сравните $${x}+${x}$ с $${y}$.`,
+              `Each side is less than the sum of the other two: compare $${x}+${x}$ with $${y}$.`,
             ),
             T(
-              `$${x}+${x}$ ni $${y}$ bilan solishtiring.`,
-              `Сравните $${x}+${x}$ с $${y}$.`,
-              `Compare $${x}+${x}$ with $${y}$.`,
+              `$${x}+${x}=${2 * x}\\le ${y}$ — demak teng tomonlar $${y}$ sm, uchinchisi $${x}$ sm.`,
+              `$${x}+${x}=${2 * x}\\le ${y}$ — значит, равные стороны по $${y}$ см, третья $${x}$ см.`,
+              `$${x}+${x}=${2 * x}\\le ${y}$ — so the equal sides are $${y}$ cm and the third is $${x}$ cm.`,
             ),
           ],
           `2*${y}+${x}`,
@@ -1315,16 +1319,20 @@ const triangles: SkillDef = {
         ],
         [
           T(
-            'Teng yonli uchburchakda qaysi tomonlar teng?',
-            'Какие стороны равны в равнобедренном треугольнике?',
-            'Which sides are equal in an isosceles triangle?',
+            `Teng yonli uchburchakda ikki yon tomon teng: $${P}=2\\cdot\\text{yon tomon}+${b}$.`,
+            `В равнобедренном треугольнике боковые стороны равны: $${P}=2\\cdot\\text{бок. сторона}+${b}$.`,
+            `In an isosceles triangle the two legs are equal: $${P}=2\\cdot\\text{leg}+${b}$.`,
           ),
           T(
-            'Perimetrdan asosni ayiring.',
-            'Вычтите основание из периметра.',
-            'Subtract the base from the perimeter.',
+            `Ikki yon tomon birgalikda: $${P}-${b}$ sm.`,
+            `Две боковые стороны вместе: $${P}-${b}$ см.`,
+            `The two legs together: $${P}-${b}$ cm.`,
           ),
-          T("Qolganini $2$ ga bo'ling.", 'Остаток разделите на $2$.', 'Divide the rest by $2$.'),
+          T(
+            `$${P - b}$ ni $2$ ga bo'ling.`,
+            `Разделите $${P - b}$ на $2$.`,
+            `Divide $${P - b}$ by $2$.`,
+          ),
         ],
         `(${P}-${b})/2`,
       );

@@ -58,6 +58,8 @@ const LAT = (f: (t: string) => string) => T(f('yon'), f('бок'), f('lat'));
 const sumList = (lst: string) =>
   `(lambda g: g(g, ${lst}))(lambda g, t: 0 if t == [] else t[0] + g(g, t[1:]))`;
 const quad = (a: number, b: number, c: number) => poly([a, 'x^2'], [b, 'x'], [c, '']);
+/** A continuation term list: "3x - 2" → "+ 3x - 2", "-3x" → "- 3x". */
+const signed = (s: string) => (s.startsWith('-') ? `- ${s.slice(1)}` : `+ ${s}`);
 const quadPy = (a: number, b: number, c: number, v = 'x') =>
   `(${a}*${v}**2 ${sN(b)}*${v} ${sN(c)})`;
 
@@ -140,12 +142,16 @@ function quadRoots(r: Rng, lv: Level): Draft {
           T(`Katta ildiz: $${x2}$.`, `Больший корень: $${x2}$.`, `The larger root is $${x2}$.`),
         ],
         hints: H(
-          T('Diskriminantni hisoblang.', 'Вычислите дискриминант.', 'Compute the discriminant.'),
-          S('$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$'),
           T(
-            'Ikki ildizdan kattasini tanlang.',
-            'Выберите больший из двух корней.',
-            'Choose the larger of the two roots.',
+            `Ikkala ildizni diskriminant orqali toping: bu yerda $a = ${a}$, $b = ${B}$, $c = ${Cc}$.`,
+            `Найдите оба корня через дискриминант: здесь $a = ${a}$, $b = ${B}$, $c = ${Cc}$.`,
+            `Find both roots with the discriminant: here $a = ${a}$, $b = ${B}$, $c = ${Cc}$.`,
+          ),
+          S(`$D = ${pN(B)}^2 - ${four}$, $x_{1,2} = \\frac{${-B} \\pm \\sqrt{D}}{${2 * a}}$`),
+          T(
+            `$\\sqrt{D} = ${sd}$; maxraj $2a = ${2 * a}$ ${a < 0 ? 'manfiy, shuning uchun kattasi "$-$" ishorali ildiz' : 'musbat, shuning uchun kattasi "$+$" ishorali ildiz'}.`,
+            `$\\sqrt{D} = ${sd}$; знаменатель $2a = ${2 * a}$ ${a < 0 ? 'отрицателен, поэтому больший корень — со знаком «$-$»' : 'положителен, поэтому больший корень — со знаком «$+$»'}.`,
+            `$\\sqrt{D} = ${sd}$; the denominator $2a = ${2 * a}$ is ${a < 0 ? 'negative, so the larger root is the one with "$-$"' : 'positive, so the larger root is the one with "$+$"'}.`,
           ),
         ),
         verify: `Max(*solve(Eq(${py}, 0), x))`,
@@ -168,16 +174,12 @@ function quadRoots(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Viyet teoremasidan foydalaning.',
-            'Воспользуйтесь теоремой Виета.',
-            "Use Vieta's formulas.",
+            `$x_1^2 + x_2^2$ ni $x_1 + x_2$ va $x_1x_2$ orqali ifodalang — $${eq} = 0$ uchun ular Viyet teoremasidan topiladi.`,
+            `Выразите $x_1^2 + x_2^2$ через $x_1 + x_2$ и $x_1x_2$ — для $${eq} = 0$ их даёт теорема Виета.`,
+            `Express $x_1^2 + x_2^2$ through $x_1 + x_2$ and $x_1x_2$ — for $${eq} = 0$ Vieta gives both.`,
           ),
-          S('$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$'),
-          T(
-            "Ildizlar yig'indisi va ko'paytmasini formulaga qo'ying.",
-            'Подставьте сумму и произведение корней в формулу.',
-            'Substitute the sum and the product of the roots.',
-          ),
+          S(`$x_1 + x_2 = -\\frac{b}{a} = ${s}$, $x_1x_2 = \\frac{c}{a} = ${p}$`),
+          S(`$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = ${pN(s)}^2 - 2\\cdot ${pN(p)}$`),
         ),
         verify: `(lambda t: t[0]**2 + t[1]**2)(solve(Eq(${py}, 0), x))`,
       },
@@ -229,19 +231,19 @@ function linSystem(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            "Bitta o'zgaruvchini yo'qoting (qo'shish yoki o'rniga qo'yish usuli).",
-            'Исключите одну переменную (сложение или подстановка).',
-            'Eliminate one variable (addition or substitution).',
+            `$y$ ni yo'qoting: uning koeffitsiyentlari $${b1}$ va $${b2}$ — ularni tenglashtirish kerak.`,
+            `Исключите $y$: его коэффициенты $${b1}$ и $${b2}$ — их нужно уравнять.`,
+            `Eliminate $y$: its coefficients are $${b1}$ and $${b2}$ — make them equal.`,
           ),
           T(
-            '$y$ oldidagi koeffitsiyentlarni tenglashtiring.',
-            'Уравняйте коэффициенты при $y$.',
-            'Make the coefficients of $y$ equal.',
+            `Birinchi tenglamani $${pN(b2)}$ ga, ikkinchisini $${pN(b1)}$ ga ko'paytirib, ayiring.`,
+            `Умножьте первое уравнение на $${pN(b2)}$, второе — на $${pN(b1)}$ и вычтите.`,
+            `Multiply the first equation by $${pN(b2)}$, the second by $${pN(b1)}$ and subtract.`,
           ),
           T(
-            "Hosil bo'lgan chiziqli tenglamadan $x$ ni toping.",
-            'Из полученного линейного уравнения найдите $x$.',
-            'Solve the resulting linear equation for $x$.',
+            `Ayirgandan keyin: $${cv(det, 'x')} = ${dx}$.`,
+            `После вычитания: $${cv(det, 'x')} = ${dx}$.`,
+            `After subtracting: $${cv(det, 'x')} = ${dx}$.`,
           ),
         ),
         verify: `solve(${eqs})[x]`,
@@ -268,16 +270,20 @@ function linSystem(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Avval sistemani yeching: $x_0$ va $y_0$ ni toping.',
-            'Сначала решите систему: найдите $x_0$ и $y_0$.',
-            'First solve the system: find $x_0$ and $y_0$.',
+            `Avval sistemani yeching: $y$ ni yo'qotib ($y$ koeffitsiyentlari $${b1}$ va $${b2}$) $x_0$ ni, keyin $y_0$ ni toping.`,
+            `Сначала решите систему: исключив $y$ (коэффициенты $${b1}$ и $${b2}$), найдите $x_0$, затем $y_0$.`,
+            `Solve the system first: eliminate $y$ (coefficients $${b1}$ and $${b2}$) to get $x_0$, then find $y_0$.`,
           ),
           T(
-            "$x_0$ ni tenglamalardan biriga qo'yib, $y_0$ ni toping.",
-            'Подставьте $x_0$ в одно из уравнений и найдите $y_0$.',
-            'Substitute $x_0$ into one equation to find $y_0$.',
+            `$x_0$ ni birinchi tenglamaga qo'ying: $${cv(b1, 'y_0')} = ${c1} - ${pN(a1)}\\cdot x_0$.`,
+            `Подставьте $x_0$ в первое уравнение: $${cv(b1, 'y_0')} = ${c1} - ${pN(a1)}\\cdot x_0$.`,
+            `Substitute $x_0$ into the first equation: $${cv(b1, 'y_0')} = ${c1} - ${pN(a1)}\\cdot x_0$.`,
           ),
-          S(`$${what}$`),
+          T(
+            `$x_0 = ${x0}$, $y_0 = ${y0}$; endi $${what}$ ni hisoblang.`,
+            `$x_0 = ${x0}$, $y_0 = ${y0}$; теперь вычислите $${what}$.`,
+            `$x_0 = ${x0}$, $y_0 = ${y0}$; now compute $${what}$.`,
+          ),
         ),
         verify: sq
           ? `(lambda s: s[x]**2 + s[y]**2)(solve(${eqs}))`
@@ -321,15 +327,15 @@ function lineThrough(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            "Ikkala nuqta koordinatalarini tenglamaga qo'ying.",
-            'Подставьте координаты обеих точек в уравнение.',
-            'Substitute both points into the equation.',
+            `$k$ — $A$ dan $B$ ga o'tganda $y$ o'zgarishining $x$ o'zgarishiga nisbati: $k = \\frac{y_B - y_A}{x_B - x_A}$.`,
+            `$k$ — отношение изменения $y$ к изменению $x$ при переходе от $A$ к $B$: $k = \\frac{y_B - y_A}{x_B - x_A}$.`,
+            `$k$ is the change in $y$ over the change in $x$ from $A$ to $B$: $k = \\frac{y_B - y_A}{x_B - x_A}$.`,
           ),
-          S('$k = \\frac{y_B - y_A}{x_B - x_A}$'),
+          S(`$k = \\frac{${y2} - ${pN(y1)}}{${x2} - ${pN(x1)}}$`),
           T(
-            "Ayirmalarni hisoblab, bo'ling.",
-            'Вычислите разности и разделите.',
-            'Compute the differences and divide.',
+            `Surat $${y2 - y1}$, maxraj $${x2 - x1}$.`,
+            `Числитель $${y2 - y1}$, знаменатель $${x2 - x1}$.`,
+            `The numerator is $${y2 - y1}$, the denominator $${x2 - x1}$.`,
           ),
         ),
         verify: `S(${y2 - y1})/${x2 - x1}`,
@@ -350,9 +356,17 @@ function lineThrough(r: Rng, lv: Level): Draft {
           S(`$y = 0$: $${poly([k, 'x'], [b, ''])} = 0$, $x = ${fmt(xi)}$`),
         ],
         hints: H(
-          T('Avval $k$ va $b$ ni toping.', 'Сначала найдите $k$ и $b$.', 'First find $k$ and $b$.'),
-          T("$Ox$ o'qida $y = 0$.", 'На оси $Ox$ $y = 0$.', 'On the $x$-axis $y = 0$.'),
-          S('$x = -\\frac{b}{k}$'),
+          T(
+            `Avval $A(${x1}, ${y1})$ va $B(${x2}, ${y2})$ dan $k$ va $b$ ni toping, keyin $y = 0$ deb oling.`,
+            `Сначала по точкам $A(${x1}, ${y1})$ и $B(${x2}, ${y2})$ найдите $k$ и $b$, затем положите $y = 0$.`,
+            `First find $k$ and $b$ from $A(${x1}, ${y1})$ and $B(${x2}, ${y2})$, then set $y = 0$.`,
+          ),
+          S(`$k = \\frac{${y2 - y1}}{${x2 - x1}}$, $b = y_A - kx_A = ${y1} - k\\cdot ${pN(x1)}$`),
+          T(
+            `To'g'ri chiziq: $${line}$; $${poly([k, 'x'], [b, ''])} = 0$ tenglamani yeching.`,
+            `Прямая: $${line}$; решите $${poly([k, 'x'], [b, ''])} = 0$.`,
+            `The line is $${line}$; solve $${poly([k, 'x'], [b, ''])} = 0$.`,
+          ),
         ),
         verify: `(lambda m: solve(Eq(m*(x - (${x1})) + (${y1}), 0), x)[0])(S(${y2 - y1})/${x2 - x1})`,
       },
@@ -414,25 +428,19 @@ function ineqInts(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          'Avval kvadrat uchhadning ildizlarini toping.',
-          'Сначала найдите корни квадратного трёхчлена.',
-          'First find the roots of the quadratic.',
+          `$${expr} = 0$ ning ildizlarini toping. ${branches.uz}, demak $${ineq}$ ning yechimlari ildizlar orasida.`,
+          `Найдите корни $${expr} = 0$. ${branches.ru}, значит, решения $${ineq}$ лежат между корнями.`,
+          `Find the roots of $${expr} = 0$. ${branches.en}, so the solutions of $${ineq}$ lie between the roots.`,
         ),
         T(
-          "Tarmoqlar yo'nalishiga qarab, yechim oraliqni aniqlang.",
-          'По направлению ветвей определите промежуток решений.',
-          'Use the direction of the branches to find the solution interval.',
+          `Ildizlar: $${p}$ va $${q}$; yechim: $${inner}$.`,
+          `Корни: $${p}$ и $${q}$; решение: $${inner}$.`,
+          `The roots are $${p}$ and $${q}$; the solution is $${inner}$.`,
         ),
         T(
-          strict
-            ? "Tengsizlik qat'iy — ildizlarning o'zi kirmaydi."
-            : "Tengsizlik noqat'iy — ildizlar ham kiradi.",
-          strict
-            ? 'Неравенство строгое — сами корни не входят.'
-            : 'Неравенство нестрогое — корни входят.',
-          strict
-            ? 'The inequality is strict — the roots are excluded.'
-            : 'Not strict — the roots are included.',
+          `Tengsizlik ${strict ? "qat'iy — ildizlar kirmaydi" : "noqat'iy — ildizlar ham kiradi"}: $${ints[0]}$ dan $${ints[n - 1]}$ gacha butun sonlarni sanang.`,
+          `Неравенство ${strict ? 'строгое — корни не входят' : 'нестрогое — корни входят'}: сосчитайте целые числа от $${ints[0]}$ до $${ints[n - 1]}$.`,
+          `The inequality is ${strict ? 'strict — the roots are excluded' : 'not strict — the roots are included'}: count the integers from $${ints[0]}$ to $${ints[n - 1]}$.`,
         ),
       ),
       verify: `${py.replace(/^\[v for/, '[1 for')}.count(1)`,
@@ -458,19 +466,19 @@ function ineqInts(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          "Avval yechim oralig'ini toping.",
-          'Сначала найдите промежуток решений.',
-          'First find the solution interval.',
+          `Avval $${ineq}$ ning yechimini toping: u $${expr} = 0$ ning ildizlari orasida.`,
+          `Сначала решите $${ineq}$: решения лежат между корнями $${expr} = 0$.`,
+          `First solve $${ineq}$: the solutions lie between the roots of $${expr} = 0$.`,
         ),
         T(
-          'Oraliqdagi butun sonlarni yozib chiqing.',
-          'Выпишите целые числа из промежутка.',
-          'List the integers in the interval.',
+          `Yechim: $${inner}$ — ${strict ? 'chetlari kirmaydi' : 'chetlari ham kiradi'}; butun sonlar $${ints[0]}$ dan $${ints[n - 1]}$ gacha.`,
+          `Решение: $${inner}$ — концы ${strict ? 'не входят' : 'входят'}; целые числа от $${ints[0]}$ до $${ints[n - 1]}$.`,
+          `The solution is $${inner}$ — the ends are ${strict ? 'excluded' : 'included'}; the integers run from $${ints[0]}$ to $${ints[n - 1]}$.`,
         ),
         T(
-          "Ularni arifmetik progressiya kabi qo'shing.",
-          'Сложите их как арифметическую прогрессию.',
-          'Add them as an arithmetic progression.',
+          `Bu $${n}$ ta ketma-ket son: yig'indi $\\frac{${pN(ints[0]!)} + ${pN(ints[n - 1]!)}}{2}\\cdot ${n}$.`,
+          `Это $${n}$ последовательных чисел: сумма $\\frac{${pN(ints[0]!)} + ${pN(ints[n - 1]!)}}{2}\\cdot ${n}$.`,
+          `These are $${n}$ consecutive integers: the sum is $\\frac{${pN(ints[0]!)} + ${pN(ints[n - 1]!)}}{2}\\cdot ${n}$.`,
         ),
       ),
       verify: sumList(py),
@@ -515,13 +523,23 @@ function rightTri(r: Rng, lv: Level): Draft {
         pyth,
       ],
       hints: H(
-        T(
-          "Pifagor teoremasini qo'llang.",
-          'Примените теорему Пифагора.',
-          'Apply the Pythagorean theorem.',
+        legs
+          ? T(
+              `Gipotenuza katetlar $${a}$ va $${b}$ orqali Pifagor teoremasidan topiladi: $c^2 = a^2 + b^2$.`,
+              `Гипотенуза находится по катетам $${a}$ и $${b}$ из теоремы Пифагора: $c^2 = a^2 + b^2$.`,
+              `The hypotenuse comes from the legs $${a}$ and $${b}$ by Pythagoras: $c^2 = a^2 + b^2$.`,
+            )
+          : T(
+              `Kateti $${a}$, gipotenuzasi $${c}$: Pifagor teoremasidan $b^2 = c^2 - a^2$.`,
+              `Катет $${a}$, гипотенуза $${c}$: по теореме Пифагора $b^2 = c^2 - a^2$.`,
+              `Leg $${a}$, hypotenuse $${c}$: by Pythagoras $b^2 = c^2 - a^2$.`,
+            ),
+        S(
+          legs
+            ? `$c^2 = ${a}^2 + ${b}^2 = ${a * a} + ${b * b}$`
+            : `$b^2 = ${c}^2 - ${a}^2 = ${c * c} - ${a * a}$`,
         ),
-        S('$c^2 = a^2 + b^2$'),
-        S(legs ? `$c = \\sqrt{${a}^2 + ${b}^2}$` : `$b = \\sqrt{${c}^2 - ${a}^2}$`),
+        S(legs ? `$c = \\sqrt{${a * a + b * b}}$` : `$b = \\sqrt{${c * c - a * a}}$`),
       ),
       verify: legs ? `sqrt(${a}**2 + ${b}**2)` : `sqrt(${c}**2 - ${a}**2)`,
     },
@@ -547,16 +565,18 @@ function rightTri(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Avval gipotenuzani toping.',
-              'Сначала найдите гипотенузу.',
-              'First find the hypotenuse.',
+              `Yuzni ikki xil yozing: katetlar $${a}$, $${b}$ orqali va gipotenuza bilan balandlik orqali.`,
+              `Запишите площадь двумя способами: через катеты $${a}$, $${b}$ и через гипотенузу и высоту.`,
+              `Write the area in two ways: through the legs $${a}$, $${b}$ and through the hypotenuse and the height.`,
+            ),
+            S(
+              `$\\frac12\\cdot ${a}\\cdot ${b} = \\frac12\\cdot c\\cdot h$, $c = \\sqrt{${a}^2 + ${b}^2}$`,
             ),
             T(
-              'Uchburchak yuzini ikki xil yozing.',
-              'Запишите площадь треугольника двумя способами.',
-              'Write the area of the triangle in two ways.',
+              `$c = ${c}$, demak $h = \\frac{${a}\\cdot ${b}}{${c}}$.`,
+              `$c = ${c}$, значит $h = \\frac{${a}\\cdot ${b}}{${c}}$.`,
+              `$c = ${c}$, so $h = \\frac{${a}\\cdot ${b}}{${c}}$.`,
             ),
-            S('$h = \\frac{ab}{c}$'),
           ),
           verify: `S(${a})*${b}/sqrt(${a}**2 + ${b}**2)`,
         }
@@ -586,15 +606,15 @@ function rightTri(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Avval uchala tomonni toping.',
-              'Сначала найдите все три стороны.',
-              'First find all three sides.',
+              `To'g'ri burchakli uchburchakda $r = \\frac{a + b - c}{2}$ — uchala tomon kerak; avval ${legs ? 'gipotenuzani' : 'ikkinchi katetni'} toping.`,
+              `В прямоугольном треугольнике $r = \\frac{a + b - c}{2}$ — нужны все три стороны; сначала найдите ${legs ? 'гипотенузу' : 'второй катет'}.`,
+              `In a right triangle $r = \\frac{a + b - c}{2}$ — you need all three sides; first find the ${legs ? 'hypotenuse' : 'other leg'}.`,
             ),
-            S('$r = \\frac{a + b - c}{2}$'),
+            S(legs ? `$c = \\sqrt{${a}^2 + ${b}^2}$` : `$b = \\sqrt{${c}^2 - ${a}^2}$`),
             T(
-              'Yoki $r = \\frac{S}{p}$ ($p$ — yarim perimetr).',
-              'Или $r = \\frac{S}{p}$ ($p$ — полупериметр).',
-              'Or $r = \\frac{S}{p}$ ($p$ is the semiperimeter).',
+              `Tomonlar $${a}$, $${b}$, $${c}$: $r = \\frac{${a} + ${b} - ${c}}{2}$.`,
+              `Стороны $${a}$, $${b}$, $${c}$: $r = \\frac{${a} + ${b} - ${c}}{2}$.`,
+              `The sides are $${a}$, $${b}$, $${c}$: $r = \\frac{${a} + ${b} - ${c}}{2}$.`,
             ),
           ),
           verify: `(S(${a}) + ${b} - sqrt(${a}**2 + ${b}**2))/2`,
@@ -635,16 +655,12 @@ function rhombus(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          'Rombning diagonallari qanday xossaga ega?',
-          'Каким свойством обладают диагонали ромба?',
-          'What do the diagonals of a rhombus do?',
-        ),
-        T(
-          "Yarim diagonallar va tomon — to'g'ri burchakli uchburchak.",
-          'Половины диагоналей и сторона — прямоугольный треугольник.',
-          'The half-diagonals and the side form a right triangle.',
+          `Romb diagonallari perpendikulyar va teng ikkiga bo'linadi: tomon $${c}$ va $${d1}$ ning yarmi to'g'ri burchakli uchburchak hosil qiladi.`,
+          `Диагонали ромба перпендикулярны и делятся пополам: сторона $${c}$ и половина $${d1}$ образуют прямоугольный треугольник.`,
+          `The diagonals of a rhombus are perpendicular and bisect each other: the side $${c}$ and half of $${d1}$ form a right triangle.`,
         ),
         S(`$\\frac{d_2}{2} = \\sqrt{${c}^2 - ${p}^2}$`),
+        S(`$\\frac{d_2}{2} = \\sqrt{${c * c - p * p}}$`),
       ),
       verify: `2*sqrt(${c}**2 - ${p}**2)`,
     },
@@ -670,12 +686,12 @@ function rhombus(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Avval rombning yuzini diagonallar orqali toping.',
-              'Сначала найдите площадь ромба через диагонали.',
-              'First find the area via the diagonals.',
+              `Romb — parallelogramm: $S = ah$, bu yerda $a = ${c}$. Avval $S$ ni diagonallar orqali toping.`,
+              `Ромб — параллелограмм: $S = ah$, где $a = ${c}$. Сначала найдите $S$ через диагонали.`,
+              `A rhombus is a parallelogram: $S = ah$ with $a = ${c}$. First find $S$ from the diagonals.`,
             ),
-            S('$S = \\frac{d_1d_2}{2} = ah$'),
-            S('$h = \\frac{S}{a}$'),
+            S(`$d_2 = 2\\sqrt{${c}^2 - ${p}^2}$, $S = \\frac{${d1}\\cdot d_2}{2}$`),
+            S(`$d_2 = ${d2}$, $S = ${area}$, $h = \\frac{${area}}{${c}}$`),
           ),
           verify: `S(${d1})*2*sqrt(${c}**2 - ${p}**2)/(2*${c})`,
         }
@@ -696,16 +712,12 @@ function rhombus(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Avval ikkinchi diagonalni toping.',
-              'Сначала найдите вторую диагональ.',
-              'First find the other diagonal.',
+              `Rombning yuzi $S = \\frac{d_1d_2}{2}$; $d_1 = ${d1}$ ma'lum, $d_2$ ni tomon $${c}$ orqali toping.`,
+              `Площадь ромба $S = \\frac{d_1d_2}{2}$; $d_1 = ${d1}$ известна, $d_2$ найдите через сторону $${c}$.`,
+              `The area of a rhombus is $S = \\frac{d_1d_2}{2}$; $d_1 = ${d1}$ is known, find $d_2$ from the side $${c}$.`,
             ),
-            S('$S = \\frac{d_1d_2}{2}$'),
-            T(
-              "Diagonallar ko'paytmasining yarmini oling.",
-              'Возьмите половину произведения диагоналей.',
-              'Take half the product of the diagonals.',
-            ),
+            S(`$\\frac{d_2}{2} = \\sqrt{${c}^2 - ${p}^2}$`),
+            S(`$d_2 = ${d2}$, $S = \\frac{${d1}\\cdot ${d2}}{2}$`),
           ),
           verify: `S(${d1})*2*sqrt(${c}**2 - ${p}**2)/2`,
         },
@@ -743,16 +755,16 @@ function trapezoid(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          'Kichik asos uchlaridan balandlik tushiring.',
-          'Опустите высоты из концов меньшего основания.',
-          'Drop heights from the ends of the shorter base.',
+          `$${a}$ asos uchlaridan balandliklar tushiring: ular $${b}$ asosning ikki chetidan teng kesmalar ajratadi.`,
+          `Опустите высоты из концов основания $${a}$: они отсекают от основания $${b}$ два равных крайних отрезка.`,
+          `Drop heights from the ends of the base $${a}$: they cut off two equal end segments of the base $${b}$.`,
         ),
         T(
-          'Chetdagi kesma asoslar ayirmasining yarmiga teng.',
-          'Крайний отрезок равен полуразности оснований.',
-          'The side segment is half the difference of the bases.',
+          `Chetdagi kesma $\\frac{${b} - ${a}}{2} = ${u}$; u yon tomon $${c}$ va balandlik bilan to'g'ri burchakli uchburchak hosil qiladi.`,
+          `Крайний отрезок $\\frac{${b} - ${a}}{2} = ${u}$; с боковой стороной $${c}$ и высотой он образует прямоугольный треугольник.`,
+          `The end segment is $\\frac{${b} - ${a}}{2} = ${u}$; with the leg $${c}$ and the height it forms a right triangle.`,
         ),
-        S(`$h = \\sqrt{${c}^2 - ${u}^2}$`),
+        S(`$h = \\sqrt{${c}^2 - ${u}^2} = \\sqrt{${c * c - u * u}}$`),
       ),
       verify: `sqrt(${c}**2 - (S(${b} - ${a})/2)**2)`,
     },
@@ -772,12 +784,16 @@ function trapezoid(r: Rng, lv: Level): Draft {
         S(`$S = \\frac{a + b}{2}\\cdot h = \\frac{${a} + ${b}}{2}\\cdot ${h} = ${fmt(area)}$`),
       ],
       hints: H(
-        T('Avval balandlikni toping.', 'Сначала найдите высоту.', 'First find the height.'),
-        S('$S = \\frac{a + b}{2}\\cdot h$'),
         T(
-          "O'rta chiziqni balandlikka ko'paytiring.",
-          'Умножьте среднюю линию на высоту.',
-          'Multiply the midline by the height.',
+          `$S = \\frac{a + b}{2}\\cdot h$: asoslar $${a}$ va $${b}$ ma'lum, balandlikni yon tomon $${c}$ orqali toping.`,
+          `$S = \\frac{a + b}{2}\\cdot h$: основания $${a}$ и $${b}$ известны, высоту найдите через боковую сторону $${c}$.`,
+          `$S = \\frac{a + b}{2}\\cdot h$: the bases $${a}$ and $${b}$ are known; get the height from the leg $${c}$.`,
+        ),
+        S(`$\\frac{${b} - ${a}}{2} = ${u}$, $h = \\sqrt{${c}^2 - ${u}^2}$`),
+        T(
+          `$h = ${h}$, $S = \\frac{${a} + ${b}}{2}\\cdot ${h}$.`,
+          `$h = ${h}$, $S = \\frac{${a} + ${b}}{2}\\cdot ${h}$.`,
+          `$h = ${h}$, $S = \\frac{${a} + ${b}}{2}\\cdot ${h}$.`,
         ),
       ),
       verify: `S(${a} + ${b})/2*sqrt(${c}**2 - (S(${b} - ${a})/2)**2)`,
@@ -826,15 +842,15 @@ function boatRiver(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            "Oqim bo'yicha va oqimga qarshi tezliklarni toping.",
-            'Найдите скорости по течению и против течения.',
-            'Find the downstream and upstream speeds.',
+            `Oqim bo'yicha tezliklar qo'shiladi: $v + u = \\frac{${D}}{${t1}}$; oqimga qarshi: $v - u = \\frac{${D}}{${t2}}$.`,
+            `По течению скорости складываются: $v + u = \\frac{${D}}{${t1}}$; против течения: $v - u = \\frac{${D}}{${t2}}$.`,
+            `Downstream the speeds add: $v + u = \\frac{${D}}{${t1}}$; upstream $v - u = \\frac{${D}}{${t2}}$.`,
           ),
-          S('$v + u$, $v - u$'),
+          S(`$v + u = ${v + u}$, $v - u = ${v - u}$`),
           T(
-            "O'z tezlik — bu ikki tezlikning o'rta arifmetigi.",
-            'Собственная скорость — среднее арифметическое этих скоростей.',
-            'The own speed is the average of these two speeds.',
+            `Tenglamalarni qo'shing: $2v = ${v + u} + ${v - u}$.`,
+            `Сложите уравнения: $2v = ${v + u} + ${v - u}$.`,
+            `Add the two equations: $2v = ${v + u} + ${v - u}$.`,
           ),
         ),
         verify: `solve(${sys})[p]`,
@@ -856,16 +872,16 @@ function boatRiver(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            "Oqim bo'yicha va oqimga qarshi tezliklarni toping.",
-            'Найдите скорости по течению и против течения.',
-            'Find the downstream and upstream speeds.',
+            `Ikkala tezlikni toping: oqim bo'yicha $\\frac{${D}}{${t1}}$, oqimga qarshi $\\frac{${D}}{${t2}}$ km/soat.`,
+            `Найдите обе скорости: по течению $\\frac{${D}}{${t1}}$, против течения $\\frac{${D}}{${t2}}$ км/ч.`,
+            `Find both speeds: downstream $\\frac{${D}}{${t1}}$ km/h, upstream $\\frac{${D}}{${t2}}$ km/h.`,
           ),
           T(
-            'Ular ayirmasi oqim tezligining ikki barobariga teng.',
-            'Их разность равна удвоенной скорости течения.',
-            'Their difference is twice the speed of the current.',
+            `$v + u = ${v + u}$, $v - u = ${v - u}$; ularning ayirmasi $2u$ ga teng.`,
+            `$v + u = ${v + u}$, $v - u = ${v - u}$; их разность равна $2u$.`,
+            `$v + u = ${v + u}$, $v - u = ${v - u}$; their difference is $2u$.`,
           ),
-          S('$u = \\frac{(v + u) - (v - u)}{2}$'),
+          S(`$2u = ${v + u} - ${v - u}$`),
         ),
         verify: `solve(${sys})[q]`,
       },
@@ -909,16 +925,16 @@ function alloy(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Har bir qotishmadagi mis massasini alohida toping.',
-            'Найдите массу меди в каждом сплаве отдельно.',
-            'Find the mass of copper in each alloy separately.',
+            `Har bir qotishmadagi misni alohida toping: $${m1}$ kg ning ${p1}% i va $${m2}$ kg ning ${p2}% i.`,
+            `Найдите медь в каждом сплаве отдельно: ${p1}% от $${m1}$ кг и ${p2}% от $${m2}$ кг.`,
+            `Find the copper in each alloy separately: ${p1}% of $${m1}$ kg and ${p2}% of $${m2}$ kg.`,
           ),
+          S(`$${m1}\\cdot ${fmt(p1 / 100)}$, $${m2}\\cdot ${fmt(p2 / 100)}$`),
           T(
-            '$p$% — bu massaning $\\frac{p}{100}$ qismi.',
-            '$p$% — это $\\frac{p}{100}$ массы.',
-            '$p$% means $\\frac{p}{100}$ of the mass.',
+            `Birinchisida $${fmt((m1 * p1) / 100)}$ kg, ikkinchisida $${fmt((m2 * p2) / 100)}$ kg — qo'shing.`,
+            `В первом $${fmt((m1 * p1) / 100)}$ кг, во втором $${fmt((m2 * p2) / 100)}$ кг — сложите.`,
+            `The first has $${fmt((m1 * p1) / 100)}$ kg, the second $${fmt((m2 * p2) / 100)}$ kg — add them.`,
           ),
-          T("Ikkalasini qo'shing.", 'Сложите их.', 'Add them.'),
         ),
         verify: `Rational(${m1 * p1 + m2 * p2}, 100)`,
       },
@@ -939,16 +955,16 @@ function alloy(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Mis massasi va yangi qotishma massasini toping.',
-            'Найдите массу меди и массу нового сплава.',
-            'Find the mass of copper and the mass of the new alloy.',
+            `Foizlar (${p1}% va ${p2}%) qo'shilmaydi, massalar qo'shiladi: mis massasini yangi qotishma massasiga bo'ling.`,
+            `Проценты (${p1}% и ${p2}%) не складываются, складываются массы: разделите массу меди на массу нового сплава.`,
+            `The percentages (${p1}% and ${p2}%) do not add, the masses do: divide the copper mass by the new alloy's mass.`,
           ),
           T(
-            "Massalar qo'shiladi, foizlar emas.",
-            'Складываются массы, а не проценты.',
-            'Masses add up, percentages do not.',
+            `Mis: $${m1}\\cdot ${fmt(p1 / 100)} + ${m2}\\cdot ${fmt(p2 / 100)}$ kg; qotishma: $${m1} + ${m2}$ kg.`,
+            `Медь: $${m1}\\cdot ${fmt(p1 / 100)} + ${m2}\\cdot ${fmt(p2 / 100)}$ кг; сплав: $${m1} + ${m2}$ кг.`,
+            `Copper: $${m1}\\cdot ${fmt(p1 / 100)} + ${m2}\\cdot ${fmt(p2 / 100)}$ kg; alloy: $${m1} + ${m2}$ kg.`,
           ),
-          S('$\\frac{m_{\\text{Cu}}}{m}\\cdot 100\\%$'),
+          S(`$\\frac{${fmt(cu)}}{${m1 + m2}}\\cdot 100\\%$`),
         ),
         verify: `S(${m1 * p1 + m2 * p2})/(${m1} + ${m2})`,
       },
@@ -987,13 +1003,13 @@ function arithProg(r: Rng, lv: Level): Draft {
           S(`$d = \\frac{${an} - ${pN(am)}}{${n - m}} = \\frac{${an - am}}{${n - m}} = ${d}$`),
         ],
         hints: H(
-          S('$a_n = a_1 + (n - 1)d$'),
           T(
-            'Ikki hadning ayirmasi $d$ ning necha barobari?',
-            'Разность двух членов — сколько раз по $d$?',
-            'How many times $d$ is the difference of the two terms?',
+            `$a_{${m}}$ dan $a_{${n}}$ gacha $d$ $${n - m}$ marta qo'shiladi.`,
+            `От $a_{${m}}$ до $a_{${n}}$ разность $d$ прибавляется $${n - m}$ раз.`,
+            `From $a_{${m}}$ to $a_{${n}}$ the difference $d$ is added $${n - m}$ times.`,
           ),
-          S(`$a_{${n}} - a_{${m}} = ${n - m}d$`),
+          S(`$a_{${n}} - a_{${m}} = ${n - m}d$, $${an} - ${pN(am)} = ${n - m}d$`),
+          S(`$${n - m}d = ${an - am}$`),
         ),
         verify: `solve(${sys})[d]`,
       },
@@ -1021,12 +1037,18 @@ function arithProg(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Avval $a_1$ va $d$ ni toping.',
-            'Сначала найдите $a_1$ и $d$.',
-            'First find $a_1$ and $d$.',
+            `$S_{${k}} = \\frac{2a_1 + ${k - 1}d}{2}\\cdot ${k}$ — buning uchun $a_{${m}}$ va $a_{${n}}$ dan $a_1$ va $d$ ni toping.`,
+            `$S_{${k}} = \\frac{2a_1 + ${k - 1}d}{2}\\cdot ${k}$ — для этого найдите $a_1$ и $d$ по $a_{${m}}$ и $a_{${n}}$.`,
+            `$S_{${k}} = \\frac{2a_1 + ${k - 1}d}{2}\\cdot ${k}$ — for this find $a_1$ and $d$ from $a_{${m}}$ and $a_{${n}}$.`,
           ),
-          S('$S_n = \\frac{2a_1 + (n - 1)d}{2}\\cdot n$'),
-          S(`$n = ${k}$`),
+          S(
+            m === 1
+              ? `$d = \\frac{${an} - ${pN(am)}}{${n - m}}$, $a_1 = ${a1}$`
+              : `$d = \\frac{${an} - ${pN(am)}}{${n - m}}$, $a_1 = a_{${m}} - ${cv(m - 1, 'd')}$`,
+          ),
+          S(
+            `$a_1 = ${a1}$, $d = ${d}$: $S_{${k}} = \\frac{${subst([2, `\\cdot ${pN(a1)}`], [k - 1, `\\cdot ${pN(d)}`])}}{2}\\cdot ${k}$`,
+          ),
         ),
         verify: `(lambda s: (2*s[a] + ${k - 1}*s[d])*${k}/S(2))(solve(${sys}))`,
       },
@@ -1068,13 +1090,17 @@ function geomProg(r: Rng, lv: Level): Draft {
         ),
       ],
       hints: H(
-        S('$b_n = b_1q^{n - 1}$'),
         T(
-          "Ikki hadni bir-biriga bo'ling.",
-          'Разделите один член на другой.',
-          'Divide one term by the other.',
+          `$b_{${n}}$ hadi $b_{${m}}$ dan ikki qadam keyin: $b_{${n}} = b_{${m}}\\cdot q^2$.`,
+          `Член $b_{${n}}$ на два шага дальше $b_{${m}}$: $b_{${n}} = b_{${m}}\\cdot q^2$.`,
+          `$b_{${n}}$ is two steps after $b_{${m}}$: $b_{${n}} = b_{${m}}\\cdot q^2$.`,
         ),
-        S(`$q^2 = \\frac{b_{${n}}}{b_{${m}}}$`),
+        S(`$q^2 = \\frac{${bn}}{${bm}}$`),
+        T(
+          `$q^2 = ${q * q}$; ikki ildizdan $${sign}$ shartiga mosini oling.`,
+          `$q^2 = ${q * q}$; из двух корней возьмите тот, что удовлетворяет $${sign}$.`,
+          `$q^2 = ${q * q}$; of the two roots take the one with $${sign}$.`,
+        ),
       ),
       verify: qPy,
     },
@@ -1104,12 +1130,18 @@ function geomProg(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          'Avval $q$ va $b_1$ ni toping.',
-          'Сначала найдите $q$ и $b_1$.',
-          'First find $q$ and $b_1$.',
+          `$S_{${k}} = \\frac{b_1(q^{${k}} - 1)}{q - 1}$ — avval $b_{${m}}$ va $b_{${n}}$ dan $q$ ($${sign}$) va $b_1$ ni toping.`,
+          `$S_{${k}} = \\frac{b_1(q^{${k}} - 1)}{q - 1}$ — сначала по $b_{${m}}$ и $b_{${n}}$ найдите $q$ ($${sign}$) и $b_1$.`,
+          `$S_{${k}} = \\frac{b_1(q^{${k}} - 1)}{q - 1}$ — first find $q$ ($${sign}$) and $b_1$ from $b_{${m}}$ and $b_{${n}}$.`,
         ),
-        S('$S_n = \\frac{b_1(q^n - 1)}{q - 1}$'),
-        S(`$n = ${k}$`),
+        S(
+          m === 1
+            ? `$q^2 = \\frac{${bn}}{${bm}}$, $b_1 = ${b1}$`
+            : `$q^2 = \\frac{${bn}}{${bm}}$, $b_1 = \\frac{b_{${m}}}{${m === 2 ? 'q' : `q^{${m - 1}}`}}$`,
+        ),
+        S(
+          `$q = ${q}$, $b_1 = ${b1}$: $S_{${k}} = \\frac{${pN(b1)}\\cdot (${pN(q)}^{${k}} - 1)}{${q} - 1}$`,
+        ),
       ),
       verify: `(lambda w: Rational(${bm}, 1)/w**${m - 1}*(w**${k} - 1)/(w - 1))(${qPy})`,
     },
@@ -1168,9 +1200,17 @@ function balls(r: Rng, lv: Level): Draft {
         ways,
       ],
       hints: H(
-        T('Jami sharlar sonini toping.', 'Найдите общее число шаров.', 'Count all the balls.'),
-        S('$C_n^k = \\frac{n!}{k!(n - k)!}$'),
-        S(`$C_{${n}}^{${kk}}$`),
+        T(
+          `Tartib muhim emas: $${red} + ${white}$ ta shardan $${kk}$ tasini tanlash — guruhlashlar soni.`,
+          `Порядок не важен: выбрать $${kk}$ шара из $${red} + ${white}$ — число сочетаний.`,
+          `Order does not matter: choosing $${kk}$ of the $${red} + ${white}$ balls is a number of combinations.`,
+        ),
+        S(`$C_{${n}}^{${kk}} = \\frac{${n}!}{${kk}!\\cdot ${n - kk}!}$`),
+        S(
+          three
+            ? `$C_{${n}}^3 = \\frac{${n}\\cdot ${n - 1}\\cdot ${n - 2}}{6}$`
+            : `$C_{${n}}^2 = \\frac{${n}\\cdot ${n - 1}}{2}$`,
+        ),
       ),
       verify: three ? `S(${n})*${n - 1}*${n - 2}/6` : `S(${n})*${n - 1}/2`,
     },
@@ -1197,16 +1237,16 @@ function balls(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          'Barcha teng imkoniyatli natijalar sonini toping.',
-          'Найдите число всех равновозможных исходов.',
-          'Count all equally likely outcomes.',
+          `$P = \\frac{m}{n}$: $n$ — $${n}$ ta shardan $${kk}$ tasini tanlashlar soni, $m$ — ${three ? '$3$ ta qizilni tanlashlar' : diff ? 'bitta qizil va bitta oqni tanlashlar' : '$2$ ta qizilni tanlashlar'} soni.`,
+          `$P = \\frac{m}{n}$: $n$ — число способов выбрать $${kk}$ шара из $${n}$, $m$ — число способов выбрать ${three ? '$3$ красных' : diff ? 'один красный и один белый' : '$2$ красных'}.`,
+          `$P = \\frac{m}{n}$: $n$ is the number of ways to choose $${kk}$ of the $${n}$ balls, $m$ the number of ways to choose ${three ? '$3$ red ones' : diff ? 'one red and one white' : '$2$ red ones'}.`,
         ),
         T(
-          'Qulay natijalarni sanang.',
-          'Посчитайте благоприятные исходы.',
-          'Count the favourable outcomes.',
+          `$n = C_{${n}}^{${kk}} = ${total}$; $m = ${three ? `C_{${red}}^3` : diff ? `${red}\\cdot ${white}` : `C_{${red}}^2`}$.`,
+          `$n = C_{${n}}^{${kk}} = ${total}$; $m = ${three ? `C_{${red}}^3` : diff ? `${red}\\cdot ${white}` : `C_{${red}}^2`}$.`,
+          `$n = C_{${n}}^{${kk}} = ${total}$; $m = ${three ? `C_{${red}}^3` : diff ? `${red}\\cdot ${white}` : `C_{${red}}^2`}$.`,
         ),
-        S('$P = \\frac{m}{n}$'),
+        S(`$m = ${fav}$, $P = \\frac{${fav}}{${total}}$`),
       ),
       verify: three
         ? `Rational(${red * (red - 1) * (red - 2)}, ${n * (n - 1) * (n - 2)})`
@@ -1253,16 +1293,20 @@ function expEq(r: Rng, lv: Level): Draft {
         steps: [...(lv === 'easy' ? [] : [S(`$${sq} = (${a}^x)^2$`)]), sub, back],
         hints: H(
           T(
-            `$${a}^x$ ni yangi o'zgaruvchi bilan belgilang.`,
-            `Сделайте замену $t = ${a}^x$.`,
-            `Substitute $t = ${a}^x$.`,
+            `$t = ${a}^x > 0$ almashtirish qiling: $${sq} = t^2$.`,
+            `Сделайте замену $t = ${a}^x > 0$: $${sq} = t^2$.`,
+            `Substitute $t = ${a}^x > 0$: $${sq} = t^2$.`,
           ),
           T(
-            "Kvadrat tenglama hosil bo'ladi; $t > 0$.",
-            'Получится квадратное уравнение; $t > 0$.',
-            'You get a quadratic equation; $t > 0$.',
+            `$t^2 - ${B}t + ${Cc} = 0$ — ildizlari ko'paytmasi $${Cc}$, yig'indisi $${B}$.`,
+            `$t^2 - ${B}t + ${Cc} = 0$ — произведение корней $${Cc}$, сумма $${B}$.`,
+            `$t^2 - ${B}t + ${Cc} = 0$ — the roots multiply to $${Cc}$ and add to $${B}$.`,
           ),
-          T('Teskari almashtirishni bajaring.', 'Выполните обратную замену.', 'Substitute back.'),
+          T(
+            `$t_1 = ${a ** m}$, $t_2 = ${a ** n}$; ularni $${a}$ ning darajasi sifatida yozing.`,
+            `$t_1 = ${a ** m}$, $t_2 = ${a ** n}$; запишите их как степени $${a}$.`,
+            `$t_1 = ${a ** m}$, $t_2 = ${a ** n}$; write them as powers of $${a}$.`,
+          ),
         ),
         verify: `Max(*${sol})`,
       },
@@ -1283,17 +1327,17 @@ function expEq(r: Rng, lv: Level): Draft {
           S(`$x_1x_2 = ${m}\\cdot ${n} = ${m * n}$`),
         ],
         hints: H(
-          T('Avval ikkala ildizni toping.', 'Сначала найдите оба корня.', 'First find both roots.'),
           T(
-            `$t = ${a}^x$ almashtirishdan foydalaning.`,
-            `Используйте замену $t = ${a}^x$.`,
-            `Use the substitution $t = ${a}^x$.`,
+            `$t = ${a}^x$ almashtirish $t^2 - ${B}t + ${Cc} = 0$ ni beradi. Diqqat: $x_1x_2$ kerak, $t_1t_2$ emas.`,
+            `Замена $t = ${a}^x$ даёт $t^2 - ${B}t + ${Cc} = 0$. Внимание: нужно $x_1x_2$, а не $t_1t_2$.`,
+            `The substitution $t = ${a}^x$ gives $t^2 - ${B}t + ${Cc} = 0$. Careful: you need $x_1x_2$, not $t_1t_2$.`,
           ),
           T(
-            'Diqqat: bu $t_1t_2$ emas, $x_1x_2$.',
-            'Внимание: нужно $x_1x_2$, а не $t_1t_2$.',
-            'Careful: this is $x_1x_2$, not $t_1t_2$.',
+            `Ko'paytuvchilarga ajrating: $(t - ${a ** m})(t - ${a ** n}) = 0$.`,
+            `Разложите: $(t - ${a ** m})(t - ${a ** n}) = 0$.`,
+            `Factor: $(t - ${a ** m})(t - ${a ** n}) = 0$.`,
           ),
+          S(`$${a}^x = ${a ** m}$, $${a}^x = ${a ** n}$: $x_1 = ${m}$, $x_2 = ${n}$`),
         ),
         verify: `(lambda u: u[0]*u[1])(${sol})`,
       },
@@ -1347,15 +1391,15 @@ function logEq(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Avval aniqlanish sohasini yozing.',
-            'Сначала запишите область определения.',
-            'First write down the domain.',
+            `Aniqlanish sohasi: $x > ${p}$ va $x > ${q}$. Keyin $${lg} A + ${lg} B = ${lg}(AB)$ dan foydalaning.`,
+            `ОДЗ: $x > ${p}$ и $x > ${q}$. Затем используйте $${lg} A + ${lg} B = ${lg}(AB)$.`,
+            `Domain: $x > ${p}$ and $x > ${q}$. Then use $${lg} A + ${lg} B = ${lg}(AB)$.`,
           ),
-          S(`$${lg} A + ${lg} B = ${lg}(AB)$`),
+          S(`$(${f1})(${f2}) = ${a ** N}$`),
           T(
-            'Sohaga kirmaydigan ildizni tashlang.',
-            'Отбросьте корень вне ОДЗ.',
-            'Discard the root outside the domain.',
+            `$${qa} = 0$; faqat $x > ${big}$ shartini qanoatlantiruvchi ildizni qoldiring.`,
+            `$${qa} = 0$; оставьте только корень с $x > ${big}$.`,
+            `$${qa} = 0$; keep only the root with $x > ${big}$.`,
           ),
         ),
         verify: root,
@@ -1379,13 +1423,19 @@ function logEq(r: Rng, lv: Level): Draft {
           S(`$${lg} ${a ** u} - ${lg} ${a ** w} = ${u} - ${w} = ${u - w}$`),
         ],
         hints: H(
-          T('Avval $x_0$ ni toping.', 'Сначала найдите $x_0$.', 'First find $x_0$.'),
           T(
-            `Logarifm ostidagi sonlar $${a}$ ning darajalari bo'ladi.`,
-            `Числа под логарифмами окажутся степенями $${a}$.`,
-            `The numbers under the logarithms turn out to be powers of $${a}$.`,
+            `Avval $x_0$ ni toping: $x > ${big}$ sohada $(${f1})(${f2}) = ${a ** N}$.`,
+            `Сначала найдите $x_0$: в ОДЗ $x > ${big}$ имеем $(${f1})(${f2}) = ${a ** N}$.`,
+            `First find $x_0$: on the domain $x > ${big}$, $(${f1})(${f2}) = ${a ** N}$.`,
           ),
-          S(`$${lg} ${a}^k = k$`),
+          T(
+            `$${poly([1, 'x_0'], [-p, ''])}$ va $${poly([1, 'x_0'], [-q, ''])}$ sonlari $${a}$ ning darajalari bo'ladi, $${lg} ${a}^k = k$.`,
+            `Числа $${poly([1, 'x_0'], [-p, ''])}$ и $${poly([1, 'x_0'], [-q, ''])}$ окажутся степенями $${a}$, а $${lg} ${a}^k = k$.`,
+            `The numbers $${poly([1, 'x_0'], [-p, ''])}$ and $${poly([1, 'x_0'], [-q, ''])}$ turn out to be powers of $${a}$, and $${lg} ${a}^k = k$.`,
+          ),
+          S(
+            `$x_0 = ${x0}$: $${poly([1, 'x_0'], [-p, ''])} = ${a ** u}$, $${poly([1, 'x_0'], [-q, ''])} = ${a ** w}$`,
+          ),
         ),
         verify: `(lambda v: log(v ${sN(-p)}, ${a}) - log(v ${sN(-q)}, ${a}))(${root})`,
       },
@@ -1434,16 +1484,16 @@ function trigValues(r: Rng, lv: Level): Draft {
       value: cs,
       steps: [cosSt, S(`$${c}\\cos\\alpha = ${cs}$`)],
       hints: H(
-        S('$\\sin^2\\alpha + \\cos^2\\alpha = 1$'),
+        S(`$\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\frac{${a * a}}{${c * c}}$`),
         T(
-          "Kosinus ishorasini chorak bo'yicha aniqlang.",
-          'Знак косинуса определите по четверти.',
-          'Use the quadrant to choose the sign of the cosine.',
+          `$\\cos^2\\alpha = \\frac{${b * b}}{${c * c}}$; $${lo} < \\alpha < ${hi}$ — ${quadrant}-chorak, unda $\\cos\\alpha ${cosSign > 0 ? '> 0' : '< 0'}$.`,
+          `$\\cos^2\\alpha = \\frac{${b * b}}{${c * c}}$; $${lo} < \\alpha < ${hi}$ — ${quadrant}-я четверть, где $\\cos\\alpha ${cosSign > 0 ? '> 0' : '< 0'}$.`,
+          `$\\cos^2\\alpha = \\frac{${b * b}}{${c * c}}$; $${lo} < \\alpha < ${hi}$ is quadrant ${quadrant}, where $\\cos\\alpha ${cosSign > 0 ? '> 0' : '< 0'}$.`,
         ),
         T(
-          `Natijani $${c}$ ga ko'paytiring.`,
-          `Умножьте результат на $${c}$.`,
-          `Multiply the result by $${c}$.`,
+          `$\\cos\\alpha = ${cs < 0 ? '-' : ''}\\frac{${b}}{${c}}$; buni $${c}$ ga ko'paytiring.`,
+          `$\\cos\\alpha = ${cs < 0 ? '-' : ''}\\frac{${b}}{${c}}$; умножьте на $${c}$.`,
+          `$\\cos\\alpha = ${cs < 0 ? '-' : ''}\\frac{${b}}{${c}}$; multiply by $${c}$.`,
         ),
       ),
       verify: `${c}*${cosPy}`,
@@ -1462,20 +1512,26 @@ function trigValues(r: Rng, lv: Level): Draft {
             ),
       ],
       hints: H(
-        T(
-          'Avval $\\cos\\alpha$ ni ishorasi bilan toping.',
-          'Сначала найдите $\\cos\\alpha$ с учётом знака.',
-          'First find $\\cos\\alpha$ with the right sign.',
+        cos2
+          ? T(
+              `$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$ — bu yerda faqat kvadratlar kerak, ishora muhim emas.`,
+              `$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$ — нужны только квадраты, знак не важен.`,
+              `$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$ — only the squares matter here, not the sign.`,
+            )
+          : T(
+              `$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$ — $\\cos\\alpha$ ni ${quadrant}-chorakdagi ishorasi bilan toping.`,
+              `$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$ — найдите $\\cos\\alpha$ со знаком ${quadrant}-й четверти.`,
+              `$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$ — find $\\cos\\alpha$ with its sign in quadrant ${quadrant}.`,
+            ),
+        S(
+          cos2
+            ? `$\\sin^2\\alpha = \\frac{${a * a}}{${c * c}}$, $\\cos^2\\alpha = 1 - \\frac{${a * a}}{${c * c}} = \\frac{${b * b}}{${c * c}}$`
+            : `$\\cos\\alpha = ${cs < 0 ? '-' : ''}\\frac{${b}}{${c}}$`,
         ),
         S(
           cos2
-            ? '$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$'
-            : '$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$',
-        ),
-        T(
-          `Natijani $${c * c}$ ga ko'paytiring.`,
-          `Умножьте результат на $${c * c}$.`,
-          `Multiply the result by $${c * c}$.`,
+            ? `$${c * c}\\cos 2\\alpha = ${c * c}\\left(\\frac{${b * b}}{${c * c}} - \\frac{${a * a}}{${c * c}}\\right)$`
+            : `$${c * c}\\sin 2\\alpha = ${c * c}\\cdot 2\\cdot ${sn < 0 ? '\\left(-\\frac{' + a + '}{' + c + '}\\right)' : `\\frac{${a}}{${c}}`}\\cdot ${cs < 0 ? '\\left(-\\frac{' + b + '}{' + c + '}\\right)' : `\\frac{${b}}{${c}}`}$`,
         ),
       ),
       verify: cos2
@@ -1544,20 +1600,16 @@ function trigRoots(r: Rng, lv: Level): Draft {
         T(`Jami $${n}$ ta ildiz.`, `Всего $${n}$ корней.`, `$${n}$ roots in total.`),
       ],
       hints: H(
+        gen,
         T(
-          'Tenglamaning umumiy yechimini yozing.',
-          'Запишите общее решение уравнения.',
-          'Write the general solution.',
+          `$k = 0, 1, 2, \\dots$ ni qo'yib boring, ildiz $${L}^\\circ$ dan oshmaguncha.`,
+          `Подставляйте $k = 0, 1, 2, \\dots$, пока корень не превысит $${L}^\\circ$.`,
+          `Try $k = 0, 1, 2, \\dots$ while the root does not exceed $${L}^\\circ$.`,
         ),
         T(
-          `$k = 0, 1, 2, \\dots$ qiymatlarni qo'yib, kesmaga tushganlarini tanlang.`,
-          `Подставляйте $k = 0, 1, 2, \\dots$ и отбирайте корни из отрезка.`,
-          `Try $k = 0, 1, 2, \\dots$ and keep the roots in the segment.`,
-        ),
-        T(
-          'Kesma uchlarini ham tekshiring.',
-          'Проверьте и концы отрезка.',
-          'Check the endpoints too.',
+          `Eng kichik ildiz $${roots[0]}^\\circ$, kesmadagi eng kattasi $${roots[n - 1]}^\\circ$ — oradagilarni sanang.`,
+          `Наименьший корень $${roots[0]}^\\circ$, наибольший на отрезке — $${roots[n - 1]}^\\circ$; сосчитайте все между ними.`,
+          `The smallest root is $${roots[0]}^\\circ$, the largest on the segment is $${roots[n - 1]}^\\circ$; count all of them.`,
         ),
       ),
       verify: `${inRange.replace(/^\[w for/, '[1 for')}.count(1)`,
@@ -1579,17 +1631,16 @@ function trigRoots(r: Rng, lv: Level): Draft {
         S(`$${roots.join(' + ')} = ${sum}$`),
       ],
       hints: H(
+        gen,
         T(
-          'Avval kesmadagi barcha ildizlarni toping.',
-          'Сначала найдите все корни на отрезке.',
-          'First find all the roots on the segment.',
+          `$k = 0, 1, 2, \\dots$ bilan $${L}^\\circ$ gacha bo'lgan ildizlarni yozing: $${roots[0]}^\\circ$ dan $${roots[n - 1]}^\\circ$ gacha.`,
+          `Выпишите при $k = 0, 1, 2, \\dots$ корни до $${L}^\\circ$: от $${roots[0]}^\\circ$ до $${roots[n - 1]}^\\circ$.`,
+          `With $k = 0, 1, 2, \\dots$ list the roots up to $${L}^\\circ$: from $${roots[0]}^\\circ$ to $${roots[n - 1]}^\\circ$.`,
         ),
-        T(
-          'Ildizlarni gradusda yozing.',
-          'Запишите корни в градусах.',
-          'Write the roots in degrees.',
+        LT(
+          (l) =>
+            `${l === 'uz' ? 'Ildizlar' : l === 'ru' ? 'Корни' : 'The roots'}: $${deg(l)}$ — ${l === 'uz' ? "ularni qo'shing" : l === 'ru' ? 'сложите их' : 'add them up'}.`,
         ),
-        T("Ularni qo'shing.", 'Сложите их.', 'Add them up.'),
       ),
       verify: sumList(inRange),
     },
@@ -1645,16 +1696,20 @@ function cubicExt(r: Rng, lv: Level): Draft {
           ),
         ],
         hints: H(
-          T('Hosilani toping.', 'Найдите производную.', 'Find the derivative.'),
           T(
-            "$f'(x) = 0$ tenglamani yeching.",
-            "Решите уравнение $f'(x) = 0$.",
-            "Solve $f'(x) = 0$.",
+            `Hosilani toping va nolga tenglang: $f'(x) = ${der}$.`,
+            `Найдите производную и приравняйте к нулю: $f'(x) = ${der}$.`,
+            `Find the derivative and set it to zero: $f'(x) = ${der}$.`,
           ),
           T(
-            "Hosila ishorasi $+$ dan $-$ ga o'tadigan nuqtani tanlang.",
-            'Выберите точку, где знак производной меняется с $+$ на $-$.',
-            'Pick the point where the derivative changes from $+$ to $-$.',
+            `Ko'paytuvchilarga ajrating: $f'(x) = ${fac}$.`,
+            `Разложите на множители: $f'(x) = ${fac}$.`,
+            `Factor it: $f'(x) = ${fac}$.`,
+          ),
+          T(
+            `Kritik nuqtalar $${m}$ va $${n}$; $f'$ ishoralari $${signs}$ — maksimum $+$ dan $-$ ga o'tishda.`,
+            `Критические точки $${m}$ и $${n}$; знаки $f'$: $${signs}$ — максимум там, где $+$ сменяется на $-$.`,
+            `The critical points are $${m}$ and $${n}$; the signs of $f'$ are $${signs}$ — the maximum is where $+$ turns into $-$.`,
           ),
         ),
         verify: `(lambda g: [v for v in solve(g.diff(x), x) if g.diff(x, 2).subs(x, v) < 0][0])(${fpy})`,
@@ -1676,19 +1731,17 @@ function cubicExt(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            'Avval minimum nuqtasini toping.',
-            'Сначала найдите точку минимума.',
-            'First find the point of minimum.',
+            `Avval minimum nuqtasini toping: $f'(x) = ${der}$, minimumda $f'$ ishorasi $-$ dan $+$ ga o'tadi.`,
+            `Сначала найдите точку минимума: $f'(x) = ${der}$, в минимуме знак $f'$ меняется с $-$ на $+$.`,
+            `First find the point of minimum: $f'(x) = ${der}$, and at a minimum $f'$ changes from $-$ to $+$.`,
           ),
           T(
-            "Minimumda $f'$ ishorasi $-$ dan $+$ ga o'tadi.",
-            "В минимуме знак $f'$ меняется с $-$ на $+$.",
-            "At a minimum $f'$ changes from $-$ to $+$.",
+            `$f'(x) = ${fac}$, ishoralar $${signs}$, demak $x_{\\min} = ${xMin}$.`,
+            `$f'(x) = ${fac}$, знаки $${signs}$, значит $x_{\\min} = ${xMin}$.`,
+            `$f'(x) = ${fac}$ with signs $${signs}$, so $x_{\\min} = ${xMin}$.`,
           ),
-          T(
-            "Topilgan nuqtani $f(x)$ ga qo'ying.",
-            'Подставьте найденную точку в $f(x)$.',
-            'Substitute the point into $f(x)$.',
+          S(
+            `$f(${xMin}) = ${cv(A, `${pN(xMin)}^3`)} ${signed(subst([B, `\\cdot ${pN(xMin)}^2`], [Cc, `\\cdot ${pN(xMin)}`], [D, '']))}$`,
           ),
         ),
         verify: `(lambda g: [g.subs(x, v) for v in solve(g.diff(x), x) if g.diff(x, 2).subs(x, v) > 0][0])(${fpy})`,
@@ -1730,12 +1783,12 @@ function tangent(r: Rng, lv: Level): Draft {
         ],
         hints: H(
           T(
-            "Urinmaning burchak koeffitsiyenti — $f'(x_0)$.",
-            "Угловой коэффициент касательной равен $f'(x_0)$.",
-            "The slope of the tangent is $f'(x_0)$.",
+            `Urinmaning burchak koeffitsiyenti — hosilaning $x_0 = ${x0}$ dagi qiymati: $k = f'(${x0})$.`,
+            `Угловой коэффициент касательной — значение производной в $x_0 = ${x0}$: $k = f'(${x0})$.`,
+            `The slope of the tangent is the derivative at $x_0 = ${x0}$: $k = f'(${x0})$.`,
           ),
-          S("$(ax^2 + bx + c)' = 2ax + b$"),
-          S(`$x_0 = ${x0}$`),
+          S(`$f'(x) = (${fx})' = ${der}$`),
+          S(`$f'(${x0}) = ${subst([2 * a, `\\cdot ${pN(x0)}`], [b, ''])}$`),
         ),
         verify: `(lambda g: g.diff(x).subs(x, ${x0}))(${fpy})`,
       },
@@ -1762,13 +1815,19 @@ function tangent(r: Rng, lv: Level): Draft {
           ),
         ],
         hints: H(
-          S("$y = f(x_0) + f'(x_0)(x - x_0)$"),
           T(
-            "$f(x_0)$ va $f'(x_0)$ ni hisoblang.",
-            "Вычислите $f(x_0)$ и $f'(x_0)$.",
-            "Compute $f(x_0)$ and $f'(x_0)$.",
+            `Urinma: $y = f(${x0}) + f'(${x0})(${poly([1, 'x'], [-x0, ''])})$; $Oy$ o'qida $x = 0$.`,
+            `Касательная: $y = f(${x0}) + f'(${x0})(${poly([1, 'x'], [-x0, ''])})$; на оси $Oy$ $x = 0$.`,
+            `The tangent is $y = f(${x0}) + f'(${x0})(${poly([1, 'x'], [-x0, ''])})$; on the $y$-axis $x = 0$.`,
           ),
-          T("$Oy$ o'qida $x = 0$.", 'На оси $Oy$ $x = 0$.', 'On the $y$-axis $x = 0$.'),
+          T(
+            `$f'(x) = ${der}$; $f(${x0})$ va $f'(${x0})$ ni hisoblang.`,
+            `$f'(x) = ${der}$; вычислите $f(${x0})$ и $f'(${x0})$.`,
+            `$f'(x) = ${der}$; compute $f(${x0})$ and $f'(${x0})$.`,
+          ),
+          S(
+            `$f(${x0}) = ${y0}$, $f'(${x0}) = ${k}$; $y(0) = f(x_0) - f'(x_0)\\cdot x_0 = ${y0} - ${pN(k)}\\cdot ${pN(x0)}$`,
+          ),
         ),
         verify: `(lambda g: (g - g.diff(x)*x).subs(x, ${x0}))(${fpy})`,
       },
@@ -1851,6 +1910,19 @@ function cone(r: Rng, lv: Level): Draft {
     `sqrt(${l}**2 - ${h}**2)*${l}`,
     `${R}*(${R} + sqrt(${R}**2 + ${h}**2))`,
   ];
+  const known = [`r = ${R},\\ l = ${l}`, `h = ${h},\\ l = ${l}`, `r = ${R},\\ h = ${h}`];
+  const miss = ['h', 'r', 'l'];
+  const sq = [
+    `h^2 = l^2 - r^2 = ${l}^2 - ${R}^2`,
+    `r^2 = l^2 - h^2 = ${l}^2 - ${h}^2`,
+    `l^2 = r^2 + h^2 = ${R}^2 + ${h}^2`,
+  ];
+  const sqVal = [`h^2 = ${h * h}`, `r^2 = ${R * R}`, `l^2 = ${l * l}`];
+  const bSub = [
+    `V = \\frac13\\pi\\cdot ${R}^2\\cdot ${h}`,
+    `S = \\pi\\cdot ${R}\\cdot ${l}`,
+    `S = \\pi\\cdot ${R}^2 + \\pi\\cdot ${R}\\cdot ${l}`,
+  ];
   return pair(
     conds[kind]!,
     {
@@ -1866,16 +1938,12 @@ function cone(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          "Konusning o'q kesimini chizing.",
-          'Нарисуйте осевое сечение конуса.',
-          'Draw the axial cross-section.',
+          `O'q kesimida radius, balandlik va yasovchi to'g'ri burchakli uchburchak hosil qiladi ($l$ — gipotenuza); berilgan: $${known[kind]}$.`,
+          `В осевом сечении радиус, высота и образующая образуют прямоугольный треугольник ($l$ — гипотенуза); дано: $${known[kind]}$.`,
+          `In the axial section the radius, height and slant height form a right triangle ($l$ is the hypotenuse); given: $${known[kind]}$.`,
         ),
-        S('$l^2 = r^2 + h^2$'),
-        T(
-          "Pifagor teoremasini qo'llang.",
-          'Примените теорему Пифагора.',
-          'Apply the Pythagorean theorem.',
-        ),
+        S(`$${sq[kind]}$`),
+        S(`$${sqVal[kind]}$`),
       ),
       verify: vfy[kind]!,
     },
@@ -1893,15 +1961,15 @@ function cone(r: Rng, lv: Level): Draft {
       ],
       hints: H(
         T(
-          "Avval yetishmayotgan o'lchamni toping.",
-          'Сначала найдите недостающий элемент.',
-          'First find the missing element.',
+          `${bFormula[kind]!.uz}: berilgan $${known[kind]}$, yetishmayotgan $${miss[kind]}$ ni Pifagor teoremasidan toping.`,
+          `${bFormula[kind]!.ru}: дано $${known[kind]}$, недостающее $${miss[kind]}$ найдите по теореме Пифагора.`,
+          `${bFormula[kind]!.en}: given $${known[kind]}$, find the missing $${miss[kind]}$ by Pythagoras.`,
         ),
-        bFormula[kind]!,
+        S(`$${sq[kind]}$`),
         T(
-          'Javobda $\\pi$ siz sonni yozing.',
-          'В ответ запишите число без $\\pi$.',
-          'Write the number without $\\pi$.',
+          `$${miss[kind]} = ${vals[kind]}$; $${bSub[kind]}$ — javobga $\\pi$ siz sonni yozing.`,
+          `$${miss[kind]} = ${vals[kind]}$; $${bSub[kind]}$ — в ответ запишите число без $\\pi$.`,
+          `$${miss[kind]} = ${vals[kind]}$; $${bSub[kind]}$ — give the number without $\\pi$.`,
         ),
       ),
       verify: bVfy[kind]!,
@@ -1949,16 +2017,12 @@ function pyramid(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Apofema — yon yoqning balandligi.',
-              'Апофема — высота боковой грани.',
-              'The apothem is the height of a lateral face.',
+              `Balandlik, apofema $${f}$ va asos tomonining yarmi to'g'ri burchakli uchburchak hosil qiladi; apofema — gipotenuza.`,
+              `Высота, апофема $${f}$ и половина стороны основания образуют прямоугольный треугольник; апофема — гипотенуза.`,
+              `The height, the apothem $${f}$ and half the base side form a right triangle; the apothem is the hypotenuse.`,
             ),
-            T(
-              'Asos markazidan tomongacha masofa tomonning yarmiga teng.',
-              'Расстояние от центра основания до стороны равно половине стороны.',
-              'The distance from the centre of the base to a side is half the side.',
-            ),
-            S(`$h = \\sqrt{${f}^2 - ${u}^2}$`),
+            S(`$\\frac{${a}}{2} = ${u}$, $h = \\sqrt{${f}^2 - ${u}^2}$`),
+            S(`$h^2 = ${f * f - u * u}$`),
           ),
           verify: `sqrt(${f}**2 - (S(${a})/2)**2)`,
         }
@@ -1979,16 +2043,12 @@ function pyramid(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              'Apofema — yon yoqning balandligi.',
-              'Апофема — высота боковой грани.',
-              'The apothem is the height of a lateral face.',
+              `Apofema — katetlari balandlik $${h}$ va asos tomonining yarmi bo'lgan to'g'ri burchakli uchburchakning gipotenuzasi.`,
+              `Апофема — гипотенуза прямоугольного треугольника с катетами: высота $${h}$ и половина стороны основания.`,
+              `The apothem is the hypotenuse of a right triangle whose legs are the height $${h}$ and half the base side.`,
             ),
-            T(
-              'Asos markazidan tomongacha masofa tomonning yarmiga teng.',
-              'Расстояние от центра основания до стороны равно половине стороны.',
-              'The distance from the centre of the base to a side is half the side.',
-            ),
-            S(`$f = \\sqrt{${h}^2 + ${u}^2}$`),
+            S(`$\\frac{${a}}{2} = ${u}$, $f = \\sqrt{${h}^2 + ${u}^2}$`),
+            S(`$f^2 = ${h * h + u * u}$`),
           ),
           verify: `sqrt(${h}**2 + (S(${a})/2)**2)`,
         },
@@ -2009,13 +2069,13 @@ function pyramid(r: Rng, lv: Level): Draft {
             S(`$V = \\frac13 a^2h = \\frac13\\cdot ${a * a}\\cdot ${h} = ${V}$`),
           ],
           hints: H(
-            T('Avval balandlikni toping.', 'Сначала найдите высоту.', 'First find the height.'),
             T(
-              '$V = \\frac13 S_{\\text{asos}}h$, $S_{\\text{asos}} = a^2$',
-              '$V = \\frac13 S_{\\text{осн}}h$, $S_{\\text{осн}} = a^2$',
-              '$V = \\frac13 S_{\\text{base}}h$, $S_{\\text{base}} = a^2$',
+              `$V = \\frac13 a^2h$, $a = ${a}$; balandlikni apofema $${f}$ va $\\frac{${a}}{2}$ orqali toping.`,
+              `$V = \\frac13 a^2h$, $a = ${a}$; высоту найдите через апофему $${f}$ и $\\frac{${a}}{2}$.`,
+              `$V = \\frac13 a^2h$ with $a = ${a}$; get the height from the apothem $${f}$ and $\\frac{${a}}{2}$.`,
             ),
-            S('$V = \\frac13 a^2h$'),
+            S(`$h = \\sqrt{${f}^2 - ${u}^2}$`),
+            S(`$h = ${h}$, $V = \\frac13\\cdot ${a * a}\\cdot ${h}$`),
           ),
           verify: `S(${a})**2*sqrt(${f}**2 - (S(${a})/2)**2)/3`,
         }
@@ -2040,17 +2100,13 @@ function pyramid(r: Rng, lv: Level): Draft {
               LAT((t) => `$S = a^2 + S_{\\text{${t}}} = ${a * a} + ${lat} = ${total}$`),
             ],
             hints: H(
-              T('Avval apofemani toping.', 'Сначала найдите апофему.', 'First find the apothem.'),
               T(
-                "Yon sirt — to'rtta teng uchburchak, har birining yuzi $\\frac12 af$.",
-                'Боковая поверхность — четыре равных треугольника площадью $\\frac12 af$.',
-                'The lateral surface is four equal triangles of area $\\frac12 af$.',
+                `To'la sirt = asos $${a}^2$ + to'rtta teng uchburchak ($\\frac12 af$). Avval apofemani $h = ${h}$ va $\\frac{${a}}{2}$ orqali toping.`,
+                `Полная поверхность = основание $${a}^2$ + четыре равных треугольника ($\\frac12 af$). Сначала найдите апофему по $h = ${h}$ и $\\frac{${a}}{2}$.`,
+                `Total surface = base $${a}^2$ + four equal triangles ($\\frac12 af$). First find the apothem from $h = ${h}$ and $\\frac{${a}}{2}$.`,
               ),
-              T(
-                "Asos yuzini $a^2$ ni qo'shing.",
-                'Прибавьте площадь основания $a^2$.',
-                'Add the base area $a^2$.',
-              ),
+              S(`$f = \\sqrt{${h}^2 + ${u}^2}$`),
+              S(`$f = ${f}$, $S = ${a}^2 + 2\\cdot ${a}\\cdot ${f}$`),
             ),
             verify: `S(${a})**2 + 2*${a}*sqrt(${h}**2 + (S(${a})/2)**2)`,
           }
@@ -2073,13 +2129,13 @@ function pyramid(r: Rng, lv: Level): Draft {
               ),
             ],
             hints: H(
-              T('Avval apofemani toping.', 'Сначала найдите апофему.', 'First find the apothem.'),
               T(
-                "Yon sirt — to'rtta teng uchburchak.",
-                'Боковая поверхность — четыре равных треугольника.',
-                'The lateral surface is four equal triangles.',
+                `Yon sirt — asosi $${a}$, balandligi apofema bo'lgan to'rtta teng uchburchak. Apofemani $h = ${h}$ va $\\frac{${a}}{2}$ orqali toping.`,
+                `Боковая поверхность — четыре равных треугольника с основанием $${a}$ и высотой-апофемой. Апофему найдите по $h = ${h}$ и $\\frac{${a}}{2}$.`,
+                `The lateral surface is four equal triangles with base $${a}$ and the apothem as height. Find the apothem from $h = ${h}$ and $\\frac{${a}}{2}$.`,
               ),
-              S('$S = 4\\cdot \\frac12 af$'),
+              S(`$f = \\sqrt{${h}^2 + ${u}^2}$`),
+              S(`$f = ${f}$, $S = 4\\cdot \\frac12\\cdot ${a}\\cdot ${f}$`),
             ),
             verify: `2*${a}*sqrt(${h}**2 + (S(${a})/2)**2)`,
           },
@@ -2139,12 +2195,16 @@ function box(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              "Diagonal kvadrati uch o'lcham kvadratlarining yig'indisiga teng.",
-              'Квадрат диагонали равен сумме квадратов трёх измерений.',
-              'The square of the diagonal is the sum of the squares of the three dimensions.',
+              `Diagonal kvadrati uch o'lcham $${a}$, $${b}$, $${c}$ kvadratlarining yig'indisiga teng.`,
+              `Квадрат диагонали равен сумме квадратов трёх измерений $${a}$, $${b}$, $${c}$.`,
+              `The square of the diagonal is the sum of the squares of the dimensions $${a}$, $${b}$, $${c}$.`,
             ),
-            S('$d^2 = a^2 + b^2 + c^2$'),
-            T('Ildiz chiqaring.', 'Извлеките корень.', 'Take the square root.'),
+            S(`$d^2 = ${a}^2 + ${b}^2 + ${c}^2 = ${a * a} + ${b * b} + ${c * c}$`),
+            T(
+              `$d^2 = ${d * d}$ — ildiz chiqaring.`,
+              `$d^2 = ${d * d}$ — извлеките корень.`,
+              `$d^2 = ${d * d}$ — take the square root.`,
+            ),
           ),
           verify: `sqrt(${a}**2 + ${b}**2 + ${c}**2)`,
         }
@@ -2161,12 +2221,12 @@ function box(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              "Diagonal kvadrati uch o'lcham kvadratlarining yig'indisiga teng.",
-              'Квадрат диагонали равен сумме квадратов трёх измерений.',
-              'The square of the diagonal is the sum of the squares of the three dimensions.',
+              `$d^2 = a^2 + b^2 + c^2$: $d = ${d}$, $a = ${a}$, $b = ${b}$ ma'lum — faqat $c$ noma'lum.`,
+              `$d^2 = a^2 + b^2 + c^2$: известны $d = ${d}$, $a = ${a}$, $b = ${b}$ — неизвестно только $c$.`,
+              `$d^2 = a^2 + b^2 + c^2$: $d = ${d}$, $a = ${a}$, $b = ${b}$ are known — only $c$ is unknown.`,
             ),
-            S('$d^2 = a^2 + b^2 + c^2$'),
-            S(`$c^2 = ${d}^2 - ${a}^2 - ${b}^2$`),
+            S(`$c^2 = ${d}^2 - ${a}^2 - ${b}^2 = ${d * d} - ${a * a} - ${b * b}$`),
+            S(`$c^2 = ${d * d - a * a - b * b}$`),
           ),
           verify: `sqrt(${d}**2 - ${a}**2 - ${b}**2)`,
         },
@@ -2188,16 +2248,12 @@ function box(r: Rng, lv: Level): Draft {
           ],
           hints: H(
             T(
-              "Avval uchinchi o'lchamni toping.",
-              'Сначала найдите третье измерение.',
-              'First find the third dimension.',
+              `$V = abc$: $${a}$ va $${b}$ ma'lum, uchinchi o'lchamni diagonal $${d}$ orqali toping.`,
+              `$V = abc$: $${a}$ и $${b}$ известны, третье измерение найдите через диагональ $${d}$.`,
+              `$V = abc$: $${a}$ and $${b}$ are known; get the third dimension from the diagonal $${d}$.`,
             ),
-            S('$V = abc$'),
-            T(
-              "Uchala o'lchamni ko'paytiring.",
-              'Перемножьте три измерения.',
-              'Multiply the three dimensions.',
-            ),
+            S(`$c = \\sqrt{${d}^2 - ${a}^2 - ${b}^2}$`),
+            S(`$c = ${c}$, $V = ${a}\\cdot ${b}\\cdot ${c}$`),
           ),
           verify: `S(${a})*${b}*sqrt(${d}**2 - ${a}**2 - ${b}**2)`,
         }
@@ -2223,16 +2279,26 @@ function box(r: Rng, lv: Level): Draft {
             S(`$S = 2(ab + bc + ac) = 2(${a * b} + ${b * c} + ${a * c}) = ${surf}$`),
           ],
           hints: H(
-            T(
-              "Parallelepipedning 6 ta yog'i — 3 juft teng to'rtburchak.",
-              'У параллелепипеда 6 граней — 3 пары равных прямоугольников.',
-              'A box has 6 faces — 3 pairs of equal rectangles.',
+            findDiag
+              ? T(
+                  `6 ta yoq — 3 juft teng to'rtburchak: $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+                  `6 граней — 3 пары равных прямоугольников: $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+                  `6 faces — 3 pairs of equal rectangles: $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+                )
+              : T(
+                  `$S = 2(ab + bc + ac)$: avval uchinchi o'lchamni diagonal $${d}$ orqali toping.`,
+                  `$S = 2(ab + bc + ac)$: сначала найдите третье измерение через диагональ $${d}$.`,
+                  `$S = 2(ab + bc + ac)$: first find the third dimension from the diagonal $${d}$.`,
+                ),
+            S(
+              findDiag
+                ? `$S = 2(${a}\\cdot ${b} + ${b}\\cdot ${c} + ${a}\\cdot ${c})$`
+                : `$c = \\sqrt{${d}^2 - ${a}^2 - ${b}^2}$`,
             ),
-            S('$S = 2(ab + bc + ac)$'),
-            T(
-              findDiag ? "O'lchamlarni formulaga qo'ying." : "Avval uchinchi o'lchamni toping.",
-              findDiag ? 'Подставьте измерения в формулу.' : 'Сначала найдите третье измерение.',
-              findDiag ? 'Substitute the dimensions.' : 'First find the third dimension.',
+            S(
+              findDiag
+                ? `$S = 2(${a * b} + ${b * c} + ${a * c})$`
+                : `$c = ${c}$, $S = 2(${a}\\cdot ${b} + ${b}\\cdot ${c} + ${a}\\cdot ${c})$`,
             ),
           ),
           verify: findDiag

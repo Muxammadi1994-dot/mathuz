@@ -977,6 +977,19 @@ const primes: SkillDef = {
               return `${d}=${f}\\cdot ${d / f}`;
             })(),
       );
+      const whyL = (l: 'uz' | 'ru' | 'en') =>
+        ds
+          .slice(0, 2)
+          .map((d, i) =>
+            d === 1
+              ? l === 'uz'
+                ? "$1$ tub emas (bo'luvchisi bitta)"
+                : l === 'ru'
+                  ? '$1$ не простое (один делитель)'
+                  : '$1$ is not prime (one divisor)'
+              : `$${why[i]}$`,
+          )
+          .join(', ');
       return mc(
         T(
           `$${list}$ sonlaridan qaysi biri tub son?`,
@@ -999,19 +1012,19 @@ const primes: SkillDef = {
         ],
         [
           T(
-            "Tub sonning nechta bo'luvchisi bor?",
-            'Сколько делителей у простого числа?',
-            'How many divisors does a prime have?',
+            `Tub sonning faqat ikkita bo'luvchisi bor. $${list}$ ning har birini $2, 3, 5, 7$ ga bo'linishga tekshiring.`,
+            `У простого числа ровно два делителя. Проверьте каждое из чисел $${list}$ на делимость на $2, 3, 5, 7$.`,
+            `A prime has exactly two divisors. Test each of $${list}$ for divisibility by $2, 3, 5, 7$.`,
           ),
           T(
-            "Har bir sonni $2, 3, 5, 7$ ga bo'linishga tekshiring.",
-            'Проверьте каждое число на делимость на $2, 3, 5, 7$.',
-            'Test each number for divisibility by $2, 3, 5, 7$.',
+            `Belgilar: oxirgi raqam juft — $2$ ga, $0$ yoki $5$ — $5$ ga, raqamlar yig'indisi $3$ ga bo'linsa — $3$ ga bo'linadi; $7$ ni alohida tekshiring. $${list}$ dan qaysi biri hech biriga bo'linmaydi?`,
+            `Признаки: последняя цифра чётная — делится на $2$, $0$ или $5$ — на $5$, сумма цифр кратна $3$ — на $3$; $7$ проверьте отдельно. Какое из $${list}$ не делится ни на одно из них?`,
+            `Tests: an even last digit means $2$, a last digit $0$ or $5$ means $5$, a digit sum divisible by $3$ means $3$; check $7$ separately. Which of $${list}$ passes none of them?`,
           ),
           T(
-            "Raqamlar yig'indisi $3$ ga bo'linsa, son $3$ ga bo'linadi; $7$ ga bo'linishni alohida tekshiring.",
-            'Если сумма цифр делится на $3$, число делится на $3$; делимость на $7$ проверьте отдельно.',
-            'If the digit sum is a multiple of $3$, so is the number; check $7$ separately.',
+            `Masalan: ${whyL('uz')} — qolganini tekshiring.`,
+            `Например: ${whyL('ru')} — проверьте остальные.`,
+            `For example: ${whyL('en')} — check the rest.`,
           ),
         ],
       );
@@ -1429,19 +1442,19 @@ const fractionReduce: SkillDef = {
         ],
         [
           T(
-            'Teng kasrlar qanday hosil qilinadi?',
-            'Как получают равные дроби?',
-            'How are equal fractions made?',
+            `$${fr(a, b)}$ ga teng kasr uning surati va maxrajini bir xil songa ko'paytirib hosil qilinadi.`,
+            `Дробь, равная $${fr(a, b)}$, получается умножением её числителя и знаменателя на одно и то же число.`,
+            `A fraction equal to $${fr(a, b)}$ comes from multiplying its numerator and denominator by the same number.`,
           ),
           T(
-            "Har bir variantni qisqartirib ko'ring.",
-            'Попробуйте сократить каждый вариант.',
-            'Try simplifying each option.',
+            `Har bir variantda: surat $${a}$ ga, maxraj $${b}$ ga bo'linadimi va bo'linmalar tengmi?`,
+            `Для каждого варианта: делится ли числитель на $${a}$, а знаменатель на $${b}$, и равны ли частные?`,
+            `For each option: is the numerator a multiple of $${a}$ and the denominator a multiple of $${b}$, with the same factor?`,
           ),
           T(
-            "Surat va maxrajga son qo'shish kasrni o'zgartiradi.",
-            'Прибавление числа к числителю и знаменателю меняет дробь.',
-            'Adding a number to top and bottom changes the fraction.',
+            `Har bir variantni qisqartiring — to'g'risi $${fr(a, b)}$ ga keladi. Surat va maxrajga bir xil son qo'shish kasrni o'zgartiradi.`,
+            `Сократите каждый вариант — верный сведётся к $${fr(a, b)}$. Прибавление одного числа к числителю и знаменателю меняет дробь.`,
+            `Reduce each option — the right one becomes $${fr(a, b)}$. Adding the same number to top and bottom changes the value.`,
           ),
         ],
         `Rational(${a * k}, ${b * k})`,
@@ -1576,19 +1589,25 @@ const fractionCompare: SkillDef = {
         ],
         [
           T(
-            'Maxrajlarga qarang — ular qanday?',
-            'Посмотрите на знаменатели — какие они?',
-            'Look at the denominators — what do you notice?',
+            `Barcha maxrajlar $${d}$ ga teng — faqat suratlarni solishtirish kifoya.`,
+            `Все знаменатели равны $${d}$ — достаточно сравнить числители.`,
+            `All the denominators are $${d}$ — comparing the numerators is enough.`,
           ),
           T(
-            'Bir xil maxrajda surati katta kasr katta.',
-            'При равных знаменателях больше дробь с большим числителем.',
-            'With equal denominators, the larger numerator gives the larger fraction.',
+            `Suratlar: $${fs.map(([x]) => x).join(';\\ ')}$; bir xil maxrajda surati katta kasr katta.`,
+            `Числители: $${fs.map(([x]) => x).join(';\\ ')}$; при равных знаменателях больше дробь с большим числителем.`,
+            `Numerators: $${fs.map(([x]) => x).join(',\\ ')}$; with equal denominators the larger numerator wins.`,
           ),
           T(
-            want === 'max' ? 'Eng katta suratni tanlang.' : 'Eng kichik suratni tanlang.',
-            want === 'max' ? 'Выберите наибольший числитель.' : 'Выберите наименьший числитель.',
-            want === 'max' ? 'Pick the largest numerator.' : 'Pick the smallest numerator.',
+            want === 'max'
+              ? `Shu suratlardan eng kattasini toping va uni $${d}$ ustiga yozing.`
+              : `Shu suratlardan eng kichigini toping va uni $${d}$ ustiga yozing.`,
+            want === 'max'
+              ? `Найдите наибольший из этих числителей и запишите его над $${d}$.`
+              : `Найдите наименьший из этих числителей и запишите его над $${d}$.`,
+            want === 'max'
+              ? `Find the largest of these numerators and put it over $${d}$.`
+              : `Find the smallest of these numerators and put it over $${d}$.`,
           ),
         ],
       );
@@ -1609,11 +1628,15 @@ const fractionCompare: SkillDef = {
           ),
         ],
         [
-          T('Suratlarga qarang.', 'Посмотрите на числители.', 'Look at the numerators.'),
           T(
-            "Butun ko'proq bo'lakka bo'linsa, har bo'lak kichrayadi.",
-            'Чем на большее число частей делят целое, тем меньше каждая часть.',
-            'The more pieces the whole is cut into, the smaller each piece.',
+            `Barcha suratlar $${a}$ ga teng — kasr kattaligi faqat maxrajga bog'liq.`,
+            `Все числители равны $${a}$ — величина дроби зависит только от знаменателя.`,
+            `All the numerators are $${a}$ — the size depends only on the denominator.`,
+          ),
+          T(
+            `Maxrajlar: $${fs.map(([, y]) => y).join(';\\ ')}$. Butun ko'proq bo'lakka bo'linsa, har bo'lak kichrayadi.`,
+            `Знаменатели: $${fs.map(([, y]) => y).join(';\\ ')}$. Чем на большее число частей делят целое, тем меньше каждая часть.`,
+            `Denominators: $${fs.map(([, y]) => y).join(',\\ ')}$. The more pieces the whole is cut into, the smaller each piece.`,
           ),
           T(
             want === 'max' ? 'Eng kichik maxrajni tanlang.' : 'Eng katta maxrajni tanlang.',
@@ -1633,6 +1656,7 @@ const fractionCompare: SkillDef = {
       const want = r.pick(['max', 'min'] as const);
       let L = 1;
       for (const [, y] of fs) L = (L * y) / gcd(L, y);
+      const dens = [...new Set(fs.map(([, y]) => y))].sort((x, y) => x - y);
       const conv = fs.map(([x, y]) => `${fr(x, y)}=${fr(x * (L / y), L)}`).join(',\\ ');
       return compareSkill(
         r,
@@ -1648,19 +1672,19 @@ const fractionCompare: SkillDef = {
         ],
         [
           T(
-            'Maxrajlar har xil — nima qilish kerak?',
-            'Знаменатели разные — что делать?',
-            'The denominators differ — what should you do?',
+            `Maxrajlar har xil ($${dens.join(';\\ ')}$) — kasrlarni umumiy maxrajga keltiring.`,
+            `Знаменатели разные ($${dens.join(';\\ ')}$) — приведите дроби к общему знаменателю.`,
+            `The denominators differ ($${dens.join(',\\ ')}$) — rewrite the fractions with a common denominator.`,
           ),
           T(
-            'Kasrlarni umumiy maxrajga keltiring (EKUK).',
-            'Приведите дроби к общему знаменателю (НОК).',
-            'Rewrite all fractions with a common denominator (LCM).',
+            `$${dens.join(';\\ ')}$ ning EKUKi $${L}$ — har bir kasrning surat va maxrajini mos songa ko'paytiring.`,
+            `НОК чисел $${dens.join(';\\ ')}$ равен $${L}$ — домножьте каждую дробь до знаменателя $${L}$.`,
+            `The LCM of $${dens.join(',\\ ')}$ is $${L}$ — scale each fraction up to the denominator $${L}$.`,
           ),
           T(
-            `Umumiy maxraj $${L}$; keyin suratlarni solishtiring.`,
-            `Общий знаменатель $${L}$; затем сравните числители.`,
-            `The common denominator is $${L}$; then compare numerators.`,
+            `$${conv}$ — endi suratlarni solishtiring.`,
+            `$${conv}$ — теперь сравните числители.`,
+            `$${conv}$ — now compare the numerators.`,
           ),
         ],
       );
@@ -1682,6 +1706,7 @@ const decimals: SkillDef = {
       let n = r.int(1, den * 3);
       if (n % 10 === 0) n += r.int(1, 9);
       const v = n / den;
+      const z = String(den).length - 1;
       return num(
         T(
           `$${fr(n, den)}$ ni o'nli kasr ko'rinishida yozing.`,
@@ -1703,19 +1728,19 @@ const decimals: SkillDef = {
         ],
         [
           T(
-            'Maxrajdagi nollar sonini sanang.',
-            'Посчитайте нули в знаменателе.',
-            'Count the zeros in the denominator.',
+            `$${den}$ da $${z}$ ta nol bor — verguldan keyin $${z}$ ta raqam bo'ladi.`,
+            `В $${den}$ ${z === 1 ? 'один нуль' : `$${z}$ нуля`} — после запятой будет $${z}$ ${z === 1 ? 'цифра' : 'цифры'}.`,
+            `$${den}$ has $${z}$ zero${z === 1 ? '' : 's'} — so $${z}$ digit${z === 1 ? '' : 's'} after the decimal point.`,
           ),
           T(
-            'Shuncha raqamni verguldan keyin yozish kerak.',
-            'Столько цифр должно быть после запятой.',
-            'That many digits go after the decimal point.',
+            `$${n}$ ning oxirgi $${z}$ ta raqami verguldan keyin turadi${String(n).length <= z ? ', raqamlar yetmasa, oldiga nol yozing' : ''}.`,
+            `Последние $${z}$ ${z === 1 ? 'цифра' : 'цифры'} числа $${n}$ встают после запятой${String(n).length <= z ? '; если цифр не хватает, допишите нули впереди' : ''}.`,
+            `The last $${z}$ digit${z === 1 ? '' : 's'} of $${n}$ go after the decimal point${String(n).length <= z ? '; if there are not enough digits, add zeros in front' : ''}.`,
           ),
           T(
-            'Raqamlar yetmasa, oldiga nol yozing.',
-            'Если цифр не хватает, допишите нули впереди.',
-            'If there are not enough digits, add zeros in front.',
+            `Butun qism $${Math.floor(n / den)}$, verguldan keyin: $${String(n % den).padStart(z, '0')}$.`,
+            `Целая часть $${Math.floor(n / den)}$, после запятой: $${String(n % den).padStart(z, '0')}$.`,
+            `Whole part $${Math.floor(n / den)}$, after the point: $${String(n % den).padStart(z, '0')}$.`,
           ),
         ],
         `Rational(${n}, ${den})`,
@@ -1732,6 +1757,7 @@ const decimals: SkillDef = {
           ? ["o'ndan birlargacha", 'до десятых', 'to the nearest tenth']
           : ['yuzdan birlargacha', 'до сотых', 'to the nearest hundredth'];
       const nextDigit = to === 10 ? Math.floor(N / 10) % 10 : N % 10;
+      const kept = to === 10 ? Math.floor(N / 100) % 10 : Math.floor(N / 10) % 10;
       return num(
         T(
           `$${dc(x)}$ sonini ${place[0]} yaxlitlang.`,
@@ -1753,19 +1779,25 @@ const decimals: SkillDef = {
         ],
         [
           T(
-            'Qaysi xonagacha yaxlitlash kerak?',
-            'До какого разряда округлять?',
-            'Which place do you round to?',
+            `$${dc(x)}$ ni ${place[0]} yaxlitlaymiz: qoldiriladigan oxirgi raqam — $${kept}$.`,
+            `Округляем $${dc(x)}$ ${place[1]}: последняя оставляемая цифра — $${kept}$.`,
+            `Rounding $${dp(x)}$ ${place[2]}: the last digit you keep is $${kept}$.`,
           ),
           T(
-            'Undan keyingi raqamga qarang.',
-            'Посмотрите на следующую за ним цифру.',
-            'Look at the digit right after it.',
+            `Undan keyingi raqam $${nextDigit}$: $5$ va undan katta bo'lsa — oshiriladi, kichik bo'lsa — o'zgarmaydi.`,
+            `Следующая за ней цифра $${nextDigit}$: если $5$ и больше — увеличиваем, если меньше — оставляем.`,
+            `The digit after it is $${nextDigit}$: $5$ or more rounds up, less than $5$ leaves it.`,
           ),
           T(
-            "$5$ va undan katta bo'lsa, oxirgi raqamni $1$ ga oshiring, keyingilarini tashlang.",
-            'Если $5$ и больше, увеличьте последнюю цифру на $1$, остальные отбросьте.',
-            'If it is $5$ or more, add $1$ to the last kept digit and drop the rest.',
+            nextDigit >= 5
+              ? `$${nextDigit} \\ge 5$: $${kept}$ ni $1$ ga oshiring va keyingi raqamlarni tashlang.`
+              : `$${nextDigit} < 5$: $${kept}$ ni qoldiring va keyingi raqamlarni tashlang.`,
+            nextDigit >= 5
+              ? `$${nextDigit} \\ge 5$: увеличьте $${kept}$ на $1$ и отбросьте следующие цифры.`
+              : `$${nextDigit} < 5$: оставьте $${kept}$ и отбросьте следующие цифры.`,
+            nextDigit >= 5
+              ? `$${nextDigit} \\ge 5$: add $1$ to $${kept}$ and drop the digits after it.`
+              : `$${nextDigit} < 5$: keep $${kept}$ and drop the digits after it.`,
           ),
         ],
         `floor(Rational(${N}, 1000)*${to} + Rational(1, 2))/${to}`,
@@ -1794,6 +1826,8 @@ const decimals: SkillDef = {
           ? ['eng kattasini', 'наибольшее', 'largest']
           : ['eng kichigini', 'наименьшее', 'smallest'];
       const pad = sorted.map((v) => (v / 1000).toFixed(3));
+      const padSh = sh.map((v) => (v / 1000).toFixed(3)).join(';\\ ');
+      const padShEn = sh.map((v) => (v / 1000).toFixed(3)).join(',\\ ');
       return mc(
         T(
           `$${lc}$ sonlaridan ${word[0]} toping.`,
@@ -1815,16 +1849,20 @@ const decimals: SkillDef = {
           ),
         ],
         [
-          T('Butun qismlar bir xilmi?', 'Целые части одинаковые?', 'Are the whole parts the same?'),
           T(
-            'Verguldan keyingi raqamlar sonini nol yozib tenglashtiring.',
-            'Уравняйте число цифр после запятой, дописав нули.',
-            'Add trailing zeros so all have three decimal places.',
+            `Hammasining butun qismi $${w}$ — verguldan keyingi raqamlarni xonama-xona solishtiring.`,
+            `У всех целая часть $${w}$ — сравнивайте цифры после запятой поразрядно.`,
+            `All whole parts are $${w}$ — compare the digits after the point place by place.`,
           ),
           T(
-            'Endi ularni oddiy natural sonlar kabi solishtiring.',
-            'Теперь сравните их как натуральные числа.',
-            'Now compare them like whole numbers.',
+            `Nol yozib, uchta o'nli raqamga tenglashtiring: $${padSh.replace(/\./g, '{,}')}$.`,
+            `Допишите нули до трёх знаков после запятой: $${padSh.replace(/\./g, '{,}')}$.`,
+            `Pad with zeros to three decimal places: $${padShEn}$.`,
+          ),
+          T(
+            `Vergulsiz solishtiring: $${sh.join(';\\ ')}$ — ${want === 'max' ? 'eng kattasi' : 'eng kichigi'} qaysi?`,
+            `Сравните без запятой: $${sh.join(';\\ ')}$ — какое ${want === 'max' ? 'наибольшее' : 'наименьшее'}?`,
+            `Compare without the point: $${sh.join(',\\ ')}$ — which is the ${want === 'max' ? 'largest' : 'smallest'}?`,
           ),
         ],
         `${want === 'max' ? 'Max' : 'Min'}(${vals.map((v) => `Rational(${v}, 1000)`).join(', ')})`,

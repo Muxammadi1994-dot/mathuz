@@ -343,19 +343,19 @@ export const rightTriangles: SkillDef = {
         ),
         [
           L(
-            "Sinus ta'rifini eslang.",
-            'Вспомните определение синуса.',
-            'Recall the definition of sine.',
+            `${m('\\sin A = \\frac{\\text{qarshi katet}}{\\text{gipotenuza}}')}. To'g'ri burchak ${m('C')} da: ${m(`BC = ${a * k}`)}, ${m(`AC = ${b * k}`)}, ${m(`AB = ${c * k}`)} dan qaysi biri ${m('A')} ga qarshi?`,
+            `${m('\\sin A = \\frac{\\text{прот. катет}}{\\text{гипотенуза}}')}. Прямой угол при ${m('C')}: какая из сторон ${m(`BC = ${a * k}`)}, ${m(`AC = ${b * k}`)}, ${m(`AB = ${c * k}`)} противолежит ${m('A')}?`,
+            `${m('\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}')}. With the right angle at ${m('C')}, which of ${m(`BC = ${a * k}`)}, ${m(`AC = ${b * k}`)}, ${m(`AB = ${c * k}`)} is opposite ${m('A')}?`,
           ),
           L(
-            `${m('\\sin = \\frac{\\text{qarshi}}{\\text{gipotenuza}}')}. ${m('A')} burchakka qaysi tomon qarshi?`,
-            `${m('\\sin = \\frac{\\text{прот.}}{\\text{гип.}}')}. Какая сторона противолежит ${m('A')}?`,
-            `${m('\\sin = \\frac{\\text{opp}}{\\text{hyp}}')}. Which side is opposite ${m('A')}?`,
+            `${m('A')} ga qarshi katet ${m(`BC = ${a * k}`)}; gipotenuza — to'g'ri burchak qarshisidagi ${m(`AB = ${c * k}`)}.`,
+            `Против ${m('A')} лежит ${m(`BC = ${a * k}`)}; гипотенуза — сторона против прямого угла, ${m(`AB = ${c * k}`)}.`,
+            `Opposite ${m('A')} is ${m(`BC = ${a * k}`)}; the hypotenuse, opposite the right angle, is ${m(`AB = ${c * k}`)}.`,
           ),
           L(
-            `${m(`\\frac{BC}{AB}`)} ni hisoblang va qisqartiring.`,
-            `Вычислите ${m(`\\frac{BC}{AB}`)} и сократите.`,
-            `Compute ${m(`\\frac{BC}{AB}`)} and simplify.`,
+            `${m(`\\sin A = \\frac{${a * k}}{${c * k}}`)} — ${k > 1 ? `${m(k)} ga qisqartiring` : 'qisqarishini tekshiring'}.`,
+            `${m(`\\sin A = \\frac{${a * k}}{${c * k}}`)} — ${k > 1 ? `сократите на ${m(k)}` : 'проверьте, сокращается ли дробь'}.`,
+            `${m(`\\sin A = \\frac{${a * k}}{${c * k}}`)} — ${k > 1 ? `reduce by ${m(k)}` : 'check whether it reduces'}.`,
           ),
         ],
         { answer: fracPlain(a, c), verify: `Rational(${a * k}, ${c * k})` },

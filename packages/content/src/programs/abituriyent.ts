@@ -1073,9 +1073,17 @@ function perm(r: Rng): Draft {
       S(`$${n}! = ${Array.from({ length: n }, (_, i) => n - i).join('\\cdot ')} = ${fact(n)}$`),
     ],
     H(
-      T("O'rin almashtirishlar soni.", 'Число перестановок.', 'The number of permutations.'),
-      S('$P_n = n!$'),
-      S(`$${n}!$`),
+      T(
+        `Barcha $${n}$ ta narsa tartib bilan joylashtiriladi — o'rin almashtirishlar soni $P_{${n}} = ${n}!$.`,
+        `Все $${n}$ предметов расставляются по порядку — число перестановок $P_{${n}} = ${n}!$.`,
+        `All $${n}$ items are put in order — the number of permutations $P_{${n}} = ${n}!$.`,
+      ),
+      T(
+        `1-o'ringa $${n}$ ta, 2-o'ringa $${n - 1}$ ta, ..., oxirgisiga $1$ ta tanlov.`,
+        `На 1-е место $${n}$ вариантов, на 2-е — $${n - 1}$, ..., на последнее — $1$.`,
+        `The 1st place has $${n}$ choices, the 2nd $${n - 1}$, ..., the last $1$.`,
+      ),
+      S(`$${n}! = ${Array.from({ length: n }, (_, i) => n - i).join('\\cdot ')}$`),
     ),
     withF(F(n)),
     { pos: true },
@@ -1223,8 +1231,14 @@ function dice(r: Rng): Draft {
   const atLeast = r.int(0, 2) === 0;
   const s = atLeast ? r.int(8, 11) : r.int(3, 11);
   let cnt = 0;
+  const fav: string[] = [];
   for (let a = 1; a <= 6; a++)
-    for (let b = 1; b <= 6; b++) if (atLeast ? a + b >= s : a + b === s) cnt++;
+    for (let b = 1; b <= 6; b++)
+      if (atLeast ? a + b >= s : a + b === s) {
+        cnt++;
+        fav.push(`(${a}, ${b})`);
+      }
+  const favPairs = fav.join(',\\ ');
   const D = pyRange(1, 6);
   return mcf(
     atLeast
@@ -1260,16 +1274,26 @@ function dice(r: Rng): Draft {
     ],
     H(
       T(
-        'Natijalar jadvalini tuzing ($6\\times 6$).',
-        'Составьте таблицу исходов ($6\\times 6$).',
-        'Draw the $6\\times 6$ outcome table.',
+        `$6\\times 6 = 36$ ta teng imkoniyatli $(a; b)$ juftlik bor ($(1; 2)$ va $(2; 1)$ — turli); $a + b ${atLeast ? '\\ge' : '='} ${s}$ bo'lganlarini sanang.`,
+        `Всего $6\\times 6 = 36$ равновозможных пар $(a; b)$ ($(1; 2)$ и $(2; 1)$ — разные); сосчитайте пары с $a + b ${atLeast ? '\\ge' : '='} ${s}$.`,
+        `There are $6\\times 6 = 36$ equally likely pairs $(a, b)$ ($(1, 2)$ and $(2, 1)$ differ); count those with $a + b ${atLeast ? '\\ge' : '='} ${s}$.`,
       ),
+      atLeast
+        ? T(
+            `Yig'indilarni alohida ko'ring: $${s}$, ..., $12$; har biri uchun $a$ ning mumkin qiymatlarini sanang.`,
+            `Разберите суммы $${s}$, ..., $12$ по отдельности; для каждой сосчитайте возможные $a$.`,
+            `Take the sums $${s}$, ..., $12$ one by one; for each count the possible values of $a$.`,
+          )
+        : T(
+            `$a + b = ${s}$ da $a$ $${Math.max(1, s - 6)}$ dan $${Math.min(6, s - 1)}$ gacha bo'ladi, $b = ${s} - a$.`,
+            `При $a + b = ${s}$ число $a$ меняется от $${Math.max(1, s - 6)}$ до $${Math.min(6, s - 1)}$, $b = ${s} - a$.`,
+            `For $a + b = ${s}$, $a$ runs from $${Math.max(1, s - 6)}$ to $${Math.min(6, s - 1)}$ and $b = ${s} - a$.`,
+          ),
       T(
-        '$(1; 2)$ va $(2; 1)$ — turli natijalar.',
-        '$(1; 2)$ и $(2; 1)$ — разные исходы.',
-        '$(1, 2)$ and $(2, 1)$ are different outcomes.',
+        `Qulay juftliklar: $${favPairs}$; $P = \\frac{m}{36}$.`,
+        `Благоприятные пары: $${favPairs}$; $P = \\frac{m}{36}$.`,
+        `Favourable pairs: $${favPairs}$; $P = \\frac{m}{36}$.`,
       ),
-      S(`$\\frac{m}{36}$`),
     ),
     `S([1 for a in ${D} for b in ${D} if a + b ${atLeast ? '>=' : '=='} ${s}].count(1))/36`,
   );
@@ -1317,6 +1341,16 @@ function digitNumbers(r: Rng): Draft {
             'three-digit numbers with distinct digits',
           );
     const naive = rep ? n ** 3 : n * (n - 1) * (n - 2);
+    const evens = digits.filter((d) => d % 2 === 0);
+    const evensL = `$${evens.join(',\\ ')}$`;
+    const evNz = evens.filter((d) => d !== 0).length;
+    const prodExpr = even
+      ? withZero
+        ? `${n - 1}\\cdot ${n - 2} + ${evNz}\\cdot ${n - 2}\\cdot ${n - 2}`
+        : `${evens.length}\\cdot ${n - 1}\\cdot ${n - 2}`
+      : rep
+        ? `${withZero ? n - 1 : n}\\cdot ${n}\\cdot ${n}`
+        : `${withZero ? n - 1 : n}\\cdot ${n - 1}\\cdot ${n - 2}`;
     return mcn(
       T(
         `$${dl}$ raqamlaridan nechta ${what.uz} son tuzish mumkin?`,
@@ -1352,18 +1386,22 @@ function digitNumbers(r: Rng): Draft {
       ],
       H(
         T(
-          "Ko'paytirish qoidasi: har bir o'ringa nechta variant bor?",
-          'Правило произведения: сколько вариантов на каждое место?',
-          'Product rule: how many choices for each place?',
+          `Ko'paytirish qoidasi: yuzlar, o'nlar va birlar o'rniga $${dl}$ dan nechta variant bor?${withZero ? " $0$ birinchi o'rinda turmaydi." : ''}${rep ? ' Raqamlar takrorlanishi mumkin.' : ''}`,
+          `Правило произведения: сколько вариантов из $${dl}$ на места сотен, десятков и единиц?${withZero ? ' $0$ не может стоять первым.' : ''}${rep ? ' Цифры могут повторяться.' : ''}`,
+          `Product rule: how many choices from $${dl}$ for the hundreds, tens and units?${withZero ? ' $0$ cannot be first.' : ''}${rep ? ' Digits may repeat.' : ''}`,
         ),
-        T("$0$ birinchi o'rinda turmaydi.", '$0$ не может стоять первым.', '$0$ cannot be first.'),
         even
           ? T(
-              'Oxirgi raqamdan boshlang.',
-              'Начните с последней цифры.',
-              'Start with the last digit.',
+              `Birlar raqamidan boshlang: u juft (${evensL}).${withZero ? " Birlar $0$ bo'lgan holatni alohida sanang." : ''}`,
+              `Начните с цифры единиц: она чётная (${evensL}).${withZero ? ' Случай «единицы $= 0$» считайте отдельно.' : ''}`,
+              `Start with the units digit: it is even (${evensL}).${withZero ? ' Count the case "units $= 0$" separately.' : ''}`,
             )
-          : T('Takrorlanish mumkinmi?', 'Можно ли повторять цифры?', 'May digits repeat?'),
+          : T(
+              `Yuzlar: $${withZero ? n - 1 : n}$ ta, o'nlar: $${rep ? n : withZero ? n - 1 : n - 1}$ ta, birlar: $${rep ? n : n - 2}$ ta variant.`,
+              `Сотни: $${withZero ? n - 1 : n}$ вариантов, десятки: $${rep ? n : withZero ? n - 1 : n - 1}$, единицы: $${rep ? n : n - 2}$.`,
+              `Hundreds: $${withZero ? n - 1 : n}$ choices, tens: $${rep ? n : withZero ? n - 1 : n - 1}$, units: $${rep ? n : n - 2}$.`,
+            ),
+        S(`$${prodExpr}$`),
       ),
       `[1 for a in ${list} for b in ${list} for c in ${list} if ${cond}].count(1)`,
       { pos: true },
@@ -1455,13 +1493,35 @@ function pairs(r: Rng): Draft {
       ),
     ],
     H(
-      T(
-        'Bitta element nechta juftlikda qatnashadi?',
-        'Во скольких парах участвует один элемент?',
-        'How many pairs does one element belong to?',
-      ),
-      T('Ikki marta sanalganmi?', 'Не посчитано ли дважды?', 'Was anything counted twice?'),
-      S(kind === 1 ? '$n(n - 1)$' : '$\\frac{n(n - 1)}{2}$'),
+      kind === 0
+        ? T(
+            `$${n}$ kishining har biri $${n - 1}$ kishi bilan qo'l beradi, lekin har bir qo'l berishda ikki kishi qatnashadi.`,
+            `Каждый из $${n}$ человек пожимает руку $${n - 1}$ людям, но в каждом рукопожатии участвуют двое.`,
+            `Each of the $${n}$ people shakes $${n - 1}$ hands, but every handshake involves two people.`,
+          )
+        : kind === 1
+          ? T(
+              `$${n}$ ta jamoaning har biri qolgan $${n - 1}$ ta jamoani uyida qabul qiladi.`,
+              `Каждая из $${n}$ команд принимает дома каждую из остальных $${n - 1}$.`,
+              `Each of the $${n}$ teams hosts each of the other $${n - 1}$ teams once.`,
+            )
+          : T(
+              `Vatar — $${n}$ ta nuqtadan olingan juftlik; uchlarining tartibi muhim emas.`,
+              `Хорда — пара из $${n}$ точек; порядок концов не важен.`,
+              `A chord is a pair of the $${n}$ points; the order of its ends does not matter.`,
+            ),
+      kind === 1
+        ? T(
+            `Tartib muhim (uy/mehmon): $A_{${n}}^2$ — har bir (uy egasi, mehmon) juftligi bitta o'yin.`,
+            `Порядок важен (дома/в гостях): $A_{${n}}^2$ — каждая пара (хозяин, гость) даёт один матч.`,
+            `Order matters (home/away): $A_{${n}}^2$ — each (host, guest) pair is one match.`,
+          )
+        : T(
+            `$${n}\\cdot ${n - 1}$ har bir juftlikni ikki marta sanaydi: $C_{${n}}^2$ kerak.`,
+            `$${n}\\cdot ${n - 1}$ считает каждую пару дважды: нужно $C_{${n}}^2$.`,
+            `$${n}\\cdot ${n - 1}$ counts every pair twice: you need $C_{${n}}^2$.`,
+          ),
+      S(kind === 1 ? `$${n}\\cdot ${n - 1}$` : `$\\frac{${n}\\cdot ${n - 1}}{2}$`),
     ),
     withF(kind === 1 ? `${F(n)}//${F(n - 2)}` : Cpy(n, 2)),
     { pos: true },
@@ -1753,23 +1813,37 @@ function shooters(r: Rng): Draft {
       ),
     ],
     H(
-      T(
-        'Hodisani oddiyroq hodisalar orqali yozing.',
-        'Выразите событие через более простые.',
-        'Express the event through simpler ones.',
-      ),
-      T(
-        "«Va» — ko'paytirish, bir-birini istisno qiluvchi «yoki» — qo'shish.",
-        '«И» — умножение, несовместное «или» — сложение.',
-        '"And" multiplies, a mutually exclusive "or" adds.',
-      ),
-      kind === 1
+      kind === 0
         ? T(
-            'Qarama-qarshi hodisadan foydalaning.',
-            'Используйте противоположное событие.',
-            'Use the complement.',
+            "«Rosa bitta» = (birinchisi tegadi va ikkinchisi tegmaydi) yoki (birinchisi tegmaydi va ikkinchisi tegadi); «va» — ko'paytirish, «yoki» — qo'shish.",
+            '«Ровно одна» = (первый попал и второй промахнулся) или (первый промахнулся и второй попал); «и» — умножение, «или» — сложение.',
+            '"Exactly one" = (first hits and second misses) or (first misses and second hits); "and" multiplies, "or" adds.',
           )
-        : S('$1 - p$'),
+        : kind === 1
+          ? T(
+              '«Kamida bitta» ning qarama-qarshisi — «ikkalasi ham tegmaydi».',
+              'Противоположное к «хотя бы одна» — «оба промахнулись».',
+              'The complement of "at least one" is "both miss".',
+            )
+          : T(
+              "«Ikkalasi ham» = birinchisi tegadi va ikkinchisi tegadi; o'qlar bog'liq emas — ehtimollar ko'paytiriladi.",
+              '«Обе» = первый попал и второй попал; выстрелы независимы — вероятности перемножаются.',
+              '"Both" = the first hits and the second hits; the shots are independent, so multiply.',
+            ),
+      TL3(
+        kind === 0
+          ? (d) => `$P = ${d(P1)}\\cdot ${d(1 - P2)} + ${d(P2)}\\cdot ${d(1 - P1)}$`
+          : kind === 1
+            ? (d) => `$P = 1 - ${d(1 - P1)}\\cdot ${d(1 - P2)}$`
+            : (d) => `$P = ${d(P1)}\\cdot ${d(P2)}$`,
+      ),
+      TL3(
+        kind === 0
+          ? (d) => `$${d(P1 * (1 - P2))} + ${d(P2 * (1 - P1))}$`
+          : kind === 1
+            ? (d) => `$1 - ${d((1 - P1) * (1 - P2))}$`
+            : () => `$\\frac{${p1}\\cdot ${p2}}{100}$`,
+      ),
     ),
     kind === 0
       ? `S(${p1})/10*(1 - S(${p2})/10) + S(${p2})/10*(1 - S(${p1})/10)`

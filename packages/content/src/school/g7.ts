@@ -1055,15 +1055,27 @@ const triangleCongruence: SkillDef = {
         ],
         [
           T(
-            'Nechta tomon va nechta burchak berilgan?',
-            'Сколько сторон и сколько углов дано?',
-            'How many sides and how many angles are given?',
+            `Berilgan: ${cond.uz} — ${['ikki tomon va bitta burchak', 'bitta tomon va ikki burchak', 'uchta tomon'][kind]}.`,
+            `Дано: ${cond.ru} — ${['две стороны и один угол', 'одна сторона и два угла', 'три стороны'][kind]}.`,
+            `Given: ${cond.en} — ${['two sides and one angle', 'one side and two angles', 'three sides'][kind]}.`,
           ),
-          T(
-            'Burchak berilgan tomonlar orasidami yoki ularga yopishganmi?',
-            'Угол лежит между данными сторонами или прилежит к стороне?',
-            'Is the angle between the given sides or adjacent to the given side?',
-          ),
+          [
+            T(
+              `$\\angle A = ${al}^\\circ$ $AB = ${a}$ va $AC = ${b}$ tomonlar orasidami?`,
+              `Лежит ли $\\angle A = ${al}^\\circ$ между сторонами $AB = ${a}$ и $AC = ${b}$?`,
+              `Is $\\angle A = ${al}^\\circ$ between the sides $AB = ${a}$ and $AC = ${b}$?`,
+            ),
+            T(
+              `$\\angle A = ${al}^\\circ$ va $\\angle B = ${be}^\\circ$ ikkalasi ham $AB = ${a}$ tomonga yopishganmi?`,
+              `Прилежат ли оба угла $\\angle A = ${al}^\\circ$ и $\\angle B = ${be}^\\circ$ к стороне $AB = ${a}$?`,
+              `Are both $\\angle A = ${al}^\\circ$ and $\\angle B = ${be}^\\circ$ adjacent to the side $AB = ${a}$?`,
+            ),
+            T(
+              `Burchaklar berilmagan, lekin uchala juft tomon teng: $${a}$, $${b}$, $${a + b - 2}$.`,
+              `Углы не даны, но равны все три пары сторон: $${a}$, $${b}$, $${a + b - 2}$.`,
+              `No angles are given, but all three pairs of sides are equal: $${a}$, $${b}$, $${a + b - 2}$.`,
+            ),
+          ][kind]!,
           T(
             'Uchta alomatni eslang: TBT, BTB, TTT.',
             'Вспомните три признака: СУС, УСУ, ССС.',
@@ -1095,16 +1107,16 @@ const triangleCongruence: SkillDef = {
           ],
           [
             T(
-              'Qaysi tomonlar mos keladi? Harflar tartibiga qarang.',
-              'Какие стороны соответствуют? Посмотрите на порядок букв.',
-              'Which sides correspond? Look at the order of letters.',
+              'Teng uchburchaklarda mos tomonlar va perimetrlar teng; harflar tartibi: $AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+              'У равных треугольников равны соответственные стороны и периметры; по порядку букв: $AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+              'Congruent triangles have equal corresponding sides and perimeters; by letter order: $AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
             ),
             T(
-              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
-              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
-              '$AB \\leftrightarrow DE$, $BC \\leftrightarrow EF$, $AC \\leftrightarrow DF$.',
+              `$DE = AB = ${a}$, $EF = BC = ${b}$, $P_{DEF} = ${P}$.`,
+              `$DE = AB = ${a}$, $EF = BC = ${b}$, $P_{DEF} = ${P}$.`,
+              `$DE = AB = ${a}$, $EF = BC = ${b}$, $P_{DEF} = ${P}$.`,
             ),
-            S(`$DF = P - DE - EF$`),
+            S(`$DF = P_{DEF} - DE - EF = ${P} - ${a} - ${b}$`),
           ],
           `${P} - ${a} - ${b}`,
         );
@@ -1188,20 +1200,16 @@ const triangleCongruence: SkillDef = {
         ],
         [
           T(
-            'Chizma chizing va teng kesmalarni belgilang.',
-            'Сделайте чертёж и отметьте равные отрезки.',
-            'Draw a figure and mark equal segments.',
+            `$O$ — ikkala kesmaning o'rtasi: $AO = OB = \\frac{${2 * m}}{2}$, $CO = OD = \\frac{${2 * n}}{2}$.`,
+            `$O$ — середина обоих отрезков: $AO = OB = \\frac{${2 * m}}{2}$, $CO = OD = \\frac{${2 * n}}{2}$.`,
+            `$O$ is the midpoint of both: $AO = OB = \\frac{${2 * m}}{2}$, $CO = OD = \\frac{${2 * n}}{2}$.`,
           ),
           T(
-            '$\\triangle AOC$ va $\\triangle BOD$ ni solishtiring — ular orasida qanday burchaklar bor?',
-            'Сравните $\\triangle AOC$ и $\\triangle BOD$ — какие углы между данными сторонами?',
-            'Compare $\\triangle AOC$ and $\\triangle BOD$ — what angles lie between the known sides?',
+            `$\\triangle AOC$ va $\\triangle BOD$: ikki tomon va ular orasidagi vertikal burchaklar teng (TBT), demak $BD = AC = ${c}$.`,
+            `$\\triangle AOC$ и $\\triangle BOD$: две стороны и вертикальные углы между ними равны (СУС), значит $BD = AC = ${c}$.`,
+            `$\\triangle AOC$ and $\\triangle BOD$: two sides and the vertical angles between them are equal (SAS), so $BD = AC = ${c}$.`,
           ),
-          T(
-            'Uchburchaklar teng, shuning uchun $BD = AC$.',
-            'Треугольники равны, поэтому $BD = AC$.',
-            'The triangles are congruent, so $BD = AC$.',
-          ),
+          S(`$P_{BOD} = OB + OD + BD = ${m} + ${n} + ${c}$`),
         ],
         `${2 * m}/2 + ${2 * n}/2 + ${c}`,
       );

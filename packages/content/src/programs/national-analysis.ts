@@ -10,6 +10,7 @@ import {
   H,
   S,
   T,
+  TL,
   fmt,
   frac,
   fracPlain,
@@ -70,20 +71,26 @@ function domainCount(r: Rng): Draft {
       ),
     ],
     H(
+      closed
+        ? T(
+            `Ikkala ildiz ostidagi ifoda manfiy emas: $${poly([1, 'x'], [-b, ''])} \\ge 0$ va $${poly([-1, 'x'], [a, ''])} \\ge 0$.`,
+            `Оба подкоренных выражения неотрицательны: $${poly([1, 'x'], [-b, ''])} \\ge 0$ и $${poly([-1, 'x'], [a, ''])} \\ge 0$.`,
+            `Both radicands must be non-negative: $${poly([1, 'x'], [-b, ''])} \\ge 0$ and $${poly([-1, 'x'], [a, ''])} \\ge 0$.`,
+          )
+        : T(
+            `Ildiz ostidagi ifoda $${poly([-1, 'x'], [a, ''])} \\ge 0$, logarifm argumenti esa $${poly([1, 'x'], [-b, ''])} > 0$ (qat'iy).`,
+            `Подкоренное выражение $${poly([-1, 'x'], [a, ''])} \\ge 0$, а аргумент логарифма $${poly([1, 'x'], [-b, ''])} > 0$ (строго).`,
+            `The radicand needs $${poly([-1, 'x'], [a, ''])} \\ge 0$ and the log argument $${poly([1, 'x'], [-b, ''])} > 0$ (strictly).`,
+          ),
       T(
-        'Har bir qismning shartini yozing.',
-        'Запишите условие для каждой части.',
-        'Write the condition for each part.',
+        `$x \\le ${a}$ va $x ${closed ? '\\ge' : '>'} ${b}$, ya'ni $x \\in ${closed ? '[' : '('}${b}, ${a}]$.`,
+        `$x \\le ${a}$ и $x ${closed ? '\\ge' : '>'} ${b}$, т. е. $x \\in ${closed ? '[' : '('}${b}, ${a}]$.`,
+        `$x \\le ${a}$ and $x ${closed ? '\\ge' : '>'} ${b}$, i.e. $x \\in ${closed ? '[' : '('}${b}, ${a}]$.`,
       ),
       T(
-        "Logarifm argumenti qat'iy musbat, ildiz ostidagi ifoda manfiy emas.",
-        'Аргумент логарифма строго положителен, подкоренное выражение неотрицательно.',
-        'A log argument is strictly positive; a radicand is non-negative.',
-      ),
-      T(
-        'Chegaralar kiradimi — tekshiring.',
-        'Проверьте, входят ли концы.',
-        'Check whether the endpoints are included.',
+        `$${closed ? b : b + 1}$ dan $${a}$ gacha butun sonlarni sanang${closed ? ' (ikkala uchi ham kiradi)' : ` ($${b}$ kirmaydi)`}.`,
+        `Сосчитайте целые числа от $${closed ? b : b + 1}$ до $${a}$${closed ? ' (оба конца входят)' : ` ($${b}$ не входит)`}.`,
+        `Count the integers from $${closed ? b : b + 1}$ to $${a}$${closed ? ' (both ends included)' : ` ($${b}$ is excluded)`}.`,
       ),
     ),
     `[1 for v in ${pyRange(b - 3, a + 3)} if ${closed ? `v >= ${b}` : `v > ${b}`} and v <= ${a}].count(1)`,
@@ -197,9 +204,17 @@ function parabolaExt(r: Rng): Draft {
       ),
     ],
     H(
-      T('Parabola uchini toping.', 'Найдите вершину параболы.', 'Find the vertex of the parabola.'),
-      S('$x_0 = -\\frac{b}{2a}$'),
-      S(`$y(${p})$`),
+      T(
+        `$a = ${a} ${min ? '> 0' : '< 0'}$, shuning uchun eng ${min ? 'kichik' : 'katta'} qiymat parabola uchida: $x_0 = -\\frac{b}{2a}$.`,
+        `$a = ${a} ${min ? '> 0' : '< 0'}$, поэтому ${min ? 'наименьшее' : 'наибольшее'} значение — в вершине параболы: $x_0 = -\\frac{b}{2a}$.`,
+        `$a = ${a} ${min ? '> 0' : '< 0'}$, so the ${min ? 'least' : 'greatest'} value is at the vertex: $x_0 = -\\frac{b}{2a}$.`,
+      ),
+      S(`$x_0 = \\frac{${a > 0 ? -b : b}}{${Math.abs(2 * a)}}$`),
+      T(
+        `$x_0 = ${p}$; $y(${p})$ ni hisoblang — javob nuqta emas, qiymat.`,
+        `$x_0 = ${p}$; вычислите $y(${p})$ — ответ значение, а не точка.`,
+        `$x_0 = ${p}$; compute $y(${p})$ — the answer is the value, not the point.`,
+      ),
     ),
     `(lambda f: f.subs(x, solve(f.diff(x), x)[0]))(${quadPy(a, b, c)})`,
   );
@@ -227,13 +242,13 @@ function simpleIntegral(r: Rng): Draft {
       S(`$F(${hi}) - F(${lo}) = ${F(hi)} - ${par(F(lo))} = ${val}$`),
     ],
     H(
-      T("Boshlang'ich funksiyani toping.", 'Найдите первообразную.', 'Find an antiderivative.'),
-      S('$\\int x^n dx = \\frac{x^{n+1}}{n + 1}$'),
       T(
-        'Nyuton–Leybnits formulasi: $F(b) - F(a)$.',
-        'Формула Ньютона–Лейбница: $F(b) - F(a)$.',
-        'Newton–Leibniz: $F(b) - F(a)$.',
+        `$${quad(a, b, c)}$ ning boshlang'ich funksiyasini hadma-had toping ($\\int x^n dx = \\frac{x^{n+1}}{n + 1}$), keyin $F(${hi}) - F(${lo})$.`,
+        `Найдите первообразную $${quad(a, b, c)}$ почленно ($\\int x^n dx = \\frac{x^{n+1}}{n + 1}$), затем $F(${hi}) - F(${lo})$.`,
+        `Integrate $${quad(a, b, c)}$ term by term ($\\int x^n dx = \\frac{x^{n+1}}{n + 1}$), then take $F(${hi}) - F(${lo})$.`,
       ),
+      S(`$F(x) = ${poly([a / 3, 'x^3'], [b / 2, 'x^2'], [c, 'x'])}$`),
+      S(`$F(${hi}) = ${F(hi)}$, $F(${lo}) = ${F(lo)}$`),
     ),
     `${quadPy(a, b, c)}.integrate((x, ${lo}, ${hi}))`,
   );
@@ -272,19 +287,19 @@ function extremumPoint(r: Rng): Draft {
       ],
       H(
         T(
-          'Hosilani nolga tenglang.',
-          'Приравняйте производную к нулю.',
-          'Set the derivative to zero.',
+          `Hosilani nolga tenglang: $f'(x) = ${quad(3, 2 * B, Cc)} = 0$.`,
+          `Приравняйте производную к нулю: $f'(x) = ${quad(3, 2 * B, Cc)} = 0$.`,
+          `Set the derivative to zero: $f'(x) = ${quad(3, 2 * B, Cc)} = 0$.`,
         ),
         T(
-          'Kritik nuqtalarda hosila ishorasini tekshiring.',
-          'Проверьте знак производной около критических точек.',
-          'Check the sign of the derivative around the critical points.',
+          `Ko'paytuvchilarga ajrating: $f'(x) = 3${xm(p)}${xm(q)}$; ildizlar atrofida ishorani tekshiring.`,
+          `Разложите: $f'(x) = 3${xm(p)}${xm(q)}$; проверьте знак около корней.`,
+          `Factor: $f'(x) = 3${xm(p)}${xm(q)}$; check the sign around the roots.`,
         ),
         T(
-          'Maksimum — kichik ildiz (bosh koeffitsiyent musbat).',
-          'Максимум — в меньшем корне (старший коэффициент положителен).',
-          'The maximum is at the smaller root (positive leading coefficient).',
+          `$f'$ ishoralari: $+,\\ -,\\ +$ — ${askMax ? `maksimum $+$ dan $-$ ga o'tishda, ya'ni kichik ildizda` : `minimum $-$ dan $+$ ga o'tishda, ya'ni katta ildizda`}.`,
+          `Знаки $f'$: $+,\\ -,\\ +$ — ${askMax ? 'максимум при смене $+$ на $-$, т. е. в меньшем корне' : 'минимум при смене $-$ на $+$, т. е. в большем корне'}.`,
+          `Signs of $f'$: $+,\\ -,\\ +$ — ${askMax ? 'the maximum is where $+$ turns into $-$, at the smaller root' : 'the minimum is where $-$ turns into $+$, at the larger root'}.`,
         ),
       ),
       `${askMax ? 'Min' : 'Max'}(*solve(${cubicPy(1, B, Cc, d)}.diff(x), x))`,
@@ -326,17 +341,16 @@ function segmentMax(r: Rng): Draft {
       ),
     ],
     H(
-      T('Kritik nuqtalarni toping.', 'Найдите критические точки.', 'Find the critical points.'),
       T(
-        'Faqat kesmadagi kritik nuqtalarni oling.',
-        'Берите только критические точки внутри отрезка.',
-        'Keep only the critical points inside the segment.',
+        `Kritik nuqtalar: $f'(x) = 3(x^2 - ${m * m}) = 0$; eng ${askMax ? 'katta' : 'kichik'} qiymat ularda yoki $[${A}; ${B}]$ uchlarida bo'ladi.`,
+        `Критические точки: $f'(x) = 3(x^2 - ${m * m}) = 0$; ${askMax ? 'наибольшее' : 'наименьшее'} значение — в них или на концах $[${A}; ${B}]$.`,
+        `Critical points: $f'(x) = 3(x^2 - ${m * m}) = 0$; the ${askMax ? 'greatest' : 'least'} value is at one of them or at an end of $[${A}, ${B}]$.`,
       ),
-      T(
-        'Ularda va uchlarda qiymatlarni solishtiring.',
-        'Сравните значения в них и на концах.',
-        'Compare the values there and at the endpoints.',
+      TL(
+        (l) =>
+          `$x = \\pm ${m}$; ${l === 'uz' ? 'tekshiriladigan nuqtalar' : l === 'ru' ? 'проверяемые точки' : 'the points to check are'}: $${pts.join(l === 'en' ? ',\\ ' : ';\\ ')}$.`,
       ),
+      S(`$f(${A}) = ${f(A)}$, $f(${B}) = ${f(B)}$`),
     ),
     `(lambda f: ${askMax ? 'Max' : 'Min'}(*[f.subs(x, v) for v in [${A}, ${B}] + [w for w in solve(f.diff(x), x) if w > ${A} and w < ${B}]]))(${cubicPy(1, 0, -3 * m * m, c)})`,
   );
@@ -403,12 +417,20 @@ function decreasingCount(r: Rng): Draft {
         ),
       ],
       H(
-        T('Hosilani toping.', 'Найдите производную.', 'Find the derivative.'),
-        S("$f'(x) \\ge 0$"),
         T(
-          'Kesmadagi butun sonlarni sanang.',
-          'Посчитайте целые числа отрезка.',
-          'Count the integers in the segment.',
+          `Funksiya $f'(x) \\ge 0$ bo'lgan joyda o'sadi: $f'(x) = ${quad(-3, -2 * B, -Cc)}$.`,
+          `Функция возрастает там, где $f'(x) \\ge 0$: $f'(x) = ${quad(-3, -2 * B, -Cc)}$.`,
+          `The function increases where $f'(x) \\ge 0$: $f'(x) = ${quad(-3, -2 * B, -Cc)}$.`,
+        ),
+        T(
+          `$f'(x) = -3${xm(p)}${xm(q)} \\ge 0$ — bosh koeffitsiyent manfiy, demak ildizlar orasida.`,
+          `$f'(x) = -3${xm(p)}${xm(q)} \\ge 0$ — старший коэффициент отрицателен, значит, между корнями.`,
+          `$f'(x) = -3${xm(p)}${xm(q)} \\ge 0$ — the leading coefficient is negative, so between the roots.`,
+        ),
+        T(
+          `O'sish oralig'i $[${p}; ${q}]$ — undagi butun sonlarni sanang.`,
+          `Промежуток возрастания $[${p}; ${q}]$ — сосчитайте целые числа в нём.`,
+          `The increasing interval is $[${p}, ${q}]$ — count the integers in it.`,
         ),
       ),
       `[1 for v in ${pyRange(p - 3, q + 3)} if ${cubicPy(-1, -B, -Cc, d)}.diff(x).subs(x, v) >= 0].count(1)`,
@@ -438,12 +460,20 @@ function decreasingCount(r: Rng): Draft {
       ),
     ],
     H(
-      T('Hosilani toping.', 'Найдите производную.', 'Find the derivative.'),
-      S("$f'(x) \\le 0$"),
       T(
-        'Kesmadagi butun sonlarni sanang.',
-        'Посчитайте целые числа отрезка.',
-        'Count the integers in the segment.',
+        `Funksiya $f'(x) \\le 0$ bo'lgan joyda kamayadi: $f'(x) = ${quad(3, 2 * B, Cc)}$.`,
+        `Функция убывает там, где $f'(x) \\le 0$: $f'(x) = ${quad(3, 2 * B, Cc)}$.`,
+        `The function decreases where $f'(x) \\le 0$: $f'(x) = ${quad(3, 2 * B, Cc)}$.`,
+      ),
+      T(
+        `$f'(x) = 3${xm(p)}${xm(q)} \\le 0$ — ildizlar orasida.`,
+        `$f'(x) = 3${xm(p)}${xm(q)} \\le 0$ — между корнями.`,
+        `$f'(x) = 3${xm(p)}${xm(q)} \\le 0$ — between the roots.`,
+      ),
+      T(
+        `Kamayish oralig'i $[${p}; ${q}]$ — undagi butun sonlarni sanang.`,
+        `Промежуток убывания $[${p}; ${q}]$ — сосчитайте целые числа в нём.`,
+        `The decreasing interval is $[${p}, ${q}]$ — count the integers in it.`,
       ),
     ),
     `[1 for v in ${pyRange(p - 3, q + 3)} if ${cubicPy(1, B, Cc, d)}.diff(x).subs(x, v) <= 0].count(1)`,
@@ -475,16 +505,16 @@ function areaParabola(r: Rng): Draft {
       ],
       H(
         T(
-          'Kesishish nuqtalarini toping.',
-          'Найдите точки пересечения.',
-          'Find the intersection points.',
+          `Chegaralar — kesishish nuqtalari: $x^2 = ${cv(k, 'x')}$.`,
+          `Пределы — точки пересечения: $x^2 = ${cv(k, 'x')}$.`,
+          `The limits are the intersection points: $x^2 = ${cv(k, 'x')}$.`,
         ),
         T(
-          'Yuqoridagi funksiyadan pastdagisini ayiring.',
-          'Из верхней функции вычтите нижнюю.',
-          'Subtract the lower function from the upper one.',
+          `$x = 0$ va $x = ${k}$; oraliqda $y = ${cv(k, 'x')}$ yuqorida: $S = \\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx$.`,
+          `$x = 0$ и $x = ${k}$; на промежутке выше прямая $y = ${cv(k, 'x')}$: $S = \\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx$.`,
+          `$x = 0$ and $x = ${k}$; between them $y = ${cv(k, 'x')}$ is on top: $S = \\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx$.`,
         ),
-        S(`$\\int_0^{${k}} (${cv(k, 'x')} - x^2)\\,dx$`),
+        S(`$S = \\frac{${k ** 3}}{2} - \\frac{${k ** 3}}{3}$`),
       ),
       `(${k}*x - x**2).integrate((x, 0, ${k}))`,
     );
@@ -510,12 +540,16 @@ function areaParabola(r: Rng): Draft {
     ],
     H(
       T(
-        'Parabolaning $Ox$ bilan kesishish nuqtalari.',
-        'Точки пересечения параболы с $Ox$.',
-        'Where the parabola meets the $x$-axis.',
+        `Chegaralar — parabolaning $Ox$ bilan kesishish nuqtalari: $${m * m} - x^2 = 0$.`,
+        `Пределы — точки пересечения параболы с $Ox$: $${m * m} - x^2 = 0$.`,
+        `The limits are where the parabola meets the $x$-axis: $${m * m} - x^2 = 0$.`,
       ),
-      T('Simmetriyadan foydalaning.', 'Воспользуйтесь симметрией.', 'Use symmetry.'),
-      S(`$2\\int_0^{${m}} (${m * m} - x^2)\\,dx$`),
+      T(
+        `$x = \\pm ${m}$; simmetriya bo'yicha $S = 2\\int_0^{${m}} (${m * m} - x^2)\\,dx$.`,
+        `$x = \\pm ${m}$; по симметрии $S = 2\\int_0^{${m}} (${m * m} - x^2)\\,dx$.`,
+        `$x = \\pm ${m}$; by symmetry $S = 2\\int_0^{${m}} (${m * m} - x^2)\\,dx$.`,
+      ),
+      S(`$S = 2\\left(${m ** 3} - \\frac{${m ** 3}}{3}\\right)$`),
     ),
     `(${m * m} - x**2).integrate((x, -${m}, ${m}))`,
   );
@@ -597,16 +631,16 @@ function areaBetween(r: Rng): Draft {
     ],
     H(
       T(
-        'Kesishish nuqtalarini toping.',
-        'Найдите точки пересечения.',
-        'Find the intersection points.',
+        `Kesishish nuqtalari: $x^2 = ${line}$, ya'ni $${quad(1, -k, -m)} = 0$.`,
+        `Точки пересечения: $x^2 = ${line}$, т. е. $${quad(1, -k, -m)} = 0$.`,
+        `Intersection points: $x^2 = ${line}$, i.e. $${quad(1, -k, -m)} = 0$.`,
       ),
       T(
-        "Oraliqda to'g'ri chiziq paraboladan yuqorida.",
-        'На промежутке прямая выше параболы.',
-        'On the interval the line lies above the parabola.',
+        `$x_1 = ${r1}$, $x_2 = ${r2}$; oraliqda to'g'ri chiziq yuqorida: $S = \\int_{${r1}}^{${r2}} (${line} - x^2)\\,dx$.`,
+        `$x_1 = ${r1}$, $x_2 = ${r2}$; на промежутке прямая выше: $S = \\int_{${r1}}^{${r2}} (${line} - x^2)\\,dx$.`,
+        `$x_1 = ${r1}$, $x_2 = ${r2}$; the line is on top: $S = \\int_{${r1}}^{${r2}} (${line} - x^2)\\,dx$.`,
       ),
-      S('$S = \\frac{(x_2 - x_1)^3}{6}$'),
+      S(`$S = \\frac{(x_2 - x_1)^3}{6} = \\frac{${L}^3}{6}$`),
     ),
     `(${pN(k)}*x ${sN(m)} - x**2).integrate((x, ${r1}, ${r2}))`,
   );
@@ -674,16 +708,16 @@ function optimize(r: Rng): Draft {
       ],
       H(
         T(
-          "Tomonlarni bitta o'zgaruvchi orqali yozing.",
-          'Выразите стороны через одну переменную.',
-          'Write the sides with one variable.',
+          `Bir tomon $x$ bo'lsa, ikkinchisi $${P / 2} - x$ (perimetrning yarmi minus $x$).`,
+          `Если одна сторона $x$, то другая $${P / 2} - x$ (полупериметр минус $x$).`,
+          `If one side is $x$, the other is $${P / 2} - x$ (half the perimeter minus $x$).`,
         ),
+        S(`$S(x) = x(${P / 2} - x)$, $S'(x) = ${P / 2} - 2x$`),
         T(
-          'Hosilani nolga tenglang.',
-          'Приравняйте производную к нулю.',
-          'Set the derivative to zero.',
+          `$S'(x) = 0$ da $x = ${P / 4}$ — tomoni $${P / 4}$ bo'lgan kvadrat.`,
+          `$S'(x) = 0$ при $x = ${P / 4}$ — квадрат со стороной $${P / 4}$.`,
+          `$S'(x) = 0$ at $x = ${P / 4}$ — a square with side $${P / 4}$.`,
         ),
-        T('Javob — kvadrat.', 'Ответ — квадрат.', 'The answer is a square.'),
       ),
       `(lambda f: f.subs(x, solve(f.diff(x), x)[0]))(x*(${P / 2} - x))`,
       { pos: true },
@@ -774,16 +808,16 @@ function monotoneParam(r: Rng): Draft {
     ],
     H(
       T(
-        "Barcha $x$ uchun $f'(x) \\ge 0$ bo'lishi kerak.",
-        "Нужно $f'(x) \\ge 0$ при всех $x$.",
-        "We need $f'(x) \\ge 0$ for all $x$.",
+        `Barcha $x$ uchun $f'(x) = 3x^2 ${b < 0 ? '-' : '+'} ${cv(Math.abs(2 * b), 'x')} + c \\ge 0$ bo'lishi kerak.`,
+        `Нужно $f'(x) = 3x^2 ${b < 0 ? '-' : '+'} ${cv(Math.abs(2 * b), 'x')} + c \\ge 0$ при всех $x$.`,
+        `We need $f'(x) = 3x^2 ${b < 0 ? '-' : '+'} ${cv(Math.abs(2 * b), 'x')} + c \\ge 0$ for all $x$.`,
       ),
       T(
-        'Bosh koeffitsiyenti musbat kvadrat uchhad — diskriminantga qarang.',
-        'Квадратный трёхчлен с положительным старшим коэффициентом — смотрите на дискриминант.',
-        'A quadratic with positive leading coefficient — look at the discriminant.',
+        `Bosh koeffitsiyent $3 > 0$, shuning uchun $D \\le 0$ kerak: $\\frac{D}{4} = ${pN(b)}^2 - 3c$.`,
+        `Старший коэффициент $3 > 0$, поэтому нужно $D \\le 0$: $\\frac{D}{4} = ${pN(b)}^2 - 3c$.`,
+        `The leading coefficient $3 > 0$, so we need $D \\le 0$: $\\frac{D}{4} = ${pN(b)}^2 - 3c$.`,
       ),
-      S(`$${b * b} - 3c \\le 0$`),
+      S(`$${b * b} - 3c \\le 0 \\Rightarrow c \\ge ${frac(b * b, 3)}$`),
     ),
     `Min(*[v for v in ${pyRange(0, b * b + 2)} if (2*${b})**2 - 12*v <= 0])`,
   );
@@ -835,12 +869,12 @@ function powers(r: Rng): Draft {
       ],
       H(
         T(
-          'Hammasini bitta asosga keltiring.',
-          'Приведите всё к одному основанию.',
-          'Bring everything to one base.',
+          `Hammasini $${a}$ asosga keltiring: $${A2} = ${a}^2$, $${A3} = ${a}^3$.`,
+          `Приведите всё к основанию $${a}$: $${A2} = ${a}^2$, $${A3} = ${a}^3$.`,
+          `Write everything with base $${a}$: $${A2} = ${a}^2$, $${A3} = ${a}^3$.`,
         ),
-        S('$a^m\\cdot a^n = a^{m+n},\\ \\frac{a^m}{a^n} = a^{m-n}$'),
-        S(`$${a}^{${e}}$`),
+        S(`$${A2}^{${n}} = ${a}^{${2 * n}}$, $${A3}^{${k}} = ${a}^{${3 * k}}$`),
+        S(`$${a}^{${m} + ${2 * n} - ${3 * k}} = ${a}^{${e}}$`),
       ),
       `S(${a})**${m}*${A2}**${n}/S(${A3})**${k}`,
     );
@@ -880,13 +914,17 @@ function linFrac(r: Rng): Draft {
         ),
       ],
       H(
-        T('Maxrajlardan qutuling.', 'Избавьтесь от знаменателей.', 'Clear the denominators.'),
         T(
-          "Minus qavs oldida — ishoralarga e'tibor bering.",
-          'Минус перед скобкой — следите за знаками.',
-          'A minus before a bracket — watch the signs.',
+          `Maxrajlardan qutuling: ikkala tomonni $${m * n}$ ga ko'paytiring.`,
+          `Избавьтесь от знаменателей: умножьте обе части на $${m * n}$.`,
+          `Clear the denominators: multiply both sides by $${m * n}$.`,
         ),
-        S(`$${n}(${t1}) - ${m}(${t2}) = ${k * m * n}$`),
+        T(
+          `$${n}(${t1}) - ${m}(${t2}) = ${k * m * n}$ — qavs oldidagi minus ishorani almashtiradi.`,
+          `$${n}(${t1}) - ${m}(${t2}) = ${k * m * n}$ — минус перед скобкой меняет знаки.`,
+          `$${n}(${t1}) - ${m}(${t2}) = ${k * m * n}$ — the minus before the bracket flips the signs.`,
+        ),
+        S(`$${poly([n - m, 'x'], [n * p + m * q, ''])} = ${k * m * n}$`),
       ),
       `solve(Eq((x ${sN(p)})/S(${m}) - (x -${pN(q)})/S(${n}), ${k}), x)[0]`,
     );
@@ -928,19 +966,19 @@ function linSystem(r: Rng): Draft {
       ],
       H(
         T(
-          "Bitta o'zgaruvchini yo'qoting.",
-          'Исключите одну переменную.',
-          'Eliminate one variable.',
+          `$y$ ni yo'qoting: uning koeffitsiyentlari $${b}$ va $${d}$.`,
+          `Исключите $y$: его коэффициенты $${b}$ и $${d}$.`,
+          `Eliminate $y$: its coefficients are $${b}$ and $${d}$.`,
         ),
         T(
-          "Tenglamalarni mos songa ko'paytirib qo'shing.",
-          'Умножьте уравнения на подходящие числа и сложите.',
-          'Multiply the equations by suitable numbers and add.',
+          `Birinchi tenglamani $${pN(d)}$ ga, ikkinchisini $${pN(b)}$ ga ko'paytirib ayiring: $${cv(a * d - b * c, 'x')} = ${e * d - f * b}$.`,
+          `Умножьте первое уравнение на $${pN(d)}$, второе — на $${pN(b)}$ и вычтите: $${cv(a * d - b * c, 'x')} = ${e * d - f * b}$.`,
+          `Multiply the first equation by $${pN(d)}$, the second by $${pN(b)}$ and subtract: $${cv(a * d - b * c, 'x')} = ${e * d - f * b}$.`,
         ),
         T(
-          "Ikkala qiymatni tenglamalarga qo'yib tekshiring.",
-          'Проверьте оба значения подстановкой.',
-          'Check both values by substitution.',
+          `$x = ${x0}$; $y$ ni birinchi tenglamadan toping, so'ng $${askProd ? 'xy' : 'x + y'}$ ni hisoblang.`,
+          `$x = ${x0}$; найдите $y$ из первого уравнения, затем $${askProd ? 'xy' : 'x + y'}$.`,
+          `$x = ${x0}$; get $y$ from the first equation, then compute $${askProd ? 'xy' : 'x + y'}$.`,
         ),
       ),
       `(lambda s: s[x]${cv(askProd ? '*' : ' + ', 's')}[y])(solve([${a}*x ${sN(b)}*y -${pN(e)}, ${c}*x ${sN(d)}*y -${pN(f)}], [x, y]))`,
@@ -1012,12 +1050,16 @@ function vieta(r: Rng): Draft {
         ],
         H(
           T(
-            'Ildizlarni topish shart emas.',
-            'Находить корни не нужно.',
-            'You do not need the roots themselves.',
+            `Ildizlarni topish shart emas: $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$.`,
+            `Корни искать не нужно: $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$.`,
+            `No need for the roots: $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$.`,
           ),
-          S('$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$'),
-          T('Viyet teoremasi.', 'Теорема Виета.', "Vieta's theorem."),
+          T(
+            `$${eq}$ uchun Viyet teoremasi: $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+            `Для $${eq}$ по теореме Виета $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+            `For $${eq}$ Vieta gives $x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$.`,
+          ),
+          S(`$${par(-b)}^2 - 2\\cdot ${par(c)}$`),
         ),
         `(lambda v: v[0]**2 + v[1]**2)(solve(${quadPy(1, b, c)}, x))`,
       );
@@ -1040,12 +1082,18 @@ function vieta(r: Rng): Draft {
         ],
         H(
           T(
-            'Umumiy maxrajga keltiring.',
-            'Приведите к общему знаменателю.',
-            'Use a common denominator.',
+            `Umumiy maxrajga keltiring: $\\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{x_1 + x_2}{x_1x_2}$ — $${eq}$ ning ildizlarini topish shart emas.`,
+            `Приведите к общему знаменателю: $\\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{x_1 + x_2}{x_1x_2}$ — корни $${eq}$ искать не нужно.`,
+            `Use a common denominator: $\\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{x_1 + x_2}{x_1x_2}$ — the roots of $${eq}$ are not needed.`,
           ),
-          S('$\\frac{x_1 + x_2}{x_1x_2}$'),
-          T('Viyet teoremasi.', 'Теорема Виета.', "Vieta's theorem."),
+          T(
+            `Viyet teoremasi: yig'indi va ko'paytmani $${eq}$ ning koeffitsiyentlari $${b}$ va $${c}$ dan o'qing.`,
+            `Теорема Виета: сумму и произведение прочитайте по коэффициентам $${b}$ и $${c}$ уравнения $${eq}$.`,
+            `Vieta: read the sum and the product off the coefficients $${b}$ and $${c}$ of $${eq}$.`,
+          ),
+          S(
+            `$x_1 + x_2 = ${-b}$, $x_1x_2 = ${c}$: $\\frac{x_1 + x_2}{x_1x_2} = \\frac{${-b}}{${c}}$`,
+          ),
         ),
         `(lambda v: 1/v[0] + 1/v[1])(solve(${quadPy(1, b, c)}, x))`,
         Number.isInteger(ans) ? undefined : fracPlain(-b, c),
@@ -1111,12 +1159,20 @@ function absEq(r: Rng): Draft {
     ],
     H(
       T(
-        "Modul manfiy bo'lmaydi — o'ng tomonga shart qo'ying.",
-        'Модуль неотрицателен — наложите условие на правую часть.',
-        'A modulus is never negative — require the right side to be $\\ge 0$.',
+        `Modul manfiy bo'lmaydi, shuning uchun $${rhs} \\ge 0$ bo'lishi shart.`,
+        `Модуль неотрицателен, поэтому нужно $${rhs} \\ge 0$.`,
+        `A modulus is never negative, so $${rhs} \\ge 0$ is required.`,
       ),
-      T("Ikki holatni ko'ring.", 'Рассмотрите два случая.', 'Consider two cases.'),
-      T('Har bir ildizni tekshiring.', 'Проверьте каждый корень.', 'Check each root.'),
+      T(
+        `Ikki holat: $${poly([1, 'x'], [-a, ''])} = ${rhs}$ yoki $${poly([1, 'x'], [-a, ''])} = -${pN(rhs)}$.`,
+        `Два случая: $${poly([1, 'x'], [-a, ''])} = ${rhs}$ или $${poly([1, 'x'], [-a, ''])} = -${pN(rhs)}$.`,
+        `Two cases: $${poly([1, 'x'], [-a, ''])} = ${rhs}$ or $${poly([1, 'x'], [-a, ''])} = -${pN(rhs)}$.`,
+      ),
+      T(
+        `Birinchi holat $x = ${-a - b}$ ni beradi — $${rhs} \\ge 0$ shartini tekshiring; ikkinchisida $3x = ${a - b}$.`,
+        `Первый случай даёт $x = ${-a - b}$ — проверьте условие $${rhs} \\ge 0$; во втором $3x = ${a - b}$.`,
+        `The first case gives $x = ${-a - b}$ — check $${rhs} \\ge 0$; the second gives $3x = ${a - b}$.`,
+      ),
     ),
     `[v for v in solve(x -${pN(a)} - (2*x ${sN(b)}), x) + solve(${pN(a)} - x - (2*x ${sN(b)}), x) if Abs(v -${pN(a)}) == 2*v ${sN(b)}][0]`,
   );
@@ -1149,12 +1205,16 @@ function nestedRoot(r: Rng): Draft {
       ],
       H(
         T(
-          "Ildiz ostini to'liq kvadrat ko'rinishida yozing.",
-          'Запишите подкоренное выражение как полный квадрат.',
-          'Write each radicand as a perfect square.',
+          `$${A} \\pm 2\\sqrt{${B}}$ ni to'liq kvadrat ko'rinishida yozing: $(\\sqrt m \\pm \\sqrt n)^2 = m + n \\pm 2\\sqrt{mn}$.`,
+          `Запишите $${A} \\pm 2\\sqrt{${B}}$ как полный квадрат: $(\\sqrt m \\pm \\sqrt n)^2 = m + n \\pm 2\\sqrt{mn}$.`,
+          `Write $${A} \\pm 2\\sqrt{${B}}$ as a perfect square: $(\\sqrt m \\pm \\sqrt n)^2 = m + n \\pm 2\\sqrt{mn}$.`,
         ),
-        S('$(\\sqrt m \\pm \\sqrt n)^2 = m + n \\pm 2\\sqrt{mn}$'),
-        S(`$m + n = ${A},\\ mn = ${B}$`),
+        T(
+          `Yig'indisi $${A}$, ko'paytmasi $${B}$ bo'lgan ikki sonni toping.`,
+          `Найдите два числа с суммой $${A}$ и произведением $${B}$.`,
+          `Find two numbers with sum $${A}$ and product $${B}$.`,
+        ),
+        S(`$${A} \\pm 2\\sqrt{${B}} = (\\sqrt{${m}} \\pm \\sqrt{${n}})^2$`),
       ),
       `sqrt(${A} + 2*sqrt(${B})) - sqrt(${A} - 2*sqrt(${B}))`,
     );
@@ -1182,16 +1242,12 @@ function gpOpen(r: Rng): Draft {
     ],
     H(
       T(
-        "Hadlarni bo'lib, $q^2$ ni toping.",
-        'Разделите члены и найдите $q^2$.',
-        'Divide the terms to get $q^2$.',
+        `$b_4 = b_2q^2$, shuning uchun $q^2 = \\frac{${b4}}{${b2}}$; maxraj ${q > 0 ? 'musbat' : 'manfiy'}.`,
+        `$b_4 = b_2q^2$, поэтому $q^2 = \\frac{${b4}}{${b2}}$; знаменатель ${q > 0 ? 'положителен' : 'отрицателен'}.`,
+        `$b_4 = b_2q^2$, so $q^2 = \\frac{${b4}}{${b2}}$; the ratio is ${q > 0 ? 'positive' : 'negative'}.`,
       ),
-      T(
-        "Shartga ko'ra $q$ ishorasini tanlang.",
-        'Выберите знак $q$ по условию.',
-        'Pick the sign of $q$ from the condition.',
-      ),
-      S('$S_n = \\frac{b_1(q^n - 1)}{q - 1}$'),
+      S(`$q = ${q}$, $b_1 = \\frac{b_2}{q} = \\frac{${b2}}{${pN(q)}}$`),
+      S(`$b_1 = ${b1}$: $S_{${n}} = \\frac{${b1}\\cdot (${par(q)}^{${n}} - 1)}{${q} - 1}$`),
     ),
     `(lambda q: (S(${b2})/q)*(q**${n} - 1)/(q - 1))([v for v in solve(x**2 - S(${b4})/${b2}, x) if v ${q > 0 ? '>' : '<'} 0][0])`,
   );
@@ -1223,20 +1279,16 @@ function quadIneqSum(r: Rng): Draft {
     ],
     H(
       T(
-        'Kvadrat uchhadning ildizlarini toping.',
-        'Найдите корни трёхчлена.',
-        'Find the roots of the quadratic.',
+        `Ko'paytuvchilarga ajrating: $${quad(1, -(p + q), p * q)} = ${xm(p)}${xm(q)}$; tarmoqlar yuqoriga — yechim ildizlar orasida.`,
+        `Разложите: $${quad(1, -(p + q), p * q)} = ${xm(p)}${xm(q)}$; ветви вверх — решение между корнями.`,
+        `Factor: $${quad(1, -(p + q), p * q)} = ${xm(p)}${xm(q)}$; the branches point up, so the solution lies between the roots.`,
       ),
       T(
-        'Parabola tarmoqlari yuqoriga — yechim ildizlar orasida.',
-        'Ветви вверх — решение между корнями.',
-        'Branches point up — the solution lies between the roots.',
+        `$${strict ? `${p} < x < ${q}` : `${p} \\le x \\le ${q}`}$: butun yechimlar $${lo}$ dan $${hi}$ gacha.`,
+        `$${strict ? `${p} < x < ${q}` : `${p} \\le x \\le ${q}`}$: целые решения от $${lo}$ до $${hi}$.`,
+        `$${strict ? `${p} < x < ${q}` : `${p} \\le x \\le ${q}`}$: the integer solutions run from $${lo}$ to $${hi}$.`,
       ),
-      T(
-        "Butun sonlarni arifmetik progressiya sifatida qo'shing.",
-        'Сложите целые числа как арифметическую прогрессию.',
-        'Add the integers as an arithmetic progression.',
-      ),
+      S(`$\\frac{(${lo} + ${par(hi)})\\cdot ${hi - lo + 1}}{2}$`),
     ),
     sumList(
       `[v for v in ${pyRange(p - 2, q + 2)} if ${quadPy(1, -(p + q), p * q).replace(/x/g, 'v')} ${strict ? '<' : '<='} 0]`,
@@ -1274,19 +1326,19 @@ function ratIneqCount(r: Rng): Draft {
     ],
     H(
       T(
-        'Kvadrat maxraj qachon nolga teng?',
-        'Когда квадрат в знаменателе равен нулю?',
-        'When is the squared denominator zero?',
+        `Maxraj $${bot}$ har doim musbat, faqat $x = ${c}$ da nolga teng — bu son chiqariladi.`,
+        `Знаменатель $${bot}$ всегда положителен и обращается в нуль только при $x = ${c}$ — это число исключается.`,
+        `The denominator $${bot}$ is always positive except $x = ${c}$, where it is zero — that number is excluded.`,
       ),
       T(
-        'Suratning ishorasini aniqlang.',
-        'Определите знак числителя.',
-        'Find the sign of the numerator.',
+        `Ishorani surat $${top}$ belgilaydi: $${top} \\le 0$ da $${a} \\le x \\le ${b}$.`,
+        `Знак определяет числитель $${top}$: $${top} \\le 0$ при $${a} \\le x \\le ${b}$.`,
+        `The numerator $${top}$ decides the sign: $${top} \\le 0$ for $${a} \\le x \\le ${b}$.`,
       ),
       T(
-        'Maxrajni nolga aylantiruvchi sonni chiqaring.',
-        'Исключите число, обнуляющее знаменатель.',
-        'Exclude the number that zeroes the denominator.',
+        `$[${a}; ${b}]$ da $${b - a + 1}$ ta butun son bor; $x = ${c}$ ni chiqaring.`,
+        `На $[${a}; ${b}]$ — $${b - a + 1}$ целых чисел; исключите $x = ${c}$.`,
+        `$[${a}, ${b}]$ holds $${b - a + 1}$ integers; exclude $x = ${c}$.`,
       ),
     ),
     `[1 for v in ${pyRange(a - 3, b + 3)} if v != ${c} and (v -${pN(a)})*(v -${pN(b)}) <= 0].count(1)`,
@@ -1316,15 +1368,17 @@ function composition(r: Rng): Draft {
       : [S(`$f(${k}) = ${f(k)}$`), S(`$g(${f(k)}) = ${par(f(k))}^2 - ${par(c)} = ${ans}$`)],
     H(
       T(
-        'Ichkaridagi funksiyadan boshlang.',
-        'Начните с внутренней функции.',
-        'Start with the inner function.',
+        `Ichkaridagi funksiyadan boshlang: avval $${fg ? `g(${k})` : `f(${k})`}$, keyin natijani $${fg ? 'f' : 'g'}$ ga qo'ying.`,
+        `Начните с внутренней функции: сначала $${fg ? `g(${k})` : `f(${k})`}$, затем подставьте результат в $${fg ? 'f' : 'g'}$.`,
+        `Start with the inner function: first $${fg ? `g(${k})` : `f(${k})`}$, then plug the result into $${fg ? 'f' : 'g'}$.`,
       ),
-      S(fg ? `$g(${k})$` : `$f(${k})$`),
-      T(
-        "Natijani tashqi funksiyaga qo'ying.",
-        'Подставьте результат во внешнюю функцию.',
-        'Plug the result into the outer function.',
+      S(
+        fg ? `$g(${k}) = ${par(k)}^2 - ${par(c)}$` : `$f(${k}) = ${a}\\cdot ${par(k)} + ${par(b)}$`,
+      ),
+      S(
+        fg
+          ? `$g(${k}) = ${g(k)}$; $f(${g(k)}) = ${a}\\cdot ${par(g(k))} + ${par(b)}$`
+          : `$f(${k}) = ${f(k)}$; $g(${f(k)}) = ${par(f(k))}^2 - ${par(c)}$`,
       ),
     ),
     `(lambda f, g: ${fg ? `f(g(${k}))` : `g(f(${k}))`})(lambda t: ${a}*t ${sN(b)}, lambda t: t**2 -${pN(c)})`,
@@ -1357,16 +1411,16 @@ function shoelace(r: Rng): Draft {
       ],
       H(
         T(
-          '$\\vec{AB}$ va $\\vec{AC}$ vektorlarni toping.',
-          'Найдите векторы $\\vec{AB}$ и $\\vec{AC}$.',
-          'Find the vectors $\\vec{AB}$ and $\\vec{AC}$.',
+          `$A(${x1}, ${y1})$ uchidan $\\vec{AB}$ va $\\vec{AC}$ vektorlarni oling: yuz ularga qurilgan parallelogramm yuzining yarmi.`,
+          `Отложите от $A(${x1}, ${y1})$ векторы $\\vec{AB}$ и $\\vec{AC}$: площадь — половина площади параллелограмма на них.`,
+          `Take the vectors $\\vec{AB}$ and $\\vec{AC}$ from $A(${x1}, ${y1})$: the area is half the parallelogram they span.`,
         ),
-        T(
-          'Yuz — ularga qurilgan parallelogramm yuzining yarmi.',
-          'Площадь — половина площади параллелограмма на них.',
-          'The area is half the parallelogram they span.',
+        S(
+          '$\\vec{AB} = B - A$, $\\vec{AC} = C - A$, $S = \\frac12\\left|x_{AB}\\,y_{AC} - x_{AC}\\,y_{AB}\\right|$',
         ),
-        S('$\\frac12|x_1y_2 - x_2y_1|$'),
+        S(
+          `$\\vec{AB} = (${x2 - x1}, ${y2 - y1})$, $\\vec{AC} = (${x3 - x1}, ${y3 - y1})$: $S = \\frac12\\left|${(x2 - x1) * (y3 - y1)} - ${par((x3 - x1) * (y2 - y1))}\\right|$`,
+        ),
       ),
       `Abs(${x1}*(${y2} -${pN(y3)}) + ${x2}*(${y3} -${pN(y1)}) + ${x3}*(${y1} -${pN(y2)}))/S(2)`,
     );

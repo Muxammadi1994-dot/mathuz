@@ -79,19 +79,19 @@ export const ratios: SkillDef = {
         ),
         [
           L(
-            '1 soatda necha sekund bor?',
-            'Сколько секунд в часе?',
-            'How many seconds are in an hour?',
+            `Velosipedchi har sekundda ${v} m yuradi; 1 soatda $3600$ sekund bor — avval 1 soatdagi masofani metrda toping.`,
+            `Велосипедист проезжает ${v} м каждую секунду; в часе $3600$ секунд — сначала найдите путь за час в метрах.`,
+            `The cyclist covers ${v} m every second, and an hour has $3600$ seconds — first find the distance per hour in meters.`,
           ),
           L(
-            "Avval 1 soatda bosib o'tilgan metrlarni toping.",
-            'Сначала найдите метры за 1 час.',
-            'First find the meters traveled in one hour.',
+            `1 soatda: ${m(`${v}\\cdot 3600`)} m.`,
+            `За 1 час: ${m(`${v}\\cdot 3600`)} м.`,
+            `In one hour: ${m(`${v}\\cdot 3600`)} m.`,
           ),
           L(
-            "Metrni kilometrga o'tkazing: 1000 ga bo'ling.",
-            'Переведите метры в километры: разделите на 1000.',
-            'Convert meters to kilometers by dividing by 1000.',
+            `${m(v * 3600)} m ni kilometrga o'tkazing: ${m(1000)} ga bo'ling.`,
+            `Переведите ${m(v * 3600)} м в километры: разделите на ${m(1000)}.`,
+            `Convert ${m(v * 3600)} m to kilometers: divide by ${m(1000)}.`,
           ),
         ],
         { verify: `${v}*3600/1000` },
@@ -300,6 +300,9 @@ export const oneVarData: SkillDef = {
       const vals = [r.int(-8, 8), r.int(-8, 8), r.int(-8, 8), r.int(-8, 8)];
       const last = -vals.reduce((a, b) => a + b, 0);
       const list = [...vals, last].map((d) => mean + d);
+      const addList = list
+        .map((v, i) => (i === 0 ? String(v) : v < 0 ? `- ${-v}` : `+ ${v}`))
+        .join(' ');
       return numeric(
         L(
           `${m(list.join(',\\ '))} sonlarning o'rta arifmetigini toping.`,
@@ -321,12 +324,16 @@ export const oneVarData: SkillDef = {
         ),
         [
           L(
-            "O'rta arifmetik qanday hisoblanadi?",
-            'Как вычисляется среднее?',
-            'How is the mean calculated?',
+            `O'rta arifmetik = yig'indi ÷ sonlar soni; bu yerda ${m(5)} ta son.`,
+            `Среднее = сумма ÷ количество; здесь ${m(5)} чисел.`,
+            `Mean = sum ÷ count; here there are ${m(5)} values.`,
           ),
-          L("Barcha sonlarni qo'shing.", 'Сложите все числа.', 'Add all the values.'),
-          L("Yig'indini 5 ga bo'ling.", 'Разделите сумму на 5.', 'Divide the sum by 5.'),
+          L(`Qo'shing: ${m(addList)}.`, `Сложите: ${m(addList)}.`, `Add them: ${m(addList)}.`),
+          L(
+            `Yig'indi ${m(list.reduce((a, b) => a + b, 0))}; uni ${m(5)} ga bo'ling.`,
+            `Сумма ${m(list.reduce((a, b) => a + b, 0))}; разделите её на ${m(5)}.`,
+            `The sum is ${m(list.reduce((a, b) => a + b, 0))}; divide it by ${m(5)}.`,
+          ),
         ],
         { verify: `Rational(${list.join('+')}, 5)` },
       );
@@ -356,19 +363,19 @@ export const oneVarData: SkillDef = {
         ),
         [
           L(
-            'Mediana uchun avval nima qilish kerak?',
-            'Что нужно сделать сначала для медианы?',
-            'What must you do first to find a median?',
+            `Mediana — tartiblangan ro'yxatning o'rtasi: ${m(7)} ta sonni o'sish tartibida yozing, 4-o'rindagisi kerak.`,
+            `Медиана — середина упорядоченного списка: расположите ${m(7)} чисел по возрастанию, нужно 4-е.`,
+            `The median is the middle of the sorted list: sort the ${m(7)} values and take the 4th.`,
           ),
           L(
-            "Sonlarni o'sish tartibida yozing.",
-            'Расположите числа по возрастанию.',
-            'Write the values in increasing order.',
+            `Eng kichik uchtasi: ${m(sorted.slice(0, 3).join(',\\ '))}; eng katta uchtasi: ${m(sorted.slice(4).join(',\\ '))}.`,
+            `Три наименьших: ${m(sorted.slice(0, 3).join(',\\ '))}; три наибольших: ${m(sorted.slice(4).join(',\\ '))}.`,
+            `The three smallest are ${m(sorted.slice(0, 3).join(',\\ '))}; the three largest are ${m(sorted.slice(4).join(',\\ '))}.`,
           ),
           L(
-            "7 ta son bor — 4-o'rindagisini oling.",
-            '7 чисел — возьмите 4-е.',
-            'There are 7 values — take the 4th.',
+            `Mediana — ${m(sorted[2]!)} va ${m(sorted[4]!)} orasida qolgan son.`,
+            `Медиана — число, оставшееся между ${m(sorted[2]!)} и ${m(sorted[4]!)}.`,
+            `The median is the value left between ${m(sorted[2]!)} and ${m(sorted[4]!)}.`,
           ),
         ],
         { verify: `median([${list.join(',')}])` },
@@ -638,19 +645,19 @@ export const twoVarData: SkillDef = {
         ),
         [
           L(
-            "Qo'shni $y$ qiymatlarini solishtiring.",
-            'Сравните соседние значения $y$.',
-            'Compare consecutive $y$ values.',
+            `Qo'shni $y$ qiymatlarini solishtiring: ${m(ys.join(' \\to '))}. Farqlar o'zgarmasmi yoki nisbatlarmi?`,
+            `Сравните соседние значения $y$: ${m(ys.join(' \\to '))}. Постоянны разности или отношения?`,
+            `Compare consecutive $y$ values: ${m(ys.join(' \\to '))}. Are the differences constant, or the ratios?`,
           ),
           L(
-            "Farqlar o'zgarmasmi yoki nisbatlarmi?",
-            'Постоянны разности или отношения?',
-            'Are the differences constant, or the ratios?',
+            `Farqlar: ${m(`${ys[1]! - ys[0]!},\\ ${ys[2]! - ys[1]!},\\ ${ys[3]! - ys[2]!}`)}; nisbatlar: ${m(`\\frac{${ys[1]}}{${ys[0]}},\\ \\frac{${ys[2]}}{${ys[1]}},\\ \\frac{${ys[3]}}{${ys[2]}}`)}.`,
+            `Разности: ${m(`${ys[1]! - ys[0]!},\\ ${ys[2]! - ys[1]!},\\ ${ys[3]! - ys[2]!}`)}; отношения: ${m(`\\frac{${ys[1]}}{${ys[0]}},\\ \\frac{${ys[2]}}{${ys[1]}},\\ \\frac{${ys[3]}}{${ys[2]}}`)}.`,
+            `Differences: ${m(`${ys[1]! - ys[0]!},\\ ${ys[2]! - ys[1]!},\\ ${ys[3]! - ys[2]!}`)}; ratios: ${m(`\\frac{${ys[1]}}{${ys[0]}},\\ \\frac{${ys[2]}}{${ys[1]}},\\ \\frac{${ys[3]}}{${ys[2]}}`)}.`,
           ),
           L(
-            "O'zgarmas farq — chiziqli, o'zgarmas nisbat — ko'rsatkichli.",
-            'Постоянная разность — линейная, постоянное отношение — показательная.',
-            'Constant difference → linear; constant ratio → exponential.',
+            `${kind === 'exp' ? `Nisbat har safar ${m(step)}` : `Farq har safar ${m(step)}`}. O'zgarmas farq — chiziqli, o'zgarmas nisbat — ko'rsatkichli model; $y$ o'sadimi?`,
+            `${kind === 'exp' ? `Отношение каждый раз ${m(step)}` : `Разность каждый раз ${m(step)}`}. Постоянная разность — линейная, постоянное отношение — показательная модель; растёт ли $y$?`,
+            `${kind === 'exp' ? `The ratio is ${m(step)} each time` : `The difference is ${m(step)} each time`}. A constant difference means linear, a constant ratio exponential; is $y$ growing?`,
           ),
         ],
       );
@@ -790,19 +797,19 @@ export const probability: SkillDef = {
         ),
         [
           L(
-            "Birinchi qalam qizil bo'lish ehtimoli qancha?",
-            'Какова вероятность, что первый карандаш красный?',
-            'What is the probability the first pencil is red?',
+            `"Ikkalasi qizil" = birinchisi qizil va ikkinchisi qizil; qaytarilmagani uchun ikkinchi olishda qutida ${n - 1} ta qalam qoladi.`,
+            `«Оба красные» = первый красный и второй красный; без возвращения во второй раз в коробке ${n - 1} карандашей.`,
+            `"Both red" = first red and then second red; without replacement only ${n - 1} pencils remain for the second draw.`,
           ),
           L(
-            'Birinchi qizil olingandan keyin qutida nechta qizil va jami nechta qalam qoladi?',
-            'Сколько красных и всего карандашей останется после первого?',
-            'After one red is removed, how many red and how many total remain?',
+            `Birinchisi qizil: ${m(`\\frac{${red}}{${n}}`)}; keyin ${red - 1} ta qizil va jami ${n - 1} ta qalam qoladi.`,
+            `Первый красный: ${m(`\\frac{${red}}{${n}}`)}; затем остаётся ${red - 1} красных из ${n - 1}.`,
+            `First red: ${m(`\\frac{${red}}{${n}}`)}; then ${red - 1} red of ${n - 1} pencils remain.`,
           ),
           L(
-            "Ikki ehtimollikni ko'paytiring.",
-            'Перемножьте две вероятности.',
-            'Multiply the two probabilities.',
+            `${m(`\\frac{${red}}{${n}}\\cdot\\frac{${red - 1}}{${n - 1}}`)} ni hisoblang va qisqartiring.`,
+            `Вычислите ${m(`\\frac{${red}}{${n}}\\cdot\\frac{${red - 1}}{${n - 1}}`)} и сократите.`,
+            `Compute ${m(`\\frac{${red}}{${n}}\\cdot\\frac{${red - 1}}{${n - 1}}`)} and simplify.`,
           ),
         ],
         {
@@ -952,19 +959,19 @@ export const inference: SkillDef = {
         ),
         [
           L(
-            "Tanlanma hajmi oshsa, taxmin aniqroq bo'ladimi?",
-            'Становится ли оценка точнее при росте выборки?',
-            'Does a bigger sample make the estimate more or less precise?',
+            `Tanlanma ${n1} kishidan ${n2} kishiga oshadi. Katta tasodifiy tanlanmada taxmin aniqroqmi yoki noaniqroqmi?`,
+            `Выборка растёт с ${n1} до ${n2} человек. Точнее или грубее оценка по большей случайной выборке?`,
+            `The sample grows from ${n1} to ${n2} people. Is an estimate from a bigger random sample more or less precise?`,
           ),
           L(
-            "Aniqlik oshsa, xatolik oralig'i nima bo'ladi?",
-            'Что происходит с интервалом при росте точности?',
-            'What happens to the error interval as precision increases?',
+            `Aniqroq taxmin — torroq oraliq: ${n2} kishilik tanlanmada xatolik chegarasi ${n1} kishilikdagiga nisbatan qanday bo'ladi?`,
+            `Точнее оценка — уже интервал: каким будет предел погрешности при ${n2} людях по сравнению с ${n1}?`,
+            `A more precise estimate means a narrower interval: how does the margin of error for ${n2} people compare with ${n1}?`,
           ),
           L(
-            "Xatolik chegarasi tanlanma hajmiga teskari bog'liq.",
-            'Предел погрешности обратно зависит от объёма выборки.',
-            'Margin of error shrinks as sample size grows.',
+            `Xatolik chegarasi taxminan $\\frac{1}{\\sqrt{n}}$ kabi o'zgaradi — tanlanma ${n2 / n1} marta oshsa ham, chegara aynan ${n2 / n1} marta o'zgarmaydi.`,
+            `Предел погрешности меняется примерно как $\\frac{1}{\\sqrt{n}}$ — при росте выборки в ${n2 / n1} раза он меняется не ровно в ${n2 / n1} раза.`,
+            `The margin of error behaves roughly like $\\frac{1}{\\sqrt{n}}$ — a sample ${n2 / n1} times larger does not change it by exactly ${n2 / n1} times.`,
           ),
         ],
       );
@@ -1078,19 +1085,19 @@ export const evaluatingClaims: SkillDef = {
         ),
         [
           L(
-            'Tanlanma qayerdan olingan?',
-            'Откуда взята выборка?',
-            'Where was the sample drawn from?',
+            `${n} kishi qaysi to'plamdan tasodifiy tanlangan? Xulosani faqat shu to'plamga umumlashtirish mumkin.`,
+            `Из какой совокупности случайно выбраны ${n} человек? Обобщать можно только на неё.`,
+            `From which population were the ${n} people randomly drawn? Results generalize only to it.`,
           ),
           L(
-            "Tasodifiy tanlanma faqat o'z to'plamini ifodalaydi.",
-            'Случайная выборка представляет только свою совокупность.',
-            'A random sample represents only its own population.',
+            `Tanlanma ${c.pop.uz} orasidan olingan — bu to'plamdan tashqaridagi odamlar tanlanmaga tusha olmagan.`,
+            `Выборка взята из совокупности «${c.pop.ru}» — люди вне её попасть в выборку не могли.`,
+            `The sample came from ${c.pop.en} — nobody outside that group could be selected.`,
           ),
           L(
-            'Kengroq guruh tanlanmada ifodalanmagan.',
-            'Более широкая группа в выборке не представлена.',
-            'Broader groups were never sampled.',
+            `Butun mamlakat yoki dunyo kabi kengroq guruhlar tanlanmada ifodalanmagan; ${c.act.uz} va ${c.out.uz} haqidagi xulosa qayerga tegishli?`,
+            `Более широкие группы (страна, мир) в выборке не представлены; на кого распространяется вывод о связи «${c.act.ru}» и «${c.out.ru}»?`,
+            `Broader groups such as the whole country or the world were never sampled; whom does the finding about ${c.act.en} and ${c.out.en} cover?`,
           ),
         ],
       );
@@ -1142,19 +1149,19 @@ export const evaluatingClaims: SkillDef = {
         ),
         [
           L(
-            'Bu tajribami yoki kuzatuvmi?',
-            'Это эксперимент или наблюдение?',
-            'Is this an experiment or an observational study?',
+            `${n} ishtirokchi ${c.act.uz} bilan shug'ullanish yoki shug'ullanmaslikni o'zi tanlagan. Bu tajribami yoki kuzatuvmi?`,
+            `${n} участников сами решали, заниматься ли («${c.act.ru}»). Это эксперимент или наблюдение?`,
+            `The ${n} participants chose for themselves whether to do ${c.act.en}. Is this an experiment or an observational study?`,
           ),
           L(
-            'Sabab haqida xulosa uchun nima kerak?',
-            'Что нужно для вывода о причине?',
-            'What is required for a causal conclusion?',
+            `Sabab haqida xulosa uchun guruhlarga tasodifiy taqsimlash kerak. Bu yerda ${c.act.uz} ni tanlaganlar ${c.out.uz} ga ta'sir qiluvchi boshqa jihatlari bilan ham farq qilishi mumkin.`,
+            `Для вывода о причине нужно случайное распределение по группам. Здесь выбравшие «${c.act.ru}» могут отличаться и другим, что влияет на ${c.out.ru}.`,
+            `A causal claim needs random assignment. Here people who chose ${c.act.en} may differ in other ways that affect ${c.out.en}.`,
           ),
           L(
-            "Tasodifiy taqsimlash bo'lmasa, faqat bog'liqlik.",
-            'Без случайного распределения — только связь.',
-            'Without random assignment, only association.',
+            `Demak ${c.act.uz} va ${c.out.uz} haqida faqat bog'liqlikni aytish mumkin — sabab yo'nalishi ham noma'lum.`,
+            `Значит, про «${c.act.ru}» и ${c.out.ru} можно говорить только о связи — направление причины неизвестно.`,
+            `So for ${c.act.en} and ${c.out.en} only an association can be claimed — even the direction of cause is unknown.`,
           ),
         ],
       );
@@ -1212,19 +1219,19 @@ export const evaluatingClaims: SkillDef = {
         ),
         [
           L(
-            'Bu yerda ikki xil "tasodifiylik"ni ajrating.',
-            'Различайте два вида «случайности».',
-            'Separate the two kinds of randomness here.',
+            `${n} ko'ngilli guruhlarga tasodifiy bo'lingan, lekin o'zlari tasodifiy tanlanmagan: bu ikki xil "tasodifiylik"ni ajrating.`,
+            `${n} добровольцев распределили по группам случайно, но сами они выбраны не случайно: различайте эти два вида «случайности».`,
+            `The ${n} volunteers were randomly assigned to groups but not randomly selected: separate these two kinds of randomness.`,
           ),
           L(
-            'Tasodifiy taqsimlash sabab haqida, tasodifiy tanlash umumlashtirish haqida.',
-            'Случайное распределение — о причине, случайный отбор — об обобщении.',
-            'Random assignment → causation; random selection → generalization.',
+            `Tasodifiy taqsimlash (${c.act.uz} bor/yo'q guruhlar) — ${c.out.uz} ga ta'sir haqida, tasodifiy tanlash — umumlashtirish haqida xulosa beradi.`,
+            `Случайное распределение (группы с «${c.act.ru}» и без) даёт вывод о влиянии на ${c.out.ru}, случайный отбор — об обобщении.`,
+            `Random assignment (groups with and without ${c.act.en}) supports a claim about the effect on ${c.out.en}; random selection supports generalization.`,
           ),
           L(
-            "Bu tadqiqotda qaysi biri bor, qaysi biri yo'q?",
-            'Что из этого есть в исследовании, а чего нет?',
-            'Which of the two does this study have?',
+            `Bu tadqiqotda taqsimlash tasodifiy, tanlash esa yo'q — natija qaysi odamlarga tegishli?`,
+            `В этом исследовании распределение случайное, а отбора нет — к кому относится результат?`,
+            `This study has random assignment but no random selection — whom does the result apply to?`,
           ),
         ],
       );

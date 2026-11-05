@@ -617,19 +617,19 @@ export const systems: SkillDef = {
         ),
         [
           L(
-            "Sistemaning yechimi yo'q bo'lsa, grafiklar qanday joylashgan?",
-            'Как расположены графики, если решений нет?',
-            'If a system has no solution, how are the graphs positioned?',
+            `Yechim yo'q — ${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} va ${m(`${cv(a2, 'x')} + ky = ${c2}`)} chiziqlari parallel: $x$ va $y$ koeffitsiyentlari proporsional, ozod hadlar esa yo'q.`,
+            `Нет решений — прямые ${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} и ${m(`${cv(a2, 'x')} + ky = ${c2}`)} параллельны: коэффициенты при $x$ и $y$ пропорциональны, а свободные члены — нет.`,
+            `No solution means the lines ${m(`${cv(a1, 'x')} + ${cv(b1, 'y')} = ${c1}`)} and ${m(`${cv(a2, 'x')} + ky = ${c2}`)} are parallel: the $x$- and $y$-coefficients are proportional, the constants are not.`,
           ),
           L(
-            'Parallel chiziqlarning burchak koeffitsiyentlari teng.',
-            'У параллельных прямых равные угловые коэффициенты.',
-            'Parallel lines have equal slopes.',
+            `$x$ koeffitsiyentlari nisbati ${m(`\\frac{${a2}}{${a1}} = ${k}`)}; $y$ koeffitsiyentlari ham shunday nisbatda bo'lsin: ${m(`\\frac{k}{${b1}} = ${k}`)}.`,
+            `Отношение коэффициентов при $x$: ${m(`\\frac{${a2}}{${a1}} = ${k}`)}; при $y$ — такое же: ${m(`\\frac{k}{${b1}} = ${k}`)}.`,
+            `The $x$-coefficients have ratio ${m(`\\frac{${a2}}{${a1}} = ${k}`)}; the $y$-coefficients need the same: ${m(`\\frac{k}{${b1}} = ${k}`)}.`,
           ),
           L(
-            `$x$ koeffitsiyentlari nisbati ${m(k)}. $y$ koeffitsiyentlari nisbati ham shunday bo'lsin.`,
-            `Отношение коэффициентов при $x$ равно ${m(k)}. Пусть при $y$ — тоже.`,
-            `The x-coefficients have ratio ${m(k)}; make the y-coefficients match that ratio.`,
+            `${m(`k = ${k}\\cdot ${b1}`)}; tekshiruv: ${m(`${k}\\cdot ${c1} = ${k * c1} \\ne ${c2}`)} — chiziqlar ustma-ust tushmaydi.`,
+            `${m(`k = ${k}\\cdot ${b1}`)}; проверка: ${m(`${k}\\cdot ${c1} = ${k * c1} \\ne ${c2}`)} — прямые не совпадают.`,
+            `${m(`k = ${k}\\cdot ${b1}`)}; check: ${m(`${k}\\cdot ${c1} = ${k * c1} \\ne ${c2}`)}, so the lines are distinct.`,
           ),
         ],
         { verify: `${a2}*${b1}/${a1}` },

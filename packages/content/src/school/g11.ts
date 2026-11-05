@@ -6,6 +6,8 @@ import { mc, num, T } from './kit';
 /* ---------- small local helpers ---------- */
 /** coefficient in front of a symbol: 1 → '', -1 → '-' */
 const co = (k: number) => (k === 1 ? '' : k === -1 ? '-' : String(k));
+/** Same text in all three languages (pure formulas). */
+const S = (s: string) => T(s, s, s);
 const isSq = (v: number) => v >= 0 && Number.isInteger(Math.sqrt(v));
 /** Pythagorean triples (x, y, z) with x, y ≤ 40 (both orders). */
 const LEGS: [number, number, number][] = [];
@@ -1217,22 +1219,32 @@ const solidsRevolution: SkillDef = {
         ],
         [
           T(
-            "Silindr yon sirtini yoyib chiqsangiz — to'g'ri to'rtburchak hosil bo'ladi.",
-            'Развёртка боковой поверхности цилиндра — прямоугольник.',
-            'The unrolled lateral surface of a cylinder is a rectangle.',
+            `Yon sirt yoyilmasi — tomonlari $2\\pi\\cdot${rr}$ (aylana uzunligi) va $${h}$ (balandlik) bo'lgan to'g'ri to'rtburchak${total ? "; unga ikkita asos qo'shiladi" : ''}.`,
+            `Развёртка боковой поверхности — прямоугольник со сторонами $2\\pi\\cdot${rr}$ (длина окружности) и $${h}$ (высота)${total ? '; к ней добавляются два основания' : ''}.`,
+            `The unrolled lateral surface is a rectangle with sides $2\\pi\\cdot${rr}$ (the circumference) and $${h}$ (the height)${total ? '; the total adds two bases' : ''}.`,
           ),
-          T(
-            "To'rtburchak tomonlari: aylana uzunligi $2\\pi r$ va balandlik $h$.",
-            'Стороны прямоугольника: длина окружности $2\\pi r$ и высота $h$.',
-            'Its sides are the circumference $2\\pi r$ and the height $h$.',
-          ),
-          T(
-            total ? "To'la sirtga ikkita asos ($2\\pi r^2$) qo'shiladi." : '$S_{yon}=2\\pi rh$.',
-            total
-              ? 'К полной поверхности добавляются два основания ($2\\pi r^2$).'
-              : '$S_{бок}=2\\pi rh$.',
-            total ? 'The total area adds two bases ($2\\pi r^2$).' : '$S_{lat}=2\\pi rh$.',
-          ),
+          total
+            ? T(
+                `$S_{yon}=2\\pi\\cdot${rr}\\cdot${h}$, ikki asos: $2\\pi\\cdot${rr}^2$.`,
+                `$S_{бок}=2\\pi\\cdot${rr}\\cdot${h}$, два основания: $2\\pi\\cdot${rr}^2$.`,
+                `$S_{lat}=2\\pi\\cdot${rr}\\cdot${h}$, two bases: $2\\pi\\cdot${rr}^2$.`,
+              )
+            : T(
+                `$S_{yon}=2\\pi rh$, bu yerda $r=${rr}$, $h=${h}$.`,
+                `$S_{бок}=2\\pi rh$, где $r=${rr}$, $h=${h}$.`,
+                `$S_{lat}=2\\pi rh$ with $r=${rr}$, $h=${h}$.`,
+              ),
+          total
+            ? T(
+                `$S=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}$ — qo'shing.`,
+                `$S=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}$ — сложите.`,
+                `$S=${cv(lat, '\\pi')}+${cv(2 * rr * rr, '\\pi')}$ — add them.`,
+              )
+            : T(
+                `$2\\cdot${rr}\\cdot${h}$ ni hisoblang va $\\pi$ ni saqlang.`,
+                `Вычислите $2\\cdot${rr}\\cdot${h}$ и сохраните $\\pi$.`,
+                `Compute $2\\cdot${rr}\\cdot${h}$ and keep the $\\pi$.`,
+              ),
         ],
         total ? `2*pi*${rr}*(${rr}+${h})` : `2*pi*${rr}*${h}`,
         piS(v),
@@ -1298,19 +1310,15 @@ const solidsRevolution: SkillDef = {
         ],
         [
           T(
-            "Konusning balandligi, radiusi va yasovchisi to'g'ri burchakli uchburchak hosil qiladi.",
-            'Высота, радиус и образующая конуса образуют прямоугольный треугольник.',
-            "The cone's height, radius and slant height form a right triangle.",
+            `${total ? '$S=\\pi r(r+l)$' : '$S_{yon}=\\pi rl$'} uchun $r$ va $l$ kerak; berilgan: ${giv.uz}. Balandlik, radius va yasovchi to'g'ri burchakli uchburchak hosil qiladi.`,
+            `Для ${total ? '$S=\\pi r(r+l)$' : '$S_{бок}=\\pi rl$'} нужны $r$ и $l$; дано: ${giv.ru}. Высота, радиус и образующая образуют прямоугольный треугольник.`,
+            `${total ? '$S=\\pi r(r+l)$' : '$S_{lat}=\\pi rl$'} needs $r$ and $l$; given: ${giv.en}. The height, radius and slant height form a right triangle.`,
           ),
+          S(given === 0 ? `$l=\\sqrt{${rr}^2+${h}^2}$` : `$r=\\sqrt{${l}^2-${h}^2}$`),
           T(
-            'Yetishmayotgan kattalikni Pifagor teoremasidan toping.',
-            'Найдите недостающую величину по теореме Пифагора.',
-            'Find the missing length by Pythagoras.',
-          ),
-          T(
-            total ? '$S=\\pi r(r+l)$.' : '$S_{yon}=\\pi rl$ — balandlik emas, yasovchi!',
-            total ? '$S=\\pi r(r+l)$.' : '$S_{бок}=\\pi rl$ — образующая, а не высота!',
-            total ? '$S=\\pi r(r+l)$.' : '$S_{lat}=\\pi rl$ — the slant height, not the height!',
+            `${given === 0 ? `$l=${l}$` : `$r=${rr}$`}; $S=${total ? `\\pi\\cdot${rr}\\cdot(${rr}+${l})` : `\\pi\\cdot${rr}\\cdot${l}$ — balandlik emas, yasovchi`}${total ? '$' : ''}.`,
+            `${given === 0 ? `$l=${l}$` : `$r=${rr}$`}; $S=${total ? `\\pi\\cdot${rr}\\cdot(${rr}+${l})` : `\\pi\\cdot${rr}\\cdot${l}$ — образующая, а не высота`}${total ? '$' : ''}.`,
+            `${given === 0 ? `$l=${l}$` : `$r=${rr}$`}; $S=${total ? `\\pi\\cdot${rr}\\cdot(${rr}+${l})` : `\\pi\\cdot${rr}\\cdot${l}$ — the slant height, not the height`}${total ? '$' : ''}.`,
           ),
         ],
         total ? `pi*${verR}*(${verR}+${verL})` : `pi*${verR}*${verL}`,
@@ -1352,19 +1360,19 @@ const solidsRevolution: SkillDef = {
           ],
           [
             T(
-              'Kesim yuzidan uning radiusini toping.',
-              'По площади сечения найдите его радиус.',
-              'Find the section radius from its area.',
+              `Kesim yuzidan uning radiusini toping: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}$.`,
+              `По площади сечения найдите его радиус: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}$.`,
+              `Get the section radius from its area: $\\pi\\rho^2=${cv(rho * rho, '\\pi')}$.`,
             ),
             T(
-              "Shar radiusi, kesim radiusi va masofa $d$ to'g'ri burchakli uchburchak hosil qiladi.",
-              'Радиус шара, радиус сечения и расстояние $d$ образуют прямоугольный треугольник.',
-              'The ball radius, section radius and distance $d$ form a right triangle.',
+              `Shar radiusi, kesim radiusi va masofa $${d}$ to'g'ri burchakli uchburchak hosil qiladi: $R^2=\\rho^2+${d}^2$.`,
+              `Радиус шара, радиус сечения и расстояние $${d}$ образуют прямоугольный треугольник: $R^2=\\rho^2+${d}^2$.`,
+              `The ball radius, the section radius and the distance $${d}$ form a right triangle: $R^2=\\rho^2+${d}^2$.`,
             ),
             T(
-              'Sfera yuzi: $4\\pi R^2$.',
-              'Площадь сферы: $4\\pi R^2$.',
-              'Sphere area: $4\\pi R^2$.',
+              `$\\rho=${rho}$, $R^2=${rho * rho}+${d * d}$; sfera yuzi $4\\pi R^2$.`,
+              `$\\rho=${rho}$, $R^2=${rho * rho}+${d * d}$; площадь сферы $4\\pi R^2$.`,
+              `$\\rho=${rho}$, $R^2=${rho * rho}+${d * d}$; the sphere area is $4\\pi R^2$.`,
             ),
           ],
           `4*pi*(${rho * rho}+${d * d})`,
@@ -1402,16 +1410,16 @@ const solidsRevolution: SkillDef = {
         ],
         [
           T(
-            "Aylanish o'qi bo'lgan katet — konus balandligi.",
-            'Катет, вокруг которого вращают, — высота конуса.',
-            'The leg used as the axis is the height of the cone.',
+            `$${a}$ katet atrofida aylantirilsa, konus hosil bo'ladi: balandlik $${a}$, asos radiusi — ikkinchi katet $${b}$.`,
+            `При вращении вокруг катета $${a}$ получается конус: высота $${a}$, радиус основания — другой катет $${b}$.`,
+            `Rotating about the leg $${a}$ gives a cone: height $${a}$, base radius equal to the other leg $${b}$.`,
           ),
           T(
-            'Ikkinchi katet — asos radiusi, gipotenuza — yasovchi.',
-            'Второй катет — радиус основания, гипотенуза — образующая.',
-            'The other leg is the radius; the hypotenuse is the slant height.',
+            `Yasovchi — gipotenuza: $l=\\sqrt{${a}^2+${b}^2}$; $S=\\pi r^2+\\pi rl$.`,
+            `Образующая — гипотенуза: $l=\\sqrt{${a}^2+${b}^2}$; $S=\\pi r^2+\\pi rl$.`,
+            `The slant height is the hypotenuse: $l=\\sqrt{${a}^2+${b}^2}$; $S=\\pi r^2+\\pi rl$.`,
           ),
-          T('$S=\\pi r^2+\\pi rl$.', '$S=\\pi r^2+\\pi rl$.', '$S=\\pi r^2+\\pi rl$.'),
+          S(`$l=${c}$, $S=\\pi\\cdot${b}\\cdot(${b}+${c})$`),
         ],
         `pi*${b}*(${b}+sqrt(${a * a}+${b * b}))`,
         piS(v),
@@ -1515,19 +1523,19 @@ const volumes: SkillDef = {
         ],
         [
           T(
-            'Prizma hajmi: $V=S_{asos}h$.',
-            'Объём призмы: $V=S_{осн}h$.',
-            'Prism volume: $V=S_{base}h$.',
+            `$V=S_{asos}h$: asos — katetlari $${a}$ va $${b}$ bo'lgan to'g'ri burchakli uchburchak, to'g'ri prizmada yon qirra $${h}$ — balandlik.`,
+            `$V=S_{осн}h$: основание — прямоугольный треугольник с катетами $${a}$ и $${b}$, в прямой призме боковое ребро $${h}$ — высота.`,
+            `$V=S_{base}h$: the base is a right triangle with legs $${a}$ and $${b}$; in a right prism the lateral edge $${h}$ is the height.`,
           ),
           T(
-            "To'g'ri burchakli uchburchak yuzi — katetlar ko'paytmasining yarmi.",
-            'Площадь прямоугольного треугольника — половина произведения катетов.',
-            'A right triangle has area half the product of its legs.',
+            `Asos yuzi — katetlar ko'paytmasining yarmi: $S_{asos}=\\frac12\\cdot${a}\\cdot${b}$.`,
+            `Площадь основания — половина произведения катетов: $S_{осн}=\\frac12\\cdot${a}\\cdot${b}$.`,
+            `The base area is half the product of the legs: $S_{base}=\\frac12\\cdot${a}\\cdot${b}$.`,
           ),
           T(
-            "To'g'ri prizmada yon qirra — balandlik.",
-            'В прямой призме боковое ребро — высота.',
-            'In a right prism the lateral edge is the height.',
+            `$S_{asos}=${frac(a * b, 2)}$; $V=${frac(a * b, 2)}\\cdot${h}$.`,
+            `$S_{осн}=${frac(a * b, 2)}$; $V=${frac(a * b, 2)}\\cdot${h}$.`,
+            `$S_{base}=${frac(a * b, 2)}$; $V=${frac(a * b, 2)}\\cdot${h}$.`,
           ),
         ],
         `Rational(1,2)*${a}*${b}*${h}`,
@@ -1566,16 +1574,16 @@ const volumes: SkillDef = {
           ],
           [
             T(
-              'Hajm uchun balandlik kerak, yasovchi emas.',
-              'Для объёма нужна высота, а не образующая.',
-              'Volume needs the height, not the slant height.',
+              `$V=\\frac13\\pi r^2h$ uchun balandlik kerak, yasovchi $${l}$ emas.`,
+              `Для $V=\\frac13\\pi r^2h$ нужна высота, а не образующая $${l}$.`,
+              `$V=\\frac13\\pi r^2h$ needs the height, not the slant height $${l}$.`,
             ),
             T(
-              '$h$ ni Pifagor teoremasidan toping.',
-              'Найдите $h$ по теореме Пифагора.',
-              'Find $h$ by Pythagoras.',
+              `Balandlik, radius $${rr}$ va yasovchi $${l}$ — to'g'ri burchakli uchburchak: $h=\\sqrt{${l}^2-${rr}^2}$.`,
+              `Высота, радиус $${rr}$ и образующая $${l}$ — прямоугольный треугольник: $h=\\sqrt{${l}^2-${rr}^2}$.`,
+              `The height, the radius $${rr}$ and the slant height $${l}$ form a right triangle: $h=\\sqrt{${l}^2-${rr}^2}$.`,
             ),
-            T('$V=\\frac13\\pi r^2h$.', '$V=\\frac13\\pi r^2h$.', '$V=\\frac13\\pi r^2h$.'),
+            S(`$h=${h}$, $V=\\frac13\\pi\\cdot${rr}^2\\cdot${h}$`),
           ],
           `Rational(1,3)*pi*${rr}**2*sqrt(${l * l}-${rr * rr})`,
           piS(n, 3),
@@ -1611,9 +1619,13 @@ const volumes: SkillDef = {
           ),
         ],
         [
-          T('Avval radiusni toping.', 'Сначала найдите радиус.', 'First find the radius.'),
-          T('$S=4\\pi R^2$.', '$S=4\\pi R^2$.', '$S=4\\pi R^2$.'),
-          T('$V=\\frac43\\pi R^3$.', '$V=\\frac43\\pi R^3$.', '$V=\\frac43\\pi R^3$.'),
+          T(
+            `Avval radiusni toping: $4\\pi R^2=${cv(4 * R * R, '\\pi')}$.`,
+            `Сначала найдите радиус: $4\\pi R^2=${cv(4 * R * R, '\\pi')}$.`,
+            `First find the radius: $4\\pi R^2=${cv(4 * R * R, '\\pi')}$.`,
+          ),
+          S(`$R^2=\\frac{${4 * R * R}}{4}=${R * R}$`),
+          S(`$R=${R}$, $V=\\frac43\\pi\\cdot${R}^3$`),
         ],
         `Rational(4,3)*pi*${R}**3`,
         piS(n, 3),
@@ -1645,19 +1657,15 @@ const volumes: SkillDef = {
           ],
           [
             T(
-              "Botirilgan jism o'z hajmicha suvni siqib chiqaradi.",
-              'Погружённое тело вытесняет воду своим объёмом.',
-              'A submerged body displaces its own volume.',
+              `Radiusi $${rb}$ bo'lgan shar o'z hajmicha suvni siqib chiqaradi; ko'tarilgan qatlam — radiusi $${R}$, balandligi $\\Delta h$ bo'lgan silindr.`,
+              `Шар радиуса $${rb}$ вытесняет воду своим объёмом; поднявшийся слой — цилиндр радиуса $${R}$ и высоты $\\Delta h$.`,
+              `The ball of radius $${rb}$ displaces its own volume; the extra water is a cylinder of radius $${R}$ and height $\\Delta h$.`,
             ),
+            S(`$\\pi\\cdot${R}^2\\cdot\\Delta h=\\frac43\\pi\\cdot${rb}^3$`),
             T(
-              "Ko'tarilgan suv qatlami — balandligi $\\Delta h$ bo'lgan silindr.",
-              'Поднявшийся слой воды — цилиндр высоты $\\Delta h$.',
-              'The extra water layer is a cylinder of height $\\Delta h$.',
-            ),
-            T(
-              '$\\pi R^2\\Delta h=\\frac43\\pi r^3$, $\\pi$ qisqaradi.',
-              '$\\pi R^2\\Delta h=\\frac43\\pi r^3$, $\\pi$ сокращается.',
-              '$\\pi R^2\\Delta h=\\frac43\\pi r^3$; $\\pi$ cancels.',
+              `$\\pi$ qisqaradi: $\\Delta h=\\frac{4\\cdot${rb ** 3}}{3\\cdot${R * R}}$.`,
+              `$\\pi$ сокращается: $\\Delta h=\\frac{4\\cdot${rb ** 3}}{3\\cdot${R * R}}$.`,
+              `$\\pi$ cancels: $\\Delta h=\\frac{4\\cdot${rb ** 3}}{3\\cdot${R * R}}$.`,
             ),
           ],
           `Rational(4,3)*${rb}**3/${R}**2`,
@@ -1688,16 +1696,18 @@ const volumes: SkillDef = {
         ],
         [
           T(
-            'Piramida uchi asos markaziga — diagonallar kesishish nuqtasiga proyeksiyalanadi.',
-            'Вершина проектируется в центр основания — точку пересечения диагоналей.',
-            'The apex projects to the centre of the base, where the diagonals meet.',
+            `Uch asos markaziga proyeksiyalanadi: yon qirra $${l}$, balandlik va tomoni $${a}$ bo'lgan kvadrat diagonalining yarmi — to'g'ri burchakli uchburchak.`,
+            `Вершина проектируется в центр основания: боковое ребро $${l}$, высота и половина диагонали квадрата со стороной $${a}$ — прямоугольный треугольник.`,
+            `The apex projects to the centre: the lateral edge $${l}$, the height and half the diagonal of the square of side $${a}$ form a right triangle.`,
+          ),
+          S(
+            `$\\left(\\frac{d}{2}\\right)^2=\\frac{${a}^2}{2}=${2 * u * u}$, $h=\\sqrt{${l}^2-${2 * u * u}}$`,
           ),
           T(
-            "Yon qirra, balandlik va yarim diagonal — to'g'ri burchakli uchburchak.",
-            'Боковое ребро, высота и половина диагонали — прямоугольный треугольник.',
-            'The lateral edge, height and half-diagonal form a right triangle.',
+            `$h=${h}$; $V=\\frac13S_{asos}h=\\frac13\\cdot${a}^2\\cdot${h}$.`,
+            `$h=${h}$; $V=\\frac13S_{осн}h=\\frac13\\cdot${a}^2\\cdot${h}$.`,
+            `$h=${h}$; $V=\\frac13S_{base}h=\\frac13\\cdot${a}^2\\cdot${h}$.`,
           ),
-          T('$V=\\frac13S_{asos}h$.', '$V=\\frac13S_{осн}h$.', '$V=\\frac13S_{base}h$.'),
         ],
         `Rational(1,3)*${a * a}*sqrt(${l * l}-${a * a}/2)`,
         fracPlain(n, 3),

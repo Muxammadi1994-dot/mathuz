@@ -968,6 +968,20 @@ function reduction(r: Rng): Draft {
   const ds = [show(g, -s), show(other, s), show(other, -s)];
   const tgt = `${s < 0 ? '-' : ''}${g === 'ctg' ? 'tan(0.3)**(-1)' : fnPy(g, '0.3')}`;
   const quarter = A === 90 || A === 270;
+  const quadName =
+    A === 90
+      ? sg === '-'
+        ? 'I'
+        : 'II'
+      : A === 180
+        ? sg === '-'
+          ? 'II'
+          : 'III'
+        : A === 270
+          ? sg === '-'
+            ? 'III'
+            : 'IV'
+          : 'IV';
   return mc(
     TL(
       (l) =>
@@ -1012,20 +1026,32 @@ function reduction(r: Rng): Draft {
       }),
     ],
     H(
-      T(
-        'Keltirish formulalari: avval nomni, keyin ishorani aniqlang.',
-        'Формулы приведения: сначала название, затем знак.',
-        'Reduction formulas: first the name, then the sign.',
+      TL((l) =>
+        l === 'uz'
+          ? `$${fnTex(f, l)}(${deg(A)} ${sg} ${v})$: avval nomni ($${deg(A)}$ qaysi o'qda?), keyin ishorani aniqlang.`
+          : l === 'ru'
+            ? `$${fnTex(f, l)}(${deg(A)} ${sg} ${v})$: сначала название (на какой оси $${deg(A)}$?), затем знак.`
+            : `$${fnTex(f, l)}(${deg(A)} ${sg} ${v})$: first the name (which axis is $${deg(A)}$ on?), then the sign.`,
       ),
-      T(
-        `$${deg(A)}$ qaysi o'qda yotadi?`,
-        `На какой оси лежит $${deg(A)}$?`,
-        `Which axis is $${deg(A)}$ on?`,
+      TL((l) =>
+        quarter
+          ? l === 'uz'
+            ? `$${deg(A)}$ — vertikal o'qda, shuning uchun $${fnTex(f, l)}$ $${fnTex(g, l)}$ ga almashadi.`
+            : l === 'ru'
+              ? `$${deg(A)}$ — на вертикальной оси, поэтому $${fnTex(f, l)}$ меняется на $${fnTex(g, l)}$.`
+              : `$${deg(A)}$ is on the vertical axis, so $${fnTex(f, l)}$ turns into $${fnTex(g, l)}$.`
+          : l === 'uz'
+            ? `$${deg(A)}$ — gorizontal o'qda, shuning uchun nom ($${fnTex(f, l)}$) saqlanadi.`
+            : l === 'ru'
+              ? `$${deg(A)}$ — на горизонтальной оси, поэтому название ($${fnTex(f, l)}$) сохраняется.`
+              : `$${deg(A)}$ is on the horizontal axis, so the name ($${fnTex(f, l)}$) stays.`,
       ),
-      T(
-        'Ishora — dastlabki funksiyaning shu chorakdagi ishorasi.',
-        'Знак — знак исходной функции в этой четверти.',
-        'The sign is that of the original function in that quadrant.',
+      TL((l) =>
+        l === 'uz'
+          ? `$${v}$ o'tkir bo'lsa, $${deg(A)} ${sg} ${v}$ — ${quadName} chorakda; u yerda $${fnTex(f, l)}$ ${s > 0 ? 'musbat' : 'manfiy'}.`
+          : l === 'ru'
+            ? `При остром $${v}$ угол $${deg(A)} ${sg} ${v}$ лежит в ${quadName} четверти; там $${fnTex(f, l)}$ ${s > 0 ? 'положителен' : 'отрицателен'}.`
+            : `For acute $${v}$, the angle $${deg(A)} ${sg} ${v}$ is in quadrant ${quadName}, where $${fnTex(f, l)}$ is ${s > 0 ? 'positive' : 'negative'}.`,
       ),
     ),
     fnPy(f, `pi*${A}/180 ${sg} 0.3`),
@@ -1035,34 +1061,137 @@ function reduction(r: Rng): Draft {
 
 interface BasicEq {
   tex: (l: Lang) => string;
+  /** The equation with the function isolated ("\\sin x = \\frac12"). */
+  iso: (l: Lang) => string;
   py: string;
   ans: number;
   ds: number[];
 }
 const BASIC: BasicEq[] = [
-  { tex: () => '2\\sin x = 1', py: '2*sin(X) - 1', ans: 30, ds: [60, 150, 45] },
-  { tex: () => '2\\sin x = \\sqrt{3}', py: '2*sin(X) - sqrt(3)', ans: 60, ds: [30, 120, 45] },
-  { tex: () => '\\sqrt{2}\\sin x = 1', py: 'sqrt(2)*sin(X) - 1', ans: 45, ds: [30, 135, 60] },
-  { tex: () => '2\\cos x = 1', py: '2*cos(X) - 1', ans: 60, ds: [30, 120, 300] },
-  { tex: () => '2\\cos x = \\sqrt{3}', py: '2*cos(X) - sqrt(3)', ans: 30, ds: [60, 150, 330] },
-  { tex: () => '2\\cos x = -1', py: '2*cos(X) + 1', ans: 120, ds: [60, 240, 150] },
-  { tex: () => '\\sqrt{2}\\cos x = -1', py: 'sqrt(2)*cos(X) + 1', ans: 135, ds: [45, 225, 120] },
-  { tex: () => '2\\cos x = -\\sqrt{3}', py: '2*cos(X) + sqrt(3)', ans: 150, ds: [30, 210, 120] },
-  { tex: (l) => `${TG[l]}\\, x = \\sqrt{3}`, py: 'tan(X) - sqrt(3)', ans: 60, ds: [30, 240, 120] },
+  {
+    tex: () => '2\\sin x = 1',
+    iso: () => '\\sin x = \\frac12',
+    py: '2*sin(X) - 1',
+    ans: 30,
+    ds: [60, 150, 45],
+  },
+  {
+    tex: () => '2\\sin x = \\sqrt{3}',
+    iso: () => '\\sin x = \\frac{\\sqrt{3}}{2}',
+    py: '2*sin(X) - sqrt(3)',
+    ans: 60,
+    ds: [30, 120, 45],
+  },
+  {
+    tex: () => '\\sqrt{2}\\sin x = 1',
+    iso: () => '\\sin x = \\frac{\\sqrt{2}}{2}',
+    py: 'sqrt(2)*sin(X) - 1',
+    ans: 45,
+    ds: [30, 135, 60],
+  },
+  {
+    tex: () => '2\\cos x = 1',
+    iso: () => '\\cos x = \\frac12',
+    py: '2*cos(X) - 1',
+    ans: 60,
+    ds: [30, 120, 300],
+  },
+  {
+    tex: () => '2\\cos x = \\sqrt{3}',
+    iso: () => '\\cos x = \\frac{\\sqrt{3}}{2}',
+    py: '2*cos(X) - sqrt(3)',
+    ans: 30,
+    ds: [60, 150, 330],
+  },
+  {
+    tex: () => '2\\cos x = -1',
+    iso: () => '\\cos x = -\\frac12',
+    py: '2*cos(X) + 1',
+    ans: 120,
+    ds: [60, 240, 150],
+  },
+  {
+    tex: () => '\\sqrt{2}\\cos x = -1',
+    iso: () => '\\cos x = -\\frac{\\sqrt{2}}{2}',
+    py: 'sqrt(2)*cos(X) + 1',
+    ans: 135,
+    ds: [45, 225, 120],
+  },
+  {
+    tex: () => '2\\cos x = -\\sqrt{3}',
+    iso: () => '\\cos x = -\\frac{\\sqrt{3}}{2}',
+    py: '2*cos(X) + sqrt(3)',
+    ans: 150,
+    ds: [30, 210, 120],
+  },
+  {
+    tex: (l) => `${TG[l]}\\, x = \\sqrt{3}`,
+    iso: (l) => `${TG[l]}\\, x = \\sqrt{3}`,
+    py: 'tan(X) - sqrt(3)',
+    ans: 60,
+    ds: [30, 240, 120],
+  },
   {
     tex: (l) => `\\sqrt{3}\\,${TG[l]}\\, x = 1`,
+    iso: (l) => `${TG[l]}\\, x = \\frac{\\sqrt{3}}{3}`,
     py: 'sqrt(3)*tan(X) - 1',
     ans: 30,
     ds: [60, 210, 150],
   },
-  { tex: (l) => `${TG[l]}\\, x = -1`, py: 'tan(X) + 1', ans: 135, ds: [45, 315, 225] },
-  { tex: (l) => `${CTG[l]}\\, x = 1`, py: '1/tan(X) - 1', ans: 45, ds: [135, 225, 30] },
-  { tex: () => '2\\sin x = -1', py: '2*sin(X) + 1', ans: 210, ds: [30, 330, 150] },
-  { tex: () => '\\cos x = -1', py: 'cos(X) + 1', ans: 180, ds: [90, 360, 270] },
+  {
+    tex: (l) => `${TG[l]}\\, x = -1`,
+    iso: (l) => `${TG[l]}\\, x = -1`,
+    py: 'tan(X) + 1',
+    ans: 135,
+    ds: [45, 315, 225],
+  },
+  {
+    tex: (l) => `${CTG[l]}\\, x = 1`,
+    iso: (l) => `${CTG[l]}\\, x = 1`,
+    py: '1/tan(X) - 1',
+    ans: 45,
+    ds: [135, 225, 30],
+  },
+  {
+    tex: () => '2\\sin x = -1',
+    iso: () => '\\sin x = -\\frac12',
+    py: '2*sin(X) + 1',
+    ans: 210,
+    ds: [30, 330, 150],
+  },
+  {
+    tex: () => '\\cos x = -1',
+    iso: () => '\\cos x = -1',
+    py: 'cos(X) + 1',
+    ans: 180,
+    ds: [90, 360, 270],
+  },
 ];
 function smallestRoot(r: Rng): Draft {
   const e = r.pick(BASIC);
   const list = `[15*w for w in ${pyRange(1, 24)}]`;
+  const neg = e.ans > 90;
+  const quad = e.ans < 90 ? 1 : e.ans < 180 ? 2 : 3;
+  const ref = quad === 1 ? e.ans : quad === 2 ? 180 - e.ans : e.ans - 180;
+  const iso0 = e.iso('en');
+  const fn = /\\sin/.test(iso0)
+    ? 'sin'
+    : /\\cos/.test(iso0)
+      ? 'cos'
+      : /\\tan/.test(iso0)
+        ? 'tg'
+        : 'ctg';
+  const ROW: Record<string, [string, string, string]> = {
+    sin: ['\\frac12', '\\frac{\\sqrt{2}}{2}', '\\frac{\\sqrt{3}}{2}'],
+    cos: ['\\frac{\\sqrt{3}}{2}', '\\frac{\\sqrt{2}}{2}', '\\frac12'],
+    tg: ['\\frac{\\sqrt{3}}{3}', '1', '\\sqrt{3}'],
+    ctg: ['\\sqrt{3}', '1', '\\frac{\\sqrt{3}}{3}'],
+  };
+  const tableRow = (l: Lang) => {
+    const t = fn === 'tg' ? TG[l] : fn === 'ctg' ? CTG[l] : `\\${fn}`;
+    const row = [30, 45, 60].map((a, i) => `${t} ${deg(a)} = ${ROW[fn]![i]}`).join(',\\ ');
+    return `${l === 'uz' ? 'Jadval' : l === 'ru' ? 'Таблица' : 'Table'}: $${row}$.`;
+  };
   return mcn(
     TL((l) =>
       l === 'uz'
@@ -1086,20 +1215,40 @@ function smallestRoot(r: Rng): Draft {
       ),
     ],
     H(
-      T(
-        'Funksiyaning qiymatini ajrating.',
-        'Выразите значение функции.',
-        'Isolate the value of the function.',
+      TL((l) =>
+        l === 'uz'
+          ? `$${e.tex(l)}$ da funksiyani yolg'iz qoldiring: $${e.iso(l)}$.`
+          : l === 'ru'
+            ? `Выразите функцию из $${e.tex(l)}$: $${e.iso(l)}$.`
+            : `Isolate the function in $${e.tex(l)}$: $${e.iso(l)}$.`,
       ),
-      T(
-        'Jadvaldan mos burchakni toping.',
-        'Найдите подходящий угол по таблице.',
-        'Find the matching angle in the table.',
+      TL((l) =>
+        neg
+          ? l === 'uz'
+            ? `Qiymat manfiy — eng kichik musbat ildiz I chorakda emas; avval shu qiymatning modulini beradigan o'tkir burchakni toping.`
+            : l === 'ru'
+              ? `Значение отрицательно — наименьший положительный корень не в I четверти; сначала найдите острый угол для модуля значения.`
+              : `The value is negative, so the smallest positive root is not in quadrant I; first find the acute angle for its absolute value.`
+          : l === 'uz'
+            ? `Qiymat musbat — eng kichik musbat ildiz I chorakda: jadvaldan shu qiymatli o'tkir burchakni toping.`
+            : l === 'ru'
+              ? `Значение положительно — наименьший положительный корень в I четверти: найдите по таблице острый угол с этим значением.`
+              : `The value is positive, so the smallest positive root is in quadrant I: find the acute angle with this value in the table.`,
       ),
-      T(
-        'Ishorasiga qarab chorakni tanlang.',
-        'По знаку выберите четверть.',
-        'Pick the quadrant by the sign.',
+      TL((l) =>
+        e.ans === 180
+          ? l === 'uz'
+            ? `Kosinus $-1$ ga birlik aylananing eng chap nuqtasida teng.`
+            : l === 'ru'
+              ? `Косинус равен $-1$ в самой левой точке единичной окружности.`
+              : `The cosine equals $-1$ at the leftmost point of the unit circle.`
+          : quad === 1
+            ? tableRow(l)
+            : l === 'uz'
+              ? `Asosiy o'tkir burchak $${deg(ref)}$; ildiz ${['I', 'II', 'III'][quad - 1]} chorakda${quad === 2 ? ` ($180^\\circ - ${deg(ref)}$)` : quad === 3 ? ` ($180^\\circ + ${deg(ref)}$)` : ''}.`
+              : l === 'ru'
+                ? `Опорный острый угол $${deg(ref)}$; корень в ${['I', 'II', 'III'][quad - 1]} четверти${quad === 2 ? ` ($180^\\circ - ${deg(ref)}$)` : quad === 3 ? ` ($180^\\circ + ${deg(ref)}$)` : ''}.`
+                : `The reference angle is $${deg(ref)}$; the root is in quadrant ${['I', 'II', 'III'][quad - 1]}${quad === 2 ? ` ($180^\\circ - ${deg(ref)}$)` : quad === 3 ? ` ($180^\\circ + ${deg(ref)}$)` : ''}.`,
       ),
     ),
     `Min(*[v for v in ${list} if Abs(${pN(e.py.replace(/X/g, 'pi*v/180'))}.n()) < 1e-9])`,
@@ -1486,12 +1635,16 @@ function sinPlusCos(r: Rng): Draft {
     ],
     H(
       T(
-        "Berilgan tenglikni kvadratga ko'taring.",
-        'Возведите данное равенство в квадрат.',
-        'Square the given equality.',
+        `$${lhs} = ${frac(m, n)}$ tengligini kvadratga ko'taring: $\\sin^2\\alpha + \\cos^2\\alpha = 1$ bo'ladi.`,
+        `Возведите $${lhs} = ${frac(m, n)}$ в квадрат: появится $\\sin^2\\alpha + \\cos^2\\alpha = 1$.`,
+        `Square $${lhs} = ${frac(m, n)}$: the term $\\sin^2\\alpha + \\cos^2\\alpha = 1$ appears.`,
       ),
-      S('$\\sin^2\\alpha + \\cos^2\\alpha = 1$'),
-      S('$2\\sin\\alpha\\cos\\alpha = \\sin 2\\alpha$'),
+      S(`$1 ${minus ? '-' : '+'} 2\\sin\\alpha\\cos\\alpha = ${frac(m * m, n * n)}$`),
+      T(
+        `$2\\sin\\alpha\\cos\\alpha = ${minus ? `1 - ${frac(m * m, n * n)}` : `${frac(m * m, n * n)} - 1`}$${half ? " — so'ng $2$ ga bo'ling" : ''}.`,
+        `$2\\sin\\alpha\\cos\\alpha = ${minus ? `1 - ${frac(m * m, n * n)}` : `${frac(m * m, n * n)} - 1`}$${half ? ' — затем разделите на $2$' : ''}.`,
+        `$2\\sin\\alpha\\cos\\alpha = ${minus ? `1 - ${frac(m * m, n * n)}` : `${frac(m * m, n * n)} - 1`}$${half ? ' — then divide by $2$' : ''}.`,
+      ),
     ),
     `(${minus ? `1 - (S(${m})/${n})**2` : `(S(${m})/${n})**2 - 1`})${half ? '/2' : ''}`,
   );
@@ -1630,17 +1783,21 @@ function tgRatio(r: Rng): Draft {
         ),
       ],
       H(
-        T(
-          '$\\sin\\alpha$ va $\\cos\\alpha$ ni alohida topish shart emas.',
-          'Находить $\\sin\\alpha$ и $\\cos\\alpha$ по отдельности не нужно.',
-          'No need to find $\\sin\\alpha$ and $\\cos\\alpha$ separately.',
+        TL((l) =>
+          l === 'uz'
+            ? `$\\sin\\alpha$, $\\cos\\alpha$ shart emas: kasrni $${TG[l]}\\,\\alpha = ${tgv}$ orqali ifodalang.`
+            : l === 'ru'
+              ? `$\\sin\\alpha$ и $\\cos\\alpha$ не нужны: выразите дробь через $${TG[l]}\\,\\alpha = ${tgv}$.`
+              : `You do not need $\\sin\\alpha$ and $\\cos\\alpha$: express the fraction through $${TG[l]}\\,\\alpha = ${tgv}$.`,
         ),
-        T(
-          "Kasrning surat va maxrajini $\\cos\\alpha$ ga bo'ling.",
-          'Разделите числитель и знаменатель на $\\cos\\alpha$.',
-          'Divide the numerator and denominator by $\\cos\\alpha$.',
+        TL((l) =>
+          l === 'uz'
+            ? `Surat va maxrajni $\\cos\\alpha$ ga bo'ling: $\\frac{${poly([A, `${TG[l]}\\,\\alpha`], [B, ''])}}{${poly([Cc, `${TG[l]}\\,\\alpha`], [D, ''])}}$.`
+            : l === 'ru'
+              ? `Разделите числитель и знаменатель на $\\cos\\alpha$: $\\frac{${poly([A, `${TG[l]}\\,\\alpha`], [B, ''])}}{${poly([Cc, `${TG[l]}\\,\\alpha`], [D, ''])}}$.`
+              : `Divide top and bottom by $\\cos\\alpha$: $\\frac{${poly([A, `${TG[l]}\\,\\alpha`], [B, ''])}}{${poly([Cc, `${TG[l]}\\,\\alpha`], [D, ''])}}$.`,
         ),
-        TL((l) => `$${TG[l]}\\,\\alpha = ${tgv}$`),
+        S(`$\\frac{${A}\\cdot ${tw} + ${par(B)}}{${Cc}\\cdot ${tw} + ${par(D)}}$`),
       ),
       `(lambda s, c: (${A}*s ${sN(B)}*c)/(${Cc}*s ${sN(D)}*c))(S(${p})/sqrt(${p * p + q * q}), S(${q})/sqrt(${p * p + q * q}))`,
     );
@@ -1722,19 +1879,19 @@ function trigQuad(r: Rng): Draft {
       ],
       H(
         T(
-          `$t = \\${f} x$ almashtirish kvadrat tenglama beradi.`,
-          `Замена $t = \\${f} x$ даёт квадратное уравнение.`,
-          `The substitution $t = \\${f} x$ gives a quadratic.`,
+          `$t = \\${f} x$ almashtirish: $${poly([A, 't^2'], [B, 't'], [Cc, ''])} = 0$, bunda $|t| \\le 1$.`,
+          `Замена $t = \\${f} x$: $${poly([A, 't^2'], [B, 't'], [Cc, ''])} = 0$, причём $|t| \\le 1$.`,
+          `Substitute $t = \\${f} x$: $${poly([A, 't^2'], [B, 't'], [Cc, ''])} = 0$ with $|t| \\le 1$.`,
         ),
         T(
-          '$|t| \\le 1$ shartini tekshiring.',
-          'Проверьте условие $|t| \\le 1$.',
-          'Check the condition $|t| \\le 1$.',
+          `$t = ${frac(k1, 2)}$ yoki $t = ${frac(k2, 2)}$${fake.length ? ` — $|${frac(fake[0]! * 2, 2)}| > 1$ ni tashlang` : ''}.`,
+          `$t = ${frac(k1, 2)}$ или $t = ${frac(k2, 2)}$${fake.length ? ` — отбросьте $|${frac(fake[0]! * 2, 2)}| > 1$` : ''}.`,
+          `$t = ${frac(k1, 2)}$ or $t = ${frac(k2, 2)}$${fake.length ? ` — discard $|${frac(fake[0]! * 2, 2)}| > 1$` : ''}.`,
         ),
         T(
-          'Har bir $t$ uchun aylanada nechta nuqta bor?',
-          'Сколько точек на окружности даёт каждое $t$?',
-          'How many points on the circle does each $t$ give?',
+          `$[0^\\circ; 360^\\circ)$ da $${solved}$ tenglamalarini yeching; har bir $t$ aylanada nechta nuqta beradi?`,
+          `Решите $${solved}$ на $[0^\\circ; 360^\\circ)$; сколько точек окружности даёт каждое $t$?`,
+          `Solve $${solved}$ in $[0^\\circ, 360^\\circ)$; how many points of the circle does each $t$ give?`,
         ),
       ),
       askCount
@@ -1859,20 +2016,18 @@ function tgSum(r: Rng): Draft {
         ),
       ],
       H(
-        T(
-          "Tangenslar yig'indisi (ayirmasi) formulasini eslang.",
-          'Вспомните формулу тангенса суммы (разности).',
-          'Recall the tangent addition (subtraction) formula.',
+        TL((l) =>
+          plus
+            ? `$${TG[l]}(\\alpha + \\beta) = \\frac{${TG[l]}\\,\\alpha + ${TG[l]}\\,\\beta}{1 - ${TG[l]}\\,\\alpha\\,${TG[l]}\\,\\beta}$`
+            : `$${TG[l]}(\\alpha - \\beta) = \\frac{${TG[l]}\\,\\alpha - ${TG[l]}\\,\\beta}{1 + ${TG[l]}\\,\\alpha\\,${TG[l]}\\,\\beta}$`,
+        ),
+        S(
+          `$\\frac{${t1} ${sgn} ${p2 < 0 ? `\\left(${t2}\\right)` : t2}}{1 ${plus ? '-' : '+'} ${p1 < 0 ? `\\left(${t1}\\right)` : t1}\\cdot ${p2 < 0 ? `\\left(${t2}\\right)` : t2}}$`,
         ),
         T(
-          `Maxrajda ishora ${plus ? 'minus' : 'plyus'}.`,
-          `В знаменателе знак ${plus ? 'минус' : 'плюс'}.`,
-          `The denominator has a ${plus ? 'minus' : 'plus'} sign.`,
-        ),
-        T(
-          "Ko'p qavatli kasrni soddalashtiring.",
-          'Упростите многоэтажную дробь.',
-          'Simplify the compound fraction.',
+          `Surat: $${frac(num, q1 * q2)}$, maxraj: $${frac(den, q1 * q2)}$ — bo'ling.`,
+          `Числитель: $${frac(num, q1 * q2)}$, знаменатель: $${frac(den, q1 * q2)}$ — разделите.`,
+          `Numerator: $${frac(num, q1 * q2)}$, denominator: $${frac(den, q1 * q2)}$ — divide.`,
         ),
       ),
       `(lambda s1, c1, s2, c2: (s1*c2 ${plus ? '+' : '-'} c1*s2)/(c1*c2 ${plus ? '-' : '+'} s1*s2))(S(${p1})/sqrt(${n1}), S(${q1})/sqrt(${n1}), S(${p2})/sqrt(${n2}), S(${q2})/sqrt(${n2}))`,
@@ -2010,6 +2165,42 @@ function period(r: Rng): Draft {
                 `$\\cos^2 ${cv(k, 'x')} = \\frac{1 + \\cos ${cv(2 * k, 'x')}}{2}$, $T = \\frac{2\\pi}{${2 * k}} = \\frac{\\pi}{${k}}$`,
               )
             : S(`$T = \\frac{2\\pi}{1/${k}} = ${cv(2 * k, '\\pi')}$`);
+  const periodIdea = (l: Lang) =>
+    kind === 0 || kind === 4
+      ? l === 'uz'
+        ? `$${fx(l)}$: $\\sin kx$ va $\\cos kx$ ning davri $\\frac{2\\pi}{|k|}$; ko'paytuvchi va qo'shiluvchi davrga ta'sir qilmaydi.`
+        : l === 'ru'
+          ? `$${fx(l)}$: период $\\sin kx$ и $\\cos kx$ равен $\\frac{2\\pi}{|k|}$; множитель и слагаемое на период не влияют.`
+          : `$${fx(l)}$: $\\sin kx$ and $\\cos kx$ have period $\\frac{2\\pi}{|k|}$; a factor or an added constant does not affect it.`
+      : kind === 1
+        ? l === 'uz'
+          ? `$${fx(l)}$: tangensning asosiy davri $\\pi$ (sinus va kosinusniki $2\\pi$).`
+          : l === 'ru'
+            ? `$${fx(l)}$: основной период тангенса $\\pi$ (а не $2\\pi$, как у синуса).`
+            : `$${fx(l)}$: the basic period of the tangent is $\\pi$ (not $2\\pi$ as for the sine).`
+        : l === 'uz'
+          ? `$${fx(l)}$ ni bitta trigonometrik funksiyaga keltiring (${kind === 2 ? 'ikkilangan burchak sinusi' : 'darajani pasaytirish'}).`
+          : l === 'ru'
+            ? `Сведите $${fx(l)}$ к одной тригонометрической функции (${kind === 2 ? 'синус двойного угла' : 'понижение степени'}).`
+            : `Reduce $${fx(l)}$ to a single trigonometric function (${kind === 2 ? 'double-angle sine' : 'power reduction'}).`;
+  const periodKey =
+    kind === 0
+      ? `$T = \\frac{2\\pi}{${k}}$`
+      : kind === 4
+        ? `$T = \\frac{2\\pi}{1/${k}}$`
+        : kind === 1
+          ? `$T = \\frac{\\pi}{${k}}$`
+          : `$T = \\frac{2\\pi}{${2 * k}}$`;
+  const periodStep = (l: Lang) =>
+    kind === 0
+      ? `$k = ${k}$, $\\sin kx$: $T = \\frac{2\\pi}{|k|}$`
+      : kind === 4
+        ? `$\\cos\\frac{x}{${k}} = \\cos\\left(\\frac{1}{${k}}\\cdot x\\right)$: $|k| = \\frac{1}{${k}}$`
+        : kind === 1
+          ? `$${TG[l]}\\,kx$: $T = \\frac{\\pi}{|k|}$, $k = ${k}$`
+          : kind === 2
+            ? `$\\sin ${cv(k, 'x')}\\cos ${cv(k, 'x')} = \\frac12\\sin ${cv(2 * k, 'x')}$`
+            : `$\\cos^2 ${cv(k, 'x')} = \\frac{1 + \\cos ${cv(2 * k, 'x')}}{2}$`;
   return mc(
     TL((l) =>
       l === 'uz'
@@ -2029,17 +2220,9 @@ function period(r: Rng): Draft {
       ),
     ],
     H(
-      S('$T(\\sin kx) = \\frac{2\\pi}{|k|}$'),
-      T(
-        "Daraja yoki ko'paytmani bitta funksiyaga keltiring.",
-        'Сведите степень или произведение к одной функции.',
-        'Reduce a power or product to a single function.',
-      ),
-      T(
-        'Tangensning asosiy davri $\\pi$.',
-        'Основной период тангенса — $\\pi$.',
-        'The basic period of the tangent is $\\pi$.',
-      ),
+      TL((l) => periodIdea(l)),
+      TL((l) => periodStep(l)),
+      S(periodKey),
     ),
     `pi*${per[0]}/S(${per[1]})`,
     `pi*Rational(${per[0]}, ${per[1]})`,
