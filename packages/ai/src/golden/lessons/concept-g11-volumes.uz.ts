@@ -329,7 +329,7 @@ Kesim har bir balandlikda asosga teng, shuning uchun
 \[ V_{\text{prizma}} = S \cdot h, \qquad V_{\text{silindr}} = \pi r^2 h. \]
 \end{property}
 \begin{property}[piramida va konus]
-Asosi va balandligi bir xil bo'lgan piramidalarning kesimlari teng (kesim asosga o'xshash, $k = \frac{h - x}{h}$), demak hajmlari teng. Uchburchakli prizma asosi va balandligi teng uchta piramidaga bo'linadi, shuning uchun
+Asosi va balandligi bir xil bo'lgan piramidalarning kesimlari teng (kesim asosga o'xshash, $k = \frac{h - x}{h}$), demak hajmlari teng. Uchburchakli prizma uchta tengdosh piramidaga bo'linadi (ularning juft-jufti bilan asoslari va balandliklari teng), shuning uchun
 \[ V_{\text{piramida}} = \frac{1}{3}Sh, \qquad V_{\text{konus}} = \frac{1}{3}\pi r^2 h. \]
 \end{property}
 \begin{property}[sirtlar]
