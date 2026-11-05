@@ -47,6 +47,12 @@ export default function StageBoard({
         langCode={LANG[locale] ?? 'en'}
         viewModeEnabled={!draw}
         gridModeEnabled
+        // follows the site theme (Excalidraw's dark mode keeps the teacher's colours readable)
+        theme={
+          typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+            ? 'dark'
+            : 'light'
+        }
         initialData={{
           appState: {
             gridSize: GRID,
