@@ -9,16 +9,22 @@ import { lesson as l_ab_s4_strategy_ru } from './lessons/ab-s4-strategy.ru';
 import { lesson as l_ab_s4_strategy_uz } from './lessons/ab-s4-strategy.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
+import { lesson as l_concept_g5_gcd_lcm_uz } from './lessons/concept-g5-gcd-lcm.uz';
 import { lesson as l_concept_g6_frac_add_ru } from './lessons/concept-g6-frac-add.ru';
 import { lesson as l_concept_g6_frac_add_uz } from './lessons/concept-g6-frac-add.uz';
+import { lesson as l_concept_g6_frac_mul_uz } from './lessons/concept-g6-frac-mul.uz';
 import { lesson as l_concept_g6_ratio_ru } from './lessons/concept-g6-ratio.ru';
 import { lesson as l_concept_g6_ratio_uz } from './lessons/concept-g6-ratio.uz';
 import { lesson as l_concept_g6_rational_ops_ru } from './lessons/concept-g6-rational-ops.ru';
 import { lesson as l_concept_g6_rational_ops_uz } from './lessons/concept-g6-rational-ops.uz';
+import { lesson as l_concept_g7_factoring_uz } from './lessons/concept-g7-factoring.uz';
+import { lesson as l_concept_g7_frequency_uz } from './lessons/concept-g7-frequency.uz';
 import { lesson as l_concept_g7_power_props_ru } from './lessons/concept-g7-power-props.ru';
 import { lesson as l_concept_g7_power_props_uz } from './lessons/concept-g7-power-props.uz';
 import { lesson as l_concept_g7_special_products_ru } from './lessons/concept-g7-special-products.ru';
 import { lesson as l_concept_g7_special_products_uz } from './lessons/concept-g7-special-products.uz';
+import { lesson as l_concept_g7_triangle_congruence_uz } from './lessons/concept-g7-triangle-congruence.uz';
+import { lesson as l_concept_g7_word_equations_uz } from './lessons/concept-g7-word-equations.uz';
 import { lesson as l_concept_g8_areas_ru } from './lessons/concept-g8-areas.ru';
 import { lesson as l_concept_g8_areas_uz } from './lessons/concept-g8-areas.uz';
 import { lesson as l_concept_g8_circle_angles_ru } from './lessons/concept-g8-circle-angles.ru';
@@ -51,18 +57,24 @@ import { lesson as l_concept_g9_vectors_ru } from './lessons/concept-g9-vectors.
 import { lesson as l_concept_g9_vectors_uz } from './lessons/concept-g9-vectors.uz';
 import { lesson as l_concept_g10_exponential_ru } from './lessons/concept-g10-exponential.ru';
 import { lesson as l_concept_g10_exponential_uz } from './lessons/concept-g10-exponential.uz';
+import { lesson as l_concept_g10_irrational_eq_uz } from './lessons/concept-g10-irrational-eq.uz';
+import { lesson as l_concept_g10_log_equations_uz } from './lessons/concept-g10-log-equations.uz';
 import { lesson as l_concept_g10_logarithms_ru } from './lessons/concept-g10-logarithms.ru';
 import { lesson as l_concept_g10_logarithms_uz } from './lessons/concept-g10-logarithms.uz';
 import { lesson as l_concept_g10_trig_equations_ru } from './lessons/concept-g10-trig-equations.ru';
 import { lesson as l_concept_g10_trig_equations_uz } from './lessons/concept-g10-trig-equations.uz';
 import { lesson as l_concept_g10_trig_functions_ru } from './lessons/concept-g10-trig-functions.ru';
 import { lesson as l_concept_g10_trig_functions_uz } from './lessons/concept-g10-trig-functions.uz';
+import { lesson as l_concept_g10_trig_identities_uz } from './lessons/concept-g10-trig-identities.uz';
 import { lesson as l_concept_g11_derivative_apps_ru } from './lessons/concept-g11-derivative-apps.ru';
 import { lesson as l_concept_g11_derivative_apps_uz } from './lessons/concept-g11-derivative-apps.uz';
 import { lesson as l_concept_g11_derivative_ru } from './lessons/concept-g11-derivative.ru';
 import { lesson as l_concept_g11_derivative_uz } from './lessons/concept-g11-derivative.uz';
+import { lesson as l_concept_g11_integral_area_uz } from './lessons/concept-g11-integral-area.uz';
 import { lesson as l_concept_g11_integral_ru } from './lessons/concept-g11-integral.ru';
 import { lesson as l_concept_g11_integral_uz } from './lessons/concept-g11-integral.uz';
+import { lesson as l_concept_g11_probability_theory_uz } from './lessons/concept-g11-probability-theory.uz';
+import { lesson as l_concept_g11_solids_revolution_uz } from './lessons/concept-g11-solids-revolution.uz';
 import { lesson as l_concept_g11_volumes_ru } from './lessons/concept-g11-volumes.ru';
 import { lesson as l_concept_g11_volumes_uz } from './lessons/concept-g11-volumes.uz';
 import { lesson as l_concept_sat_adv_nonlinear_eq_ru } from './lessons/concept-sat-adv-nonlinear-eq.ru';
@@ -335,16 +347,22 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_ab_s4_strategy_uz,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
+  l_concept_g5_gcd_lcm_uz,
   l_concept_g6_frac_add_ru,
   l_concept_g6_frac_add_uz,
+  l_concept_g6_frac_mul_uz,
   l_concept_g6_ratio_ru,
   l_concept_g6_ratio_uz,
   l_concept_g6_rational_ops_ru,
   l_concept_g6_rational_ops_uz,
+  l_concept_g7_factoring_uz,
+  l_concept_g7_frequency_uz,
   l_concept_g7_power_props_ru,
   l_concept_g7_power_props_uz,
   l_concept_g7_special_products_ru,
   l_concept_g7_special_products_uz,
+  l_concept_g7_triangle_congruence_uz,
+  l_concept_g7_word_equations_uz,
   l_concept_g8_areas_ru,
   l_concept_g8_areas_uz,
   l_concept_g8_circle_angles_ru,
@@ -377,18 +395,24 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g9_vectors_uz,
   l_concept_g10_exponential_ru,
   l_concept_g10_exponential_uz,
+  l_concept_g10_irrational_eq_uz,
+  l_concept_g10_log_equations_uz,
   l_concept_g10_logarithms_ru,
   l_concept_g10_logarithms_uz,
   l_concept_g10_trig_equations_ru,
   l_concept_g10_trig_equations_uz,
   l_concept_g10_trig_functions_ru,
   l_concept_g10_trig_functions_uz,
+  l_concept_g10_trig_identities_uz,
   l_concept_g11_derivative_apps_ru,
   l_concept_g11_derivative_apps_uz,
   l_concept_g11_derivative_ru,
   l_concept_g11_derivative_uz,
+  l_concept_g11_integral_area_uz,
   l_concept_g11_integral_ru,
   l_concept_g11_integral_uz,
+  l_concept_g11_probability_theory_uz,
+  l_concept_g11_solids_revolution_uz,
   l_concept_g11_volumes_ru,
   l_concept_g11_volumes_uz,
   l_concept_sat_adv_nonlinear_eq_ru,

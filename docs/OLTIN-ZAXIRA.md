@@ -35,12 +35,15 @@ ham olishi mumkin: unda u bo'limning **bitta tushunchasi** bo'yicha chuqur dars 
 yoziladi va `/stage/concept/<conceptId>` sahifasida ko'rsatiladi (`topicId` — shu tushuncha joylashgan maktab bo'limi).
 Fayl nomi: `packages/ai/src/golden/lessons/concept-<conceptId>.<til>.ts`. Har biri faqat o'z tushunchasini o'rgatadi:
 8 qism (eslash → motivatsiya → kashf qilish → ta'rif/teorema isboti bilan → usul → osondan imtihon darajasigacha
-misollar → tipik xatolar → xulosa), 23–27 qadam, 7–8 savol; geometriya darslarida shakllar, funksiya darslarida grafiklar
+misollar → tipik xatolar → xulosa), 22–27 qadam, 7–8 savol; geometriya darslarida shakllar, funksiya darslarida grafiklar
 doskada chiziladi. Birinchi 12 tushuncha, keyingi 12 tushuncha (geometriya va imtihonda ko'p uchraydigan mavzular) va
 uchinchi 12 tushuncha (5–11-sinf: o'nli kasrlar, nisbat, manfiy sonlar, daraja, ildiz, chiziqli funksiya, modul,
 algebraik kasrlar, kvadrat tengsizliklar, sinuslar va kosinuslar teoremasi, hosila tatbiqlari, kombinatorika) — jami
 36 tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor, 72 dars: ruscha versiya tuzilishi (qismlar, doska
-buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
+buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. To'rtinchi 12 tushuncha (o'quvchilarga eng ko'p
+kerak bo'ladiganlari: EKUB va EKUK, kasrlarni ko'paytirish, matnli masalalar, ko'paytuvchilarga ajratish, uchburchaklar
+tengligi, o'rta qiymat/moda/mediana, irratsional va logarifmik tenglamalar, qo'shish formulalari, integral bilan yuza va
+hajm, aylanma jismlar sirti, hodisalar ustida amallar) hozircha faqat o'zbek tilida — jami 48 tushuncha, 84 dars.
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
@@ -80,8 +83,20 @@ buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
 | `g9-combinatorics` | `school-g9-s3` | Kombinatorika: o'rin almashtirish, o'rinlashtirish va guruhlash | uz, ru |
 | `g9-sine-cosine-law` | `school-g9-s4` | Sinuslar va kosinuslar teoremasi | uz, ru |
 | `g11-derivative-apps` | `school-g11-s1` | Hosila yordamida funksiyani tekshirish: o'sish, kamayish, ekstremumlar | uz, ru |
+| `g5-gcd-lcm` | `school-g5-s2` | EKUB va EKUK: tub ko'paytuvchilarga ajratish | uz |
+| `g6-frac-mul` | `school-g6-s1` | Kasrlarni ko'paytirish va sonning qismi | uz |
+| `g7-word-equations` | `school-g7-s8` | Matnli masalalarni tenglama tuzib yechish | uz |
+| `g7-factoring` | `school-g7-s2` | Ko'phadni ko'paytuvchilarga ajratish | uz |
+| `g7-triangle-congruence` | `school-g7-s4` | Uchburchaklar tengligi alomatlari | uz |
+| `g7-frequency` | `school-g7-s5` | Chastotalar jadvali: o'rta qiymat, moda va mediana | uz |
+| `g10-irrational-eq` | `school-g10-s2` | Irratsional tenglamalar | uz |
+| `g10-log-equations` | `school-g10-s2` | Logarifmik tenglamalar | uz |
+| `g10-trig-identities` | `school-g10-s1` | Qo'shish formulalari va ikkilangan burchak | uz |
+| `g11-integral-area` | `school-g11-s2` | Integral yordamida yuza va hajm | uz |
+| `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz |
+| `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz |
 
-## Zaxira holati: 323 dars
+## Zaxira holati: 335 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -97,6 +112,7 @@ buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
 | Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 24 | o'zbek, rus | ✅ |
+| Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 12 | o'zbek | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
