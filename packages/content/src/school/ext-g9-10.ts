@@ -112,16 +112,20 @@ const functionProps: SkillDef = {
           concl,
         ],
         [
-          T(`$f(-x)$ ni hisoblang.`, 'Вычислите $f(-x)$.', 'Compute $f(-x)$.'),
+          T(
+            `$f(x)=${f}$ da $x$ ni $-x$ ga almashtirib, $f(-x)$ ni hisoblang.`,
+            `Замените $x$ на $-x$ в $f(x)=${f}$ и вычислите $f(-x)$.`,
+            `Replace $x$ by $-x$ in $f(x)=${f}$ and compute $f(-x)$.`,
+          ),
           T(
             `Juft darajalar ishorani saqlaydi, toq darajalar o'zgartiradi: $(-x)^2=x^2$, $(-x)^3=-x^3$.`,
             'Чётные степени сохраняют знак, нечётные — меняют: $(-x)^2=x^2$, $(-x)^3=-x^3$.',
             'Even powers keep the sign, odd powers flip it: $(-x)^2=x^2$, $(-x)^3=-x^3$.',
           ),
           T(
-            `$f(-x)$ ni $f(x)$ va $-f(x)$ bilan solishtiring.`,
-            'Сравните $f(-x)$ с $f(x)$ и с $-f(x)$.',
-            'Compare $f(-x)$ with $f(x)$ and with $-f(x)$.',
+            `$f(-x)=${fm}$ ni $f(x)$ va $-f(x)$ bilan solishtiring.`,
+            `Сравните $f(-x)=${fm}$ с $f(x)$ и с $-f(x)$.`,
+            `Compare $f(-x)=${fm}$ with $f(x)$ and with $-f(x)$.`,
           ),
         ],
         `(lambda f: 1 if simplify(f.subs(x,-x)-f)==0 else (2 if simplify(f.subs(x,-x)+f)==0 else 3))(${sp})`,
@@ -295,19 +299,19 @@ const intervalMethod: SkillDef = {
         ],
         [
           T(
-            'Surat va maxrajning nollarini toping.',
-            'Найдите нули числителя и знаменателя.',
-            'Find the zeros of the numerator and the denominator.',
+            `Surat $${poly([1, 'x'], [-a, ''])}$ va maxraj $${poly([1, 'x'], [-b, ''])}$ ning nollarini toping.`,
+            `Найдите нули числителя $${poly([1, 'x'], [-a, ''])}$ и знаменателя $${poly([1, 'x'], [-b, ''])}$.`,
+            `Find the zeros of the numerator $${poly([1, 'x'], [-a, ''])}$ and the denominator $${poly([1, 'x'], [-b, ''])}$.`,
           ),
           T(
-            'Maxrajning noli javobga hech qachon kirmaydi.',
-            'Нуль знаменателя никогда не входит в ответ.',
-            'A zero of the denominator is never part of the answer.',
+            `Maxrajning noli javobga hech qachon kirmaydi${strict ? '' : ', suratning noli esa kiradi (belgi $\\le$)'}.`,
+            `Нуль знаменателя никогда не входит в ответ${strict ? '' : ', а нуль числителя входит (знак $\\le$)'}.`,
+            `A zero of the denominator is never part of the answer${strict ? '' : ', while the zero of the numerator is (the sign is $\\le$)'}.`,
           ),
           T(
-            "Kasr manfiy, agar surat va maxraj turli ishorali bo'lsa — ya'ni ikki nuqta orasida.",
-            'Дробь отрицательна, когда числитель и знаменатель разных знаков, — между двумя точками.',
-            'The fraction is negative when numerator and denominator have opposite signs — between the two points.',
+            `Kasr $${lo}$ va $${hi}$ orasida manfiy — bu oraliqdagi butun sonlarni sanang.`,
+            `Дробь отрицательна между $${lo}$ и $${hi}$ — посчитайте целые числа в этом промежутке.`,
+            `The fraction is negative between $${lo}$ and $${hi}$ — count the integers there.`,
           ),
         ],
         `Abs(solve(x-${pN(a)},x)[0]-solve(x-${pN(b)},x)[0])${strict ? '-1' : ''}`,
@@ -792,11 +796,13 @@ const circleEquation: SkillDef = {
             'Group the $x$-terms and the $y$-terms.',
           ),
           S(`$x^2${term(Dc, 'x')}=${sq('x', a)}-${a * a}$`),
-          T(
-            'Markaz $\\left(-\\frac D2; -\\frac E2\\right)$, $R^2=\\frac{D^2+E^2}{4}-F$.',
-            'Центр $\\left(-\\frac D2; -\\frac E2\\right)$, $R^2=\\frac{D^2+E^2}{4}-F$.',
-            'Centre $\\left(-\\frac D2, -\\frac E2\\right)$, $R^2=\\frac{D^2+E^2}{4}-F$.',
-          ),
+          askR
+            ? S(`$R^2=\\frac{D^2+E^2}{4}-F=\\frac{${pN(Dc)}^2+${pN(Ec)}^2}{4}-${pN(F)}$`)
+            : T(
+                `Markaz $\\left(-\\frac D2; -\\frac E2\\right)$, bu yerda $D=${Dc}$, $E=${Ec}$ — koordinatalarni qo'shing.`,
+                `Центр $\\left(-\\frac D2; -\\frac E2\\right)$, здесь $D=${Dc}$, $E=${Ec}$ — сложите координаты.`,
+                `Centre $\\left(-\\frac D2, -\\frac E2\\right)$ with $D=${Dc}$, $E=${Ec}$ — add the coordinates.`,
+              ),
         ],
         askR
           ? `sqrt(Rational(${pN(Dc)}**2+${pN(Ec)}**2,4)-${pN(F)})`
@@ -1130,9 +1136,9 @@ const circleMeasure: SkillDef = {
           ],
           [
             T(
-              'Avval gipotenuzani toping.',
-              'Сначала найдите гипотенузу.',
-              'Find the hypotenuse first.',
+              `Avval gipotenuzani toping: $c=\\sqrt{${A}^2+${B}^2}$.`,
+              `Сначала найдите гипотенузу: $c=\\sqrt{${A}^2+${B}^2}$.`,
+              `Find the hypotenuse first: $c=\\sqrt{${A}^2+${B}^2}$.`,
             ),
             T(
               "To'g'ri burchakli uchburchakda $r=\\frac{a+b-c}{2}$.",
@@ -1263,15 +1269,15 @@ const transformations: SkillDef = {
         ],
         [
           T(
-            'Bu almashtirishda qaysi koordinata o‘zgaradi?',
-            'Какая координата меняется при этом преобразовании?',
-            'Which coordinate changes under this transformation?',
+            `${name.uz.charAt(0).toUpperCase() + name.uz.slice(1)}da $${A.uz}$ nuqtaning qaysi koordinatasi o'zgaradi?`,
+            `Какая координата точки $${A.ru}$ меняется при ${name.ru}?`,
+            `Under the ${name.en}, which coordinate of $${A.en}$ changes?`,
           ),
           T(`Qoida: $${rule(';')}$.`, `Правило: $${rule(';')}$.`, `Rule: $${rule(',')}$.`),
           T(
-            `$A$ ning koordinatalarini qo'ying.`,
-            'Подставьте координаты $A$.',
-            'Substitute the coordinates of $A$.',
+            `$x=${x0}$, $y=${y0}$ ni qo'ying: $A'(${XS}; ${YS})$.`,
+            `Подставьте $x=${x0}$, $y=${y0}$: $A'(${XS}; ${YS})$.`,
+            `Substitute $x=${x0}$, $y=${y0}$: $A'(${XS}, ${YS})$.`,
           ),
         ],
         askX ? XS : YS,
@@ -1343,20 +1349,26 @@ const transformations: SkillDef = {
           ),
         ],
         [
+          origin
+            ? T(
+                `Markazdan nuqtaga vektor: $\\overrightarrow{OA}=(${x0}; ${y0})$ — uni burish kerak.`,
+                `Вектор от центра к точке: $\\overrightarrow{OA}=(${x0}; ${y0})$ — его и нужно повернуть.`,
+                `The vector from the centre to the point is $\\overrightarrow{OA}=(${x0}, ${y0})$ — rotate it.`,
+              )
+            : T(
+                `Markazdan nuqtaga vektor: $\\overrightarrow{CA}=(${pN(x0)}-${pN(cx)}; ${pN(y0)}-${pN(cy)})=(${dx}; ${dy})$.`,
+                `Вектор от центра к точке: $\\overrightarrow{CA}=(${pN(x0)}-${pN(cx)}; ${pN(y0)}-${pN(cy)})=(${dx}; ${dy})$.`,
+                `The vector from the centre to the point: $\\overrightarrow{CA}=(${pN(x0)}-${pN(cx)}, ${pN(y0)}-${pN(cy)})=(${dx}, ${dy})$.`,
+              ),
           T(
-            'Markazdan nuqtaga vektorni toping.',
-            'Найдите вектор от центра к точке.',
-            'Find the vector from the centre to the point.',
+            `Vektorni ${dir.uz} buring: $${rule(';')}$.`,
+            `Поверните вектор ${dir.ru}: $${rule(';')}$.`,
+            `Rotate the vector ${dir.en}: $${rule(',')}$.`,
           ),
           T(
-            `Vektorni buring: $${rule(';')}$.`,
-            `Поверните вектор: $${rule(';')}$.`,
-            `Rotate the vector: $${rule(',')}$.`,
-          ),
-          T(
-            'Burilgan vektorni markazga qo‘shing.',
-            'Прибавьте повёрнутый вектор к центру.',
-            'Add the rotated vector to the centre.',
+            `$\\overrightarrow{${Cn}A'}=(${ux}; ${uy})$ — uni $${Cn}(${cx}; ${cy})$ ga qo'shing.`,
+            `$\\overrightarrow{${Cn}A'}=(${ux}; ${uy})$ — прибавьте его к $${Cn}(${cx}; ${cy})$.`,
+            `$\\overrightarrow{${Cn}A'}=(${ux}, ${uy})$ — add it to $${Cn}(${cx}, ${cy})$.`,
           ),
         ],
         askX
@@ -1407,15 +1419,19 @@ const transformations: SkillDef = {
           ],
           [
             T(
-              "Markaziy simmetriyada markaz — nuqta va uning aksi orasidagi kesmaning o'rtasi.",
-              'При центральной симметрии центр — середина отрезка между точкой и её образом.',
-              'In a point symmetry the centre is the midpoint between a point and its image.',
+              `Markaziy simmetriyada markaz — kesma o'rtasi: $O_1$ — $AA'$ ning o'rtasi, ya'ni $A'=2O_1-A=(2\\cdot${par(o1x)}-${pN(ax)}; 2\\cdot${par(o1y)}-${pN(ay)})$.`,
+              `При центральной симметрии центр — середина отрезка: $O_1$ — середина $AA'$, т. е. $A'=2O_1-A=(2\\cdot${par(o1x)}-${pN(ax)}; 2\\cdot${par(o1y)}-${pN(ay)})$.`,
+              `In a point symmetry the centre is the midpoint: $O_1$ is the midpoint of $AA'$, so $A'=2O_1-A=(2\\cdot${par(o1x)}-${pN(ax)}, 2\\cdot${par(o1y)}-${pN(ay)})$.`,
             ),
-            S("$A'=2O_1-A$, $A''=2O_2-A'$"),
             T(
-              "Yoki bir qadamda: $A''=A+2\\overrightarrow{O_1O_2}$.",
-              "Или сразу: $A''=A+2\\overrightarrow{O_1O_2}$.",
-              "Or in one step: $A''=A+2\\overrightarrow{O_1O_2}$.",
+              `$A'(${bx}; ${by})$; endi $O_2$ — $A'A''$ ning o'rtasi: $A''=2O_2-A'$.`,
+              `$A'(${bx}; ${by})$; теперь $O_2$ — середина $A'A''$: $A''=2O_2-A'$.`,
+              `$A'(${bx}, ${by})$; now $O_2$ is the midpoint of $A'A''$: $A''=2O_2-A'$.`,
+            ),
+            T(
+              `Yoki bir qadamda: $A''=A+2\\overrightarrow{O_1O_2}$, $\\overrightarrow{O_1O_2}=(${o2x - o1x}; ${o2y - o1y})$.`,
+              `Или сразу: $A''=A+2\\overrightarrow{O_1O_2}$, $\\overrightarrow{O_1O_2}=(${o2x - o1x}; ${o2y - o1y})$.`,
+              `Or in one step: $A''=A+2\\overrightarrow{O_1O_2}$, $\\overrightarrow{O_1O_2}=(${o2x - o1x}, ${o2y - o1y})$.`,
             ),
           ],
           askX ? `2*${pN(o2x)}-(2*${pN(o1x)}-${pN(ax)})` : `2*${pN(o2y)}-(2*${pN(o1y)}-${pN(ay)})`,
@@ -1443,13 +1459,21 @@ const transformations: SkillDef = {
           S(`$|\\vec a|^2=${p * p}+${q * q}=${p * p + q * q}$`),
         ],
         [
-          T('To‘la kvadrat ajrating.', 'Выделите полный квадрат.', 'Complete the square.'),
           T(
-            "Parallel ko'chirish uchni uchga o'tkazadi.",
-            'Параллельный перенос переводит вершину в вершину.',
-            'A translation maps vertex to vertex.',
+            `$y=${f}$ da to'la kvadrat ajrating: $x$ oldidagi koeffitsiyentning yarmi $${-p}$.`,
+            `Выделите полный квадрат в $y=${f}$: половина коэффициента при $x$ равна $${-p}$.`,
+            `Complete the square in $y=${f}$: half the coefficient of $x$ is $${-p}$.`,
           ),
-          S('$|\\vec a|^2=m^2+n^2$'),
+          T(
+            `$y=${sq('x', p)}${sg(q)}$; parallel ko'chirish $y=x^2$ ning uchi $(0; 0)$ ni bu parabolaning uchiga o'tkazadi.`,
+            `$y=${sq('x', p)}${sg(q)}$; перенос переводит вершину $(0; 0)$ параболы $y=x^2$ в вершину этой параболы.`,
+            `$y=${sq('x', p)}${sg(q)}$; the translation maps the vertex $(0, 0)$ of $y=x^2$ to the vertex of this parabola.`,
+          ),
+          T(
+            `$\\vec a=(${p}; ${q})$, $|\\vec a|^2=${pN(p)}^2+${pN(q)}^2$`,
+            `$\\vec a=(${p}; ${q})$, $|\\vec a|^2=${pN(p)}^2+${pN(q)}^2$`,
+            `$\\vec a=(${p}, ${q})$, $|\\vec a|^2=${pN(p)}^2+${pN(q)}^2$`,
+          ),
         ],
         `(lambda v: v**2+((x**2${sN(b)}*x${sN(c)}).subs(x,v))**2)(solve((x**2${sN(b)}*x${sN(c)}).diff(x),x)[0])`,
       );
@@ -1602,9 +1626,9 @@ const inverseTrig: SkillDef = {
         ],
         [
           T(
-            'Har bir arkfunksiyani alohida hisoblang.',
-            'Вычислите каждую аркфункцию отдельно.',
-            'Evaluate each inverse function separately.',
+            `Har bir arkfunksiyani alohida hisoblang: $${a.u}$ va $${b.u}$.`,
+            `Вычислите каждую аркфункцию отдельно: $${a.u}$ и $${b.u}$.`,
+            `Evaluate each inverse function separately: $${a.e}$ and $${b.e}$.`,
           ),
           T(
             'Qiymatlar sohalari: $\\arcsin$ — $[-90^\\circ; 90^\\circ]$, $\\arccos$ — $[0^\\circ; 180^\\circ]$, $\\operatorname{arctg}$ — $(-90^\\circ; 90^\\circ)$.',
@@ -1612,9 +1636,9 @@ const inverseTrig: SkillDef = {
             'Ranges: $\\arcsin$ — $[-90^\\circ, 90^\\circ]$, $\\arccos$ — $[0^\\circ, 180^\\circ]$, $\\arctan$ — $(-90^\\circ, 90^\\circ)$.',
           ),
           T(
-            "Koeffitsiyentlarga ko'paytirib, qo'shing yoki ayiring.",
-            'Умножьте на коэффициенты и сложите или вычтите.',
-            'Multiply by the coefficients and combine.',
+            `Koeffitsiyentlar $${c1}$ va $${c2}$ ga ko'paytirib, ${sgn > 0 ? "qo'shing" : 'ayiring'}.`,
+            `Умножьте на коэффициенты $${c1}$ и $${c2}$ и ${sgn > 0 ? 'сложите' : 'вычтите'}.`,
+            `Multiply by the coefficients $${c1}$ and $${c2}$, then ${sgn > 0 ? 'add' : 'subtract'}.`,
           ),
         ],
         `(${c1}*${a.sp}${sgn > 0 ? '+' : '-'}${c2}*${b.sp})*180/pi`,
@@ -1891,11 +1915,11 @@ const irrationalEq: SkillDef = {
         ],
         [
           T(
-            "Ildiz ostidagi ifodalar ayirmasi $x$ ga bog'liq emasligiga e'tibor bering.",
-            'Заметьте, что разность подкоренных выражений не зависит от $x$.',
-            'Notice that the difference of the radicands does not depend on $x$.',
+            `Ildiz ostidagi ifodalar ayirmasi $x$ ga bog'liq emas: $(${poly([1, 'x'], [a, ''])})-(${poly([1, 'x'], [b, ''])})=${a - b}$.`,
+            `Разность подкоренных выражений не зависит от $x$: $(${poly([1, 'x'], [a, ''])})-(${poly([1, 'x'], [b, ''])})=${a - b}$.`,
+            `The difference of the radicands does not depend on $x$: $(${poly([1, 'x'], [a, ''])})-(${poly([1, 'x'], [b, ''])})=${a - b}$.`,
           ),
-          S('$(P-Q)(P+Q)=P^2-Q^2$'),
+          S(`$(P-Q)(P+Q)=P^2-Q^2=${a - b}$, $P${diff ? '-' : '+'}Q=${c}$`),
           T(
             "$P+Q$ va $P-Q$ ni bilib, $P$ ni toping, so'ng $x$ ni.",
             'Зная $P+Q$ и $P-Q$, найдите $P$, затем $x$.',
@@ -1971,19 +1995,19 @@ const expIneq: SkillDef = {
         ],
         [
           T(
-            `O'ng tomonni $${baseT}$ ning darajasi ko'rinishida yozing.`,
-            `Запишите правую часть как степень $${baseT}$.`,
-            `Write the right side as a power of $${baseT}$.`,
+            `O'ng tomon $${pwT(b, e)}$ ni $${baseT}$ ning darajasi ko'rinishida yozing.`,
+            `Запишите правую часть $${pwT(b, e)}$ как степень $${baseT}$.`,
+            `Write the right side $${pwT(b, e)}$ as a power of $${baseT}$.`,
           ),
           T(
-            "Asos $1$ dan katta yoki kichikligiga qarab belgini saqlang yoki o'zgartiring.",
-            'В зависимости от того, больше ли основание $1$, сохраните или поменяйте знак.',
-            'Keep or flip the sign depending on whether the base exceeds $1$.',
+            `$${pwT(b, e)}=${baseT}^{${m}}$; asos $${inv ? `\\frac{1}{${b}}<1` : `${b}>1`}$ — belgi ${inv ? "o'zgaradi" : 'saqlanadi'}.`,
+            `$${pwT(b, e)}=${baseT}^{${m}}$; основание $${inv ? `\\frac{1}{${b}}<1` : `${b}>1`}$ — знак ${inv ? 'меняется' : 'сохраняется'}.`,
+            `$${pwT(b, e)}=${baseT}^{${m}}$; the base is $${inv ? `\\frac{1}{${b}}<1` : `${b}>1`}$ — the sign is ${inv ? 'flipped' : 'kept'}.`,
           ),
           T(
-            "Qat'iy tengsizlikda chegara kirmaydi.",
-            'При строгом неравенстве граница не входит.',
-            'For a strict inequality the boundary is excluded.',
+            `$${ex} ${eff} ${m}$ — ${op === '<' || op === '>' ? "qat'iy tengsizlikda chegara kirmaydi" : 'chegara ham kiradi'}.`,
+            `$${ex} ${eff} ${m}$ — ${op === '<' || op === '>' ? 'при строгом неравенстве граница не входит' : 'граница входит'}.`,
+            `$${ex} ${eff} ${m}$ — ${op === '<' || op === '>' ? 'for a strict inequality the boundary is excluded' : 'the boundary is included'}.`,
           ),
         ],
         `log(${pwS(b, e)},${Bs})-${pN(k)}${sN(delta)}`,
@@ -2042,19 +2066,19 @@ const expIneq: SkillDef = {
         ],
         [
           T(
-            `Chegaralarni $${baseT}$ ning darajalari ko'rinishida yozing.`,
-            `Запишите границы как степени $${baseT}$.`,
-            `Write both bounds as powers of $${baseT}$.`,
+            `Chegaralar $${pwT(b, e1)}$ va $${pwT(b, e2)}$ ni $${baseT}$ ning darajalari ko'rinishida yozing.`,
+            `Запишите границы $${pwT(b, e1)}$ и $${pwT(b, e2)}$ как степени $${baseT}$.`,
+            `Write the bounds $${pwT(b, e1)}$ and $${pwT(b, e2)}$ as powers of $${baseT}$.`,
           ),
           T(
-            'Asos $1$ dan kichik bo‘lsa, tengsizlik belgilari teskari bo‘ladi.',
-            'Если основание меньше $1$, знаки неравенства меняются.',
-            'If the base is less than $1$, the inequality signs reverse.',
+            `Ular $${baseT}^{${a1}}$ va $${baseT}^{${a2}}$; ${inv ? 'asos $1$ dan kichik — tengsizlik belgilari teskari bo‘ladi' : 'asos $1$ dan katta — belgilar saqlanadi'}.`,
+            `Это $${baseT}^{${a1}}$ и $${baseT}^{${a2}}$; ${inv ? 'основание меньше $1$ — знаки неравенства меняются' : 'основание больше $1$ — знаки сохраняются'}.`,
+            `They are $${baseT}^{${a1}}$ and $${baseT}^{${a2}}$; ${inv ? 'the base is less than $1$, so the signs reverse' : 'the base exceeds $1$, so the signs are kept'}.`,
           ),
           T(
-            'Qaysi chegaralar kirishini ($\\le$) va qaysilari kirmasligini ($<$) kuzating.',
-            'Следите, какие концы входят ($\\le$), а какие нет ($<$).',
-            'Track which endpoints are included ($\\le$) and which are not ($<$).',
+            `${inv ? `$${a2} ${o2} ${ex} ${o1} ${a1}$` : `$${a1} ${o1} ${ex} ${o2} ${a2}$`} — qaysi chegaralar kirishini ($\\le$) kuzating.`,
+            `${inv ? `$${a2} ${o2} ${ex} ${o1} ${a1}$` : `$${a1} ${o1} ${ex} ${o2} ${a2}$`} — следите, какие концы входят ($\\le$).`,
+            `${inv ? `$${a2} ${o2} ${ex} ${o1} ${a1}$` : `$${a1} ${o1} ${ex} ${o2} ${a2}$`} — track which endpoints are included ($\\le$).`,
           ),
         ],
         `Abs(log(${pwS(b, e2)},${Bs})-log(${pwS(b, e1)},${Bs}))-1+${closed}`,
@@ -2094,19 +2118,19 @@ const expIneq: SkillDef = {
         ],
         [
           T(
-            `$${B * B}^x$ ni $${B}^x$ orqali ifodalang.`,
-            `Выразите $${B * B}^x$ через $${B}^x$.`,
-            `Express $${B * B}^x$ through $${B}^x$.`,
+            `$${B * B}^x$ ni $${B}^x$ orqali ifodalang: $${B * B}^x=(${B}^x)^2$.`,
+            `Выразите $${B * B}^x$ через $${B}^x$: $${B * B}^x=(${B}^x)^2$.`,
+            `Express $${B * B}^x$ through $${B}^x$: $${B * B}^x=(${B}^x)^2$.`,
           ),
           T(
-            `$t=${B}^x$ almashtirish kvadrat tengsizlik beradi (Viet bo'yicha ildizlar).`,
-            `Замена $t=${B}^x$ даёт квадратное неравенство (корни по Виету).`,
-            `The substitution $t=${B}^x$ gives a quadratic inequality (roots by Vieta).`,
+            `$t=${B}^x$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$; Viyet bo'yicha ildizlar yig'indisi $${Ssum}$, ko'paytmasi $${P}$.`,
+            `$t=${B}^x$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$; по Виету сумма корней $${Ssum}$, произведение $${P}$.`,
+            `$t=${B}^x$: $t^2-${cv(Ssum, 't')}+${P} ${op} 0$; by Vieta the roots add up to $${Ssum}$ and multiply to $${P}$.`,
           ),
           T(
-            `$t$ ildizlar orasida; ularni $${B}$ ning darajasi sifatida yozing.`,
-            `$t$ лежит между корнями; запишите их как степени $${B}$.`,
-            `$t$ lies between the roots; write them as powers of $${B}$.`,
+            `$${B ** p} ${op} t ${op} ${B ** q}$ — ularni $${B}$ ning darajasi sifatida yozing.`,
+            `$${B ** p} ${op} t ${op} ${B ** q}$ — запишите границы как степени $${B}$.`,
+            `$${B ** p} ${op} t ${op} ${B ** q}$ — write the bounds as powers of $${B}$.`,
           ),
         ],
         `(lambda t: Max(*t)-Min(*t)${strict ? '-1' : '+1'})(solve((${B}**x)**2-${Ssum}*${B}**x+${P},x))`,
@@ -2154,16 +2178,16 @@ const dihedral: SkillDef = {
           ],
           [
             T(
-              'Qirraga va tekislikka perpendikulyarlar tushiring.',
-              'Опустите перпендикуляры на ребро и на плоскость.',
-              'Drop perpendiculars to the edge and to the plane.',
+              `Qirraga $MK=${m}$ va ikkinchi yoqqa $MH$ perpendikulyarlarni tushiring: $\\angle MKH$ — $${al}${D}$ li chiziqli burchak${al === 150 ? ' (yoki unga qo‘shni $30^\\circ$)' : ''}.`,
+              `Опустите перпендикуляры $MK=${m}$ на ребро и $MH$ на другую грань: $\\angle MKH$ — линейный угол $${al}${D}$${al === 150 ? ' (или смежный $30^\\circ$)' : ''}.`,
+              `Drop $MK=${m}$ to the edge and $MH$ to the other face: $\\angle MKH$ is the $${al}${D}$ plane angle${al === 150 ? ' (or its supplement $30^\\circ$)' : ''}.`,
             ),
             T(
-              "$MKH$ — to'g'ri burchakli uchburchak, $MK$ — gipotenuza.",
-              '$MKH$ — прямоугольный треугольник, $MK$ — гипотенуза.',
-              '$MKH$ is a right triangle with hypotenuse $MK$.',
+              `$MKH$ — to'g'ri burchakli uchburchak, gipotenuza $MK=${m}$: $MH=MK\\sin${al}${D}$.`,
+              `$MKH$ — прямоугольный треугольник с гипотенузой $MK=${m}$: $MH=MK\\sin${al}${D}$.`,
+              `$MKH$ is a right triangle with hypotenuse $MK=${m}$: $MH=MK\\sin${al}${D}$.`,
             ),
-            S(`$\\sin${al}${D}=${al === 90 ? '1' : '\\frac12'}$`),
+            S(`$MH=${m}\\cdot\\sin${al}${D}$, $\\sin${al}${D}=${al === 90 ? '1' : '\\frac12'}$`),
           ],
           `${m}*sin(pi*${al}/180)`,
         );
@@ -2186,11 +2210,11 @@ const dihedral: SkillDef = {
         ],
         [
           T(
-            "Chiziqli burchakni o'z ichiga olgan to'g'ri burchakli uchburchakni ko'ring.",
-            'Рассмотрите прямоугольный треугольник с линейным углом.',
-            'Consider the right triangle containing the plane angle.',
+            `$MKH$ to'g'ri burchakli uchburchakda $MH=${d}$ — $${al}${D}$ li chiziqli burchak qarshisidagi katet, $MK$ — gipotenuza.`,
+            `В прямоугольном треугольнике $MKH$ катет $MH=${d}$ лежит против линейного угла $${al}${D}$, $MK$ — гипотенуза.`,
+            `In the right triangle $MKH$ the leg $MH=${d}$ is opposite the $${al}${D}$ plane angle; $MK$ is the hypotenuse.`,
           ),
-          S('$MH=MK\\sin\\alpha$'),
+          S(`$MH=MK\\sin${al}${D} \\Rightarrow MK=\\frac{${d}}{\\sin${al}${D}}$`),
           S(`$\\sin${al}${D}=\\frac12$`),
         ],
         `${d}/sin(pi*${al}/180)`,
@@ -2221,19 +2245,19 @@ const dihedral: SkillDef = {
           ],
           [
             T(
-              'Chiziqli burchak uchun ikkala yoqda $BC$ ga perpendikulyarlar kerak.',
-              'Для линейного угла нужны перпендикуляры к $BC$ в обеих гранях.',
-              'The plane angle needs perpendiculars to $BC$ in both faces.',
+              `Chiziqli burchak uchun ikkala yoqda $BC$ ga perpendikulyarlar kerak: asosda $AC\\perp BC$, $AC=${p}$.`,
+              `Для линейного угла нужны перпендикуляры к $BC$ в обеих гранях: в основании $AC\\perp BC$, $AC=${p}$.`,
+              `The plane angle needs perpendiculars to $BC$ in both faces: in the base $AC\\perp BC$, $AC=${p}$.`,
             ),
             T(
-              'Uch perpendikulyar teoremasini qo‘llang.',
-              'Примените теорему о трёх перпендикулярах.',
-              'Apply the three perpendiculars theorem.',
+              `$SA=${h}$ — perpendikulyar, uch perpendikulyar teoremasiga ko'ra $SC\\perp BC$: chiziqli burchak $\\angle SCA$.`,
+              `$SA=${h}$ — перпендикуляр; по теореме о трёх перпендикулярах $SC\\perp BC$: линейный угол $\\angle SCA$.`,
+              `$SA=${h}$ is a perpendicular; by the three perpendiculars theorem $SC\\perp BC$: the plane angle is $\\angle SCA$.`,
             ),
             T(
-              "$SAC$ uchburchakda $A$ — to'g'ri burchak.",
-              'В треугольнике $SAC$ угол $A$ прямой.',
-              'In triangle $SAC$ the angle at $A$ is right.',
+              `$SAC$ uchburchakda $A$ — to'g'ri burchak: $\\operatorname{tg}\\angle SCA=\\frac{SA}{AC}=\\frac{${h}}{${p}}$.`,
+              `В треугольнике $SAC$ угол $A$ прямой: $\\operatorname{tg}\\angle SCA=\\frac{SA}{AC}=\\frac{${h}}{${p}}$.`,
+              `In triangle $SAC$ the angle at $A$ is right: $\\tan\\angle SCA=\\frac{SA}{AC}=\\frac{${h}}{${p}}$.`,
             ),
           ],
           `Rational(${h},${p})`,
@@ -2263,16 +2287,16 @@ const dihedral: SkillDef = {
         ],
         [
           T(
-            "Nuqtadan to'g'ri chiziqqacha masofa — perpendikulyar uzunligi.",
-            'Расстояние от точки до прямой — длина перпендикуляра.',
-            'The distance from a point to a line is the length of the perpendicular.',
+            `Nuqtadan to'g'ri chiziqqacha masofa — perpendikulyar uzunligi. Asosda $${rect ? 'AD\\perp CD' : 'AC\\perp BC'}$, $${rect ? 'AD' : 'AC'}=${p}$.`,
+            `Расстояние от точки до прямой — длина перпендикуляра. В основании $${rect ? 'AD\\perp CD' : 'AC\\perp BC'}$, $${rect ? 'AD' : 'AC'}=${p}$.`,
+            `The distance from a point to a line is the length of the perpendicular. In the base $${rect ? 'AD\\perp CD' : 'AC\\perp BC'}$, $${rect ? 'AD' : 'AC'}=${p}$.`,
           ),
           T(
-            'Uch perpendikulyar teoremasini eslang.',
-            'Вспомните теорему о трёх перпендикулярах.',
-            'Recall the three perpendiculars theorem.',
+            `Uch perpendikulyar teoremasi: $${rect ? 'SD\\perp CD' : 'SC\\perp BC'}$, ya'ni masofa — $SA=${h}$ va $${rect ? 'AD' : 'AC'}=${p}$ katetli uchburchak gipotenuzasi $${rect ? 'SD' : 'SC'}$.`,
+            `По теореме о трёх перпендикулярах $${rect ? 'SD\\perp CD' : 'SC\\perp BC'}$, т. е. расстояние — гипотенуза $${rect ? 'SD' : 'SC'}$ треугольника с катетами $SA=${h}$ и $${rect ? 'AD' : 'AC'}=${p}$.`,
+            `By the three perpendiculars theorem $${rect ? 'SD\\perp CD' : 'SC\\perp BC'}$, so the distance is the hypotenuse $${rect ? 'SD' : 'SC'}$ of the triangle with legs $SA=${h}$ and $${rect ? 'AD' : 'AC'}=${p}$.`,
           ),
-          T('Pifagor teoremasini qo‘llang.', 'Примените теорему Пифагора.', 'Apply Pythagoras.'),
+          S(`$${rect ? 'SD' : 'SC'}^2=${h}^2+${p}^2=${h * h + p * p}$`),
         ],
         `sqrt(${h}**2+${p}**2)`,
       );
@@ -2334,30 +2358,30 @@ const dihedral: SkillDef = {
         steps,
         [
           T(
-            "Asos markazi $O$ va $CD$ tomon o'rtasi $M$ ni tutashtiring.",
-            'Соедините центр основания $O$ с серединой $M$ стороны $CD$.',
-            'Join the base centre $O$ to the midpoint $M$ of $CD$.',
+            `Asos markazi $O$ va $CD$ tomon o'rtasi $M$ ni tutashtiring: $OM=\\frac{${a}}{2}$, $SO=${h}$.`,
+            `Соедините центр основания $O$ с серединой $M$ стороны $CD$: $OM=\\frac{${a}}{2}$, $SO=${h}$.`,
+            `Join the base centre $O$ to the midpoint $M$ of $CD$: $OM=\\frac{${a}}{2}$, $SO=${h}$.`,
           ),
           T(
-            "$SOM$ — to'g'ri burchakli uchburchak: $OM$ asos tomonining yarmi.",
-            '$SOM$ — прямоугольный треугольник: $OM$ — половина стороны основания.',
-            '$SOM$ is a right triangle: $OM$ is half the base side.',
+            `$SOM$ — to'g'ri burchakli uchburchak: apofema $SM=\\sqrt{${rr}^2+${h}^2}$.`,
+            `$SOM$ — прямоугольный треугольник: апофема $SM=\\sqrt{${rr}^2+${h}^2}$.`,
+            `$SOM$ is a right triangle: the slant height is $SM=\\sqrt{${rr}^2+${h}^2}$.`,
           ),
           [
             T(
-              'Masofa — $SOM$ uchburchakning gipotenuzaga tushirilgan balandligi.',
-              'Расстояние — высота треугольника $SOM$, проведённая к гипотенузе.',
-              'The distance is the altitude of $SOM$ to the hypotenuse.',
+              `$SM=${c}$; masofa — $SOM$ ning gipotenuzaga tushirilgan balandligi: $OH=\\frac{OM\\cdot SO}{SM}$.`,
+              `$SM=${c}$; расстояние — высота треугольника $SOM$ к гипотенузе: $OH=\\frac{OM\\cdot SO}{SM}$.`,
+              `$SM=${c}$; the distance is the altitude of $SOM$ to the hypotenuse: $OH=\\frac{OM\\cdot SO}{SM}$.`,
             ),
             T(
-              'Kosinus — yopishgan katetning gipotenuzaga nisbati.',
-              'Косинус — отношение прилежащего катета к гипотенузе.',
-              'Cosine is adjacent over hypotenuse.',
+              `$SM=${c}$; $\\cos\\angle SMO=\\frac{OM}{SM}$ — yopishgan katet gipotenuzaga nisbati.`,
+              `$SM=${c}$; $\\cos\\angle SMO=\\frac{OM}{SM}$ — прилежащий катет к гипотенузе.`,
+              `$SM=${c}$; $\\cos\\angle SMO=\\frac{OM}{SM}$ — adjacent over hypotenuse.`,
             ),
             T(
-              "Yon sirt — to'rtta teng uchburchak.",
-              'Боковая поверхность — четыре равных треугольника.',
-              'The lateral surface is four congruent triangles.',
+              `$SM=${c}$; yon sirt — to'rtta teng uchburchak: $S=4\\cdot\\frac12\\cdot${a}\\cdot SM$.`,
+              `$SM=${c}$; боковая поверхность — четыре равных треугольника: $S=4\\cdot\\frac12\\cdot${a}\\cdot SM$.`,
+              `$SM=${c}$; the lateral surface is four congruent triangles: $S=4\\cdot\\frac12\\cdot${a}\\cdot SM$.`,
             ),
           ][v] as Localized,
         ],
@@ -2462,16 +2486,20 @@ const correlation: SkillDef = {
         ],
         [
           T(
-            '$r$ ning ishorasi bog‘liqlik yo‘nalishini bildiradi.',
-            'Знак $r$ задаёт направление связи.',
-            'The sign of $r$ gives the direction.',
+            `$r=${fmt(v)}$ ning ishorasi bog'liqlik yo'nalishini bildiradi: $r${v > 0 ? '>' : '<'}0$.`,
+            `Знак $r=${fmt(v)}$ задаёт направление связи: $r${v > 0 ? '>' : '<'}0$.`,
+            `The sign of $r=${fmt(v)}$ gives the direction: $r${v > 0 ? '>' : '<'}0$.`,
           ),
-          T('$|r|$ esa kuchini bildiradi.', 'А $|r|$ — её силу.', 'And $|r|$ gives the strength.'),
           T(
-            'Chegaralar: $0.3$ va $0.7$.',
-            'Границы: $0.3$ и $0.7$.',
-            'Thresholds: $0.3$ and $0.7$.',
+            `Kuchini $|r|=${fmt(Math.abs(v))}$ beradi — uni $0.3$ va $0.7$ bilan solishtiring.`,
+            `Силу задаёт $|r|=${fmt(Math.abs(v))}$ — сравните его с $0.3$ и $0.7$.`,
+            `The strength comes from $|r|=${fmt(Math.abs(v))}$ — compare it with $0.3$ and $0.7$.`,
           ),
+          Math.abs(v) >= 0.7
+            ? S(`$|r|=${fmt(Math.abs(v))}\\ge0.7$`)
+            : Math.abs(v) >= 0.3
+              ? S(`$0.3\\le${fmt(Math.abs(v))}<0.7$`)
+              : S(`$|r|=${fmt(Math.abs(v))}<0.3$`),
         ],
         `(lambda v: 1 if v>=Rational(7,10) else (2 if v>=Rational(3,10) else (3 if v>-Rational(3,10) else (4 if v>-Rational(7,10) else 5))))(Rational(${r100},100))`,
         String(code),
@@ -2509,18 +2537,22 @@ const correlation: SkillDef = {
               ]),
         ],
         [
-          T("Avval o'rta qiymatlarni toping.", 'Сначала найдите средние.', 'First find the means.'),
           T(
-            `Chetlanishlar $x-\\bar x$: $${list(X.map((x) => x - xm))}$.`,
-            `Отклонения $x-\\bar x$: $${list(X.map((x) => x - xm))}$.`,
-            `Deviations $x-\\bar x$: $${list(X.map((x) => x - xm))}$.`,
+            `Avval o'rta qiymatlar: $\\bar x=${xm}$, $\\bar y=\\frac{${sy}}{5}$; ${askB ? '$b=\\frac{S_{xy}}{S_{xx}}$' : '$a=\\bar y-b\\bar x$'}.`,
+            `Сначала средние: $\\bar x=${xm}$, $\\bar y=\\frac{${sy}}{5}$; ${askB ? '$b=\\frac{S_{xy}}{S_{xx}}$' : '$a=\\bar y-b\\bar x$'}.`,
+            `First the means: $\\bar x=${xm}$, $\\bar y=\\frac{${sy}}{5}$; ${askB ? '$b=\\frac{S_{xy}}{S_{xx}}$' : '$a=\\bar y-b\\bar x$'}.`,
+          ),
+          T(
+            `Chetlanishlar $x-\\bar x$: $${list(X.map((x) => x - xm))}$; $S_{xx}=${sxx}$.`,
+            `Отклонения $x-\\bar x$: $${list(X.map((x) => x - xm))}$; $S_{xx}=${sxx}$.`,
+            `Deviations $x-\\bar x$: $${list(X.map((x) => x - xm))}$; $S_{xx}=${sxx}$.`,
           ),
           askB
-            ? S('$b=\\frac{S_{xy}}{S_{xx}}$')
+            ? S(`$S_{xy}=${sxy}$`)
             : T(
-                "To'g'ri chiziq $(\\bar x;\\bar y)$ nuqtadan o'tadi: $a=\\bar y-b\\bar x$.",
-                'Прямая проходит через $(\\bar x;\\bar y)$: $a=\\bar y-b\\bar x$.',
-                'The line passes through $(\\bar x,\\bar y)$: $a=\\bar y-b\\bar x$.',
+                `$b=\\frac{${sxy}}{${sxx}}$; to'g'ri chiziq $(\\bar x;\\bar y)$ nuqtadan o'tadi.`,
+                `$b=\\frac{${sxy}}{${sxx}}$; прямая проходит через $(\\bar x;\\bar y)$.`,
+                `$b=\\frac{${sxy}}{${sxx}}$; the line passes through $(\\bar x,\\bar y)$.`,
               ),
         ],
         stat(X, Y, askB ? 'D(M(X),M(Y))/D(M(X),M(X))' : 'A(Y)-A(X)*D(M(X),M(Y))/D(M(X),M(X))'),
@@ -2558,16 +2590,16 @@ const correlation: SkillDef = {
         ],
         [
           T(
-            "O'rta qiymatlar va chetlanishlarni toping.",
-            'Найдите средние и отклонения.',
-            'Find the means and the deviations.',
+            `O'rta qiymatlar: $\\bar x=${x0 + 2 * h}$, $\\bar y=${y0}$; $r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$.`,
+            `Средние: $\\bar x=${x0 + 2 * h}$, $\\bar y=${y0}$; $r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$.`,
+            `The means: $\\bar x=${x0 + 2 * h}$, $\\bar y=${y0}$; $r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$.`,
           ),
           T(
-            "Chetlanishlar ko'paytmalari yig'indisi $S_{xy}$ va kvadratlar yig'indilari $S_{xx}$, $S_{yy}$ ni hisoblang.",
-            'Вычислите сумму произведений отклонений $S_{xy}$ и суммы квадратов $S_{xx}$, $S_{yy}$.',
-            'Compute the sum of products $S_{xy}$ and the sums of squares $S_{xx}$, $S_{yy}$.',
+            `Chetlanishlar: $x-\\bar x$: $${list(X.map((x) => x - x0 - 2 * h))}$; $y-\\bar y$: $${list(perm.map((d) => c * d))}$ — ko'paytmalar va kvadratlarni qo'shing.`,
+            `Отклонения: $x-\\bar x$: $${list(X.map((x) => x - x0 - 2 * h))}$; $y-\\bar y$: $${list(perm.map((d) => c * d))}$ — сложите произведения и квадраты.`,
+            `Deviations: $x-\\bar x$: $${list(X.map((x) => x - x0 - 2 * h))}$; $y-\\bar y$: $${list(perm.map((d) => c * d))}$ — add up the products and the squares.`,
           ),
-          S('$r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$'),
+          S(`$S_{xy}=${sxy},\\ S_{xx}=${sxx},\\ S_{yy}=${syy}$`),
         ],
         stat(X, Y, 'D(M(X),M(Y))/sqrt(D(M(X),M(X))*D(M(Y),M(Y)))'),
       );
@@ -2631,16 +2663,16 @@ const spaceVectors: SkillDef = {
         ],
         [
           T(
-            'Avval $\\overrightarrow{AB}$ vektor koordinatalarini toping (oxiridan boshini ayiring).',
-            'Сначала найдите координаты $\\overrightarrow{AB}$ (из конца вычтите начало).',
-            'First find $\\overrightarrow{AB}$ (end minus start).',
+            `Avval $\\overrightarrow{AB}$ ni toping (oxiridan boshini ayiring): $x$ bo'yicha $${pN(B[0])}-${pN(A[0])}$, $y$ va $z$ bo'yicha ham shunday.`,
+            `Сначала найдите $\\overrightarrow{AB}$ (из конца вычтите начало): по $x$ это $${pN(B[0])}-${pN(A[0])}$, так же по $y$ и $z$.`,
+            `First find $\\overrightarrow{AB}$ (end minus start): along $x$ it is $${pN(B[0])}-${pN(A[0])}$, likewise for $y$ and $z$.`,
           ),
-          S('$|AB|=\\sqrt{\\Delta x^2+\\Delta y^2+\\Delta z^2}$'),
           T(
-            '$z$ koordinatani unutmang.',
-            'Не забудьте координату $z$.',
-            'Do not forget the $z$-coordinate.',
+            `$${AB.uz}$; $|AB|=\\sqrt{\\Delta x^2+\\Delta y^2+\\Delta z^2}$.`,
+            `$${AB.ru}$; $|AB|=\\sqrt{\\Delta x^2+\\Delta y^2+\\Delta z^2}$.`,
+            `$${AB.en}$; $|AB|=\\sqrt{\\Delta x^2+\\Delta y^2+\\Delta z^2}$.`,
           ),
+          S(`$${d.map((c) => `${pN(c)}^2`).join('+')}=${L * L}$`),
         ],
         `sqrt(${A.map((a, i) => `(${pN(B[i])}-${pN(a)})**2`).join('+')})`,
       );
@@ -2674,16 +2706,12 @@ const spaceVectors: SkillDef = {
           ],
           [
             T(
-              "Perpendikulyar vektorlarning skalyar ko'paytmasi nolga teng.",
-              'Скалярное произведение перпендикулярных векторов равно нулю.',
-              'Perpendicular vectors have zero dot product.',
+              `Perpendikulyar vektorlarda $\\vec a\\cdot\\vec b=0$: mos koordinatalarni ko'paytiring — $${a1}$ va $${b1}$, $m$ va $${b2}$, $${a3}$ va $${b3}$.`,
+              `У перпендикулярных векторов $\\vec a\\cdot\\vec b=0$: перемножьте соответствующие координаты — $${a1}$ и $${b1}$, $m$ и $${b2}$, $${a3}$ и $${b3}$.`,
+              `Perpendicular vectors have $\\vec a\\cdot\\vec b=0$: multiply matching coordinates — $${a1}$ and $${b1}$, $m$ and $${b2}$, $${a3}$ and $${b3}$.`,
             ),
-            S('$a_1b_1+a_2b_2+a_3b_3=0$'),
-            T(
-              '$m$ ga nisbatan chiziqli tenglamani yeching.',
-              'Решите линейное уравнение относительно $m$.',
-              'Solve the linear equation for $m$.',
-            ),
+            S(`$${par(a1)}\\cdot ${pN(b1)}+m\\cdot ${pN(b2)}+${par(a3)}\\cdot ${pN(b3)}=0$`),
+            S(`$${s}${term(b2, 'm')}=0$`),
           ],
           `solve(${pN(a1)}*${pN(b1)}+m*${pN(b2)}${sN(a3)}*${pN(b3)},m)[0]`,
           fracPlain(-s, b2),
@@ -2716,12 +2744,14 @@ const spaceVectors: SkillDef = {
         ],
         [
           T(
-            "Qisqa ko'paytirish formulasi vektorlar uchun ham o'rinli.",
-            'Формула разности квадратов верна и для векторов.',
-            'The difference-of-squares identity also holds for vectors.',
+            "Qisqa ko'paytirish formulasi vektorlar uchun ham o'rinli: $(\\vec a+\\vec b)\\cdot(\\vec a-\\vec b)=\\vec a^2-\\vec b^2$.",
+            'Формула разности квадратов верна и для векторов: $(\\vec a+\\vec b)\\cdot(\\vec a-\\vec b)=\\vec a^2-\\vec b^2$.',
+            'The difference-of-squares identity also holds for vectors: $(\\vec a+\\vec b)\\cdot(\\vec a-\\vec b)=\\vec a^2-\\vec b^2$.',
           ),
-          S('$(\\vec a+\\vec b)\\cdot(\\vec a-\\vec b)=\\vec a^2-\\vec b^2$'),
-          S('$\\vec a^2=a_1^2+a_2^2+a_3^2$'),
+          S(
+            `$\\vec a^2=${a.map((c) => `${pN(c)}^2`).join('+')},\\ \\vec b^2=${b.map((c) => `${pN(c)}^2`).join('+')}$`,
+          ),
+          S(`$\\vec a^2=${aa},\\ \\vec b^2=${bb}$`),
         ],
         `${dotS(sum, dif)}`,
       );
@@ -2768,17 +2798,17 @@ const spaceVectors: SkillDef = {
             S(`$\\varphi=${deg}${D}$`),
           ],
           [
-            S('$\\cos\\varphi=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$'),
             T(
-              "Skalyar ko'paytma va uzunliklarni hisoblang.",
-              'Вычислите скалярное произведение и длины.',
-              'Compute the dot product and the lengths.',
+              `$\\cos\\varphi=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$, bunda $|\\vec a|=\\sqrt{${a.map((c) => `${pN(c)}^2`).join('+')}}$, $|\\vec b|=\\sqrt{${b.map((c) => `${pN(c)}^2`).join('+')}}$.`,
+              `$\\cos\\varphi=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$, где $|\\vec a|=\\sqrt{${a.map((c) => `${pN(c)}^2`).join('+')}}$, $|\\vec b|=\\sqrt{${b.map((c) => `${pN(c)}^2`).join('+')}}$.`,
+              `$\\cos\\varphi=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$ with $|\\vec a|=\\sqrt{${a.map((c) => `${pN(c)}^2`).join('+')}}$, $|\\vec b|=\\sqrt{${b.map((c) => `${pN(c)}^2`).join('+')}}$.`,
             ),
             T(
-              'Manfiy kosinus — o‘tmas burchak.',
-              'Отрицательный косинус — тупой угол.',
-              'A negative cosine means an obtuse angle.',
+              `$\\vec a\\cdot\\vec b=${ab}$, $|\\vec a|=\\sqrt{${aa}}$, $|\\vec b|=\\sqrt{${bb}}$${ab < 0 ? " — kosinus manfiy, burchak o'tmas" : ''}.`,
+              `$\\vec a\\cdot\\vec b=${ab}$, $|\\vec a|=\\sqrt{${aa}}$, $|\\vec b|=\\sqrt{${bb}}$${ab < 0 ? ' — косинус отрицателен, угол тупой' : ''}.`,
+              `$\\vec a\\cdot\\vec b=${ab}$, $|\\vec a|=\\sqrt{${aa}}$, $|\\vec b|=\\sqrt{${bb}}$${ab < 0 ? ' — the cosine is negative, the angle is obtuse' : ''}.`,
             ),
+            S(`$\\cos\\varphi=\\frac{${ab}}{\\sqrt{${aa * bb}}}=${cosT}$`),
           ],
           `Min(*solve(cos(t)-${pN(dotS(a, b))}/sqrt(${pN(dotS(a, a))}*${pN(dotS(b, b))}),t))*180/pi`,
         );
@@ -2807,9 +2837,9 @@ const spaceVectors: SkillDef = {
         ],
         [
           T(
-            'Nuqtadan tekislikkacha masofa formulasini eslang.',
-            'Вспомните формулу расстояния от точки до плоскости.',
-            'Recall the point-to-plane distance formula.',
+            `Nuqtadan tekislikkacha masofa: $d=\\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$, bu yerda normal $(${n.join('; ')})$, $(x_0;y_0;z_0)=(${P.join('; ')})$.`,
+            `Расстояние от точки до плоскости: $d=\\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$, здесь нормаль $(${n.join('; ')})$, $(x_0;y_0;z_0)=(${P.join('; ')})$.`,
+            `Point-to-plane distance: $d=\\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$, here the normal is $(${n.join(', ')})$ and $(x_0,y_0,z_0)=(${P.join(', ')})$.`,
           ),
           S(`$\\sqrt{${n.map((c) => c * c).join('+')}}=${L}$`),
           T(

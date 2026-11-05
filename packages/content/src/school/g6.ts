@@ -254,9 +254,9 @@ const mixedNumbers: SkillDef = {
         ],
         [
           T(
-            "Avval kesilgan qismlarni qo'shing.",
-            'Сначала сложите отрезанные куски.',
-            'First add the pieces cut off.',
+            `Avval kesilgan qismlarni qo'shing: $${fr(c1, d)} + ${fr(c2, d)}$.`,
+            `Сначала сложите отрезанные куски: $${fr(c1, d)} + ${fr(c2, d)}$.`,
+            `First add the pieces cut off: $${fr(c1, d)} + ${fr(c2, d)}$.`,
           ),
           T(
             `Hammasini maxraji $${d}$ bo'lgan kasrlarga keltiring.`,
@@ -264,9 +264,9 @@ const mixedNumbers: SkillDef = {
             `Rewrite everything with denominator $${d}$.`,
           ),
           T(
-            'Umumiy uzunlikdan kesilganini ayiring.',
-            'Вычтите отрезанное из общей длины.',
-            'Subtract the cut length from the total.',
+            `Umumiy uzunlik $${fr(total, d)}$ dan kesilganini ayiring.`,
+            `Вычтите отрезанное из общей длины $${fr(total, d)}$.`,
+            `Subtract the cut length from the total $${fr(total, d)}$.`,
           ),
         ],
         `Rational(${total}, ${d}) - Rational(${c1}, ${d}) - Rational(${c2}, ${d})`,
@@ -519,9 +519,9 @@ const scale: SkillDef = {
         ],
         [
           T(
-            'Xaritadagi $1$ sm haqiqatda necha sm?',
-            '$1$ см на карте — это сколько см на местности?',
-            'What does $1$ cm on the map stand for?',
+            `$1:${n}$ masshtabda xaritadagi $1$ sm haqiqatda necha sm? Masofa xaritada $${d}$ sm.`,
+            `При масштабе $1:${n}$ — сколько см на местности даёт $1$ см карты? На карте $${d}$ см.`,
+            `At scale $1:${n}$, what does $1$ cm on the map stand for? The map distance is $${d}$ cm.`,
           ),
           T(
             `Xaritadagi masofani $${n}$ ga ko'paytiring.`,
@@ -659,9 +659,9 @@ const scale: SkillDef = {
             'Can you find the plan area and multiply by $n$? No.',
           ),
           T(
-            'Avval har bir tomonning haqiqiy uzunligini metrda toping.',
-            'Сначала найдите действительную длину каждой стороны в метрах.',
-            'First find each real side length in metres.',
+            `Avval har bir tomonning haqiqiy uzunligini metrda toping: $${a}\\cdot ${n}$ sm va $${b}\\cdot ${n}$ sm.`,
+            `Сначала найдите действительную длину каждой стороны в метрах: $${a}\\cdot ${n}$ см и $${b}\\cdot ${n}$ см.`,
+            `First find each real side length in metres: $${a}\\cdot ${n}$ cm and $${b}\\cdot ${n}$ cm.`,
           ),
           T(
             "Haqiqiy tomonlarni ko'paytiring.",
@@ -876,19 +876,19 @@ const absolute: SkillDef = {
         ],
         [
           T(
-            "Modul — noldan masofa; u manfiy bo'lmaydi.",
-            'Модуль — расстояние до нуля; он не бывает отрицательным.',
-            'Absolute value is distance from zero; it is never negative.',
+            `Modul — noldan masofa: $${a}$ va $${b}$ noldan qancha uzoqda?`,
+            `Модуль — расстояние до нуля: как далеко от нуля $${a}$ и $${b}$?`,
+            `Absolute value is distance from zero: how far from zero are $${a}$ and $${b}$?`,
           ),
           T(
-            'Manfiy sonning modulini olish uchun minusni tashlang.',
-            'Чтобы взять модуль отрицательного числа, отбросьте минус.',
-            'For a negative number, drop the minus sign.',
+            `$${b}$ manfiy — uning modulini olish uchun minusni tashlang${a < 0 ? `; $${a}$ uchun ham` : ''}.`,
+            `$${b}$ отрицательно — чтобы взять модуль, отбросьте минус${a < 0 ? `; у $${a}$ тоже` : ''}.`,
+            `$${b}$ is negative — drop the minus sign to get its absolute value${a < 0 ? `; the same for $${a}$` : ''}.`,
           ),
           T(
-            `Modullarni topib, ${mul ? "ko'paytiring" : "qo'shing"}.`,
-            `Найдите модули и ${mul ? 'перемножьте' : 'сложите'}.`,
-            `Find the absolute values, then ${mul ? 'multiply' : 'add'}.`,
+            `$|${a}|$ va $|${b}|$ ni topib, ${mul ? "ko'paytiring" : "qo'shing"}.`,
+            `Найдите $|${a}|$ и $|${b}|$ и ${mul ? 'перемножьте' : 'сложите'} их.`,
+            `Find $|${a}|$ and $|${b}|$, then ${mul ? 'multiply' : 'add'}.`,
           ),
         ],
         mul ? `Abs(${a})*Abs(${b})` : `Abs(${a}) + Abs(${b})`,
@@ -1016,14 +1016,14 @@ const absolute: SkillDef = {
             'If the absolute value is $' + b + '$, what can the inside equal?',
           ),
           T(
-            `Ichidagi ifoda $${b}$ yoki $-${b}$.`,
-            `Выражение внутри равно $${b}$ или $-${b}$.`,
-            `The inside equals $${b}$ or $-${b}$.`,
+            `Ichidagi ifoda $${a < 0 ? `x + ${-a}` : `x - ${a}`}$ son o'qida $${a}$ dan $${b}$ birlik uzoqda: u $${b}$ yoki $-${b}$.`,
+            `Выражение $${a < 0 ? `x + ${-a}` : `x - ${a}`}$ равно $${b}$ или $-${b}$: $x$ удалён от $${a}$ на $${b}$.`,
+            `The inside $${a < 0 ? `x + ${-a}` : `x - ${a}`}$ equals $${b}$ or $-${b}$: $x$ is $${b}$ away from $${a}$.`,
           ),
           T(
-            'Ikkala tenglamani yechib, kerakli ildizni tanlang.',
-            'Решите оба уравнения и выберите нужный корень.',
-            'Solve both equations and pick the right root.',
+            `Ikkala tenglamani yechib, ${big ? 'kattasini' : 'kichigini'} tanlang: $${a}$ ga $${b}$ ni ${big ? "qo'shing" : 'ayiring'}.`,
+            `Решите оба уравнения и выберите ${big ? 'больший' : 'меньший'} корень: ${big ? 'прибавьте' : 'вычтите'} $${b}$ ${big ? 'к' : 'из'} $${a}$.`,
+            `Solve both equations and pick the ${big ? 'larger' : 'smaller'} root: ${big ? 'add' : 'subtract'} $${b}$ ${big ? 'to' : 'from'} $${a}$.`,
           ),
         ],
         `${big ? 'Max' : 'Min'}(${a} + ${b}, ${a} - ${b})`,
@@ -1070,19 +1070,27 @@ const rationalOps: SkillDef = {
         ],
         [
           T(
-            plus ? "Manfiy son qo'shilmoqda." : 'Manfiy son ayirilmoqda.',
-            plus ? 'Прибавляется отрицательное число.' : 'Вычитается отрицательное число.',
-            plus ? 'A negative number is being added.' : 'A negative number is being subtracted.',
+            plus
+              ? `$${a}$ ga manfiy son $${b}$ qo'shilmoqda.`
+              : `$${a}$ dan manfiy son $${b}$ ayirilmoqda.`,
+            plus
+              ? `К $${a}$ прибавляется отрицательное число $${b}$.`
+              : `Из $${a}$ вычитается отрицательное число $${b}$.`,
+            plus
+              ? `A negative number $${b}$ is being added to $${a}$.`
+              : `A negative number $${b}$ is being subtracted from $${a}$.`,
           ),
           T(
-            plus ? '$+(-b)$ — bu $-b$.' : '$-(-b)$ — bu $+b$.',
-            plus ? '$+(-b)$ — это $-b$.' : '$-(-b)$ — это $+b$.',
-            plus ? '$+(-b)$ is the same as $-b$.' : '$-(-b)$ is the same as $+b$.',
+            plus ? `$+(-b)$ — bu $-b$: $${a} - ${-b}$.` : `$-(-b)$ — bu $+b$: $${a} + ${-b}$.`,
+            plus ? `$+(-b)$ — это $-b$: $${a} - ${-b}$.` : `$-(-b)$ — это $+b$: $${a} + ${-b}$.`,
+            plus
+              ? `$+(-b)$ is the same as $-b$: $${a} - ${-b}$.`
+              : `$-(-b)$ is the same as $+b$: $${a} + ${-b}$.`,
           ),
           T(
-            "Hosil bo'lgan ifodani ishora qoidalari bilan hisoblang.",
-            'Вычислите полученное выражение по правилам знаков.',
-            'Evaluate using the sign rules.',
+            `Ishora qoidalari: modullar $${Math.abs(a)}$ va $${-b}$ — ${(plus ? a < 0 : a > 0) ? "ishoralar bir xil, modullarni qo'shing" : 'ishoralar har xil, kattasidan kichigini ayiring'}.`,
+            `Правила знаков: модули $${Math.abs(a)}$ и $${-b}$ — ${(plus ? a < 0 : a > 0) ? 'знаки одинаковые, сложите модули' : 'знаки разные, из большего модуля вычтите меньший'}.`,
+            `Sign rules: the absolute values are $${Math.abs(a)}$ and $${-b}$ — ${(plus ? a < 0 : a > 0) ? 'same signs, add them' : 'different signs, subtract the smaller from the larger'}.`,
           ),
         ],
         `${a} ${plus ? '+' : '-'} ${pN(b)}`,
@@ -1162,19 +1170,19 @@ const rationalOps: SkillDef = {
           ],
           [
             T(
-              "Avval ko'paytirishni bajaring; ishoralar har xil — natija manfiy.",
-              'Сначала умножение; знаки разные — результат отрицательный.',
-              'Multiply first; different signs give a negative.',
+              `Avval ko'paytirish: $-${fr(a, b)}\\cdot ${fr(c, d)}$ — ishoralar har xil, natija manfiy.`,
+              `Сначала умножение: $-${fr(a, b)}\\cdot ${fr(c, d)}$ — знаки разные, результат отрицательный.`,
+              `Multiply first: $-${fr(a, b)}\\cdot ${fr(c, d)}$ — different signs give a negative.`,
             ),
             T(
-              "Manfiy sondan musbat sonni ayirish — modullarni qo'shib, minus qo'yish.",
-              'Из отрицательного вычесть положительное — сложить модули и поставить минус.',
-              'Negative minus positive: add the absolute values and keep the minus.',
+              `So'ng $${fr(e, f)}$ ni ayiring: manfiy sondan musbat sonni ayirish — modullarni qo'shib, minus qo'yish.`,
+              `Затем вычтите $${fr(e, f)}$: из отрицательного вычесть положительное — сложить модули и поставить минус.`,
+              `Then subtract $${fr(e, f)}$: negative minus positive means adding the absolute values and keeping the minus.`,
             ),
             T(
-              'Umumiy maxrajga keltiring.',
-              'Приведите к общему знаменателю.',
-              'Use a common denominator.',
+              `Ko'paytma $${frac(-a * c, b * d)}$; umumiy maxrajga keltiring.`,
+              `Произведение равно $${frac(-a * c, b * d)}$; приведите к общему знаменателю.`,
+              `The product is $${frac(-a * c, b * d)}$; use a common denominator.`,
             ),
           ],
           `(-Rational(${a}, ${b}))*Rational(${c}, ${d}) - Rational(${e}, ${f})`,
@@ -1635,19 +1643,19 @@ const coordPlane: SkillDef = {
         ],
         [
           T(
-            "Tomonlar o'qlarga parallel — uzunliklarni koordinatalar ayirmasidan toping.",
-            'Стороны параллельны осям — длины находятся как разности координат.',
-            'The sides are parallel to the axes — lengths are coordinate differences.',
+            `Tomonlar o'qlarga parallel — uzunliklar koordinatalar ayirmasi: $AB = |${x2} - ${pn(x1)}|$.`,
+            `Стороны параллельны осям — длины равны разностям координат: $AB = |${x2} - ${pn(x1)}|$.`,
+            `The sides are parallel to the axes — lengths are coordinate differences: $AB = |${x2} - ${pn(x1)}|$.`,
           ),
           T(
-            '$AB$ — gorizontal, $BC$ — vertikal tomon.',
-            '$AB$ — горизонтальная, $BC$ — вертикальная сторона.',
-            '$AB$ is horizontal, $BC$ is vertical.',
+            `$AB$ — gorizontal tomon, $BC$ — vertikal: $BC = |${y2} - ${pn(y1)}|$.`,
+            `$AB$ — горизонтальная сторона, $BC$ — вертикальная: $BC = |${y2} - ${pn(y1)}|$.`,
+            `$AB$ is horizontal, $BC$ is vertical: $BC = |${y2} - ${pn(y1)}|$.`,
           ),
           T(
-            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
-            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
-            per ? '$P = 2(a + b)$' : '$S = a\\cdot b$',
+            per ? `$P = 2(a + b) = 2(${w} + ${h})$` : `$S = a\\cdot b = ${w}\\cdot ${h}$`,
+            per ? `$P = 2(a + b) = 2(${w} + ${h})$` : `$S = a\\cdot b = ${w}\\cdot ${h}$`,
+            per ? `$P = 2(a + b) = 2(${w} + ${h})$` : `$S = a\\cdot b = ${w}\\cdot ${h}$`,
           ),
         ],
         per
@@ -1686,19 +1694,19 @@ const coordPlane: SkillDef = {
           ],
           [
             T(
-              "Nuqtalarni chizib ko'ring: qaysi tomonlar o'qlarga parallel?",
-              'Постройте точки: какие стороны параллельны осям?',
-              'Plot the points: which sides are parallel to the axes?',
+              `Nuqtalarni chizib ko'ring: $A$ va $B$ ning ordinatasi $${y1}$, $A$ va $C$ ning abssissasi $${x1}$ — qaysi tomonlar o'qlarga parallel?`,
+              `Постройте точки: у $A$ и $B$ ордината $${y1}$, у $A$ и $C$ абсцисса $${x1}$ — какие стороны параллельны осям?`,
+              `Plot the points: $A$ and $B$ share the $y$-coordinate $${y1}$, $A$ and $C$ the $x$-coordinate $${x1}$ — which sides are parallel to the axes?`,
             ),
             T(
-              "Uchburchak to'g'ri burchakli; katetlarni toping.",
-              'Треугольник прямоугольный; найдите катеты.',
-              'It is a right triangle; find the legs.',
+              `Uchburchak to'g'ri burchakli; katetlar $AB = |${x2} - ${pn(x1)}|$ va $AC = |${y3} - ${pn(y1)}|$.`,
+              `Треугольник прямоугольный; катеты $AB = |${x2} - ${pn(x1)}|$ и $AC = |${y3} - ${pn(y1)}|$.`,
+              `It is a right triangle; the legs are $AB = |${x2} - ${pn(x1)}|$ and $AC = |${y3} - ${pn(y1)}|$.`,
             ),
             T(
-              "Yuza = katetlar ko'paytmasining yarmi.",
-              'Площадь = половина произведения катетов.',
-              'Area = half the product of the legs.',
+              `Yuza = katetlar ko'paytmasining yarmi: $\\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)}$.`,
+              `Площадь = половина произведения катетов: $\\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)}$.`,
+              `Area = half the product of the legs: $\\frac{1}{2}\\cdot ${Math.abs(w)}\\cdot ${Math.abs(h)}$.`,
             ),
           ],
           `Abs(${x2} -${pN(x1)})*Abs(${y3} -${pN(y1)})/Integer(2)`,
@@ -1749,14 +1757,18 @@ const coordPlane: SkillDef = {
               : 'Which coordinate changes sign when reflecting in the $y$-axis?',
           ),
           T(
-            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
-            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
-            axis === 'x' ? '$B(x;-y)$' : '$B(-x;y)$',
+            axis === 'x'
+              ? `$B(x;-y)$, ya'ni $B(${bx};${by})$`
+              : `$B(-x;y)$, ya'ni $B(${bx};${by})$`,
+            axis === 'x'
+              ? `$B(x;-y)$, т. е. $B(${bx};${by})$`
+              : `$B(-x;y)$, т. е. $B(${bx};${by})$`,
+            axis === 'x' ? `$B(x;-y)$, i.e. $B(${bx};${by})$` : `$B(-x;y)$, i.e. $B(${bx};${by})$`,
           ),
           T(
-            "$A$ va $B$ o'qdan bir xil masofada — masofa ikki baravar.",
-            '$A$ и $B$ на одинаковом расстоянии от оси — расстояние удваивается.',
-            '$A$ and $B$ are equally far from the axis — the distance doubles.',
+            `$A$ va $B$ o'qdan bir xil, $${Math.abs(axis === 'x' ? b : a)}$ masofada — masofa ikki baravar.`,
+            `$A$ и $B$ удалены от оси на одно и то же расстояние $${Math.abs(axis === 'x' ? b : a)}$ — расстояние удваивается.`,
+            `$A$ and $B$ are both $${Math.abs(axis === 'x' ? b : a)}$ from the axis — the distance doubles.`,
           ),
         ],
         axis === 'x' ? `Abs(${b} -${pN(-b)})` : `Abs(${a} -${pN(-a)})`,

@@ -1,6 +1,6 @@
 import type { Localized } from '../schema';
 import type { Draft, SkillDef } from '../gen/types';
-import { frac, poly, pN, cv } from '../gen/text';
+import { frac, poly, pN, sN, cv } from '../gen/text';
 import { mc, num, opt, T } from '../school/kit';
 
 /** Same text in all three languages (pure formulas). */
@@ -755,9 +755,9 @@ const abStrategy: SkillDef = {
             'Divisibility by $9$ — use the digit sum.',
           ),
           T(
-            'Qolgan ikki variantni oxirgi raqam bilan ajrating.',
-            'Оставшиеся два варианта различите по последней цифре.',
-            'Separate the last two options by their last digit.',
+            `Qolgan ikki variantni oxirgi raqam bilan ajrating: $${a % 10}\\cdot ${b % 10}$ ning oxirgi raqami.`,
+            `Оставшиеся два варианта различите по последней цифре: последняя цифра $${a % 10}\\cdot ${b % 10}$.`,
+            `Separate the last two options by their last digit: the last digit of $${a % 10}\\cdot ${b % 10}$.`,
           ),
         ],
         `${a}*${b}`,
@@ -1236,14 +1236,14 @@ const greQC: SkillDef = {
           ],
           [
             T(
-              'Ikkala miqdor musbatmi?',
-              'Обе величины положительны?',
-              'Are both quantities positive?',
+              `Ikkala miqdor musbatmi: A — ${swap ? R : L}, B — ${swap ? L : R}?`,
+              `Обе величины положительны: A — ${swap ? R : L}, B — ${swap ? L : R}?`,
+              `Are both quantities positive: A is ${swap ? R : L}, B is ${swap ? L : R}?`,
             ),
             T(
-              "Musbat miqdorlarni kvadratga ko'tarish tartibni saqlaydi.",
-              'Возведение положительных величин в квадрат сохраняет порядок.',
-              'Squaring positive quantities preserves their order.',
+              `Musbat miqdorlarni kvadratga ko'tarish tartibni saqlaydi: $(\\sqrt{${a + b}})^2 = ${a + b}$.`,
+              `Возведение положительных величин в квадрат сохраняет порядок: $(\\sqrt{${a + b}})^2 = ${a + b}$.`,
+              `Squaring positive quantities preserves their order: $(\\sqrt{${a + b}})^2 = ${a + b}$.`,
             ),
             S(`$(\\sqrt{a} + \\sqrt{b})^2 = a + b + 2\\sqrt{ab}$`),
           ],
@@ -1804,20 +1804,38 @@ const gmatDS: SkillDef = {
         [desc(s1), desc(s2), together],
         [
           T(
-            'Har bir tasdiqni alohida tekshiring: $x$ yagona aniqlanadimi?',
-            'Проверьте каждое утверждение отдельно: определяется ли $x$ однозначно?',
-            'Test each statement alone: is $x$ determined uniquely?',
+            `(1) ni alohida oling: ${s1.t.uz} — u $x$ ning nechta qiymatini beradi?`,
+            `Возьмите (1) отдельно: ${s1.t.ru} — сколько значений $x$ оно даёт?`,
+            `Take (1) alone: ${s1.t.en} — how many values of $x$ does it give?`,
           ),
           T(
-            'Kvadrat tenglama odatda ikki qiymat beradi.',
-            'Квадратное уравнение обычно даёт два значения.',
-            'A quadratic usually gives two values.',
+            `(1) ni unutib, (2) ni tekshiring: ${s2.t.uz} — bitta qiymatmi yoki ikkita?`,
+            `Забудьте (1) и проверьте (2): ${s2.t.ru} — одно значение или два?`,
+            `Forget (1) and test (2): ${s2.t.en} — one value or two?`,
           ),
-          T(
-            "Agar hech biri yetarli bo'lmasa, umumiy yechimlarni qidiring.",
-            'Если ни одного не достаточно, ищите общие решения.',
-            'If neither suffices, look for common solutions.',
-          ),
+          variant === 2
+            ? T(
+                `(1): $${cv(a, 'x')} = ${a * x0}$; (2): $${poly([1, 'x'], [e2, ''])} = ${x0 + e2}$ — ikkalasi chiziqli.`,
+                `(1): $${cv(a, 'x')} = ${a * x0}$; (2): $${poly([1, 'x'], [e2, ''])} = ${x0 + e2}$ — оба линейные.`,
+                `(1): $${cv(a, 'x')} = ${a * x0}$; (2): $${poly([1, 'x'], [e2, ''])} = ${x0 + e2}$ — both are linear.`,
+              )
+            : variant === 3
+              ? T(
+                  `$x^2 = ${k * k}$ dan $x = \\pm ${k}$; ikkinchisi $(x ${sN(-x0)})(x ${sN(-o)}) = 0$ — umumiy ildizni qidiring.`,
+                  `Из $x^2 = ${k * k}$ имеем $x = \\pm ${k}$; второе — $(x ${sN(-x0)})(x ${sN(-o)}) = 0$; ищите общий корень.`,
+                  `$x^2 = ${k * k}$ gives $x = \\pm ${k}$; the other is $(x ${sN(-x0)})(x ${sN(-o)}) = 0$ — look for a common root.`,
+                )
+              : variant === 4
+                ? T(
+                    `$${t3}x^2 = ${t3 * k * k}$ ni $${t3}$ ga bo'lsak, yana $x^2 = ${k * k}$ chiqadi.`,
+                    `Разделив $${t3}x^2 = ${t3 * k * k}$ на $${t3}$, снова получим $x^2 = ${k * k}$.`,
+                    `Dividing $${t3}x^2 = ${t3 * k * k}$ by $${t3}$ gives $x^2 = ${k * k}$ again.`,
+                  )
+                : T(
+                    `$x^2 = ${k * k}$ dan $x = \\pm ${k}$; chiziqli tenglamadan esa $${cv(a, 'x')} = ${a * x0}$.`,
+                    `Из $x^2 = ${k * k}$ имеем $x = \\pm ${k}$, а из линейного уравнения $${cv(a, 'x')} = ${a * x0}$.`,
+                    `$x^2 = ${k * k}$ gives $x = \\pm ${k}$, while the linear equation gives $${cv(a, 'x')} = ${a * x0}$.`,
+                  ),
         ],
         dsX(s1.e, s2.e),
       );
@@ -1960,20 +1978,26 @@ const gmatDS: SkillDef = {
         notes[code]!,
         [
           T(
-            'Savol $x + y$ haqida — $x$ va $y$ ni alohida topish shart emas.',
-            'Вопрос об $x + y$ — находить $x$ и $y$ по отдельности не нужно.',
-            'The question asks for $x + y$ — you need not find $x$ and $y$ separately.',
+            `Savol $x + y$ haqida: ${s1.t.uz} yoki ${s2.t.uz} ni $k(x + y) = \\dots$ ko'rinishiga keltirib bo'ladimi?`,
+            `Вопрос об $x + y$: можно ли записать ${s1.t.ru} или ${s2.t.ru} в виде $k(x + y) = \\dots$?`,
+            `The question asks for $x + y$: can ${s1.t.en} or ${s2.t.en} be written as $k(x + y) = \\dots$?`,
           ),
           T(
-            "Tenglamani $k(x + y) = \\dots$ ko'rinishiga keltirib bo'ladimi?",
-            'Можно ли привести уравнение к виду $k(x + y) = \\dots$?',
-            'Can an equation be written as $k(x + y) = \\dots$?',
+            `Har bir tasdiqni alohida tekshiring: $x$ va $y$ oldidagi koeffitsiyentlar tengmi? So'ng ${s1.t.uz} va ${s2.t.uz} proporsionalmi yoki mustaqilmi?`,
+            `Проверьте каждое утверждение отдельно: равны ли коэффициенты при $x$ и $y$? Затем: ${s1.t.ru} и ${s2.t.ru} пропорциональны или независимы?`,
+            `Test each statement alone: are the coefficients of $x$ and $y$ equal? Then: are ${s1.t.en} and ${s2.t.en} proportional or independent?`,
           ),
-          T(
-            'Ikki tenglama proporsionalmi yoki mustaqilmi?',
-            'Пропорциональны ли уравнения или независимы?',
-            'Are the two equations proportional or independent?',
-          ),
+          [3, 5].includes(code)
+            ? T(
+                `Ikkala tenglamani qo'shing yoki birini ikkinchisiga bo'ling: ${code === 3 ? `koeffitsiyentlar yig'indisi $${c + 1}$ ga teng` : `(2) ni $2$ ga bo'ling`}.`,
+                `Сложите уравнения или разделите одно на другое: ${code === 3 ? `сумма коэффициентов равна $${c + 1}$` : `разделите (2) на $2$`}.`,
+                `Add the equations or divide one by the other: ${code === 3 ? `the coefficients add up to $${c + 1}$` : `divide (2) by $2$`}.`,
+              )
+            : T(
+                `$${m}x + ${m}y = ${m}(x + y)$ — chap tomonni shu ko'rinishda yozing.`,
+                `$${m}x + ${m}y = ${m}(x + y)$ — запишите левую часть так.`,
+                `$${m}x + ${m}y = ${m}(x + y)$ — rewrite the left side this way.`,
+              ),
         ],
         dsXY('x + y', s1.e, s2.e),
       );
@@ -2012,19 +2036,19 @@ const gmatDS: SkillDef = {
           ],
           [
             T(
-              'Kvadrat tenglamaning ildizlarini toping.',
-              'Найдите корни квадратного уравнения.',
-              'Find the roots of the quadratic.',
+              `(1) $${qd}$: Viyet bo'yicha ildizlar yig'indisi $${rp + other}$, ko'paytmasi $${rp * other}$ — ildizlar nechta?`,
+              `(1) $${qd}$: по Виету сумма корней $${rp + other}$, произведение $${rp * other}$ — сколько корней?`,
+              `(1) $${qd}$: by Vieta the roots add up to $${rp + other}$ and multiply to $${rp * other}$ — how many roots?`,
             ),
             T(
-              "Tengsizlik o'zi $x$ ni aniqlay olmaydi.",
-              'Неравенство само по себе не определяет $x$.',
-              'An inequality alone cannot fix $x$.',
+              `(2) $x > 0$ faqat ishorani beradi; birgalikda: ko'paytma $${rp * other}$ ${rp * other > 0 ? 'musbat — ildizlar bir xil ishorali' : 'manfiy — ildizlar har xil ishorali'}.`,
+              `(2) $x > 0$ даёт только знак; вместе: произведение $${rp * other}$ ${rp * other > 0 ? 'положительно — корни одного знака' : 'отрицательно — корни разных знаков'}.`,
+              `(2) $x > 0$ gives only a sign; together: the product $${rp * other}$ is ${rp * other > 0 ? 'positive — the roots have the same sign' : 'negative — the roots have opposite signs'}.`,
             ),
             T(
-              'Ildizlardan nechtasi musbat?',
-              'Сколько корней положительны?',
-              'How many of the roots are positive?',
+              `$(x ${sN(-other)})(x ${sN(-rp)}) = 0$: ildizlardan nechtasi musbat?`,
+              `$(x ${sN(-other)})(x ${sN(-rp)}) = 0$: сколько корней положительны?`,
+              `$(x ${sN(-other)})(x ${sN(-rp)}) = 0$: how many roots are positive?`,
             ),
           ],
           `${pN(dsDecide)}((lambda t: Max(*t) == Min(*t))(solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x)), 1 > 2, (lambda t: Max(*t) == Min(*t))([v for v in solve(x**2 - ${par(rp + other)}*x + ${par(rp * other)}, x) if v > 0]))`,
@@ -2102,16 +2126,32 @@ const gmatDS: SkillDef = {
         ],
         [
           T(
-            'Yuz uchun $xy$ kerak — bitta tenglama yetarlimi?',
-            'Для площади нужно $xy$ — хватит ли одного уравнения?',
-            'The area is $xy$ — is one equation enough?',
+            `Yuz uchun $xy$ kerak. (1): $2x + 2y = ${2 * (xv + yv)}$, ya'ni $x + y = ${xv + yv}$ — bu $xy$ ni aniqlaydimi?`,
+            `Для площади нужно $xy$. (1): $2x + 2y = ${2 * (xv + yv)}$, т. е. $x + y = ${xv + yv}$ — определяет ли это $xy$?`,
+            `The area is $xy$. (1): $2x + 2y = ${2 * (xv + yv)}$, i.e. $x + y = ${xv + yv}$ — does that fix $xy$?`,
           ),
-          S('$(x + y)^2 = x^2 + y^2 + 2xy$'),
-          T(
-            "Ikkinchi tasdiq birinchisidan yangi ma'lumot beradimi?",
-            'Даёт ли второе утверждение новую информацию?',
-            'Does the second statement add new information?',
-          ),
+          [
+            S(`$(x + y)^2 = x^2 + y^2 + 2xy$, $x^2 + y^2 = ${xv * xv + yv * yv}$`),
+            S(`$x + y = ${xv + yv}$, $x - y = ${xv - yv}$`),
+            S(`$x + y = ${xv + yv}$`),
+          ][variant]!,
+          [
+            T(
+              `$2xy = ${(xv + yv) ** 2} - ${xv * xv + yv * yv}$ — birgalikda $xy$ aniqlanadimi?`,
+              `$2xy = ${(xv + yv) ** 2} - ${xv * xv + yv * yv}$ — определяется ли $xy$ вместе?`,
+              `$2xy = ${(xv + yv) ** 2} - ${xv * xv + yv * yv}$ — is $xy$ fixed together?`,
+            ),
+            T(
+              `Tenglamalarni qo'shing: $2x = ${2 * xv}$ — $x$ va $y$ alohida topiladi.`,
+              `Сложите уравнения: $2x = ${2 * xv}$ — $x$ и $y$ находятся по отдельности.`,
+              `Add the equations: $2x = ${2 * xv}$ — $x$ and $y$ are found separately.`,
+            ),
+            T(
+              `(2) dagi $x + y = ${xv + yv}$ — bu (1) ning $2$ ga bo'lingani. Yangi ma'lumot bormi?`,
+              `$x + y = ${xv + yv}$ из (2) — это (1), делённое на $2$. Есть ли новая информация?`,
+              `$x + y = ${xv + yv}$ in (2) is (1) divided by $2$. Is there any new information?`,
+            ),
+          ][variant]!,
         ],
         dsXY('x*y', per.e, second.e),
       );

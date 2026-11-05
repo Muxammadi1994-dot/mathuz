@@ -271,7 +271,9 @@ const squareRoots: SkillDef = {
           S(`$\\sqrt{${p * q}} = ${v}$, $${v}^2 = ${p * q}$`),
         ],
         [
-          S('$\\sqrt{a}\\cdot\\sqrt{b} = \\sqrt{ab}$'),
+          S(
+            `$\\sqrt{a}\\cdot\\sqrt{b} = \\sqrt{ab}$: $\\sqrt{${p}}\\cdot\\sqrt{${q}} = \\sqrt{${p}\\cdot ${q}}$`,
+          ),
           T(
             `Ildiz ostidagi ko'paytma: $${p * q}$.`,
             `Под корнем получится $${p * q}$.`,
@@ -353,15 +355,15 @@ const squareRoots: SkillDef = {
           ],
           [
             T(
-              "Har bir kasrni surat va maxrajini qo'shma ifodaga ko'paytiring.",
-              'Умножьте числитель и знаменатель каждой дроби на сопряжённое.',
-              'Multiply each fraction by its conjugate.',
+              `Har bir kasrning surat va maxrajini qo'shma ifodaga ko'paytiring, masalan $\\frac{1}{\\sqrt{${n - 1}}+\\sqrt{${n}}}$ ni $\\sqrt{${n}}-\\sqrt{${n - 1}}$ ga.`,
+              `Умножьте числитель и знаменатель каждой дроби на сопряжённое, например $\\frac{1}{\\sqrt{${n - 1}}+\\sqrt{${n}}}$ на $\\sqrt{${n}}-\\sqrt{${n - 1}}$.`,
+              `Multiply each fraction by its conjugate, e.g. $\\frac{1}{\\sqrt{${n - 1}}+\\sqrt{${n}}}$ by $\\sqrt{${n}}-\\sqrt{${n - 1}}$.`,
             ),
             S('$(\\sqrt{k+1}+\\sqrt{k})(\\sqrt{k+1}-\\sqrt{k}) = 1$'),
             T(
-              "Qo'shni hadlar qisqarib ketadi — faqat birinchi va oxirgisi qoladi.",
-              'Соседние слагаемые взаимно уничтожаются — остаются первое и последнее.',
-              'Neighbouring terms cancel — only the first and last remain.',
+              `Qo'shni hadlar qisqarib ketadi — faqat $\\sqrt{${n}}$ va $-\\sqrt{1}$ qoladi.`,
+              `Соседние слагаемые взаимно уничтожаются — остаются $\\sqrt{${n}}$ и $-\\sqrt{1}$.`,
+              `Neighbouring terms cancel — only $\\sqrt{${n}}$ and $-\\sqrt{1}$ remain.`,
             ),
           ],
           `sqrt(${n}) - sqrt(1)`,
@@ -450,7 +452,11 @@ const vieta: SkillDef = {
           sum ? S(`$x_1 + x_2 = -p = ${u + v}$`) : S(`$x_1 x_2 = q = ${u * v}$`),
         ],
         [
-          T('Viet teoremasini eslang.', 'Вспомните теорему Виета.', "Recall Vieta's formulas."),
+          T(
+            `$${e}$ uchun Viet teoremasini eslang: tenglama keltirilgan, $x^2+px+q=0$ ko'rinishida.`,
+            `Вспомните теорему Виета для $${e}$: уравнение приведённое, вида $x^2+px+q=0$.`,
+            `Recall Vieta's formulas for $${e}$: the equation is monic, of the form $x^2+px+q=0$.`,
+          ),
           S('$x_1 + x_2 = -p,\\quad x_1 x_2 = q$'),
           sum
             ? T(
@@ -533,14 +539,14 @@ const vieta: SkillDef = {
           ],
           [
             T(
-              "Viet teoremasidan ildizlar yig'indisini yozing.",
-              'По теореме Виета запишите сумму корней.',
-              "Write the sum of the roots by Vieta's formulas.",
+              `Viet teoremasidan ildizlar yig'indisi: $x_1 + x_2 = ${s}$.`,
+              `По теореме Виета сумма корней $x_1 + x_2 = ${s}$.`,
+              `By Vieta the roots add up to $x_1 + x_2 = ${s}$.`,
             ),
             T(
-              "Yig'indi va ayirma ma'lum — sistemani yeching.",
-              'Известны сумма и разность — решите систему.',
-              'You know the sum and the difference — solve the system.',
+              `Yig'indi $${s}$ va ayirma $x_1 - x_2 = ${d}$ ma'lum — sistemani yeching.`,
+              `Известны сумма $${s}$ и разность $x_1 - x_2 = ${d}$ — решите систему.`,
+              `You know the sum $${s}$ and the difference $x_1 - x_2 = ${d}$ — solve the system.`,
             ),
             T(
               "$c$ — ildizlar ko'paytmasi.",
@@ -575,16 +581,16 @@ const vieta: SkillDef = {
           ],
           [
             T(
-              'Kasrlarni umumiy maxrajga keltiring.',
-              'Приведите дроби к общему знаменателю.',
-              'Combine the fractions.',
+              `Kasrlarni umumiy maxrajga keltiring: maxraj $x_1x_2$, Viet bo'yicha $x_1x_2 = ${p}$.`,
+              `Приведите дроби к общему знаменателю $x_1x_2$; по Виету $x_1x_2 = ${p}$.`,
+              `Combine the fractions over $x_1x_2$; by Vieta $x_1x_2 = ${p}$.`,
             ),
             T(
-              "Suratda $x_1^2 + x_2^2$ hosil bo'ladi.",
-              'В числителе получится $x_1^2 + x_2^2$.',
-              'The numerator is $x_1^2 + x_2^2$.',
+              `Suratda $x_1^2 + x_2^2$ hosil bo'ladi; $x_1 + x_2 = ${s}$.`,
+              `В числителе получится $x_1^2 + x_2^2$; $x_1 + x_2 = ${s}$.`,
+              `The numerator is $x_1^2 + x_2^2$; $x_1 + x_2 = ${s}$.`,
             ),
-            S('$x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2$'),
+            S(`$x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2 = ${numr}$`),
           ],
           `(lambda t: t[0]/t[1] + t[1]/t[0])(solve(${pyE}, x))`,
           fracPlain(numr, p),
@@ -758,14 +764,14 @@ const quadrilaterals: SkillDef = {
         ],
         [
           T(
-            "To'g'ri to'rtburchak diagonallarining xossalarini eslang.",
-            'Вспомните свойства диагоналей прямоугольника.',
-            'Recall the properties of a rectangle’s diagonals.',
+            "To'g'ri to'rtburchak diagonallarining xossalarini eslang: ular teng va kesishish nuqtasida teng ikkiga bo'linadi.",
+            'Вспомните свойства диагоналей прямоугольника: они равны и делятся точкой пересечения пополам.',
+            'Recall the properties of a rectangle’s diagonals: they are equal and bisect each other.',
           ),
           T(
-            "O'tkir burchak kichik tomon qarshisida yotadi.",
-            'Острый угол лежит против меньшей стороны.',
-            'The acute angle is opposite the shorter side.',
+            `$${al}^\\circ$ li o'tkir burchak kichik tomon qarshisida yotadi — shu teng yonli uchburchakni qarang.`,
+            `Острый угол $${al}^\\circ$ лежит против меньшей стороны — рассмотрите этот равнобедренный треугольник.`,
+            `The acute angle $${al}^\\circ$ is opposite the shorter side — look at that isosceles triangle.`,
           ),
           T(
             "Teng yonli uchburchakning asosdagi burchagini toping, so'ng $90^\\circ$ dan ayiring.",

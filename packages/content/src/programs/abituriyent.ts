@@ -416,7 +416,15 @@ function sqrtSubst(r: Rng): Draft {
           'when $x$ and $\\sqrt{x}$ appear, substitute $t = \\sqrt{x}$ at once; the sum of the $t$ values is not the answer!',
         ),
       ],
-      H(S('$t = \\sqrt{x}$'), S('$t \\ge 0$'), S('$x = t^2$')),
+      H(
+        S(`$t = \\sqrt{x}$: $${poly([1, 't^2'], [-s, 't'], [pr, ''])} = 0$`),
+        T(
+          `$t \\ge 0$ — kvadrat tenglama ildizlarining ishorasini tekshiring (Viyet: ko'paytma $${pr}$).`,
+          `$t \\ge 0$ — проверьте знаки корней квадратного уравнения (по Виету произведение $${pr}$).`,
+          `$t \\ge 0$ — check the signs of the roots of the quadratic (by Vieta their product is $${pr}$).`,
+        ),
+        S(`$t = ${p}$${q >= 0 ? `, $t = ${q}$` : ''}; $x = t^2$`),
+      ),
       sumOf(`[v**2 for v in solve(t**2 -${pN(s)}*t ${sN(pr)}, t) if v >= 0]`),
     );
   }
@@ -952,16 +960,20 @@ function repeating(r: Rng): Draft {
       ],
       H(
         T(
-          'Davriy kasrni oddiy kasrga aylantirish qoidasi.',
-          'Правило перевода периодической дроби в обыкновенную.',
-          'The rule for converting a repeating decimal into a fraction.',
+          `$${tex}$ ni oddiy kasrga aylantirish qoidasini eslang.`,
+          `Вспомните правило перевода периодической дроби $${tex}$ в обыкновенную.`,
+          `Recall the rule for converting the repeating decimal $${texEn}$ into a fraction.`,
         ),
         S(
           mixed
             ? '$0{,}a(b) = \\frac{\\overline{ab} - a}{90}$'
             : '$0{,}(ab) = \\frac{\\overline{ab}}{99}$',
         ),
-        T('Kasrni qisqartiring.', 'Сократите дробь.', 'Reduce the fraction.'),
+        T(
+          `$\\frac{${N}}{${D}}$ kasrni qisqartiring.`,
+          `Сократите дробь $\\frac{${N}}{${D}}$.`,
+          `Reduce the fraction $\\frac{${N}}{${D}}$.`,
+        ),
       ),
       `(lambda f: f.p + f.q)(Rational(${N}, ${D}))`,
       { pos: true },

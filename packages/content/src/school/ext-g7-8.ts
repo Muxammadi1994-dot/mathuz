@@ -114,11 +114,15 @@ const frequency: SkillDef = {
           ],
           [
             T(
-              "Har bir bahoni uning chastotasiga ko'paytiring.",
-              'Умножьте каждую оценку на её частоту.',
-              'Multiply each grade by its frequency.',
+              `Har bir bahoni uning chastotasiga ko'paytiring: $2\\cdot ${f0}$, $3\\cdot ${f1}$, $4\\cdot ${f2}$, $5\\cdot ${f3}$.`,
+              `Умножьте каждую оценку на её частоту: $2\\cdot ${f0}$, $3\\cdot ${f1}$, $4\\cdot ${f2}$, $5\\cdot ${f3}$.`,
+              `Multiply each grade by its frequency: $2\\cdot ${f0}$, $3\\cdot ${f1}$, $4\\cdot ${f2}$, $5\\cdot ${f3}$.`,
             ),
-            T("Ko'paytmalarni qo'shing.", 'Сложите произведения.', 'Add up the products.'),
+            T(
+              `Ko'paytmalarni qo'shing: $${2 * f0} + ${3 * f1} + ${4 * f2} + ${5 * f3}$.`,
+              `Сложите произведения: $${2 * f0} + ${3 * f1} + ${4 * f2} + ${5 * f3}$.`,
+              `Add up the products: $${2 * f0} + ${3 * f1} + ${4 * f2} + ${5 * f3}$.`,
+            ),
             T(
               "Yig'indini o'quvchilar soni $20$ ga bo'ling (4 ga emas!).",
               'Разделите сумму на число учеников $20$ (не на 4!).',
@@ -186,16 +190,16 @@ const frequency: SkillDef = {
           ],
           [
             T(
-              'Avval informatikani tanlaganlar sonini toping.',
-              'Сначала найдите, сколько выбрали информатику.',
-              'First find how many chose computer science.',
+              `Avval informatikani tanlaganlar sonini toping: $${N} - ${k1} - ${k2}$.`,
+              `Сначала найдите, сколько выбрали информатику: $${N} - ${k1} - ${k2}$.`,
+              `First find how many chose computer science: $${N} - ${k1} - ${k2}$.`,
             ),
             T(
-              "Butun doira $360^\\circ$ — bu barcha $n$ ta o'quvchi.",
-              'Весь круг $360^\\circ$ — это все $n$ учеников.',
-              'The whole circle, $360^\\circ$, stands for all $n$ students.',
+              `Butun doira $360^\\circ$ — bu barcha $${N}$ ta o'quvchi.`,
+              `Весь круг $360^\\circ$ — это все $${N}$ учеников.`,
+              `The whole circle, $360^\\circ$, stands for all $${N}$ students.`,
             ),
-            S('$\\frac{f}{n}\\cdot 360^\\circ$'),
+            S(`$\\frac{${k3}}{${N}}\\cdot 360^\\circ$`),
           ],
           `360*(${N} - ${k1} - ${k2})/${N}`,
         );
@@ -358,14 +362,14 @@ const isosceles: SkillDef = {
               'Perimeter = two legs + base.',
             ),
             T(
-              'Perimetrdan asosni ayiring.',
-              'Вычтите основание из периметра.',
-              'Subtract the base from the perimeter.',
+              `Perimetrdan asosni ayiring: $${P} - ${b}$ — bu ikki yon tomon.`,
+              `Вычтите основание из периметра: $${P} - ${b}$ — это две боковые стороны.`,
+              `Subtract the base from the perimeter: $${P} - ${b}$ is the two legs together.`,
             ),
             T(
-              "Natijani $2$ ga bo'ling.",
-              'Разделите результат на $2$.',
-              'Divide the result by $2$.',
+              `$${P - b}$ ni $2$ ga bo'ling.`,
+              `Разделите $${P - b}$ на $2$.`,
+              `Divide $${P - b}$ by $2$.`,
             ),
           ],
           `(${P} - ${b})/2`,
@@ -532,11 +536,11 @@ const constructions: SkillDef = {
               'Which chord passes through the centre?',
             ),
             T(
-              'Diametr radiusdan necha marta uzun?',
-              'Во сколько раз диаметр длиннее радиуса?',
-              'How many times longer than the radius is the diameter?',
+              `Diametr $${r1}$ sm li radiusdan necha marta uzun?`,
+              `Во сколько раз диаметр длиннее радиуса $${r1}$ см?`,
+              `How many times longer than the radius $${r1}$ cm is the diameter?`,
             ),
-            S('$d = 2r$'),
+            S(`$d = 2r = 2\\cdot ${r1}$`),
           ],
           `2*${r1}`,
         );
@@ -560,9 +564,9 @@ const constructions: SkillDef = {
         ],
         [
           T(
-            'Rasm chizing: urinish nuqtasi qayerda?',
-            'Сделайте рисунок: где точка касания?',
-            'Draw a picture: where is the point of tangency?',
+            `Radiuslari $${r1}$ va $${r2}$ bo'lgan aylanalarni chizing: urinish nuqtasi qayerda?`,
+            `Нарисуйте окружности радиусов $${r1}$ и $${r2}$: где точка касания?`,
+            `Draw the circles of radii $${r1}$ and $${r2}$: where is the point of tangency?`,
           ),
           ext
             ? T(
@@ -575,7 +579,7 @@ const constructions: SkillDef = {
                 'Меньшая окружность внутри большей.',
                 'The smaller circle is inside the larger one.',
               ),
-          S(ext ? '$r_1 + r_2$' : '$|r_1 - r_2|$'),
+          S(ext ? `$r_1 + r_2 = ${r1} + ${r2}$` : `$|r_1 - r_2| = |${r1} - ${r2}|$`),
         ],
         ext ? `${r1} + ${r2}` : `Abs(${r1} - ${r2})`,
       );
@@ -772,12 +776,16 @@ const constructions: SkillDef = {
         ],
         [
           T(
-            "O'rta perpendikulyar nuqtalarining xossasini eslang.",
-            'Вспомните свойство точек серединного перпендикуляра.',
-            'Recall the property of points on a perpendicular bisector.',
+            "O'rta perpendikulyar nuqtalarining xossasini eslang: $D$ nuqta $A$ va $B$ dan teng uzoqlikda.",
+            'Вспомните свойство точек серединного перпендикуляра: $D$ равноудалена от $A$ и $B$.',
+            'Recall the property of points on a perpendicular bisector: $D$ is equally far from $A$ and $B$.',
           ),
-          S('$DA = DB$'),
-          T('$CD + DB$ nimaga teng?', 'Чему равно $CD + DB$?', 'What is $CD + DB$?'),
+          T(
+            `$DA = DB$, demak $P_{ACD} = ${a} + CD + DB$.`,
+            `$DA = DB$, поэтому $P_{ACD} = ${a} + CD + DB$.`,
+            `$DA = DB$, so $P_{ACD} = ${a} + CD + DB$.`,
+          ),
+          T(`$CD + DB = BC = ${b}$.`, `$CD + DB = BC = ${b}$.`, `$CD + DB = BC = ${b}$.`),
         ],
         `${a} + ${b}`,
       );
@@ -1057,12 +1065,16 @@ const directVariation: SkillDef = {
         [S(`$${b} = k\\cdot ${par(a)}$`), S(`$k = \\frac{${b}}{${a}} = ${k}$`)],
         [
           T(
-            "Nuqta koordinatalarini formulaga qo'ying.",
-            'Подставьте координаты точки в формулу.',
-            'Substitute the coordinates into the formula.',
+            `Nuqta koordinatalarini formulaga qo'ying: $x = ${a}$, $y = ${b}$.`,
+            `Подставьте координаты точки в формулу: $x = ${a}$, $y = ${b}$.`,
+            `Substitute the coordinates into the formula: $x = ${a}$, $y = ${b}$.`,
           ),
-          S('$k = \\frac{y}{x}$'),
-          T("Ishoraga e'tibor bering.", 'Следите за знаком.', 'Watch the sign.'),
+          S(`$k = \\frac{y}{x} = \\frac{${b}}{${a}}$`),
+          T(
+            `Ishoraga e'tibor bering: $${b}$ va $${a}$ ${a * b > 0 ? 'bir xil' : 'har xil'} ishorali, demak $k${k > 0 ? '>' : '<'}0$.`,
+            `Следите за знаком: у $${b}$ и $${a}$ ${a * b > 0 ? 'одинаковые' : 'разные'} знаки, поэтому $k${k > 0 ? '>' : '<'}0$.`,
+            `Watch the sign: $${b}$ and $${a}$ have ${a * b > 0 ? 'the same sign' : 'opposite signs'}, so $k${k > 0 ? '>' : '<'}0$.`,
+          ),
         ],
         `solve(k*${pN(a)} -${pN(b)}, k)[0]`,
       );
@@ -1096,11 +1108,11 @@ const directVariation: SkillDef = {
           S(`$y = ${p < 0 ? '-' : ''}\\frac{${Math.abs(p)}}{${q}}\\cdot ${par(c)} = ${v}$`),
         ],
         [
-          S('$y = kx$'),
+          S(`$y = kx$: $${b} = k\\cdot ${par(a)}$`),
           T(
-            "Birinchi juftlikdan $k$ ni toping (kasr bo'lishi mumkin).",
-            'Найдите $k$ из первой пары (может быть дробью).',
-            'Find $k$ from the first pair (it may be a fraction).',
+            `Birinchi juftlikdan $k = \\frac{${b}}{${a}}$ (kasr bo'lishi mumkin — qisqartiring).`,
+            `Из первой пары $k = \\frac{${b}}{${a}}$ (может быть дробью — сократите).`,
+            `From the first pair $k = \\frac{${b}}{${a}}$ (it may be a fraction — reduce it).`,
           ),
           S(`$y = k\\cdot ${par(c)}$`),
         ],
@@ -1133,19 +1145,19 @@ const directVariation: SkillDef = {
           ],
           [
             T(
-              "Grafikni chizing: u koordinatalar boshidan o'tadi.",
-              'Нарисуйте график: он проходит через начало координат.',
-              'Sketch the graph: it passes through the origin.',
+              `Grafikni chizing: u koordinatalar boshidan o'tadi; uchburchak uchlari $(0; 0)$ va $(${c}; 0)$.`,
+              `Нарисуйте график: он проходит через начало координат; вершины треугольника $(0; 0)$ и $(${c}; 0)$.`,
+              `Sketch the graph: it passes through the origin; two vertices are $(0, 0)$ and $(${c}, 0)$.`,
             ),
             T(
-              `Uchinchi uch $x = ${c}$ to'g'ri chiziqda yotadi: katet uzunligi $|y(${c})|$.`,
-              `Третья вершина лежит на прямой $x = ${c}$: длина катета $|y(${c})|$.`,
-              `The third vertex lies on $x = ${c}$: the leg length is $|y(${c})|$.`,
+              `Uchinchi uch $x = ${c}$ to'g'ri chiziqda: katet uzunligi $|y(${c})| = |${cv(k === 1 ? '' : k === -1 ? '-' : k, '')}${k === 1 || k === -1 ? '' : '\\cdot '}${c}|$.`,
+              `Третья вершина на прямой $x = ${c}$: длина катета $|y(${c})| = |${cv(k === 1 ? '' : k === -1 ? '-' : k, '')}${k === 1 || k === -1 ? '' : '\\cdot '}${c}|$.`,
+              `The third vertex is on $x = ${c}$: the leg length is $|y(${c})| = |${cv(k === 1 ? '' : k === -1 ? '-' : k, '')}${k === 1 || k === -1 ? '' : '\\cdot '}${c}|$.`,
             ),
             T(
-              "Uzunlik manfiy bo'lmaydi — modulni oling.",
-              'Длина не бывает отрицательной — берите модуль.',
-              'A length is never negative — take the absolute value.',
+              `Uzunlik manfiy bo'lmaydi: katetlar $${c}$ va $${Math.abs(k * c)}$.`,
+              `Длина не бывает отрицательной: катеты $${c}$ и $${Math.abs(k * c)}$.`,
+              `A length is never negative: the legs are $${c}$ and $${Math.abs(k * c)}$.`,
             ),
           ],
           `Abs(${k})*${c}**2/2`,
@@ -1174,16 +1186,16 @@ const directVariation: SkillDef = {
         ],
         [
           T(
-            "Avval ikki to'g'ri chiziqning kesishish nuqtasini toping.",
-            'Сначала найдите точку пересечения двух прямых.',
-            'First find where the two lines intersect.',
+            `Avval $y = ${l1}$ va $y = ${l2}$ ning kesishish nuqtasi $(x_0; y_0)$ ni toping.`,
+            `Сначала найдите точку пересечения $(x_0; y_0)$ прямых $y = ${l1}$ и $y = ${l2}$.`,
+            `First find the intersection point $(x_0, y_0)$ of $y = ${l1}$ and $y = ${l2}$.`,
           ),
           T(
-            "O'ng tomonlarni tenglashtiring.",
-            'Приравняйте правые части.',
-            'Set the right-hand sides equal.',
+            `O'ng tomonlarni tenglashtiring: $${l1} = ${l2}$.`,
+            `Приравняйте правые части: $${l1} = ${l2}$.`,
+            `Set the right-hand sides equal: $${l1} = ${l2}$.`,
           ),
-          S('$k = \\frac{y_0}{x_0}$'),
+          S(`$x_0 = ${x0}$, $y_0 = ${y0}$, $k = \\frac{y_0}{x_0}$`),
         ],
         `(lambda s: s[y]/s[x])(solve([y -${pN(a)}*x -${pN(b)}, y -${pN(c)}*x -${pN(d)}], [x, y]))`,
       );
@@ -1270,15 +1282,15 @@ const powerProps: SkillDef = {
         ],
         [
           T(
-            "Darajani darajaga ko'tarishda ko'rsatkichlar ko'paytiriladi.",
-            'При возведении степени в степень показатели перемножаются.',
-            'A power of a power multiplies the exponents.',
+            `$(${b}^{${m}})^{${n}}$: darajani darajaga ko'tarishda ko'rsatkichlar ko'paytiriladi.`,
+            `$(${b}^{${m}})^{${n}}$: при возведении степени в степень показатели перемножаются.`,
+            `$(${b}^{${m}})^{${n}}$: a power of a power multiplies the exponents.`,
           ),
           S(`$${m}\\cdot ${n} = ${m * n}$`),
           T(
-            "Bo'lishda ko'rsatkichlarni ayiring.",
-            'При делении вычтите показатели.',
-            'When dividing, subtract the exponents.',
+            `$${b}^{${p}}$ ga bo'lishda ko'rsatkichlarni ayiring: $${m * n} - ${p}$.`,
+            `При делении на $${b}^{${p}}$ вычтите показатели: $${m * n} - ${p}$.`,
+            `When dividing by $${b}^{${p}}$, subtract the exponents: $${m * n} - ${p}$.`,
           ),
         ],
         `(${b}**${m})**${n}/${b}**${p}`,
@@ -1312,8 +1324,12 @@ const powerProps: SkillDef = {
             `Приведите все числа к степеням $${base}$.`,
             `Write every number as a power of $${base}$.`,
           ),
-          S(`$${sq} = ${base}^2$, $${cu} = ${base}^3$`),
-          S('$(a^m)^n = a^{mn}$, $a^m\\cdot a^n = a^{m+n}$'),
+          S(
+            `$${sq} = ${base}^2$, $${cu} = ${base}^3$: $${sq}^{${m}} = ${base}^{2\\cdot ${m}}$, $${cu}^{${n}} = ${base}^{3\\cdot ${n}}$`,
+          ),
+          S(
+            `$a^m\\cdot a^n = a^{m+n}$, $a^m : a^n = a^{m-n}$: $${base}^{${2 * m} + ${3 * n} - ${k}}$`,
+          ),
         ],
         `${sq}**${m}*${cu}**${n}/${base}**${k}`,
       );
@@ -1506,8 +1522,14 @@ const rootProps: SkillDef = {
               'Вынесите из каждого корня множитель — полный квадрат.',
               'Take a perfect-square factor out of each root.',
             ),
-            S(`$${a * a * q} = ${a * a}\\cdot ${q}$`),
-            T("O'xshash ildizlarni qo'shing.", 'Приведите подобные корни.', 'Combine like roots.'),
+            S(
+              `$${a * a * q} = ${a * a}\\cdot ${q}$, $${b * b * q} = ${b * b}\\cdot ${q}$, $${c * c * q} = ${c * c}\\cdot ${q}$`,
+            ),
+            T(
+              `O'xshash ildizlarni qo'shing: hammasi $\\sqrt{${q}}$ ga karrali.`,
+              `Приведите подобные корни: все они кратны $\\sqrt{${q}}$.`,
+              `Combine like roots: all are multiples of $\\sqrt{${q}}$.`,
+            ),
           ],
           `(sqrt(${a * a * q}) + sqrt(${b * b * q}) - sqrt(${c * c * q}))/sqrt(${q})`,
         );
@@ -1529,12 +1551,12 @@ const rootProps: SkillDef = {
         ],
         [
           T(
-            "Qisqa ko'paytirish formulasini taniyapsizmi?",
-            'Узнаёте формулу сокращённого умножения?',
-            'Do you recognise a special product?',
+            `$(\\sqrt{${a}} + \\sqrt{${b}})(\\sqrt{${a}} - \\sqrt{${b}})$ da qisqa ko'paytirish formulasini taniyapsizmi?`,
+            `Узнаёте в $(\\sqrt{${a}} + \\sqrt{${b}})(\\sqrt{${a}} - \\sqrt{${b}})$ формулу сокращённого умножения?`,
+            `Do you recognise a special product in $(\\sqrt{${a}} + \\sqrt{${b}})(\\sqrt{${a}} - \\sqrt{${b}})$?`,
           ),
-          T('Kvadratlar ayirmasi.', 'Разность квадратов.', 'Difference of squares.'),
-          S('$(\\sqrt a)^2 = a$'),
+          S(`$(x + y)(x - y) = x^2 - y^2$: $(\\sqrt{${a}})^2 - (\\sqrt{${b}})^2$`),
+          S(`$(\\sqrt{${a}})^2 = ${a}$, $(\\sqrt{${b}})^2 = ${b}$`),
         ],
         `expand((sqrt(${a}) + sqrt(${b}))*(sqrt(${a}) - sqrt(${b})))`,
       );
@@ -1607,15 +1629,15 @@ const rootProps: SkillDef = {
         ],
         [
           T(
-            "Har bir kasrni qo'shma ifodaga ko'paytiring.",
-            'Умножьте каждую дробь на сопряжённое выражение.',
-            'Multiply each fraction by the conjugate.',
+            `Har bir kasrni qo'shma ifodaga ko'paytiring, masalan oxirgisi: $\\frac{1}{\\sqrt{${M - 1}} + \\sqrt{${M}}}$ ni $\\sqrt{${M}} - \\sqrt{${M - 1}}$ ga.`,
+            `Умножьте каждую дробь на сопряжённое, например последнюю: $\\frac{1}{\\sqrt{${M - 1}} + \\sqrt{${M}}}$ на $\\sqrt{${M}} - \\sqrt{${M - 1}}$.`,
+            `Multiply each fraction by its conjugate, e.g. the last one: $\\frac{1}{\\sqrt{${M - 1}} + \\sqrt{${M}}}$ by $\\sqrt{${M}} - \\sqrt{${M - 1}}$.`,
           ),
           S('$(\\sqrt{k+1} + \\sqrt{k})(\\sqrt{k+1} - \\sqrt{k}) = 1$'),
           T(
-            "Qo'shni hadlar bir-birini yo'qotadi — faqat birinchi va oxirgisi qoladi.",
-            'Соседние слагаемые взаимно уничтожаются — остаются первое и последнее.',
-            'Neighbouring terms cancel — only the first and last remain.',
+            `Qo'shni hadlar bir-birini yo'qotadi — faqat $\\sqrt{${M}}$ va $-\\sqrt{1}$ qoladi.`,
+            `Соседние слагаемые взаимно уничтожаются — остаются $\\sqrt{${M}}$ и $-\\sqrt{1}$.`,
+            `Neighbouring terms cancel — only $\\sqrt{${M}}$ and $-\\sqrt{1}$ remain.`,
           ),
         ],
         `sqrt(${M}) - sqrt(1)`,
@@ -1667,16 +1689,20 @@ const reducibleEq: SkillDef = {
         ],
         [
           T(
-            "$x^2$ ni yangi o'zgaruvchi $t$ bilan almashtiring.",
-            'Замените $x^2$ новой переменной $t$.',
-            'Replace $x^2$ with a new variable $t$.',
+            `$x^2$ ni yangi o'zgaruvchi $t$ bilan almashtiring: $t^2 - ${cv(B, 't')} + ${C} = 0$.`,
+            `Замените $x^2$ новой переменной $t$: $t^2 - ${cv(B, 't')} + ${C} = 0$.`,
+            `Replace $x^2$ with a new variable $t$: $t^2 - ${cv(B, 't')} + ${C} = 0$.`,
           ),
           T(
             `Viet: $t_1 + t_2 = ${B}$, $t_1 t_2 = ${C}$.`,
             `Виет: $t_1 + t_2 = ${B}$, $t_1 t_2 = ${C}$.`,
             `Vieta: $t_1 + t_2 = ${B}$, $t_1 t_2 = ${C}$.`,
           ),
-          S('$x = \\pm\\sqrt t$'),
+          T(
+            `$t_1 = ${p * p}$, $t_2 = ${q * q}$; $x = \\pm\\sqrt t$ — ${largest ? 'eng kattasini tanlang' : "musbatlarini ko'paytiring"}.`,
+            `$t_1 = ${p * p}$, $t_2 = ${q * q}$; $x = \\pm\\sqrt t$ — ${largest ? 'выберите наибольший' : 'перемножьте положительные'}.`,
+            `$t_1 = ${p * p}$, $t_2 = ${q * q}$; $x = \\pm\\sqrt t$ — ${largest ? 'pick the largest' : 'multiply the positive ones'}.`,
+          ),
         ],
         largest
           ? `Max(*solve(x**4 - ${B}*x**2 + ${C}, x))`
@@ -1720,19 +1746,19 @@ const reducibleEq: SkillDef = {
         ],
         [
           T(
-            "Kasr qachon nolga teng bo'ladi?",
-            'Когда дробь равна нулю?',
-            'When is a fraction equal to zero?',
+            `Kasr nolga teng $\\iff$ surat $${top}$ nol, maxraj $${den}$ esa noldan farqli.`,
+            `Дробь равна нулю $\\iff$ числитель $${top}$ равен нулю, а знаменатель $${den}$ — нет.`,
+            `A fraction is zero $\\iff$ the numerator $${top}$ is zero and the denominator $${den}$ is not.`,
           ),
           T(
-            'Suratning ildizlarini toping.',
-            'Найдите корни числителя.',
-            'Find the roots of the numerator.',
+            `Suratning ildizlarini toping: $${top} = 0$ (ko'paytuvchilarga ajrating yoki Viyet).`,
+            `Найдите корни числителя: $${top} = 0$ (разложите на множители или по Виету).`,
+            `Find the roots of the numerator: $${top} = 0$ (factor it or use Vieta).`,
           ),
           T(
-            'Har bir ildizda maxrajni tekshiring.',
-            'Проверьте знаменатель в каждом корне.',
-            'Check the denominator at each root.',
+            `Ildizlar $${a}$ va $${b}$; maxraj $x = ${c}$ da nolga aylanadi — har bir ildizni tekshiring.`,
+            `Корни $${a}$ и $${b}$; знаменатель обращается в нуль при $x = ${c}$ — проверьте каждый корень.`,
+            `The roots are $${a}$ and $${b}$; the denominator vanishes at $x = ${c}$ — check each root.`,
           ),
         ],
         `(lambda t: (t + [0])[0] + (t + [0, 0])[1])(solve(${pN(top.replace(/\^/g, '**').replace(/(\d)x/g, '$1*x'))}/${pN(den)}, x))`,
@@ -1779,19 +1805,19 @@ const reducibleEq: SkillDef = {
         ],
         [
           T(
-            "Takrorlanuvchi ifodani yangi o'zgaruvchi bilan almashtiring.",
-            'Замените повторяющееся выражение новой переменной.',
-            'Replace the repeated expression with a new variable.',
+            `Takrorlanuvchi ifoda $${u}$ ni yangi o'zgaruvchi $t$ bilan almashtiring.`,
+            `Замените повторяющееся выражение $${u}$ новой переменной $t$.`,
+            `Replace the repeated expression $${u}$ with a new variable $t$.`,
           ),
           T(
-            `$t = ${u}$ bo'yicha kvadrat tenglamani yeching.`,
-            `Решите квадратное уравнение относительно $t = ${u}$.`,
-            `Solve the quadratic in $t = ${u}$.`,
+            `Kvadrat tenglamani yeching: $${tq} = 0$.`,
+            `Решите квадратное уравнение $${tq} = 0$.`,
+            `Solve the quadratic $${tq} = 0$.`,
           ),
           T(
-            "Har bir $t$ uchun $D \\ge 0$ ni tekshiring — manfiy diskriminantli tenglamaning haqiqiy ildizi yo'q.",
-            'Для каждого $t$ проверьте $D \\ge 0$ — при отрицательном дискриминанте действительных корней нет.',
-            'For each $t$ check $D \\ge 0$ — with a negative discriminant there are no real roots.',
+            `$t_1 = ${t1}$, $t_2 = ${t2}$; har biri uchun $${u} = t$ ning diskriminanti $D = ${b * b} + 4t \\ge 0$ ekanini tekshiring.`,
+            `$t_1 = ${t1}$, $t_2 = ${t2}$; для каждого проверьте дискриминант уравнения $${u} = t$: $D = ${b * b} + 4t \\ge 0$.`,
+            `$t_1 = ${t1}$, $t_2 = ${t2}$; for each check the discriminant of $${u} = t$: $D = ${b * b} + 4t \\ge 0$.`,
           ),
         ],
         `(x + y).func(*[q for q in solve(${U}**2 -${pN(s)}*${U} ${sN(p)}, x) if q.is_real])`,
@@ -1842,16 +1868,20 @@ const thales: SkillDef = {
           ],
           [
             T(
-              "Ikki tomon o'rtalarini tutashtiruvchi kesma qanday ataladi?",
-              'Как называется отрезок, соединяющий середины двух сторон?',
-              'What is the segment joining the midpoints of two sides called?',
+              `$AB$ va $BC$ o'rtalarini tutashtiruvchi $MN$ kesma qanday ataladi va u $AC$ ga nisbatan qanday joylashgan?`,
+              `Как называется отрезок $MN$, соединяющий середины $AB$ и $BC$, и как он расположен относительно $AC$?`,
+              `What is the segment $MN$ joining the midpoints of $AB$ and $BC$ called, and how does it sit relative to $AC$?`,
             ),
             T(
-              "O'rta chiziq uchinchi tomonning yarmiga teng.",
-              'Средняя линия равна половине третьей стороны.',
-              'A midline is half of the third side.',
+              `O'rta chiziq uchinchi tomonning yarmiga teng; bu yerda ${fwd ? `$AC = ${ac}$` : `$MN = ${ac / 2}$`}.`,
+              `Средняя линия равна половине третьей стороны; здесь ${fwd ? `$AC = ${ac}$` : `$MN = ${ac / 2}$`}.`,
+              `A midline is half of the third side; here ${fwd ? `$AC = ${ac}$` : `$MN = ${ac / 2}$`}.`,
             ),
-            S('$MN = \\frac{AC}{2}$'),
+            S(
+              fwd
+                ? `$MN = \\frac{AC}{2} = \\frac{${ac}}{2}$`
+                : `$AC = 2\\cdot MN = 2\\cdot ${ac / 2}$`,
+            ),
           ],
           fwd ? `${ac}/2` : `2*${ac / 2}`,
         );
@@ -1895,19 +1925,19 @@ const thales: SkillDef = {
         ],
         [
           T(
-            "Tomonlar o'rtalarini tutashtiruvchi kesmalar — o'rta chiziqlar.",
-            'Отрезки, соединяющие середины сторон, — средние линии.',
-            'Segments joining midpoints of sides are midlines.',
+            `Tomonlari $${a}$, $${b}$, $${c}$ bo'lgan uchburchakda o'rtalarni tutashtiruvchi kesmalar — o'rta chiziqlar.`,
+            `В треугольнике со сторонами $${a}$, $${b}$, $${c}$ отрезки, соединяющие середины сторон, — средние линии.`,
+            `In the triangle with sides $${a}$, $${b}$, $${c}$ the segments joining the midpoints are midlines.`,
           ),
           T(
-            "Har bir o'rta chiziq bir tomonning yarmi.",
-            'Каждая средняя линия — половина стороны.',
-            'Each midline is half a side.',
+            `Har bir o'rta chiziq bir tomonning yarmi: $\\frac{${a}}{2}$, $\\frac{${b}}{2}$, $\\frac{${c}}{2}$.`,
+            `Каждая средняя линия — половина стороны: $\\frac{${a}}{2}$, $\\frac{${b}}{2}$, $\\frac{${c}}{2}$.`,
+            `Each midline is half a side: $\\frac{${a}}{2}$, $\\frac{${b}}{2}$, $\\frac{${c}}{2}$.`,
           ),
           T(
-            'Demak perimetr ham yarmiga teng.',
-            'Значит, и периметр уменьшается вдвое.',
-            'So the perimeter is halved too.',
+            `Demak perimetr ham yarmiga teng: $\\frac{${a} + ${b} + ${c}}{2}$.`,
+            `Значит, и периметр вдвое меньше: $\\frac{${a} + ${b} + ${c}}{2}$.`,
+            `So the perimeter is halved too: $\\frac{${a} + ${b} + ${c}}{2}$.`,
           ),
         ],
         `(${a} + ${b} + ${c})/2`,
@@ -2003,16 +2033,14 @@ const thales: SkillDef = {
         ],
         [
           T(
-            'Fales teoremasining umumlashgan holini eslang.',
-            'Вспомните обобщённую теорему Фалеса.',
-            "Recall the generalised Thales' theorem.",
+            `Fales teoremasining umumlashgan holi: $AA_1 \\parallel BB_1$ bo'lgani uchun $OA$, $AB$ va $OA_1$, $A_1B_1$ proporsional.`,
+            `Обобщённая теорема Фалеса: так как $AA_1 \\parallel BB_1$, отрезки $OA$, $AB$ и $OA_1$, $A_1B_1$ пропорциональны.`,
+            `Generalised Thales: since $AA_1 \\parallel BB_1$, the segments $OA$, $AB$ and $OA_1$, $A_1B_1$ are proportional.`,
           ),
-          S('$\\frac{OA}{AB} = \\frac{OA_1}{A_1B_1}$'),
-          T(
-            "Proporsiyadan noma'lum hadni toping.",
-            'Найдите неизвестный член пропорции.',
-            'Solve the proportion for the unknown.',
+          S(
+            `$\\frac{OA}{AB} = \\frac{OA_1}{A_1B_1}$: $\\frac{${OA}}{${AB}} = \\frac{${OA1}}{A_1B_1}$`,
           ),
+          S(`$A_1B_1 = \\frac{${OA1}\\cdot ${AB}}{${OA}}$`),
         ],
         `Rational(${OA1}*${AB}, ${OA})`,
       );
@@ -2039,20 +2067,16 @@ const thales: SkillDef = {
           ],
           [
             T(
-              "To'rtburchakni diagonal bilan ikki uchburchakka ajrating.",
-              'Разбейте четырёхугольник диагональю на два треугольника.',
-              'Split the quadrilateral into two triangles by a diagonal.',
+              `To'rtburchakni $${d1}$ sm li diagonal bilan ikki uchburchakka ajrating.`,
+              `Разбейте четырёхугольник диагональю длины $${d1}$ см на два треугольника.`,
+              `Split the quadrilateral into two triangles by the diagonal of length $${d1}$ cm.`,
             ),
             T(
-              "Yangi to'rtburchak tomonlari — o'rta chiziqlar.",
-              'Стороны нового четырёхугольника — средние линии.',
-              'The sides of the new quadrilateral are midlines.',
+              `Yangi to'rtburchak tomonlari — o'rta chiziqlar: $\\frac{${d1}}{2}$ yoki $\\frac{${d2}}{2}$.`,
+              `Стороны нового четырёхугольника — средние линии: $\\frac{${d1}}{2}$ или $\\frac{${d2}}{2}$.`,
+              `The sides of the new quadrilateral are midlines: $\\frac{${d1}}{2}$ or $\\frac{${d2}}{2}$.`,
             ),
-            T(
-              'Har bir diagonal ikki marta yarmi bilan qatnashadi.',
-              'Каждая диагональ входит дважды половиной.',
-              'Each diagonal appears twice, halved.',
-            ),
+            S(`$P = 2\\cdot\\frac{${d1}}{2} + 2\\cdot\\frac{${d2}}{2}$`),
           ],
           `2*${d1}/2 + 2*${d2}/2`,
         );
@@ -2077,16 +2101,16 @@ const thales: SkillDef = {
         ],
         [
           T(
-            'Har bir diagonal trapetsiyani ikki uchburchakka ajratadi.',
-            'Каждая диагональ делит трапецию на два треугольника.',
-            'Each diagonal splits the trapezoid into two triangles.',
+            `Har bir diagonal asoslari $${a}$ va $${b}$ bo'lgan trapetsiyani ikki uchburchakka ajratadi.`,
+            `Каждая диагональ делит трапецию с основаниями $${a}$ и $${b}$ на два треугольника.`,
+            `Each diagonal splits the trapezoid with bases $${a}$ and $${b}$ into two triangles.`,
           ),
           T(
-            "O'rta chiziqning bo'laklari — shu uchburchaklarning o'rta chiziqlari.",
-            'Части средней линии — средние линии этих треугольников.',
-            'The pieces of the midline are midlines of those triangles.',
+            `O'rta chiziqning bo'laklari — shu uchburchaklarning o'rta chiziqlari: $\\frac{${a}}{2}$ va $\\frac{${b}}{2}$.`,
+            `Части средней линии — средние линии этих треугольников: $\\frac{${a}}{2}$ и $\\frac{${b}}{2}$.`,
+            `The pieces of the midline are midlines of those triangles: $\\frac{${a}}{2}$ and $\\frac{${b}}{2}$.`,
           ),
-          S('$PQ = \\frac{a}{2} - \\frac{b}{2}$'),
+          S(`$PQ = \\frac{${a}}{2} - \\frac{${b}}{2}$`),
         ],
         `(${a} - ${b})/2`,
       );
@@ -2439,19 +2463,19 @@ const ineqSystems: SkillDef = {
         ],
         [
           T(
-            'Har bir tengsizlikni $x$ ga nisbatan yeching.',
-            'Решите каждое неравенство относительно $x$.',
-            'Solve each inequality for $x$.',
+            `$${e1}$ va $${e2}$ ni $x$ ga nisbatan alohida yeching.`,
+            `Решите $${e1}$ и $${e2}$ относительно $x$ по отдельности.`,
+            `Solve $${e1}$ and $${e2}$ for $x$ separately.`,
           ),
           T(
-            "Manfiy songa bo'lganda belgi o'zgaradi!",
-            'При делении на отрицательное число знак меняется!',
-            'Dividing by a negative number flips the sign!',
+            `Birinchisida $-${a}$ ga bo'lasiz — manfiy songa bo'lganda belgi o'zgaradi!`,
+            `В первом вы делите на $-${a}$ — при делении на отрицательное число знак меняется!`,
+            `In the first you divide by $-${a}$ — dividing by a negative number flips the sign!`,
           ),
           T(
-            "Chegaralar kasr bo'lishi mumkin — ular orasidagi butun sonlarni sanang.",
-            'Границы могут быть дробными — посчитайте целые числа между ними.',
-            'The bounds may be fractions — count the integers between them.',
+            `$x > ${fr(N1, a)}$ va $x \\le ${fr(N2, d)}$ — ular orasidagi butun sonlarni sanang.`,
+            `$x > ${fr(N1, a)}$ и $x \\le ${fr(N2, d)}$ — посчитайте целые числа между ними.`,
+            `$x > ${fr(N1, a)}$ and $x \\le ${fr(N2, d)}$ — count the integers between them.`,
           ),
         ],
         `floor(Rational(${f} + ${e}, ${d})) - floor(Rational(${b} -${pN(c)}, ${a}))`,
@@ -2534,14 +2558,14 @@ const ineqSystems: SkillDef = {
         ],
         [
           T(
-            'Birinchi tengsizlikni yeching.',
-            'Решите первое неравенство.',
-            'Solve the first inequality.',
+            `Birinchi tengsizlikni yeching: $${e1}$ dan $2x > ${N}$.`,
+            `Решите первое неравенство: из $${e1}$ получаем $2x > ${N}$.`,
+            `Solve the first inequality: $${e1}$ gives $2x > ${N}$.`,
           ),
           T(
-            'Eng kichik butun yechimni toping va ketma-ket sanang.',
-            'Найдите наименьшее целое решение и считайте подряд.',
-            'Find the least integer solution and count upward.',
+            `$x > ${N % 2 === 0 ? N / 2 : `\\frac{${N}}{2}`}$: eng kichik butun yechimni toping va $${k}$ tasini ketma-ket sanang.`,
+            `$x > ${N % 2 === 0 ? N / 2 : `\\frac{${N}}{2}`}$: найдите наименьшее целое решение и отсчитайте подряд $${k}$ чисел.`,
+            `$x > ${N % 2 === 0 ? N / 2 : `\\frac{${N}}{2}`}$: find the least integer solution and count $${k}$ upward.`,
           ),
           T(
             `$${k}$-butun yechim $a$ dan katta bo'lmasligi kerak.`,
@@ -2666,9 +2690,9 @@ const circleAngles: SkillDef = {
               'A semicircle is $180^\\circ$; half of it is $90^\\circ$.',
             ),
             T(
-              "To'g'ri burchakli uchburchakda o'tkir burchaklar yig'indisi $90^\\circ$.",
-              'В прямоугольном треугольнике сумма острых углов $90^\\circ$.',
-              'In a right triangle the acute angles add up to $90^\\circ$.',
+              `To'g'ri burchakli uchburchakda o'tkir burchaklar yig'indisi $90^\\circ$: $\\angle CBA = 90^\\circ - ${a}^\\circ$.`,
+              `В прямоугольном треугольнике сумма острых углов $90^\\circ$: $\\angle CBA = 90^\\circ - ${a}^\\circ$.`,
+              `In a right triangle the acute angles add up to $90^\\circ$: $\\angle CBA = 90^\\circ - ${a}^\\circ$.`,
             ),
           ],
           `90 - ${a}`,
@@ -2712,19 +2736,19 @@ const circleAngles: SkillDef = {
           ],
           [
             T(
-              "Yoylar yig'indisi $360^\\circ$.",
-              'Сумма дуг $360^\\circ$.',
-              'The arcs add up to $360^\\circ$.',
+              `Yoylar yig'indisi $360^\\circ$: $${cv(t[0], 'k')} + ${cv(t[1], 'k')} + ${cv(t[2], 'k')} = 360^\\circ$.`,
+              `Сумма дуг $360^\\circ$: $${cv(t[0], 'k')} + ${cv(t[1], 'k')} + ${cv(t[2], 'k')} = 360^\\circ$.`,
+              `The arcs add up to $360^\\circ$: $${cv(t[0], 'k')} + ${cv(t[1], 'k')} + ${cv(t[2], 'k')} = 360^\\circ$.`,
             ),
             T(
-              'Uchburchak burchaklari — ichki chizilgan burchaklar.',
-              'Углы треугольника — вписанные углы.',
-              'The angles of the triangle are inscribed angles.',
+              `Uchburchak burchaklari — ichki chizilgan burchaklar, har biri o'z yoyining yarmi; $k = \\frac{360^\\circ}{${s}}$.`,
+              `Углы треугольника — вписанные углы, каждый равен половине своей дуги; $k = \\frac{360^\\circ}{${s}}$.`,
+              `The angles of the triangle are inscribed angles, each half of its arc; $k = \\frac{360^\\circ}{${s}}$.`,
             ),
             T(
-              'Eng katta burchak eng katta yoyga tiraladi.',
-              'Наибольший угол опирается на наибольшую дугу.',
-              'The largest angle stands on the largest arc.',
+              `Eng katta burchak eng katta yoy $${cv(t[2], 'k')}$ ga tiraladi.`,
+              `Наибольший угол опирается на наибольшую дугу $${cv(t[2], 'k')}$.`,
+              `The largest angle stands on the largest arc $${cv(t[2], 'k')}$.`,
             ),
           ],
           `360*${t[2]}/${s}/2`,
@@ -2823,11 +2847,11 @@ const circleAngles: SkillDef = {
               'Join the points where the secants cut the circle.',
             ),
             T(
-              'Tashqi burchak xossasidan foydalaning.',
-              'Используйте свойство внешнего угла.',
-              'Use the exterior angle property.',
+              `Tashqi burchak xossasi: uzoq yoyga tiralgan burchak $\\frac{${u}^\\circ}{2}$ — $\\angle P$ va $\\frac{${w}^\\circ}{2}$ ning yig'indisi.`,
+              `Свойство внешнего угла: угол на дальнюю дугу $\\frac{${u}^\\circ}{2}$ равен сумме $\\angle P$ и $\\frac{${w}^\\circ}{2}$.`,
+              `Exterior angle property: the angle on the far arc, $\\frac{${u}^\\circ}{2}$, is $\\angle P$ plus $\\frac{${w}^\\circ}{2}$.`,
             ),
-            S('$\\frac{\\smile_1 - \\smile_2}{2}$'),
+            S(`$\\angle P = \\frac{${u}^\\circ - ${w}^\\circ}{2}$`),
           ],
           `(${u} - ${w})/2`,
         );

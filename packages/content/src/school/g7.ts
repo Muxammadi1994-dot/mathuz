@@ -440,9 +440,9 @@ const specialProducts: SkillDef = {
         ],
         [
           T(
-            '$a$ va $b$ ni alohida topish shart emas — ifodani $a+b$ va $ab$ orqali yozing.',
-            'Не нужно находить $a$ и $b$ по отдельности — выразите всё через $a+b$ и $ab$.',
-            'No need to find $a$ and $b$ separately — express everything via $a+b$ and $ab$.',
+            `$a$ va $b$ ni alohida topish shart emas — ifodani $a+b = ${s}$ va $ab = ${p}$ orqali yozing.`,
+            `Не нужно находить $a$ и $b$ по отдельности — выразите всё через $a+b = ${s}$ и $ab = ${p}$.`,
+            `No need to find $a$ and $b$ separately — express everything via $a+b = ${s}$ and $ab = ${p}$.`,
           ),
           data.h,
           S(`$${data.id}$`),
@@ -622,16 +622,16 @@ const factoring: SkillDef = {
           ],
           [
             T(
-              '$x$ va $y$ ni topish shart emas.',
-              'Находить $x$ и $y$ не нужно.',
-              "You don't need $x$ and $y$ themselves.",
+              `$x$ va $y$ ni topish shart emas — $x - y = ${d}$ va $xy = ${p}$ yetarli.`,
+              `Находить $x$ и $y$ не нужно — достаточно $x - y = ${d}$ и $xy = ${p}$.`,
+              `You don't need $x$ and $y$ themselves — $x - y = ${d}$ and $xy = ${p}$ are enough.`,
             ),
             T(
-              "Ikkala hadda qanday umumiy ko'paytuvchi bor?",
-              'Какой общий множитель у обоих членов?',
-              'What factor do both terms share?',
+              "$x^2y$ va $xy^2$ hadlarida qanday umumiy ko'paytuvchi bor?",
+              'Какой общий множитель у членов $x^2y$ и $xy^2$?',
+              'What factor do the terms $x^2y$ and $xy^2$ share?',
             ),
-            S('$x^2y - xy^2 = xy(x-y)$'),
+            S(`$x^2y - xy^2 = xy(x-y) = ${p}\\cdot ${pN(d)}$`),
           ],
           `(lambda r: r[0][0]**2*r[0][1] - r[0][0]*r[0][1]**2)(solve([x - y -${pN(d)}, x*y -${pN(p)}], [x, y]))`,
         );
@@ -659,16 +659,16 @@ const factoring: SkillDef = {
         ],
         [
           T(
-            "Avval umumiy ko'paytuvchini chiqaring.",
-            'Сначала вынесите общий множитель.',
-            'First take out the common factor.',
+            `Avval umumiy ko'paytuvchi $xy = ${p}$ ni chiqaring.`,
+            `Сначала вынесите общий множитель $xy = ${p}$.`,
+            `First take out the common factor $xy = ${p}$.`,
           ),
           T(
-            'Qavs ichida $x^2+y^2$ qoladi.',
-            'В скобках останется $x^2+y^2$.',
-            'What remains in brackets is $x^2+y^2$.',
+            `Qavs ichida $x^2+y^2$ qoladi; uni $x + y = ${s}$ va $xy$ orqali ifodalang.`,
+            `В скобках останется $x^2+y^2$; выразите его через $x + y = ${s}$ и $xy$.`,
+            `What remains in brackets is $x^2+y^2$; express it through $x + y = ${s}$ and $xy$.`,
           ),
-          S('$x^2+y^2 = (x+y)^2 - 2xy$'),
+          S(`$x^2+y^2 = (x+y)^2 - 2xy = ${pN(s)}^2 - 2\\cdot ${pN(p)}$`),
         ],
         `(lambda r: r[0][0]**3*r[0][1] + r[0][0]*r[0][1]**3)(solve([x + y -${pN(s)}, x*y -${pN(p)}], [x, y]))`,
       );
@@ -1419,14 +1419,14 @@ const triangleAngleSum: SkillDef = {
             'If $AB = BC$, which angles are equal?',
           ),
           T(
-            'Avval $\\angle A$ va $\\angle C$ ni toping.',
-            'Сначала найдите $\\angle A$ и $\\angle C$.',
-            'First find $\\angle A$ and $\\angle C$.',
+            `Avval $\\angle A$ va $\\angle C$ ni toping: $\\frac{180^\\circ - ${beta}^\\circ}{2}$.`,
+            `Сначала найдите $\\angle A$ и $\\angle C$: $\\frac{180^\\circ - ${beta}^\\circ}{2}$.`,
+            `First find $\\angle A$ and $\\angle C$: $\\frac{180^\\circ - ${beta}^\\circ}{2}$.`,
           ),
           T(
-            "$\\triangle ADC$ burchaklari yig'indisidan foydalaning.",
-            'Используйте сумму углов $\\triangle ADC$.',
-            'Use the angle sum in $\\triangle ADC$.',
+            `$\\triangle ADC$ burchaklari yig'indisidan foydalaning: $\\angle C = ${fmtN(A)}^\\circ$, $\\angle DAC = ${fmtN(A / 2)}^\\circ$.`,
+            `Используйте сумму углов $\\triangle ADC$: $\\angle C = ${fmtN(A)}^\\circ$, $\\angle DAC = ${fmtN(A / 2)}^\\circ$.`,
+            `Use the angle sum in $\\triangle ADC$: $\\angle C = ${fmtN(A)}^\\circ$, $\\angle DAC = ${fmtN(A / 2)}^\\circ$.`,
           ),
         ],
         `180 - (180 - ${beta})/4 - (180 - ${beta})/2`,

@@ -1024,9 +1024,9 @@ const tablesCharts: SkillDef = {
           ],
           [
             T(
-              'Kataklar soni hali javob emas — masshtabni hisobga oling.',
-              'Число клеток — ещё не ответ, учтите масштаб.',
-              'The number of squares is not the answer yet — use the scale.',
+              `Kataklar soni ($${a}$ va $${b}$) hali javob emas — masshtabni hisobga oling.`,
+              `Число клеток ($${a}$ и $${b}$) — ещё не ответ, учтите масштаб.`,
+              `The numbers of squares ($${a}$ and $${b}$) are not the answer yet — use the scale.`,
             ),
             T(
               `Har bir katak sonini $${sc}$ ga ko'paytiring.`,
@@ -1067,14 +1067,14 @@ const tablesCharts: SkillDef = {
         ],
         [
           T(
-            "Jami = barcha kunlar yig'indisi.",
-            'Всего = сумма всех дней.',
-            'Total = sum of all days.',
+            `Jami $${tot}$ — barcha kunlar yig'indisi, ${DAYS_FULL.uz[miss]} kuni ham shu ichida.`,
+            `Всего $${tot}$ — это сумма всех пяти дней.`,
+            `The total $${tot}$ is the sum of all days, ${DAYS_FULL.en[miss]} included.`,
           ),
           T(
-            "To'rtta ma'lum sonni qo'shing.",
-            'Сложите четыре известных числа.',
-            'Add the four known numbers.',
+            `To'rtta ma'lum sonni qo'shing: $${known.join('+')}$.`,
+            `Сложите четыре известных числа: $${known.join('+')}$.`,
+            `Add the four known numbers: $${known.join('+')}$.`,
           ),
           T(
             "Jamidan shu yig'indini ayiring.",
@@ -1498,15 +1498,21 @@ const circle: SkillDef = {
             ],
         [
           T(
-            "Qator bo'ylab har bir doira qancha joy egallaydi?",
-            'Сколько места вдоль ряда занимает каждый круг?',
-            'How much room along the row does each disc take?',
+            `Qator bo'ylab $${n}$ ta doiraning har biri qancha joy egallaydi?`,
+            `Сколько места вдоль ряда занимает каждый из $${n}$ кругов?`,
+            `How much room along the row does each of the $${n}$ discs take?`,
           ),
-          T(
-            'Har bir doira bitta diametr uzunligini egallaydi.',
-            'Каждый круг занимает длину одного диаметра.',
-            'Each disc takes up one diameter.',
-          ),
+          back
+            ? T(
+                `Har bir doira bitta diametr egallaydi: $${len}$ sm — bu $${n}$ ta diametr.`,
+                `Каждый круг занимает один диаметр: $${len}$ см — это $${n}$ диаметров.`,
+                `Each disc takes up one diameter: $${len}$ cm is $${n}$ diameters.`,
+              )
+            : T(
+                `Har bir doira bitta diametr egallaydi: diametr $2\\cdot ${rad}$ sm.`,
+                `Каждый круг занимает один диаметр: диаметр $2\\cdot ${rad}$ см.`,
+                `Each disc takes up one diameter: the diameter is $2\\cdot ${rad}$ cm.`,
+              ),
           back
             ? T(
                 `Uzunlikni $${n}$ ga, keyin $2$ ga bo'ling.`,
@@ -1547,9 +1553,9 @@ const circle: SkillDef = {
           ],
           [
             T(
-              'Kvadratning tomonini toping.',
-              'Найдите сторону квадрата.',
-              'Find the side of the square.',
+              `Kvadratning tomonini toping: perimetr $${P}$ sm — to'rtta teng tomon.`,
+              `Найдите сторону квадрата: периметр $${P}$ см — это четыре равные стороны.`,
+              `Find the side of the square: the perimeter $${P}$ cm is four equal sides.`,
             ),
             T(
               'Doira qarama-qarshi tomonlarga tegadi — demak, diametr kvadrat tomoniga teng.',
@@ -1591,14 +1597,14 @@ const circle: SkillDef = {
         ],
         [
           T(
-            'Doiraning diametri qancha?',
-            'Чему равен диаметр круга?',
-            'What is the diameter of a disc?',
+            `Radiusi $${rad}$ sm bo'lgan doiraning diametri qancha?`,
+            `Чему равен диаметр круга радиусом $${rad}$ см?`,
+            `What is the diameter of a disc of radius $${rad}$ cm?`,
           ),
           T(
-            "To'rtburchakning uzunligi va enini diametrlar orqali ifodalang.",
-            'Выразите длину и ширину прямоугольника через диаметры.',
-            'Express the length and width of the rectangle in diameters.',
+            `To'rtburchakning uzunligi — $${n}$ ta diametr, eni — bitta diametr.`,
+            `Длина прямоугольника — $${n}$ диаметра, ширина — один диаметр.`,
+            `The length of the rectangle is $${n}$ diameters, the width is one diameter.`,
           ),
           T(
             'Perimetr: $P=2\\cdot(\\text{uzunlik}+\\text{en})$.',
@@ -1730,19 +1736,19 @@ const solids: SkillDef = {
         ],
         [
           T(
-            'Shaklni tasavvur qiling yoki chizing.',
-            'Представьте или нарисуйте фигуру.',
-            'Imagine or sketch the shape.',
+            `${s.uz[0]!.toUpperCase()}${s.uz.slice(1)}ni tasavvur qiling yoki chizing.`,
+            `Представьте модель ${s.ru} или нарисуйте её.`,
+            `Imagine or sketch ${s.en}.`,
           ),
           T(
-            'Avval pastki qismini, keyin yuqorisini sanang.',
-            'Посчитайте сначала внизу, потом вверху.',
-            'Count the bottom part first, then the top.',
+            `Avval pastdagi ${{ f: 'yoqlarni', e: 'qirralarni', v: 'uchlarni' }[what]}, keyin yuqoridagilarini sanang.`,
+            `Посчитайте сначала ${{ f: 'грани', e: 'рёбра', v: 'вершины' }[what]} внизу, потом вверху.`,
+            `Count the ${W[2]} at the bottom first, then those above.`,
           ),
           T(
-            'Hech birini ikki marta sanamang.',
-            'Не считайте ничего дважды.',
-            'Do not count anything twice.',
+            `Hech bir ${{ f: 'yoqni', e: 'qirrani', v: 'uchni' }[what]} ikki marta sanamang.`,
+            `Не считайте ${{ f: 'грань', e: 'ребро', v: 'вершину' }[what]} дважды.`,
+            `Do not count any of the ${W[2]} twice.`,
           ),
         ],
         ver,
@@ -1813,9 +1819,9 @@ const solids: SkillDef = {
         ],
         [
           T(
-            'Kubning nechta qirrasi bor?',
-            'Сколько рёбер у куба?',
-            'How many edges does a cube have?',
+            `Kubning nechta qirrasi bor? ${back ? `Sim uzunligi $${12 * a}$ sm ularning hammasiga ketdi.` : `Har biri $${a}$ sm.`}`,
+            `Сколько рёбер у куба? ${back ? `На все они ушло $${12 * a}$ см проволоки.` : `Каждое по $${a}$ см.`}`,
+            `How many edges does a cube have? ${back ? `All of them used $${12 * a}$ cm of wire.` : `Each is $${a}$ cm.`}`,
           ),
           T(
             'Hamma qirralari bir xil uzunlikda.',
@@ -2078,9 +2084,9 @@ const fractionsCompare: SkillDef = {
         ],
         [
           T(
-            'Kasrlarda nimasi bir xil: surati yoki maxraji?',
-            'Что у дробей одинаковое: числитель или знаменатель?',
-            'What do the fractions share: numerator or denominator?',
+            `$${list}$ kasrlarida nimasi bir xil: surati yoki maxraji?`,
+            `Что одинаково у дробей $${list}$: числитель или знаменатель?`,
+            `What do $${list}$ share: numerator or denominator?`,
           ),
           sameDen
             ? T(
@@ -2094,9 +2100,15 @@ const fractionsCompare: SkillDef = {
                 'The more parts the whole is cut into, the smaller each part.',
               ),
           T(
-            'Kasrlarni tartib bilan joylashtiring.',
-            'Расположите дроби по порядку.',
-            'Put the fractions in order.',
+            sameDen
+              ? `Suratlarni tartib bilan joylashtiring: $${fs.map((f) => f[0]).join(',\\ ')}$.`
+              : `Maxrajlarni tartib bilan joylashtiring: $${fs.map((f) => f[1]).join(',\\ ')}$.`,
+            sameDen
+              ? `Расположите по порядку числители: $${fs.map((f) => f[0]).join(',\\ ')}$.`
+              : `Расположите по порядку знаменатели: $${fs.map((f) => f[1]).join(',\\ ')}$.`,
+            sameDen
+              ? `Put the numerators in order: $${fs.map((f) => f[0]).join(',\\ ')}$.`
+              : `Put the denominators in order: $${fs.map((f) => f[1]).join(',\\ ')}$.`,
           ),
         ],
         `${big ? 'Max' : 'Min'}(${fs.map((f) => `Rational(${f[0]},${f[1]})`).join(',')})`,
@@ -2137,14 +2149,14 @@ const fractionsCompare: SkillDef = {
               `The whole pie is $${fr(n, n)}$.`,
             ),
             T(
-              'Avval yeyilgan qismni toping.',
-              'Сначала найдите съеденную часть.',
-              'First find the eaten part.',
+              `Avval yeyilgan qismni toping: $${fr(a, n)}+${fr(b, n)}$.`,
+              `Сначала найдите съеденную часть: $${fr(a, n)}+${fr(b, n)}$.`,
+              `First find the eaten part: $${fr(a, n)}+${fr(b, n)}$.`,
             ),
             T(
-              'Butundan yeyilgan qismni ayiring.',
-              'Вычтите съеденную часть из целого.',
-              'Subtract the eaten part from the whole.',
+              `Butundan yeyilgan qismni ayiring: $${fr(n, n)}-${fr(a + b, n)}$.`,
+              `Вычтите съеденную часть из целого: $${fr(n, n)}-${fr(a + b, n)}$.`,
+              `Subtract the eaten part from the whole: $${fr(n, n)}-${fr(a + b, n)}$.`,
             ),
           ],
           `1-Rational(${a},${n})-Rational(${b},${n})`,
@@ -2535,9 +2547,9 @@ const unitConversion: SkillDef = {
         ],
         [
           T(
-            "Katta birlikdagi qismni kichik birlikka o'tkazing.",
-            'Переведите крупную часть в мелкие единицы.',
-            'Convert the larger-unit part to the smaller unit.',
+            `Katta birlikdagi qism $${a}$ ${b.uz} ni ${s.uz} ga o'tkazing.`,
+            `Переведите крупную часть $${a}$ ${b.ru} в ${s.ru}.`,
+            `Convert the larger-unit part, $${a}$ ${b.en}, to ${s.en}.`,
           ),
           T(
             `$${a}$ ni $${f}$ ga ko'paytiring.`,
@@ -2582,9 +2594,9 @@ const unitConversion: SkillDef = {
           ],
           [
             T(
-              "Ikkala vaqtni yarim tundan beri o'tgan daqiqalar bilan ifodalang.",
-              'Выразите оба момента в минутах от полуночи.',
-              'Express both times in minutes after midnight.',
+              `$${clock(h1, m1)}$ va $${clock(h2, m2)}$ ni yarim tundan beri o'tgan daqiqalar bilan ifodalang.`,
+              `Выразите $${clock(h1, m1)}$ и $${clock(h2, m2)}$ в минутах от полуночи.`,
+              `Express $${clock(h1, m1)}$ and $${clock(h2, m2)}$ in minutes after midnight.`,
             ),
             T('$1$ soat $=60$ min.', '$1$ ч $=60$ мин.', '$1$ h $=60$ min.'),
             T(
@@ -2706,12 +2718,16 @@ const dataMean: SkillDef = {
           ),
         ],
         [
-          T("Barcha sonlarni qo'shing.", 'Сложите все числа.', 'Add all the numbers.'),
+          T(
+            `Barcha sonlarni qo'shing: $${xs.join('+')}$.`,
+            `Сложите все числа: $${xs.join('+')}$.`,
+            `Add all the numbers: $${xs.join('+')}$.`,
+          ),
           T('Nechta son berilgan?', 'Сколько чисел дано?', 'How many numbers are there?'),
           T(
-            `Yig'indini $${n}$ ga bo'ling.`,
-            `Разделите сумму на $${n}$.`,
-            `Divide the sum by $${n}$.`,
+            `Yig'indi $${s}$ ni $${n}$ ga bo'ling.`,
+            `Разделите сумму $${s}$ на $${n}$.`,
+            `Divide the sum $${s}$ by $${n}$.`,
           ),
         ],
         `${pN(xs.join('+'))}/${n}`,

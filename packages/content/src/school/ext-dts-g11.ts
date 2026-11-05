@@ -155,20 +155,12 @@ const sections: SkillDef = {
           ],
           [
             T(
-              'Kesimning shaklini aniqlang.',
-              'Определите форму сечения.',
-              'Identify the shape of the section.',
+              `Kesim — to'g'ri to'rtburchak: bir tomoni yon qirra $${h}$, ikkinchisi $${a}\\times${b}$ asosning diagonali.`,
+              `Сечение — прямоугольник: одна сторона — боковое ребро $${h}$, другая — диагональ основания $${a}\\times${b}$.`,
+              `The section is a rectangle: one side is the lateral edge $${h}$, the other is the diagonal of the $${a}\\times${b}$ base.`,
             ),
-            T(
-              'Uning tomonlaridan biri asosning diagonali — uni Pifagor teoremasidan toping.',
-              'Одна из его сторон — диагональ основания; найдите её по теореме Пифагора.',
-              'One of its sides is the base diagonal — find it by Pythagoras.',
-            ),
-            T(
-              "To'g'ri to'rtburchak yuzi — tomonlar ko'paytmasi.",
-              'Площадь прямоугольника — произведение сторон.',
-              'A rectangle has area equal to the product of its sides.',
-            ),
+            S(`$d=\\sqrt{${a}^2+${b}^2}=\\sqrt{${a * a + b * b}}$`),
+            S(`$d=${d}$, $S=d\\cdot ${h}$`),
           ],
           `sqrt(${a}**2+${b}**2)*${h}`,
         );
@@ -200,19 +192,19 @@ const sections: SkillDef = {
           ],
           [
             T(
-              "Parallel kesim asosga o'xshash ko'pburchak.",
-              'Параллельное сечение — многоугольник, подобный основанию.',
-              'A parallel section is a polygon similar to the base.',
+              `Parallel kesim yuzi $${Sb}$ bo'lgan asosga o'xshash ko'pburchak.`,
+              `Параллельное сечение — многоугольник, подобный основанию площади $${Sb}$.`,
+              `A parallel section is a polygon similar to the base of area $${Sb}$.`,
             ),
             T(
-              "O'xshashlik koeffitsiyenti — uchdan kesimgacha masofaning butun balandlikka nisbati.",
-              'Коэффициент подобия — отношение расстояния от вершины до сечения ко всей высоте.',
-              'The ratio is the distance from the apex to the section over the whole height.',
+              `O'xshashlik koeffitsiyenti — uchdan kesimgacha masofaning butun balandlikka nisbati: $k=\\frac{${m}}{${m}+${n}}$.`,
+              `Коэффициент подобия — отношение расстояния от вершины до сечения ко всей высоте: $k=\\frac{${m}}{${m}+${n}}$.`,
+              `The ratio is the distance from the apex to the section over the whole height: $k=\\frac{${m}}{${m}+${n}}$.`,
             ),
             T(
-              "Yuz chiziqli o'lchamning kvadratiga proporsional.",
-              'Площадь пропорциональна квадрату линейного размера.',
-              'Area is proportional to the square of a length.',
+              `Yuz chiziqli o'lchamning kvadratiga proporsional: $S_1=${Sb}\\cdot\\left(${frac(m, s)}\\right)^2$.`,
+              `Площадь пропорциональна квадрату линейного размера: $S_1=${Sb}\\cdot\\left(${frac(m, s)}\\right)^2$.`,
+              `Area is proportional to the square of a length: $S_1=${Sb}\\cdot\\left(${frac(m, s)}\\right)^2$.`,
             ),
           ],
           `${Sb}*Rational(${m},${s})**2`,
@@ -244,19 +236,19 @@ const sections: SkillDef = {
         ],
         [
           T(
-            "Kesim qanday to'rtburchak?",
-            'Какой четырёхугольник получается в сечении?',
-            'What kind of quadrilateral is the section?',
+            `Kesim $AA_1C_1C$ qanday to'rtburchak? Uning bir tomoni $AA_1=${a}$.`,
+            `Какой четырёхугольник $AA_1C_1C$ получается в сечении? Одна его сторона $AA_1=${a}$.`,
+            `What kind of quadrilateral is the section $AA_1C_1C$? One side is $AA_1=${a}$.`,
           ),
           T(
-            'Kvadratning diagonali tomonidan $\\sqrt2$ marta uzun.',
-            'Диагональ квадрата в $\\sqrt2$ раз длиннее стороны.',
-            'The diagonal of a square is $\\sqrt2$ times its side.',
+            `Ikkinchi tomon $AC$ — tomoni $${a}$ bo'lgan kvadrat diagonali, u $\\sqrt2$ marta uzun.`,
+            `Вторая сторона $AC$ — диагональ квадрата со стороной $${a}$, она в $\\sqrt2$ раз длиннее.`,
+            `The other side $AC$ is the diagonal of a square with side $${a}$, $\\sqrt2$ times longer.`,
           ),
           T(
-            'Yoq diagonalini fazoviy diagonal ($a\\sqrt3$) bilan adashtirmang.',
-            'Не путайте диагональ грани с диагональю куба ($a\\sqrt3$).',
-            'Do not confuse the face diagonal with the space diagonal ($a\\sqrt3$).',
+            `$S=${a}\\cdot ${a}\\sqrt2$; yoq diagonalini fazoviy diagonal $${a}\\sqrt3$ bilan adashtirmang.`,
+            `$S=${a}\\cdot ${a}\\sqrt2$; не путайте диагональ грани с диагональю куба $${a}\\sqrt3$.`,
+            `$S=${a}\\cdot ${a}\\sqrt2$; do not confuse the face diagonal with the space diagonal $${a}\\sqrt3$.`,
           ),
         ],
         `${a}*${a}*sqrt(2)`,
@@ -294,19 +286,19 @@ const sections: SkillDef = {
           ],
           [
             T(
-              "Avval kesim qanday ko'pburchak ekanini aniqlang.",
-              'Сначала определите, какой многоугольник получается в сечении.',
-              'First decide which polygon the section is.',
+              `Avval kesim qanday ko'pburchak ekanini aniqlang: uning tomonlari qirrasi $${a}$ bo'lgan kub yoqlarida yotadi.`,
+              `Сначала определите, какой многоугольник получается в сечении: его стороны лежат в гранях куба с ребром $${a}$.`,
+              `First decide which polygon the section is: its sides lie in the faces of the cube with edge $${a}$.`,
             ),
             T(
-              "Kesim tomonlari kub yoqlarida yotadi — ularni yoqdagi to'g'ri burchakli uchburchakdan toping.",
-              'Стороны сечения лежат в гранях куба — найдите их из прямоугольных треугольников на гранях.',
-              'The sides of the section lie in the faces — find them from right triangles in the faces.',
+              `Har bir tomon — yoqdagi to'g'ri burchakli uchburchak gipotenuzasi: $t=${sec === CUBE_SECS[0] ? a : a / 2 === 1 ? '' : a / 2}\\sqrt2$.`,
+              `Каждая сторона — гипотенуза прямоугольного треугольника на грани: $t=${sec === CUBE_SECS[0] ? a : a / 2 === 1 ? '' : a / 2}\\sqrt2$.`,
+              `Each side is the hypotenuse of a right triangle in a face: $t=${sec === CUBE_SECS[0] ? a : a / 2 === 1 ? '' : a / 2}\\sqrt2$.`,
             ),
             T(
-              'Teng tomonli uchburchak yuzi formulasidan foydalaning.',
-              'Используйте формулу площади равностороннего треугольника.',
-              'Use the area formula of an equilateral triangle.',
+              `Teng tomonli uchburchak yuzi $\\frac{\\sqrt3}{4}t^2$${sec.d === 4 ? ', oltiburchakda oltita shunday uchburchak' : ''}; $t^2=${sec === CUBE_SECS[0] ? 2 * a * a : (a * a) / 2}$.`,
+              `Площадь равностороннего треугольника $\\frac{\\sqrt3}{4}t^2$${sec.d === 4 ? ', в шестиугольнике шесть таких треугольников' : ''}; $t^2=${sec === CUBE_SECS[0] ? 2 * a * a : (a * a) / 2}$.`,
+              `An equilateral triangle has area $\\frac{\\sqrt3}{4}t^2$${sec.d === 4 ? ', the hexagon has six of them' : ''}; $t^2=${sec === CUBE_SECS[0] ? 2 * a * a : (a * a) / 2}$.`,
             ),
           ],
           sec.py(a),
@@ -333,20 +325,16 @@ const sections: SkillDef = {
           ],
           [
             T(
-              'Kesim — uchburchak; uning asosi va balandligi nima?',
-              'Сечение — треугольник; что является его основанием и высотой?',
-              'The section is a triangle; what are its base and height?',
+              `Kesim — asosi $${2 * m}$, yon tomonlari $${l}$ bo'lgan teng yonli uchburchak; uning balandligi nima?`,
+              `Сечение — равнобедренный треугольник с основанием $${2 * m}$ и боковыми сторонами $${l}$; что является его высотой?`,
+              `The section is an isosceles triangle with base $${2 * m}$ and legs $${l}$; what is its height?`,
             ),
             T(
-              'Piramida balandligi asos markaziga — diagonallar kesishgan nuqtaga tushadi.',
-              'Высота пирамиды падает в центр основания — точку пересечения диагоналей.',
-              'The pyramid height drops to the centre of the base, where the diagonals meet.',
+              `Piramida balandligi diagonallar kesishgan nuqtaga tushadi: yarim diagonal $${m}$, gipotenuza — yon qirra $${l}$.`,
+              `Высота пирамиды падает в точку пересечения диагоналей: половина диагонали $${m}$, гипотенуза — боковое ребро $${l}$.`,
+              `The pyramid height drops to where the diagonals meet: half the diagonal is $${m}$, the hypotenuse is the lateral edge $${l}$.`,
             ),
-            T(
-              'Balandlikni yon qirra va yarim diagonaldan Pifagor teoremasi bilan toping.',
-              'Найдите высоту по теореме Пифагора из бокового ребра и половины диагонали.',
-              'Find the height by Pythagoras from the lateral edge and half the diagonal.',
-            ),
+            S(`$h=\\sqrt{${l}^2-${m}^2}=${h}$, $S=\\frac12\\cdot ${2 * m}\\cdot h$`),
           ],
           `Rational(1,2)*${2 * m}*sqrt(${l}**2-${m}**2)`,
         );
@@ -380,20 +368,16 @@ const sections: SkillDef = {
           ],
           [
             T(
-              'Kesim — $ABC_1$ uchburchak; uning asosi $AB$.',
-              'Сечение — треугольник $ABC_1$ с основанием $AB$.',
-              'The section is triangle $ABC_1$ with base $AB$.',
+              `Kesim — $ABC_1$ uchburchak; uning asosi $AB=\\sqrt{${p}^2+${q}^2}$.`,
+              `Сечение — треугольник $ABC_1$ с основанием $AB=\\sqrt{${p}^2+${q}^2}$.`,
+              `The section is triangle $ABC_1$ with base $AB=\\sqrt{${p}^2+${q}^2}$.`,
             ),
             T(
-              '$C_1$ dan $AB$ ga balandlik $C$ dan $AB$ ga balandlik bilan bir nuqtaga tushadi.',
-              'Высота из $C_1$ на $AB$ падает в ту же точку, что и высота из $C$.',
-              'The height from $C_1$ to $AB$ meets $AB$ where the height from $C$ does.',
+              `$C_1$ dan $AB$ ga balandlik $C$ dan tushirilgan $CK=\\frac{${p}\\cdot ${q}}{AB}$ bilan bir nuqtaga tushadi.`,
+              `Высота из $C_1$ на $AB$ падает в ту же точку, что и высота $CK=\\frac{${p}\\cdot ${q}}{AB}$ из $C$.`,
+              `The height from $C_1$ to $AB$ meets $AB$ at the foot of $CK=\\frac{${p}\\cdot ${q}}{AB}$ from $C$.`,
             ),
-            T(
-              "To'g'ri burchakli uchburchakda gipotenuzaga balandlik $\\frac{ab}{c}$.",
-              'Высота к гипотенузе в прямоугольном треугольнике равна $\\frac{ab}{c}$.',
-              'The height to the hypotenuse is $\\frac{ab}{c}$.',
-            ),
+            S(`$AB=${c}$, $CK=${frac(p * q, c)}$, $C_1K=\\sqrt{CK^2+${H}^2}$`),
           ],
           `Rational(1,2)*${c}*sqrt((Rational(${p * q},${c}))**2+${H}**2)`,
           ansFrac(s, 2),
@@ -426,19 +410,19 @@ const sections: SkillDef = {
           ],
           [
             T(
-              "Uchdagi kichik piramida va butun piramida o'xshash.",
-              'Маленькая пирамида у вершины подобна всей пирамиде.',
-              'The small pyramid at the apex is similar to the whole one.',
+              `Uchdagi kichik piramida butun piramidaga o'xshash, $k=\\frac{${m}}{${m}+${n}}$.`,
+              `Маленькая пирамида у вершины подобна всей пирамиде с $k=\\frac{${m}}{${m}+${n}}$.`,
+              `The small pyramid at the apex is similar to the whole one with $k=\\frac{${m}}{${m}+${n}}$.`,
             ),
             T(
-              "Hajmlar o'xshashlik koeffitsiyentining kubiga proporsional.",
-              'Объёмы относятся как куб коэффициента подобия.',
-              'Volumes scale by the cube of the ratio.',
+              `Hajmlar $k^3$ ga proporsional: $V_1=${V}\\cdot\\left(${frac(m, s)}\\right)^3$.`,
+              `Объёмы относятся как $k^3$: $V_1=${V}\\cdot\\left(${frac(m, s)}\\right)^3$.`,
+              `Volumes scale by $k^3$: $V_1=${V}\\cdot\\left(${frac(m, s)}\\right)^3$.`,
             ),
             T(
-              'Pastki qism — butun hajmdan kichik piramida hajmining ayirmasi.',
-              'Нижняя часть — разность объёма всей пирамиды и маленькой.',
-              'The lower part is the whole volume minus the small pyramid.',
+              `$V_1=${small}$; pastki qism — $${V}$ dan $V_1$ ning ayirmasi.`,
+              `$V_1=${small}$; нижняя часть — разность $${V}$ и $V_1$.`,
+              `$V_1=${small}$; the lower part is $${V}$ minus $V_1$.`,
             ),
           ],
           `${V}-${V}*Rational(${m},${s})**3`,
@@ -478,20 +462,16 @@ const sections: SkillDef = {
           ],
           [
             T(
-              'Kesim qanday uchburchak? Uning qaysi tomonlari teng?',
-              'Какой треугольник получается в сечении? Какие его стороны равны?',
-              'What triangle is the section? Which sides are equal?',
+              `Kesim — $ACM$ uchburchak: $AM=CM$ (ikkalasi ham $${a}$ va $${t}$ katetli uchburchak gipotenuzasi), $AC=${a}\\sqrt2$.`,
+              `Сечение — треугольник $ACM$: $AM=CM$ (обе — гипотенузы треугольников с катетами $${a}$ и $${t}$), $AC=${a}\\sqrt2$.`,
+              `The section is triangle $ACM$: $AM=CM$ (both are hypotenuses of triangles with legs $${a}$ and $${t}$), $AC=${a}\\sqrt2$.`,
             ),
             T(
-              "Teng yonli uchburchakda asosga tushirilgan balandlik asosning o'rtasiga tushadi.",
-              'В равнобедренном треугольнике высота к основанию падает в его середину.',
-              'In an isosceles triangle the height to the base hits its midpoint.',
+              `Teng yonli uchburchakda balandlik $MO$ asos o'rtasi $O$ ga tushadi; $BO=${a / 2}\\sqrt2$, $BM=${t}$.`,
+              `В равнобедренном треугольнике высота $MO$ падает в середину $O$ основания; $BO=${a / 2}\\sqrt2$, $BM=${t}$.`,
+              `In an isosceles triangle the height $MO$ hits the midpoint $O$ of the base; $BO=${a / 2}\\sqrt2$, $BM=${t}$.`,
             ),
-            T(
-              "Balandlikni $BO$ va $BM$ katetli to'g'ri burchakli uchburchakdan toping.",
-              'Найдите высоту из прямоугольного треугольника с катетами $BO$ и $BM$.',
-              'Find the height from the right triangle with legs $BO$ and $BM$.',
-            ),
+            S(`$MO=\\sqrt{${(a * a) / 2}+${t * t}}=${mo}$`),
           ],
           `Rational(1,2)*${a}*sqrt(2)*sqrt(Rational(${a * a},2)+${t * t})`,
           radS(coef, 1, 2),
@@ -530,19 +510,19 @@ const sections: SkillDef = {
         ],
         [
           T(
-            "Kesim tekisligi uchdan, $A$ uchidan va asos markazidan o'tadi.",
-            'Плоскость сечения проходит через вершину пирамиды, вершину $A$ и центр основания.',
-            'The plane passes through the apex, the vertex $A$ and the centre of the base.',
+            `Kesim tekisligi $S$, $A$ va asos markazidan o'tadi, $BC$ ni o'rtasi $K$ da kesadi: kesim — $SAK$.`,
+            `Плоскость сечения проходит через $S$, $A$ и центр основания и пересекает $BC$ в середине $K$: сечение — $SAK$.`,
+            `The plane passes through $S$, $A$ and the centre of the base and cuts $BC$ at its midpoint $K$: the section is $SAK$.`,
           ),
           T(
-            'Muntazam uchburchakda balandlik (mediana) $\\frac{a\\sqrt3}{2}$.',
-            'В правильном треугольнике высота (медиана) равна $\\frac{a\\sqrt3}{2}$.',
-            'In an equilateral triangle the median (height) is $\\frac{a\\sqrt3}{2}$.',
+            `$AK$ — tomoni $${a}$ bo'lgan muntazam uchburchak medianasi: $AK=\\frac{${a}\\sqrt3}{2}$.`,
+            `$AK$ — медиана правильного треугольника со стороной $${a}$: $AK=\\frac{${a}\\sqrt3}{2}$.`,
+            `$AK$ is a median of the equilateral triangle with side $${a}$: $AK=\\frac{${a}\\sqrt3}{2}$.`,
           ),
           T(
-            'Kesim uchburchagining balandligi — piramida balandligi.',
-            'Высота треугольника сечения — высота пирамиды.',
-            'The height of the section triangle is the pyramid height.',
+            `$SAK$ uchburchagining balandligi — piramida balandligi $SO=${H}$: $S=\\frac12\\cdot AK\\cdot ${H}$.`,
+            `Высота треугольника $SAK$ — высота пирамиды $SO=${H}$: $S=\\frac12\\cdot AK\\cdot ${H}$.`,
+            `The height of triangle $SAK$ is the pyramid height $SO=${H}$: $S=\\frac12\\cdot AK\\cdot ${H}$.`,
           ),
         ],
         `Rational(1,2)*${a}*sqrt(3)/2*${H}`,
@@ -1029,16 +1009,12 @@ const spheres: SkillDef = {
           ],
           [
             T(
-              "Tashqi sfera barcha uchlardan o'tadi.",
-              'Описанная сфера проходит через все вершины.',
-              'The circumscribed sphere passes through every vertex.',
+              `Tashqi sfera $${A}\\times${B}\\times${C}$ parallelepipedning barcha uchlaridan o'tadi: qarama-qarshi uchlar diametr uchlari.`,
+              `Описанная сфера проходит через все вершины параллелепипеда $${A}\\times${B}\\times${C}$: противоположные вершины — концы диаметра.`,
+              `The circumscribed sphere passes through every vertex of the $${A}\\times${B}\\times${C}$ box: opposite vertices are the ends of a diameter.`,
             ),
-            T(
-              "Qarama-qarshi uchlar diametr uchlari bo'ladi.",
-              'Противоположные вершины — концы диаметра.',
-              'Opposite vertices are the ends of a diameter.',
-            ),
-            S('$d^2=a^2+b^2+c^2$'),
+            S(`$d^2=${A}^2+${B}^2+${C}^2=${A * A + B * B + C * C}$`),
+            S(`$d=${D}$, $R=\\frac d2$`),
           ],
           `sqrt(${A}**2+${B}**2+${C}**2)/2`,
         );
@@ -1079,27 +1055,19 @@ const spheres: SkillDef = {
             ),
           ],
           [
-            T(
-              inner ? 'Ichki sfera qayerga urinadi?' : "Tashqi sfera qaysi nuqtalardan o'tadi?",
-              inner
-                ? 'Чего касается вписанная сфера?'
-                : 'Через какие точки проходит описанная сфера?',
-              inner
-                ? 'What does the inscribed sphere touch?'
-                : 'Which points does the circumscribed sphere pass through?',
-            ),
-            T(
-              inner
-                ? 'Diametr — qarama-qarshi yoqlar orasidagi masofa.'
-                : 'Diametr — kubning diagonali $a\\sqrt3$.',
-              inner
-                ? 'Диаметр — расстояние между противоположными гранями.'
-                : 'Диаметр — диагональ куба $a\\sqrt3$.',
-              inner
-                ? 'The diameter is the distance between opposite faces.'
-                : 'The diameter is the space diagonal $a\\sqrt3$.',
-            ),
-            S('$S=4\\pi R^2$'),
+            inner
+              ? T(
+                  `Ichki sfera qirrasi $${a}$ bo'lgan kub yoqlariga urinadi: diametr — qarama-qarshi yoqlar orasidagi masofa.`,
+                  `Вписанная сфера касается граней куба с ребром $${a}$: диаметр — расстояние между противоположными гранями.`,
+                  `The inscribed sphere touches the faces of the cube with edge $${a}$: the diameter is the distance between opposite faces.`,
+                )
+              : T(
+                  `Tashqi sfera qirrasi $${a}$ bo'lgan kub uchlaridan o'tadi: diametr — kub diagonali.`,
+                  `Описанная сфера проходит через вершины куба с ребром $${a}$: диаметр — диагональ куба.`,
+                  `The circumscribed sphere passes through the vertices of the cube with edge $${a}$: the diameter is the space diagonal.`,
+                ),
+            inner ? S(`$2R=${a}$`) : S(`$2R=${a === 1 ? '' : a}\\sqrt3$`),
+            S(`$S=4\\pi R^2$, $R^2=${inner ? frac(a * a, 4) : frac(3 * a * a, 4)}$`),
           ],
           inner ? `4*pi*(Rational(${a},2))**2` : `4*pi*(${a}*sqrt(3)/2)**2`,
           `${n}*pi`,
@@ -1127,19 +1095,19 @@ const spheres: SkillDef = {
         ],
         [
           T(
-            "Silindrning o'lchamlarini shar radiusi orqali ifodalang.",
-            'Выразите размеры цилиндра через радиус шара.',
-            'Express the cylinder through the radius of the ball.',
+            `Silindr hajmi $${V}$ bo'lgan sharni o'rab oladi: radiusi $R$, balandligi $2R$.`,
+            `Цилиндр описан около шара объёма $${V}$: его радиус $R$, высота $2R$.`,
+            `The cylinder wraps the ball of volume $${V}$: its radius is $R$, its height $2R$.`,
           ),
           T(
-            'Ikkala hajmni $R$ orqali yozib, nisbatini toping — $R$ qisqaradi.',
-            'Запишите оба объёма через $R$ и найдите отношение — $R$ сократится.',
-            'Write both volumes through $R$ and take the ratio — $R$ cancels.',
+            `$V_{sil}=2\\pi R^3$, $V_{shar}=\\frac43\\pi R^3=${V}$ — nisbatini toping, $R$ qisqaradi.`,
+            `$V_{\\text{ц}}=2\\pi R^3$, $V_{\\text{ш}}=\\frac43\\pi R^3=${V}$ — найдите отношение, $R$ сократится.`,
+            `$V_{cyl}=2\\pi R^3$, $V_{ball}=\\frac43\\pi R^3=${V}$ — take the ratio, $R$ cancels.`,
           ),
           T(
-            'Bu Arximed topgan mashhur nisbat.',
-            'Это знаменитое отношение Архимеда.',
-            "This is Archimedes' famous ratio.",
+            `$\\frac{V_{sil}}{V_{shar}}=\\frac32$, $V_{sil}=\\frac32\\cdot ${V}$`,
+            `$\\frac{V_{\\text{ц}}}{V_{\\text{ш}}}=\\frac32$, $V_{\\text{ц}}=\\frac32\\cdot ${V}$`,
+            `$\\frac{V_{cyl}}{V_{ball}}=\\frac32$, $V_{cyl}=\\frac32\\cdot ${V}$`,
           ),
         ],
         `(lambda R: pi*R**2*2*R)((${V}/(Rational(4,3)*pi))**Rational(1,3))`,
@@ -1171,16 +1139,16 @@ const spheres: SkillDef = {
           ],
           [
             T(
-              "Konusning o'q kesimini qarang.",
-              'Рассмотрите осевое сечение конуса.',
-              'Look at the axial section of the cone.',
+              `Konusning o'q kesimi — asosi $${2 * rr}$, balandligi $${h}$ bo'lgan teng yonli uchburchak.`,
+              `Осевое сечение конуса — равнобедренный треугольник с основанием $${2 * rr}$ и высотой $${h}$.`,
+              `The axial section of the cone is an isosceles triangle with base $${2 * rr}$ and height $${h}$.`,
             ),
             T(
-              "Shar kesimda uchburchakka ichki chizilgan aylana bo'lib ko'rinadi.",
-              'В сечении шар — окружность, вписанная в треугольник.',
-              'In the section the ball is the circle inscribed in the triangle.',
+              `Shar kesimda shu uchburchakka ichki chizilgan aylana: $\\rho=\\frac{S}{p}$, yon tomon $l=\\sqrt{${rr}^2+${h}^2}$.`,
+              `В сечении шар — окружность, вписанная в этот треугольник: $\\rho=\\frac{S}{p}$, боковая сторона $l=\\sqrt{${rr}^2+${h}^2}$.`,
+              `In the section the ball is the circle inscribed in this triangle: $\\rho=\\frac{S}{p}$, the leg is $l=\\sqrt{${rr}^2+${h}^2}$.`,
             ),
-            S('$\\rho=\\frac{S}{p}$'),
+            S(`$l=${l}$, $S=${rr}\\cdot ${h}$, $p=${rr}+${l}$`),
           ],
           `Rational(${rr}*${h},1)/(${rr}+sqrt(${rr}**2+${h}**2))`,
           ansFrac(rr * h, rr + l),
@@ -1217,14 +1185,14 @@ const spheres: SkillDef = {
           ],
           [
             T(
-              'Shar markazi balandlik ustida yotadi.',
-              'Центр шара лежит на высоте.',
-              'The centre of the ball lies on the height.',
+              `Shar markazi uzunligi $${h}$ bo'lgan balandlik ustida yotadi; asosdagi nuqta markazdan $${d}$ masofada.`,
+              `Центр шара лежит на высоте длины $${h}$; точка основания удалена от центра основания на $${d}$.`,
+              `The centre of the ball lies on the height of length $${h}$; a base point is $${d}$ from the centre of the base.`,
             ),
             T(
-              'Markazdan uchgacha va asos uchigacha masofalar teng — tenglama tuzing.',
-              'Расстояния от центра до вершины и до вершины основания равны — составьте уравнение.',
-              'The distances from the centre to the apex and to a base vertex are equal — set up an equation.',
+              `Markazdan uchgacha va asos nuqtasigacha masofalar teng: $(${h}-R)^2+${d}^2=R^2$.`,
+              `Расстояния от центра до вершины и до точки основания равны: $(${h}-R)^2+${d}^2=R^2$.`,
+              `The distances from the centre to the apex and to a base point are equal: $(${h}-R)^2+${d}^2=R^2$.`,
             ),
             T(
               `Kerakli to'g'ri burchakli uchburchakning katetlari: $${d}$ va $h-R$.`,
@@ -1256,20 +1224,16 @@ const spheres: SkillDef = {
         ],
         [
           T(
-            "Silindrning o'q kesimini chizing — u to'g'ri to'rtburchak.",
-            'Нарисуйте осевое сечение цилиндра — это прямоугольник.',
-            'Draw the axial section — a rectangle.',
+            `Silindrning o'q kesimi — $${2 * rr}\\times${2 * hh}$ to'g'ri to'rtburchak.`,
+            `Осевое сечение цилиндра — прямоугольник $${2 * rr}\\times${2 * hh}$.`,
+            `The axial section is a $${2 * rr}\\times${2 * hh}$ rectangle.`,
           ),
           T(
-            "Shar diametri — shu to'g'ri to'rtburchakning diagonali.",
-            'Диаметр шара — диагональ этого прямоугольника.',
-            'The diameter of the ball is the diagonal of this rectangle.',
+            `Shar diametri — shu to'g'ri to'rtburchakning diagonali; radius uchun yarim o'lchamlar $${rr}$ va $${hh}$ yetarli.`,
+            `Диаметр шара — диагональ этого прямоугольника; для радиуса достаточно половин $${rr}$ и $${hh}$.`,
+            `The diameter of the ball is the diagonal of this rectangle; for the radius use the halves $${rr}$ and $${hh}$.`,
           ),
-          T(
-            'Balandlikning yarmini olishni unutmang.',
-            'Не забудьте взять половину высоты.',
-            'Remember to take half of the height.',
-          ),
+          S(`$R^2=${rr}^2+${hh}^2=${rr * rr + hh * hh}$`),
         ],
         `sqrt(${rr}**2+(${2 * hh}/2)**2)`,
       );
@@ -1300,20 +1264,16 @@ const spheres: SkillDef = {
           ],
           [
             T(
-              "Piramidani qarama-qarshi yon yoqlar apofemalaridan o'tuvchi tekislik bilan kesing.",
-              'Рассеките пирамиду плоскостью через апофемы противоположных граней.',
-              'Cut the pyramid by the plane through the apothems of opposite faces.',
+              `Piramidani qarama-qarshi apofemalardan o'tuvchi tekislik bilan kesing: asosi $${2 * u}$, balandligi $${h}$ bo'lgan teng yonli uchburchak.`,
+              `Рассеките пирамиду плоскостью через апофемы противоположных граней: получится равнобедренный треугольник с основанием $${2 * u}$ и высотой $${h}$.`,
+              `Cut the pyramid by the plane through opposite apothems: an isosceles triangle with base $${2 * u}$ and height $${h}$.`,
             ),
             T(
-              "Kesimda shar uchburchakka ichki chizilgan aylana bo'ladi.",
-              'В сечении шар — окружность, вписанная в треугольник.',
-              'In that section the ball is the circle inscribed in the triangle.',
+              `Shar — shu uchburchakning ichki aylanasi: $r=\\frac{S}{p}$, apofema $m=\\sqrt{${h}^2+${u}^2}$.`,
+              `Шар — вписанная окружность этого треугольника: $r=\\frac{S}{p}$, апофема $m=\\sqrt{${h}^2+${u}^2}$.`,
+              `The ball is the incircle of this triangle: $r=\\frac{S}{p}$, apothem $m=\\sqrt{${h}^2+${u}^2}$.`,
             ),
-            T(
-              "Ichki aylana radiusi: yuz bo'linsin yarim perimetrga.",
-              'Радиус вписанной окружности — площадь, делённая на полупериметр.',
-              'Inradius = area divided by the semiperimeter.',
-            ),
+            S(`$m=${m}$, $S=${u}\\cdot ${h}$, $p=${u}+${m}$`),
           ],
           `Rational(${u}*${h},1)/(${u}+sqrt(${h}**2+${u}**2))`,
           ansFrac(u * h, u + m),
@@ -1349,19 +1309,19 @@ const spheres: SkillDef = {
           ],
           [
             T(
-              'Ichki shar prizmaning ikkala asosiga ham, yon yoqlariga ham urinadi.',
-              'Вписанный шар касается и обоих оснований, и боковых граней.',
-              'The inscribed ball touches both bases and all lateral faces.',
+              `Ichki shar yon yoqlarga urinadi — uning radiusi katetlari $${P}$ va $${Q}$ bo'lgan asosning ichki aylanasi radiusi; ikkala asosga ham urinadi.`,
+              `Вписанный шар касается боковых граней — его радиус равен радиусу окружности, вписанной в основание с катетами $${P}$ и $${Q}$; он касается и обоих оснований.`,
+              `The inscribed ball touches the lateral faces — its radius is the inradius of the base with legs $${P}$ and $${Q}$; it touches both bases too.`,
             ),
             T(
-              "Asosga ichki chizilgan aylana radiusi to'g'ri burchakli uchburchakda $\\frac{a+b-c}{2}$.",
-              'Радиус вписанной окружности прямоугольного треугольника равен $\\frac{a+b-c}{2}$.',
-              'A right triangle has inradius $\\frac{a+b-c}{2}$.',
+              `Gipotenuza $\\sqrt{${P}^2+${Q}^2}$; to'g'ri burchakli uchburchakda $r=\\frac{a+b-c}{2}$.`,
+              `Гипотенуза $\\sqrt{${P}^2+${Q}^2}$; в прямоугольном треугольнике $r=\\frac{a+b-c}{2}$.`,
+              `The hypotenuse is $\\sqrt{${P}^2+${Q}^2}$; a right triangle has $r=\\frac{a+b-c}{2}$.`,
             ),
             T(
-              'Prizma balandligi shar diametriga teng.',
-              'Высота призмы равна диаметру шара.',
-              'The height of the prism equals the diameter of the ball.',
+              `$c=${C}$, $r=${rad2 / 2}$; prizma balandligi shar diametri $${rad2}$.`,
+              `$c=${C}$, $r=${rad2 / 2}$; высота призмы равна диаметру шара $${rad2}$.`,
+              `$c=${C}$, $r=${rad2 / 2}$; the prism height is the diameter $${rad2}$.`,
             ),
           ],
           `Rational(1,2)*${P}*${Q}*(${P}+${Q}-sqrt(${P}**2+${Q}**2))`,
@@ -1389,14 +1349,14 @@ const spheres: SkillDef = {
         ],
         [
           T(
-            'Markaz piramida balandligida yotadi.',
-            'Центр лежит на высоте пирамиды.',
-            'The centre lies on the height of the pyramid.',
+            `Markaz $${h}$ uzunlikdagi balandlikda yotadi; asos uchi asos markazidan $${rho}$ masofada.`,
+            `Центр лежит на высоте длины $${h}$; вершина основания удалена от центра основания на $${rho}$.`,
+            `The centre lies on the height of length $${h}$; a base vertex is $${rho}$ from the centre of the base.`,
           ),
           T(
-            'Markazdan uchgacha va asos uchigacha masofalar teng.',
-            'Расстояния от центра до вершины пирамиды и до вершины основания равны.',
-            'The centre is equally far from the apex and from a base vertex.',
+            `Markazdan uchgacha va asos uchigacha masofalar teng: $(${h}-R)^2+${rho}^2=R^2$.`,
+            `Расстояния от центра до вершины пирамиды и до вершины основания равны: $(${h}-R)^2+${rho}^2=R^2$.`,
+            `The centre is equally far from the apex and from a base vertex: $(${h}-R)^2+${rho}^2=R^2$.`,
           ),
           T(
             "Markaz asosdan pastda ham bo'lishi mumkin — kvadratdagi tenglama buni hisobga oladi.",

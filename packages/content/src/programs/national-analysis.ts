@@ -380,7 +380,15 @@ function tangentLine(r: Rng): Draft {
         `$y = y_0 + k(x - x_0) = ${y0} + ${par(k)}${xm(x0)} \\Rightarrow m = ${y0} - ${par(k)}\\cdot ${par(x0)} = ${m}$`,
       ),
     ],
-    H(S("$y = f(x_0) + f'(x_0)(x - x_0)$"), S(`$f(${x0}) = ${y0}$`), S(`$f'(${x0}) = ${k}$`)),
+    H(
+      S(`$y = f(${x0}) + f'(${x0})(x - ${pN(x0)})$`),
+      T(
+        `$f'(x) = ${poly([2 * a, 'x'], [b, ''])}$; $m$ — $x = 0$ dagi qiymat: $m = f(${x0}) - ${pN(x0)}\\cdot f'(${x0})$.`,
+        `$f'(x) = ${poly([2 * a, 'x'], [b, ''])}$; $m$ — значение при $x = 0$: $m = f(${x0}) - ${pN(x0)}\\cdot f'(${x0})$.`,
+        `$f'(x) = ${poly([2 * a, 'x'], [b, ''])}$; $m$ is the value at $x = 0$: $m = f(${x0}) - ${pN(x0)}\\cdot f'(${x0})$.`,
+      ),
+      S(`$f(${x0}) = ${y0}$, $f'(${x0}) = ${k}$`),
+    ),
     `(lambda f, k: f.subs(x, ${x0}) - k*${pN(x0)})(${quadPy(a, b, c)}, ${quadPy(a, b, c)}.diff(x).subs(x, ${x0}))`,
   );
 }

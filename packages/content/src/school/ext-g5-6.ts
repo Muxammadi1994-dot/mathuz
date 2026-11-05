@@ -237,17 +237,27 @@ const surfaceBox: SkillDef = {
               S(`$S = 2(${a * b} + ${b * c} + ${a * c}) = ${v}$`),
             ],
         [
+          cube
+            ? T(
+                `Qirrasi ${a} sm bo'lgan kubning nechta yog'i bor va ular qanday?`,
+                `Сколько граней у куба с ребром ${a} см и какие они?`,
+                `How many faces does a cube with edge ${a} cm have, and what are they like?`,
+              )
+            : T(
+                `Nechta yoq bor? Ularning o'lchamlari: $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+                `Сколько граней? Их размеры: $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+                `How many faces are there? Their sizes are $${a}\\times ${b}$, $${b}\\times ${c}$, $${a}\\times ${c}$.`,
+              ),
           T(
-            'Nechta yoq bor va ular qanday?',
-            'Сколько граней и какие они?',
-            'How many faces are there and what are they like?',
+            `Qarama-qarshi yoqlar teng — har bir o'lchamdagi yoq ikkitadan.`,
+            'Противоположные грани равны — граней каждого размера по две.',
+            'Opposite faces are equal — there are two faces of each size.',
           ),
-          T(
-            'Qarama-qarshi yoqlar teng.',
-            'Противоположные грани равны.',
-            'Opposite faces are equal.',
+          S(
+            cube
+              ? `$S = 6a^2 = 6\\cdot ${a}^2$`
+              : `$S = 2(${a}\\cdot ${b} + ${b}\\cdot ${c} + ${a}\\cdot ${c})$`,
           ),
-          S(cube ? '$S = 6a^2$' : '$S = 2(ab + bc + ac)$'),
         ],
         `2*(${a}*${b} + ${b}*${c} + ${a}*${c})`,
       );
@@ -274,16 +284,18 @@ const surfaceBox: SkillDef = {
         ],
         [
           T(
-            "Qopqoq yo'q — nechta yoq qoladi?",
-            'Крышки нет — сколько граней остаётся?',
-            'No lid — how many faces remain?',
+            `Qopqoq yo'q — nechta yoq qoladi? Tub $${a}\\times ${b}$ dm.`,
+            `Крышки нет — сколько граней остаётся? Дно $${a}\\times ${b}$ дм.`,
+            `No lid — how many faces remain? The bottom is $${a}\\times ${b}$ dm.`,
           ),
           T(
-            "Tub bitta, devorlar to'rtta (ikki juft).",
-            'Дно одно, стенок четыре (две пары).',
-            'One bottom and four walls (two pairs).',
+            `Tub bitta, devorlar to'rtta: ikkitasi $${a}\\times ${c}$, ikkitasi $${b}\\times ${c}$.`,
+            `Дно одно, стенок четыре: две $${a}\\times ${c}$ и две $${b}\\times ${c}$.`,
+            `One bottom and four walls: two of $${a}\\times ${c}$ and two of $${b}\\times ${c}$.`,
           ),
-          S('$S = ab + 2ac + 2bc$'),
+          S(
+            `$S = ab + 2ac + 2bc = ${a}\\cdot ${b} + 2\\cdot ${a}\\cdot ${c} + 2\\cdot ${b}\\cdot ${c}$`,
+          ),
         ],
         `${a}*${b} + 2*${a}*${c} + 2*${b}*${c}`,
       );
@@ -1657,14 +1669,14 @@ const perpParallel: SkillDef = {
               'What do all four angles add up to?',
             ),
             T(
-              'Yetishmayotgan burchakni toping.',
-              'Найдите недостающий угол.',
-              'Find the missing angle.',
+              `Yetishmayotgan burchakni toping: $360^\\circ - ${s}^\\circ$.`,
+              `Найдите недостающий угол: $360^\\circ - ${s}^\\circ$.`,
+              `Find the missing angle: $360^\\circ - ${s}^\\circ$.`,
             ),
             T(
-              "Qo'shni burchaklar yig'indisi $180^\\circ$.",
-              'Сумма смежных углов $180^\\circ$.',
-              'Adjacent angles add up to $180^\\circ$.',
+              `Qo'shni burchaklar yig'indisi $180^\\circ$: $${miss}^\\circ$ ga qo'shni burchakni ham toping va kichigini oling.`,
+              `Сумма смежных углов $180^\\circ$: найдите и угол, смежный с $${miss}^\\circ$, и возьмите меньший.`,
+              `Adjacent angles add up to $180^\\circ$: find the angle adjacent to $${miss}^\\circ$ too and take the smaller.`,
             ),
           ],
           `Min(360 - ${s}, ${s} - 180)`,
@@ -2212,9 +2224,17 @@ const probability: SkillDef = {
           ),
         ],
         [
-          T('Jami nechta shar bor?', 'Сколько всего шаров?', 'How many balls are there in total?'),
-          T(`Nechtasi ${col[0]}?`, `Сколько из них — ${col[1]}?`, `How many are ${col[2]}?`),
-          S('$P = \\frac{m}{n}$'),
+          T(
+            `Jami nechta shar bor? $${red} + ${blue} + ${green}$.`,
+            `Сколько всего шаров? $${red} + ${blue} + ${green}$.`,
+            `How many balls are there in total? $${red} + ${blue} + ${green}$.`,
+          ),
+          T(
+            `Nechtasi ${col[0]}? Ular — qulay natijalar.`,
+            `Сколько из них — ${col[1]}? Это благоприятные исходы.`,
+            `How many are ${col[2]}? Those are the favourable outcomes.`,
+          ),
+          S(`$P = \\frac{m}{n}$, $n = ${tot}$`),
         ],
         `Rational(${m}, ${tot})`,
         fracPlain(m, tot),

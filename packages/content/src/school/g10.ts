@@ -7,6 +7,8 @@ const rootN = (n: number) => (n === 2 ? '\\sqrt' : `\\sqrt[${n}]`);
 
 /* ---------- small local helpers ---------- */
 const D = '^\\circ';
+/** Same text in all three languages (pure formulas). */
+const S = (s: string) => T(s, s, s);
 /** coefficient in front of a symbol: 1 → '', -1 → '-' */
 const co = (k: number) => (k === 1 ? '' : k === -1 ? '-' : String(k));
 /** a value that is a multiple of 1/2 as LaTeX */
@@ -92,9 +94,9 @@ const trigFunctions: SkillDef = {
         ],
         [
           T(
-            'Burchaklarni birlik aylanada belgilang.',
-            'Отметьте углы на единичной окружности.',
-            'Mark the angles on the unit circle.',
+            `$${al}${D}$ va $${be}${D}$ burchaklarni birlik aylanada belgilang.`,
+            `Отметьте углы $${al}${D}$ и $${be}${D}$ на единичной окружности.`,
+            `Mark the angles $${al}${D}$ and $${be}${D}$ on the unit circle.`,
           ),
           T(
             `$${al}${D}$ nuqtaning ordinatasi $\\sin$, $${be}${D}$ nuqtaning abssissasi $\\cos$.`,
@@ -102,9 +104,9 @@ const trigFunctions: SkillDef = {
             `The $y$-coordinate of the point at $${al}${D}$ is $\\sin$; the $x$-coordinate at $${be}${D}$ is $\\cos$.`,
           ),
           T(
-            `$\\sin ${al}${D}=${half(s)}$; endi ko'paytirib qo'shing.`,
-            `$\\sin ${al}${D}=${half(s)}$; теперь умножьте и сложите.`,
-            `$\\sin ${al}${D}=${half(s)}$; now multiply and add.`,
+            `$\\sin ${al}${D}=${half(s)}$, $\\cos ${be}${D}=${half(c)}$; endi $${a}$ va $${b}$ ga ko'paytirib qo'shing.`,
+            `$\\sin ${al}${D}=${half(s)}$, $\\cos ${be}${D}=${half(c)}$; теперь умножьте на $${a}$ и $${b}$ и сложите.`,
+            `$\\sin ${al}${D}=${half(s)}$, $\\cos ${be}${D}=${half(c)}$; now multiply by $${a}$ and $${b}$ and add.`,
           ),
         ],
         `${a}*sin(pi*${al}/180)${sN(b)}*cos(pi*${be}/180)`,
@@ -164,14 +166,14 @@ const trigFunctions: SkillDef = {
         ],
         [
           T(
-            'Asosiy trigonometrik ayniyatni eslang.',
-            'Вспомните основное тригонометрическое тождество.',
-            'Recall the Pythagorean identity.',
+            `Asosiy ayniyat: $\\sin^2\\alpha+\\cos^2\\alpha=1$, bunda $${gF}\\alpha=${frac(gNum, c)}$.`,
+            `Основное тождество: $\\sin^2\\alpha+\\cos^2\\alpha=1$, где $${gF}\\alpha=${frac(gNum, c)}$.`,
+            `The Pythagorean identity $\\sin^2\\alpha+\\cos^2\\alpha=1$ with $${gF}\\alpha=${frac(gNum, c)}$.`,
           ),
           T(
-            `$${oF}^2\\alpha=1-${gF}^2\\alpha$ ni hisoblang.`,
-            `Вычислите $${oF}^2\\alpha=1-${gF}^2\\alpha$.`,
-            `Compute $${oF}^2\\alpha=1-${gF}^2\\alpha$.`,
+            `$${oF}^2\\alpha=1-\\frac{${p * p}}{${c * c}}$ ni hisoblang${askTan ? ", so'ng $\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$" : ''}.`,
+            `Вычислите $${oF}^2\\alpha=1-\\frac{${p * p}}{${c * c}}$${askTan ? ', затем $\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$' : ''}.`,
+            `Compute $${oF}^2\\alpha=1-\\frac{${p * p}}{${c * c}}$${askTan ? ', then $\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$' : ''}.`,
           ),
           T(
             `Ishorani ${ROMAN[Q]} chorak bo'yicha tanlang.`,
@@ -231,19 +233,19 @@ const trigFunctions: SkillDef = {
         ],
         [
           T(
-            '$\\cos 2x$ ni $\\sin x$ orqali ifodalang.',
-            'Выразите $\\cos 2x$ через $\\sin x$.',
-            'Express $\\cos 2x$ through $\\sin x$.',
+            `$${y}$ da $\\cos 2x$ ni $\\sin x$ orqali ifodalang: $\\cos 2x=1-2\\sin^2x$.`,
+            `Выразите $\\cos 2x$ в $${y}$ через $\\sin x$: $\\cos 2x=1-2\\sin^2x$.`,
+            `In $${y}$ express $\\cos 2x$ through $\\sin x$: $\\cos 2x=1-2\\sin^2x$.`,
           ),
           T(
-            "$t=\\sin x$ almashtirish kvadrat funksiya beradi; $t$ faqat $[-1;1]$ da o'zgaradi.",
-            'Замена $t=\\sin x$ даёт квадратичную функцию; $t$ меняется только на $[-1;1]$.',
-            'The substitution $t=\\sin x$ gives a quadratic; $t$ only ranges over $[-1;1]$.',
+            `$t=\\sin x$ almashtirish: $y=${quad}$; $t$ faqat $[-1;1]$ da o'zgaradi.`,
+            `Замена $t=\\sin x$: $y=${quad}$; $t$ меняется только на $[-1;1]$.`,
+            `The substitution $t=\\sin x$ gives $y=${quad}$; $t$ only ranges over $[-1;1]$.`,
           ),
           T(
-            'Parabola uchi va kesma chetlaridagi qiymatlarni solishtiring.',
-            'Сравните значения в вершине и на концах отрезка.',
-            'Compare the values at the vertex and at the endpoints.',
+            `Parabola uchi $t_0=${frac(m, 4 * k)}$ va chetlar $t=\\pm1$ dagi qiymatlarni solishtiring.`,
+            `Сравните значения в вершине $t_0=${frac(m, 4 * k)}$ и на концах $t=\\pm1$.`,
+            `Compare the values at the vertex $t_0=${frac(m, 4 * k)}$ and at the endpoints $t=\\pm1$.`,
           ),
         ],
         verify,
@@ -788,14 +790,14 @@ const trigEquations: SkillDef = {
             `Rewrite the equation in terms of one function, $\\${fam} x$.`,
           ),
           T(
-            `$\\${other}^2x=1-\\${fam}^2x$ dan foydalaning va $t=\\${fam} x$ deb kvadrat tenglama yeching.`,
-            `Используйте $\\${other}^2x=1-\\${fam}^2x$ и решите квадратное уравнение относительно $t=\\${fam} x$.`,
-            `Use $\\${other}^2x=1-\\${fam}^2x$ and solve the quadratic in $t=\\${fam} x$.`,
+            `$\\${other}^2x=1-\\${fam}^2x$ dan foydalaning: $t=\\${fam} x$ uchun $${tq}$.`,
+            `Используйте $\\${other}^2x=1-\\${fam}^2x$: для $t=\\${fam} x$ получится $${tq}$.`,
+            `Use $\\${other}^2x=1-\\${fam}^2x$: with $t=\\${fam} x$ you get $${tq}$.`,
           ),
           T(
-            '$|t|\\le1$ ni tekshiring va har bir $t$ uchun oraliqdagi barcha burchaklarni yozing.',
-            'Проверьте $|t|\\le1$ и для каждого $t$ выпишите все углы из промежутка.',
-            'Check $|t|\\le1$ and list all angles in the interval for each $t$.',
+            `$t=${tl}$; $|t|\\le1$ ni tekshiring va har bir $t$ uchun oraliqdagi barcha burchaklarni yozing.`,
+            `$t=${tl}$; проверьте $|t|\\le1$ и для каждого $t$ выпишите все углы из промежутка.`,
+            `$t=${tl}$; check $|t|\\le1$ and list all angles in the interval for each $t$.`,
           ),
         ],
         verify,
@@ -937,9 +939,9 @@ const powersRoots: SkillDef = {
         ],
         [
           T(
-            "Bir xil darajali ildizlarni ko'paytirish mumkin.",
-            'Корни одной степени можно перемножить.',
-            'Roots of the same index can be multiplied.',
+            `$${rootN(n)}{${a}}$ va $${rootN(n)}{${b}}$ — bir xil darajali ildizlar, ularni ko'paytirish mumkin${k === 1 ? '' : `; $${k}$ ko'paytuvchi oldinda qoladi`}.`,
+            `$${rootN(n)}{${a}}$ и $${rootN(n)}{${b}}$ — корни одной степени, их можно перемножить${k === 1 ? '' : `; множитель $${k}$ остаётся впереди`}.`,
+            `$${rootN(n)}{${a}}$ and $${rootN(n)}{${b}}$ have the same index, so they can be multiplied${k === 1 ? '' : `; the factor $${k}$ stays in front`}.`,
           ),
           T(
             `$${rootN(n)}{x}\\cdot${rootN(n)}{y}=${rootN(n)}{xy}$, $${a}\\cdot${b}=${c ** n}$.`,
@@ -1028,9 +1030,9 @@ const powersRoots: SkillDef = {
             `$${c * c}=${c}^2$, $${c ** 3}=${c}^3$; multiply the exponents.`,
           ),
           T(
-            "Ko'paytirishda ko'rsatkichlar qo'shiladi, bo'lishda ayiriladi.",
-            'При умножении показатели складываются, при делении вычитаются.',
-            'Exponents add when multiplying and subtract when dividing.',
+            `Ko'paytirishda ko'rsatkichlar qo'shiladi, bo'lishda ayiriladi: $${m}+${n}-${pN(k)}$.`,
+            `При умножении показатели складываются, при делении вычитаются: $${m}+${n}-${pN(k)}$.`,
+            `Exponents add when multiplying and subtract when dividing: $${m}+${n}-${pN(k)}$.`,
           ),
         ],
         `Integer(${c * c})**Rational(${m},2)*Integer(${c ** 3})**Rational(${n},3)/Integer(${c})**${pN(k)}`,
@@ -1167,9 +1169,9 @@ const exponential: SkillDef = {
             `$${L}=${b}^{${p}}$, $${sig === 1 ? R : `\\frac{1}{${R}}`}=${b}^{${sig * q}}$.`,
           ),
           T(
-            "Ko'rsatkichlarni tenglashtirib, chiziqli tenglamani yeching.",
-            'Приравняйте показатели и решите линейное уравнение.',
-            'Equate the exponents and solve the linear equation.',
+            `Ko'rsatkichlarni tenglashtirib, chiziqli tenglamani yeching: $${lhsE}=${rhsE}$.`,
+            `Приравняйте показатели и решите линейное уравнение: $${lhsE}=${rhsE}$.`,
+            `Equate the exponents and solve the linear equation: $${lhsE}=${rhsE}$.`,
           ),
         ],
         `solve(Eq((x${sN(m)})*log(${L}),(x${sN(n)})*log(${rBaseS})),x)[0]`,
@@ -1229,14 +1231,14 @@ const exponential: SkillDef = {
             `Express $${b * b}^x$ through $${b}^x$.`,
           ),
           T(
-            `$t=${b}^x$ almashtirish kvadrat tenglama beradi.`,
-            `Замена $t=${b}^x$ даёт квадратное уравнение.`,
-            `The substitution $t=${b}^x$ gives a quadratic.`,
+            `$t=${b}^x$ almashtirish kvadrat tenglama beradi: $${tq}$.`,
+            `Замена $t=${b}^x$ даёт квадратное уравнение $${tq}$.`,
+            `The substitution $t=${b}^x$ gives the quadratic $${tq}$.`,
           ),
           T(
-            "$t>0$ bo'lishi kerak — manfiy ildizni tashlang.",
-            'Должно быть $t>0$ — отрицательный корень отбросьте.',
-            'We need $t>0$ — discard a negative root.',
+            `$t_1=${t1}$, $t_2=${t2}$; $t>0$ bo'lishi kerak — manfiy ildizni tashlang.`,
+            `$t_1=${t1}$, $t_2=${t2}$; должно быть $t>0$ — отрицательный корень отбросьте.`,
+            `$t_1=${t1}$, $t_2=${t2}$; we need $t>0$ — discard a negative root.`,
           ),
         ],
         `(x+y).func(*[w for w in solve(Eq(${b * b}**x-${pN(S)}*${b}**x${sN(P)},0),x) if w.is_real])`,
@@ -1804,9 +1806,9 @@ const spaceParallel: SkillDef = {
         ],
         [
           T(
-            '$DAB$ uchburchak tekisligida ishlang.',
-            'Работайте в плоскости треугольника $DAB$.',
-            'Work in the plane of triangle $DAB$.',
+            `$DAB$ uchburchak tekisligida ishlang: $MN\\parallel AB$, $AB=${AB}$.`,
+            `Работайте в плоскости треугольника $DAB$: $MN\\parallel AB$, $AB=${AB}$.`,
+            `Work in the plane of triangle $DAB$: $MN\\parallel AB$, $AB=${AB}$.`,
           ),
           T(
             `$DM:DA=${p}:${p + q}$ (butun kesma $${p}+${q}$ qism).`,
@@ -1814,9 +1816,9 @@ const spaceParallel: SkillDef = {
             `$DM:DA=${p}:${p + q}$ (the whole edge is $${p}+${q}$ parts).`,
           ),
           T(
-            "O'xshash uchburchaklarda mos tomonlar nisbati $k$ ga teng.",
-            'В подобных треугольниках стороны относятся как $k$.',
-            'In similar triangles, corresponding sides are in ratio $k$.',
+            `O'xshash uchburchaklarda mos tomonlar nisbati $k$: $MN=${AB}\\cdot\\frac{${p}}{${p + q}}$.`,
+            `В подобных треугольниках стороны относятся как $k$: $MN=${AB}\\cdot\\frac{${p}}{${p + q}}$.`,
+            `In similar triangles corresponding sides are in ratio $k$: $MN=${AB}\\cdot\\frac{${p}}{${p + q}}$.`,
           ),
         ],
         `Rational(${AB * p},${p + q})`,
@@ -1849,9 +1851,9 @@ const spaceParallel: SkillDef = {
         ],
         [
           T(
-            "Parallel kesim asosga o'xshash ko'pburchak.",
-            'Параллельное сечение — многоугольник, подобный основанию.',
-            'A parallel section is similar to the base.',
+            `Parallel kesim yuzi $${S}$ bo'lgan asosga o'xshash.`,
+            `Параллельное сечение подобно основанию площади $${S}$.`,
+            `A parallel section is similar to the base of area $${S}$.`,
           ),
           T(
             `O'xshashlik koeffitsiyenti $k=\\frac{${p}}{${p}+${q}}$.`,
@@ -1859,9 +1861,9 @@ const spaceParallel: SkillDef = {
             `The similarity ratio is $k=\\frac{${p}}{${p}+${q}}$.`,
           ),
           T(
-            "Yuzlar nisbati — o'xshashlik koeffitsiyentining kvadrati.",
-            'Площади относятся как квадрат коэффициента подобия.',
-            'Areas are in the ratio $k^2$.',
+            `Yuzlar nisbati $k^2=\\frac{${p * p}}{${(p + q) ** 2}}$.`,
+            `Площади относятся как $k^2=\\frac{${p * p}}{${(p + q) ** 2}}$.`,
+            `Areas are in the ratio $k^2=\\frac{${p * p}}{${(p + q) ** 2}}$.`,
           ),
         ],
         `${S}*Rational(${p},${p + q})**2`,
@@ -1899,19 +1901,19 @@ const spaceParallel: SkillDef = {
         ],
         [
           T(
-            "Tekislik $AB$ ga parallel bo'lsa, $ABC$ yoqni $AB$ ga parallel chiziq bo'yicha kesadi.",
-            'Плоскость, параллельная $AB$, пересекает грань $ABC$ по прямой, параллельной $AB$.',
-            'A plane parallel to $AB$ cuts face $ABC$ along a line parallel to $AB$.',
+            `Tekislik $AB$ ga parallel bo'lsa, $ABC$ yoqni $AB$ ga parallel chiziq bo'yicha kesadi; $CD$ ga parallel bo'lgani uchun $ACD$ yoqni $CD$ ga parallel chiziq bo'yicha.`,
+            `Плоскость, параллельная $AB$, пересекает грань $ABC$ по прямой, параллельной $AB$, а грань $ACD$ — по прямой, параллельной $CD$.`,
+            `A plane parallel to $AB$ cuts face $ABC$ along a line parallel to $AB$, and face $ACD$ along a line parallel to $CD$.`,
           ),
           T(
-            'Kesimning qarama-qarshi tomonlari parallel va teng — parallelogramm.',
-            'Противоположные стороны сечения параллельны и равны — это параллелограмм.',
-            'Opposite sides of the section are parallel and equal — a parallelogram.',
+            `Kesim — parallelogramm; $CD=${CD}$ ga parallel tomon uchun $\\frac{AM}{AC}=\\frac{${p}}{${n}}$, $AB=${AB}$ ga parallel tomon uchun $\\frac{CM}{CA}=\\frac{${q}}{${n}}$.`,
+            `Сечение — параллелограмм; для стороны, параллельной $CD=${CD}$, берите $\\frac{AM}{AC}=\\frac{${p}}{${n}}$, для параллельной $AB=${AB}$ — $\\frac{CM}{CA}=\\frac{${q}}{${n}}$.`,
+            `The section is a parallelogram; for the side parallel to $CD=${CD}$ use $\\frac{AM}{AC}=\\frac{${p}}{${n}}$, for the side parallel to $AB=${AB}$ use $\\frac{CM}{CA}=\\frac{${q}}{${n}}$.`,
           ),
           T(
-            `$CD$ ga parallel tomon uchun $\\frac{AM}{AC}$, $AB$ ga parallel tomon uchun $\\frac{CM}{CA}$ nisbatni oling.`,
-            `Для стороны, параллельной $CD$, берите $\\frac{AM}{AC}$, для параллельной $AB$ — $\\frac{CM}{CA}$.`,
-            `Use $\\frac{AM}{AC}$ for the side parallel to $CD$ and $\\frac{CM}{CA}$ for the side parallel to $AB$.`,
+            `Tomonlar $${s1}$ va $${s2}$; perimetr — ularning yig'indisining ikki hissasi.`,
+            `Стороны $${s1}$ и $${s2}$; периметр — удвоенная их сумма.`,
+            `The sides are $${s1}$ and $${s2}$; the perimeter is twice their sum.`,
           ),
         ],
         `2*(Rational(${CD * p},${n})+Rational(${AB * q},${n}))`,
@@ -1970,20 +1972,16 @@ const spacePerpendicular: SkillDef = {
           ],
           [
             T(
-              "Perpendikulyar tekislikdagi har qanday to'g'ri chiziqqa perpendikulyar.",
-              'Перпендикуляр к плоскости перпендикулярен любой прямой в ней.',
-              'A perpendicular to a plane is perpendicular to every line in it.',
+              `Perpendikulyar $AH=${h}$ tekislikdagi har qanday to'g'ri chiziqqa, jumladan $HB$ ga perpendikulyar.`,
+              `Перпендикуляр $AH=${h}$ перпендикулярен любой прямой плоскости, в том числе $HB$.`,
+              `The perpendicular $AH=${h}$ is perpendicular to every line in the plane, including $HB$.`,
             ),
             T(
-              "$AHB$ to'g'ri burchakli uchburchak, gipotenuza — og'ma.",
-              '$AHB$ — прямоугольный треугольник, гипотенуза — наклонная.',
-              '$AHB$ is a right triangle with the oblique as hypotenuse.',
+              `$AHB$ to'g'ri burchakli uchburchak, gipotenuza — og'ma $AB=${l}$.`,
+              `$AHB$ — прямоугольный треугольник, гипотенуза — наклонная $AB=${l}$.`,
+              `$AHB$ is a right triangle with the oblique $AB=${l}$ as hypotenuse.`,
             ),
-            T(
-              "Pifagor teoremasini qo'llang.",
-              'Примените теорему Пифагора.',
-              'Apply the Pythagorean theorem.',
-            ),
+            S(`$HB^2=${l}^2-${h}^2=${l * l - h * h}$`),
           ],
           `sqrt(${l * l}-${h * h})`,
         );
@@ -2004,14 +2002,14 @@ const spacePerpendicular: SkillDef = {
         ],
         [
           T(
-            'Nuqtadan tekislikkacha masofa — perpendikulyar uzunligi.',
-            'Расстояние от точки до плоскости — длина перпендикуляра.',
-            'The distance from a point to a plane is the length of the perpendicular.',
+            `Nuqtadan tekislikkacha masofa — perpendikulyar $AH$ uzunligi, og'ma esa $AB=${l}$.`,
+            `Расстояние от точки до плоскости — длина перпендикуляра $AH$, а наклонная $AB=${l}$.`,
+            `The distance from a point to a plane is the length of the perpendicular $AH$; the oblique is $AB=${l}$.`,
           ),
           T(
-            '$\\triangle AHB$ da $\\angle H=90^\\circ$.',
-            'В $\\triangle AHB$ угол $H$ прямой.',
-            'In $\\triangle AHB$, $\\angle H=90^\\circ$.',
+            `$\\triangle AHB$ da $\\angle H=90^\\circ$, katet $HB=${x}$.`,
+            `В $\\triangle AHB$ угол $H$ прямой, катет $HB=${x}$.`,
+            `In $\\triangle AHB$, $\\angle H=90^\\circ$ and the leg is $HB=${x}$.`,
           ),
           T(
             `$AH=\\sqrt{${l}^2-${x}^2}$.`,
@@ -2045,20 +2043,16 @@ const spacePerpendicular: SkillDef = {
         ],
         [
           T(
-            '$SA$ tekislikka perpendikulyar, demak $AC$ ga ham.',
-            '$SA$ перпендикулярна плоскости, значит и прямой $AC$.',
-            '$SA$ is perpendicular to the plane, hence to $AC$.',
+            `$SA=${h}$ tekislikka perpendikulyar, demak $AC$ ga ham: $\\triangle SAC$ to'g'ri burchakli.`,
+            `$SA=${h}$ перпендикулярна плоскости, значит и прямой $AC$: $\\triangle SAC$ прямоугольный.`,
+            `$SA=${h}$ is perpendicular to the plane, hence to $AC$: $\\triangle SAC$ is right-angled.`,
           ),
           T(
-            'Avval kvadrat diagonali $AC$ ni toping.',
-            'Сначала найдите диагональ квадрата $AC$.',
-            'First find the diagonal $AC$ of the square.',
+            `Avval tomoni $${a}$ bo'lgan kvadrat diagonali: $AC^2=${a}^2+${a}^2$.`,
+            `Сначала диагональ квадрата со стороной $${a}$: $AC^2=${a}^2+${a}^2$.`,
+            `First the diagonal of the square with side $${a}$: $AC^2=${a}^2+${a}^2$.`,
           ),
-          T(
-            "$\\triangle SAC$ to'g'ri burchakli — Pifagor teoremasi.",
-            '$\\triangle SAC$ прямоугольный — теорема Пифагора.',
-            '$\\triangle SAC$ is right-angled — use Pythagoras.',
-          ),
+          S(`$SC^2=SA^2+AC^2=${h * h}+${2 * a * a}$`),
         ],
         `sqrt(${h * h}+2*${a * a})`,
       );
@@ -2091,19 +2085,19 @@ const spacePerpendicular: SkillDef = {
         ],
         [
           T(
-            'Masofa — $S$ dan $BC$ ga tushirilgan perpendikulyar. Uning asosi qayerda?',
-            'Расстояние — перпендикуляр из $S$ на $BC$. Где его основание?',
-            'The distance is the perpendicular from $S$ to $BC$. Where is its foot?',
+            `Masofa — $S$ dan $BC$ ga tushirilgan perpendikulyar. $AB=AC=${b}$ bo'lgani uchun uning asosi qayerda?`,
+            `Расстояние — перпендикуляр из $S$ на $BC$. Где его основание, если $AB=AC=${b}$?`,
+            `The distance is the perpendicular from $S$ to $BC$. Where is its foot, given $AB=AC=${b}$?`,
           ),
           T(
-            "Teng yonli uchburchakda $A$ dan $BC$ ga balandlik $BC$ ning o'rtasiga tushadi.",
-            'В равнобедренном треугольнике высота из $A$ падает в середину $BC$.',
-            'In an isosceles triangle the altitude from $A$ hits the midpoint of $BC$.',
+            `Teng yonli uchburchakda $A$ dan balandlik $BC$ ning o'rtasi $M$ ga tushadi: $BM=${c}$, $AM=\\sqrt{${b}^2-${c}^2}$.`,
+            `В равнобедренном треугольнике высота из $A$ падает в середину $M$ стороны $BC$: $BM=${c}$, $AM=\\sqrt{${b}^2-${c}^2}$.`,
+            `In an isosceles triangle the altitude from $A$ hits the midpoint $M$ of $BC$: $BM=${c}$, $AM=\\sqrt{${b}^2-${c}^2}$.`,
           ),
           T(
-            "Uch perpendikulyar teoremasi: $SM\\perp BC$; so'ng $\\triangle SAM$ da Pifagor.",
-            'Теорема о трёх перпендикулярах: $SM\\perp BC$; затем Пифагор в $\\triangle SAM$.',
-            'Three perpendiculars: $SM\\perp BC$; then Pythagoras in $\\triangle SAM$.',
+            `Uch perpendikulyar teoremasi: $SM\\perp BC$; $AM=${m}$, so'ng $\\triangle SAM$ da Pifagor.`,
+            `Теорема о трёх перпендикулярах: $SM\\perp BC$; $AM=${m}$, затем Пифагор в $\\triangle SAM$.`,
+            `Three perpendiculars: $SM\\perp BC$; $AM=${m}$, then Pythagoras in $\\triangle SAM$.`,
           ),
         ],
         `sqrt(${h * h}+${b * b}-${c * c})`,

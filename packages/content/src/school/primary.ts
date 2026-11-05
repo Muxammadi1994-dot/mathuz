@@ -347,14 +347,14 @@ const compare: SkillDef = {
         ],
         [
           T(
-            'Sonlarni ikkitadan taqqoslang.',
-            'Сравнивайте числа попарно.',
-            'Compare the numbers two at a time.',
+            `Sonlarni ikkitadan taqqoslang: avval $${xs[0]}$ va $${xs[1]}$.`,
+            `Сравнивайте числа попарно: сначала $${xs[0]}$ и $${xs[1]}$.`,
+            `Compare the numbers two at a time: first $${xs[0]}$ and $${xs[1]}$.`,
           ),
           T(
-            'Sonlarni kichigidan kattasiga qarab tartiblang.',
-            'Расставьте числа от меньшего к большему.',
-            'Arrange the numbers from smallest to greatest.',
+            `$${seqTex(xs)}$ sonlarini kichigidan kattasiga qarab tartiblang.`,
+            `Расставьте числа $${seqTex(xs)}$ от меньшего к большему.`,
+            `Arrange $${seqTex(xs)}$ from smallest to greatest.`,
           ),
           big
             ? T(
@@ -870,19 +870,19 @@ const numbers20: SkillDef = {
         ],
         [
           T(
-            "Avval o'nliklarni solishtiring.",
-            'Сначала сравните десятки.',
-            'Compare the tens first.',
+            `Avval $${seqTex(xs)}$ sonlarining o'nliklarini solishtiring.`,
+            `Сначала сравните десятки чисел $${seqTex(xs)}$.`,
+            `Compare the tens of $${seqTex(xs)}$ first.`,
           ),
           T(
-            "O'nliklar teng bo'lsa, birliklarni solishtiring.",
-            'Если десятки равны, сравните единицы.',
-            'If the tens are equal, compare the ones.',
+            `O'nliklar teng bo'lsa, birliklarni solishtiring: $${xs.map((x) => x % 10).join(',\\ ')}$.`,
+            `Если десятки равны, сравните единицы: $${xs.map((x) => x % 10).join(',\\ ')}$.`,
+            `If the tens are equal, compare the ones: $${xs.map((x) => x % 10).join(',\\ ')}$.`,
           ),
           T(
-            'Sonlarni kichigidan kattasiga tartiblang.',
-            'Расставьте числа от меньшего к большему.',
-            'Put the numbers in order from smallest to greatest.',
+            `Sonlarni kichigidan kattasiga tartiblang va ${big ? 'oxirgisini' : 'birinchisini'} oling.`,
+            `Расставьте числа от меньшего к большему и возьмите ${big ? 'последнее' : 'первое'}.`,
+            `Put the numbers in order from smallest to greatest and take the ${big ? 'last' : 'first'}.`,
           ),
         ],
         `${big ? 'Max' : 'Min'}(${xs.join(', ')})`,
@@ -1156,14 +1156,14 @@ const shapes: SkillDef = {
         ],
         [
           T(
-            'Shaklni daftarga chizing.',
-            'Нарисуйте фигуру в тетради.',
-            'Draw the shape in your notebook.',
+            `${cap(sh.uz)}ni daftarga chizing.`,
+            `Нарисуйте ${sh.ruF[0]} в тетради.`,
+            `Draw a ${sh.en} in your notebook.`,
           ),
           T(
-            'Bir uchidan boshlab, aylanib chiqing.',
-            'Начните с одной вершины и обойдите фигуру.',
-            'Start at one corner and go all the way around.',
+            `Bir uchidan boshlab aylanib chiqing va ${sides ? 'tomonlarni' : 'burchaklarni'} sanang.`,
+            `Начните с одной вершины, обойдите фигуру и посчитайте ${sides ? 'стороны' : 'углы'}.`,
+            `Start at one corner, go all the way around and count the ${sides ? 'sides' : 'corners'}.`,
           ),
           T(
             "Ko'pburchakda tomonlar va burchaklar soni teng.",
@@ -1508,9 +1508,9 @@ const numbers100: SkillDef = {
             'The digits are the same but in different places — the tens matter more.',
           ),
           T(
-            `${big ? 'Eng katta' : 'Eng kichik'} o'nliklar raqami qaysi?`,
-            `Какая цифра десятков ${big ? 'самая большая' : 'самая маленькая'}?`,
-            `Which tens digit is the ${big ? 'greatest' : 'smallest'}?`,
+            `O'nliklar raqamlari: $${xs.map((x) => Math.floor(x / 10)).join(',\\ ')}$ — ${big ? 'eng kattasi' : 'eng kichigi'} qaysi?`,
+            `Цифры десятков: $${xs.map((x) => Math.floor(x / 10)).join(',\\ ')}$ — какая ${big ? 'самая большая' : 'самая маленькая'}?`,
+            `The tens digits are $${xs.map((x) => Math.floor(x / 10)).join(',\\ ')}$ — which is the ${big ? 'greatest' : 'smallest'}?`,
           ),
           T(
             "O'nliklari teng ikki sonni birliklar bo'yicha solishtiring.",
@@ -3253,9 +3253,9 @@ const fractionIntro: SkillDef = {
             'Imagine the same cake cut into different numbers of pieces.',
           ),
           T(
-            "Bo'laklar ko'p bo'lsa, har biri katta bo'ladimi yoki kichik?",
-            'Если частей больше, каждая больше или меньше?',
-            'With more pieces, is each piece bigger or smaller?',
+            `Maxrajlar: $${ds.join(',\\ ')}$. Bo'laklar ko'p bo'lsa, har biri katta bo'ladimi yoki kichik?`,
+            `Знаменатели: $${ds.join(',\\ ')}$. Если частей больше, каждая больше или меньше?`,
+            `The denominators are $${ds.join(',\\ ')}$. With more pieces, is each piece bigger or smaller?`,
           ),
           big
             ? T(
@@ -3654,14 +3654,14 @@ const multiDigit: SkillDef = {
         ],
         [
           T(
-            'Sonni sinflarga ajratib yozing.',
-            'Разбейте число на классы.',
-            'Split the number into groups of three.',
+            `$${nTex}$ sonini sinflarga ajratib yozing: $${Math.floor(n / 1000)}$ ming va $${String(n % 1000).padStart(3, '0')}$.`,
+            `Разбейте число $${nTex}$ на классы: $${Math.floor(n / 1000)}$ тысяч и $${String(n % 1000).padStart(3, '0')}$.`,
+            `Split $${nTex}$ into groups of three: $${Math.floor(n / 1000)}$ thousand and $${String(n % 1000).padStart(3, '0')}$.`,
           ),
           T(
-            "O'ngdan boshlab xonalarni nomlang.",
-            'Назовите разряды, начиная справа.',
-            'Name the places starting from the right.',
+            `$${nTex}$ da o'ngdan boshlab xonalarni nomlang: birlik, o'nlik, yuzlik, ...`,
+            `Назовите разряды числа $${nTex}$, начиная справа: единицы, десятки, сотни, ...`,
+            `Name the places of $${nTex}$ starting from the right: ones, tens, hundreds, ...`,
           ),
           T(
             `${cap(place.uz)} — o'ngdan ${place.p === 100 ? '3' : place.p === 1000 ? '4' : '5'}-raqam.`,
@@ -3725,14 +3725,14 @@ const multiDigit: SkillDef = {
         ],
         [
           T(
-            'Qaysi xonaga qarash kerak? Minglardan keyingisiga.',
-            'На какой разряд смотреть? На следующий после тысяч.',
-            'Which digit decides? The one right after the thousands.',
+            `$${sp(n)}$ da qaysi xonaga qarash kerak? Minglardan keyingisiga — yuzliklarga.`,
+            `На какой разряд числа $${sp(n)}$ смотреть? На следующий после тысяч — сотни.`,
+            `Which digit of $${sp(n)}$ decides? The one right after the thousands — the hundreds.`,
           ),
           T(
-            '$5,6,7,8,9$ — yuqoriga; $0,1,2,3,4$ — pastga.',
-            '$5,6,7,8,9$ — вверх; $0,1,2,3,4$ — вниз.',
-            '$5,6,7,8,9$ round up; $0,1,2,3,4$ round down.',
+            `$5,6,7,8,9$ — yuqoriga; $0,1,2,3,4$ — pastga. Minglar raqami hozir $${Math.floor(n / 1000) % 10}$.`,
+            `$5,6,7,8,9$ — вверх; $0,1,2,3,4$ — вниз. Цифра тысяч сейчас $${Math.floor(n / 1000) % 10}$.`,
+            `$5,6,7,8,9$ round up; $0,1,2,3,4$ round down. The thousands digit is now $${Math.floor(n / 1000) % 10}$.`,
           ),
           T(`Yuzliklar raqami $${hd}$.`, `Цифра сотен $${hd}$.`, `The hundreds digit is $${hd}$.`),
         ],

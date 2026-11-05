@@ -62,19 +62,19 @@ const triangleIneq: SkillDef = {
           ],
           [
             T(
-              "Uchinchi tomon qolgan ikki tomon ayirmasidan katta va yig'indisidan kichik.",
-              'Третья сторона больше разности и меньше суммы двух других.',
-              'The third side is greater than the difference and less than the sum of the other two.',
+              `Uchinchi tomon $${b}$ va $${a}$ ning ayirmasidan katta va yig'indisidan kichik: $${b}-${a}<c<${b}+${a}$.`,
+              `Третья сторона больше разности и меньше суммы $${b}$ и $${a}$: $${b}-${a}<c<${b}+${a}$.`,
+              `The third side is greater than the difference and less than the sum of $${b}$ and $${a}$: $${b}-${a}<c<${b}+${a}$.`,
             ),
             T(
-              "Tengsizliklar qat'iy — chegaraviy sonlar kirmaydi.",
-              'Неравенства строгие — граничные числа не входят.',
-              'The inequalities are strict — the boundary numbers are excluded.',
+              `Tengsizliklar qat'iy — chegaralar $${b}-${a}$ va $${b}+${a}$ ning o'zi kirmaydi.`,
+              `Неравенства строгие — сами границы $${b}-${a}$ и $${b}+${a}$ не входят.`,
+              `The inequalities are strict — the bounds $${b}-${a}$ and $${b}+${a}$ themselves are excluded.`,
             ),
             T(
-              '$m$ dan $n$ gacha butun sonlar soni $n-m+1$ ga teng.',
-              'Количество целых чисел от $m$ до $n$ равно $n-m+1$.',
-              'There are $n-m+1$ integers from $m$ to $n$.',
+              `$c=${b - a + 1},\\ \\dots,\\ ${a + b - 1}$; $m$ dan $n$ gacha butun sonlar soni $n-m+1$.`,
+              `$c=${b - a + 1},\\ \\dots,\\ ${a + b - 1}$; количество целых чисел от $m$ до $n$ равно $n-m+1$.`,
+              `$c=${b - a + 1},\\ \\dots,\\ ${a + b - 1}$; there are $n-m+1$ integers from $m$ to $n$.`,
             ),
           ],
           `[(Abs(${a}-${b})<c<${a}+${b}) for c in [${ints(1, a + b + 3)}]].count(True)`,
@@ -119,19 +119,19 @@ const triangleIneq: SkillDef = {
           ],
           [
             T(
-              'Faqat eng katta tomonni tekshirish kifoya.',
-              'Достаточно проверить только наибольшую сторону.',
-              'It is enough to check the longest side.',
+              `Har bir uchlikda faqat eng katta kesmani tekshirish kifoya: masalan, $${a};\\ ${b + 1};\\ ${bad[1]![2]}$ da $${bad[1]![2]}$ ni $${a}+${b + 1}$ bilan solishtiring.`,
+              `В каждой тройке достаточно проверить наибольший отрезок: например, в $${a};\\ ${b + 1};\\ ${bad[1]![2]}$ сравните $${bad[1]![2]}$ с $${a}+${b + 1}$.`,
+              `In each triple it is enough to check the longest segment: e.g. in $${a},\\ ${b + 1},\\ ${bad[1]![2]}$ compare $${bad[1]![2]}$ with $${a}+${b + 1}$.`,
             ),
             T(
-              "Eng katta tomon qolgan ikkitasining yig'indisidan qat'iy kichik bo'lishi kerak.",
-              'Наибольшая сторона должна быть строго меньше суммы двух других.',
-              'The longest side must be strictly less than the sum of the other two.',
+              `Eng katta tomon qolgan ikkitasining yig'indisidan qat'iy kichik bo'lishi kerak: $${a};\\ ${b};\\ ${a + b}$ da tenglik $${a}+${b}=${a + b}$ — uchburchak yo'q.`,
+              `Наибольшая сторона должна быть строго меньше суммы двух других: в $${a};\\ ${b};\\ ${a + b}$ равенство $${a}+${b}=${a + b}$ — треугольника нет.`,
+              `The longest side must be strictly less than the sum of the other two: in $${a},\\ ${b},\\ ${a + b}$ we have $${a}+${b}=${a + b}$ — no triangle.`,
             ),
             T(
-              'Tenglik holati ($c=a+b$) uchburchak bermaydi.',
-              'Случай равенства ($c=a+b$) треугольника не даёт.',
-              'The equality case ($c=a+b$) gives no triangle.',
+              `Qolgan uchliklarni ham shunday tekshiring, masalan: $${c}<${a}+${b}$ bajariladimi?`,
+              `Остальные тройки проверьте так же, например: верно ли $${c}<${a}+${b}$?`,
+              `Check the remaining triples the same way, e.g. is $${c}<${a}+${b}$?`,
             ),
           ],
           `[t[2] for t in [${[good, ...bad].map((t) => `[${t.join(',')}]`).join(',')}] if t[0]+t[1]>t[2]][0]`,
@@ -163,19 +163,19 @@ const triangleIneq: SkillDef = {
         ],
         [
           T(
-            "Qaysi tomon yon tomon ekanini bilmaymiz — ikkala holatni ko'ring.",
-            'Неизвестно, какая сторона боковая, — рассмотрите оба случая.',
-            'We do not know which side is a leg — consider both cases.',
+            `Qaysi tomon yon tomon ekanini bilmaymiz: yon tomonlar $${p}$ yoki $${q}$ — ikkala holatni ko'ring.`,
+            `Неизвестно, какая сторона боковая: боковые стороны по $${p}$ или по $${q}$ — рассмотрите оба случая.`,
+            `We do not know which side is a leg: the legs are $${p}$ or $${q}$ — consider both cases.`,
           ),
           T(
-            'Har bir holatda uchburchak tengsizligini tekshiring.',
-            'В каждом случае проверьте неравенство треугольника.',
-            'Check the triangle inequality in each case.',
+            `Uchburchak tengsizligi: $${p}+${p}$ ni $${q}$ bilan, $${q}+${q}$ ni $${p}$ bilan solishtiring.`,
+            `Неравенство треугольника: сравните $${p}+${p}$ с $${q}$ и $${q}+${q}$ с $${p}$.`,
+            `Triangle inequality: compare $${p}+${p}$ with $${q}$ and $${q}+${q}$ with $${p}$.`,
           ),
           T(
-            "Perimetr — uchala tomon yig'indisi.",
-            'Периметр — сумма всех трёх сторон.',
-            'The perimeter is the sum of all three sides.',
+            `$${2 * p}\\le${q}$ — bu holat chiqmaydi; tomonlar $${q}$, $${q}$, $${p}$.`,
+            `$${2 * p}\\le${q}$ — этот случай отпадает; стороны $${q}$, $${q}$, $${p}$.`,
+            `$${2 * p}\\le${q}$ — that case fails; the sides are $${q}$, $${q}$, $${p}$.`,
           ),
         ],
         `Max(*[2*l+bb for l,bb in [[${p},${q}],[${q},${p}]] if 2*l>bb])`,
@@ -215,20 +215,16 @@ const triangleIneq: SkillDef = {
           ],
           [
             T(
-              'Avval uchinchi tomon qaysi oraliqda yotishini toping.',
-              'Сначала найдите, в каких пределах лежит третья сторона.',
-              'First find the range of the third side.',
+              `Avval uchinchi tomon oralig'ini toping: $|${a}-${b}|<c<${a}+${b}$.`,
+              `Сначала найдите пределы третьей стороны: $|${a}-${b}|<c<${a}+${b}$.`,
+              `First find the range of the third side: $|${a}-${b}|<c<${a}+${b}$.`,
             ),
             T(
-              "Chegaraviy qiymatlar uchburchak bermaydi — tengsizliklar qat'iy.",
-              'Граничные значения треугольника не дают — неравенства строгие.',
-              'The boundary values give no triangle — the inequalities are strict.',
+              `Chegaraviy qiymatlar uchburchak bermaydi: ${big ? `$c$ — $${a}+${b}$ dan kichik eng katta butun son` : `$c$ — $|${a}-${b}|$ dan katta eng kichik butun son`}.`,
+              `Граничные значения треугольника не дают: ${big ? `$c$ — наибольшее целое, меньшее $${a}+${b}$` : `$c$ — наименьшее целое, большее $|${a}-${b}|$`}.`,
+              `The boundary values give no triangle: ${big ? `$c$ is the largest integer below $${a}+${b}$` : `$c$ is the smallest integer above $|${a}-${b}|$`}.`,
             ),
-            T(
-              "Perimetr uchinchi tomon bilan birga o'zgaradi.",
-              'Периметр меняется вместе с третьей стороной.',
-              'The perimeter changes together with the third side.',
-            ),
+            S(`$c=${c}$, $P=${a}+${b}+c$`),
           ],
           `${big ? 'Max' : 'Min'}(*[${a}+${b}+c for c in [${ints(1, a + b + 2)}] if Abs(${a}-${b})<c<${a}+${b}])`,
         );
@@ -264,19 +260,19 @@ const triangleIneq: SkillDef = {
           ],
           [
             T(
-              'Bu uchburchak emas, nuqtalar haqidagi masala — tenglikni ham hisobga oling.',
-              'Это задача о точках, а не о треугольнике, — учитывайте и равенство.',
-              'This is about points, not a triangle — equality is allowed.',
+              `Bu uchburchak emas, nuqtalar haqidagi masala: $AB=${a}$, $BC=${b}$ — tenglik ham mumkin.`,
+              `Это задача о точках, а не о треугольнике: $AB=${a}$, $BC=${b}$ — равенство тоже возможно.`,
+              `This is about points, not a triangle: $AB=${a}$, $BC=${b}$ — equality is allowed.`,
             ),
             T(
-              "Uchburchak tengsizligini noqat'iy ko'rinishda yozing.",
-              'Запишите неравенство треугольника в нестрогом виде.',
-              'Write the triangle inequality in its non-strict form.',
+              `Noqat'iy uchburchak tengsizligi: $|${a}-${b}|\\le AC\\le ${a}+${b}$.`,
+              `Нестрогое неравенство треугольника: $|${a}-${b}|\\le AC\\le ${a}+${b}$.`,
+              `The non-strict triangle inequality: $|${a}-${b}|\\le AC\\le ${a}+${b}$.`,
             ),
             T(
-              "Chegaraviy holatda uchala nuqta bir to'g'ri chiziqda yotadi.",
-              'В граничном случае все три точки лежат на одной прямой.',
-              'In the boundary case all three points lie on one line.',
+              `Chegaraviy holatda nuqtalar bir to'g'ri chiziqda: ${big ? '$B$ nuqta $A$ va $C$ orasida' : '$A$ yoki $C$ qolgan ikkitasi orasida'}.`,
+              `В граничном случае точки на одной прямой: ${big ? '$B$ между $A$ и $C$' : '$A$ или $C$ между двумя другими'}.`,
+              `In the boundary case the points are collinear: ${big ? '$B$ between $A$ and $C$' : '$A$ or $C$ between the other two'}.`,
             ),
           ],
           `${big ? 'Max' : 'Min'}(*[c for c in [${ints(0, a + b + 2)}] if Abs(${a}-${b})<=c<=${a}+${b}])`,
@@ -312,19 +308,19 @@ const triangleIneq: SkillDef = {
         ],
         [
           T(
-            'Uchala uchburchak tengsizligini $x$ orqali yozing.',
-            'Запишите все три неравенства треугольника через $x$.',
-            'Write all three triangle inequalities in terms of $x$.',
+            `Uchala tengsizlikni $x$ orqali yozing: $x+(${side2})>${c}$, $x+${c}>${side2}$, $${c}+${side2}>x$.`,
+            `Запишите все три неравенства через $x$: $x+(${side2})>${c}$, $x+${c}>${side2}$, $${c}+${side2}>x$.`,
+            `Write all three inequalities in terms of $x$: $x+(${side2})>${c}$, $x+${c}>${side2}$, $${c}+${side2}>x$.`,
           ),
           T(
-            'Ulardan qaysi biri haqiqatan $x$ ni chegaralashini aniqlang.',
-            'Определите, какое из них действительно ограничивает $x$.',
-            'Find which of them actually restricts $x$.',
+            `Oxirgi ikkitasi doim bajariladi; $x$ ni faqat birinchisi chegaralaydi: $2x>${c}-${d}$.`,
+            `Последние два верны всегда; $x$ ограничивает только первое: $2x>${c}-${d}$.`,
+            `The last two always hold; only the first restricts $x$: $2x>${c}-${d}$.`,
           ),
           T(
-            "Tengsizlik qat'iy: chegaraning o'zi yechim emas.",
-            'Неравенство строгое: сама граница решением не является.',
-            'The inequality is strict: the boundary itself is not a solution.',
+            `$x>${frac(c - d, 2)}$ — tengsizlik qat'iy, chegaraning o'zi yechim emas.`,
+            `$x>${frac(c - d, 2)}$ — неравенство строгое, сама граница решением не является.`,
+            `$x>${frac(c - d, 2)}$ — the inequality is strict, the boundary itself is not a solution.`,
           ),
         ],
         `Min(*[v for v in [${ints(1, c + 2)}] if v+(v+${d})>${c} and v+${c}>v+${d} and ${c}+v+${d}>v])`,
@@ -369,20 +365,16 @@ const triangleIneq: SkillDef = {
           ],
           [
             T(
-              'Yon tomonni $l$ deb belgilang va asosni $l$ orqali ifodalang.',
-              'Обозначьте боковую сторону $l$ и выразите основание через $l$.',
-              'Call the leg $l$ and express the base through $l$.',
+              `Yon tomonni $l$ deb belgilang: asos $${P}-2l$.`,
+              `Обозначьте боковую сторону $l$: основание $${P}-2l$.`,
+              `Call the leg $l$: the base is $${P}-2l$.`,
             ),
             T(
-              "Asos musbat bo'lishi va uchburchak tengsizligi — ikkita shart.",
-              'Два условия: основание положительно и выполняется неравенство треугольника.',
-              'Two conditions: the base is positive and the triangle inequality holds.',
+              `Ikkita shart: asos musbat, $${P}-2l>0$, va yon tomonlar yig'indisi asosdan katta, $2l>${P}-2l$.`,
+              `Два условия: основание положительно, $${P}-2l>0$, и сумма боковых сторон больше основания, $2l>${P}-2l$.`,
+              `Two conditions: a positive base, $${P}-2l>0$, and the legs together exceed the base, $2l>${P}-2l$.`,
             ),
-            T(
-              "Teng yonli uchburchakda yetarli shart: ikki yon tomon yig'indisi asosdan katta.",
-              'Для равнобедренного треугольника достаточно: сумма боковых сторон больше основания.',
-              'For an isosceles triangle it suffices that the two legs together exceed the base.',
-            ),
+            S(`$${frac(P, 4)}<l<${frac(P, 2)}$`),
           ],
           `[(2*l > ${P}-2*l > 0) for l in [${ints(1, P)}]].count(True)`,
         );
@@ -431,20 +423,16 @@ const triangleIneq: SkillDef = {
             ],
             [
               T(
-                'Uchala uchburchak tengsizligini va tomonlarning musbatligini yozing.',
-                'Запишите все три неравенства треугольника и положительность сторон.',
-                'Write all three triangle inequalities and the positivity of the sides.',
+                `Uchburchak tengsizliklari: $(${A})+(${B})>${c}$ va $|(${A})-(${B})|<${c}$; tomonlar musbat: $${A}>0$, $${B}>0$.`,
+                `Неравенства треугольника: $(${A})+(${B})>${c}$ и $|(${A})-(${B})|<${c}$; стороны положительны: $${A}>0$, $${B}>0$.`,
+                `Triangle inequalities: $(${A})+(${B})>${c}$ and $|(${A})-(${B})|<${c}$; positive sides: $${A}>0$, $${B}>0$.`,
               ),
               T(
-                'Ikki tomon ayirmasining moduli uchinchi tomondan kichik — bu ikki tomonlama cheklov beradi.',
-                'Модуль разности двух сторон меньше третьей — это даёт ограничение с двух сторон.',
-                'The absolute difference of two sides is less than the third — this bounds $x$ on both sides.',
+                `Soddalashtiring: $${lin(3, q1 + q2)}>${c}$ va $|${lin(1, q1 - q2)}|<${c}$ — modul $x$ ni ikki tomondan chegaralaydi.`,
+                `Упростите: $${lin(3, q1 + q2)}>${c}$ и $|${lin(1, q1 - q2)}|<${c}$ — модуль ограничивает $x$ с двух сторон.`,
+                `Simplify: $${lin(3, q1 + q2)}>${c}$ and $|${lin(1, q1 - q2)}|<${c}$ — the modulus bounds $x$ on both sides.`,
               ),
-              T(
-                "Hosil bo'lgan oraliqdagi butun sonlarni sanang.",
-                'Посчитайте целые числа в полученном промежутке.',
-                'Count the integers in the resulting interval.',
-              ),
+              S(`$x>${frac(c - q1 - q2, 3)}$, $${-c - q1 + q2}<x<${c - q1 + q2}$`),
             ],
             `[(2*v${sN(q1)}>0 and v${sN(q2)}>0 and 3*v${sN(q1 + q2)}>${c} and Abs(v${sN(q1 - q2)})<${c}) for v in [${ints(lo - 3, hi + 3)}]].count(True)`,
           );
@@ -479,19 +467,19 @@ const triangleIneq: SkillDef = {
         ],
         [
           T(
-            "Medianani o'z uzunligicha davom ettiring.",
-            'Продлите медиану на её длину.',
-            'Extend the median by its own length.',
+            `Medianani o'z uzunligicha $D$ gacha davom ettiring: $ABDC$ — parallelogramm, $CD=AB=${a}$.`,
+            `Продлите медиану на её длину до точки $D$: $ABDC$ — параллелограмм, $CD=AB=${a}$.`,
+            `Extend the median by its own length to $D$: $ABDC$ is a parallelogram, $CD=AB=${a}$.`,
           ),
           T(
-            "Hosil bo'lgan to'rtburchak — parallelogramm; undagi uchburchakka uchburchak tengsizligini qo'llang.",
-            'Получится параллелограмм; примените неравенство треугольника к образовавшемуся треугольнику.',
-            'You get a parallelogram; apply the triangle inequality to the new triangle.',
+            `$ACD$ uchburchakda $AC=${b}$, $CD=${a}$, $AD=2\\,AM$: $${b}-${a}<2\\,AM<${b}+${a}$.`,
+            `В треугольнике $ACD$: $AC=${b}$, $CD=${a}$, $AD=2\\,AM$, поэтому $${b}-${a}<2\\,AM<${b}+${a}$.`,
+            `In triangle $ACD$: $AC=${b}$, $CD=${a}$, $AD=2\\,AM$, so $${b}-${a}<2\\,AM<${b}+${a}$.`,
           ),
           T(
-            "Tengsizlik $2\\,AM$ uchun chiqadi — ikkiga bo'lishni unutmang.",
-            'Неравенство получится для $2\\,AM$ — не забудьте разделить на два.',
-            'The inequality is for $2\\,AM$ — remember to divide by two.',
+            `Ikkiga bo'ling: $${(b - a) / 2}<AM<${(a + b) / 2}$.`,
+            `Разделите на два: $${(b - a) / 2}<AM<${(a + b) / 2}$.`,
+            `Divide by two: $${(b - a) / 2}<AM<${(a + b) / 2}$.`,
           ),
         ],
         `[(Abs(${b}-${a}) < 2*v < ${a}+${b}) for v in [${ints(1, a + b)}]].count(True)`,
@@ -660,19 +648,25 @@ const modulus: SkillDef = {
         ],
         [
           T(
-            "Modul hech qachon manfiy bo'lmaydi.",
-            'Модуль никогда не бывает отрицательным.',
-            'An absolute value is never negative.',
+            `$|${f}|$ hech qachon manfiy bo'lmaydi — eng kichik qiymati $0$.`,
+            `$|${f}|$ никогда не бывает отрицательным — его наименьшее значение $0$.`,
+            `$|${f}|$ is never negative — its smallest value is $0$.`,
           ),
           T(
-            "Qo'shiluvchi son eng kichik qiymat nuqtasiga ta'sir qilmaydi.",
-            'Прибавленное число не влияет на точку минимума.',
-            'The added constant does not move the point of the minimum.',
+            k === 0
+              ? "Qo'shiluvchi son yo'q — minimum modul nolga aylangan nuqtada."
+              : `Qo'shiluvchi $${k}$ eng kichik qiymat nuqtasiga ta'sir qilmaydi.`,
+            k === 0
+              ? 'Слагаемого нет — минимум там, где модуль равен нулю.'
+              : `Слагаемое $${k}$ не влияет на точку минимума.`,
+            k === 0
+              ? 'There is no added constant — the minimum is where the modulus vanishes.'
+              : `The added constant $${k}$ does not move the point of the minimum.`,
           ),
           T(
-            'Modul ichidagi ifodani nolga tenglang.',
-            'Приравняйте подмодульное выражение к нулю.',
-            'Set the expression inside the absolute value to zero.',
+            `Modul ichidagi ifodani nolga tenglang: $${f}=0$.`,
+            `Приравняйте подмодульное выражение к нулю: $${f}=0$.`,
+            `Set the expression inside the absolute value to zero: $${f}=0$.`,
           ),
         ],
         `solve(${a}*x${sN(-b)},x)[0]`,
@@ -781,19 +775,19 @@ const modulus: SkillDef = {
             ],
             [
               T(
-                "O'ng tomon manfiy bo'lishi mumkin emas — shartni yozing.",
-                'Правая часть не может быть отрицательной — запишите условие.',
-                'The right side cannot be negative — write the condition.',
+                `O'ng tomon $${g}$ manfiy bo'lishi mumkin emas — shart: $${g}\\ge0$.`,
+                `Правая часть $${g}$ не может быть отрицательной — условие: $${g}\\ge0$.`,
+                `The right side $${g}$ cannot be negative — the condition is $${g}\\ge0$.`,
               ),
               T(
-                'Modulni ikki usulda oching: ichki ifoda $g$ ga yoki $-g$ ga teng.',
-                'Раскройте модуль двумя способами: подмодульное выражение равно $g$ или $-g$.',
-                'Open the absolute value both ways: the inside equals $g$ or $-g$.',
+                `Modulni ikki usulda oching: $${lin(1, -a)}=${g}$ yoki $${lin(1, -a)}=-(${g})$.`,
+                `Раскройте модуль двумя способами: $${lin(1, -a)}=${g}$ или $${lin(1, -a)}=-(${g})$.`,
+                `Open the absolute value both ways: $${lin(1, -a)}=${g}$ or $${lin(1, -a)}=-(${g})$.`,
               ),
               T(
-                'Har bir topilgan sonni shart bilan tekshiring.',
-                'Проверьте каждый найденный корень условием.',
-                'Check each root against the condition.',
+                `Ildizlar $${x1}$ va $${x2}$ — har birini $${g}\\ge0$ shart bilan tekshiring.`,
+                `Корни $${x1}$ и $${x2}$ — проверьте каждый условием $${g}\\ge0$.`,
+                `The roots are $${x1}$ and $${x2}$ — check each against $${g}\\ge0$.`,
               ),
             ],
             `Max(*[v for v in solve(x${sN(-a)}-(${k}*x${sN(b)}),x)+solve(${a}-x-(${k}*x${sN(b)}),x) if ${k}*v${sN(b)}>=0])`,
@@ -968,19 +962,25 @@ const modulus: SkillDef = {
           ],
           [
             T(
-              "Modullar ichidagi ifodalarning nollarini toping — ular son o'qini oraliqlarga bo'ladi.",
-              'Найдите нули подмодульных выражений — они делят прямую на промежутки.',
-              'Find the zeros of the expressions inside — they split the line into intervals.',
+              `Modullar ichidagi ifodalarning nollari $x=${a}$ va $x=${b}$ son o'qini uch oraliqqa bo'ladi.`,
+              `Нули подмодульных выражений $x=${a}$ и $x=${b}$ делят прямую на три промежутка.`,
+              `The zeros of the expressions inside, $x=${a}$ and $x=${b}$, split the line into three intervals.`,
             ),
             T(
-              "Geometrik ma'no: $x$ dan ikki nuqtagacha masofalar yig'indisi. Nuqtalar orasida u o'zgarmas.",
-              'Геометрически это сумма расстояний от $x$ до двух точек; между точками она постоянна.',
-              'Geometrically: the sum of distances from $x$ to two points; between the points it is constant.',
+              `Geometrik ma'no: $x$ dan $${a}$ va $${b}$ gacha masofalar yig'indisi; ular orasida u $${b - a}$ ga teng, $${c}$ esa kattaroq.`,
+              `Геометрически это сумма расстояний от $x$ до $${a}$ и $${b}$; между ними она равна $${b - a}$, а $${c}$ больше.`,
+              `Geometrically: the sum of distances from $x$ to $${a}$ and $${b}$; between them it equals $${b - a}$, which is less than $${c}$.`,
             ),
             T(
-              'Har bir chetki oraliqda modullarni ochib, chiziqli tenglamani yeching va ildiz oraliqqa tegishliligini tekshiring.',
-              'На каждом крайнем промежутке раскройте модули, решите линейное уравнение и проверьте, что корень лежит в промежутке.',
-              'On each outer interval open the absolute values, solve the linear equation and check the root lies in that interval.',
+              big
+                ? `$x>${b}$ da modullarni oching: $2x${sN(-(a + b))}=${c}$.`
+                : `$x<${a}$ da modullarni oching: $${a + b}-2x=${c}$.`,
+              big
+                ? `При $x>${b}$ раскройте модули: $2x${sN(-(a + b))}=${c}$.`
+                : `При $x<${a}$ раскройте модули: $${a + b}-2x=${c}$.`,
+              big
+                ? `For $x>${b}$ open the absolute values: $2x${sN(-(a + b))}=${c}$.`
+                : `For $x<${a}$ open the absolute values: $${a + b}-2x=${c}$.`,
             ),
           ],
           `${big ? 'Max' : 'Min'}(*[v for v in [${ints((a + b - c) / 2 - 2, (a + b + c) / 2 + 2)}] if Abs(v${sN(-a)})+Abs(v${sN(-b)})==${c}])`,
@@ -1084,20 +1084,16 @@ const inverseVariation: SkillDef = {
           [S(`$k=xy=${pN(x1)}\\cdot ${pN(y1)}=${k}$`), S(`$y=\\frac{${k}}{${x2}}=${y2}$`)],
           [
             T(
-              "Teskari proporsionallikda $x$ va $y$ ko'paytmasi o'zgarmas.",
-              'При обратной пропорциональности произведение $x$ и $y$ постоянно.',
-              'In inverse proportion the product of $x$ and $y$ is constant.',
+              `Teskari proporsionallikda $xy$ o'zgarmas: $${pN(x2)}\\cdot y=${pN(x1)}\\cdot ${pN(y1)}$.`,
+              `При обратной пропорциональности $xy$ постоянно: $${pN(x2)}\\cdot y=${pN(x1)}\\cdot ${pN(y1)}$.`,
+              `In inverse proportion $xy$ is constant: $${pN(x2)}\\cdot y=${pN(x1)}\\cdot ${pN(y1)}$.`,
             ),
             T(
-              'Avval $A$ nuqta koordinatalaridan $k$ ni toping.',
-              'Сначала найдите $k$ по координатам точки $A$.',
-              'First find $k$ from the coordinates of $A$.',
+              `Avval $A(${x1}; ${y1})$ dan $k=xy$ ni toping, so'ng uni $${x2}$ ga bo'ling.`,
+              `Сначала найдите $k=xy$ по точке $A(${x1}; ${y1})$, затем разделите его на $${x2}$.`,
+              `First find $k=xy$ from $A(${x1}, ${y1})$, then divide it by $${x2}$.`,
             ),
-            T(
-              "So'ng $k$ ni berilgan $x$ ga bo'ling.",
-              'Затем разделите $k$ на данное $x$.',
-              'Then divide $k$ by the given $x$.',
-            ),
+            S(`$k=${k}$, $y=\\frac{${k}}{${x2}}$`),
           ],
           `(lambda k: k/${pN(x2)})(${x1}*${pN(y1)})`,
         );
@@ -1141,16 +1137,20 @@ const inverseVariation: SkillDef = {
           ],
           [
             T(
-              "Har bir nuqtaning koordinatalarini formulaga qo'yib ko'ring.",
-              'Подставьте координаты каждой точки в формулу.',
-              'Substitute the coordinates of each point.',
+              `$y=${kx(k)}$ $\\iff$ $xy=${k}$ ($x\\ne0$): har bir nuqtada koordinatalarni ko'paytiring.`,
+              `$y=${kx(k)}$ $\\iff$ $xy=${k}$ ($x\\ne0$): перемножьте координаты каждой точки.`,
+              `$y=${kx(k)}$ $\\iff$ $xy=${k}$ ($x\\ne0$): multiply the coordinates of each point.`,
             ),
             T(
-              '$y=\\frac kx$ $\\iff$ $xy=k$ ($x\\ne0$).',
-              '$y=\\frac kx$ $\\iff$ $xy=k$ ($x\\ne0$).',
-              '$y=\\frac kx$ $\\iff$ $xy=k$ ($x\\ne0$).',
+              `Masalan, $${pN(px)}\\cdot ${pN(-py)}=${-k}\\ne${k}$ — bu nuqta grafikda yotmaydi.`,
+              `Например, $${pN(px)}\\cdot ${pN(-py)}=${-k}\\ne${k}$ — эта точка не на графике.`,
+              `For example, $${pN(px)}\\cdot ${pN(-py)}=${-k}\\ne${k}$ — that point is not on the graph.`,
             ),
-            T("Ishoralarga e'tibor bering.", 'Следите за знаками.', 'Watch the signs.'),
+            T(
+              `Ishoralarga e'tibor bering: $k=${k}${k > 0 ? '>' : '<'}0$, demak $x$ va $y$ ${k > 0 ? 'bir xil' : 'har xil'} ishorali.`,
+              `Следите за знаками: $k=${k}${k > 0 ? '>' : '<'}0$, значит, $x$ и $y$ ${k > 0 ? 'одного знака' : 'разных знаков'}.`,
+              `Watch the signs: $k=${k}${k > 0 ? '>' : '<'}0$, so $x$ and $y$ have ${k > 0 ? 'the same sign' : 'opposite signs'}.`,
+            ),
           ],
           `[p[1] for p in [${pts.map((p) => `[${p[0]},${p[1]}]`).join(',')}] if p[0]*p[1]==${k}][0]`,
           String(py),
@@ -1179,20 +1179,16 @@ const inverseVariation: SkillDef = {
         ],
         [
           T(
-            "Tezlik oshsa, vaqt kamayadi — bog'lanish turi qanday?",
-            'Скорость растёт — время уменьшается; какая это зависимость?',
-            'Speed up, time down — what kind of dependence is this?',
+            `Tezlik $${v1}$ dan $${v2}$ km/soatga o'zgaradi, masofa esa o'sha — tezlik va vaqt teskari proporsional.`,
+            `Скорость меняется с $${v1}$ на $${v2}$ км/ч, а расстояние то же — скорость и время обратно пропорциональны.`,
+            `The speed changes from $${v1}$ to $${v2}$ km/h over the same distance — speed and time are inversely proportional.`,
           ),
           T(
-            "Tezlik va vaqt ko'paytmasi — masofa, u o'zgarmaydi.",
-            'Произведение скорости и времени — расстояние, оно не меняется.',
-            'Speed times time is the distance, which does not change.',
+            `Masofa — tezlik va vaqt ko'paytmasi: $${v1}\\cdot ${t1}$ km, u o'zgarmaydi.`,
+            `Расстояние — произведение скорости и времени: $${v1}\\cdot ${t1}$ км, оно не меняется.`,
+            `The distance is speed times time: $${v1}\\cdot ${t1}$ km, and it does not change.`,
           ),
-          T(
-            "Masofani yangi tezlikka bo'ling.",
-            'Разделите расстояние на новую скорость.',
-            'Divide the distance by the new speed.',
-          ),
+          S(`$t=\\frac{${d}}{${v2}}$`),
         ],
         `Rational(${v1}*${t1},${v2})`,
         fracPlain(d, v2),
@@ -1236,25 +1232,25 @@ const inverseVariation: SkillDef = {
             ],
             [
               T(
-                'Kesishish nuqtasida ikkala funksiya qiymati teng.',
-                'В точке пересечения значения функций равны.',
-                'At an intersection point both functions have the same value.',
+                `Kesishish nuqtasida qiymatlar teng: $${kx(k)}=${line}$.`,
+                `В точке пересечения значения равны: $${kx(k)}=${line}$.`,
+                `At an intersection point the values are equal: $${kx(k)}=${line}$.`,
               ),
               T(
-                "Tenglamani $x$ ga ko'paytirib, kvadrat tenglamaga keltiring.",
-                'Умножив на $x$, получите квадратное уравнение.',
-                'Multiply by $x$ to get a quadratic equation.',
+                `$x\\ne0$ ga ko'paytiring: $${poly([m, 'x^2'], [b, 'x'], [-k, ''])}=0$.`,
+                `Умножьте на $x\\ne0$: $${poly([m, 'x^2'], [b, 'x'], [-k, ''])}=0$.`,
+                `Multiply by $x\\ne0$: $${poly([m, 'x^2'], [b, 'x'], [-k, ''])}=0$.`,
               ),
               askX
                 ? T(
-                    "Ildizlar yig'indisini Viet teoremasidan ham tekshirish mumkin.",
-                    'Сумму корней можно проверить по теореме Виета.',
-                    'The sum of the roots can be checked with Vieta.',
+                    `Viyet teoremasi: $x_1+x_2=-\\frac{b}{a}$, bu yerda $a=${m}$.`,
+                    `По теореме Виета $x_1+x_2=-\\frac{b}{a}$, здесь $a=${m}$.`,
+                    `By Vieta $x_1+x_2=-\\frac{b}{a}$, here $a=${m}$.`,
                   )
                 : T(
-                    'Har bir ildiz uchun ordinatani $y=\\frac kx$ dan hisoblang.',
-                    'Для каждого корня найдите ординату из $y=\\frac kx$.',
-                    'For each root compute the ordinate from $y=\\frac kx$.',
+                    `Ildizlar $${x1}$ va $${x2}$; har biri uchun ordinatani $y=${kx(k)}$ dan hisoblang.`,
+                    `Корни $${x1}$ и $${x2}$; для каждого найдите ординату из $y=${kx(k)}$.`,
+                    `The roots are $${x1}$ and $${x2}$; compute each ordinate from $y=${kx(k)}$.`,
                   ),
             ],
             askX
@@ -1293,20 +1289,16 @@ const inverseVariation: SkillDef = {
           ],
           [
             T(
-              "To'g'ri to'rtburchak yuzi $k$ orqali qanday ifodalanadi?",
-              'Как площадь прямоугольника выражается через $k$?',
-              'How is the rectangle area expressed through $k$?',
+              `To'g'ri to'rtburchak tomonlari $|x|$ va $|y|$, yuzi $|xy|=|k|=${S0}$.`,
+              `Стороны прямоугольника $|x|$ и $|y|$, площадь $|xy|=|k|=${S0}$.`,
+              `The rectangle has sides $|x|$ and $|y|$, so its area is $|xy|=|k|=${S0}$.`,
             ),
             T(
-              'Yuz $k$ ning modulini beradi; ishorani chorak aniqlaydi.',
-              'Площадь даёт модуль $k$; знак определяет четверть.',
-              'The area gives $|k|$; the quadrant decides the sign.',
+              `Ishorani chorak aniqlaydi: ${qn} chorakda $x$ va $y$ ${k > 0 ? 'bir xil' : 'har xil'} ishorali.`,
+              `Знак определяет четверть: в ${qn} четверти $x$ и $y$ ${k > 0 ? 'одного знака' : 'разных знаков'}.`,
+              `The quadrant decides the sign: in quadrant ${qn}, $x$ and $y$ have ${k > 0 ? 'the same sign' : 'opposite signs'}.`,
             ),
-            T(
-              '$k$ ni topgach, $y=\\frac{k}{x}$ formuladan foydalaning.',
-              'Найдя $k$, воспользуйтесь формулой $y=\\frac{k}{x}$.',
-              'Once $k$ is known, use $y=\\frac{k}{x}$.',
-            ),
+            S(`$k=${k}$, $y=\\frac{${k}}{${x0}}$`),
           ],
           `Rational(${k},${x0})`,
         );
@@ -1339,19 +1331,19 @@ const inverseVariation: SkillDef = {
         ],
         [
           T(
-            "$k$ ning ishorasi funksiya o'sishi yoki kamayishini aniqlaydi.",
-            'Знак $k$ определяет, возрастает функция или убывает.',
-            'The sign of $k$ decides whether the function increases or decreases.',
+            `$k=${k}${k > 0 ? '>' : '<'}0$: $x>0$ da funksiya ${k > 0 ? 'kamayadi' : "o'sadi"}.`,
+            `$k=${k}${k > 0 ? '>' : '<'}0$: при $x>0$ функция ${k > 0 ? 'убывает' : 'возрастает'}.`,
+            `$k=${k}${k > 0 ? '>' : '<'}0$: for $x>0$ the function ${k > 0 ? 'decreases' : 'increases'}.`,
           ),
           T(
-            'Monoton funksiya kesmada eng katta va eng kichik qiymatlarini kesma uchlarida qabul qiladi.',
-            'Монотонная функция принимает наибольшее и наименьшее значения на концах отрезка.',
-            'A monotonic function takes its extreme values at the ends of the segment.',
+            `Monoton funksiya eng katta va eng kichik qiymatlarini kesma uchlarida — $x=${a}$ va $x=${b}$ da qabul qiladi.`,
+            `Монотонная функция принимает наибольшее и наименьшее значения на концах — при $x=${a}$ и $x=${b}$.`,
+            `A monotonic function takes its extreme values at the ends, $x=${a}$ and $x=${b}$.`,
           ),
           T(
-            'Qaysi uchda ekanini ishoraga qarab tanlang.',
-            'Выберите нужный конец с учётом знака $k$.',
-            'Choose the right end using the sign of $k$.',
+            `Eng ${big ? 'katta' : 'kichik'} qiymat $x=${at}$ da: $y=\\frac{${k}}{${at}}$.`,
+            `${big ? 'Наибольшее' : 'Наименьшее'} значение при $x=${at}$: $y=\\frac{${k}}{${at}}$.`,
+            `The ${big ? 'largest' : 'smallest'} value is at $x=${at}$: $y=\\frac{${k}}{${at}}$.`,
           ),
         ],
         `${big ? 'Max' : 'Min'}(Rational(${k},${a}),Rational(${k},${b}))`,
@@ -1397,20 +1389,16 @@ const inverseVariation: SkillDef = {
           ],
           [
             T(
-              'Nuqta grafikda yotadi — uning koordinatalari tenglamani qanoatlantiradi.',
-              'Точка лежит на графике — её координаты удовлетворяют уравнению.',
-              'The point is on the graph, so its coordinates satisfy the equation.',
+              `Nuqta grafikda yotadi — $x=${px}$, $y=${yv}$ ni qo'ying: $${yv}=\\frac{k}{${px}${sN(-a)}}${sN(b)}$.`,
+              `Точка лежит на графике — подставьте $x=${px}$, $y=${yv}$: $${yv}=\\frac{k}{${px}${sN(-a)}}${sN(b)}$.`,
+              `The point is on the graph — substitute $x=${px}$, $y=${yv}$: $${yv}=\\frac{k}{${px}${sN(-a)}}${sN(b)}$.`,
             ),
             T(
-              "Avval $b$ ni chap tomonga o'tkazing.",
-              'Сначала перенесите $b$ в левую часть.',
-              'First move the constant term to the left.',
+              `Ozod hadni chapga o'tkazing: $${yv}${sN(-b)}=\\frac{k}{${px}${sN(-a)}}$.`,
+              `Перенесите свободный член влево: $${yv}${sN(-b)}=\\frac{k}{${px}${sN(-a)}}$.`,
+              `Move the constant term to the left: $${yv}${sN(-b)}=\\frac{k}{${px}${sN(-a)}}$.`,
             ),
-            T(
-              "Kasrning maxrajiga ko'paytirib, $k$ ni toping.",
-              'Умножьте на знаменатель и найдите $k$.',
-              'Multiply by the denominator to find $k$.',
-            ),
+            S(`$k=${pN(yv - b)}\\cdot ${pN(px - a)}$`),
           ],
           `solve(k/(${px}${sN(-a)})${sN(b)}-${pN(yv)},k)[0]`,
         );
@@ -1451,20 +1439,16 @@ const inverseVariation: SkillDef = {
           ],
           [
             T(
-              'Umumiy nuqtalar soni — tenglamalar sistemasining yechimlari soni.',
-              'Число общих точек — число решений системы.',
-              'The number of common points is the number of solutions of the system.',
+              `Umumiy nuqtalar — $${kx(k)}=${line}$ tenglamaning yechimlari.`,
+              `Общие точки — решения уравнения $${kx(k)}=${line}$.`,
+              `The common points are the solutions of $${kx(k)}=${line}$.`,
             ),
             T(
-              'Kvadrat tenglamaga keltiring va yagona ildiz shartini yozing.',
-              'Сведите к квадратному уравнению и запишите условие единственного корня.',
-              'Reduce to a quadratic and write the condition for a single root.',
+              `$x$ ga ko'paytiring: $${poly([m, 'x^2'], [1, 'cx'], [-k, ''])}=0$ — yagona ildiz uchun diskriminant nolga teng.`,
+              `Умножьте на $x$: $${poly([m, 'x^2'], [1, 'cx'], [-k, ''])}=0$ — для единственного корня дискриминант равен нулю.`,
+              `Multiply by $x$: $${poly([m, 'x^2'], [1, 'cx'], [-k, ''])}=0$ — a single root needs a zero discriminant.`,
             ),
-            T(
-              "Diskriminant nolga teng bo'lishi kerak.",
-              'Дискриминант должен быть равен нулю.',
-              'The discriminant must be zero.',
-            ),
+            S(`$D=c^2-4\\cdot ${pN(m)}\\cdot ${pN(-k)}=c^2-${c * c}$`),
           ],
           `Max(*solve(c**2-4*${pN(m)}*${pN(-k)},c))`,
         );
@@ -1500,19 +1484,19 @@ const inverseVariation: SkillDef = {
           ],
           [
             T(
-              'Avval ikkala nuqtaning ordinatalarini toping.',
-              'Сначала найдите ординаты обеих точек.',
-              'First find the y-coordinates of both points.',
+              `Avval ordinatalarni toping: $y_A=\\frac{${k}}{${x1}}$, $y_B=\\frac{${k}}{${x2}}$.`,
+              `Сначала найдите ординаты: $y_A=\\frac{${k}}{${x1}}$, $y_B=\\frac{${k}}{${x2}}$.`,
+              `First find the ordinates: $y_A=\\frac{${k}}{${x1}}$, $y_B=\\frac{${k}}{${x2}}$.`,
             ),
             T(
-              "Uchi koordinatalar boshida bo'lgan uchburchak yuzi: $S=\\frac12|x_1y_2-x_2y_1|$.",
-              'Площадь треугольника с вершиной в начале координат: $S=\\frac12|x_1y_2-x_2y_1|$.',
-              'A triangle with a vertex at the origin has area $S=\\frac12|x_1y_2-x_2y_1|$.',
+              `Uchi koordinatalar boshida bo'lgan uchburchak yuzi: $S=\\frac12|x_Ay_B-x_By_A|$, $x_A=${x1}$, $x_B=${x2}$.`,
+              `Площадь треугольника с вершиной в начале координат: $S=\\frac12|x_Ay_B-x_By_A|$, $x_A=${x1}$, $x_B=${x2}$.`,
+              `A triangle with a vertex at the origin has area $S=\\frac12|x_Ay_B-x_By_A|$ with $x_A=${x1}$, $x_B=${x2}$.`,
             ),
             T(
-              "Yoki trapetsiya usulidan foydalaning: $x$ o'qiga perpendikulyarlar tushiring.",
-              'Либо используйте трапецию: опустите перпендикуляры на ось $x$.',
-              'Or use a trapezoid: drop perpendiculars to the x-axis.',
+              `$A(${x1}; ${y1})$, $B(${x2}; ${y2})$: $S=\\frac12|${x1}\\cdot ${pN(y2)}-${x2}\\cdot ${pN(y1)}|$.`,
+              `$A(${x1}; ${y1})$, $B(${x2}; ${y2})$: $S=\\frac12|${x1}\\cdot ${pN(y2)}-${x2}\\cdot ${pN(y1)}|$.`,
+              `$A(${x1}, ${y1})$, $B(${x2}, ${y2})$: $S=\\frac12|${x1}\\cdot ${pN(y2)}-${x2}\\cdot ${pN(y1)}|$.`,
             ),
           ],
           `Abs(${x1}*Rational(${k},${x2})-${x2}*Rational(${k},${x1}))/2`,

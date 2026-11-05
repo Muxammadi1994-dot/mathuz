@@ -334,16 +334,16 @@ const nonlinearSystems: SkillDef = {
         ],
         [
           T(
-            "Sistemani to'liq yechish shart emas.",
-            'Решать систему полностью не обязательно.',
-            "You don't need to solve the system completely.",
+            `Sistemani to'liq yechish shart emas: $x^2 + y^2 = ${A}$ va $x + y = ${s}$ dan $xy$ ni to'g'ridan-to'g'ri toping.`,
+            `Решать систему полностью не обязательно: $xy$ находится прямо из $x^2 + y^2 = ${A}$ и $x + y = ${s}$.`,
+            `You don't need to solve the system completely: get $xy$ straight from $x^2 + y^2 = ${A}$ and $x + y = ${s}$.`,
           ),
           T(
-            "Ikkinchi tenglamani kvadratga ko'taring.",
-            'Возведите второе уравнение в квадрат.',
-            'Square the second equation.',
+            `Ikkinchi tenglamani kvadratga ko'taring: $(x + y)^2 = ${par(s)}^2$.`,
+            `Возведите второе уравнение в квадрат: $(x + y)^2 = ${par(s)}^2$.`,
+            `Square the second equation: $(x + y)^2 = ${par(s)}^2$.`,
           ),
-          S('$x^2 + y^2 = (x+y)^2 - 2xy$'),
+          S(`$x^2 + y^2 + 2xy = ${s * s}$, $x^2 + y^2 = ${A}$`),
         ],
         `(lambda t: t[0][0]*t[0][1])(solve([x**2 + y**2 - ${A}, x + y -${pN(s)}], [x, y]))`,
       );
@@ -626,20 +626,20 @@ const geomProg: SkillDef = {
         ],
         [
           T(
-            '$n$-had formulasini eslang.',
-            'Вспомните формулу $n$-го члена.',
-            'Recall the $n$-th term formula.',
+            `$n$-had formulasi: $b_n = b_1 q^{n-1}$, bu yerda $b_1 = ${b1}$, $q = ${q}$.`,
+            `Формула $n$-го члена: $b_n = b_1 q^{n-1}$, здесь $b_1 = ${b1}$, $q = ${q}$.`,
+            `The $n$-th term formula: $b_n = b_1 q^{n-1}$ with $b_1 = ${b1}$, $q = ${q}$.`,
           ),
           T(
-            `Daraja ko'rsatkichi $n - 1 = ${n - 1}$.`,
-            `Показатель степени $n - 1 = ${n - 1}$.`,
-            `The exponent is $n - 1 = ${n - 1}$.`,
+            `Daraja ko'rsatkichi $n - 1 = ${n - 1}$: $b_{${n}} = ${b1}\\cdot ${par(q)}^{${n - 1}}$.`,
+            `Показатель степени $n - 1 = ${n - 1}$: $b_{${n}} = ${b1}\\cdot ${par(q)}^{${n - 1}}$.`,
+            `The exponent is $n - 1 = ${n - 1}$: $b_{${n}} = ${b1}\\cdot ${par(q)}^{${n - 1}}$.`,
           ),
           q < 0
             ? T(
-                'Manfiy sonning juft darajasi musbat, toq darajasi manfiy.',
-                'Чётная степень отрицательного числа положительна, нечётная — отрицательна.',
-                'An even power of a negative number is positive, an odd power negative.',
+                `$${par(q)}^{${n - 1}} = ${q ** (n - 1)}$ — manfiy sonning ${(n - 1) % 2 === 0 ? 'juft darajasi musbat' : 'toq darajasi manfiy'}.`,
+                `$${par(q)}^{${n - 1}} = ${q ** (n - 1)}$ — ${(n - 1) % 2 === 0 ? 'чётная' : 'нечётная'} степень отрицательного числа ${(n - 1) % 2 === 0 ? 'положительна' : 'отрицательна'}.`,
+                `$${par(q)}^{${n - 1}} = ${q ** (n - 1)}$ — an ${(n - 1) % 2 === 0 ? 'even' : 'odd'} power of a negative number is ${(n - 1) % 2 === 0 ? 'positive' : 'negative'}.`,
               )
             : S(`$${q}^{${n - 1}} = ${q ** (n - 1)}$`),
         ],
@@ -669,13 +669,17 @@ const geomProg: SkillDef = {
         ],
         [
           T(
-            'Ikki hadning nisbati maxrajning darajasi.',
-            'Отношение двух членов — степень знаменателя.',
-            'The ratio of two terms is a power of $q$.',
+            `Ikki hadning nisbati maxrajning darajasi: $\\frac{b_5}{b_2} = \\frac{${b5}}{${b2}}$.`,
+            `Отношение двух членов — степень знаменателя: $\\frac{b_5}{b_2} = \\frac{${b5}}{${b2}}$.`,
+            `The ratio of two terms is a power of $q$: $\\frac{b_5}{b_2} = \\frac{${b5}}{${b2}}$.`,
           ),
-          S('$\\frac{b_5}{b_2} = q^{5-2} = q^3$'),
+          S(`$q^{5-2} = q^3 = ${q ** 3}$`),
           askFirst
-            ? T('$b_1 = b_2 : q$.', '$b_1 = b_2 : q$.', '$b_1 = b_2 / q$.')
+            ? T(
+                `$b_1 = b_2 : q = ${b2} : q$.`,
+                `$b_1 = b_2 : q = ${b2} : q$.`,
+                `$b_1 = b_2 / q = ${b2} / q$.`,
+              )
             : T(
                 `$b_2$ dan $${n - 2}$ marta $q$ ga ko'paytiring.`,
                 `Умножьте $b_2$ на $q$ ещё $${n - 2}$ раз.`,
@@ -1372,11 +1376,11 @@ function areaSAS(r: Rng): Draft {
     ],
     [
       T(
-        'Ikki tomon va ular orasidagi burchak orqali yuza formulasini eslang.',
-        'Вспомните формулу площади через две стороны и угол между ними.',
-        'Recall the area formula with two sides and the included angle.',
+        `Ikki tomon $${a}$, $${b}$ va ular orasidagi $${C}^\\circ$ burchak orqali yuza formulasini eslang.`,
+        `Вспомните формулу площади через две стороны $${a}$, $${b}$ и угол $${C}^\\circ$ между ними.`,
+        `Recall the area formula with the two sides $${a}$, $${b}$ and the included angle $${C}^\\circ$.`,
       ),
-      S('$S = \\frac{1}{2}ab\\sin C$'),
+      S(`$S = \\frac{1}{2}ab\\sin C = \\frac{1}{2}\\cdot ${a}\\cdot ${b}\\cdot\\sin ${C}^\\circ$`),
       C === 150
         ? S('$\\sin 150^\\circ = \\sin(180^\\circ - 30^\\circ) = \\frac{1}{2}$')
         : S('$\\sin 30^\\circ = \\frac{1}{2}$'),
@@ -1624,16 +1628,20 @@ const regularPolygons: SkillDef = {
           ],
           [
             T(
-              'Avval tashqi burchakni toping.',
-              'Сначала найдите внешний угол.',
-              'First find the exterior angle.',
+              `Avval tashqi burchakni toping: $180^\\circ - ${intA}^\\circ$.`,
+              `Сначала найдите внешний угол: $180^\\circ - ${intA}^\\circ$.`,
+              `First find the exterior angle: $180^\\circ - ${intA}^\\circ$.`,
             ),
             T(
-              'Tomonlar soni $n = 360^\\circ : \\text{tashqi burchak}$.',
-              'Число сторон $n = 360^\\circ : \\text{внешний угол}$.',
-              'Number of sides $n = 360^\\circ / \\text{exterior angle}$.',
+              `Tomonlar soni $n = 360^\\circ : ${180 - intA}^\\circ$.`,
+              `Число сторон $n = 360^\\circ : ${180 - intA}^\\circ$.`,
+              `Number of sides $n = 360^\\circ / ${180 - intA}^\\circ$.`,
             ),
-            S('$\\frac{n(n-3)}{2}$'),
+            T(
+              `$n = ${n}$; diagonallar soni $\\frac{n(n-3)}{2}$.`,
+              `$n = ${n}$; число диагоналей $\\frac{n(n-3)}{2}$.`,
+              `$n = ${n}$; the number of diagonals is $\\frac{n(n-3)}{2}$.`,
+            ),
           ],
           `(lambda k: k*(k - 3)/2)(360/(180 - Rational(${180 * (n - 2)}, ${n})))`,
         );
@@ -1682,12 +1690,12 @@ const regularPolygons: SkillDef = {
           ],
           hints: [
             T(
-              'Markazni uchlar bilan tutashtiring.',
-              'Соедините центр с вершинами.',
-              'Join the centre to the vertices.',
+              `Markazni uchlar bilan tutashtiring: tomoni $${2 * k}$ bo'lgan oltita teng tomonli uchburchak hosil bo'ladi.`,
+              `Соедините центр с вершинами: получится шесть равносторонних треугольников со стороной $${2 * k}$.`,
+              `Join the centre to the vertices: you get six equilateral triangles with side $${2 * k}$.`,
             ),
-            S('$S_{\\triangle} = \\frac{a^2\\sqrt{3}}{4}$'),
-            S('$S = \\frac{3\\sqrt{3}}{2}a^2$'),
+            S(`$S_{\\triangle} = \\frac{a^2\\sqrt{3}}{4}$, $a = ${2 * k}$`),
+            S(`$S = 6\\cdot\\frac{${2 * k}^2\\sqrt{3}}{4}$`),
           ],
           ver: `6*${2 * k}**2*sqrt(3)/4`,
         },
@@ -1704,9 +1712,9 @@ const regularPolygons: SkillDef = {
             S(`$a = ${rad(k, 3)}$`),
           ],
           hints: [
-            S('$a = 2R\\sin\\frac{180^\\circ}{n}$'),
-            S('$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$'),
-            S('$a = R\\sqrt{3}$'),
+            S(`$a = 2R\\sin\\frac{180^\\circ}{n}$, $R = ${k}$, $n = 3$`),
+            S(`$a = 2\\cdot ${k}\\cdot\\sin 60^\\circ$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$`),
+            S(`$a = R\\sqrt{3}$, $R = ${k}$`),
           ],
           ver: `2*${k}*sin(pi/3)`,
         },
@@ -1728,16 +1736,16 @@ const regularPolygons: SkillDef = {
           ],
           hints: [
             T(
-              'Ichki aylana markazi medianalar kesishish nuqtasi.',
-              'Центр вписанной окружности — точка пересечения медиан.',
-              'The incentre is where the medians meet.',
+              `Tomoni $${6 * k}$ bo'lgan muntazam uchburchakda ichki aylana markazi — medianalar kesishish nuqtasi.`,
+              `В правильном треугольнике со стороной $${6 * k}$ центр вписанной окружности — точка пересечения медиан.`,
+              `In the equilateral triangle with side $${6 * k}$ the incentre is where the medians meet.`,
             ),
             T(
-              '$r$ balandlikning uchdan biri.',
-              '$r$ — треть высоты.',
-              '$r$ is one third of the height.',
+              `$r$ — balandlikning uchdan biri; balandlik $h = \\frac{${6 * k}\\cdot\\sqrt{3}}{2}$.`,
+              `$r$ — треть высоты; высота $h = \\frac{${6 * k}\\cdot\\sqrt{3}}{2}$.`,
+              `$r$ is one third of the height; the height is $h = \\frac{${6 * k}\\cdot\\sqrt{3}}{2}$.`,
             ),
-            S('$r = \\frac{a\\sqrt{3}}{6}$'),
+            S(`$r = \\frac{a\\sqrt{3}}{6} = \\frac{${6 * k}\\sqrt{3}}{6}$`),
           ],
           ver: `${6 * k}/(2*tan(pi/3))`,
         },
@@ -1763,8 +1771,12 @@ const regularPolygons: SkillDef = {
               'Чем является диагональ квадрата для окружности?',
               'What is the diagonal of the square for the circle?',
             ),
-            S('$d = a\\sqrt{2}$'),
-            S('$a = R\\sqrt{2}$'),
+            T(
+              `Diagonal — diametr: $d = 2\\cdot ${k}$; kvadratda $d = a\\sqrt{2}$.`,
+              `Диагональ — это диаметр: $d = 2\\cdot ${k}$; у квадрата $d = a\\sqrt{2}$.`,
+              `The diagonal is the diameter: $d = 2\\cdot ${k}$; for a square $d = a\\sqrt{2}$.`,
+            ),
+            S(`$a = \\frac{${2 * k}}{\\sqrt{2}}$`),
           ],
           ver: `2*${k}*sin(pi/4)`,
         },

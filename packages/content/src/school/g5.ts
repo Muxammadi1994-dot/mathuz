@@ -225,19 +225,55 @@ const naturalOps: SkillDef = {
         ],
         [
           T(
-            'Qaysi amal bajarilishi kerak?',
-            'Какое действие нужно выполнить?',
-            'Which operation is needed?',
+            `$${e}$ da qaysi amal bajariladi: ${op === '+' ? "qo'shish" : op === '-' ? 'ayirish' : op === '*' ? "ko'paytirish" : "bo'lish"}.`,
+            `В $${e}$ нужно выполнить ${op === '+' ? 'сложение' : op === '-' ? 'вычитание' : op === '*' ? 'умножение' : 'деление'}.`,
+            `The operation in $${e}$ is ${op === '+' ? 'addition' : op === '-' ? 'subtraction' : op === '*' ? 'multiplication' : 'division'}.`,
           ),
+          op === '*'
+            ? b % 10 === 0
+              ? T(
+                  `$${a}\\cdot ${b / 10}$ ni hisoblab, oxiriga bitta nol yozing.`,
+                  `Вычислите $${a}\\cdot ${b / 10}$ и припишите один ноль.`,
+                  `Compute $${a}\\cdot ${b / 10}$ and append one zero.`,
+                )
+              : T(
+                  `Ikki qisman ko'paytma: $${a}\\cdot ${Math.floor(b / 10) * 10}$ va $${a}\\cdot ${b % 10}$.`,
+                  `Два неполных произведения: $${a}\\cdot ${Math.floor(b / 10) * 10}$ и $${a}\\cdot ${b % 10}$.`,
+                  `Two partial products: $${a}\\cdot ${Math.floor(b / 10) * 10}$ and $${a}\\cdot ${b % 10}$.`,
+                )
+            : op === ':'
+              ? T(
+                  `$${a}$ ni $${b}$ ga burchak usulida chapdan boshlab bo'ling.`,
+                  `Делите $${a}$ на $${b}$ уголком, начиная слева.`,
+                  `Divide $${a}$ by $${b}$ by long division, starting from the left.`,
+                )
+              : T(
+                  `$${a}$ va $${b}$ ni xonalar bo'yicha ustun qilib yozing.`,
+                  `Запишите $${a}$ и $${b}$ столбиком по разрядам.`,
+                  `Write $${a}$ and $${b}$ in columns by place value.`,
+                ),
           T(
-            "Sonlarni xonalar bo'yicha ustun qilib yozing.",
-            'Запишите числа столбиком по разрядам.',
-            'Write the numbers in columns by place value.',
-          ),
-          T(
-            "Birliklardan boshlang va o'tkazishni unutmang.",
-            'Начните с единиц и не забудьте перенос.',
-            'Start with the ones and remember carrying/borrowing.',
+            op === '+'
+              ? `Birliklardan boshlang: $${a % 10}+${b % 10}$ — o'tkazishni unutmang.`
+              : op === '-'
+                ? `Birliklardan boshlang: $${a % 10}-${b % 10}$ — yetmasa, o'nlikdan qarz oling.`
+                : op === '*'
+                  ? `Natijani $${b}$ ga bo'lib tekshiring: $${a}$ chiqishi kerak.`
+                  : `Natijani $${b}$ ga ko'paytirib tekshiring: $${a}$ chiqishi kerak.`,
+            op === '+'
+              ? `Начните с единиц: $${a % 10}+${b % 10}$ — не забудьте перенос.`
+              : op === '-'
+                ? `Начните с единиц: $${a % 10}-${b % 10}$ — если не хватает, займите десяток.`
+                : op === '*'
+                  ? `Проверьте делением результата на $${b}$: должно получиться $${a}$.`
+                  : `Проверьте умножением результата на $${b}$: должно получиться $${a}$.`,
+            op === '+'
+              ? `Start with the ones: $${a % 10}+${b % 10}$ — remember carrying.`
+              : op === '-'
+                ? `Start with the ones: $${a % 10}-${b % 10}$ — borrow a ten if needed.`
+                : op === '*'
+                  ? `Check by dividing the result by $${b}$: you should get $${a}$.`
+                  : `Check by multiplying the result by $${b}$: you should get $${a}$.`,
           ),
         ],
         vs,
@@ -360,9 +396,9 @@ const naturalOps: SkillDef = {
         ],
         [
           T(
-            "Avval jami o'quvchilar sonini toping.",
-            'Сначала найдите общее число учеников.',
-            'First find the total number of pupils.',
+            `Avval jami o'quvchilar sonini toping: $${c}\\cdot ${s}$.`,
+            `Сначала найдите общее число учеников: $${c}\\cdot ${s}$.`,
+            `First find the total number of pupils: $${c}\\cdot ${s}$.`,
           ),
           T(
             `Jami sonni $${k}$ ga qoldiqli bo'ling.`,
@@ -807,9 +843,9 @@ const divisibility: SkillDef = {
           ),
           T(`Belgi: ${ru0}.`, `Признак: ${ru1}.`, `Rule: ${ru2}.`),
           T(
-            "Har bir sonni belgi bo'yicha tekshiring.",
-            'Проверьте каждое число по признаку.',
-            'Test each number against the rule.',
+            `$${list}$ sonlarining har birini belgi bo'yicha tekshiring.`,
+            `Проверьте по признаку каждое из чисел $${list}$.`,
+            `Test each of $${list}$ against the rule.`,
           ),
         ],
         `${c} + ${c} - ${k}*floor(Rational(${c}, ${k}))`,
@@ -1393,9 +1429,9 @@ const fractionReduce: SkillDef = {
         ],
         [
           T(
-            "Surat va maxrajni qaysi songa bo'lish mumkin?",
-            'На какое число делятся и числитель, и знаменатель?',
-            'Which number divides both numerator and denominator?',
+            `$${a}$ va $${b}$ ni qaysi songa bo'lish mumkin?`,
+            `На какое число делятся и $${a}$, и $${b}$?`,
+            `Which number divides both $${a}$ and $${b}$?`,
           ),
           T('Ularning EKUBini toping.', 'Найдите их НОД.', 'Find their GCD.'),
           T(`Ikkalasini $${k}$ ga bo'ling.`, `Разделите оба на $${k}$.`, `Divide both by $${k}$.`),
@@ -1493,9 +1529,9 @@ const fractionReduce: SkillDef = {
         ],
         [
           T(
-            'Chap kasrni qisqartirib oling.',
-            'Сначала сократите левую дробь.',
-            'Simplify the left fraction first.',
+            `Avval $${fr(A, B)}$ ni qisqartirib oling.`,
+            `Сначала сократите дробь $${fr(A, B)}$.`,
+            `Simplify $${fr(A, B)}$ first.`,
           ),
           T(
             `Maxraj $${b}$ dan $${c}$ ga necha marta ortdi?`,
@@ -1909,19 +1945,19 @@ const decimalOps: SkillDef = {
         ],
         [
           T(
-            'Vergullarni bir ustunga tekislang.',
-            'Выровняйте запятые в один столбик.',
-            'Line up the decimal points in one column.',
+            `$${dc(P / 100)}$ va $${dc(Q / 100)}$ ning vergullarini bir ustunga tekislang.`,
+            `Выровняйте запятые чисел $${dc(P / 100)}$ и $${dc(Q / 100)}$ в один столбик.`,
+            `Line up the decimal points of $${dp(P / 100)}$ and $${dp(Q / 100)}$ in one column.`,
           ),
           T(
-            "Kam xonali songa oxiridan nol qo'shing.",
-            'Допишите нули к числу с меньшим числом знаков.',
-            'Pad the shorter decimal with zeros.',
+            `Kam xonali songa oxiridan nol qo'shing: $${(P / 100).toFixed(2).replace('.', '{,}')} ${sym} ${(Q / 100).toFixed(2).replace('.', '{,}')}$.`,
+            `Допишите нули к числу с меньшим числом знаков: $${(P / 100).toFixed(2).replace('.', '{,}')} ${sym} ${(Q / 100).toFixed(2).replace('.', '{,}')}$.`,
+            `Pad the shorter decimal with zeros: $${(P / 100).toFixed(2)} ${sym} ${(Q / 100).toFixed(2)}$.`,
           ),
           T(
-            plus ? "Natural sonlar kabi qo'shing." : 'Natural sonlar kabi ayiring.',
-            plus ? 'Сложите как натуральные числа.' : 'Вычтите как натуральные числа.',
-            plus ? 'Add as whole numbers.' : 'Subtract as whole numbers.',
+            `${plus ? "Natural sonlar kabi qo'shing" : 'Natural sonlar kabi ayiring'}: $${P} ${sym} ${Q}$, so'ng o'ngdan $2$ ta raqamni ajrating.`,
+            `${plus ? 'Сложите' : 'Вычтите'} как натуральные числа: $${P} ${sym} ${Q}$, затем отделите $2$ цифры справа.`,
+            `${plus ? 'Add' : 'Subtract'} as whole numbers: $${P} ${sym} ${Q}$, then mark off $2$ places from the right.`,
           ),
         ],
         `Rational(${P}, 100) ${sym} Rational(${Q}, 100)`,
@@ -1953,14 +1989,14 @@ const decimalOps: SkillDef = {
           ],
           [
             T(
-              "Avval vergullarga e'tibor bermay ko'paytiring.",
-              'Сначала перемножьте, не обращая внимания на запятые.',
-              'First multiply ignoring the decimal points.',
+              `Avval vergullarga e'tibor bermay ko'paytiring: $${A}\\cdot ${B}$.`,
+              `Сначала перемножьте, не обращая внимания на запятые: $${A}\\cdot ${B}$.`,
+              `First multiply ignoring the decimal points: $${A}\\cdot ${B}$.`,
             ),
             T(
-              "Har bir ko'paytuvchida verguldan keyin nechta raqam bor?",
-              'Сколько цифр после запятой в каждом множителе?',
-              'How many decimal places does each factor have?',
+              `$${dc(A / 10)}$ va $${dc(B / 10)}$ da verguldan keyin nechta raqam bor?`,
+              `Сколько цифр после запятой в $${dc(A / 10)}$ и в $${dc(B / 10)}$?`,
+              `How many decimal places do $${dp(A / 10)}$ and $${dp(B / 10)}$ have?`,
             ),
             T(
               "Javobda o'ngdan $2$ ta raqamni vergul bilan ajrating.",

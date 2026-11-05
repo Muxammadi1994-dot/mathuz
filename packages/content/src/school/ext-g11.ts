@@ -136,9 +136,9 @@ function extremumParam(r: Rng): Draft {
     ],
     [
       T(
-        'Ekstremum nuqtasida hosila nolga teng (zaruriy shart).',
-        'В точке экстремума производная равна нулю (необходимое условие).',
-        'At an extremum point the derivative is zero (necessary condition).',
+        `Ekstremum nuqtasida hosila nolga teng (zaruriy shart): $f(x)=${f}$ uchun $f'(${x0})=0$.`,
+        `В точке экстремума производная равна нулю (необходимое условие): для $f(x)=${f}$ $f'(${x0})=0$.`,
+        `At an extremum point the derivative is zero (necessary condition): for $f(x)=${f}$, $f'(${x0})=0$.`,
       ),
       T(
         `$f'(x)$ ni toping va $x=${x0}$ ni qo'ying.`,
@@ -407,9 +407,9 @@ const integralArea: SkillDef = {
               'Antiderivative: $\\int x^2dx=\\frac{x^3}{3}$, $\\int c\\,dx=cx$.',
             ),
             T(
-              `$F(${b})-F(0)$ ni hisoblang.`,
-              `Вычислите $F(${b})-F(0)$.`,
-              `Compute $F(${b})-F(0)$.`,
+              `$F(x)=${F}$; $F(${b})-F(0)$ ni hisoblang.`,
+              `$F(x)=${F}$; вычислите $F(${b})-F(0)$.`,
+              `$F(x)=${F}$; compute $F(${b})-F(0)$.`,
             ),
           ],
           `(${a}*x**2+${c}).integrate((x,0,${b}))`,
@@ -1130,16 +1130,20 @@ const dispersion: SkillDef = {
           ),
         ],
         [
-          T("Avval o'rta qiymatni toping.", 'Сначала найдите среднее.', 'First find the mean.'),
           T(
-            "Har bir sondan o'rta qiymatni ayiring va kvadratga oshiring.",
-            'Вычтите среднее из каждого числа и возведите в квадрат.',
-            'Subtract the mean from each value and square it.',
+            `Avval o'rta qiymat: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${n}}$.`,
+            `Сначала среднее: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${n}}$.`,
+            `First the mean: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${n}}$.`,
           ),
           T(
-            `Kvadratlar yig'indisini $n=${n}$ ga bo'ling.`,
-            `Разделите сумму квадратов на $n=${n}$.`,
-            `Divide the sum of squares by $n=${n}$.`,
+            `Har bir sondan $${m}$ ni ayiring: chetlanishlar $${listUz(d)}$ — ularni kvadratga oshiring.`,
+            `Вычтите $${m}$ из каждого числа: отклонения $${listUz(d)}$ — возведите их в квадрат.`,
+            `Subtract $${m}$ from each value: the deviations are $${listEn(d)}$ — square them.`,
+          ),
+          T(
+            `Kvadratlar yig'indisi $${ss}$ ni $n=${n}$ ga bo'ling.`,
+            `Разделите сумму квадратов $${ss}$ на $n=${n}$.`,
+            `Divide the sum of squares $${ss}$ by $n=${n}$.`,
           ),
         ],
         meanSqVerify(vals),
@@ -1172,16 +1176,20 @@ const dispersion: SkillDef = {
             Z(`$\\sigma=\\sqrt{${D}}=${sd * sc}$`),
           ],
           [
-            T("O'rta qiymatni hisoblang.", 'Вычислите среднее.', 'Compute the mean.'),
             T(
-              "Dispersiyani toping: chetlanishlar kvadratlarining o'rtachasi.",
-              'Найдите дисперсию: среднее квадратов отклонений.',
-              'Find the variance: the mean of squared deviations.',
+              `O'rta qiymat: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${vals.length}}=${m}$.`,
+              `Среднее: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${vals.length}}=${m}$.`,
+              `The mean: $\\bar x=\\frac{${vals.reduce((s, x) => s + x, 0)}}{${vals.length}}=${m}$.`,
             ),
             T(
-              '$\\sigma=\\sqrt D$ — dispersiyadan ildiz chiqaring.',
-              '$\\sigma=\\sqrt D$ — извлеките корень из дисперсии.',
-              '$\\sigma=\\sqrt D$ — take the square root of the variance.',
+              `Chetlanishlar $${listUz(devs)}$; dispersiya — ularning kvadratlari o'rtachasi: $D=\\frac{${ss}}{${vals.length}}$.`,
+              `Отклонения $${listUz(devs)}$; дисперсия — среднее их квадратов: $D=\\frac{${ss}}{${vals.length}}$.`,
+              `Deviations $${listEn(devs)}$; the variance is the mean of their squares: $D=\\frac{${ss}}{${vals.length}}$.`,
+            ),
+            T(
+              `$D=${D}$, $\\sigma=\\sqrt D$ — dispersiyadan ildiz chiqaring.`,
+              `$D=${D}$, $\\sigma=\\sqrt D$ — извлеките корень из дисперсии.`,
+              `$D=${D}$, $\\sigma=\\sqrt D$ — take the square root of the variance.`,
             ),
           ],
           `sqrt(${meanSqVerify(vals)})`,
@@ -1209,20 +1217,16 @@ const dispersion: SkillDef = {
           ],
           [
             T(
-              'Dispersiya xossalarini eslang.',
-              'Вспомните свойства дисперсии.',
-              'Recall the properties of variance.',
+              `$D(X+b)=D(X)$: ${b === 0 ? "qo'shiluvchi yo'q" : `qo'shiluvchi $${b}$ tarqoqlikni o'zgartirmaydi`}, $D(${lin})=D(${a === 1 ? '' : a === -1 ? '-' : a}X)$.`,
+              `$D(X+b)=D(X)$: ${b === 0 ? 'слагаемого нет' : `слагаемое $${b}$ не меняет разброс`}, $D(${lin})=D(${a === 1 ? '' : a === -1 ? '-' : a}X)$.`,
+              `$D(X+b)=D(X)$: ${b === 0 ? 'there is no shift' : `adding $${b}$ does not change the spread`}, so $D(${lin})=D(${a === 1 ? '' : a === -1 ? '-' : a}X)$.`,
             ),
             T(
-              "$D(X+b)=D(X)$ — siljitish tarqoqlikni o'zgartirmaydi.",
-              '$D(X+b)=D(X)$ — сдвиг не меняет разброс.',
-              '$D(X+b)=D(X)$ — shifting does not change the spread.',
+              `$D(aX)=a^2D(X)$ — ko'paytuvchi $${a}$ kvadrat bilan chiqadi.`,
+              `$D(aX)=a^2D(X)$ — множитель $${a}$ выносится в квадрате.`,
+              `$D(aX)=a^2D(X)$ — the factor $${a}$ comes out squared.`,
             ),
-            T(
-              "$D(aX)=a^2D(X)$ — ko'paytuvchi kvadrat bilan chiqadi.",
-              '$D(aX)=a^2D(X)$ — множитель выносится в квадрате.',
-              '$D(aX)=a^2D(X)$ — the factor comes out squared.',
-            ),
+            Z(`$${pr(a)}^2\\cdot${D}$`),
           ],
           `${pN(a)}**2*${D}`,
         );
@@ -1300,16 +1304,16 @@ const dispersion: SkillDef = {
           ],
           [
             T(
-              "Ehtimollar yig'indisi $1$ ga teng — $p$ ni toping.",
-              'Сумма вероятностей равна $1$ — найдите $p$.',
-              'The probabilities sum to $1$ — find $p$.',
+              `Ehtimollar yig'indisi $1$ ga teng: $p=1-${dc(p1 / 10)}-${dc(p2 / 10)}$.`,
+              `Сумма вероятностей равна $1$: $p=1-${dc(p1 / 10)}-${dc(p2 / 10)}$.`,
+              `The probabilities sum to $1$: $p=1-${fmt(p1 / 10)}-${fmt(p2 / 10)}$.`,
             ),
+            Z(`$M(X)=\\sum p_ix_i$, $M(X^2)=\\sum p_ix_i^2$ — $x_i$: $${x1}$, $${x2}$, $${x3}$`),
             T(
-              '$M(X)=\\sum p_ix_i$, $M(X^2)=\\sum p_ix_i^2$.',
-              '$M(X)=\\sum p_ix_i$, $M(X^2)=\\sum p_ix_i^2$.',
-              '$M(X)=\\sum p_ix_i$, $M(X^2)=\\sum p_ix_i^2$.',
+              `$M(X)=${dc(M10 / 10)}$, $M(X^2)=${dc(E2 / 10)}$; $D(X)=M(X^2)-M^2(X)$.`,
+              `$M(X)=${dc(M10 / 10)}$, $M(X^2)=${dc(E2 / 10)}$; $D(X)=M(X^2)-M^2(X)$.`,
+              `$M(X)=${fmt(M10 / 10)}$, $M(X^2)=${fmt(E2 / 10)}$; $D(X)=M(X^2)-M^2(X)$.`,
             ),
-            T('$D(X)=M(X^2)-M^2(X)$.', '$D(X)=M(X^2)-M^2(X)$.', '$D(X)=M(X^2)-M^2(X)$.'),
           ],
           `Rational(${E2},10)-Rational(${M10},10)**2`,
         );
@@ -1737,9 +1741,9 @@ const finance: SkillDef = {
             'Set up $S\\left(1+\\frac{p}{100}\\right)^2=F$.',
           ),
           T(
-            "Ikkala tomonni $S$ ga bo'ling.",
-            'Разделите обе части на $S$.',
-            'Divide both sides by $S$.',
+            `Ikkala tomonni $S=${g3(S)}$ ga bo'ling: $\\left(1+\\frac{p}{100}\\right)^2=\\frac{${g3(F)}}{${g3(S)}}$.`,
+            `Разделите обе части на $S=${g3(S)}$: $\\left(1+\\frac{p}{100}\\right)^2=\\frac{${g3(F)}}{${g3(S)}}$.`,
+            `Divide both sides by $S=${g3(S)}$: $\\left(1+\\frac{p}{100}\\right)^2=\\frac{${g3(F)}}{${g3(S)}}$.`,
           ),
           T(
             'Kvadrat ildiz chiqaring (musbat ildiz).',

@@ -74,9 +74,9 @@ const derivative: SkillDef = {
         ],
         [
           T(
-            'Har bir hadni alohida differensiallang.',
-            'Дифференцируйте каждое слагаемое отдельно.',
-            'Differentiate term by term.',
+            `$f(x)=${f}$ ning har bir hadini alohida differensiallang.`,
+            `Дифференцируйте каждое слагаемое $f(x)=${f}$ отдельно.`,
+            `Differentiate $f(x)=${f}$ term by term.`,
           ),
           T(
             "$(x^n)'=nx^{n-1}$, o'zgarmasning hosilasi $0$.",
@@ -84,9 +84,9 @@ const derivative: SkillDef = {
             "$(x^n)'=nx^{n-1}$; the derivative of a constant is $0$.",
           ),
           T(
-            `$x=${x0}$ ni $f'(x)$ ga qo'ying.`,
-            `Подставьте $x=${x0}$ в $f'(x)$.`,
-            `Substitute $x=${x0}$ into $f'(x)$.`,
+            `$x=${x0}$ ni $f'(x)=${fp}$ ga qo'ying.`,
+            `Подставьте $x=${x0}$ в $f'(x)=${fp}$.`,
+            `Substitute $x=${x0}$ into $f'(x)=${fp}$.`,
           ),
         ],
         `(${a}*x**3${sN(b)}*x**2${sN(c)}*x${sN(d)}).diff(x).subs(x,${x0})`,
@@ -453,20 +453,26 @@ const derivativeApps: SkillDef = {
         ],
         [
           T(
-            "Urinma tenglamasi: $y=f(x_0)+f'(x_0)(x-x_0)$.",
-            "Уравнение касательной: $y=f(x_0)+f'(x_0)(x-x_0)$.",
-            "Tangent line: $y=f(x_0)+f'(x_0)(x-x_0)$.",
+            `Urinma tenglamasi: $y=f(${x0})+f'(${x0})(x-${pN(x0)})$.`,
+            `Уравнение касательной: $y=f(${x0})+f'(${x0})(x-${pN(x0)})$.`,
+            `Tangent line: $y=f(${x0})+f'(${x0})(x-${pN(x0)})$.`,
           ),
           T(
-            `$f'(${x0})$ va $f(${x0})$ ni hisoblang.`,
-            `Вычислите $f'(${x0})$ и $f(${x0})$.`,
-            `Compute $f'(${x0})$ and $f(${x0})$.`,
+            `$f'(x)=${poly([2 * a, 'x'], [b, ''])}$ — $f'(${x0})$ va $f(${x0})$ ni hisoblang.`,
+            `$f'(x)=${poly([2 * a, 'x'], [b, ''])}$ — вычислите $f'(${x0})$ и $f(${x0})$.`,
+            `$f'(x)=${poly([2 * a, 'x'], [b, ''])}$ — compute $f'(${x0})$ and $f(${x0})$.`,
           ),
-          T(
-            "Qavslarni ochib, $y=kx+m$ ko'rinishiga keltiring.",
-            'Раскройте скобки и приведите к виду $y=kx+m$.',
-            'Expand to the form $y=kx+m$.',
-          ),
+          askK
+            ? T(
+                `$k$ — $x$ oldidagi koeffitsiyent, ya'ni $f'(${x0})$.`,
+                `$k$ — коэффициент при $x$, т. е. $f'(${x0})$.`,
+                `$k$ is the coefficient of $x$, i.e. $f'(${x0})$.`,
+              )
+            : T(
+                `Qavslarni oching: $m=f(${x0})-${pN(x0)}\\cdot f'(${x0})$.`,
+                `Раскройте скобки: $m=f(${x0})-${pN(x0)}\\cdot f'(${x0})$.`,
+                `Expand: $m=f(${x0})-${pN(x0)}\\cdot f'(${x0})$.`,
+              ),
         ],
         askK ? `${sym}.diff(x).subs(x,${x0})` : `(${sym}-x*${sym}.diff(x)).subs(x,${x0})`,
       );
@@ -1054,19 +1060,22 @@ const polyhedra: SkillDef = {
         ],
         [
           T(
-            'Yon sirt uchun apofema (yon yoq balandligi) kerak.',
-            'Для боковой поверхности нужна апофема (высота боковой грани).',
-            'The lateral area needs the slant height (height of a lateral face).',
+            `Yon sirt uchun apofema (yon yoq balandligi) kerak; asos perimetri $P=4\\cdot${a}$.`,
+            `Для боковой поверхности нужна апофема (высота боковой грани); периметр основания $P=4\\cdot${a}$.`,
+            `The lateral area needs the slant height (height of a lateral face); the base perimeter is $P=4\\cdot${a}$.`,
           ),
           T(
-            "Balandlik, apofema va asos tomonining yarmi to'g'ri burchakli uchburchak hosil qiladi.",
-            'Высота, апофема и половина стороны основания образуют прямоугольный треугольник.',
-            'The height, slant height and half the base side form a right triangle.',
+            `Balandlik $${h}$, apofema va asos tomonining yarmi $${u}$ to'g'ri burchakli uchburchak hosil qiladi: $m=\\sqrt{${h}^2+${u}^2}$.`,
+            `Высота $${h}$, апофема и половина стороны основания $${u}$ образуют прямоугольный треугольник: $m=\\sqrt{${h}^2+${u}^2}$.`,
+            `The height $${h}$, the slant height and half the base side $${u}$ form a right triangle: $m=\\sqrt{${h}^2+${u}^2}$.`,
           ),
           T(
-            '$S_{yon}=\\frac12 P\\cdot m$.' + (total ? " Asos yuzini qo'shing." : ''),
-            '$S_{бок}=\\frac12 P\\cdot m$.' + (total ? ' Прибавьте площадь основания.' : ''),
-            '$S_{lat}=\\frac12 P\\cdot m$.' + (total ? ' Add the base area.' : ''),
+            `$m=${m}$, $S_{yon}=\\frac12 P\\cdot m$.` +
+              (total ? ` Asos yuzi $${a}^2$ ni qo'shing.` : ''),
+            `$m=${m}$, $S_{бок}=\\frac12 P\\cdot m$.` +
+              (total ? ` Прибавьте площадь основания $${a}^2$.` : ''),
+            `$m=${m}$, $S_{lat}=\\frac12 P\\cdot m$.` +
+              (total ? ` Add the base area $${a}^2$.` : ''),
           ),
         ],
         `2*${a}*sqrt(${h}**2+${u}**2)${total ? `+${a}**2` : ''}`,
@@ -1098,19 +1107,19 @@ const polyhedra: SkillDef = {
           ],
           [
             T(
-              'Prizmaning katta diagonali asosning katta diagonaliga proyeksiyalanadi.',
-              'Большая диагональ призмы проектируется на большую диагональ основания.',
-              "The prism's longest diagonal projects onto the base's longest diagonal.",
+              `Prizmaning katta diagonali $${d}$ asosning katta diagonaliga proyeksiyalanadi.`,
+              `Большая диагональ призмы $${d}$ проектируется на большую диагональ основания.`,
+              `The prism's longest diagonal $${d}$ projects onto the base's longest diagonal.`,
             ),
             T(
-              'Muntazam oltiburchakning katta diagonali $2a$ ga teng.',
-              'Большая диагональ правильного шестиугольника равна $2a$.',
-              'The long diagonal of a regular hexagon is $2a$.',
+              `Muntazam oltiburchakning katta diagonali $2a=2\\cdot${a}$; balandlik $h=\\sqrt{${d}^2-(2a)^2}$.`,
+              `Большая диагональ правильного шестиугольника $2a=2\\cdot${a}$; высота $h=\\sqrt{${d}^2-(2a)^2}$.`,
+              `The long diagonal of a regular hexagon is $2a=2\\cdot${a}$; the height is $h=\\sqrt{${d}^2-(2a)^2}$.`,
             ),
             T(
-              "Balandlikni Pifagor teoremasidan toping, so'ng $S_{yon}=P\\cdot h$.",
-              'Найдите высоту по теореме Пифагора, затем $S_{бок}=P\\cdot h$.',
-              'Find the height by Pythagoras, then $S_{lat}=P\\cdot h$.',
+              `$h=\\sqrt{${d}^2-${twoA}^2}=${h}$, so'ng $S_{yon}=P\\cdot h$, $P=6\\cdot${a}$.`,
+              `$h=\\sqrt{${d}^2-${twoA}^2}=${h}$, затем $S_{бок}=P\\cdot h$, $P=6\\cdot${a}$.`,
+              `$h=\\sqrt{${d}^2-${twoA}^2}=${h}$, then $S_{lat}=P\\cdot h$ with $P=6\\cdot${a}$.`,
             ),
           ],
           `6*${a}*sqrt(${d * d}-4*${a * a})`,
@@ -1140,19 +1149,19 @@ const polyhedra: SkillDef = {
         ],
         [
           T(
-            'Yon yoqni alohida chizing: asosi $a$, yon tomonlari $l$.',
-            'Нарисуйте боковую грань отдельно: основание $a$, боковые стороны $l$.',
-            'Draw one lateral face: base $a$, equal sides $l$.',
+            `Yon yoqni alohida chizing: asosi $${a}$, yon tomonlari $${l}$.`,
+            `Нарисуйте боковую грань отдельно: основание $${a}$, боковые стороны $${l}$.`,
+            `Draw one lateral face: base $${a}$, equal sides $${l}$.`,
           ),
           T(
-            "Apofema yon yoq asosini teng ikkiga bo'ladi.",
-            'Апофема делит основание боковой грани пополам.',
-            'The slant height bisects the base of the face.',
+            `Apofema yon yoq asosini teng ikkiga bo'ladi: $m=\\sqrt{${l}^2-${u}^2}$.`,
+            `Апофема делит основание боковой грани пополам: $m=\\sqrt{${l}^2-${u}^2}$.`,
+            `The slant height bisects the base of the face: $m=\\sqrt{${l}^2-${u}^2}$.`,
           ),
           T(
-            "To'la sirt = 4 ta yon yoq + kvadrat asos.",
-            'Полная поверхность = 4 боковые грани + квадрат основания.',
-            'Total area = 4 lateral faces + the square base.',
+            `$m=${m}$; to'la sirt = 4 ta yon yoq + kvadrat asos $${a}^2$.`,
+            `$m=${m}$; полная поверхность = 4 боковые грани + квадрат основания $${a}^2$.`,
+            `$m=${m}$; total area = 4 lateral faces + the square base $${a}^2$.`,
           ),
         ],
         `${a * a}+2*${a}*sqrt(${l * l}-${u * u})`,

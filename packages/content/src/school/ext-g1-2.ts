@@ -89,9 +89,9 @@ const money: SkillDef = {
         ],
         [
           T(
-            'Tangalar sonini emas, ularning qiymatini hisoblang.',
-            'Считайте не количество монет, а их достоинство.',
-            'Count the values of the coins, not how many coins there are.',
+            `${k.uz}ning tangalari sonini emas, ularning qiymatini hisoblang.`,
+            `Считайте не количество монет у ${k.gen}, а их достоинство.`,
+            `Count the values of ${k.uz}'s coins, not how many coins there are.`,
           ),
           T(
             "Eng katta tangadan boshlab qo'shing.",
@@ -130,9 +130,9 @@ const money: SkillDef = {
         ],
         [
           T(
-            'Qaysi summa katta: berilgan pulmi yoki narxmi?',
-            'Что больше: отданные деньги или цена?',
-            'Which is bigger: the money paid or the price?',
+            `Qaysi summa katta: ${k.uz} bergan $${paid}$ so'mmi yoki ${o.uz} narxi $${price}$ so'mmi?`,
+            `Что больше: $${paid}$ сумов, которые ${v(k, 'дал')} ${k.ru}, или цена: $${price}$ сумов?`,
+            `Which is bigger: the $${paid}$ sum ${k.uz} paid or the price of the ${o.en[0]}, $${price}$ sum?`,
           ),
           T(
             'Kattasidan kichigini ayiring.',

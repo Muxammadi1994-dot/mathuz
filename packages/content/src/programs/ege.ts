@@ -381,9 +381,9 @@ function annuityDraft(p: number, n: number, k: number, askOver: boolean) {
     ],
     [
       T(
-        `Qarzni har yil oxirida yozing: $S\\cdot b-X$, keyin $(Sb-X)b-X$, …`,
-        `Запишите долг после каждого года: $S\\cdot b-X$, затем $(Sb-X)b-X$, …`,
-        `Write the debt after each year: $S\\cdot b-X$, then $(Sb-X)b-X$, …`,
+        `Qarzni har yil oxirida yozing ($S=${g3(S)}$, $b=${bz}$): $S\\cdot b-X$, keyin $(Sb-X)b-X$, …`,
+        `Запишите долг после каждого года ($S=${g3(S)}$, $b=${bz}$): $S\\cdot b-X$, затем $(Sb-X)b-X$, …`,
+        `Write the debt after each year ($S=${g3(S)}$, $b=${b}$): $S\\cdot b-X$, then $(Sb-X)b-X$, …`,
       ),
       T(
         `$${n}$-yildan keyin qarz nolga teng — $X$ ga nisbatan chiziqli tenglama hosil bo'ladi.`,
@@ -731,9 +731,9 @@ const parameter: SkillDef = {
           ],
           [
             T(
-              `Bosh koeffitsiyent nolga teng bo'lishi mumkinmi?`,
-              `Может ли старший коэффициент быть равен нулю?`,
-              `Can the leading coefficient be zero?`,
+              `$ax^2${pm(b)}x${pm(c)}=0$ da bosh koeffitsiyent $a$ nolga teng bo'lishi mumkinmi?`,
+              `Может ли старший коэффициент $a$ в $ax^2${pm(b)}x${pm(c)}=0$ быть равен нулю?`,
+              `Can the leading coefficient $a$ of $ax^2${pm(b)}x${pm(c)}=0$ be zero?`,
             ),
             T(
               `$a=0$ da tenglama chiziqli bo'ladi — u ham bitta ildizga ega.`,
@@ -741,9 +741,9 @@ const parameter: SkillDef = {
               `For $a=0$ the equation is linear — it also has one root.`,
             ),
             T(
-              `$a\\ne0$ da $D=0$ shartini yozing.`,
-              `При $a\\ne0$ запишите условие $D=0$.`,
-              `For $a\\ne0$ write the condition $D=0$.`,
+              `$a\\ne0$ da $D=0$ shartini yozing: $D=${b * b}-4a\\cdot ${pN(c)}$.`,
+              `При $a\\ne0$ запишите условие $D=0$: $D=${b * b}-4a\\cdot ${pN(c)}$.`,
+              `For $a\\ne0$ write the condition $D=0$: $D=${b * b}-4a\\cdot ${pN(c)}$.`,
             ),
           ],
           `0+solve(Eq(${pN(b)}**2-4*a*${pN(c)},0),a)[0]`,
@@ -1432,14 +1432,14 @@ const numberTheory: SkillDef = {
               `Each zero comes from a pair $2\\cdot5$.`,
             ),
             T(
-              `$5$ ga, $25$ ga, $125$ ga karralilarni alohida sanang.`,
-              `Посчитайте отдельно кратные $5$, $25$, $125$.`,
-              `Count multiples of $5$, $25$, $125$ separately.`,
+              `$1$ dan $${N}$ gacha $5$ ga, $25$ ga, $125$ ga karralilarni alohida sanang.`,
+              `Посчитайте отдельно кратные $5$, $25$, $125$ среди чисел от $1$ до $${N}$.`,
+              `Count the multiples of $5$, $25$, $125$ from $1$ to $${N}$ separately.`,
             ),
             T(
-              `$25$ ga karrali son ikki marta $5$ beradi — shuning uchun yig'indi.`,
-              `Кратное $25$ даёт две пятёрки — поэтому складываем.`,
-              `A multiple of $25$ gives two fives — hence the sum.`,
+              `$25$ ga karrali son ikki marta $5$ beradi — shuning uchun qo'shamiz: $\\lfloor\\frac{${N}}{5}\\rfloor+\\lfloor\\frac{${N}}{25}\\rfloor+\\lfloor\\frac{${N}}{125}\\rfloor$${N >= 625 ? '$+\\dots$' : ''}.`,
+              `Кратное $25$ даёт две пятёрки — поэтому складываем: $\\lfloor\\frac{${N}}{5}\\rfloor+\\lfloor\\frac{${N}}{25}\\rfloor+\\lfloor\\frac{${N}}{125}\\rfloor$${N >= 625 ? '$+\\dots$' : ''}.`,
+              `A multiple of $25$ gives two fives — hence the sum $\\lfloor\\frac{${N}}{5}\\rfloor+\\lfloor\\frac{${N}}{25}\\rfloor+\\lfloor\\frac{${N}}{125}\\rfloor$${N >= 625 ? '$+\\dots$' : ''}.`,
             ),
           ],
           `floor(S(${N})/5)+floor(S(${N})/25)+floor(S(${N})/125)+floor(S(${N})/625)`,
@@ -1480,16 +1480,16 @@ const numberTheory: SkillDef = {
           ],
           [
             T(
-              `Sonni tub ko'paytuvchilarga ajrating.`,
-              `Разложите число на простые множители.`,
-              `Factor the number into primes.`,
+              `$${N}$ ni tub ko'paytuvchilarga ajrating: unda $${p}$, $${q}$, $${s}$ qatnashadi.`,
+              `Разложите $${N}$ на простые множители: в нём участвуют $${p}$, $${q}$, $${s}$.`,
+              `Factor $${N}$ into primes: they are $${p}$, $${q}$, $${s}$.`,
             ),
             T(
-              `Har bir tub son bo'luvchida $0$ dan uning darajasigacha qatnashadi.`,
-              `Каждое простое входит в делитель в степени от $0$ до своей.`,
-              `Each prime enters a divisor with exponent from $0$ up to its own.`,
+              `Har bir tub son bo'luvchida $0$ dan uning darajasigacha qatnashadi: $${N}=${p}^{${al}}\\cdot${q}^{${be}}\\cdot${s}^{${ga}}$.`,
+              `Каждое простое входит в делитель в степени от $0$ до своей: $${N}=${p}^{${al}}\\cdot${q}^{${be}}\\cdot${s}^{${ga}}$.`,
+              `Each prime enters a divisor with exponent from $0$ up to its own: $${N}=${p}^{${al}}\\cdot${q}^{${be}}\\cdot${s}^{${ga}}$.`,
             ),
-            Z(`$(\\alpha+1)(\\beta+1)(\\gamma+1)$`),
+            Z(`$(\\alpha+1)(\\beta+1)(\\gamma+1)=(${al}+1)(${be}+1)(${ga}+1)$`),
           ],
           `(${al}+1)*(${be}+1)*(${ga}+1)`,
         );
@@ -1619,16 +1619,20 @@ const practical: SkillDef = {
             Z(`$${C - P}\\cdot${t}=${g3(value)}$`),
           ],
           [
-            T(`Avval sarfni toping.`, `Сначала найдите расход.`, `First find the consumption.`),
             T(
-              `Sarf = oxirgi ko'rsatkich − birinchi ko'rsatkich.`,
-              `Расход = конечное показание − начальное.`,
-              `Consumption = final reading − initial reading.`,
+              `Avval sarfni toping: to'lov ko'rsatkichning o'zi uchun emas, $${P}$ dan $${C}$ gacha ishlatilgan energiya uchun.`,
+              `Сначала найдите расход: платят не за само показание, а за энергию от $${P}$ до $${C}$.`,
+              `First find the consumption: you pay not for the reading itself but for the energy used from $${P}$ to $${C}$.`,
             ),
             T(
-              `Sarfni narxga ko'paytiring.`,
-              `Умножьте расход на цену.`,
-              `Multiply the consumption by the price.`,
+              `Sarf = oxirgi ko'rsatkich − birinchi ko'rsatkich: $${C}-${P}$.`,
+              `Расход = конечное показание − начальное: $${C}-${P}$.`,
+              `Consumption = final reading − initial reading: $${C}-${P}$.`,
+            ),
+            T(
+              `Sarf $${C - P}$ kVt·soatni narx $${t}$ so'mga ko'paytiring.`,
+              `Умножьте расход $${C - P}$ кВт·ч на цену $${t}$ сум.`,
+              `Multiply the consumption $${C - P}$ kWh by the price $${t}$ sum.`,
             ),
           ],
           `(${C}-${P})*${t}`,
@@ -1845,16 +1849,20 @@ const practical: SkillDef = {
         ],
         [
           T(
-            `Har bir kompaniya uchun narxni alohida hisoblang.`,
-            `Посчитайте стоимость в каждой службе отдельно.`,
-            `Compute the cost for each company separately.`,
+            `$${tt}$ daqiqalik safar narxini har bir kompaniya uchun alohida hisoblang: boshlang'ich to'lov + ortiqcha daqiqalar.`,
+            `Посчитайте стоимость поездки на $${tt}$ минут в каждой службе отдельно: начальная плата + оплата сверх включённых минут.`,
+            `Compute the cost of the $${tt}$-minute trip for each company separately: base fee + the minutes beyond those included.`,
           ),
           T(
-            `Kiritilgan daqiqalarni ayirib, qolganini daqiqa narxiga ko'paytiring.`,
-            `Вычтите включённые минуты, остаток умножьте на цену минуты.`,
-            `Subtract the included minutes and multiply the rest by the per-minute price.`,
+            `Haq to'lanadigan daqiqalar: ${cos.map((o) => `${o.name} — $${tt}${o.k ? `-${o.k}` : ''}$`).join(', ')}; ularni daqiqa narxiga ko'paytiring.`,
+            `Оплачиваемые минуты: ${cos.map((o) => `${o.name} — $${tt}${o.k ? `-${o.k}` : ''}$`).join(', ')}; умножьте их на цену минуты.`,
+            `Paid minutes: ${cos.map((o) => `${o.name} — $${tt}${o.k ? `-${o.k}` : ''}$`).join(', ')}; multiply them by the per-minute price.`,
           ),
-          T(`Uch natijani solishtiring.`, `Сравните три результата.`, `Compare the three results.`),
+          T(
+            `Uch natijani solishtiring, masalan ${cos[0]!.name}: $${g3(cos[0]!.F)}+${cos[0]!.c}\\cdot${Math.max(0, tt - cos[0]!.k)}$.`,
+            `Сравните три результата, например ${cos[0]!.name}: $${g3(cos[0]!.F)}+${cos[0]!.c}\\cdot${Math.max(0, tt - cos[0]!.k)}$.`,
+            `Compare the three results, e.g. ${cos[0]!.name}: $${g3(cos[0]!.F)}+${cos[0]!.c}\\cdot${Math.max(0, tt - cos[0]!.k)}$.`,
+          ),
         ],
         `Min(${cos.map((o) => `${o.F}+${o.c}*Max(0,${tt}-${o.k})`).join(',')})`,
       );
@@ -2026,15 +2034,19 @@ const practical: SkillDef = {
         ],
         [
           T(
-            `Har bir xonaning yuzini toping.`,
-            `Найдите площадь каждой комнаты.`,
-            `Find the area of each room.`,
+            `Har bir xonaning yuzini toping: $${dc(a1)}\\cdot${dc(b1)}$ va $${dc(a2)}\\cdot${dc(b2)}$.`,
+            `Найдите площадь каждой комнаты: $${dc(a1)}\\cdot${dc(b1)}$ и $${dc(a2)}\\cdot${dc(b2)}$.`,
+            `Find the area of each room: $${dp(a1)}\\cdot${dp(b1)}$ and $${dp(a2)}\\cdot${dp(b2)}$.`,
           ),
-          T(`Yuzalarni qo'shing.`, `Сложите площади.`, `Add the areas.`),
           T(
-            `Umumiy yuzani $1$ m² narxiga ko'paytiring.`,
-            `Умножьте общую площадь на цену $1$ м².`,
-            `Multiply the total area by the price per m².`,
+            `Yuzalarni qo'shing: $${dc(a1 * b1)}+${dc(a2 * b2)}$.`,
+            `Сложите площади: $${dc(a1 * b1)}+${dc(a2 * b2)}$.`,
+            `Add the areas: $${dp(a1 * b1)}+${dp(a2 * b2)}$.`,
+          ),
+          T(
+            `Umumiy yuza $${dc(area)}$ m² ni $1$ m² narxi $${g3(P)}$ so'mga ko'paytiring.`,
+            `Умножьте общую площадь $${dc(area)}$ м² на цену $1$ м² — $${g3(P)}$ сум.`,
+            `Multiply the total area $${dp(area)}$ m² by the price $${g3(P)}$ sum per m².`,
           ),
         ],
         `(Rational(${a1 * 2},2)*Rational(${b1 * 2},2)+Rational(${a2 * 2},2)*Rational(${b2 * 2},2))*${P}`,
