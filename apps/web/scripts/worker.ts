@@ -15,6 +15,7 @@ import {
 import { botConfigured } from '../src/lib/telegram/api';
 import { runBot } from '../src/lib/telegram/bot';
 import { runNotifications } from '../src/lib/telegram/notify';
+import { calibrateDifficulty } from '../src/lib/services/calibration';
 
 const IDLE_MS = Number(process.env.WORKER_IDLE_MS ?? 2000);
 /** touched with every heartbeat — the Docker healthcheck reads its age */
@@ -51,6 +52,7 @@ async function main() {
   let lastStaleCheck = 0;
   let lastCleanup = 0;
   let lastNotify = 0;
+  let lastCalibration = 0;
   // the students'/parents' Telegram bot: long polling next to the job loop (only one worker should run it)
   const bot = botConfigured() && process.env.WORKER_TELEGRAM !== 'off';
   if (bot) {
@@ -79,6 +81,11 @@ async function main() {
         console.log(
           `[worker] telegram: ${r.reminders} reminders, ${r.homework} homework, ${r.weekly} weekly`,
         );
+    }
+    if (Date.now() - lastCalibration > 6 * 3_600_000) {
+      lastCalibration = Date.now();
+      const r = await safely('difficulty calibration', () => calibrateDifficulty());
+      if (r?.changed) console.log(`[worker] difficulty re-calibrated for ${r.changed} question(s)`);
     }
     const n = await processDue(5);
     if (n > 0) console.log(`[worker] processed ${n} job(s)`);

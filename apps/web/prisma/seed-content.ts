@@ -79,11 +79,18 @@ export async function seedContent(db: PrismaClient) {
     }
   }
 
-  // Template-generated bank: keep review status if an admin already changed it.
+  // Template-generated bank: keep review status if an admin already changed it, and the difficulty once it was
+  // calibrated from students' answers.
+  const calibrated = new Set(
+    (await db.question.findMany({ where: { calibrated: true }, select: { id: true } })).map(
+      (q) => q.id,
+    ),
+  );
   for (const q of questions) {
+    const data = questionData(q);
     await db.question.upsert({
       where: { id: q.id },
-      update: questionData(q),
+      update: calibrated.has(q.id) ? { ...data, difficulty: undefined } : data,
       create: { id: q.id, ...questionData(q), reviewStatus: q.reviewStatus },
     });
   }

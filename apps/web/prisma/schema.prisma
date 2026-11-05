@@ -378,6 +378,10 @@ model Question {
   tags          String[]
   source        QuestionSource
   reviewStatus  ReviewStatus   @map("review_status")
+  /// difficulty re-computed from students' first attempts (kept by the seed once set)
+  calibrated    Boolean        @default(false)
+  calibN        Int            @default(0) @map("calib_n")
+  calibRate     Float?         @map("calib_rate")
   createdAt     DateTime       @default(now()) @map("created_at")
   skill         Skill          @relation(fields: [skillId], references: [id], onDelete: Cascade)
   attempts      Attempt[]
