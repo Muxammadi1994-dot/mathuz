@@ -17,6 +17,7 @@ import { lesson as l_concept_g2_place_value_ru } from './lessons/concept-g2-plac
 import { lesson as l_concept_g2_place_value_uz } from './lessons/concept-g2-place-value.uz';
 import { lesson as l_concept_g2_time_ru } from './lessons/concept-g2-time.ru';
 import { lesson as l_concept_g2_time_uz } from './lessons/concept-g2-time.uz';
+import { lesson as l_concept_g3_area_rect_ru } from './lessons/concept-g3-area-rect.ru';
 import { lesson as l_concept_g3_area_rect_uz } from './lessons/concept-g3-area-rect.uz';
 import { lesson as l_concept_g3_division_remainder_ru } from './lessons/concept-g3-division-remainder.ru';
 import { lesson as l_concept_g3_division_remainder_uz } from './lessons/concept-g3-division-remainder.uz';
@@ -387,6 +388,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g2_place_value_uz,
   l_concept_g2_time_ru,
   l_concept_g2_time_uz,
+  l_concept_g3_area_rect_ru,
   l_concept_g3_area_rect_uz,
   l_concept_g3_division_remainder_ru,
   l_concept_g3_division_remainder_uz,
