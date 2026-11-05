@@ -38,6 +38,17 @@ cd ~/mathuz && git log --oneline -1 && curl -s "http://localhost:$(grep ^WEB_POR
 - GitHub'ga yangi o'zgarish yuborilgandan keyin taxminan 20 daqiqa kuting (CI tekshiradi va image quradi),
   keyin yangilang.
 
+## GitHub image qura olmasa (CI ishlamayotgan bo'lsa)
+
+Belgisi: yangilash `UPDATE OK` bilan tugaydi, lekin sayt yangilanmaydi (`docker ps` da `web` «Up … hours»).
+Image'ni serverning o'zida qurish (10–20 daqiqa):
+
+```bash
+cd ~/mathuz && BUILD_ON_SERVER=1 nohup bash deploy/update.sh > ~/update.log 2>&1 &
+```
+
+Kuzatish — odatdagidek `tail -f ~/mathuz-update.log`. GitHub tiklangach yana oddiy buyruqqa qayting.
+
 ## Muammo bo'lsa — eski versiyaga qaytish
 
 ```bash

@@ -78,16 +78,27 @@ fi
 # 2. only our own images are pulled (from GitHub). postgres/caddy are already on the server, and Docker Hub
 # is often unreachable from here — pulling them made the whole update fail.
 # A slow or dropped download is retried; --quiet keeps the log readable.
+# BUILD_ON_SERVER=1 (env or deploy/.env): build the images here from the pulled code instead — for when GitHub
+# cannot build them (Actions minutes used up, outage). Slower (10–20 min) and not gated by CI.
+build_here="${BUILD_ON_SERVER:-$(envval BUILD_ON_SERVER)}"
 ok=0
 for attempt in 1 2 3 4 5; do
-  echo "== pulling app images (attempt $attempt)"
-  if $C pull --quiet web verifier; then
-    ok=1
-    break
+  if [ "$build_here" = 1 ]; then
+    echo "== building app images on this server (attempt $attempt; takes 10–20 minutes)"
+    if $C build web verifier; then
+      ok=1
+      break
+    fi
+  else
+    echo "== pulling app images (attempt $attempt)"
+    if $C pull --quiet web verifier; then
+      ok=1
+      break
+    fi
   fi
   sleep $((attempt * 15))
 done
-[ "$ok" = 1 ] || fail "could not download the new images; the site keeps running the previous version"
+[ "$ok" = 1 ] || fail "could not get the new images; the site keeps running the previous version"
 
 # 3. database backup before the new version migrates it
 if [ "${SKIP_BACKUP:-}" = 1 ]; then

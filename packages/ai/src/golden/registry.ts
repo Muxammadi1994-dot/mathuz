@@ -18,8 +18,11 @@ import { lesson as l_concept_g2_place_value_uz } from './lessons/concept-g2-plac
 import { lesson as l_concept_g2_time_ru } from './lessons/concept-g2-time.ru';
 import { lesson as l_concept_g2_time_uz } from './lessons/concept-g2-time.uz';
 import { lesson as l_concept_g3_area_rect_uz } from './lessons/concept-g3-area-rect.uz';
+import { lesson as l_concept_g3_division_remainder_ru } from './lessons/concept-g3-division-remainder.ru';
 import { lesson as l_concept_g3_division_remainder_uz } from './lessons/concept-g3-division-remainder.uz';
+import { lesson as l_concept_g3_fraction_intro_ru } from './lessons/concept-g3-fraction-intro.ru';
 import { lesson as l_concept_g3_fraction_intro_uz } from './lessons/concept-g3-fraction-intro.uz';
+import { lesson as l_concept_g3_times_table_ru } from './lessons/concept-g3-times-table.ru';
 import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-times-table.uz';
 import { lesson as l_concept_g3_units_uz } from './lessons/concept-g3-units.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
@@ -385,8 +388,11 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g2_time_ru,
   l_concept_g2_time_uz,
   l_concept_g3_area_rect_uz,
+  l_concept_g3_division_remainder_ru,
   l_concept_g3_division_remainder_uz,
+  l_concept_g3_fraction_intro_ru,
   l_concept_g3_fraction_intro_uz,
+  l_concept_g3_times_table_ru,
   l_concept_g3_times_table_uz,
   l_concept_g3_units_uz,
   l_concept_g5_decimal_ops_ru,
