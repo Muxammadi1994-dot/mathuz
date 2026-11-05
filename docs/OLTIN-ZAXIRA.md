@@ -36,11 +36,11 @@ yoziladi va `/stage/concept/<conceptId>` sahifasida ko'rsatiladi (`topicId` — 
 Fayl nomi: `packages/ai/src/golden/lessons/concept-<conceptId>.<til>.ts`. Har biri faqat o'z tushunchasini o'rgatadi:
 8 qism (eslash → motivatsiya → kashf qilish → ta'rif/teorema isboti bilan → usul → osondan imtihon darajasigacha
 misollar → tipik xatolar → xulosa), 23–27 qadam, 7–8 savol; geometriya darslarida shakllar, funksiya darslarida grafiklar
-doskada chiziladi. Birinchi 12 tushuncha va keyingi 12 tushuncha (geometriya va imtihonda ko'p uchraydigan mavzular) —
-24 tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor: ruscha versiya tuzilishi (qismlar, doska buyruqlari,
-chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. Uchinchi 12 tushuncha (5–11-sinf: o'nli kasrlar, nisbat,
-manfiy sonlar, daraja, ildiz, chiziqli funksiya, modul, algebraik kasrlar, kvadrat tengsizliklar, sinuslar va kosinuslar
-teoremasi, hosila tatbiqlari, kombinatorika) hozircha faqat o'zbek tilida — jami 36 tushuncha, 60 dars.
+doskada chiziladi. Birinchi 12 tushuncha, keyingi 12 tushuncha (geometriya va imtihonda ko'p uchraydigan mavzular) va
+uchinchi 12 tushuncha (5–11-sinf: o'nli kasrlar, nisbat, manfiy sonlar, daraja, ildiz, chiziqli funksiya, modul,
+algebraik kasrlar, kvadrat tengsizliklar, sinuslar va kosinuslar teoremasi, hosila tatbiqlari, kombinatorika) — jami
+36 tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor, 72 dars: ruscha versiya tuzilishi (qismlar, doska
+buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
@@ -68,20 +68,20 @@ teoremasi, hosila tatbiqlari, kombinatorika) hozircha faqat o'zbek tilida — ja
 | `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari | uz, ru |
 | `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza | uz, ru |
 | `g11-volumes` | `school-g11-s3` | Jismlar hajmi: prizma, piramida, silindr, konus | uz, ru |
-| `g5-decimal-ops` | `school-g5-s4` | O'nli kasrlar ustida amallar | uz |
-| `g6-ratio` | `school-g6-s2` | Nisbat va proporsiya | uz |
-| `g6-rational-ops` | `school-g6-s3` | Musbat va manfiy sonlar ustida amallar | uz |
-| `g7-power-props` | `school-g7-s7` | Natural ko'rsatkichli daraja xossalari | uz |
-| `sat-alg-linear-func` | `school-g7-s3` | Chiziqli funksiya va uning grafigi | uz |
-| `g8-square-roots` | `school-g8-s1` | Kvadrat ildiz | uz |
-| `g8-rational-expr` | `school-g8-s1` | Algebraik kasrlar | uz |
-| `g8-modulus` | `school-g8-s5` | Modul qatnashgan tenglama va tengsizliklar | uz |
-| `g9-quadratic-ineq` | `school-g9-s1` | Kvadrat tengsizliklar | uz |
-| `g9-combinatorics` | `school-g9-s3` | Kombinatorika: o'rin almashtirish, o'rinlashtirish va guruhlash | uz |
-| `g9-sine-cosine-law` | `school-g9-s4` | Sinuslar va kosinuslar teoremasi | uz |
-| `g11-derivative-apps` | `school-g11-s1` | Hosila yordamida funksiyani tekshirish: o'sish, kamayish, ekstremumlar | uz |
+| `g5-decimal-ops` | `school-g5-s4` | O'nli kasrlar ustida amallar | uz, ru |
+| `g6-ratio` | `school-g6-s2` | Nisbat va proporsiya | uz, ru |
+| `g6-rational-ops` | `school-g6-s3` | Musbat va manfiy sonlar ustida amallar | uz, ru |
+| `g7-power-props` | `school-g7-s7` | Natural ko'rsatkichli daraja xossalari | uz, ru |
+| `sat-alg-linear-func` | `school-g7-s3` | Chiziqli funksiya va uning grafigi | uz, ru |
+| `g8-square-roots` | `school-g8-s1` | Kvadrat ildiz | uz, ru |
+| `g8-rational-expr` | `school-g8-s1` | Algebraik kasrlar | uz, ru |
+| `g8-modulus` | `school-g8-s5` | Modul qatnashgan tenglama va tengsizliklar | uz, ru |
+| `g9-quadratic-ineq` | `school-g9-s1` | Kvadrat tengsizliklar | uz, ru |
+| `g9-combinatorics` | `school-g9-s3` | Kombinatorika: o'rin almashtirish, o'rinlashtirish va guruhlash | uz, ru |
+| `g9-sine-cosine-law` | `school-g9-s4` | Sinuslar va kosinuslar teoremasi | uz, ru |
+| `g11-derivative-apps` | `school-g11-s1` | Hosila yordamida funksiyani tekshirish: o'sish, kamayish, ekstremumlar | uz, ru |
 
-## Zaxira holati: 311 dars
+## Zaxira holati: 323 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -96,7 +96,7 @@ teoremasi, hosila tatbiqlari, kombinatorika) hozircha faqat o'zbek tilida — ja
 | Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
 | Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 24 | o'zbek, rus | ✅ |
-| Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 12 | o'zbek | ✅ |
+| Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 24 | o'zbek, rus | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
