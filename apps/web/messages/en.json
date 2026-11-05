@@ -176,7 +176,13 @@
       "learning": "Learning",
       "practiced": "Practiced",
       "mastered": "Mastered"
-    }
+    },
+    "search": "Search a topic or concept…",
+    "nothing": "Nothing found.",
+    "unitProgress": "{done}/{total} mastered",
+    "chapterLesson": "Chapter lesson",
+    "chapterPage": "Chapter page",
+    "conceptLesson": "Lesson"
   },
   "skill": {
     "theory": "Theory",
@@ -788,7 +794,18 @@
     "correct": "Correct",
     "wrong": "Wrong",
     "noQuestions": "The question bank for this program is not filled yet (the mock appears once AI content is generated).",
-    "heading": "{name}"
+    "heading": "{name}",
+    "status": {
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "empty": "Not answered"
+    },
+    "legend": "Correct: {correct} · wrong: {wrong} · not answered: {empty}",
+    "review": "Review your mistakes",
+    "reviewHint": "Open a task: your answer, the right answer and the solution.",
+    "yourAnswer": "Your answer",
+    "rightAnswer": "Right answer",
+    "practiceThis": "Practise this topic"
   },
   "path": {
     "title": "My path",

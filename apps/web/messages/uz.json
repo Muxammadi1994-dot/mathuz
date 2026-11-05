@@ -176,7 +176,13 @@
       "learning": "O'rganilmoqda",
       "practiced": "Mashq qilingan",
       "mastered": "O'zlashtirilgan"
-    }
+    },
+    "search": "Mavzu yoki tushunchani qidirish…",
+    "nothing": "Hech narsa topilmadi.",
+    "unitProgress": "{done}/{total} o'zlashtirilgan",
+    "chapterLesson": "Bob darsi",
+    "chapterPage": "Bob sahifasi",
+    "conceptLesson": "Dars"
   },
   "skill": {
     "theory": "Nazariya",
@@ -788,7 +794,18 @@
     "correct": "To'g'ri",
     "wrong": "Xato",
     "noQuestions": "Bu dastur uchun savollar bazasi hali to'ldirilmagan (AI kontent yaratilgach mock tayyor bo'ladi).",
-    "heading": "{name}"
+    "heading": "{name}",
+    "status": {
+      "correct": "To'g'ri",
+      "wrong": "Xato",
+      "empty": "Javob berilmagan"
+    },
+    "legend": "To'g'ri: {correct} · xato: {wrong} · javob berilmagan: {empty}",
+    "review": "Xatolar ustida ishlash",
+    "reviewHint": "Har bir topshiriqni oching: sizning javobingiz, to'g'ri javob va yechim.",
+    "yourAnswer": "Sizning javobingiz",
+    "rightAnswer": "To'g'ri javob",
+    "practiceThis": "Shu mavzu bo'yicha mashq"
   },
   "path": {
     "title": "Mening yo‘lim",

@@ -19,7 +19,7 @@ test('new student sees the getting-started checklist and a full guide; steps tic
 
   // opening a lesson ticks the "first lesson" step
   await page.goto('/en/map');
-  await page.getByRole('link', { name: 'AI lesson' }).first().click();
+  await page.getByRole('link', { name: 'Chapter page' }).first().click();
   await page.waitForURL(/\/learn\//);
   await page.goto('/en/dashboard');
   await expect(page.getByTestId('step-lesson')).toHaveAttribute('data-done', 'true');

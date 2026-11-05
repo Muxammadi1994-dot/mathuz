@@ -22,5 +22,8 @@ test('student browses programs, chooses Milliy sertifikat and takes an EGE-forma
   await page.getByTestId('mock-submit-confirm').click();
   await page.waitForURL(/\/exam\/result\//);
   await expect(page.getByTestId('exam-score')).toBeVisible();
+  // every lost task can be reviewed: the student's answer, the right one and the solution
+  await expect(page.getByTestId('exam-review')).toBeVisible();
+  expect(await page.getByTestId('exam-review-task').count()).toBeGreaterThan(0);
   await expect(page.getByTestId('exam-tasks')).toContainText('1');
 });

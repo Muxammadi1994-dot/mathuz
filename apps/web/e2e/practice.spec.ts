@@ -5,6 +5,11 @@ test('student practices a skill: wrong answer, hints, solution, next', async ({ 
   await registerStudent(page);
   await page.goto('/en/map?track=sat');
   await expect(page.getByTestId('skill-sat-alg-linear-eq-1')).toBeVisible();
+  // search narrows the map to matching concepts
+  await page.getByTestId('map-search').fill('linear');
+  await page.getByTestId('map-search').press('Enter');
+  await expect(page.getByTestId('skill-sat-alg-linear-eq-1')).toBeVisible();
+  expect(await page.locator('[data-testid^="skill-"]').count()).toBeLessThan(10);
   await page.goto('/en/practice/sat-alg-linear-eq-1');
   await expect(page.getByTestId('question-stem')).toBeVisible();
 

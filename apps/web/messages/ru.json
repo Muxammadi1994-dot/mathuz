@@ -176,7 +176,13 @@
       "learning": "Изучается",
       "practiced": "Отработан",
       "mastered": "Освоен"
-    }
+    },
+    "search": "Поиск темы или понятия…",
+    "nothing": "Ничего не найдено.",
+    "unitProgress": "освоено {done}/{total}",
+    "chapterLesson": "Урок главы",
+    "chapterPage": "Страница главы",
+    "conceptLesson": "Урок"
   },
   "skill": {
     "theory": "Теория",
@@ -788,7 +794,18 @@
     "correct": "Верно",
     "wrong": "Неверно",
     "noQuestions": "Банк заданий для этой программы ещё не заполнен (пробник появится после генерации контента AI).",
-    "heading": "{name}"
+    "heading": "{name}",
+    "status": {
+      "correct": "Верно",
+      "wrong": "Ошибка",
+      "empty": "Нет ответа"
+    },
+    "legend": "Верно: {correct} · ошибок: {wrong} · без ответа: {empty}",
+    "review": "Работа над ошибками",
+    "reviewHint": "Откройте задание: ваш ответ, правильный ответ и решение.",
+    "yourAnswer": "Ваш ответ",
+    "rightAnswer": "Правильный ответ",
+    "practiceThis": "Тренировка по этой теме"
   },
   "path": {
     "title": "Мой путь",
