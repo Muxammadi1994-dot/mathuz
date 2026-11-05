@@ -302,7 +302,7 @@ Masalan, $f(x) = x^3$: $f'(x) = 3x^2$, $f'(0) = 0$, lekin $x = 0$ ning ikki tomo
           ],
         },
         {
-          say: r`Ikkinchi — Ferma teoremasi: ekstremum nuqtasida hosila nolga teng. Isbot: maksimumda o'ngga qadam qo'ysak, funksiya kamayadi — ayirmali nisbat nomusbat. Chapga qadam qo'ysak, nisbat nomanfiy. Ikkalasi bir songa — hosilaga intiladi. U bir vaqtning o'zida nolga teng yoki kichik va nolga teng yoki katta. Demak, nol.`,
+          say: r`Ikkinchi — Ferma teoremasi: ekstremum nuqtasida hosila nolga teng. Isbot: maksimumda o'ngga qadam qo'ysak, funksiya oshmaydi — ayirmali nisbat nomusbat. Chapga qadam qo'ysak, nisbat nomanfiy. Ikkalasi bir songa — hosilaga intiladi. U bir vaqtning o'zida nolga teng yoki kichik va nolga teng yoki katta. Demak, nol.`,
           board: [
             { type: 'write', text: r`Ferma: ekstremumda $f'(x_0) = 0$`, color: BLUE },
             {

@@ -70,7 +70,7 @@ export const lesson: GoldenLesson = {
         id: 'examples',
         kind: 'example',
         title: 'Misollar: osondan imtihon darajasigacha',
-        goal: 'Kasr va o‘nli kasrdan ildiz → aralash hisob → √((3 − π)²) → tenglamalar → butun sonlarni sanash',
+        goal: 'Kasr va o‘nli kasrdan ildiz → aralash hisob → √((2 − √5)²) → tenglamalar → butun sonlarni sanash',
         keyPoints: [
           '√0,09, √(1 9/16)',
           '(√7)² − √169 + √0,36',
@@ -499,7 +499,7 @@ Ildizni hadlab chiqarish: «$\sqrt{9 + 16} = 3 + 4 = 7$» \emph{noto'g'ri}. To'g
               r`$\sqrt{-9} = -3$`,
             ],
             answerIndex: 2,
-            explanation: r`$\sqrt{(-4)^2} = |-4| = 4$ — to'g'ri. $\sqrt{25} = 5$ (bitta son); $\ \sqrt{25} = 5 \ne 7$; $\ \sqrt{-9}$ mavjud emas.`,
+            explanation: r`$\sqrt{(-4)^2} = |-4| = 4$ — to'g'ri. $\sqrt{25} = 5$ (bitta son); $\ \sqrt{16 + 9} = \sqrt{25} = 5 \ne 7$; $\ \sqrt{-9}$ mavjud emas.`,
           },
         },
       ],

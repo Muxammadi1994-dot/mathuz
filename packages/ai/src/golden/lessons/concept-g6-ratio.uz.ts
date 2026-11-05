@@ -42,7 +42,7 @@ export const lesson: GoldenLesson = {
         keyPoints: [
           '4 kishilik osh — 500 g guruch',
           '6 kishiga qancha?',
-          "«+2 kishi → +2 g» — noto'g'ri fikr",
+          "«+2 kishi → +200 g» — noto'g'ri fikr",
         ],
         exampleIdeas: [],
       },
@@ -163,7 +163,7 @@ Kasrni qisqartirishda surat va maxrajni ularning umumiy bo'luvchisiga bo'lamiz; 
       materialLatex: r`\begin{example}
 Oshpaz $4$ kishilik osh uchun $500$ g guruch oladi. Mehmonlar soni $6$ ta bo'lsa, qancha guruch kerak?
 \end{example}
-Ba'zan shunday o'ylashadi: «$2$ kishi ko'paydi — $2$ g, yoki $200$ g qo'shamiz». Lekin har bir kishiga tushadigan guruch o'zgarmasligi kerak. Kishilar soni necha marta ortsa, guruch ham shuncha marta ortishi lozim. Bunday miqdorlarni solishtirish uchun \textbf{nisbat} tushunchasi kerak.`,
+Ba'zan shunday o'ylashadi: «$2$ kishi ko'paydi — $200$ g qo'shamiz». Lekin har bir kishiga tushadigan guruch o'zgarmasligi kerak. Kishilar soni necha marta ortsa, guruch ham shuncha marta ortishi lozim. Bunday miqdorlarni solishtirish uchun \textbf{nisbat} tushunchasi kerak.`,
       steps: [
         {
           say: r`Endi hayotiy masala. Oshpaz to'rt kishilik oshga besh yuz gramm guruch oladi. Bugun mehmon olti kishi. Qancha guruch kerak? Ba'zilar o'ylaydi: ikki kishi qo'shildi — ikki yuz gramm qo'shamiz. To'g'rimi?`,
