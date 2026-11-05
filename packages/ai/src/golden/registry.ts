@@ -7,6 +7,15 @@ import { lesson as l_ab_s3_all_ru } from './lessons/ab-s3-all.ru';
 import { lesson as l_ab_s3_all_uz } from './lessons/ab-s3-all.uz';
 import { lesson as l_ab_s4_strategy_ru } from './lessons/ab-s4-strategy.ru';
 import { lesson as l_ab_s4_strategy_uz } from './lessons/ab-s4-strategy.uz';
+import { lesson as l_concept_g1_add_sub_20_uz } from './lessons/concept-g1-add-sub-20.uz';
+import { lesson as l_concept_g2_add_sub_100_uz } from './lessons/concept-g2-add-sub-100.uz';
+import { lesson as l_concept_g2_perimeter_uz } from './lessons/concept-g2-perimeter.uz';
+import { lesson as l_concept_g2_place_value_uz } from './lessons/concept-g2-place-value.uz';
+import { lesson as l_concept_g2_time_uz } from './lessons/concept-g2-time.uz';
+import { lesson as l_concept_g3_area_rect_uz } from './lessons/concept-g3-area-rect.uz';
+import { lesson as l_concept_g3_division_remainder_uz } from './lessons/concept-g3-division-remainder.uz';
+import { lesson as l_concept_g3_fraction_intro_uz } from './lessons/concept-g3-fraction-intro.uz';
+import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-times-table.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
 import { lesson as l_concept_g5_gcd_lcm_ru } from './lessons/concept-g5-gcd-lcm.ru';
@@ -357,6 +366,15 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_ab_s3_all_uz,
   l_ab_s4_strategy_ru,
   l_ab_s4_strategy_uz,
+  l_concept_g1_add_sub_20_uz,
+  l_concept_g2_add_sub_100_uz,
+  l_concept_g2_perimeter_uz,
+  l_concept_g2_place_value_uz,
+  l_concept_g2_time_uz,
+  l_concept_g3_area_rect_uz,
+  l_concept_g3_division_remainder_uz,
+  l_concept_g3_fraction_intro_uz,
+  l_concept_g3_times_table_uz,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
   l_concept_g5_gcd_lcm_ru,
