@@ -48,7 +48,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Isbot yozish topshiriqlari (66 ta, AI rubrika bo'yicha baholaydi), olimpiada yo'nalishi boshlandi
 - [x] Masala yechish usullari (Polya, qisqa yozuv, jadval, teskari yo'l, olimpiada usullari) — 4–9-sinflarda alohida bo'lim
 - [ ] Murakkablik darajasini real o'quvchi natijalari bo'yicha kalibrlash (o'quvchilar kelgach)
-- [x] 12 ta markaziy tushuncha uchun oltin darslar (uz + ru); keyingi qadam: qolgan tushunchalar va inglizcha versiyalar
+- [x] 48 ta tushuncha uchun oltin darslar (uz + ru, 96 dars); keyingi qadam: 1–4-sinf tushunchalari (yozilmoqda) va inglizcha versiyalar
 
 ### 4-bosqich. Operatsiya
 - [x] Serverga faqat CI'dan o'tgan versiya; orqaga qaytarish (rollback)
