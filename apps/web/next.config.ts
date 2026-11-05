@@ -14,7 +14,8 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
-  // Excalidraw's hand-drawn board fonts come from esm.sh (its build uses absolute CDN URLs)
+  // board fonts are served from /excalidraw-assets (layout sets EXCALIDRAW_ASSET_PATH); Excalidraw also lists
+  // esm.sh as a backup source of each font — allowed so the browser does not log a violation per backup URL
   "font-src 'self' data: https://esm.sh",
   "media-src 'self' data: blob: https:",
   "connect-src 'self' https: wss:",
