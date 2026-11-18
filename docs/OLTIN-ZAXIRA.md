@@ -47,24 +47,24 @@ buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil.
 
 Beshinchi 12 tushuncha — boshlang'ich sinflar (1–3-sinf: 20 va 100 ichida qo'shish va ayirish, xona birliklari, vaqt,
 perimetr, yuza, ko'paytirish jadvali, qoldiqli bo'lish, kasr bilan tanishuv, o'lchov birliklari) va 9-sinfning ikki
-imtihon mavzusi (ko'phadlar va Bezu teoremasi, parametrli tenglamalar) hozircha faqat o'zbek tilida. Kichik sinf
+imtihon mavzusi (ko'phadlar va Bezu teoremasi, parametrli tenglamalar) — o'zbek va rus tillarida; jami 60 tushuncha, 120 dars. Kichik sinf
 darslarida sonlar kichik, nutq sodda; chizmalar (o'nliklar ramkasi, son o'qidagi sakrashlar, soat, nuqtalar massivi,
 kataklangan to'g'ri to'rtburchak, chizg'ich, tarozi) doskada katak koordinatalari bo'yicha chiziladi.
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
-| `g1-add-sub-20` | `school-g1-s3` | 20 ichida qo'shish va ayirish (o'nlikdan o'tib) | uz |
-| `g2-place-value` | `school-g2-s1` | Xona birliklari: o'nliklar va birliklar | uz |
-| `g2-add-sub-100` | `school-g2-s1` | 100 ichida qo'shish va ayirish | uz |
-| `g2-time` | `school-g2-s3` | Soat va vaqt | uz |
-| `g2-perimeter` | `school-g2-s3` | Perimetr | uz |
-| `g3-times-table` | `school-g3-s2` | Ko'paytirish jadvali | uz |
-| `g3-division-remainder` | `school-g3-s2` | Qoldiqli bo'lish | uz |
-| `g3-fraction-intro` | `school-g3-s3` | Kasr bilan tanishuv: butunning qismi | uz |
-| `g3-area-rect` | `school-g3-s3` | To'g'ri to'rtburchak yuzi | uz |
-| `g3-units` | `school-g3-s3` | Uzunlik, massa va vaqt o'lchov birliklari | uz |
-| `g9-polynomials` | `school-g9-s7` | Ko'phadlarni bo'lish, Gorner sxemasi va Bezu teoremasi | uz |
-| `g9-parameters` | `school-g9-s7` | Parametrli tenglamalar | uz |
+| `g1-add-sub-20` | `school-g1-s3` | 20 ichida qo'shish va ayirish (o'nlikdan o'tib) | uz, ru |
+| `g2-place-value` | `school-g2-s1` | Xona birliklari: o'nliklar va birliklar | uz, ru |
+| `g2-add-sub-100` | `school-g2-s1` | 100 ichida qo'shish va ayirish | uz, ru |
+| `g2-time` | `school-g2-s3` | Soat va vaqt | uz, ru |
+| `g2-perimeter` | `school-g2-s3` | Perimetr | uz, ru |
+| `g3-times-table` | `school-g3-s2` | Ko'paytirish jadvali | uz, ru |
+| `g3-division-remainder` | `school-g3-s2` | Qoldiqli bo'lish | uz, ru |
+| `g3-fraction-intro` | `school-g3-s3` | Kasr bilan tanishuv: butunning qismi | uz, ru |
+| `g3-area-rect` | `school-g3-s3` | To'g'ri to'rtburchak yuzi | uz, ru |
+| `g3-units` | `school-g3-s3` | Uzunlik, massa va vaqt o'lchov birliklari | uz, ru |
+| `g9-polynomials` | `school-g9-s7` | Ko'phadlarni bo'lish, Gorner sxemasi va Bezu teoremasi | uz, ru |
+| `g9-parameters` | `school-g9-s7` | Parametrli tenglamalar | uz, ru |
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
@@ -117,7 +117,7 @@ kataklangan to'g'ri to'rtburchak, chizg'ich, tarozi) doskada katak koordinatalar
 | `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz, ru |
 | `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz, ru |
 
-## Zaxira holati: 359 dars
+## Zaxira holati: 371 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -134,7 +134,7 @@ kataklangan to'g'ri to'rtburchak, chizg'ich, tarozi) doskada katak koordinatalar
 | Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 24 | o'zbek, rus | ✅ |
-| Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 12 | o'zbek | ✅ |
+| Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 24 | o'zbek, rus | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 

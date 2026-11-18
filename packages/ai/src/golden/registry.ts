@@ -25,6 +25,7 @@ import { lesson as l_concept_g3_fraction_intro_ru } from './lessons/concept-g3-f
 import { lesson as l_concept_g3_fraction_intro_uz } from './lessons/concept-g3-fraction-intro.uz';
 import { lesson as l_concept_g3_times_table_ru } from './lessons/concept-g3-times-table.ru';
 import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-times-table.uz';
+import { lesson as l_concept_g3_units_ru } from './lessons/concept-g3-units.ru';
 import { lesson as l_concept_g3_units_uz } from './lessons/concept-g3-units.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
@@ -74,7 +75,9 @@ import { lesson as l_concept_g9_geom_prog_ru } from './lessons/concept-g9-geom-p
 import { lesson as l_concept_g9_geom_prog_uz } from './lessons/concept-g9-geom-prog.uz';
 import { lesson as l_concept_g9_interval_method_ru } from './lessons/concept-g9-interval-method.ru';
 import { lesson as l_concept_g9_interval_method_uz } from './lessons/concept-g9-interval-method.uz';
+import { lesson as l_concept_g9_parameters_ru } from './lessons/concept-g9-parameters.ru';
 import { lesson as l_concept_g9_parameters_uz } from './lessons/concept-g9-parameters.uz';
+import { lesson as l_concept_g9_polynomials_ru } from './lessons/concept-g9-polynomials.ru';
 import { lesson as l_concept_g9_polynomials_uz } from './lessons/concept-g9-polynomials.uz';
 import { lesson as l_concept_g9_quadratic_ineq_ru } from './lessons/concept-g9-quadratic-ineq.ru';
 import { lesson as l_concept_g9_quadratic_ineq_uz } from './lessons/concept-g9-quadratic-ineq.uz';
@@ -396,6 +399,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g3_fraction_intro_uz,
   l_concept_g3_times_table_ru,
   l_concept_g3_times_table_uz,
+  l_concept_g3_units_ru,
   l_concept_g3_units_uz,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
@@ -445,7 +449,9 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g9_geom_prog_uz,
   l_concept_g9_interval_method_ru,
   l_concept_g9_interval_method_uz,
+  l_concept_g9_parameters_ru,
   l_concept_g9_parameters_uz,
+  l_concept_g9_polynomials_ru,
   l_concept_g9_polynomials_uz,
   l_concept_g9_quadratic_ineq_ru,
   l_concept_g9_quadratic_ineq_uz,
