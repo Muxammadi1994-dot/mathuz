@@ -131,7 +131,20 @@
     "demo": "Demo hisoblar: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — parol: demo12345",
     "tooMany": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urining.",
     "accept": "<privacy>Maxfiylik siyosati</privacy> va <terms>foydalanish shartlari</terms> bilan tanishdim va roziman.",
-    "acceptError": "Ro'yxatdan o'tish uchun maxfiylik siyosati va shartlarga rozilik kerak."
+    "acceptError": "Ro'yxatdan o'tish uchun maxfiylik siyosati va shartlarga rozilik kerak.",
+    "forgotLink": "Parolni unutdingizmi?",
+    "forgotTitle": "Parolni tiklash",
+    "forgotHint": "Email yoki loginingizni yozing. Hisobingiz OnlineMath Telegram botiga ulangan bo'lsa, tiklash havolasi o'sha yerga keladi.",
+    "forgotSend": "Havolani yuborish",
+    "forgotSent": "Agar bu hisob Telegram botimizga ulangan bo'lsa, parolni tiklash havolasi Telegram'ga yuborildi (30 daqiqa amal qiladi). Xabar kelmasa — quyidagi yo'llardan foydalaning.",
+    "forgotChild": "Bola hisobi (login bilan): parolni ota-ona o'z sahifasida, farzandi kartochkasida almashtiradi.",
+    "forgotNoTelegram": "Telegram ulanmagan bo'lsa: ustozingiz yoki administratorga murojaat qiling — u bir martalik tiklash havolasini beradi.",
+    "resetTitle": "Yangi parol",
+    "newPassword": "Yangi parol (kamida 8 belgi)",
+    "confirmPassword": "Yangi parolni takrorlang",
+    "resetSave": "Parolni saqlash va kirish",
+    "mismatch": "Parollar bir xil emas",
+    "linkExpired": "Bu havola eskirgan yoki allaqachon ishlatilgan. Yangisini so'rang."
   },
   "onboarding": {
     "title": "Keling, tanishamiz",
@@ -466,7 +479,13 @@
     "back": "Farzandlarim",
     "tipRoutine": "Har kuni bir vaqtda 20–30 daqiqa ajratishni kelishib oling (masalan, kechki ovqatdan keyin).",
     "tipTogether": "Birinchi darsni birga oching: «Bugungi reja» kartasini bosish kifoya — tizim o'zi nima qilishni ko'rsatadi.",
-    "tipPraise": "Natija emas, harakatni maqtang: ketma-ket kunlar soni (streak) o'sib borishi eng yaxshi belgi."
+    "tipPraise": "Natija emas, harakatni maqtang: ketma-ket kunlar soni (streak) o'sib borishi eng yaxshi belgi.",
+    "changePassword": "Parolni o'zgartirish",
+    "newPassword": "Yangi parol (kamida 6 belgi)",
+    "save": "Saqlash",
+    "passwordChanged": "Parol o'zgartirildi",
+    "passwordShort": "Kamida 6 belgi",
+    "passwordForbidden": "Ruxsat yo'q"
   },
   "adminq": {
     "queue": "Kontent tasdiqlash navbati",
@@ -486,7 +505,12 @@
     "save": "Saqlash",
     "approvePage": "Sahifadagi {n} tasini tasdiqlash",
     "approveAllVerified": "SymPy tekshirgan barcha {n} tasini tasdiqlash",
-    "bulkHint": "«Avto-tekshirilgan» — javobini SymPy qayta hisoblagan savollar."
+    "bulkHint": "«Avto-tekshirilgan» — javobini SymPy qayta hisoblagan savollar.",
+    "password": "Parol",
+    "resetLink": "Tiklash havolasi",
+    "resetLinkNone": "Bu hisobda parol yo'q",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi"
   },
   "live": {
     "title": "Jonli dars",
@@ -1382,7 +1406,8 @@
       "staff_approve": "Hisob faollashtirildi",
       "staff_suspend": "Hisob faolsizlantirildi",
       "rate_set": "Stavka o'zgartirildi",
-      "payout_create": "To'lov qayd etildi"
+      "payout_create": "To'lov qayd etildi",
+      "password_link": "Parol tiklash havolasi yaratildi"
     },
     "byAdmin": "admin",
     "notEnded": "yakunlanmagan"

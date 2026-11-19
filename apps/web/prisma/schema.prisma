@@ -1057,3 +1057,18 @@ model StaffEvent {
   @@index([actorId, createdAt])
   @@map("staff_events")
 }
+
+/// A one-time password reset link: sent by the Telegram bot or created by an admin. Only the token's hash is kept.
+model PasswordReset {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  tokenHash   String    @unique @map("token_hash")
+  expiresAt   DateTime  @map("expires_at")
+  usedAt      DateTime? @map("used_at")
+  /// the admin who made the link (null: the user asked for it)
+  createdById String?   @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("password_resets")
+}

@@ -5,8 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { requireUser } from '@/lib/auth/guard';
 import { isProgram } from '@/lib/services/curriculum';
-import { AuthError } from '@/lib/auth/session';
-import { createChildAccount } from '@/lib/services/family';
+import { AuthError, setPassword } from '@/lib/auth/session';
+import { createChildAccount, isParentOf } from '@/lib/services/family';
 
 const schema = z.object({
   displayName: z.string().trim().min(1).max(80),
@@ -40,5 +40,24 @@ export async function addChildAction(_prev: AddChildState, form: FormData): Prom
     throw e;
   }
   revalidatePath(`/${await getLocale()}/parent`);
+  return { ok: true };
+}
+
+export interface ChildPasswordState {
+  error?: string;
+  ok?: boolean;
+}
+
+/** A parent sets a new password for their child's account (children have no email or Telegram to reset with). */
+export async function setChildPasswordAction(
+  childId: string,
+  _prev: ChildPasswordState,
+  form: FormData,
+): Promise<ChildPasswordState> {
+  const user = await requireUser(['parent', 'teacher', 'center_admin']);
+  if (!(await isParentOf(user.id, childId))) return { error: 'forbidden' };
+  const password = String(form.get('password') ?? '');
+  if (password.length < 6 || password.length > 100) return { error: 'short' };
+  await setPassword(childId, password);
   return { ok: true };
 }

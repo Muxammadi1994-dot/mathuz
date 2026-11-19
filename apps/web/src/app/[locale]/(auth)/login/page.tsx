@@ -13,6 +13,13 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
       <Card className="space-y-4">
         <CardTitle>{t('loginTitle')}</CardTitle>
         <LoginForm />
+        <Link
+          href="/forgot"
+          className="block text-sm text-primary underline underline-offset-2"
+          data-testid="forgot-link"
+        >
+          {t('forgotLink')}
+        </Link>
         <p className="text-sm text-muted-foreground">
           {t('noAccount')}{' '}
           <Link href="/register" className="text-primary underline underline-offset-2">

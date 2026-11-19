@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { AuthError, createAccount, signIn, signOut } from '@/lib/auth/session';
+import { requestResetByTelegram, resetPassword } from '@/lib/services/password-reset';
 import { headers } from 'next/headers';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 import {
@@ -81,4 +82,44 @@ export async function logoutAction() {
   const locale = await getLocale();
   await signOut();
   redirect(`/${locale}`);
+}
+
+export interface ForgotState {
+  sent?: boolean;
+  error?: string;
+}
+
+/** "Forgot password": the reset link goes to the account's Telegram chat. The answer never reveals the account. */
+export async function forgotAction(_prev: ForgotState, form: FormData): Promise<ForgotState> {
+  const login = String(form.get('login') ?? '')
+    .trim()
+    .toLowerCase()
+    .slice(0, 200);
+  if (!login) return { error: 'invalid' };
+  const ip = clientIp(await headers());
+  if (!rateLimit(`forgot-ip:${ip}`, 10, 3_600_000) || !rateLimit(`forgot:${login}`, 3, 3_600_000))
+    return { error: 'tooMany' };
+  try {
+    await requestResetByTelegram(login);
+  } catch (e) {
+    // Telegram down / chat gone: the same answer, details in the log
+    console.error('[forgot]', e instanceof Error ? e.message : e);
+  }
+  return { sent: true };
+}
+
+export async function resetAction(
+  token: string,
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const locale = await getLocale();
+  const password = String(form.get('password') ?? '');
+  if (password.length < 8 || password.length > 200) return { error: 'weakPassword' };
+  if (password !== String(form.get('confirm') ?? '')) return { error: 'mismatch' };
+  if (!rateLimit(`reset-ip:${clientIp(await headers())}`, 20, 3_600_000))
+    return { error: 'tooMany' };
+  const role = await resetPassword(token, password);
+  if (!role) return { error: 'linkExpired' };
+  redirect(`/${locale}${homePathForRole(role)}`);
 }

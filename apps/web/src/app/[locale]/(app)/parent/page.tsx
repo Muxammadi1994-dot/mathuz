@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth/guard';
 import { listChildren, weeklyReport } from '@/lib/services/family';
 import { Card, CardTitle } from '@/components/ui/card';
 import { AddChildForm } from '@/components/parent/add-child-form';
+import { ChildPasswordForm } from '@/components/account/child-password-form';
 
 export default async function ParentHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -37,6 +38,7 @@ export default async function ParentHome({ params }: { params: Promise<{ locale:
               >
                 {t('parent.report')} →
               </Link>
+              {c.username && <ChildPasswordForm childId={c.id} />}
             </Card>
           );
         })}

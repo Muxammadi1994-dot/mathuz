@@ -131,7 +131,20 @@
     "demo": "Demo accounts: student@onlinemath.uz, teacher@onlinemath.uz, parent@onlinemath.uz, admin@onlinemath.uz — password: demo12345",
     "tooMany": "Too many attempts. Try again in a minute.",
     "accept": "I have read and agree to the <privacy>privacy policy</privacy> and the <terms>terms of use</terms>.",
-    "acceptError": "To sign up you need to agree to the privacy policy and the terms."
+    "acceptError": "To sign up you need to agree to the privacy policy and the terms.",
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Enter your email or login. If the account is connected to the OnlineMath Telegram bot, the reset link is sent there.",
+    "forgotSend": "Send the link",
+    "forgotSent": "If this account is connected to our Telegram bot, a password reset link has been sent to Telegram (valid for 30 minutes). No message? Use one of the ways below.",
+    "forgotChild": "A child's account (with a login): the parent changes the password on their page, in the child's card.",
+    "forgotNoTelegram": "No Telegram connected: ask your teacher or an administrator for a one-time reset link.",
+    "resetTitle": "New password",
+    "newPassword": "New password (at least 8 characters)",
+    "confirmPassword": "Repeat the new password",
+    "resetSave": "Save the password and sign in",
+    "mismatch": "The passwords do not match",
+    "linkExpired": "This link has expired or was already used. Ask for a new one."
   },
   "onboarding": {
     "title": "Let's get to know you",
@@ -466,7 +479,13 @@
     "back": "My children",
     "tipRoutine": "Agree on 20–30 minutes every day at the same time (for example after dinner).",
     "tipTogether": "Open the first lesson together: just tap the “Today's plan” card — the system shows what to do.",
-    "tipPraise": "Praise the effort, not the score: a growing streak of days is the best sign."
+    "tipPraise": "Praise the effort, not the score: a growing streak of days is the best sign.",
+    "changePassword": "Change password",
+    "newPassword": "New password (at least 6 characters)",
+    "save": "Save",
+    "passwordChanged": "Password changed",
+    "passwordShort": "At least 6 characters",
+    "passwordForbidden": "Not allowed"
   },
   "adminq": {
     "queue": "Content review queue",
@@ -486,7 +505,12 @@
     "save": "Save",
     "approvePage": "Approve the {n} on this page",
     "approveAllVerified": "Approve all SymPy-verified ({n})",
-    "bulkHint": "“Auto-verified” — the answer was re-computed by SymPy."
+    "bulkHint": "“Auto-verified” — the answer was re-computed by SymPy.",
+    "password": "Password",
+    "resetLink": "Reset link",
+    "resetLinkNone": "No password on this account",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "live": {
     "title": "Live lesson",
@@ -1382,7 +1406,8 @@
       "staff_approve": "Account activated",
       "staff_suspend": "Account deactivated",
       "rate_set": "Rate changed",
-      "payout_create": "Payment recorded"
+      "payout_create": "Payment recorded",
+      "password_link": "Password reset link created"
     },
     "byAdmin": "admin",
     "notEnded": "not ended"

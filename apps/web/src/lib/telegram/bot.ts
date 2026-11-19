@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { db } from '../db';
 import { env } from '../env';
 import { getUpdates, sendMessage, TelegramError, type TgUpdate } from './api';
+import { sendResetToChat } from '../services/password-reset';
 
 type L = 'uz' | 'ru' | 'en';
 const lang = (l?: string | null): L => (l === 'ru' || l === 'en' ? l : 'uz');
@@ -27,9 +28,14 @@ export const T = {
     en: 'Notifications are off. You can connect again from the Profile page on the site.',
   },
   help: {
-    uz: "Men OnlineMath botiman. Ulash uchun saytda Profil → «Telegram'ni ulash» tugmasini bosing. /stop — xabarlarni o'chirish.",
-    ru: 'Я бот OnlineMath. Чтобы подключиться, на сайте откройте Профиль → «Подключить Telegram». /stop — отключить уведомления.',
-    en: 'I am the OnlineMath bot. To connect, open Profile → “Connect Telegram” on the site. /stop turns notifications off.',
+    uz: "Men OnlineMath botiman. Ulash uchun saytda Profil → «Telegram'ni ulash» tugmasini bosing. /parol — parolni tiklash havolasi, /stop — xabarlarni o'chirish.",
+    ru: 'Я бот OnlineMath. Чтобы подключиться, на сайте откройте Профиль → «Подключить Telegram». /parol — ссылка для восстановления пароля, /stop — отключить уведомления.',
+    en: 'I am the OnlineMath bot. To connect, open Profile → “Connect Telegram” on the site. /parol sends a password reset link, /stop turns notifications off.',
+  },
+  notLinked: {
+    uz: 'Bu chat hech qaysi hisobga ulanmagan. Parolni tiklash uchun saytda «Parolni unutdingizmi?» havolasidan foydalaning yoki ustoz/administratorga murojaat qiling.',
+    ru: 'Этот чат не привязан ни к одному аккаунту. Для восстановления пароля воспользуйтесь ссылкой «Забыли пароль?» на сайте или обратитесь к учителю/администратору.',
+    en: 'This chat is not linked to any account. To reset your password use “Forgot password?” on the site or ask your teacher / an administrator.',
   },
 };
 
@@ -76,6 +82,13 @@ export async function handleUpdate(u: TgUpdate) {
       chatId,
       T.linked[lang(profile?.locale)](profile?.displayName ?? ''),
     ));
+  }
+  // a reset link straight to the chat that is linked to the account
+  if (/^\/(parol|password|пароль)(@\w+)?$/i.test(text)) {
+    const link = await db.telegramLink.findUnique({ where: { chatId } });
+    if (!link) return void (await sendMessage(chatId, T.notLinked[fallback]));
+    const profile = await db.profile.findUnique({ where: { userId: link.userId } });
+    return void (await sendResetToChat(link.userId, chatId, profile?.locale ?? fallback));
   }
   if (text === '/stop') {
     const link = await db.telegramLink.findUnique({ where: { chatId } });

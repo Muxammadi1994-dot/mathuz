@@ -236,3 +236,16 @@ Shundan keyin Profil sahifasida «Telegram'ni ulash» tugmasi chiqadi. O'quvchil
 kuni shug'ullanmagan bo'lsa) eslatma, yangi guruh uy vazifasi haqida xabar; ota-onalarga yakshanba 18:00 da
 haftalik natija keladi. Bot worker ichida ishlaydi (webhook va domen shart emas). Bu bot ogohlantirishlar
 botidan (`TELEGRAM_BOT_TOKEN`) alohida bo'lsin.
+
+### Parolni tiklash
+
+Tizim email yubormaydi, shuning uchun parol uch yo'l bilan tiklanadi:
+
+1. **Telegram:** kirish sahifasida «Parolni unutdingizmi?» → email yoki login → hisob botga ulangan bo'lsa, bir
+   martalik havola (30 daqiqa) botga keladi. Botda `/parol` buyrug'i ham shu havolani yuboradi. Shuning uchun
+   o'quvchilarga Telegram'ni ulashni tavsiya qiling (Profil → «Telegram'ni ulash»).
+2. **Ota-ona:** bola hisobi (login bilan) parolini ota-ona o'z sahifasida, farzandi kartochkasida almashtiradi.
+3. **Admin:** Admin → Foydalanuvchilar → «Tiklash havolasi» — 24 soat amal qiladigan bir martalik havola; uni
+   foydalanuvchiga yuborasiz.
+
+Yangi parol o'rnatilganda shu hisobning barcha boshqa sessiyalari tugaydi.

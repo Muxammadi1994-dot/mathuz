@@ -72,3 +72,23 @@ export async function approveStaffAction(userId: string) {
   await setStaffApproved(admin.id, userId, true);
   revalidatePath(`/${await getLocale()}/admin/users`);
 }
+
+export interface ResetLinkState {
+  link?: string;
+  error?: string;
+}
+
+/** Admin makes a one-time password reset link (valid a day) to hand to a user who cannot reset it themselves. */
+export async function adminResetLinkAction(userId: string): Promise<ResetLinkState> {
+  const admin = await requireUser(['admin']);
+  const { db } = await import('@/lib/db');
+  const { ADMIN_TTL_MIN, createResetToken, resetUrl } = await import(
+    '@/lib/services/password-reset'
+  );
+  const { logStaff } = await import('@/lib/services/staff');
+  const u = await db.user.findUnique({ where: { id: userId }, include: { profile: true } });
+  if (!u?.passwordHash) return { error: 'noPassword' };
+  const token = await createResetToken(userId, { ttlMin: ADMIN_TTL_MIN, createdById: admin.id });
+  await logStaff(admin.id, 'password.link', `user:${userId}`);
+  return { link: resetUrl(u.profile?.locale ?? (await getLocale()), token) };
+}

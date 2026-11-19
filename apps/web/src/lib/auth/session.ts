@@ -184,3 +184,17 @@ export async function changePassword(userId: string, current: string, next: stri
   });
   await setLocalSession(updated.id, u.profile?.role ?? 'student');
 }
+
+/**
+ * Sets a new password without the old one (reset link, a parent for their child's account) and signs out every
+ * session of that account; `signInAs` then starts a fresh session in this browser.
+ */
+export async function setPassword(userId: string, next: string, opts: { signInAs?: boolean } = {}) {
+  const updated = await db.user.update({
+    where: { id: userId },
+    data: { passwordHash: await hashPassword(next), sessionVersion: { increment: 1 } },
+    include: { profile: true },
+  });
+  if (opts.signInAs) await setLocalSession(updated.id, updated.profile?.role ?? 'student');
+  return updated.profile?.role ?? 'student';
+}

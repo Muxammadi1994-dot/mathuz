@@ -34,6 +34,7 @@ const PRIVATE = [
   'teacher',
   'onboarding',
   'forbidden',
+  'reset',
 ];
 
 export default async function robots(): Promise<MetadataRoute.Robots> {

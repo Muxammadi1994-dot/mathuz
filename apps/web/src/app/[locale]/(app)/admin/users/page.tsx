@@ -15,6 +15,7 @@ import {
 import { db } from '@/lib/db';
 import { pendingPurchases } from '@/lib/services/subscriptions';
 import { loc } from '@/lib/utils';
+import { ResetLinkButton } from '@/components/account/reset-link-button';
 
 export default async function AdminUsers({
   params,
@@ -110,6 +111,7 @@ export default async function AdminUsers({
               <Th>{t('auth.loginField')}</Th>
               <Th>{t('adminq.plan')}</Th>
               <Th>{t('adminq.role')}</Th>
+              <Th>{t('adminq.password')}</Th>
             </tr>
           </thead>
           <tbody>
@@ -137,6 +139,9 @@ export default async function AdminUsers({
                       {t('adminq.save')}
                     </Button>
                   </form>
+                </Td>
+                <Td>
+                  <ResetLinkButton userId={u.id} />
                 </Td>
               </tr>
             ))}
