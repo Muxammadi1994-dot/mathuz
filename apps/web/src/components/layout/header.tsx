@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Flame, LogOut, Sparkles } from 'lucide-react';
+import { Flame, LogOut } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { getCurrentUser } from '@/lib/auth/session';
 import { logoutAction } from '@/app/[locale]/(auth)/actions';
@@ -25,7 +25,8 @@ export async function Header() {
           href="/"
           className={`flex items-center gap-1.5 font-bold text-primary ${user ? 'lg:hidden' : ''}`}
         >
-          <Sparkles className="h-5 w-5" aria-hidden />
+          {/* eslint-disable-next-line @next/next/no-img-element -- a 2 kB static SVG mark */}
+          <img src="/icons/mark.svg" alt="" width={24} height={24} className="h-6 w-6" />
           {appName}
         </Link>
         {!user && (

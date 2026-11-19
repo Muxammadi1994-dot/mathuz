@@ -37,7 +37,10 @@ export async function generateMetadata({
       description: t('tagline'),
       locale,
       type: 'website',
+      images: [{ url: `/og/${locale}.png`, width: 1200, height: 630, alt: t('tagline') }],
     },
+    twitter: { card: 'summary_large_image', images: [`/og/${locale}.png`] },
+    appleWebApp: { capable: true, title: t('appName'), statusBarStyle: 'default' },
   };
 }
 

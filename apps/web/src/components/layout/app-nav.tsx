@@ -129,9 +129,8 @@ export function Sidebar({
           className="flex items-center gap-2 font-bold text-primary"
           aria-label={appName}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Sparkles className="h-4 w-4" aria-hidden />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a 2 kB static SVG mark */}
+          <img src="/icons/mark.svg" alt="" width={32} height={32} className="h-8 w-8" />
           {!collapsed && <span className="text-lg tracking-tight">{appName}</span>}
         </Link>
       </div>
@@ -191,7 +190,9 @@ export function MobileMenu({ groups, appName }: { groups: NavGroup[]; appName: s
             <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-card shadow-xl">
               <div className="flex h-14 items-center justify-between border-b border-border px-4">
                 <span className="flex items-center gap-2 font-bold text-primary">
-                  <Sparkles className="h-5 w-5" aria-hidden /> {appName}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a 2 kB static SVG mark */}
+                  <img src="/icons/mark.svg" alt="" width={24} height={24} className="h-6 w-6" />{' '}
+                  {appName}
                 </span>
                 <button
                   type="button"
