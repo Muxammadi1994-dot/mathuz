@@ -51,6 +51,7 @@ import { lesson as l_concept_g4_unit_conversion_ru } from './lessons/concept-g4-
 import { lesson as l_concept_g4_unit_conversion_uz } from './lessons/concept-g4-unit-conversion.uz';
 import { lesson as l_concept_g4_whole_from_part_ru } from './lessons/concept-g4-whole-from-part.ru';
 import { lesson as l_concept_g4_whole_from_part_uz } from './lessons/concept-g4-whole-from-part.uz';
+import { lesson as l_concept_g5_decimal_ops_en } from './lessons/concept-g5-decimal-ops.en';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
 import { lesson as l_concept_g5_gcd_lcm_ru } from './lessons/concept-g5-gcd-lcm.ru';
@@ -60,14 +61,17 @@ import { lesson as l_concept_g6_frac_add_ru } from './lessons/concept-g6-frac-ad
 import { lesson as l_concept_g6_frac_add_uz } from './lessons/concept-g6-frac-add.uz';
 import { lesson as l_concept_g6_frac_mul_ru } from './lessons/concept-g6-frac-mul.ru';
 import { lesson as l_concept_g6_frac_mul_uz } from './lessons/concept-g6-frac-mul.uz';
+import { lesson as l_concept_g6_ratio_en } from './lessons/concept-g6-ratio.en';
 import { lesson as l_concept_g6_ratio_ru } from './lessons/concept-g6-ratio.ru';
 import { lesson as l_concept_g6_ratio_uz } from './lessons/concept-g6-ratio.uz';
+import { lesson as l_concept_g6_rational_ops_en } from './lessons/concept-g6-rational-ops.en';
 import { lesson as l_concept_g6_rational_ops_ru } from './lessons/concept-g6-rational-ops.ru';
 import { lesson as l_concept_g6_rational_ops_uz } from './lessons/concept-g6-rational-ops.uz';
 import { lesson as l_concept_g7_factoring_ru } from './lessons/concept-g7-factoring.ru';
 import { lesson as l_concept_g7_factoring_uz } from './lessons/concept-g7-factoring.uz';
 import { lesson as l_concept_g7_frequency_ru } from './lessons/concept-g7-frequency.ru';
 import { lesson as l_concept_g7_frequency_uz } from './lessons/concept-g7-frequency.uz';
+import { lesson as l_concept_g7_power_props_en } from './lessons/concept-g7-power-props.en';
 import { lesson as l_concept_g7_power_props_ru } from './lessons/concept-g7-power-props.ru';
 import { lesson as l_concept_g7_power_props_uz } from './lessons/concept-g7-power-props.uz';
 import { lesson as l_concept_g7_special_products_en } from './lessons/concept-g7-special-products.en';
@@ -83,16 +87,19 @@ import { lesson as l_concept_g8_areas_uz } from './lessons/concept-g8-areas.uz';
 import { lesson as l_concept_g8_circle_angles_en } from './lessons/concept-g8-circle-angles.en';
 import { lesson as l_concept_g8_circle_angles_ru } from './lessons/concept-g8-circle-angles.ru';
 import { lesson as l_concept_g8_circle_angles_uz } from './lessons/concept-g8-circle-angles.uz';
+import { lesson as l_concept_g8_modulus_en } from './lessons/concept-g8-modulus.en';
 import { lesson as l_concept_g8_modulus_ru } from './lessons/concept-g8-modulus.ru';
 import { lesson as l_concept_g8_modulus_uz } from './lessons/concept-g8-modulus.uz';
 import { lesson as l_concept_g8_pythagoras_en } from './lessons/concept-g8-pythagoras.en';
 import { lesson as l_concept_g8_pythagoras_ru } from './lessons/concept-g8-pythagoras.ru';
 import { lesson as l_concept_g8_pythagoras_uz } from './lessons/concept-g8-pythagoras.uz';
+import { lesson as l_concept_g8_rational_expr_en } from './lessons/concept-g8-rational-expr.en';
 import { lesson as l_concept_g8_rational_expr_ru } from './lessons/concept-g8-rational-expr.ru';
 import { lesson as l_concept_g8_rational_expr_uz } from './lessons/concept-g8-rational-expr.uz';
 import { lesson as l_concept_g8_similarity_en } from './lessons/concept-g8-similarity.en';
 import { lesson as l_concept_g8_similarity_ru } from './lessons/concept-g8-similarity.ru';
 import { lesson as l_concept_g8_similarity_uz } from './lessons/concept-g8-similarity.uz';
+import { lesson as l_concept_g8_square_roots_en } from './lessons/concept-g8-square-roots.en';
 import { lesson as l_concept_g8_square_roots_ru } from './lessons/concept-g8-square-roots.ru';
 import { lesson as l_concept_g8_square_roots_uz } from './lessons/concept-g8-square-roots.uz';
 import { lesson as l_concept_g8_vieta_en } from './lessons/concept-g8-vieta.en';
@@ -101,6 +108,7 @@ import { lesson as l_concept_g8_vieta_uz } from './lessons/concept-g8-vieta.uz';
 import { lesson as l_concept_g9_arith_prog_en } from './lessons/concept-g9-arith-prog.en';
 import { lesson as l_concept_g9_arith_prog_ru } from './lessons/concept-g9-arith-prog.ru';
 import { lesson as l_concept_g9_arith_prog_uz } from './lessons/concept-g9-arith-prog.uz';
+import { lesson as l_concept_g9_combinatorics_en } from './lessons/concept-g9-combinatorics.en';
 import { lesson as l_concept_g9_combinatorics_ru } from './lessons/concept-g9-combinatorics.ru';
 import { lesson as l_concept_g9_combinatorics_uz } from './lessons/concept-g9-combinatorics.uz';
 import { lesson as l_concept_g9_geom_prog_en } from './lessons/concept-g9-geom-prog.en';
@@ -113,8 +121,10 @@ import { lesson as l_concept_g9_parameters_ru } from './lessons/concept-g9-param
 import { lesson as l_concept_g9_parameters_uz } from './lessons/concept-g9-parameters.uz';
 import { lesson as l_concept_g9_polynomials_ru } from './lessons/concept-g9-polynomials.ru';
 import { lesson as l_concept_g9_polynomials_uz } from './lessons/concept-g9-polynomials.uz';
+import { lesson as l_concept_g9_quadratic_ineq_en } from './lessons/concept-g9-quadratic-ineq.en';
 import { lesson as l_concept_g9_quadratic_ineq_ru } from './lessons/concept-g9-quadratic-ineq.ru';
 import { lesson as l_concept_g9_quadratic_ineq_uz } from './lessons/concept-g9-quadratic-ineq.uz';
+import { lesson as l_concept_g9_sine_cosine_law_en } from './lessons/concept-g9-sine-cosine-law.en';
 import { lesson as l_concept_g9_sine_cosine_law_ru } from './lessons/concept-g9-sine-cosine-law.ru';
 import { lesson as l_concept_g9_sine_cosine_law_uz } from './lessons/concept-g9-sine-cosine-law.uz';
 import { lesson as l_concept_g9_vectors_en } from './lessons/concept-g9-vectors.en';
@@ -138,6 +148,7 @@ import { lesson as l_concept_g10_trig_functions_ru } from './lessons/concept-g10
 import { lesson as l_concept_g10_trig_functions_uz } from './lessons/concept-g10-trig-functions.uz';
 import { lesson as l_concept_g10_trig_identities_ru } from './lessons/concept-g10-trig-identities.ru';
 import { lesson as l_concept_g10_trig_identities_uz } from './lessons/concept-g10-trig-identities.uz';
+import { lesson as l_concept_g11_derivative_apps_en } from './lessons/concept-g11-derivative-apps.en';
 import { lesson as l_concept_g11_derivative_apps_ru } from './lessons/concept-g11-derivative-apps.ru';
 import { lesson as l_concept_g11_derivative_apps_uz } from './lessons/concept-g11-derivative-apps.uz';
 import { lesson as l_concept_g11_derivative_en } from './lessons/concept-g11-derivative.en';
@@ -164,6 +175,7 @@ import { lesson as l_concept_sat_adv_nonlinear_func_uz } from './lessons/concept
 import { lesson as l_concept_sat_alg_linear_eq_1_en } from './lessons/concept-sat-alg-linear-eq-1.en';
 import { lesson as l_concept_sat_alg_linear_eq_1_ru } from './lessons/concept-sat-alg-linear-eq-1.ru';
 import { lesson as l_concept_sat_alg_linear_eq_1_uz } from './lessons/concept-sat-alg-linear-eq-1.uz';
+import { lesson as l_concept_sat_alg_linear_func_en } from './lessons/concept-sat-alg-linear-func.en';
 import { lesson as l_concept_sat_alg_linear_func_ru } from './lessons/concept-sat-alg-linear-func.ru';
 import { lesson as l_concept_sat_alg_linear_func_uz } from './lessons/concept-sat-alg-linear-func.uz';
 import { lesson as l_concept_sat_alg_systems_en } from './lessons/concept-sat-alg-systems.en';
@@ -473,6 +485,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g4_unit_conversion_uz,
   l_concept_g4_whole_from_part_ru,
   l_concept_g4_whole_from_part_uz,
+  l_concept_g5_decimal_ops_en,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
   l_concept_g5_gcd_lcm_ru,
@@ -482,14 +495,17 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g6_frac_add_uz,
   l_concept_g6_frac_mul_ru,
   l_concept_g6_frac_mul_uz,
+  l_concept_g6_ratio_en,
   l_concept_g6_ratio_ru,
   l_concept_g6_ratio_uz,
+  l_concept_g6_rational_ops_en,
   l_concept_g6_rational_ops_ru,
   l_concept_g6_rational_ops_uz,
   l_concept_g7_factoring_ru,
   l_concept_g7_factoring_uz,
   l_concept_g7_frequency_ru,
   l_concept_g7_frequency_uz,
+  l_concept_g7_power_props_en,
   l_concept_g7_power_props_ru,
   l_concept_g7_power_props_uz,
   l_concept_g7_special_products_en,
@@ -505,16 +521,19 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g8_circle_angles_en,
   l_concept_g8_circle_angles_ru,
   l_concept_g8_circle_angles_uz,
+  l_concept_g8_modulus_en,
   l_concept_g8_modulus_ru,
   l_concept_g8_modulus_uz,
   l_concept_g8_pythagoras_en,
   l_concept_g8_pythagoras_ru,
   l_concept_g8_pythagoras_uz,
+  l_concept_g8_rational_expr_en,
   l_concept_g8_rational_expr_ru,
   l_concept_g8_rational_expr_uz,
   l_concept_g8_similarity_en,
   l_concept_g8_similarity_ru,
   l_concept_g8_similarity_uz,
+  l_concept_g8_square_roots_en,
   l_concept_g8_square_roots_ru,
   l_concept_g8_square_roots_uz,
   l_concept_g8_vieta_en,
@@ -523,6 +542,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g9_arith_prog_en,
   l_concept_g9_arith_prog_ru,
   l_concept_g9_arith_prog_uz,
+  l_concept_g9_combinatorics_en,
   l_concept_g9_combinatorics_ru,
   l_concept_g9_combinatorics_uz,
   l_concept_g9_geom_prog_en,
@@ -535,8 +555,10 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g9_parameters_uz,
   l_concept_g9_polynomials_ru,
   l_concept_g9_polynomials_uz,
+  l_concept_g9_quadratic_ineq_en,
   l_concept_g9_quadratic_ineq_ru,
   l_concept_g9_quadratic_ineq_uz,
+  l_concept_g9_sine_cosine_law_en,
   l_concept_g9_sine_cosine_law_ru,
   l_concept_g9_sine_cosine_law_uz,
   l_concept_g9_vectors_en,
@@ -560,6 +582,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g10_trig_functions_uz,
   l_concept_g10_trig_identities_ru,
   l_concept_g10_trig_identities_uz,
+  l_concept_g11_derivative_apps_en,
   l_concept_g11_derivative_apps_ru,
   l_concept_g11_derivative_apps_uz,
   l_concept_g11_derivative_en,
@@ -586,6 +609,7 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_sat_alg_linear_eq_1_en,
   l_concept_sat_alg_linear_eq_1_ru,
   l_concept_sat_alg_linear_eq_1_uz,
+  l_concept_sat_alg_linear_func_en,
   l_concept_sat_alg_linear_func_ru,
   l_concept_sat_alg_linear_func_uz,
   l_concept_sat_alg_systems_en,
