@@ -67,8 +67,8 @@ export async function rejectPurchaseAction(id: string) {
 
 /** Approves a self-registered teacher / centre account (it may then work with children). */
 export async function approveStaffAction(userId: string) {
-  await requireUser(['admin']);
-  const { db } = await import('@/lib/db');
-  await db.profile.update({ where: { userId }, data: { approved: true } });
+  const admin = await requireUser(['admin']);
+  const { setStaffApproved } = await import('@/lib/services/staff');
+  await setStaffApproved(admin.id, userId, true);
   revalidatePath(`/${await getLocale()}/admin/users`);
 }

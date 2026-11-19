@@ -8,6 +8,7 @@ import { requireUser } from '@/lib/auth/guard';
 import { SLOT_MODES } from '@/lib/booking';
 import { ScheduleError, cancelSlot, createSlot, markAttendance } from '@/lib/services/schedule';
 import { startSlotRoom } from '@/lib/services/live';
+import { logStaff } from '@/lib/services/staff';
 
 const ROLES = ['teacher', 'center_admin', 'admin'] as const;
 
@@ -34,7 +35,7 @@ export async function createSlotAction(form: FormData) {
   // datetime-local is the teacher's wall clock; getTimezoneOffset() is minutes behind UTC
   const startsAt = new Date(new Date(`${d.startsAt}:00Z`).getTime() + d.tzOffset * 60_000);
   try {
-    await createSlot(user, {
+    const slot = await createSlot(user, {
       startsAt,
       minutes: d.minutes,
       mode: d.groupId ? 'group' : d.mode,
@@ -42,6 +43,12 @@ export async function createSlotAction(form: FormData) {
       trackSlug: d.trackSlug,
       groupId: d.groupId,
       topic: d.topic,
+    });
+    await logStaff(user.id, 'slot.create', `slot:${slot.id}`, {
+      startsAt: slot.startsAt.toISOString(),
+      mode: slot.mode,
+      minutes: d.minutes,
+      groupId: slot.groupId,
     });
   } catch (e) {
     if (e instanceof ScheduleError) return back(e.code);
@@ -52,18 +59,33 @@ export async function createSlotAction(form: FormData) {
 
 export async function cancelSlotAction(slotId: string) {
   const user = await requireUser([...ROLES]);
-  await cancelSlot(user.id, slotId);
+  try {
+    await cancelSlot(user.id, slotId);
+  } catch (e) {
+    if (e instanceof ScheduleError) return back(e.code);
+    throw e;
+  }
+  await logStaff(user.id, 'slot.cancel', `slot:${slotId}`);
   return back();
 }
 
 export async function attendanceAction(slotId: string, form: FormData) {
   const user = await requireUser([...ROLES]);
-  await markAttendance(user.id, slotId, new Set(form.getAll('present').map(String)));
+  const present = new Set(form.getAll('present').map(String));
+  let total = 0;
+  try {
+    total = await markAttendance(user.id, slotId, present);
+  } catch (e) {
+    if (e instanceof ScheduleError) return back(e.code);
+    throw e;
+  }
+  await logStaff(user.id, 'attendance.mark', `slot:${slotId}`, { present: present.size, total });
   return back();
 }
 
 export async function startSlotLiveAction(slotId: string) {
   const user = await requireUser([...ROLES]);
   const room = await startSlotRoom(user.id, slotId);
+  await logStaff(user.id, 'live.start', `slot:${slotId}`, { room: room.id });
   redirect(`/${await getLocale()}/live/${room.id}`);
 }

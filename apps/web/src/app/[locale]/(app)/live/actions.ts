@@ -11,6 +11,7 @@ import { AiLimitError, assertWithinLimit, recordUsage } from '@/lib/ai/usage';
 import { createLiveRoom, getRoomForUser } from '@/lib/services/live';
 import { livekitConfigured, startRecording, stopRecording } from '@/lib/live/livekit';
 import { loc, locList } from '@/lib/utils';
+import { logStaff } from '@/lib/services/staff';
 
 export async function createLiveRoomAction(form: FormData) {
   const user = await requireUser(['teacher', 'center_admin']);
@@ -20,6 +21,7 @@ export async function createLiveRoomAction(form: FormData) {
     String(form.get('groupId')),
     String(form.get('title') ?? ''),
   );
+  await logStaff(user.id, 'live.start', `room:${room.id}`, { group: room.groupId });
   redirect(`/${await getLocale()}/live/${room.id}`);
 }
 
@@ -31,11 +33,15 @@ async function hostRoom(roomId: string) {
 }
 
 export async function endLiveRoomAction(roomId: string) {
-  const { room } = await hostRoom(roomId);
+  const { user, room } = await hostRoom(roomId);
   if (room.egressId) await stopRecording(room.egressId).catch(() => {});
   await db.liveRoom.update({
     where: { id: room.id },
     data: { endedAt: new Date(), egressId: null },
+  });
+  await logStaff(user.id, 'live.end', `room:${room.id}`, {
+    slot: room.slotId,
+    minutes: Math.round((Date.now() - room.startedAt.getTime()) / 60_000),
   });
   revalidatePath(`/${await getLocale()}/live/${room.id}`);
 }
@@ -50,14 +56,16 @@ export async function toggleStudentsDrawAction(roomId: string) {
 }
 
 export async function toggleRecordingAction(roomId: string) {
-  const { room } = await hostRoom(roomId);
+  const { user, room } = await hostRoom(roomId);
   if (!livekitConfigured()) return;
   if (room.egressId) {
     await stopRecording(room.egressId);
     await db.liveRoom.update({ where: { id: room.id }, data: { egressId: null } });
+    await logStaff(user.id, 'record.stop', `room:${room.id}`);
   } else {
     const egressId = await startRecording(`mathuz-${room.id}`);
     await db.liveRoom.update({ where: { id: room.id }, data: { egressId, recording: true } });
+    await logStaff(user.id, 'record.start', `room:${room.id}`);
   }
   revalidatePath(`/${await getLocale()}/live/${room.id}`);
 }

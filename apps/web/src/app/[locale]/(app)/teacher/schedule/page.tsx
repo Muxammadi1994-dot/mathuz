@@ -142,6 +142,11 @@ export default async function TeacherSchedule({
                   <span className="text-xs text-muted-foreground">
                     {ts('seats', { n: s.bookings.length, cap: s.capacity })}
                   </span>
+                  {s.payoutId && (
+                    <Badge tone="success" data-testid="slot-paid">
+                      {t('paid')}
+                    </Badge>
+                  )}
                   {s.status === 'cancelled' ? (
                     <Badge tone="danger">{t('cancelled')}</Badge>
                   ) : (
@@ -167,7 +172,7 @@ export default async function TeacherSchedule({
                     </>
                   )}
                 </div>
-                {people.length > 0 && s.status !== 'cancelled' && (
+                {people.length > 0 && s.status !== 'cancelled' && !s.payoutId && (
                   <form
                     action={attendanceAction.bind(null, s.id)}
                     className="flex flex-wrap items-center gap-3 text-sm"

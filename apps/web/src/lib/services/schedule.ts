@@ -12,7 +12,9 @@ import { activeEntitlements, toEntitlement } from './subscriptions';
 import { getTeacherGroup } from './groups';
 
 export class ScheduleError extends Error {
-  constructor(public code: BookError | 'overlap' | 'forbidden' | 'past' | 'not_allowed') {
+  constructor(
+    public code: BookError | 'overlap' | 'forbidden' | 'past' | 'not_allowed' | 'locked',
+  ) {
     super(code);
   }
 }
@@ -57,9 +59,23 @@ export async function createSlot(
   });
 }
 
+/**
+ * The teacher's lessons from 6 hours ago on, plus earlier ones (up to 14 days) whose attendance is not saved
+ * yet — a lesson is paid only once attendance is marked, so it must stay reachable.
+ */
 export function teacherSlots(teacherId: string, from = new Date(Date.now() - 6 * 3_600_000)) {
   return db.teacherSlot.findMany({
-    where: { teacherId, endsAt: { gt: from } },
+    where: {
+      teacherId,
+      OR: [
+        { endsAt: { gt: from } },
+        {
+          endsAt: { gt: new Date(from.getTime() - 14 * 86_400_000) },
+          status: { not: 'cancelled' },
+          bookings: { none: { status: { in: ['attended', 'missed'] } } },
+        },
+      ],
+    },
     include: {
       bookings: {
         where: { status: ACTIVE },
@@ -204,8 +220,13 @@ export async function cancelSlot(teacherId: string, slotId: string) {
     where: { id: slotId, teacherId },
     include: { bookings: { where: { status: 'booked' } } },
   });
+  // a paid lesson is settled; a lesson already marked as held is not "cancelled" afterwards either
+  if (slot.payoutId) throw new ScheduleError('locked');
   await db.$transaction([
-    db.teacherSlot.update({ where: { id: slot.id }, data: { status: 'cancelled' } }),
+    db.teacherSlot.update({
+      where: { id: slot.id },
+      data: { status: 'cancelled', cancelledAt: new Date() },
+    }),
     db.booking.updateMany({ where: { slotId, status: 'booked' }, data: { status: 'cancelled' } }),
     ...slot.bookings
       .filter((b) => b.userProductId)
@@ -227,6 +248,8 @@ export async function markAttendance(teacherId: string, slotId: string, present:
       group: { include: { members: { where: { role: 'student' } } } },
     },
   });
+  if (slot.payoutId) throw new ScheduleError('locked');
+  if (slot.status === 'cancelled') throw new ScheduleError('not_allowed');
   const students = new Set([
     ...slot.bookings.map((b) => b.studentId),
     ...(slot.group?.members.map((m) => m.userId) ?? []),

@@ -14,6 +14,7 @@ import {
   getTeacherGroup,
   pickBankQuestions,
 } from '@/lib/services/groups';
+import { logStaff } from '@/lib/services/staff';
 
 const STAFF = ['teacher', 'center_admin'] as const;
 
@@ -37,15 +38,17 @@ export async function createGroupAction(form: FormData) {
     throw new Error('forbidden');
   if (!(await isProgram(d.trackSlug))) throw new Error('unknown program');
   const g = await createGroup(user.id, d.name, d.trackSlug, d.orgId);
+  await logStaff(user.id, 'group.create', `group:${g.id}`, { name: d.name, track: d.trackSlug });
   redirect(`/${await getLocale()}/teacher/groups/${g.id}`);
 }
 
 export async function createOrgAction(form: FormData) {
   const user = await requireUser(['center_admin']);
   const name = z.string().trim().min(1).max(120).parse(form.get('name'));
-  await db.organization.create({
+  const org = await db.organization.create({
     data: { name, members: { create: { userId: user.id, role: 'center_admin' } } },
   });
+  await logStaff(user.id, 'org.create', `org:${org.id}`, { name });
   revalidatePath(`/${await getLocale()}/teacher`);
 }
 
@@ -73,8 +76,8 @@ export async function createAssignmentAction(form: FormData) {
   const skill = d.withLesson
     ? await db.skill.findUnique({ where: { id: d.skillId }, select: { topicId: true } })
     : null;
-  if (ids.length > 0)
-    await createAssignment(
+  if (ids.length > 0) {
+    const a = await createAssignment(
       user.id,
       g.id,
       d.title,
@@ -82,5 +85,13 @@ export async function createAssignmentAction(form: FormData) {
       d.dueAt ? new Date(d.dueAt) : undefined,
       skill?.topicId ? `/stage/topic/${skill.topicId}` : undefined,
     );
+    await logStaff(user.id, 'assignment.create', `group:${g.id}`, {
+      assignment: a.id,
+      title: d.title,
+      skill: d.skillId,
+      questions: ids.length,
+      source: d.source,
+    });
+  }
   revalidatePath(`/${await getLocale()}/teacher/groups/${g.id}`);
 }

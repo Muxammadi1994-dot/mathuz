@@ -38,6 +38,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/teacher', key: 'groups', icon: 'users', primary: true },
             { href: '/teacher/schedule', key: 'schedule', icon: 'calendar', primary: true },
             { href: '/board', key: 'board', icon: 'pen', primary: true },
+            { href: '/teacher/earnings', key: 'earnings', icon: 'wallet' },
           ],
         },
         {
@@ -75,6 +76,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/admin/usage', key: 'usage', icon: 'wallet', primary: true },
             { href: '/admin/products', key: 'products', icon: 'tags' },
             { href: '/admin/users', key: 'users', icon: 'userCog' },
+            { href: '/admin/teachers', key: 'teachers', icon: 'users', primary: true },
             { href: '/guide', key: 'guide', icon: 'help' },
           ],
         },

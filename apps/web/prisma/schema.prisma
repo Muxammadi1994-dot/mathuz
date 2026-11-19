@@ -858,26 +858,31 @@ model UserProduct {
 
 /// A scheduled live lesson: a teacher's open slot (individual / small group) or a group class.
 model TeacherSlot {
-  id        String    @id @default(cuid())
-  teacherId String    @map("teacher_id")
-  startsAt  DateTime  @map("starts_at")
-  endsAt    DateTime  @map("ends_at")
+  id          String    @id @default(cuid())
+  teacherId   String    @map("teacher_id")
+  startsAt    DateTime  @map("starts_at")
+  endsAt      DateTime  @map("ends_at")
   /// individual | small_group | group
-  mode      String
-  capacity  Int       @default(1)
-  trackSlug String?   @map("track_slug")
+  mode        String
+  capacity    Int       @default(1)
+  trackSlug   String?   @map("track_slug")
   /// group classes: the group whose members attend (no booking needed)
-  groupId   String?   @map("group_id")
-  topic     String?
-  status    String    @default("open")
-  createdAt DateTime  @default(now()) @map("created_at")
-  teacher   User      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
-  group     Group?    @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  bookings  Booking[]
-  room      LiveRoom?
+  groupId     String?   @map("group_id")
+  topic       String?
+  status      String    @default("open")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  /// when the lesson was cancelled (a cancellation shortly before the start is shown to the admin)
+  cancelledAt DateTime? @map("cancelled_at")
+  /// set once the lesson is included in a paid payout — it can then no longer be cancelled or re-marked
+  payoutId    String?   @map("payout_id")
+  teacher     User      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  group       Group?    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  bookings    Booking[]
+  room        LiveRoom?
 
   @@index([teacherId, startsAt])
   @@index([startsAt, status])
+  @@index([payoutId])
   @@map("teacher_slots")
 }
 
@@ -1007,4 +1012,48 @@ model NotificationLog {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("notification_log")
+}
+
+/// What a teacher (platform staff) earns per held lesson, UZS: a base per lesson type + per attending student.
+model TeacherRate {
+  teacherId   String   @id @map("teacher_id")
+  individual  Int      @default(0)
+  smallGroup  Int      @default(0) @map("small_group")
+  group       Int      @default(0)
+  perStudent  Int      @default(0) @map("per_student")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  updatedById String?  @map("updated_by_id")
+
+  @@map("teacher_rates")
+}
+
+/// A payment to a teacher; the lessons it covers point to it (teacher_slots.payout_id).
+model TeacherPayout {
+  id        String   @id @default(cuid())
+  teacherId String   @map("teacher_id")
+  /// month the lessons belong to, "YYYY-MM" (Tashkent)
+  period    String
+  amount    Int
+  lessons   Int
+  note      String?
+  paidAt    DateTime @default(now()) @map("paid_at")
+  paidById  String   @map("paid_by_id")
+
+  @@index([teacherId, paidAt])
+  @@map("teacher_payouts")
+}
+
+/// What staff did (teachers, centres, admins acting on staff): groups, homework, lessons, attendance, live
+/// lessons, approvals, rates and payouts — the admin's record of who did what and when.
+model StaffEvent {
+  id        String   @id @default(cuid())
+  actorId   String   @map("actor_id")
+  action    String
+  /// what it was done to, e.g. "group:<id>", "slot:<id>", "user:<id>"
+  target    String?
+  meta      Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([actorId, createdAt])
+  @@map("staff_events")
 }

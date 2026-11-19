@@ -98,8 +98,6 @@ Ekran ikkiga bo'linadi: chapda darslik matni (formulalar bilan), o'ngda doska. A
 2. ▶ — boshlash, ⏸ — to'xtatish, ↺ — qadamni qaytarish. Tezlikni ham tanlash mumkin.
 3. «Savol berish» — dars to'xtaydi, savolingizni yozasiz, javobdan keyin «Darsga qaytish».
 4. Dars o'rtasidagi tekshiruv savoliga javob bering — keyin dars davom etadi.
-5. Xato javob bersangiz, ustoz to'xtaydi: «Keling, boshqa misolda ko'rib chiqamiz» — xatoingizga qarab oddiyroq o'xshash misolni doskada yechib beradi va yangi savol beradi, keyin «Darsni davom ettirish».
-6. Ketma-ket to'g'ri javob bersangiz, «Buni bilaman — keyingi qismga o'tish» tugmasi chiqadi.
 
 Sahifa: `/map`
 
@@ -114,7 +112,6 @@ Har bir tushuncha bo'yicha masalalar. Javob darhol tekshiriladi. Xato qilsangiz,
 3. «AI o'qituvchidan yordam» — qayerda adashganingizni savollar bilan topishga yordam beradi.
 4. Oxirgi chora — «Yechimni ko'rsatish» (to'liq yechim bosqichlari bilan).
 5. «Mahorat» chizig'i to'lganda tushuncha o'zlashtirilgan hisoblanadi; tizim uni vaqti-vaqti bilan takrorlatadi.
-6. Daftarda yechdingizmi? «Daftardagi yechimni tekshirish» → rasmga oling. AI har bir qatorni o'qib tekshiradi, birinchi xato qatorni qizil bilan belgilaydi va to'g'ri javobni aytmasdan yo'naltiruvchi maslahat beradi. Kitob masalalari yechimida ham shu tugma bor (obunada).
 
 > 💡 Maslahatsiz to'g'ri javob ko'proq XP beradi va o'zlashtirishni tezroq oshiradi.
 
@@ -145,13 +142,8 @@ Maktab darsligi yoki tanlangan kitob asosidagi to'liq kurs. AI o'qituvchi kitobd
 2. Dars doskada o'tadi — yuqoridagi «Doskadagi dars» bo'limiga qarang.
 3. Dars ostidagi tushuncha nomlarini bosing — shu mavzu bo'yicha mashq ochiladi.
 4. Mavzular sahifasida «Kitobda: …, 3–6-betlar» havolasi bo'lsa — mavzu shu kitobda qayerda ekanini bildiradi.
-5. Dars tepasidagi «Masalalar yechimi (N)» — shu dars betlaridagi kitob mashqlarining to'liq ishlanishi. Avval o'zingiz yeching, keyin «Yechimni ko'rsatish»ni bosib solishtiring.
 
 Sahifa: `/courses`
-
-### Telegram eslatmalari
-
-Profil sahifasida «Telegram'ni ulash» → Telegram ochiladi → «Start». Shundan keyin o'quvchiga har kuni kechqurun (o'sha kuni hali shug'ullanmagan bo'lsa) eslatma va ustoz bergan yangi uy vazifasi haqida xabar keladi; ota-onaga har yakshanba farzandining haftalik natijasi keladi. O'chirish: botga `/stop` yoki Profil → «O'chirish».
 
 ### 10. Shaxsiy doska
 
@@ -299,7 +291,7 @@ Jonli dars — hamma bir vaqtda ko'radigan umumiy doska (video/ovoz sozlangan bo
 3. «AI yordamchi» → «Tezkor misol yaratish» → «Doskaga qo'yish»: mavzu bo'yicha tayyor misol doskaga tushadi.
 4. «Yozib olish» — darsni saqlash; oxirida «Darsni yakunlash».
 
-Sahifa: `/live/new`
+Sahifa: `/teacher`
 
 ### 5. Elektron doska va AI darslar
 
@@ -312,6 +304,21 @@ Shaxsiy doskalarda dars tayyorlaysiz (sahifalar, formulalar, chizmalar, PDF/PNG 
 3. Mavzu xaritasidan istalgan mavzuni «Doskada» ochib, AI ustoz darsini sinfga ko'rsating (to'liq ekran tugmasi bor).
 
 Sahifa: `/board`
+
+### 6. Hisobim: dars haqi
+
+Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasiz. «Hisobim» sahifasida oy bo'yicha darslaringiz, hisoblangan va to'langan summa ko'rinadi.
+
+**Qanday qilinadi:**
+
+1. Dars «o'tilgan» hisoblanishi uchun: darsni platformada «Jonli darsni boshlash» orqali o'ting va oxirida davomatni saqlang.
+2. Kamida bitta o'quvchi qatnashgan dars hisoblanadi; davomat belgilanmagan dars hisoblanmaydi.
+3. Ogohlantirishlar (kechikish, qisqa dars, kech bekor qilish) admin ko'radi — ularni oldini oling.
+4. Admin to'lovni belgilagach, dars «to'langan» bo'ladi va uni o'zgartirib bo'lmaydi.
+
+> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.
+
+Sahifa: `/teacher/earnings`
 
 <a id="center"></a>
 
@@ -394,7 +401,7 @@ Jonli dars — hamma bir vaqtda ko'radigan umumiy doska (video/ovoz sozlangan bo
 3. «AI yordamchi» → «Tezkor misol yaratish» → «Doskaga qo'yish»: mavzu bo'yicha tayyor misol doskaga tushadi.
 4. «Yozib olish» — darsni saqlash; oxirida «Darsni yakunlash».
 
-Sahifa: `/live/new`
+Sahifa: `/teacher`
 
 ### 6. Elektron doska va AI darslar
 
@@ -407,6 +414,21 @@ Shaxsiy doskalarda dars tayyorlaysiz (sahifalar, formulalar, chizmalar, PDF/PNG 
 3. Mavzu xaritasidan istalgan mavzuni «Doskada» ochib, AI ustoz darsini sinfga ko'rsating (to'liq ekran tugmasi bor).
 
 Sahifa: `/board`
+
+### 7. Hisobim: dars haqi
+
+Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasiz. «Hisobim» sahifasida oy bo'yicha darslaringiz, hisoblangan va to'langan summa ko'rinadi.
+
+**Qanday qilinadi:**
+
+1. Dars «o'tilgan» hisoblanishi uchun: darsni platformada «Jonli darsni boshlash» orqali o'ting va oxirida davomatni saqlang.
+2. Kamida bitta o'quvchi qatnashgan dars hisoblanadi; davomat belgilanmagan dars hisoblanmaydi.
+3. Ogohlantirishlar (kechikish, qisqa dars, kech bekor qilish) admin ko'radi — ularni oldini oling.
+4. Admin to'lovni belgilagach, dars «to'langan» bo'ladi va uni o'zgartirib bo'lmaydi.
+
+> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.
+
+Sahifa: `/teacher/earnings`
 
 <a id="parent"></a>
 
@@ -521,9 +543,6 @@ Darslik PDF'ini yuklasangiz, tizim mundarijani topadi, darslarni bilim bazasiga 
 2. Tahlildan so'ng «Dars rejasi»ni tekshiring; kerak bo'lsa «Qayta tahlil» yoki «Bazaga qayta bog'lash».
 3. «Shu reja bo'yicha kurs yaratish» → «Kurslar»da rejani tahrirlang (har qatorda bitta dars).
 4. «Darslarni oldindan yozish» — kurs darslari oldindan tayyorlanadi; so'ng «Nashr qilish».
-5. «Masalalar yechimi» kartasi → «Barcha masalalarni yechish»: AI kitobdagi har bir mashq va test topshirig'ini bo'limma-bo'lim topib, bosqichma-bosqich to'liq yechadi. Sonli javoblarni SymPy qayta hisoblaydi («SymPy ✓»), mos kelmasa masala qayta yechiladi; baribir mos kelmaganlari «Tekshiruv mos kelmadi» belgisi bilan ko'rinadi — ularni tekshirib chiqing. Yechimlar kursning har bir darsida o'quvchilarga ko'rinadi. Masalalar to'plamini (masalan, test to'plami) ham shu yo'l bilan yuklash mumkin.
-
-> 💡 Faqat foydalanish huquqi bor kitob va to'plamlarni yuklang (sotib olingan, muallif ruxsat bergan yoki rasmiy ochiq nashr). Yechimlar faqat platforma ichida, ro'yxatdan o'tgan o'quvchilarga ko'rsatiladi.
 
 Sahifa: `/admin/books`
 
@@ -550,3 +569,18 @@ Tariflar: nom va tavsif (3 tilda), turi, AI darajasi, dasturlar, davrdagi darsla
 3. «O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.
 
 Sahifa: `/admin/products`
+
+### 7. Ustozlar: nazorat va to'lov
+
+Ustozlar — platforma xodimlari. «Ustozlar» sahifasida har bir ustozning oyi: darslar, davomat, uy vazifalari, AI ishlatilishi, ogohlantirishlar, hisoblangan va to'lanmagan summa. Ustoz sahifasida — stavka, darslar ro'yxati, to'lovlar, guruhlar va harakatlar jurnali.
+
+**Qanday qilinadi:**
+
+1. Yangi ustozni «Foydalanuvchilar»da tasdiqlang, so'ng «Ustozlar» → ustoz → stavkani kiriting (individual, kichik guruh, guruh darsi va har bir qatnashgan o'quvchi uchun).
+2. Oy oxirida ustoz sahifasida darslarni ko'rib chiqing: ⚠ belgili darslar (onlayn dars ochilmagan, qisqa, kechikkan, kech bekor qilingan, davomatsiz).
+3. To'lovni qilgach «… so'm to'landi deb belgilash» ni bosing (izohga chek raqamini yozing) — darslar qulflanadi.
+4. Buxgalteriya uchun «Darslar ro'yxati (CSV)». Kerak bo'lsa ustozni «Faolsizlantirish» — u guruh va darslarga kira olmaydi.
+
+> 💡 Ustoz guruhini «Ochish» bilan ko'rish mumkin: natijalar jadvali va qiyin mavzular (faqat ko'rish).
+
+Sahifa: `/admin/teachers`

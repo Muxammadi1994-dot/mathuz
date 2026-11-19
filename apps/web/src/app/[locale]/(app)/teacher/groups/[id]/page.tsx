@@ -23,7 +23,9 @@ export default async function GroupPage({
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['teacher', 'center_admin']);
+  // admins open any group from Admin → Teachers (read-only: no homework form, no live lesson)
+  const user = await requireUser(['teacher', 'center_admin', 'admin']);
+  const staff = user.role !== 'admin';
   const group = await getTeacherGroup(user.id, user.role, id);
   if (!group) notFound();
   const t = await getTranslations('teacher');
@@ -43,7 +45,7 @@ export default async function GroupPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">{group.name}</h1>
-        {activeLive ? (
+        {!staff ? null : activeLive ? (
           <Button asChild variant="danger">
             <Link href={`/live/${activeLive.id}`}>🔴 {t('live')}</Link>
           </Button>
@@ -138,63 +140,65 @@ export default async function GroupPage({
         </Card>
       )}
 
-      <Card className="space-y-3">
-        <CardTitle className="text-base">{t('newAssignment')}</CardTitle>
-        <form action={createAssignmentAction} className="grid gap-3 sm:grid-cols-2">
-          <input type="hidden" name="groupId" value={group.id} />
-          <div className="sm:col-span-2">
-            <Label htmlFor="a-title">{t('assignmentTitle')}</Label>
-            <Input id="a-title" name="title" required />
-          </div>
-          <div className="sm:col-span-2">
-            <Label htmlFor="a-skill">{t('skill')}</Label>
-            <Select id="a-skill" name="skillId">
-              {byTopic.map((g, i) => (
-                <optgroup key={i} label={loc(g.title, locale)}>
-                  {g.skills.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {loc(s.title, locale)}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor="a-count">{t('count')}</Label>
-            <Input id="a-count" name="count" type="number" min={1} max={20} defaultValue={5} />
-          </div>
-          <div>
-            <Label htmlFor="a-diff">{t('difficulty')}</Label>
-            <Select id="a-diff" name="difficulty" defaultValue="0">
-              <option value="0">{t('any')}</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor="a-src">{t('source')}</Label>
-            <Select id="a-src" name="source" defaultValue="bank">
-              <option value="bank">{t('bank')}</option>
-              <option value="ai">{t('ai')}</option>
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor="a-due">{t('due')}</Label>
-            <Input id="a-due" name="dueAt" type="date" />
-          </div>
-          <label className="flex items-center gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" name="withLesson" value="1" data-testid="a-with-lesson" />
-            {t('withLesson')}
-          </label>
-          <div className="sm:col-span-2">
-            <Button type="submit" data-testid="assign">
-              {t('assign')}
-            </Button>
-          </div>
-        </form>
-      </Card>
+      {staff && (
+        <Card className="space-y-3">
+          <CardTitle className="text-base">{t('newAssignment')}</CardTitle>
+          <form action={createAssignmentAction} className="grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="groupId" value={group.id} />
+            <div className="sm:col-span-2">
+              <Label htmlFor="a-title">{t('assignmentTitle')}</Label>
+              <Input id="a-title" name="title" required />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="a-skill">{t('skill')}</Label>
+              <Select id="a-skill" name="skillId">
+                {byTopic.map((g, i) => (
+                  <optgroup key={i} label={loc(g.title, locale)}>
+                    {g.skills.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {loc(s.title, locale)}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="a-count">{t('count')}</Label>
+              <Input id="a-count" name="count" type="number" min={1} max={20} defaultValue={5} />
+            </div>
+            <div>
+              <Label htmlFor="a-diff">{t('difficulty')}</Label>
+              <Select id="a-diff" name="difficulty" defaultValue="0">
+                <option value="0">{t('any')}</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="a-src">{t('source')}</Label>
+              <Select id="a-src" name="source" defaultValue="bank">
+                <option value="bank">{t('bank')}</option>
+                <option value="ai">{t('ai')}</option>
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="a-due">{t('due')}</Label>
+              <Input id="a-due" name="dueAt" type="date" />
+            </div>
+            <label className="flex items-center gap-2 text-sm sm:col-span-2">
+              <input type="checkbox" name="withLesson" value="1" data-testid="a-with-lesson" />
+              {t('withLesson')}
+            </label>
+            <div className="sm:col-span-2">
+              <Button type="submit" data-testid="assign">
+                {t('assign')}
+              </Button>
+            </div>
+          </form>
+        </Card>
+      )}
 
       <Card className="space-y-2">
         <CardTitle className="text-base">{t('assignments')}</CardTitle>

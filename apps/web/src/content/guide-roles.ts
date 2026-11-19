@@ -202,6 +202,42 @@ const TEACHER: GuideSection[] = [
       ],
     ),
   },
+  {
+    id: 't-earnings',
+    icon: 'wallet',
+    href: '/teacher/earnings',
+    title: s('Hisobim: dars haqi', 'Мой счёт: оплата уроков', 'My earnings: lesson pay'),
+    what: s(
+      "Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasiz. «Hisobim» sahifasida oy bo'yicha darslaringiz, hisoblangan va to'langan summa ko'rinadi.",
+      'Вы учитель платформы: за каждый проведённый урок получаете оплату по ставке. На странице «Мой счёт» видны ваши уроки за месяц, начисленная и выплаченная сумма.',
+      'You teach for the platform and are paid at your rate for every lesson you held. “My earnings” shows your lessons by month and the amounts earned and paid.',
+    ),
+    steps: list(
+      [
+        "Dars «o'tilgan» hisoblanishi uchun: darsni platformada «Jonli darsni boshlash» orqali o'ting va oxirida davomatni saqlang.",
+        "Kamida bitta o'quvchi qatnashgan dars hisoblanadi; davomat belgilanmagan dars hisoblanmaydi.",
+        "Ogohlantirishlar (kechikish, qisqa dars, kech bekor qilish) admin ko'radi — ularni oldini oling.",
+        "Admin to'lovni belgilagach, dars «to'langan» bo'ladi va uni o'zgartirib bo'lmaydi.",
+      ],
+      [
+        'Чтобы урок засчитался: проводите его на платформе через «Начать живой урок» и в конце сохраните посещаемость.',
+        'Засчитывается урок, на который пришёл хотя бы один ученик; урок без отметки посещаемости не засчитывается.',
+        'Замечания (опоздание, короткий урок, поздняя отмена) видит администратор — не допускайте их.',
+        'После того как администратор отметит выплату, урок становится «оплаченным» и изменить его нельзя.',
+      ],
+      [
+        'For a lesson to count: teach it on the platform with “Start live lesson” and save attendance at the end.',
+        'A lesson counts when at least one student was present; a lesson without attendance does not count.',
+        'Warnings (late start, short lesson, late cancellation) are visible to the admin — avoid them.',
+        'Once the admin records the payment, the lesson is “paid” and can no longer be changed.',
+      ],
+    ),
+    tip: s(
+      "Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.",
+      'Отмечайте посещаемость сразу в конце урока: через сутки урок отмечается замечанием.',
+      'Mark attendance right at the end of each lesson: after a day the lesson is flagged.',
+    ),
+  },
 ];
 
 const CENTER: GuideSection[] = [
@@ -514,6 +550,46 @@ const ADMIN: GuideSection[] = [
         '“Users”: search, choose a role (student, teacher, centre, admin) and plan.',
         'Use the “Student view” menu (Map, Programs, Courses) to check the system as a student sees it.',
       ],
+    ),
+  },
+  {
+    id: 'a-teachers',
+    icon: 'users',
+    href: '/admin/teachers',
+    title: s(
+      "Ustozlar: nazorat va to'lov",
+      'Учителя: контроль и оплата',
+      'Teachers: oversight and pay',
+    ),
+    what: s(
+      "Ustozlar — platforma xodimlari. «Ustozlar» sahifasida har bir ustozning oyi: darslar, davomat, uy vazifalari, AI ishlatilishi, ogohlantirishlar, hisoblangan va to'lanmagan summa. Ustoz sahifasida — stavka, darslar ro'yxati, to'lovlar, guruhlar va harakatlar jurnali.",
+      'Учителя — сотрудники платформы. На странице «Учителя» — месяц каждого учителя: уроки, посещаемость, домашние задания, использование AI, замечания, начислено и не выплачено. На странице учителя — ставка, список уроков, выплаты, группы и журнал действий.',
+      'Teachers are platform staff. The Teachers page shows each teacher’s month: lessons, attendance, homework, AI use, warnings, earned and unpaid. A teacher’s page has the rate, the lesson list, payments, groups and the activity log.',
+    ),
+    steps: list(
+      [
+        "Yangi ustozni «Foydalanuvchilar»da tasdiqlang, so'ng «Ustozlar» → ustoz → stavkani kiriting (individual, kichik guruh, guruh darsi va har bir qatnashgan o'quvchi uchun).",
+        "Oy oxirida ustoz sahifasida darslarni ko'rib chiqing: ⚠ belgili darslar (onlayn dars ochilmagan, qisqa, kechikkan, kech bekor qilingan, davomatsiz).",
+        "To'lovni qilgach «… so'm to'landi deb belgilash» ni bosing (izohga chek raqamini yozing) — darslar qulflanadi.",
+        "Buxgalteriya uchun «Darslar ro'yxati (CSV)». Kerak bo'lsa ustozni «Faolsizlantirish» — u guruh va darslarga kira olmaydi.",
+      ],
+      [
+        'Подтвердите нового учителя в «Пользователях», затем «Учителя» → учитель → задайте ставку (индивидуальный, мини-групповой, групповой урок и доплата за ученика).',
+        'В конце месяца просмотрите уроки на странице учителя: уроки со знаком ⚠ (онлайн-урок не открывался, короткий, с опозданием, поздняя отмена, без посещаемости).',
+        'После выплаты нажмите «Отметить выплату … сум» (в комментарии — номер чека) — уроки блокируются.',
+        'Для бухгалтерии — «Список уроков (CSV)». При необходимости «Деактивировать» учителя — он не сможет открыть группы и уроки.',
+      ],
+      [
+        'Approve a new teacher in Users, then Teachers → the teacher → set the rate (one-to-one, small-group, group lesson and per student present).',
+        'At month end review the lessons on the teacher’s page: lessons marked ⚠ (no live lesson opened, short, late, cancelled late, no attendance).',
+        'After paying, press “Mark … UZS as paid” (put the receipt number in the note) — the lessons lock.',
+        'For accounting use “Lesson list (CSV)”. If needed, “Deactivate” a teacher — they can no longer open groups or lessons.',
+      ],
+    ),
+    tip: s(
+      "Ustoz guruhini «Ochish» bilan ko'rish mumkin: natijalar jadvali va qiyin mavzular (faqat ko'rish).",
+      'Группу учителя можно открыть кнопкой «Открыть»: таблица результатов и трудные темы (только просмотр).',
+      'Open a teacher’s group with “Open”: the results table and hardest topics (view only).',
     ),
   },
 ];
