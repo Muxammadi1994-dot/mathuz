@@ -62,7 +62,8 @@
     "studentCourses": "Courses (student)",
     "proofs": "Proofs",
     "teachers": "Teachers",
-    "earnings": "Earnings"
+    "earnings": "Earnings",
+    "analytics": "Analytics"
   },
   "roles": {
     "student": "Student",
@@ -1420,5 +1421,55 @@
     "title": "My earnings",
     "subtitle": "The lessons you held and the pay counted for them. A lesson counts once attendance is marked and at least one student was present — mark attendance at the end of every lesson.",
     "nav": "Earnings"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "range": "Period",
+    "days": "{n} days",
+    "intro": "All from the system's own data (no tracking scripts). “Activity” means an answered question or a board-lesson step.",
+    "dau": "Active students today",
+    "wau": "Active in 7 days",
+    "mau": "Active in 30 days",
+    "return": "Back in week 2",
+    "returnHint": "Of {n} students who signed up 14–35 days ago, those active on days 7–14",
+    "revenue": "Revenue, {days} days (UZS)",
+    "paying": "On a paid plan now",
+    "pending": "Payments awaiting confirmation",
+    "funnelTitle": "Funnel: students who signed up in the last {days} days",
+    "steps": {
+      "registered": "Signed up",
+      "onboarded": "Chose a programme and grade",
+      "activated": "Started practising",
+      "engaged": "Practise regularly",
+      "paid": "Paid"
+    },
+    "stepHints": {
+      "registered": "all new students",
+      "onboarded": "finished onboarding",
+      "activated": "active in the first 7 days",
+      "engaged": "active on at least 3 different days",
+      "paid": "paid plan (confirmed)"
+    },
+    "dailyTitle": "Daily active students (last {n} days)",
+    "max": "peak: {n}",
+    "asTable": "As a table",
+    "date": "Date",
+    "students": "Students",
+    "signups": "Sign-ups, {days} days",
+    "usage": "Usage, {days} days",
+    "usageItems": {
+      "answers": "Answers",
+      "lessons": "Board lessons (opened)",
+      "mocks": "Practice exams",
+      "homework": "Homework handed in"
+    },
+    "telegram": "Connected to Telegram",
+    "telegramHint": "Reminders, homework notices and password reset go through Telegram — raise the share connected.",
+    "salesTitle": "Sales, {days} days",
+    "noSales": "No paid plans in this period.",
+    "product": "Plan",
+    "count": "Count",
+    "sum": "Amount (UZS)",
+    "salesHint": "Amounts use each plan's current price."
   }
 }

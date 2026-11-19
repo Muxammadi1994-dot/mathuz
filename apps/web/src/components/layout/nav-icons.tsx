@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   BookOpen,
   ScrollText,
   CalendarDays,
@@ -49,4 +50,5 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   wallet: Wallet,
   tags: Tags,
   userCog: UserCog,
+  chart: BarChart3,
 };

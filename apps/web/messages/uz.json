@@ -62,7 +62,8 @@
     "studentCourses": "Kurslar (o'quvchi)",
     "proofs": "Isbotlar",
     "teachers": "Ustozlar",
-    "earnings": "Hisobim"
+    "earnings": "Hisobim",
+    "analytics": "Analitika"
   },
   "roles": {
     "student": "O'quvchi",
@@ -1420,5 +1421,55 @@
     "title": "Mening hisobim",
     "subtitle": "Siz o'tgan darslar va ular uchun hisoblangan haq. Dars davomat belgilangach va kamida bitta o'quvchi qatnashgan bo'lsa hisoblanadi — davomatni har dars oxirida belgilang.",
     "nav": "Hisobim"
+  },
+  "analytics": {
+    "title": "Analitika",
+    "range": "Davr",
+    "days": "{n} kun",
+    "intro": "Hammasi tizimning o'z ma'lumotlaridan (kuzatuv skriptlarisiz). «Faollik» — savolga javob yoki doska darsidagi qadam.",
+    "dau": "Bugun faol o'quvchilar",
+    "wau": "7 kunda faol",
+    "mau": "30 kunda faol",
+    "return": "2-haftada qaytganlar",
+    "returnHint": "14–35 kun oldin ro'yxatdan o'tgan {n} o'quvchidan, 7–14-kunlarda faol bo'lganlar",
+    "revenue": "Tushum, {days} kun (so'm)",
+    "paying": "Hozir pullik obunadagilar",
+    "pending": "To'lov tasdiqlanishi kutilmoqda",
+    "funnelTitle": "Voronka: oxirgi {days} kunda ro'yxatdan o'tgan o'quvchilar",
+    "steps": {
+      "registered": "Ro'yxatdan o'tdi",
+      "onboarded": "Dastur va sinfni tanladi",
+      "activated": "Shug'ullana boshladi",
+      "engaged": "Muntazam shug'ullanadi",
+      "paid": "To'ladi"
+    },
+    "stepHints": {
+      "registered": "barcha yangi o'quvchilar",
+      "onboarded": "onboarding tugadi",
+      "activated": "birinchi 7 kunda faollik",
+      "engaged": "kamida 3 xil kunda faol",
+      "paid": "pullik obuna (tasdiqlangan)"
+    },
+    "dailyTitle": "Kunlik faol o'quvchilar (oxirgi {n} kun)",
+    "max": "eng ko'pi: {n}",
+    "asTable": "Jadval ko'rinishida",
+    "date": "Sana",
+    "students": "O'quvchilar",
+    "signups": "Ro'yxatdan o'tganlar, {days} kun",
+    "usage": "Foydalanish, {days} kun",
+    "usageItems": {
+      "answers": "Javoblar",
+      "lessons": "Doska darslari (ochilgan)",
+      "mocks": "Sinov imtihonlari",
+      "homework": "Topshirilgan uy vazifalari"
+    },
+    "telegram": "Telegram'ga ulanganlar",
+    "telegramHint": "Eslatma, uy vazifasi xabari va parolni tiklash Telegram orqali ishlaydi — ulanganlar ulushini oshiring.",
+    "salesTitle": "Sotuvlar, {days} kun",
+    "noSales": "Bu davrda pullik obuna yo'q.",
+    "product": "Tarif",
+    "count": "Soni",
+    "sum": "Summa (so'm)",
+    "salesHint": "Summa tarifning joriy narxi bo'yicha hisoblanadi."
   }
 }
