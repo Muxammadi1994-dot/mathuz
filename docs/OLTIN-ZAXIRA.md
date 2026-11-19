@@ -43,7 +43,7 @@ to'rtinchi 12 tushuncha (o'quvchilarga eng ko'p kerak bo'ladiganlari: EKUB va EK
 masalalar, ko'paytuvchilarga ajratish, uchburchaklar tengligi, o'rta qiymat/moda/mediana, irratsional va logarifmik
 tenglamalar, qo'shish formulalari, integral bilan yuza va hajm, aylanma jismlar sirti, hodisalar ustida amallar) — jami
 48 tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor, 96 dars: ruscha versiya tuzilishi (qismlar, doska
-buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. Eng markaziy 12 tushunchaning inglizcha (`.en.ts`) versiyalari ham bor: o'nli kasr nuqta bilan, koordinatalar vergul bilan, `tan`/`cot`, `log` — ingliz maktab yozuvida.
+buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. Birinchi va ikkinchi 12 tushunchaning (24 ta) inglizcha (`.en.ts`) versiyalari ham bor: o'nli kasr nuqta bilan, koordinatalar vergul bilan, `tan`/`cot`, `log` — ingliz maktab yozuvida.
 
 Beshinchi 12 tushuncha — boshlang'ich sinflar (1–3-sinf: 20 va 100 ichida qo'shish va ayirish, xona birliklari, vaqt,
 perimetr, yuza, ko'paytirish jadvali, qoldiqli bo'lish, kasr bilan tanishuv, o'lchov birliklari) va 9-sinfning ikki
@@ -89,26 +89,26 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | `sat-psda-percent` | `school-g5-s4` | Foizlar: uch asosiy masala va foiz o'zgarishi | uz, ru, en |
 | `sat-alg-linear-eq-1` | `school-g7-s1` | Bir noma'lumli chiziqli tenglama | uz, ru, en |
 | `g7-special-products` | `school-g7-s2` | Qisqa ko'paytirish formulalari | uz, ru, en |
-| `sat-alg-systems` | `school-g7-s3` | Ikki noma'lumli chiziqli tenglamalar sistemasi | uz, ru |
+| `sat-alg-systems` | `school-g7-s3` | Ikki noma'lumli chiziqli tenglamalar sistemasi | uz, ru, en |
 | `sat-adv-nonlinear-eq` | `school-g8-s2` | Kvadrat tenglama va diskriminant | uz, ru, en |
 | `g8-vieta` | `school-g8-s2` | Viet teoremasi | uz, ru, en |
-| `g8-areas` | `school-g8-s3` | Parallelogramm, uchburchak va trapetsiya yuzi | uz, ru |
-| `g8-pythagoras` | `school-g8-s4` | Pifagor teoremasi | uz, ru |
-| `g8-similarity` | `school-g8-s4` | O'xshash uchburchaklar | uz, ru |
-| `g8-circle-angles` | `school-g8-s6` | Markaziy va ichki chizilgan burchaklar | uz, ru |
+| `g8-areas` | `school-g8-s3` | Parallelogramm, uchburchak va trapetsiya yuzi | uz, ru, en |
+| `g8-pythagoras` | `school-g8-s4` | Pifagor teoremasi | uz, ru, en |
+| `g8-similarity` | `school-g8-s4` | O'xshash uchburchaklar | uz, ru, en |
+| `g8-circle-angles` | `school-g8-s6` | Markaziy va ichki chizilgan burchaklar | uz, ru, en |
 | `sat-adv-nonlinear-func` | `school-g9-s1` | Kvadrat funksiya va uning grafigi | uz, ru, en |
-| `g9-interval-method` | `school-g9-s1` | Intervallar usuli | uz, ru |
+| `g9-interval-method` | `school-g9-s1` | Intervallar usuli | uz, ru, en |
 | `g9-arith-prog` | `school-g9-s2` | Arifmetik progressiya | uz, ru, en |
-| `g9-geom-prog` | `school-g9-s2` | Geometrik progressiya | uz, ru |
-| `sat-psda-probability` | `school-g9-s3` | Ehtimollikning klassik ta'rifi | uz, ru |
-| `g9-vectors` | `school-g9-s4` | Vektorlar: koordinatalar va skalyar ko'paytma | uz, ru |
+| `g9-geom-prog` | `school-g9-s2` | Geometrik progressiya | uz, ru, en |
+| `sat-psda-probability` | `school-g9-s3` | Ehtimollikning klassik ta'rifi | uz, ru, en |
+| `g9-vectors` | `school-g9-s4` | Vektorlar: koordinatalar va skalyar ko'paytma | uz, ru, en |
 | `g10-trig-functions` | `school-g10-s1` | Birlik aylana va trigonometrik funksiyalar qiymatlari | uz, ru, en |
-| `g10-trig-equations` | `school-g10-s1` | Trigonometrik tenglamalar | uz, ru |
-| `g10-exponential` | `school-g10-s2` | Ko'rsatkichli funksiya va ko'rsatkichli tenglamalar | uz, ru |
+| `g10-trig-equations` | `school-g10-s1` | Trigonometrik tenglamalar | uz, ru, en |
+| `g10-exponential` | `school-g10-s2` | Ko'rsatkichli funksiya va ko'rsatkichli tenglamalar | uz, ru, en |
 | `g10-logarithms` | `school-g10-s2` | Logarifm: ta'rifi va xossalari | uz, ru, en |
 | `g11-derivative` | `school-g11-s1` | Hosila: ta'rifi, ma'nosi va hisoblash qoidalari | uz, ru, en |
 | `g11-integral` | `school-g11-s2` | Boshlang'ich funksiya, integral va yuza | uz, ru, en |
-| `g11-volumes` | `school-g11-s3` | Jismlar hajmi: prizma, piramida, silindr, konus | uz, ru |
+| `g11-volumes` | `school-g11-s3` | Jismlar hajmi: prizma, piramida, silindr, konus | uz, ru, en |
 | `g5-decimal-ops` | `school-g5-s4` | O'nli kasrlar ustida amallar | uz, ru |
 | `g6-ratio` | `school-g6-s2` | Nisbat va proporsiya | uz, ru |
 | `g6-rational-ops` | `school-g6-s3` | Musbat va manfiy sonlar ustida amallar | uz, ru |
@@ -134,7 +134,7 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz, ru |
 | `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz, ru |
 
-## Zaxira holati: 395 dars
+## Zaxira holati: 407 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | GMAT | 5 | ingliz | ✅ |
 | Maktab darslarining ruscha va inglizcha versiyalari | 122 | rus, ingliz | ✅ |
 | Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 36 | o'zbek, rus, ingliz | ✅ |
-| Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 24 | o'zbek, rus | ✅ |
+| Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 36 | o'zbek, rus, ingliz | ✅ |
 | Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 24 | o'zbek, rus | ✅ |

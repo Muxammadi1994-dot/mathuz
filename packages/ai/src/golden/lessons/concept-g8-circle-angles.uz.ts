@@ -185,7 +185,7 @@ Uchburchakning \textbf{tashqi burchagi} unga qo'shni bo'lmagan ikki ichki burcha
       materialLatex: r`Futbol maydonida darvoza ustunlari $A$ va $B$ nuqtalarda. Murabbiy futbolchilarni shunday joylashtirmoqchi: har biri darvozani bir xil burchak ostida ko'rsin. Futbolchilar $A$ va $B$ dan o'tuvchi aylanada tursa, bunga erishiladimi? Boshqacha aytganda: aylananing $AB$ vatarini aylanadagi turli nuqtalardan qaraganda ko'rish burchagi o'zgaradimi?`,
       steps: [
         {
-          say: r`Endi bir masala. Darvoza ustunlari A va B nuqtalarda. Uch futbolchi A va B dan o'tuvchi aylananing turli joylarida turibdi: biri o'rtada, ikkitasi chetroqda. Kim darvozani kengroq burchakda ko'radi? Birinchi qarashda o'rtadagi futbolchi kabi tuyuladi.`,
+          say: r`Endi bir masala. Darvoza ustunlari A va B nuqtalarda. Ikki futbolchi A va B dan o'tuvchi aylananing turli joylarida turibdi: biri o'rtada, ikkinchisi chetroqda. Kim darvozani kengroq burchakda ko'radi? Birinchi qarashda o'rtadagi futbolchi kabi tuyuladi.`,
           board: [
             { type: 'newPage' },
             ...circle(),
