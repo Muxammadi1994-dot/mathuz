@@ -1,0 +1,22 @@
+import type { MetadataRoute } from 'next';
+import { routing } from '@/i18n/routing';
+import { publicOrigin } from '@/lib/origin';
+
+export const dynamic = 'force-dynamic';
+
+/** Ochiq sahifalar: har biri uch tilda, til versiyalari bir-biriga bog'langan (hreflang). */
+const PAGES = ['', '/privacy', '/terms'];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const origin = await publicOrigin();
+  return PAGES.flatMap((p) =>
+    routing.locales.map((l) => ({
+      url: `${origin}/${l}${p}`,
+      changeFrequency: 'weekly' as const,
+      priority: p ? 0.3 : 1,
+      alternates: {
+        languages: Object.fromEntries(routing.locales.map((x) => [x, `${origin}/${x}${p}`])),
+      },
+    })),
+  );
+}

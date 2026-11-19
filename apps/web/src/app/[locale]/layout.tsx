@@ -10,6 +10,7 @@ import { navGroupsForRole } from '@/components/layout/nav-items';
 import { getCurrentUser } from '@/lib/auth/session';
 import { themeInitScript } from '@/components/layout/theme-toggle';
 import { readAiConfig } from '@mathuz/ai';
+import { publicOrigin } from '@/lib/origin';
 import '../globals.css';
 
 export const dynamic = 'force-dynamic';
@@ -26,8 +27,17 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'common' });
   return {
+    // qidiruv tizimlari va ulashish uchun to'liq manzillar (canonical, hreflang, og) shu manzildan quriladi
+    metadataBase: new URL(await publicOrigin()),
     title: { default: t('appName'), template: `%s · ${t('appName')}` },
     description: t('tagline'),
+    openGraph: {
+      siteName: t('appName'),
+      title: t('appName'),
+      description: t('tagline'),
+      locale,
+      type: 'website',
+    },
   };
 }
 

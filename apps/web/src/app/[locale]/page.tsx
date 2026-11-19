@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import {
@@ -17,6 +18,21 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getCurrentUser } from '@/lib/auth/session';
 import { homePathForRole } from '@/lib/auth/roles';
+
+/** Bosh sahifa: o'z tilidagi asosiy manzil va boshqa tillardagi nusxalari (qidiruv tizimlari uchun). */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { uz: '/uz', ru: '/ru', en: '/en', 'x-default': '/uz' },
+    },
+  };
+}
 
 /** A static picture of a board lesson: textbook material on the left, the teacher's handwriting on the right. */
 function BoardPreview({ t }: { t: (k: string) => string }) {
