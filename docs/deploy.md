@@ -237,6 +237,13 @@ kuni shug'ullanmagan bo'lsa) eslatma, yangi guruh uy vazifasi haqida xabar; ota-
 haftalik natija keladi. Bot worker ichida ishlaydi (webhook va domen shart emas). Bu bot ogohlantirishlar
 botidan (`TELEGRAM_BOT_TOKEN`) alohida bo'lsin.
 
+### Ustoz guruhlariga qo'shilish
+
+Ustozlar — platforma xodimlari, shuning uchun o'quvchi ustoz guruhiga (taklif havolasi yoki kod) faqat ustoz bilan
+darslar kiradigan faol obunasi bo'lsa qo'shiladi (guruh, kichik guruh yoki individual). Obunasi tugagan o'quvchilar
+guruh sahifasida «obuna yo'q» belgisi bilan, admin sahifasida esa «Obunasiz» ustunida ko'rinadi. Bepul sinov davri
+uchun `deploy/.env` da `GROUP_REQUIRES_PLAN=false` qiling.
+
 ### Parolni tiklash
 
 Tizim email yubormaydi, shuning uchun parol uch yo'l bilan tiklanadi:

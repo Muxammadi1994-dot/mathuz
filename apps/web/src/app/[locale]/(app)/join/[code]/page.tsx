@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
-import { joinGroup } from '@/lib/services/groups';
+import { JoinError, joinGroup } from '@/lib/services/groups';
 
 /** Invite link: /join/CODE → joins the group and opens homework. */
 export default async function Join({
@@ -12,6 +12,14 @@ export default async function Join({
   const { locale, code } = await params;
   setRequestLocale(locale);
   const user = await requireUser(['student']);
-  const g = await joinGroup(user.id, code);
-  redirect(`/${locale}/homework?${g ? `joined=${encodeURIComponent(g.name)}` : 'invalid=1'}`);
+  let target: string;
+  try {
+    const g = await joinGroup(user.id, code);
+    target = `joined=${encodeURIComponent(g.name)}`;
+  } catch (e) {
+    if (!(e instanceof JoinError)) throw e;
+    target =
+      e.code === 'needs_plan' ? `needsPlan=${encodeURIComponent(e.groupName ?? '')}` : 'invalid=1';
+  }
+  redirect(`/${locale}/homework?${target}`);
 }

@@ -17,7 +17,7 @@ export default async function Homework({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ joined?: string; invalid?: string }>;
+  searchParams: Promise<{ joined?: string; invalid?: string; needsPlan?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -38,6 +38,14 @@ export default async function Homework({
       {sp.joined && (
         <p className="text-success" role="status">
           {t('joined', { name: sp.joined })}
+        </p>
+      )}
+      {sp.needsPlan !== undefined && (
+        <p className="rounded-lg bg-warning/10 p-3 text-sm" role="alert" data-testid="needs-plan">
+          {t('needsPlan', { name: sp.needsPlan })}{' '}
+          <Link href="/plans" className="font-medium text-primary underline">
+            {t('choosePlan')}
+          </Link>
         </p>
       )}
       {sp.invalid && (

@@ -51,6 +51,11 @@ const schema = z.object({
   LEGAL_OPERATOR: z.string().optional(),
   PAYMENT_PROVIDER: z.enum(['stub', 'manual', 'payme', 'click']).default('stub'),
   ALLOW_STUB_PAYMENTS: z.enum(['true', 'false']).optional(),
+  /**
+   * teachers are platform staff: a student joins a teacher's group only with an active plan that includes a
+   * teacher (group / small group / one-to-one). 'false' opens groups to everyone (e.g. a free pilot).
+   */
+  GROUP_REQUIRES_PLAN: z.enum(['true', 'false']).default('true'),
   /** demo accounts (admin@onlinemath.uz …) are created only when this is 'true' */
   SEED_DEMO_USERS: z.enum(['true', 'false']).optional(),
 });

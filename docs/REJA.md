@@ -63,6 +63,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Butun sayt uchun Content-Security-Policy (keyingi qadam: inline skriptlar uchun nonce, Excalidraw shriftlarini to'liq o'z serverimizdan berish)
 
 ### 6-bosqich. Ishga tushirish
+- [x] Ustoz guruhiga faqat ustozli obunasi bor o'quvchi qo'shiladi (`GROUP_REQUIRES_PLAN`, pilot uchun o'chirsa bo'ladi)
 - [x] Sayt belgisi (favicon, ikonkalar), Telegram/ijtimoiy tarmoqlar uchun ulashish rasmi (uz/ru/en), telefonga o'rnatish (PWA manifest)
 - [x] Parolni tiklash: Telegram bot orqali havola (`/parol`), ota-ona bola parolini almashtiradi, admin bir martalik havola beradi
 - [x] Ustozlar — platforma xodimlari (A model): stavka, o'tilgan darslar hisobi, oylik to'lov, ogohlantirishlar va harakatlar jurnali (Admin → Ustozlar; ustozda «Hisobim»). Kelajakda: o'z guruhlari uchun obunali ustoz/markaz tariflari (C model)

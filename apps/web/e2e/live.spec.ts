@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { login, registerStudent } from './helpers';
+import { login, registerStudent, subscribe } from './helpers';
 
 test('live lesson: shared board in real time, AI quick example, draw permission, end', async ({
   browser,
@@ -16,6 +16,7 @@ test('live lesson: shared board in real time, AI quick example, draw permission,
   const sctx = await browser.newContext();
   const student = await sctx.newPage();
   await registerStudent(student);
+  await subscribe(student, 'group');
   await student.goto(`/en/join/${code}`);
 
   await teacher.getByTestId('live-new').click();

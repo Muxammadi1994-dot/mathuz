@@ -1,6 +1,7 @@
 import 'server-only';
 import type { Prisma } from '@prisma/client';
 import { db } from '../db';
+import { withTeacherPlan } from './groups';
 import {
   NO_RATE,
   periodRange,
@@ -267,10 +268,12 @@ export async function teacherGroups(teacherId: string) {
     where: { ownerId: teacherId },
     include: {
       _count: { select: { members: { where: { role: 'student' } } } },
+      members: { where: { role: 'student' }, select: { userId: true } },
       assignments: { select: { id: true, submissions: { select: { score: true } } } },
     },
     orderBy: { createdAt: 'desc' },
   });
+  const paid = await withTeacherPlan(groups.flatMap((g) => g.members.map((m) => m.userId)));
   return groups.map((g) => {
     const scores = g.assignments.flatMap((a) => a.submissions.map((s) => s.score));
     return {
@@ -279,6 +282,7 @@ export async function teacherGroups(teacherId: string) {
       trackSlug: g.trackSlug,
       createdAt: g.createdAt,
       students: g._count.members,
+      noPlan: g.members.filter((m) => !paid.has(m.userId)).length,
       homework: g.assignments.length,
       submissions: scores.length,
       avgScore: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null,

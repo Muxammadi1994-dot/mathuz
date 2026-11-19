@@ -236,6 +236,7 @@ export default async function AdminTeacher({
                 <tr>
                   <Th>{t('colWhat')}</Th>
                   <Th>{t('colStudentsN')}</Th>
+                  <Th>{t('colNoPlan')}</Th>
                   <Th>{t('colHw')}</Th>
                   <Th>{t('colAvg')}</Th>
                   <Th />
@@ -246,6 +247,9 @@ export default async function AdminTeacher({
                   <tr key={g.id}>
                     <Td>{g.name}</Td>
                     <Td className="tabular-nums">{g.students}</Td>
+                    <Td className="tabular-nums">
+                      {g.noPlan > 0 ? <Badge tone="warning">{g.noPlan}</Badge> : '0'}
+                    </Td>
                     <Td className="tabular-nums">{g.homework}</Td>
                     <Td className="tabular-nums">
                       {g.avgScore === null ? '—' : `${Math.round(g.avgScore * 100)}%`}

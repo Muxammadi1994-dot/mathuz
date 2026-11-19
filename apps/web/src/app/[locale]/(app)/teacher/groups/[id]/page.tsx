@@ -6,11 +6,12 @@ import { db } from '@/lib/db';
 import { trackSkillsOrdered } from '@/lib/services/curriculum';
 import { publicOrigin } from '@/lib/origin';
 import { CopyButton } from '@/components/ui/copy-button';
-import { getTeacherGroup, groupAnalytics } from '@/lib/services/groups';
+import { getTeacherGroup, groupAnalytics, withTeacherPlan } from '@/lib/services/groups';
 import { groupOpenNotes } from '@/lib/services/review';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Input, Label, Select } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { Table, Td, Th } from '@/components/ui/table';
@@ -31,6 +32,8 @@ export default async function GroupPage({
   const t = await getTranslations('teacher');
   const { members, assignments, hardest } = await groupAnalytics(group.id);
   const unclear = await groupOpenNotes(group.id);
+  // students whose plan with a teacher has run out (teachers are platform staff: the admin sees this too)
+  const paid = await withTeacherPlan(members.map((m) => m.userId));
   const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
   const ordered = await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true });
   // the homework picker groups concepts by topic (one long list was hard to use)
@@ -93,7 +96,14 @@ export default async function GroupPage({
             <tbody>
               {members.map((m) => (
                 <tr key={m.userId}>
-                  <Td>{m.user.profile?.displayName}</Td>
+                  <Td>
+                    {m.user.profile?.displayName}
+                    {!paid.has(m.userId) && (
+                      <Badge tone="warning" className="ml-1" data-testid="member-no-plan">
+                        {t('noPlan')}
+                      </Badge>
+                    )}
+                  </Td>
                   {assignments.map((a) => {
                     const s = a.submissions.find((x) => x.userId === m.userId);
                     return (

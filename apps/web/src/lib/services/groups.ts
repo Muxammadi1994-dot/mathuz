@@ -65,9 +65,45 @@ export async function createGroup(
   throw new Error('unreachable');
 }
 
+/** Plans that include a live teacher; one of them is needed to be in a teacher's group. */
+export const TEACHER_PLAN_MODES = ['group', 'small_group', 'individual'];
+
+/** Of these users, the ones with an active plan that includes a teacher. */
+export async function withTeacherPlan(userIds: string[], now = new Date()) {
+  if (!userIds.length) return new Set<string>();
+  const rows = await db.userProduct.findMany({
+    where: {
+      userId: { in: userIds },
+      status: 'active',
+      validUntil: { gt: now },
+      product: { mode: { in: TEACHER_PLAN_MODES } },
+    },
+    select: { userId: true },
+  });
+  return new Set(rows.map((r) => r.userId));
+}
+
+export class JoinError extends Error {
+  constructor(
+    public code: 'invalid' | 'needs_plan',
+    public groupName?: string,
+  ) {
+    super(code);
+  }
+}
+
+/**
+ * Joins a group by its invite code. Teachers are platform staff, so (unless GROUP_REQUIRES_PLAN=false) the
+ * student needs an active plan with a teacher; someone already in the group can always come back.
+ */
 export async function joinGroup(userId: string, code: string) {
   const g = await db.group.findUnique({ where: { inviteCode: code.trim().toUpperCase() } });
-  if (!g) return null;
+  if (!g) throw new JoinError('invalid');
+  const member = await db.groupMember.findUnique({
+    where: { groupId_userId: { groupId: g.id, userId } },
+  });
+  if (!member && env().GROUP_REQUIRES_PLAN === 'true' && !(await withTeacherPlan([userId])).size)
+    throw new JoinError('needs_plan', g.name);
   await db.groupMember.upsert({
     where: { groupId_userId: { groupId: g.id, userId } },
     update: {},

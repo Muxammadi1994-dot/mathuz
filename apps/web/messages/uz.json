@@ -421,7 +421,8 @@
     "unclearHint": "O'quvchilar «Tushunmadim» deb belgilagan dars qismlari va uy vazifasida xato qilgan mavzular (hali hal qilinmagan).",
     "withLesson": "Avval AI ustoz darsini ko'rish (shu mavzu bo'yicha)",
     "copyLink": "Nusxalash",
-    "copied": "Nusxalandi"
+    "copied": "Nusxalandi",
+    "noPlan": "obuna yo'q"
   },
   "homework": {
     "title": "Uy vazifalari",
@@ -442,7 +443,9 @@
     "backToLesson": "Darsga qaytish",
     "missedNote": "Xato qilgan masalalaringiz keyingi darslar boshida takrorlash uchun chiqadi.",
     "watchFirst": "O'qituvchi avval shu mavzu bo'yicha AI darsini ko'rishni tavsiya qildi.",
-    "openLesson": "Darsni ochish"
+    "openLesson": "Darsni ochish",
+    "needsPlan": "«{name}» guruhiga qo'shilish uchun ustoz bilan darslar kiradigan obuna kerak (guruh, kichik guruh yoki individual).",
+    "choosePlan": "Obunani tanlash"
   },
   "parent": {
     "title": "Farzandlarim",
@@ -1410,7 +1413,8 @@
       "password_link": "Parol tiklash havolasi yaratildi"
     },
     "byAdmin": "admin",
-    "notEnded": "yakunlanmagan"
+    "notEnded": "yakunlanmagan",
+    "colNoPlan": "Obunasiz"
   },
   "earnings": {
     "title": "Mening hisobim",

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { login, registerStudent } from './helpers';
+import { login, registerStudent, subscribe } from './helpers';
 
 test('teacher creates a group and homework, student joins and submits, teacher sees results', async ({
   browser,
@@ -18,6 +18,10 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   const sctx = await browser.newContext();
   const student = await sctx.newPage();
   await registerStudent(student);
+  // teachers are platform staff: without a plan that includes a teacher the student cannot join
+  await student.goto(`/en/join/${code}`);
+  await expect(student.getByTestId('needs-plan')).toContainText(groupName);
+  await subscribe(student, 'group');
   await student.goto(`/en/join/${code}`);
   await expect(student.getByRole('status')).toContainText(groupName);
 
