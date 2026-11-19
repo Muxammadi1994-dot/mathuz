@@ -75,7 +75,7 @@ export const lesson: GoldenLesson = {
         id: 'method',
         kind: 'method',
         title: 'Parabolani chizish rejasi',
-        goal: 'Olti qadamli reja bo‘yicha grafik chizish',
+        goal: 'Besh qadamli reja bo‘yicha grafik chizish',
         keyPoints: [
           'Yo‘nalish',
           'Uch va o‘q',
