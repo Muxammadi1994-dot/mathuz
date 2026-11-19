@@ -1472,5 +1472,43 @@
     "count": "Soni",
     "sum": "Summa (so'm)",
     "salesHint": "Summa tarifning joriy narxi bo'yicha hisoblanadi."
+  },
+  "studentView": {
+    "grade": "{n}-sinf",
+    "streak": "ketma-ket {n} kun",
+    "lastActive": "oxirgi faollik: {date}",
+    "neverActive": "hali shug'ullanmagan",
+    "week": "Oxirgi 7 kun",
+    "answers": "Javoblar",
+    "accuracy": "To'g'ri",
+    "minutes": "Daqiqa",
+    "activeDays": "Faol kunlar",
+    "lessons": "AI darslar",
+    "latestMock": "Oxirgi sinov",
+    "concepts": "Dastur tushunchalari ({n})",
+    "noPractice": "Hali bu dastur bo'yicha mashq qilmagan.",
+    "weakestFirst": "Mashq qilingan tushunchalar, eng zaiflari birinchi (to'g'ri / jami javob).",
+    "homework": "Guruh uy vazifalari",
+    "noHomework": "Guruhda hali uy vazifasi yo'q.",
+    "task": "Vazifa",
+    "result": "Natija",
+    "when": "Topshirdi / muddat",
+    "overdue": "muddati o'tgan",
+    "open": "ochiq",
+    "liveLessons": "Siz bilan jonli darslar",
+    "noLessons": "Hali jonli dars yo'q.",
+    "booking": {
+      "booked": "yozilgan",
+      "attended": "keldi",
+      "missed": "kelmadi",
+      "cancelled": "bekor"
+    },
+    "notes": "Tushunmagan joylari",
+    "notesHint": "Darsda «Tushunmadim» deb belgilagan qismlar va hali to'g'rilanmagan xatolar — keyingi darsda shularga to'xtaling.",
+    "noNotes": "Hal qilinmagan savol yo'q.",
+    "noteKind": {
+      "confused": "tushunmadi",
+      "missed": "xato"
+    }
   }
 }

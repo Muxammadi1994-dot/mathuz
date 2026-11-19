@@ -50,6 +50,13 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   await expect(teacher.getByTestId('results-table')).toContainText('0%');
   // the student's mistakes are listed for discussion in the next class
   await expect(teacher.getByTestId('group-unclear')).toContainText('1 student');
+  // the teacher opens the student: homework results, concepts by mastery and the open mistakes
+  await teacher.getByTestId('member-link').filter({ hasText: 'Test Student' }).click();
+  await expect(teacher.getByTestId('student-name')).toHaveText('Test Student');
+  await expect(teacher.getByTestId('student-homework')).toContainText('HW bank');
+  await expect(teacher.getByTestId('student-homework')).toContainText('0%');
+  await expect(teacher.getByTestId('student-mastery')).toBeVisible();
+  await expect(teacher.getByTestId('student-notes')).toContainText('mistake');
   await tctx.close();
   await sctx.close();
 });

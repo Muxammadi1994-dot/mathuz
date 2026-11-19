@@ -1472,5 +1472,43 @@
     "count": "Count",
     "sum": "Amount (UZS)",
     "salesHint": "Amounts use each plan's current price."
+  },
+  "studentView": {
+    "grade": "grade {n}",
+    "streak": "{n}-day streak",
+    "lastActive": "last active: {date}",
+    "neverActive": "has not practised yet",
+    "week": "Last 7 days",
+    "answers": "Answers",
+    "accuracy": "Correct",
+    "minutes": "Minutes",
+    "activeDays": "Active days",
+    "lessons": "AI lessons",
+    "latestMock": "Latest practice exam",
+    "concepts": "Programme concepts ({n})",
+    "noPractice": "No practice in this programme yet.",
+    "weakestFirst": "Concepts practised, weakest first (correct / total answers).",
+    "homework": "Group homework",
+    "noHomework": "No homework in the group yet.",
+    "task": "Task",
+    "result": "Result",
+    "when": "Handed in / due",
+    "overdue": "overdue",
+    "open": "open",
+    "liveLessons": "Live lessons with you",
+    "noLessons": "No live lessons yet.",
+    "booking": {
+      "booked": "booked",
+      "attended": "attended",
+      "missed": "missed",
+      "cancelled": "cancelled"
+    },
+    "notes": "Still unclear",
+    "notesHint": "Lesson parts marked “I don't get it” and mistakes not fixed yet — start the next lesson with these.",
+    "noNotes": "Nothing open.",
+    "noteKind": {
+      "confused": "unclear",
+      "missed": "mistake"
+    }
   }
 }

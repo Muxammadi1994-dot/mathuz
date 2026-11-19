@@ -97,7 +97,13 @@ export default async function GroupPage({
               {members.map((m) => (
                 <tr key={m.userId}>
                   <Td>
-                    {m.user.profile?.displayName}
+                    <Link
+                      href={`/teacher/groups/${group.id}/students/${m.userId}`}
+                      className="text-primary hover:underline"
+                      data-testid="member-link"
+                    >
+                      {m.user.profile?.displayName}
+                    </Link>
                     {!paid.has(m.userId) && (
                       <Badge tone="warning" className="ml-1" data-testid="member-no-plan">
                         {t('noPlan')}
