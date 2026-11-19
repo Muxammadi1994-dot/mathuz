@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@mathuz/ai', '@mathuz/content'],
   serverExternalPackages: ['@prisma/client'],
   poweredByHeader: false,
+  // ESLint runs from the repo root (`pnpm lint`, root eslint.config.mjs with the Next.js plugin) locally and in CI;
+  // `next build` would look for a config inside apps/web, warn that the plugin is missing and lint a second time
+  eslint: { ignoreDuringBuilds: true },
   experimental: {
     optimizePackageImports: ['lucide-react'],
     // board snapshots and notebook photos are sent to server actions as base64

@@ -106,7 +106,8 @@
     "p5": "SAT · GRE · GMAT",
     "p6": "School curriculum, grades 1–11",
     "ctaTitle": "Start your first lesson today",
-    "ctaText": "Sign up and choose your goal — the AI teacher shows you where to start."
+    "ctaText": "Sign up and choose your goal — the AI teacher shows you where to start.",
+    "allPrograms": "All programmes"
   },
   "auth": {
     "loginTitle": "Log in to your account",
@@ -1231,5 +1232,43 @@
     "title": "Teachers waiting for approval: {n}",
     "hint": "Teachers work with children — check who they are, then approve.",
     "approve": "Approve"
+  },
+  "public": {
+    "nav": {
+      "catalog": "Programmes",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "catalog": {
+      "title": "Programmes",
+      "metaTitle": "Maths programmes: grades 1–11, Milliy sertifikat, EGE, OGE, SAT, GRE, GMAT — OnlineMath",
+      "metaDescription": "Online lessons in school maths for grades 1–11, Uzbekistan's Milliy sertifikat and university entrance test, EGE and OGE, SAT, GRE and GMAT — in Uzbek, Russian and English.",
+      "intro": "The school curriculum plus local and international exams. Each programme is split into sections and topics: the AI teacher teaches on a board and practice adapts to your level.",
+      "kinds": {
+        "school": "School curriculum",
+        "exam": "Exam preparation",
+        "international": "International tests"
+      },
+      "size": "{units} sections · {topics} topics",
+      "howTitle": "Every programme has",
+      "how1": "A diagnostic: what you know is skipped, gaps are filled first",
+      "how2": "Board lessons: definition, proof, examples and typical mistakes",
+      "how3": "Practice by level, with answers checked mathematically",
+      "how4": "Practice tests in the exam format, with a review of your mistakes"
+    },
+    "pricing": {
+      "title": "Pricing",
+      "metaTitle": "Pricing — OnlineMath online maths school",
+      "metaDescription": "Free self-study, the AI teacher, group, small-group and one-to-one classes. Every plan runs for 30 days.",
+      "intro": "Start for free: the diagnostic, the topic map and practice. Add AI lessons or classes with a live teacher when you need them.",
+      "choose": "Choose",
+      "startFree": "Start for free",
+      "note": "Prices in UZS, every plan runs for 30 days. Online payment (Payme / Click) is coming soon; for now you send a request and an administrator confirms the payment."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "metaTitle": "FAQ — OnlineMath",
+      "metaDescription": "About OnlineMath: grades and exams, languages, starting for free, how your level is found, reports for parents and payment."
+    }
   }
 }

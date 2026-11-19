@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getCurrentUser } from '@/lib/auth/session';
 import { homePathForRole } from '@/lib/auth/roles';
+import { PublicFooter } from '@/components/public/public-footer';
 
 /** Bosh sahifa: o'z tilidagi asosiy manzil va boshqa tillardagi nusxalari (qidiruv tizimlari uchun). */
 export async function generateMetadata({
@@ -100,7 +101,6 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
   const user = await getCurrentUser();
   if (user) redirect(`/${locale}${homePathForRole(user.role)}`);
   const t = await getTranslations('landing');
-  const tl = await getTranslations('legal');
   const features = [
     { icon: PenTool, title: t('f1'), desc: t('f1d') },
     { icon: Brain, title: t('f2'), desc: t('f2d') },
@@ -180,6 +180,9 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
             </span>
           ))}
         </div>
+        <Link href="/catalog" className="inline-block text-sm text-primary hover:underline">
+          {t('allPrograms')} →
+        </Link>
       </section>
 
       <section className="rounded-3xl bg-gradient-to-br from-primary to-primary/70 p-8 text-center text-primary-foreground sm:p-12">
@@ -194,14 +197,7 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
           <Link href="/register">{t('start')}</Link>
         </Button>
       </section>
-      <footer className="flex flex-wrap justify-center gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
-        <Link href="/privacy" className="hover:text-primary" data-testid="footer-privacy">
-          {tl('privacy')}
-        </Link>
-        <Link href="/terms" className="hover:text-primary">
-          {tl('terms')}
-        </Link>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

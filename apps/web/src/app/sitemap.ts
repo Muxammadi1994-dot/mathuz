@@ -5,7 +5,7 @@ import { publicOrigin } from '@/lib/origin';
 export const dynamic = 'force-dynamic';
 
 /** Ochiq sahifalar: har biri uch tilda, til versiyalari bir-biriga bog'langan (hreflang). */
-const PAGES = ['', '/privacy', '/terms'];
+const PAGES = ['', '/catalog', '/pricing', '/faq', '/privacy', '/terms'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = await publicOrigin();
@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routing.locales.map((l) => ({
       url: `${origin}/${l}${p}`,
       changeFrequency: 'weekly' as const,
-      priority: p ? 0.3 : 1,
+      priority: !p ? 1 : p === '/privacy' || p === '/terms' ? 0.3 : 0.8,
       alternates: {
         languages: Object.fromEntries(routing.locales.map((x) => [x, `${origin}/${x}${p}`])),
       },

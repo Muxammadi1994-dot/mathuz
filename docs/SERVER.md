@@ -10,6 +10,15 @@ ssh -o ServerAliveInterval=30 vm-user@77.83.192.50
 
 ## 2. Yangilashni ishga tushirish
 
+**1-dekabrgacha** (GitHub Actions bepul daqiqalari tugagan, image GitHub'da qurilmaydi) — serverning o'zida
+qurib yangilash (~13 daqiqa):
+
+```bash
+cd ~/mathuz && BUILD_ON_SERVER=1 nohup bash deploy/update.sh > ~/update.log 2>&1 &
+```
+
+1-dekabrdan keyin, GitHub tekshiruvi yana ishlasa — odatiy (tezroq) yangilash:
+
 ```bash
 cd ~/mathuz && nohup bash deploy/update.sh > ~/update.log 2>&1 &
 ```

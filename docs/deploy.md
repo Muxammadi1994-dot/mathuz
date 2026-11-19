@@ -61,6 +61,25 @@ To'lov: Payme/Click ulanguncha tarif so'rovlari «to'lov kutilmoqda» bo'lib tur
 `--profile caddy` siz ishga tushiring — ilova `http://SERVER_IP:8080` da ochiladi (mikrofon va jonli video brauzerda
 faqat HTTPS bilan ishlaydi). Domen paydo bo'lgach, mavjud proksiga `reverse_proxy 127.0.0.1:3000` blokini qo'shing.
 
+### Hozirgi server: onlinemath.uz
+
+- DNS — Cloudflare'da (NS `naya.ns.cloudflare.com`, `nile.ns.cloudflare.com`; domen sayt.uz'da ro'yxatda).
+  A yozuvlari `@` va `www` → `77.83.192.50`, **DNS only** (proksi o'chiq: sertifikatni Caddy o'zi oladi).
+  TXT `google-site-verification=…` — Google Search Console tasdig'i, **o'chirilmasin**.
+- 80/443 ni MindTown'ning Caddy'si (`mindtown-proxy-1`) egallaydi. `onlinemath.uz`/`www` bloki MindTown
+  repozitoriysida: `deploy/Caddyfile.vps` → `reverse_proxy {$MATH_UPSTREAM:77.83.192.50:8080}`, `request_body` 100 MB.
+  Shuning uchun bu yerda `--profile caddy` ishlatilmaydi, ilova `WEB_PORT=8080` da qoladi. Port yoki manzil
+  o'zgarsa — MindTown'dagi `MATH_UPSTREAM` ham o'zgartiriladi.
+- `deploy/.env`: `NEXT_PUBLIC_APP_URL=https://onlinemath.uz`.
+
+### Qidiruv tizimlari
+
+`/robots.txt` (`apps/web/src/app/robots.ts`) va `/sitemap.xml` (`apps/web/src/app/sitemap.ts`). Ochiq sahifalar:
+bosh sahifa, `/catalog` (dasturlar), `/pricing`, `/faq`, `/privacy`, `/terms` — har biri uz/ru/en, canonical va
+hreflang bilan. Yangi **ochiq** sahifa qo'shilsa — `sitemap.ts` dagi `PAGES` ga; kirish talab qiladigan yangi
+bo'lim qo'shilsa — `robots.ts` dagi `PRIVATE` ga qo'shing. Google Search Console'da `onlinemath.uz` domen-resurs
+sifatida tasdiqlangan, sitemap yuborilgan.
+
 ### Kichik server (build serverni band qilmasin)
 
 Image'lar GitHub Actions'da yig'iladi (`.github/workflows/images.yml`). Serverda bir marta

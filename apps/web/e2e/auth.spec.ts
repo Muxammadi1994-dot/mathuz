@@ -64,3 +64,24 @@ test('privacy policy and terms are public; a student can delete their account', 
   await page.locator('main form button[type=submit]').click();
   await expect(page.locator('form [role=alert]')).toBeVisible();
 });
+
+test('open pages: programmes, pricing and FAQ are reachable without an account and listed for search engines', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/uz');
+  await page.getByTestId('public-footer').getByRole('link', { name: 'Dasturlar' }).click();
+  await expect(page.getByTestId('catalog-milliy-sertifikat')).toBeVisible();
+  await expect(page.getByTestId('catalog-sat')).toBeVisible();
+  await page.goto('/ru/pricing');
+  await expect(page.getByTestId('price-individual')).toContainText('899');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/ru\/pricing$/);
+  await page.goto('/en/faq');
+  await expect(page.getByTestId('faq-item')).toHaveCount(10);
+  await page.getByTestId('faq-item').first().locator('summary').click();
+  await expect(page.getByTestId('faq-item').first()).toContainText('AI teacher');
+  const ld = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(ld ?? '{}')['@type']).toBe('FAQPage');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const p of ['/uz/catalog', '/ru/pricing', '/en/faq']) expect(sitemap).toContain(p);
+});

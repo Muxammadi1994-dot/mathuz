@@ -28,6 +28,22 @@ export async function Header() {
           <Sparkles className="h-5 w-5" aria-hidden />
           {appName}
         </Link>
+        {!user && (
+          <nav
+            aria-label={t('public.nav.catalog')}
+            className="ml-4 hidden items-center gap-4 text-sm text-muted-foreground md:flex"
+          >
+            <Link href="/catalog" className="hover:text-primary">
+              {t('public.nav.catalog')}
+            </Link>
+            <Link href="/pricing" className="hover:text-primary">
+              {t('public.nav.pricing')}
+            </Link>
+            <Link href="/faq" className="hover:text-primary">
+              {t('public.nav.faq')}
+            </Link>
+          </nav>
+        )}
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           {user?.role === 'student' && (
             <span

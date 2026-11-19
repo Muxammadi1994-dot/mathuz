@@ -106,7 +106,8 @@
     "p5": "SAT · GRE · GMAT",
     "p6": "1–11-sinf maktab dasturi",
     "ctaTitle": "Bugun birinchi darsni boshlang",
-    "ctaText": "Ro'yxatdan o'ting, maqsadingizni tanlang — AI ustoz qayerdan boshlashni o'zi ko'rsatadi."
+    "ctaText": "Ro'yxatdan o'ting, maqsadingizni tanlang — AI ustoz qayerdan boshlashni o'zi ko'rsatadi.",
+    "allPrograms": "Barcha dasturlar"
   },
   "auth": {
     "loginTitle": "Hisobingizga kiring",
@@ -1231,5 +1232,43 @@
     "title": "Tasdiqlash kutayotgan ustozlar: {n}",
     "hint": "Ustoz bolalar bilan ishlaydi — kimligini tekshirib, keyin tasdiqlang.",
     "approve": "Tasdiqlash"
+  },
+  "public": {
+    "nav": {
+      "catalog": "Dasturlar",
+      "pricing": "Narxlar",
+      "faq": "Savol-javob"
+    },
+    "catalog": {
+      "title": "O'quv dasturlari",
+      "metaTitle": "Matematika dasturlari: 1–11-sinf, Milliy sertifikat, DTM, EGE, SAT — OnlineMath",
+      "metaDescription": "Maktab matematikasi 1–11-sinf, Milliy sertifikat, OTMga kirish testi, EGE va OGE, SAT, GRE va GMAT bo'yicha onlayn darslar o'zbek, rus va ingliz tillarida.",
+      "intro": "Maktab dasturi, mahalliy va xalqaro imtihonlar. Har bir dastur bo'limlar va mavzularga bo'lingan: AI ustoz doskada dars o'tadi, mashqlar darajangizga moslashadi.",
+      "kinds": {
+        "school": "Maktab dasturi",
+        "exam": "Imtihonlarga tayyorgarlik",
+        "international": "Xalqaro testlar"
+      },
+      "size": "{units} bo'lim · {topics} mavzu",
+      "howTitle": "Har bir dasturda",
+      "how1": "Diagnostika: bilganingiz o'tkazib yuboriladi, bo'shliqlar avval to'ldiriladi",
+      "how2": "Doskadagi darslar: ta'rif, isbot, misollar va tipik xatolar",
+      "how3": "Darajali mashqlar va javoblarni matematik tekshirish",
+      "how4": "Imtihon formatidagi sinov testlari va xatolar tahlili"
+    },
+    "pricing": {
+      "title": "Narxlar",
+      "metaTitle": "Narxlar — OnlineMath onlayn matematika maktabi",
+      "metaDescription": "Bepul mustaqil o'rganish, AI ustoz, guruh, kichik guruh va individual darslar narxlari. Har bir tarif 30 kunga.",
+      "intro": "Bepul boshlang: diagnostika, mavzular xaritasi va mashqlar. Kerak bo'lsa, AI darslar yoki jonli ustoz bilan darslarni qo'shing.",
+      "choose": "Tanlash",
+      "startFree": "Bepul boshlash",
+      "note": "Narxlar so'mda, har bir tarif 30 kunga. Onlayn to'lov (Payme / Click) tez orada; hozircha so'rov yuborasiz, administrator to'lovni tasdiqlaydi."
+    },
+    "faq": {
+      "title": "Ko'p so'raladigan savollar",
+      "metaTitle": "Savol-javob — OnlineMath",
+      "metaDescription": "OnlineMath haqida: qaysi sinflar va imtihonlar, tillar, bepul boshlash, daraja aniqlash, ota-ona hisoboti va to'lov."
+    }
   }
 }
