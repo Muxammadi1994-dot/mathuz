@@ -27,6 +27,8 @@ import { lesson as l_concept_g3_times_table_ru } from './lessons/concept-g3-time
 import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-times-table.uz';
 import { lesson as l_concept_g3_units_ru } from './lessons/concept-g3-units.ru';
 import { lesson as l_concept_g3_units_uz } from './lessons/concept-g3-units.uz';
+import { lesson as l_concept_g4_long_mult_div_uz } from './lessons/concept-g4-long-mult-div.uz';
+import { lesson as l_concept_g4_multi_digit_uz } from './lessons/concept-g4-multi-digit.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
 import { lesson as l_concept_g5_gcd_lcm_ru } from './lessons/concept-g5-gcd-lcm.ru';
@@ -413,6 +415,8 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g3_times_table_uz,
   l_concept_g3_units_ru,
   l_concept_g3_units_uz,
+  l_concept_g4_long_mult_div_uz,
+  l_concept_g4_multi_digit_uz,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
   l_concept_g5_gcd_lcm_ru,
