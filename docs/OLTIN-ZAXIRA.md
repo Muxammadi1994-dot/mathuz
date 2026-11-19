@@ -66,22 +66,22 @@ kataklangan to'g'ri to'rtburchak, chizg'ich, tarozi) doskada katak koordinatalar
 | `g9-polynomials` | `school-g9-s7` | Ko'phadlarni bo'lish, Gorner sxemasi va Bezu teoremasi | uz, ru |
 | `g9-parameters` | `school-g9-s7` | Parametrli tenglamalar | uz, ru |
 
-Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'lish, tezlik, oddiy tenglamalar, ulushlar, burchak va uchburchak turlari, aylana, kasrlar, birliklarni almashtirish, diagramma va o'rta qiymat) hozircha faqat o'zbek tilida.
+Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'lish, tezlik, oddiy tenglamalar, ulushlar, burchak va uchburchak turlari, aylana, kasrlar, birliklarni almashtirish, diagramma va o'rta qiymat) — o'zbek va rus tillarida.
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
-| `g4-multi-digit` | `school-g4-s1` | Ko'p xonali sonlar: o'qish, yozish, taqqoslash | uz |
-| `g4-long-mult-div` | `school-g4-s1` | Yozma ko'paytirish va bo'lish | uz |
-| `g4-speed` | `school-g4-s2` | Tezlik, vaqt, masofa | uz |
-| `g4-simple-equations` | `school-g4-s2` | Oddiy tenglamalar | uz |
-| `g4-fraction-of` | `school-g4-s2` | Sonning ulushini topish | uz |
-| `g4-angles` | `school-g4-s3` | Burchak turlari | uz |
-| `g4-triangles` | `school-g4-s3` | Uchburchak turlari | uz |
-| `g4-circle` | `school-g4-s3` | Aylana va doira, radius va diametr | uz |
-| `g4-fractions-compare` | `school-g4-s4` | Kasrlarni taqqoslash, qo'shish va ayirish | uz |
-| `g4-whole-from-part` | `school-g4-s4` | Bo'lagiga ko'ra butunni topish | uz |
-| `g4-unit-conversion` | `school-g4-s5` | Vaqt, massa va uzunlik birliklarini almashtirish | uz |
-| `g4-data-mean` | `school-g4-s5` | Diagrammalar va o'rta qiymat | uz |
+| `g4-multi-digit` | `school-g4-s1` | Ko'p xonali sonlar: o'qish, yozish, taqqoslash | uz, ru |
+| `g4-long-mult-div` | `school-g4-s1` | Yozma ko'paytirish va bo'lish | uz, ru |
+| `g4-speed` | `school-g4-s2` | Tezlik, vaqt, masofa | uz, ru |
+| `g4-simple-equations` | `school-g4-s2` | Oddiy tenglamalar | uz, ru |
+| `g4-fraction-of` | `school-g4-s2` | Sonning ulushini topish | uz, ru |
+| `g4-angles` | `school-g4-s3` | Burchak turlari | uz, ru |
+| `g4-triangles` | `school-g4-s3` | Uchburchak turlari | uz, ru |
+| `g4-circle` | `school-g4-s3` | Aylana va doira, radius va diametr | uz, ru |
+| `g4-fractions-compare` | `school-g4-s4` | Kasrlarni taqqoslash, qo'shish va ayirish | uz, ru |
+| `g4-whole-from-part` | `school-g4-s4` | Bo'lagiga ko'ra butunni topish | uz, ru |
+| `g4-unit-conversion` | `school-g4-s5` | Vaqt, massa va uzunlik birliklarini almashtirish | uz, ru |
+| `g4-data-mean` | `school-g4-s5` | Diagrammalar va o'rta qiymat | uz, ru |
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz, ru |
 | `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz, ru |
 
-## Zaxira holati: 407 dars
+## Zaxira holati: 419 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 24 | o'zbek, rus | ✅ |
 | Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 24 | o'zbek, rus | ✅ |
-| Tushuncha darslari (oltinchi 12 tushuncha: 4-sinf) | 12 | o'zbek | ✅ |
+| Tushuncha darslari (oltinchi 12 tushuncha: 4-sinf) | 24 | o'zbek, rus | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
 
