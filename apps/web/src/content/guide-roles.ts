@@ -53,9 +53,9 @@ const TEACHER: GuideSection[] = [
       ],
     ),
     tip: s(
-      "«Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi.",
-      'Список «Самые трудные навыки» подскажет, с чего начать следующий урок.',
-      'The “Hardest skills” list tells you what to start the next lesson with.',
+      "«Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi. O'quvchi ismini bossangiz — uning sahifasi: tushunchalar bo'yicha o'zlashtirish, uy vazifalari, darslar va tushunmagan joylari.",
+      'Список «Самые трудные навыки» подскажет, с чего начать следующий урок. Нажмите на имя ученика — откроется его страница: освоение понятий, домашние задания, уроки и непонятые места.',
+      'The “Hardest skills” list tells you what to start the next lesson with. Click a student’s name for their page: mastery by concept, homework, lessons and what is still unclear.',
     ),
   },
   {
@@ -233,9 +233,9 @@ const TEACHER: GuideSection[] = [
       ],
     ),
     tip: s(
-      "Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.",
-      'Отмечайте посещаемость сразу в конце урока: через сутки урок отмечается замечанием.',
-      'Mark attendance right at the end of each lesson: after a day the lesson is flagged.',
+      "Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi. Profilda Telegram'ni ulasangiz, dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma keladi.",
+      'Отмечайте посещаемость сразу в конце урока: через сутки урок отмечается замечанием. Подключите Telegram в профиле — придёт напоминание за час до урока и о неотмеченной посещаемости.',
+      'Mark attendance right at the end of each lesson: after a day the lesson is flagged. Connect Telegram in your profile for a reminder an hour before each lesson and about unmarked attendance.',
     ),
   },
 ];

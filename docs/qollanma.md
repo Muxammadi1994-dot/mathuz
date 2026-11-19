@@ -246,7 +246,7 @@ Guruh — sizning sinfingiz yoki o'quv guruhingiz. Har guruhning yo'nalishi (mas
 3. O'quvchi ro'yxatdan o'tib, «Uy vazifalari» sahifasida kodni kiritadi yoki havolani ochadi — u guruhingizda paydo bo'ladi.
 4. Guruhni ochsangiz: o'quvchilar ro'yxati, har birining natijalari va guruhdagi eng qiyin ko'nikmalar ko'rinadi.
 
-> 💡 «Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi.
+> 💡 «Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi. O'quvchi ismini bossangiz — uning sahifasi: tushunchalar bo'yicha o'zlashtirish, uy vazifalari, darslar va tushunmagan joylari.
 
 Sahifa: `/teacher`
 
@@ -316,7 +316,7 @@ Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasi
 3. Ogohlantirishlar (kechikish, qisqa dars, kech bekor qilish) admin ko'radi — ularni oldini oling.
 4. Admin to'lovni belgilagach, dars «to'langan» bo'ladi va uni o'zgartirib bo'lmaydi.
 
-> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.
+> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi. Profilda Telegram'ni ulasangiz, dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma keladi.
 
 Sahifa: `/teacher/earnings`
 
@@ -356,7 +356,7 @@ Guruh — sizning sinfingiz yoki o'quv guruhingiz. Har guruhning yo'nalishi (mas
 3. O'quvchi ro'yxatdan o'tib, «Uy vazifalari» sahifasida kodni kiritadi yoki havolani ochadi — u guruhingizda paydo bo'ladi.
 4. Guruhni ochsangiz: o'quvchilar ro'yxati, har birining natijalari va guruhdagi eng qiyin ko'nikmalar ko'rinadi.
 
-> 💡 «Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi.
+> 💡 «Eng qiyin ko'nikmalar» ro'yxati keyingi darsni nimadan boshlashni aytib beradi. O'quvchi ismini bossangiz — uning sahifasi: tushunchalar bo'yicha o'zlashtirish, uy vazifalari, darslar va tushunmagan joylari.
 
 Sahifa: `/teacher`
 
@@ -426,7 +426,7 @@ Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasi
 3. Ogohlantirishlar (kechikish, qisqa dars, kech bekor qilish) admin ko'radi — ularni oldini oling.
 4. Admin to'lovni belgilagach, dars «to'langan» bo'ladi va uni o'zgartirib bo'lmaydi.
 
-> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi.
+> 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi. Profilda Telegram'ni ulasangiz, dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma keladi.
 
 Sahifa: `/teacher/earnings`
 

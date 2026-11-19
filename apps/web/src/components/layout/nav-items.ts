@@ -38,6 +38,8 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/teacher', key: 'groups', icon: 'users', primary: true },
             { href: '/teacher/schedule', key: 'schedule', icon: 'calendar', primary: true },
             { href: '/board', key: 'board', icon: 'pen', primary: true },
+            // the lessons themselves: preview a board lesson before teaching the topic or giving it as homework
+            { href: '/map', key: 'map', icon: 'map' },
             { href: '/teacher/earnings', key: 'earnings', icon: 'wallet' },
           ],
         },
