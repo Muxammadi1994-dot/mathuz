@@ -27,8 +27,18 @@ import { lesson as l_concept_g3_times_table_ru } from './lessons/concept-g3-time
 import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-times-table.uz';
 import { lesson as l_concept_g3_units_ru } from './lessons/concept-g3-units.ru';
 import { lesson as l_concept_g3_units_uz } from './lessons/concept-g3-units.uz';
+import { lesson as l_concept_g4_angles_uz } from './lessons/concept-g4-angles.uz';
+import { lesson as l_concept_g4_circle_uz } from './lessons/concept-g4-circle.uz';
+import { lesson as l_concept_g4_data_mean_uz } from './lessons/concept-g4-data-mean.uz';
+import { lesson as l_concept_g4_fraction_of_uz } from './lessons/concept-g4-fraction-of.uz';
+import { lesson as l_concept_g4_fractions_compare_uz } from './lessons/concept-g4-fractions-compare.uz';
 import { lesson as l_concept_g4_long_mult_div_uz } from './lessons/concept-g4-long-mult-div.uz';
 import { lesson as l_concept_g4_multi_digit_uz } from './lessons/concept-g4-multi-digit.uz';
+import { lesson as l_concept_g4_simple_equations_uz } from './lessons/concept-g4-simple-equations.uz';
+import { lesson as l_concept_g4_speed_uz } from './lessons/concept-g4-speed.uz';
+import { lesson as l_concept_g4_triangles_uz } from './lessons/concept-g4-triangles.uz';
+import { lesson as l_concept_g4_unit_conversion_uz } from './lessons/concept-g4-unit-conversion.uz';
+import { lesson as l_concept_g4_whole_from_part_uz } from './lessons/concept-g4-whole-from-part.uz';
 import { lesson as l_concept_g5_decimal_ops_ru } from './lessons/concept-g5-decimal-ops.ru';
 import { lesson as l_concept_g5_decimal_ops_uz } from './lessons/concept-g5-decimal-ops.uz';
 import { lesson as l_concept_g5_gcd_lcm_ru } from './lessons/concept-g5-gcd-lcm.ru';
@@ -415,8 +425,18 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g3_times_table_uz,
   l_concept_g3_units_ru,
   l_concept_g3_units_uz,
+  l_concept_g4_angles_uz,
+  l_concept_g4_circle_uz,
+  l_concept_g4_data_mean_uz,
+  l_concept_g4_fraction_of_uz,
+  l_concept_g4_fractions_compare_uz,
   l_concept_g4_long_mult_div_uz,
   l_concept_g4_multi_digit_uz,
+  l_concept_g4_simple_equations_uz,
+  l_concept_g4_speed_uz,
+  l_concept_g4_triangles_uz,
+  l_concept_g4_unit_conversion_uz,
+  l_concept_g4_whole_from_part_uz,
   l_concept_g5_decimal_ops_ru,
   l_concept_g5_decimal_ops_uz,
   l_concept_g5_gcd_lcm_ru,
