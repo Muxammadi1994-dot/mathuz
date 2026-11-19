@@ -68,7 +68,9 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <Badge tone="success">{t('profile.tgLinked')}</Badge>
               <span className="text-muted-foreground">
-                {t(`profile.tgWhat.${user.role === 'parent' ? 'parent' : 'student'}`)}
+                {t(
+                  `profile.tgWhat.${user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
+                )}
               </span>
               <form action={disconnectTelegramAction}>
                 <Button size="sm" variant="ghost" type="submit">
@@ -79,7 +81,9 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
           ) : (
             <form action={connectTelegramAction} className="space-y-2">
               <p className="text-sm text-muted-foreground">
-                {t(`profile.tgWhat.${user.role === 'parent' ? 'parent' : 'student'}`)}
+                {t(
+                  `profile.tgWhat.${user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
+                )}
               </p>
               <Button size="sm" type="submit" data-testid="telegram-connect">
                 {t('profile.tgConnect')}

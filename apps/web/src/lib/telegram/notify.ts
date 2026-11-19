@@ -1,7 +1,7 @@
 import 'server-only';
 import { db } from '../db';
 import { env } from '../env';
-import { SCHOOL_TZ } from '../dates';
+import { SCHOOL_TZ, formatDate } from '../dates';
 import { weeklyReport } from '../services/family';
 import { sendMessage, TelegramError } from './api';
 
@@ -61,6 +61,31 @@ const TXT = {
         : `${c} did not practise this week. Agree on 20 minutes a day together.`,
   },
   weekBtn: { uz: "To'liq hisobot", ru: 'Полный отчёт', en: 'Full report' },
+  soon: {
+    uz: (when: string, what: string) =>
+      `Bir soatdan kam qoldi: ${when} — jonli dars${what ? ` «${what}»` : ''}. Darsni platformada boshlang.`,
+    ru: (when: string, what: string) =>
+      `Меньше чем через час: ${when} — живой урок${what ? ` «${what}»` : ''}. Начните урок на платформе.`,
+    en: (when: string, what: string) =>
+      `In less than an hour: ${when} — live lesson${what ? ` “${what}”` : ''}. Start it on the platform.`,
+  },
+  soonStudent: {
+    uz: (when: string, what: string) =>
+      `Eslatma: ${when} da jonli darsingiz bor${what ? ` («${what}»)` : ''}. Vaqtida kiring!`,
+    ru: (when: string, what: string) =>
+      `Напоминание: в ${when} у вас живой урок${what ? ` («${what}»)` : ''}. Не опаздывайте!`,
+    en: (when: string, what: string) =>
+      `Reminder: you have a live lesson at ${when}${what ? ` (“${what}”)` : ''}. Be on time!`,
+  },
+  scheduleBtn: { uz: 'Jadval', ru: 'Расписание', en: 'Schedule' },
+  unmarked: {
+    uz: (when: string, what: string) =>
+      `${when} dagi dars${what ? ` («${what}»)` : ''} uchun davomat belgilanmagan. Davomatsiz dars hisobingizga kirmaydi.`,
+    ru: (when: string, what: string) =>
+      `Для урока ${when}${what ? ` («${what}»)` : ''} не отмечена посещаемость. Урок без отметки не засчитывается.`,
+    en: (when: string, what: string) =>
+      `Attendance is not marked for the lesson on ${when}${what ? ` (“${what}”)` : ''}. A lesson without attendance is not counted.`,
+  },
 };
 
 /**
@@ -180,11 +205,114 @@ async function weeklyParents(now: Date) {
   return n;
 }
 
+/** Lessons starting within the hour: the teacher and every student expected there get one reminder. */
+async function lessonsSoon(now: Date) {
+  const slots = await db.teacherSlot.findMany({
+    where: {
+      status: { not: 'cancelled' },
+      startsAt: { gt: now, lte: new Date(now.getTime() + 60 * 60_000) },
+    },
+    include: {
+      bookings: { where: { status: { not: 'cancelled' } }, select: { studentId: true } },
+      group: {
+        select: { name: true, members: { where: { role: 'student' }, select: { userId: true } } },
+      },
+    },
+  });
+  if (!slots.length) return 0;
+  const linked = new Map(
+    (await linkedUsers(['teacher', 'center_admin', 'student'])).map((p) => [p.userId, p]),
+  );
+  let n = 0;
+  for (const s of slots) {
+    const what = s.topic ?? s.group?.name ?? '';
+    const t = linked.get(s.teacherId);
+    if (t) {
+      const l = lang(t.locale);
+      if (
+        await once(`soon:${s.id}`, t.chatId, () =>
+          sendMessage(t.chatId, TXT.soon[l](formatDate(s.startsAt, l, 'weekdayTime'), what), {
+            text: TXT.scheduleBtn[l],
+            url: url(l, '/teacher/schedule'),
+          }),
+        )
+      )
+        n++;
+    }
+    const students = new Set([
+      ...s.bookings.map((b) => b.studentId),
+      ...(s.group?.members.map((m) => m.userId) ?? []),
+    ]);
+    for (const id of students) {
+      const p = linked.get(id);
+      if (!p) continue;
+      const l = lang(p.locale);
+      if (
+        await once(`soon:${s.id}:${id}`, p.chatId, () =>
+          sendMessage(
+            p.chatId,
+            TXT.soonStudent[l](formatDate(s.startsAt, l, 'weekdayTime'), what),
+            {
+              text: TXT.scheduleBtn[l],
+              url: url(l, '/schedule'),
+            },
+          ),
+        )
+      )
+        n++;
+    }
+  }
+  return n;
+}
+
+/**
+ * Lessons that ended 1–26 hours ago with no attendance saved: the teacher is reminded once (a lesson counts for
+ * pay only with attendance). Not at night.
+ */
+async function unmarkedAttendance(now: Date) {
+  const c = schoolClock(now);
+  if (c.hour < 8 || c.hour >= 22) return 0;
+  const slots = await db.teacherSlot.findMany({
+    where: {
+      status: { not: 'cancelled' },
+      endsAt: {
+        lte: new Date(now.getTime() - 60 * 60_000),
+        gt: new Date(now.getTime() - 26 * 3_600_000),
+      },
+      bookings: { none: { status: { in: ['attended', 'missed'] } } },
+    },
+    include: { group: { select: { name: true } } },
+  });
+  if (!slots.length) return 0;
+  const linked = new Map(
+    (await linkedUsers(['teacher', 'center_admin'])).map((p) => [p.userId, p]),
+  );
+  let n = 0;
+  for (const s of slots) {
+    const t = linked.get(s.teacherId);
+    if (!t) continue;
+    const l = lang(t.locale);
+    if (
+      await once(`unmarked:${s.id}`, t.chatId, () =>
+        sendMessage(
+          t.chatId,
+          TXT.unmarked[l](formatDate(s.startsAt, l, 'weekdayTime'), s.topic ?? s.group?.name ?? ''),
+          { text: TXT.scheduleBtn[l], url: url(l, '/teacher/schedule') },
+        ),
+      )
+    )
+      n++;
+  }
+  return n;
+}
+
 /** One round of Telegram notifications (the worker runs it every few minutes). */
 export async function runNotifications(now = new Date()) {
   return {
     reminders: await dailyReminders(now),
     homework: await newHomework(now),
     weekly: await weeklyParents(now),
+    lessonsSoon: await lessonsSoon(now),
+    unmarked: await unmarkedAttendance(now),
   };
 }

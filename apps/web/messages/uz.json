@@ -578,8 +578,9 @@
     "tgOff": "O'chirish",
     "tgConnect": "Telegram'ni ulash",
     "tgWhat": {
-      "student": "Kunlik eslatma va yangi uy vazifalari Telegram'ga keladi.",
-      "parent": "Har yakshanba farzandingizning haftalik natijasi Telegram'ga keladi."
+      "student": "Kunlik eslatma, yangi uy vazifalari va jonli dars eslatmalari Telegram'ga keladi.",
+      "parent": "Har yakshanba farzandingizning haftalik natijasi Telegram'ga keladi.",
+      "teacher": "Dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma Telegram'ga keladi."
     }
   },
   "geo": {

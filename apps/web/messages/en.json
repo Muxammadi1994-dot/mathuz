@@ -578,8 +578,9 @@
     "tgOff": "Disconnect",
     "tgConnect": "Connect Telegram",
     "tgWhat": {
-      "student": "A daily reminder and new homework come to Telegram.",
-      "parent": "Every Sunday your child's weekly summary comes to Telegram."
+      "student": "A daily reminder, new homework and live lesson reminders come to Telegram.",
+      "parent": "Every Sunday your child's weekly summary comes to Telegram.",
+      "teacher": "A reminder an hour before each lesson and about unmarked attendance comes to Telegram."
     }
   },
   "geo": {
