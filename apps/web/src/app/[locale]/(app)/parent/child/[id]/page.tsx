@@ -6,6 +6,7 @@ import { requireUser } from '@/lib/auth/guard';
 import { isParentOf, weeklyReport } from '@/lib/services/family';
 import { loc } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
+import { PrintButton } from '@/components/ui/print-button';
 
 const LANGS = ['uz', 'ru', 'en'] as const;
 
@@ -15,7 +16,7 @@ export default async function ChildReport({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<{ lang?: string; span?: string }>;
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
@@ -25,7 +26,10 @@ export default async function ChildReport({
     ? (await searchParams).lang!
     : locale;
   const t = await getTranslations({ locale: lang, namespace: 'parent' });
-  const r = await weeklyReport(id);
+  const month = (await searchParams).span === 'month';
+  const r = await weeklyReport(id, new Date(), month ? 30 : 7);
+  // "practised regularly": 3 days a week, 10 days a month
+  const good = r.activeDays >= (month ? 10 : 3);
   const d = (x: Date) => formatDate(x, lang);
   const stats: [string, string | number][] = [
     [t('questions'), r.questions],
@@ -44,19 +48,43 @@ export default async function ChildReport({
       </Link>
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold" data-testid="report-title">
-          {t('reportTitle', { name: r.name })}
+          {t(month ? 'monthTitle' : 'reportTitle', { name: r.name })}
         </h1>
         <nav aria-label={t('reportLang')} className="flex gap-1">
           {LANGS.map((l) => (
             <Link
               key={l}
-              href={{ pathname: `/parent/child/${id}`, query: { lang: l } }}
+              href={{
+                pathname: `/parent/child/${id}`,
+                query: { lang: l, ...(month ? { span: 'month' } : {}) },
+              }}
               className={`rounded px-2 py-1 text-sm ${l === lang ? 'bg-accent text-primary' : ''}`}
             >
               {l.toUpperCase()}
             </Link>
           ))}
         </nav>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <nav aria-label={t('span')} className="flex gap-1 text-sm">
+          {(['week', 'month'] as const).map((sp) => (
+            <Link
+              key={sp}
+              href={{
+                pathname: `/parent/child/${id}`,
+                query: { lang, ...(sp === 'month' ? { span: 'month' } : {}) },
+              }}
+              aria-current={(sp === 'month') === month ? 'page' : undefined}
+              className={`rounded-full border px-3 py-1 ${(sp === 'month') === month ? 'border-primary bg-accent text-primary' : 'border-border'}`}
+              data-testid={`span-${sp}`}
+            >
+              {t(sp === 'month' ? 'spanMonth' : 'spanWeek')}
+            </Link>
+          ))}
+        </nav>
+        <span className="ml-auto">
+          <PrintButton label={t('print')} />
+        </span>
       </div>
       <p className="text-sm text-muted-foreground">
         {t('period', { from: d(r.from), to: d(r.to) })}
@@ -65,11 +93,15 @@ export default async function ChildReport({
         <p data-testid="report-summary">
           {r.questions === 0
             ? t('noData')
-            : r.activeDays >= 3
-              ? t('summaryGood', { name: r.name, days: r.activeDays, questions: r.questions })
-              : t('summaryLow', { name: r.name })}
+            : good
+              ? t(month ? 'monthGood' : 'summaryGood', {
+                  name: r.name,
+                  days: r.activeDays,
+                  questions: r.questions,
+                })
+              : t(month ? 'monthLow' : 'summaryLow', { name: r.name })}
         </p>
-        {r.activeDays < 3 && (
+        {!good && (
           // what a parent can do this week (instead of a page of zeros)
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm" data-testid="report-tips">
             <li>{t('tipRoutine')}</li>

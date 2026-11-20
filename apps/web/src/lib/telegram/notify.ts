@@ -61,6 +61,20 @@ const TXT = {
         : `${c} did not practise this week. Agree on 20 minutes a day together.`,
   },
   weekBtn: { uz: "To'liq hisobot", ru: 'Полный отчёт', en: 'Full report' },
+  month: {
+    uz: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} — oylik natija: 30 kunda ${days} kun shug'ullandi, ${q} ta masala yechdi, to'g'ri javoblar ${acc}%.`
+        : `${c} o'tgan oyda shug'ullanmadi. Yangi oyni birga, kuniga 15 daqiqadan boshlang.`,
+    ru: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} — итоги месяца: за 30 дней занимался(ась) ${days} дн., решил(а) ${q} задач, верных ответов ${acc}%.`
+        : `${c} в прошлом месяце не занимался(ась). Начните новый месяц вместе — по 15 минут в день.`,
+    en: (c: string, q: number, acc: number, days: number) =>
+      q
+        ? `${c} — the month in short: practised on ${days} of 30 days, solved ${q} problems, ${acc}% correct.`
+        : `${c} did not practise last month. Start the new month together — 15 minutes a day.`,
+  },
   soon: {
     uz: (when: string, what: string) =>
       `Bir soatdan kam qoldi: ${when} — jonli dars${what ? ` «${what}»` : ''}. Darsni platformada boshlang.`,
@@ -306,12 +320,41 @@ async function unmarkedAttendance(now: Date) {
   return n;
 }
 
+/** The 1st of each month, 18:00–19:00 in Tashkent: every linked parent gets the last 30 days per child. */
+async function monthlyParents(now: Date) {
+  const c = schoolClock(now);
+  if (!c.date.endsWith('-01') || c.hour !== 18) return 0;
+  let n = 0;
+  for (const p of await linkedUsers(['parent'])) {
+    const kids = await db.parentChild.findMany({
+      where: { parentId: p.userId },
+      select: { childId: true },
+    });
+    const l = lang(p.locale);
+    for (const k of kids) {
+      const r = await weeklyReport(k.childId, now, 30);
+      if (
+        await once(`month:${c.date}:${p.userId}:${k.childId}`, p.chatId, () =>
+          sendMessage(
+            p.chatId,
+            TXT.month[l](r.name, r.questions, Math.round(r.accuracy * 100), r.activeDays),
+            { text: TXT.weekBtn[l], url: url(l, `/parent/child/${k.childId}?span=month`) },
+          ),
+        )
+      )
+        n++;
+    }
+  }
+  return n;
+}
+
 /** One round of Telegram notifications (the worker runs it every few minutes). */
 export async function runNotifications(now = new Date()) {
   return {
     reminders: await dailyReminders(now),
     homework: await newHomework(now),
     weekly: await weeklyParents(now),
+    monthly: await monthlyParents(now),
     lessonsSoon: await lessonsSoon(now),
     unmarked: await unmarkedAttendance(now),
   };

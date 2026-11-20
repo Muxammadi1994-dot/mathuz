@@ -491,7 +491,14 @@
     "save": "Saqlash",
     "passwordChanged": "Parol o'zgartirildi",
     "passwordShort": "Kamida 6 belgi",
-    "passwordForbidden": "Ruxsat yo'q"
+    "passwordForbidden": "Ruxsat yo'q",
+    "monthTitle": "{name}: oylik hisobot",
+    "span": "Davr",
+    "spanWeek": "Hafta",
+    "spanMonth": "Oy",
+    "print": "Chop etish / PDF",
+    "monthGood": "{name} so'nggi 30 kunda {days} kun shug'ullandi va {questions} ta savol yechdi. Ajoyib natija!",
+    "monthLow": "{name} so'nggi oyda kam shug'ullandi. Har kuni 15 daqiqa — bir oyda katta o'zgarish."
   },
   "adminq": {
     "queue": "Kontent tasdiqlash navbati",

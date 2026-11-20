@@ -491,7 +491,14 @@
     "save": "Save",
     "passwordChanged": "Password changed",
     "passwordShort": "At least 6 characters",
-    "passwordForbidden": "Not allowed"
+    "passwordForbidden": "Not allowed",
+    "monthTitle": "{name}: monthly report",
+    "span": "Period",
+    "spanWeek": "Week",
+    "spanMonth": "Month",
+    "print": "Print / PDF",
+    "monthGood": "{name} practised on {days} days in the last 30 days and solved {questions} problems. Great work!",
+    "monthLow": "{name} practised little last month. 15 minutes a day makes a big difference in a month."
   },
   "adminq": {
     "queue": "Content review queue",

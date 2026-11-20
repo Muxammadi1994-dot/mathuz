@@ -8,7 +8,13 @@ vi.mock('../src/lib/telegram/api', () => ({
   sendMessage: vi.fn(async (chatId: string, text: string) => void sent.push({ chatId, text })),
   TelegramError: class extends Error {},
 }));
-vi.mock('../src/lib/services/family', () => ({ weeklyReport: vi.fn() }));
+const reportDays: number[] = [];
+vi.mock('../src/lib/services/family', () => ({
+  weeklyReport: vi.fn(async (_id: string, _now: Date, days = 7) => {
+    reportDays.push(days);
+    return { name: 'Aziz', questions: 40, accuracy: 0.8, activeDays: 12 };
+  }),
+}));
 vi.mock('../src/lib/env', () => ({
   env: () => ({ NEXT_PUBLIC_APP_URL: 'https://onlinemath.uz' }),
 }));
@@ -25,6 +31,7 @@ vi.mock('../src/lib/db', () => ({
       findMany: vi.fn(async () => [
         { userId: 't1', chatId: 'T' },
         { userId: 's1', chatId: 'S' },
+        { userId: 'p1', chatId: 'P' },
       ]),
       deleteMany: vi.fn(),
     },
@@ -33,11 +40,12 @@ vi.mock('../src/lib/db', () => ({
         [
           { userId: 't1', role: 'teacher', locale: 'uz', displayName: 'T', onboarded: true },
           { userId: 's1', role: 'student', locale: 'en', displayName: 'S', onboarded: true },
+          { userId: 'p1', role: 'parent', locale: 'ru', displayName: 'P', onboarded: true },
         ].filter((p) => where.role.in.includes(p.role)),
       ),
     },
     assignment: { findMany: vi.fn(async () => []) },
-    parentChild: { findMany: vi.fn(async () => []) },
+    parentChild: { findMany: vi.fn(async () => [{ childId: 'c1' }]) },
     teacherSlot: {
       findMany: vi.fn(async ({ where }: { where: { startsAt?: unknown; endsAt?: unknown } }) =>
         (slots as { kind: string }[]).filter((s) =>
@@ -91,5 +99,18 @@ describe('lesson reminders', () => {
     const r = await runNotifications(new Date('2026-11-20T06:00:00Z')); // 11:00
     expect(r.unmarked).toBe(1);
     expect(sent.find((m) => m.chatId === 'T')!.text).toContain('7-A');
+  });
+});
+
+describe('monthly report to parents', () => {
+  it('the 1st of the month at 18:00 Tashkent, once, with the last 30 days', async () => {
+    slots = [];
+    reportDays.length = 0;
+    const r = await runNotifications(new Date('2026-12-01T13:30:00Z')); // 18:30 on 1 Dec
+    expect(r.monthly).toBe(1);
+    expect(reportDays).toContain(30);
+    expect(sent.find((m) => m.chatId === 'P')!.text).toContain('за 30 дней');
+    expect((await runNotifications(new Date('2026-12-01T13:40:00Z'))).monthly).toBe(0);
+    expect((await runNotifications(new Date('2026-12-02T13:30:00Z'))).monthly).toBe(0);
   });
 });

@@ -73,9 +73,13 @@ export interface WeeklyReport {
   unclear: string[];
 }
 
-/** Last-7-days summary for parents (SPEC 6: haftalik hisobot). */
-export async function weeklyReport(childId: string, now = new Date()): Promise<WeeklyReport> {
-  const from = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+/** Summary of the last `days` days for parents (SPEC 6: haftalik hisobot; 30 days for the monthly one). */
+export async function weeklyReport(
+  childId: string,
+  now = new Date(),
+  days = 7,
+): Promise<WeeklyReport> {
+  const from = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
   const [lessons, homeworkDone, homeworkOpen, unclear] = await Promise.all([
     db.stageProgress.count({
       where: { userId: childId, completed: true, updatedAt: { gte: from } },

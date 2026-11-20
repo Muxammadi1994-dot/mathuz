@@ -79,6 +79,10 @@ test('parent adds a child account; the child logs in with username; weekly repor
   await expect(parent.getByTestId('report-title')).toContainText('haftalik hisobot');
   await parent.getByRole('link', { name: 'RU' }).click();
   await expect(parent.getByTestId('report-title')).toContainText('недельный отчёт');
+  // the monthly report (30 days), printable
+  await parent.getByTestId('span-month').click();
+  await expect(parent.getByTestId('report-title')).toContainText('отчёт за месяц');
+  await expect(parent.getByTestId('print-btn')).toBeVisible();
 
   const cctx = await browser.newContext();
   const child = await cctx.newPage();
