@@ -1285,7 +1285,8 @@
     "nav": {
       "catalog": "Programmes",
       "pricing": "Pricing",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "samples": "Sample problems"
     },
     "catalog": {
       "title": "Programmes",
@@ -1551,5 +1552,18 @@
     "invited": "Came by invitation: {n}",
     "inviteSales": "Paid with the discount: {n}",
     "rewarded": "Inviters rewarded: {n}"
+  },
+  "samples": {
+    "title": "Sample problems",
+    "metaTitle": "Maths sample problems with solutions: SAT, GRE, GMAT, EGE, Milliy sertifikat — OnlineMath",
+    "metaDescription": "Sample problems for the SAT, GRE and GMAT, Russia's EGE and OGE, Uzbekistan's Milliy sertifikat and university entrance test — each with a step-by-step solution.",
+    "intro": "Problems from across each exam's programme, with step-by-step solutions. Full practice at your level and lessons with the AI teacher come after signing up.",
+    "open": "See the problems",
+    "trackTitle": "{name}: sample problems",
+    "trackMetaTitle": "{name}: maths sample problems with solutions",
+    "trackMetaDescription": "Sample problems for {name}: one from each part of the programme, with a step-by-step solution and the answer.",
+    "trackIntro": "{n} problems chosen from the start to the end of the programme. Solve it yourself first, then open the solution.",
+    "showSolution": "Show the solution",
+    "answer": "Answer"
   }
 }

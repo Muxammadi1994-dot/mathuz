@@ -7,6 +7,7 @@ export async function PublicFooter() {
   const tl = await getTranslations('legal');
   const links = [
     { href: '/catalog', label: t('nav.catalog') },
+    { href: '/samples', label: t('nav.samples') },
     { href: '/pricing', label: t('nav.pricing') },
     { href: '/faq', label: t('nav.faq') },
     { href: '/privacy', label: tl('privacy') },

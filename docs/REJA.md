@@ -63,6 +63,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Butun sayt uchun Content-Security-Policy (keyingi qadam: inline skriptlar uchun nonce, Excalidraw shriftlarini to'liq o'z serverimizdan berish)
 
 ### 6-bosqich. Ishga tushirish
+- [x] Ochiq «Namunaviy masalalar»: har bir imtihon (Milliy sertifikat, DTM, EGE, OGE, SAT, GRE, GMAT) uchun yechimli 24 tagacha masala — qidiruv tizimlari uchun
 - [x] Promokodlar (admin) va «do'stni taklif qilish»: do'stga 10% chegirma, taklif qilganga 7 kun bonus
 - [x] Admin analitikasi: ro'yxatdan o'tish → faollik → to'lov voronkasi, kunlik faol o'quvchilar, 2-haftada qaytish, tushum, Telegram qamrovi
 - [x] Ustoz guruhiga faqat ustozli obunasi bor o'quvchi qo'shiladi (`GROUP_REQUIRES_PLAN`, pilot uchun o'chirsa bo'ladi)

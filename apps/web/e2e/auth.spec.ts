@@ -83,7 +83,15 @@ test('open pages: programmes, pricing and FAQ are reachable without an account a
   const ld = await page.locator('script[type="application/ld+json"]').textContent();
   expect(JSON.parse(ld ?? '{}')['@type']).toBe('FAQPage');
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const p of ['/uz/catalog', '/ru/pricing', '/en/faq']) expect(sitemap).toContain(p);
+  for (const p of ['/uz/catalog', '/ru/pricing', '/en/faq', '/uz/samples/milliy-sertifikat'])
+    expect(sitemap).toContain(p);
+  // sample problems: an exam's page lists problems whose solution opens on click
+  await page.goto('/uz/samples');
+  await page.getByTestId('samples-milliy-sertifikat').click();
+  const first = page.getByTestId('sample-item').first();
+  await expect(first).toBeVisible();
+  await first.locator('summary').click();
+  await expect(first).toContainText('Javob');
 });
 
 test('password recovery: forgot page, an admin reset link that works once, a parent resets a child password', async ({

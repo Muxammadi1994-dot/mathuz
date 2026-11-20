@@ -75,7 +75,7 @@ faqat HTTPS bilan ishlaydi). Domen paydo bo'lgach, mavjud proksiga `reverse_prox
 ### Qidiruv tizimlari
 
 `/robots.txt` (`apps/web/src/app/robots.ts`) va `/sitemap.xml` (`apps/web/src/app/sitemap.ts`). Ochiq sahifalar:
-bosh sahifa, `/catalog` (dasturlar), `/pricing`, `/faq`, `/privacy`, `/terms` — har biri uz/ru/en, canonical va
+bosh sahifa, `/catalog` (dasturlar), `/samples` va `/samples/<imtihon>` (yechimli namunaviy masalalar, savollar bankidan avtomatik), `/pricing`, `/faq`, `/privacy`, `/terms` — har biri uz/ru/en, canonical va
 hreflang bilan. Yangi **ochiq** sahifa qo'shilsa — `sitemap.ts` dagi `PAGES` ga; kirish talab qiladigan yangi
 bo'lim qo'shilsa — `robots.ts` dagi `PRIVATE` ga qo'shing. Google Search Console'da `onlinemath.uz` domen-resurs
 sifatida tasdiqlangan, sitemap yuborilgan.

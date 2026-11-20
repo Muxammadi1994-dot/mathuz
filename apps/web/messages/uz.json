@@ -1285,7 +1285,8 @@
     "nav": {
       "catalog": "Dasturlar",
       "pricing": "Narxlar",
-      "faq": "Savol-javob"
+      "faq": "Savol-javob",
+      "samples": "Namunalar"
     },
     "catalog": {
       "title": "O'quv dasturlari",
@@ -1551,5 +1552,18 @@
     "invited": "Taklif bilan kelganlar: {n}",
     "inviteSales": "Chegirma bilan to'laganlar: {n}",
     "rewarded": "Bonus olgan taklif qiluvchilar: {n}"
+  },
+  "samples": {
+    "title": "Namunaviy masalalar",
+    "metaTitle": "Matematikadan namunaviy masalalar yechimlari bilan: Milliy sertifikat, DTM, EGE, SAT — OnlineMath",
+    "metaDescription": "Milliy sertifikat, OTMga kirish testi (DTM), EGE va OGE, SAT, GRE va GMAT bo'yicha namunaviy masalalar — har biri bosqichma-bosqich yechimi bilan.",
+    "intro": "Har bir imtihon dasturi bo'ylab tanlangan masalalar, bosqichma-bosqich yechimi bilan. To'liq mashq, darajangizga mos topshiriqlar va AI ustoz darslari — ro'yxatdan o'tgach.",
+    "open": "Masalalarni ko'rish",
+    "trackTitle": "{name}: namunaviy masalalar",
+    "trackMetaTitle": "{name}: matematikadan namunaviy masalalar yechimlari bilan",
+    "trackMetaDescription": "{name} bo'yicha namunaviy masalalar: dasturning har bir bo'limidan, bosqichma-bosqich yechim va javob bilan.",
+    "trackIntro": "Dasturning boshidan oxirigacha tanlangan {n} ta masala. Avval o'zingiz yeching, keyin yechimni oching.",
+    "showSolution": "Yechimni ko'rsatish",
+    "answer": "Javob"
   }
 }

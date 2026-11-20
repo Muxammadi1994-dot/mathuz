@@ -37,6 +37,9 @@ export async function Header() {
             <Link href="/catalog" className="hover:text-primary">
               {t('public.nav.catalog')}
             </Link>
+            <Link href="/samples" className="hover:text-primary">
+              {t('public.nav.samples')}
+            </Link>
             <Link href="/pricing" className="hover:text-primary">
               {t('public.nav.pricing')}
             </Link>
