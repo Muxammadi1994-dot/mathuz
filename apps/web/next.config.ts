@@ -17,7 +17,14 @@ const nextConfig: NextConfig = {
   // ESLint runs from the repo root (`pnpm lint`, root eslint.config.mjs with the Next.js plugin) locally and in CI;
   // `next build` would look for a config inside apps/web, warn that the plugin is missing and lint a second time
   eslint: { ignoreDuringBuilds: true },
+  // LOW_MEMORY_BUILD=1 (the Docker build on the server, which shares its RAM with the running sites): types are
+  // checked before every push (pnpm typecheck), so the build skips its own type-check pass, and webpack
+  // trades some speed for a smaller memory peak with fewer parallel workers
+  typescript: { ignoreBuildErrors: process.env.LOW_MEMORY_BUILD === '1' },
   experimental: {
+    ...(process.env.LOW_MEMORY_BUILD === '1'
+      ? { webpackMemoryOptimizations: true, cpus: 2, workerThreads: false }
+      : {}),
     optimizePackageImports: ['lucide-react'],
     // board snapshots and notebook photos are sent to server actions as base64
     serverActions: { bodySizeLimit: '6mb' },

@@ -10,15 +10,6 @@ ssh -o ServerAliveInterval=30 vm-user@77.83.192.50
 
 ## 2. Yangilashni ishga tushirish
 
-**1-dekabrgacha** (GitHub Actions bepul daqiqalari tugagan, image GitHub'da qurilmaydi) — serverning o'zida
-qurib yangilash (~13 daqiqa):
-
-```bash
-cd ~/mathuz && BUILD_ON_SERVER=1 nohup bash deploy/update.sh > ~/update.log 2>&1 &
-```
-
-1-dekabrdan keyin, GitHub tekshiruvi yana ishlasa — odatiy (tezroq) yangilash:
-
 ```bash
 cd ~/mathuz && nohup bash deploy/update.sh > ~/update.log 2>&1 &
 ```
@@ -49,14 +40,11 @@ cd ~/mathuz && git log --oneline -1 && curl -s "http://localhost:$(grep ^WEB_POR
 
 ## GitHub image qura olmasa (CI ishlamayotgan bo'lsa)
 
-Belgisi: yangilash `UPDATE OK` bilan tugaydi, lekin sayt yangilanmaydi (`docker ps` da `web` «Up … hours»).
-Image'ni serverning o'zida qurish (10–20 daqiqa):
-
-```bash
-cd ~/mathuz && BUILD_ON_SERVER=1 nohup bash deploy/update.sh > ~/update.log 2>&1 &
-```
-
-Kuzatish — odatdagidek `tail -f ~/mathuz-update.log`. GitHub tiklangach yana oddiy buyruqqa qayting.
+**Image'ni bu serverda qurmang.** Qurish ~4,5 GB xotira oladi; bu server MindTown bilan umumiy va xotirasi kichik —
+qurish hamma narsani swap'ga tushirib, serverni (MindTown bilan birga) qotiradi. `update.sh` endi bo'sh xotira
+6 GB dan kam bo'lsa qurishni boshlamaydi. Yo'llari: GitHub Actions'ga budget qo'yish (Settings → Billing), yoki
+oy boshida daqiqalar yangilanguncha yangilamay turish. Server qotib qolsa — hosting panelidan (Afzal Cloud →
+server → Reboot) qayta yoqing; konteynerlar o'zi ko'tariladi, eski versiya ishlayveradi.
 
 ## Muammo bo'lsa — eski versiyaga qaytish
 

@@ -4,7 +4,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { assembleGolden, goldenIssues, type GoldenLesson } from '@mathuz/ai';
+import { assembleGolden, goldenIssues, type GoldenLesson } from '@mathuz/ai/golden';
 import { buildCurriculum, PROGRAMS } from '@mathuz/content';
 import { checkMaterial, checkSegment } from '../src/lib/lesson/check';
 

@@ -81,6 +81,14 @@ fi
 # BUILD_ON_SERVER=1 (env or deploy/.env): build the images here from the pulled code instead — for when GitHub
 # cannot build them (Actions minutes used up, outage). Slower (10–20 min) and not gated by CI.
 build_here="${BUILD_ON_SERVER:-$(envval BUILD_ON_SERVER)}"
+# building the web image needs ~4.5 GB of RAM: on a smaller server shared with other sites it pushes everything
+# into swap and the whole machine (MindTown too) stops answering. Refuse unless there is room (or FORCE_BUILD=1).
+if [ "$build_here" = 1 ] && [ "${FORCE_BUILD:-}" != 1 ]; then
+  avail_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)
+  if [ "${avail_mb:-0}" -lt 6000 ]; then
+    fail "BUILD_ON_SERVER needs about 6 GB of free memory, only ${avail_mb} MB is free; building here would freeze the server (and the other sites on it). Build the images on GitHub instead (see docs/SERVER.md). FORCE_BUILD=1 overrides."
+  fi
+fi
 ok=0
 for attempt in 1 2 3 4 5; do
   if [ "$build_here" = 1 ]; then

@@ -1,5 +1,5 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
-import { assembleGolden, GOLDEN_LESSONS } from '@mathuz/ai';
+import { assembleGolden, GOLDEN_LESSONS } from '@mathuz/ai/golden';
 
 /**
  * Golden reserve → ready lessons (served from cache, no AI cost). A lesson an admin edited or had rewritten

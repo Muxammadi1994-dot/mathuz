@@ -15,4 +15,6 @@ export * from './features/book-problems';
 export * from './features/remedial';
 export * from './features/proof';
 export * from './features/lesson-engine';
-export * from './golden';
+// the golden lessons (16 MB of lesson files) are NOT re-exported here: client components import this package,
+// and bundling the reserve into every browser build exhausted the server's memory. Server code imports
+// them from '@mathuz/ai/golden'.

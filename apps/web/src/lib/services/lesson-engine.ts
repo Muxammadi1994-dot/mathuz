@@ -2,7 +2,6 @@ import 'server-only';
 import type { Prisma, PlanTier } from '@prisma/client';
 import {
   assembleLesson,
-  exemplarFor,
   getAiProvider,
   mockLessonPlan,
   mockLessonSegment,
@@ -15,6 +14,7 @@ import {
   type Locale,
   type StageLesson,
 } from '@mathuz/ai';
+import { exemplarFor } from '@mathuz/ai/golden';
 import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage, type AiLimitReason } from '../ai/usage';
 import { checkSegment } from '../lesson/check';

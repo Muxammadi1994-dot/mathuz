@@ -26,7 +26,7 @@ RUN --mount=type=secret,id=ca,required=false \
 FROM deps AS build
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter @mathuz/web build && rm -rf apps/web/.next/cache \
+RUN LOW_MEMORY_BUILD=1 pnpm --filter @mathuz/web build && rm -rf apps/web/.next/cache \
   # app files without node_modules: shipped as a separate, small image layer
   && mkdir /out && tar -C /app --exclude=node_modules -cf - . | tar -C /out -xf -
 

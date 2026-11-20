@@ -1,12 +1,7 @@
 import 'server-only';
 import type { Prisma } from '@prisma/client';
-import {
-  exemplarFor,
-  getAiProvider,
-  stageLessonSchema,
-  type EngineInput,
-  type Locale,
-} from '@mathuz/ai';
+import { getAiProvider, stageLessonSchema, type EngineInput, type Locale } from '@mathuz/ai';
+import { exemplarFor } from '@mathuz/ai/golden';
 import { db } from '../db';
 import { AiLimitError, assertWithinLimit } from '../ai/usage';
 import { effectiveTier, planPolicy } from '../plans';

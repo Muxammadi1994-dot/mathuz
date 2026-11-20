@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assembleGolden, GOLDEN_LESSONS, goldenIssues } from '@mathuz/ai';
+import { assembleGolden, GOLDEN_LESSONS, goldenIssues } from '@mathuz/ai/golden';
 import { buildCurriculum, PROGRAMS } from '@mathuz/content';
 import { checkMaterial, checkSegment } from '@/lib/lesson/check';
 
