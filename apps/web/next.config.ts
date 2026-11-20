@@ -4,28 +4,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /**
- * Content-Security-Policy. Scripts and styles may only come from this site (Next.js, KaTeX, MathLive and
- * Excalidraw assets are self-hosted); inline is still allowed (Next.js boot data, the theme script) — the
- * XSS surface (KaTeX/LaTeX rendering) escapes text with trust off. No plugins, no foreign frames or forms,
- * no <base> hijack. Media/connect allow https/wss for the voice clips (Supabase storage) and LiveKit video.
+ * Pages get their Content-Security-Policy (with a per-request script nonce) from the middleware (src/lib/csp.ts).
+ * Responses the middleware does not see (API routes, files) get this strict fallback: no scripts at all.
  */
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
-  // board fonts are served from /excalidraw-assets (layout sets EXCALIDRAW_ASSET_PATH); Excalidraw also lists
-  // esm.sh as a backup source of each font — allowed so the browser does not log a violation per backup URL
-  "font-src 'self' data: https://esm.sh",
-  "media-src 'self' data: blob: https:",
-  "connect-src 'self' https: wss:",
-  "worker-src 'self' blob:",
-  "frame-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-].join('; ');
+const FALLBACK_CSP =
+  "default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@mathuz/ai', '@mathuz/content'],
@@ -48,8 +31,12 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' },
-          { key: 'Content-Security-Policy', value: CSP },
         ],
+      },
+      {
+        // API responses and static files never run scripts (the middleware sets the page policy)
+        source: '/api/:path*',
+        headers: [{ key: 'Content-Security-Policy', value: FALLBACK_CSP }],
       },
     ];
   },

@@ -3,7 +3,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { Header } from '@/components/layout/header';
 import { BottomBar, SIDEBAR_COOKIE, Sidebar } from '@/components/layout/app-nav';
 import { navGroupsForRole } from '@/components/layout/nav-items';
@@ -68,12 +68,15 @@ export default async function LocaleLayout({
   const user = await getCurrentUser();
   const groups = user ? navGroupsForRole(user.role) : [];
   const collapsed = (await cookies()).get(SIDEBAR_COOKIE)?.value === '1';
+  // the middleware's per-request CSP nonce: inline scripts without it are blocked
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Excalidraw reads its font location when its module loads: self-hosted fonts, never the esm.sh CDN */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: "window.EXCALIDRAW_ASSET_PATH=location.origin+'/excalidraw-assets/';",
           }}

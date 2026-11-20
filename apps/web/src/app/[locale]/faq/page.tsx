@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FAQ } from '@/content/faq';
 import { PublicCta, PublicFooter, publicAlternates } from '@/components/public/public-footer';
@@ -26,6 +27,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale);
   const t = await getTranslations('public');
   const l = lang(locale);
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const data = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -56,6 +58,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         ))}
       </div>
       <script
+        nonce={nonce}
         type="application/ld+json"
         // the text is our own (src/content/faq.ts); '<' is escaped so it cannot close the script tag
         dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}

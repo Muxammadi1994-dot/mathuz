@@ -60,7 +60,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 - [x] Maxfiylik siyosati va foydalanish shartlari (loyiha), ro'yxatdan o'tishda rozilik, hisobni o'chirish
 - [x] Ustozlarni tasdiqlash (yangi ustoz admin tasdiqlaguncha bolalar bilan ishlay olmaydi)
 - [ ] Yurist ko'rib chiqishi (ZRU-547, ma'lumotlar lokalizatsiyasi); `SUPPORT_EMAIL`, `LEGAL_OPERATOR` ni to'ldirish
-- [x] Butun sayt uchun Content-Security-Policy (keyingi qadam: inline skriptlar uchun nonce, Excalidraw shriftlarini to'liq o'z serverimizdan berish)
+- [x] Butun sayt uchun Content-Security-Policy; skriptlar faqat har so'rovga yangi nonce bilan (`'strict-dynamic'`), kiritilgan inline skript va ishlovchilar bloklanadi
 
 ### 6-bosqich. Ishga tushirish
 - [x] Ota-onaga oylik hisobot (sahifada «Hafta / Oy», chop etish yoki PDF; har oyning 1-kuni Telegram'da)
