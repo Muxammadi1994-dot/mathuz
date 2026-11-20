@@ -43,7 +43,7 @@ to'rtinchi 12 tushuncha (o'quvchilarga eng ko'p kerak bo'ladiganlari: EKUB va EK
 masalalar, ko'paytuvchilarga ajratish, uchburchaklar tengligi, o'rta qiymat/moda/mediana, irratsional va logarifmik
 tenglamalar, qo'shish formulalari, integral bilan yuza va hajm, aylanma jismlar sirti, hodisalar ustida amallar) — jami
 48 tushuncha o'zbek (`.uz.ts`) va rus (`.ru.ts`) tillarida bor, 96 dars: ruscha versiya tuzilishi (qismlar, doska
-buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. Birinchi, ikkinchi va uchinchi 12 tushunchaning (36 ta) inglizcha (`.en.ts`) versiyalari ham bor: o'nli kasr nuqta bilan, koordinatalar vergul bilan, `tan`/`cot`, `log` — ingliz maktab yozuvida.
+buyruqlari, chizmalar, savollar va javoblar) o'zbekchasi bilan bir xil. 1–3-sinf va 5–11-sinfning 60 ta tushunchasining inglizcha (`.en.ts`) versiyalari ham bor: o'nli kasr nuqta bilan, koordinatalar vergul bilan, `tan`/`cot`, `log` — ingliz maktab yozuvida.
 
 Beshinchi 12 tushuncha — boshlang'ich sinflar (1–3-sinf: 20 va 100 ichida qo'shish va ayirish, xona birliklari, vaqt,
 perimetr, yuza, ko'paytirish jadvali, qoldiqli bo'lish, kasr bilan tanishuv, o'lchov birliklari) va 9-sinfning ikki
@@ -53,18 +53,18 @@ kataklangan to'g'ri to'rtburchak, chizg'ich, tarozi) doskada katak koordinatalar
 
 | Tushuncha (`conceptId`) | Bo'lim | Mavzu | Til |
 |---|---|---|---|
-| `g1-add-sub-20` | `school-g1-s3` | 20 ichida qo'shish va ayirish (o'nlikdan o'tib) | uz, ru |
-| `g2-place-value` | `school-g2-s1` | Xona birliklari: o'nliklar va birliklar | uz, ru |
-| `g2-add-sub-100` | `school-g2-s1` | 100 ichida qo'shish va ayirish | uz, ru |
-| `g2-time` | `school-g2-s3` | Soat va vaqt | uz, ru |
-| `g2-perimeter` | `school-g2-s3` | Perimetr | uz, ru |
-| `g3-times-table` | `school-g3-s2` | Ko'paytirish jadvali | uz, ru |
-| `g3-division-remainder` | `school-g3-s2` | Qoldiqli bo'lish | uz, ru |
-| `g3-fraction-intro` | `school-g3-s3` | Kasr bilan tanishuv: butunning qismi | uz, ru |
-| `g3-area-rect` | `school-g3-s3` | To'g'ri to'rtburchak yuzi | uz, ru |
-| `g3-units` | `school-g3-s3` | Uzunlik, massa va vaqt o'lchov birliklari | uz, ru |
-| `g9-polynomials` | `school-g9-s7` | Ko'phadlarni bo'lish, Gorner sxemasi va Bezu teoremasi | uz, ru |
-| `g9-parameters` | `school-g9-s7` | Parametrli tenglamalar | uz, ru |
+| `g1-add-sub-20` | `school-g1-s3` | 20 ichida qo'shish va ayirish (o'nlikdan o'tib) | uz, ru, en |
+| `g2-place-value` | `school-g2-s1` | Xona birliklari: o'nliklar va birliklar | uz, ru, en |
+| `g2-add-sub-100` | `school-g2-s1` | 100 ichida qo'shish va ayirish | uz, ru, en |
+| `g2-time` | `school-g2-s3` | Soat va vaqt | uz, ru, en |
+| `g2-perimeter` | `school-g2-s3` | Perimetr | uz, ru, en |
+| `g3-times-table` | `school-g3-s2` | Ko'paytirish jadvali | uz, ru, en |
+| `g3-division-remainder` | `school-g3-s2` | Qoldiqli bo'lish | uz, ru, en |
+| `g3-fraction-intro` | `school-g3-s3` | Kasr bilan tanishuv: butunning qismi | uz, ru, en |
+| `g3-area-rect` | `school-g3-s3` | To'g'ri to'rtburchak yuzi | uz, ru, en |
+| `g3-units` | `school-g3-s3` | Uzunlik, massa va vaqt o'lchov birliklari | uz, ru, en |
+| `g9-polynomials` | `school-g9-s7` | Ko'phadlarni bo'lish, Gorner sxemasi va Bezu teoremasi | uz, ru, en |
+| `g9-parameters` | `school-g9-s7` | Parametrli tenglamalar | uz, ru, en |
 
 Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'lish, tezlik, oddiy tenglamalar, ulushlar, burchak va uchburchak turlari, aylana, kasrlar, birliklarni almashtirish, diagramma va o'rta qiymat) — o'zbek va rus tillarida.
 
@@ -121,20 +121,20 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | `g9-combinatorics` | `school-g9-s3` | Kombinatorika: o'rin almashtirish, o'rinlashtirish va guruhlash | uz, ru, en |
 | `g9-sine-cosine-law` | `school-g9-s4` | Sinuslar va kosinuslar teoremasi | uz, ru, en |
 | `g11-derivative-apps` | `school-g11-s1` | Hosila yordamida funksiyani tekshirish: o'sish, kamayish, ekstremumlar | uz, ru, en |
-| `g5-gcd-lcm` | `school-g5-s2` | EKUB va EKUK: tub ko'paytuvchilarga ajratish | uz, ru |
-| `g6-frac-mul` | `school-g6-s1` | Kasrlarni ko'paytirish va sonning qismi | uz, ru |
-| `g7-word-equations` | `school-g7-s8` | Matnli masalalarni tenglama tuzib yechish | uz, ru |
-| `g7-factoring` | `school-g7-s2` | Ko'phadni ko'paytuvchilarga ajratish | uz, ru |
-| `g7-triangle-congruence` | `school-g7-s4` | Uchburchaklar tengligi alomatlari | uz, ru |
-| `g7-frequency` | `school-g7-s5` | Chastotalar jadvali: o'rta qiymat, moda va mediana | uz, ru |
-| `g10-irrational-eq` | `school-g10-s2` | Irratsional tenglamalar | uz, ru |
-| `g10-log-equations` | `school-g10-s2` | Logarifmik tenglamalar | uz, ru |
-| `g10-trig-identities` | `school-g10-s1` | Qo'shish formulalari va ikkilangan burchak | uz, ru |
-| `g11-integral-area` | `school-g11-s2` | Integral yordamida yuza va hajm | uz, ru |
-| `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz, ru |
-| `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz, ru |
+| `g5-gcd-lcm` | `school-g5-s2` | EKUB va EKUK: tub ko'paytuvchilarga ajratish | uz, ru, en |
+| `g6-frac-mul` | `school-g6-s1` | Kasrlarni ko'paytirish va sonning qismi | uz, ru, en |
+| `g7-word-equations` | `school-g7-s8` | Matnli masalalarni tenglama tuzib yechish | uz, ru, en |
+| `g7-factoring` | `school-g7-s2` | Ko'phadni ko'paytuvchilarga ajratish | uz, ru, en |
+| `g7-triangle-congruence` | `school-g7-s4` | Uchburchaklar tengligi alomatlari | uz, ru, en |
+| `g7-frequency` | `school-g7-s5` | Chastotalar jadvali: o'rta qiymat, moda va mediana | uz, ru, en |
+| `g10-irrational-eq` | `school-g10-s2` | Irratsional tenglamalar | uz, ru, en |
+| `g10-log-equations` | `school-g10-s2` | Logarifmik tenglamalar | uz, ru, en |
+| `g10-trig-identities` | `school-g10-s1` | Qo'shish formulalari va ikkilangan burchak | uz, ru, en |
+| `g11-integral-area` | `school-g11-s2` | Integral yordamida yuza va hajm | uz, ru, en |
+| `g11-solids-revolution` | `school-g11-s3` | Aylanma jismlar va ularning sirti | uz, ru, en |
+| `g11-probability-theory` | `school-g11-s4` | Hodisalar ustida amallar: qarama-qarshi hodisa, qo'shish va ko'paytirish | uz, ru, en |
 
-## Zaxira holati: 431 dars
+## Zaxira holati: 455 dars
 
 | Yo'nalish | Darslar | Til | Holat |
 |---|---|---|---|
@@ -150,8 +150,8 @@ Oltinchi 12 tushuncha — 4-sinf (ko'p xonali sonlar, yozma ko'paytirish va bo'l
 | Tushuncha darslari (5–11-sinf, eng markaziy 12 tushuncha) | 36 | o'zbek, rus, ingliz | ✅ |
 | Tushuncha darslari (7–11-sinf, geometriya va imtihon mavzulari, yana 12 tushuncha) | 36 | o'zbek, rus, ingliz | ✅ |
 | Tushuncha darslari (5–11-sinf, uchinchi 12 tushuncha: arifmetika, algebra, trigonometriya, analiz, kombinatorika) | 36 | o'zbek, rus, ingliz | ✅ |
-| Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 24 | o'zbek, rus | ✅ |
-| Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 24 | o'zbek, rus | ✅ |
+| Tushuncha darslari (5–11-sinf, to'rtinchi 12 tushuncha: EKUB/EKUK, kasrlar, matnli masalalar, geometriya, statistika, tenglamalar, trigonometriya, integral, jismlar, ehtimollik) | 36 | o'zbek, rus, ingliz | ✅ |
+| Tushuncha darslari (beshinchi 12 tushuncha: 1–3-sinf asoslari, ko'phadlar va parametrli tenglamalar) | 36 | o'zbek, rus, ingliz | ✅ |
 | Tushuncha darslari (oltinchi 12 tushuncha: 4-sinf) | 24 | o'zbek, rus | ✅ |
 
 Oltin darsi yo'q mavzu yoki til bo'yicha AI dars yozadi — lekin doim oltin namuna bilan.
