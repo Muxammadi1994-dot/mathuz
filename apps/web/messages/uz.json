@@ -63,7 +63,8 @@
     "proofs": "Isbotlar",
     "teachers": "Ustozlar",
     "earnings": "Hisobim",
-    "analytics": "Analitika"
+    "analytics": "Analitika",
+    "promo": "Promokodlar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -145,7 +146,8 @@
     "confirmPassword": "Yangi parolni takrorlang",
     "resetSave": "Parolni saqlash va kirish",
     "mismatch": "Parollar bir xil emas",
-    "linkExpired": "Bu havola eskirgan yoki allaqachon ishlatilgan. Yangisini so'rang."
+    "linkExpired": "Bu havola eskirgan yoki allaqachon ishlatilgan. Yangisini so'rang.",
+    "invited": "Do'stingiz sizni taklif qildi — birinchi pullik obunangizga chegirma bor."
   },
   "onboarding": {
     "title": "Keling, tanishamiz",
@@ -581,7 +583,10 @@
       "student": "Kunlik eslatma, yangi uy vazifalari va jonli dars eslatmalari Telegram'ga keladi.",
       "parent": "Har yakshanba farzandingizning haftalik natijasi Telegram'ga keladi.",
       "teacher": "Dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma Telegram'ga keladi."
-    }
+    },
+    "inviteTitle": "Do'stingizni taklif qiling",
+    "inviteText": "Havolani do'stingizga yuboring: u birinchi pullik obunasiga {percent}% chegirma oladi, to'lovi tasdiqlangach sizga {days} kun bepul qo'shiladi.",
+    "inviteStats": "Taklif bilan kelganlar: {invited}, to'laganlar: {paid}. Keyingi obunangizga qo'shiladigan bonus kunlar: {days}."
   },
   "geo": {
     "toolbar": "Geometriya asboblari",
@@ -899,7 +904,17 @@
     "pendingTitle": "To'lov tasdiqlanishi kutilmoqda",
     "pendingHint": "So'rovingiz qabul qilindi. To'lov tasdiqlangach tarif darhol yoqiladi — administrator siz bilan bog'lanadi.",
     "waiting": "Tasdiqlash kutilmoqda",
-    "manualNote": "Onlayn to'lov (Payme / Click) tez orada. Hozircha tarif so'rovini yuborasiz, to'lov tasdiqlangach u yoqiladi."
+    "manualNote": "Onlayn to'lov (Payme / Click) tez orada. Hozircha tarif so'rovini yuborasiz, to'lov tasdiqlangach u yoqiladi.",
+    "promo": "Promokod (ixtiyoriy)",
+    "inviteDiscount": "Taklif chegirmasi: −{n}% (birinchi pullik obuna)",
+    "toPay": "to'lov: {price} so'm",
+    "promoErrors": {
+      "unknown": "Bunday promokod yo'q",
+      "inactive": "Bu promokod o'chirilgan",
+      "expired": "Promokod muddati tugagan",
+      "used_up": "Promokod limiti tugagan",
+      "not_for_product": "Bu promokod boshqa tarif uchun"
+    }
   },
   "schedule": {
     "title": "Dars jadvali",
@@ -1510,5 +1525,31 @@
       "confused": "tushunmadi",
       "missed": "xato"
     }
+  },
+  "promo": {
+    "title": "Promokodlar",
+    "intro": "Reklama, hamkor maktab va o'quv markazlari uchun chegirma kodlari. O'quvchi kodni tarif tanlashda yozadi; kod tasdiqlangan to'lovda bir marta hisoblanadi.",
+    "new": "Yangi promokod",
+    "code": "Kod",
+    "percent": "Chegirma, %",
+    "maxUses": "Necha marta (bo'sh — cheksiz)",
+    "validUntil": "Amal qilish muddati (shu kun oxirigacha)",
+    "note": "Izoh (masalan, qaysi hamkor)",
+    "products": "Qaysi tariflarga (hech biri belgilanmasa — barcha pullik tariflar)",
+    "create": "Yaratish",
+    "none": "Hali promokod yo'q.",
+    "used": "Ishlatilgan",
+    "allPlans": "barcha tariflar",
+    "on": "yoqilgan",
+    "off": "o'chirilgan",
+    "errors": {
+      "invalid": "Ma'lumot noto'g'ri: kod kamida 3 belgi, chegirma 1–100%.",
+      "exists": "Bunday kod allaqachon bor."
+    },
+    "inviteTitle": "Do'stni taklif qilish",
+    "inviteRules": "Har bir o'quvchining profilida taklif havolasi bor. Havola orqali ro'yxatdan o'tgan do'st birinchi pullik obunasiga {percent}% chegirma oladi; uning to'lovi tasdiqlanganda taklif qilgan o'quvchiga {days} kun bepul qo'shiladi.",
+    "invited": "Taklif bilan kelganlar: {n}",
+    "inviteSales": "Chegirma bilan to'laganlar: {n}",
+    "rewarded": "Bonus olgan taklif qiluvchilar: {n}"
   }
 }

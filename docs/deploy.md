@@ -244,6 +244,17 @@ darslar kiradigan faol obunasi bo'lsa qo'shiladi (guruh, kichik guruh yoki indiv
 guruh sahifasida «obuna yo'q» belgisi bilan, admin sahifasida esa «Obunasiz» ustunida ko'rinadi. Bepul sinov davri
 uchun `deploy/.env` da `GROUP_REQUIRES_PLAN=false` qiling.
 
+### Promokodlar va do'stni taklif qilish
+
+- **Admin → Promokodlar:** kod, chegirma foizi, necha marta ishlatilishi, muddati va qaysi tariflarga — reklama, hamkor
+  maktab va o'quv markazlari uchun. O'quvchi kodni tarif kartochkasida yozadi; tasdiqlanishi kutilayotgan to'lovda
+  admin to'lanadigan summani (chegirma bilan) ko'radi. Kod tasdiqlangan to'lovda bir marta hisoblanadi.
+- **Taklif havolasi:** har bir o'quvchining profilida `…/r/KOD` havolasi bor. U orqali ro'yxatdan o'tgan do'st
+  birinchi pullik obunasiga 10% chegirma oladi (promokod yozsa — promokod chegirmasi); do'stning to'lovi tasdiqlangach
+  taklif qilganga 7 kun bepul qo'shiladi (faol pullik obunasiga yoki keyingi obunasiga). Qoidalar
+  `apps/web/src/lib/pricing.ts` da (`INVITE_PERCENT`, `REFERRAL_DAYS`).
+- Analitikadagi tushum endi haqiqatda to'lanadigan summa bo'yicha hisoblanadi.
+
 ### Parolni tiklash
 
 Tizim email yubormaydi, shuning uchun parol uch yo'l bilan tiklanadi:

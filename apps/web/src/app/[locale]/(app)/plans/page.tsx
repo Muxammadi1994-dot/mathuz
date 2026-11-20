@@ -1,7 +1,12 @@
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
-import { activeEntitlements, listProducts, myPendingPurchases } from '@/lib/services/subscriptions';
+import {
+  activeEntitlements,
+  listProducts,
+  myPendingPurchases,
+  quote,
+} from '@/lib/services/subscriptions';
 import { paymentMode } from '@/lib/payments';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
@@ -11,7 +16,13 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cancelSubscriptionAction, subscribeAction } from './actions';
 
-export default async function PlansPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PlansPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ promoError?: string; promoFor?: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
@@ -28,6 +39,11 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
     }),
   ]);
   const tl = await getTranslations('lessonLevels');
+  const sp = await searchParams;
+  // the invite discount on a first paid plan, shown on each price
+  const quotes = new Map(
+    await Promise.all(products.map(async (p) => [p.id, await quote(user.id, p)] as const)),
+  );
   const fmt = { format: (d: Date) => formatDate(d, locale) };
   const money = new Intl.NumberFormat(locale);
   return (
@@ -61,7 +77,11 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
           <p className="text-sm text-muted-foreground">{t('pendingHint')}</p>
           <ul className="text-sm">
             {pending.map((p) => (
-              <li key={p.id}>• {loc(p.product.title, locale)}</li>
+              <li key={p.id}>
+                • {loc(p.product.title, locale)} —{' '}
+                {t('toPay', { price: money.format(p.pricePaid ?? p.product.price) })}
+                {p.promoCode && <span className="text-muted-foreground"> ({p.promoCode})</span>}
+              </li>
             ))}
           </ul>
         </Card>
@@ -78,13 +98,40 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
               <p className="text-lg font-semibold">{loc(p.title, locale)}</p>
               <p className="flex-1 text-sm text-muted-foreground">{loc(p.description, locale)}</p>
               <p className="font-bold">
-                {p.price ? t('perMonth', { price: money.format(p.price) }) : t('free')}
+                {!p.price ? (
+                  t('free')
+                ) : quotes.get(p.id)!.percent > 0 ? (
+                  <>
+                    <s className="mr-1 font-normal text-muted-foreground">
+                      {money.format(p.price)}
+                    </s>
+                    {t('perMonth', { price: money.format(quotes.get(p.id)!.price) })}
+                    <span className="block text-xs font-normal text-success">
+                      {t('inviteDiscount', { n: quotes.get(p.id)!.percent })}
+                    </span>
+                  </>
+                ) : (
+                  t('perMonth', { price: money.format(p.price) })
+                )}
               </p>
               {p.lessonsPerPeriod > 0 && (
                 <p className="text-sm">{t('lessons', { n: p.lessonsPerPeriod })}</p>
               )}
               {user.role === 'student' && p.price > 0 && (
-                <form action={subscribeAction.bind(null, p.id)}>
+                <form action={subscribeAction.bind(null, p.id)} className="space-y-1.5">
+                  <input
+                    name="promo"
+                    maxLength={32}
+                    placeholder={t('promo')}
+                    aria-label={t('promo')}
+                    className="h-8 w-full rounded-lg border border-border bg-card px-2 text-sm uppercase"
+                    data-testid={`promo-${p.slug}`}
+                  />
+                  {sp.promoError && sp.promoFor === p.slug && (
+                    <p role="alert" className="text-xs text-danger" data-testid="promo-error">
+                      {t(`promoErrors.${sp.promoError}` as never)}
+                    </p>
+                  )}
                   <Button
                     type="submit"
                     size="sm"

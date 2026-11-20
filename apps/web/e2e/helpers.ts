@@ -11,9 +11,9 @@ export async function login(page: Page, email: string, locale = 'uz') {
 }
 
 /** Registers a fresh 16-year-old SAT student and completes onboarding. */
-export async function registerStudent(page: Page, locale = 'en') {
+export async function registerStudent(page: Page, locale = 'en', startPath?: string) {
   const email = `s${Date.now()}${Math.floor(Math.random() * 1000)}@example.com`;
-  await page.goto(`/${locale}/register`);
+  await page.goto(startPath ?? `/${locale}/register`);
   await page.locator('#displayName').fill('Test Student');
   await page.locator('#birthYear').fill(String(new Date().getFullYear() - 16));
   await page.locator('#email').fill(email);

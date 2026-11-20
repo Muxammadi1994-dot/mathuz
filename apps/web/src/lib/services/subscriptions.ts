@@ -3,6 +3,15 @@ import type { PlanTier, Prisma } from '@prisma/client';
 import { db } from '../db';
 import { PERIOD_DAYS, renew, type Entitlement } from '../booking';
 import { paymentMode } from '../payments';
+import {
+  INVITE_CODE,
+  INVITE_PERCENT,
+  REFERRAL_DAYS,
+  discounted,
+  normalizeCode,
+  promoProblem,
+  type PromoProblem,
+} from '../pricing';
 
 const TIER_RANK: Record<PlanTier, number> = { free: 0, plus: 1, pro: 2, center: 3 };
 
@@ -54,55 +63,127 @@ async function syncTier(userId: string, tx: Prisma.TransactionClient = db) {
   });
 }
 
+export class PromoError extends Error {
+  constructor(public code: PromoProblem) {
+    super(code);
+  }
+}
+
+/** Has this user ever had a paid plan (active, ended or cancelled — not a mere request)? */
+async function hadPaidPlan(userId: string, tx: Prisma.TransactionClient = db) {
+  return !!(await tx.userProduct.findFirst({
+    where: { userId, status: { in: ['active', 'cancelled'] }, product: { price: { gt: 0 } } },
+    select: { id: true },
+  }));
+}
+
+/**
+ * What this student pays for a product: a valid promo code's discount, otherwise — on the first paid plan of
+ * someone who signed up with an invite link — the invite discount. A code that does not apply throws.
+ */
+export async function quote(
+  userId: string,
+  product: { slug: string; price: number },
+  code?: string,
+) {
+  if (product.price <= 0) return { price: 0, promoCode: null as string | null, percent: 0 };
+  const c = code ? normalizeCode(code) : '';
+  if (c) {
+    const promo = await db.promoCode.findUnique({ where: { code: c } });
+    const problem = promoProblem(promo, product.slug);
+    if (problem) throw new PromoError(problem);
+    return {
+      price: discounted(product.price, promo!.percent),
+      promoCode: c,
+      percent: promo!.percent,
+    };
+  }
+  const profile = await db.profile.findUnique({
+    where: { userId },
+    select: { referredById: true },
+  });
+  if (profile?.referredById && !(await hadPaidPlan(userId)))
+    return {
+      price: discounted(product.price, INVITE_PERCENT),
+      promoCode: INVITE_CODE,
+      percent: INVITE_PERCENT,
+    };
+  return { price: product.price, promoCode: null, percent: 0 };
+}
+
 /**
  * Subscribes (payment stub: activated immediately — Payme/Click plug in here once merchant keys exist).
- * Subscribing again to the same product extends it by a period.
+ * Subscribing again to the same product extends it by a period. `promo` is the code the student typed.
  */
-export async function subscribe(userId: string, productId: string, trackSlug?: string | null) {
+export async function subscribe(
+  userId: string,
+  productId: string,
+  trackSlug?: string | null,
+  promo?: string,
+) {
   const product = await db.product.findFirstOrThrow({ where: { id: productId, active: true } });
   if (trackSlug && product.programs.length && !product.programs.includes(trackSlug))
     throw new Error('program_not_in_product');
+  const q = await quote(userId, product, promo);
   if (paymentMode() !== 'instant') {
-    // waits for the admin to confirm the payment (one open request per product)
+    // waits for the admin to confirm the payment (one open request per product; a new code updates it)
     const open = await db.userProduct.findFirst({
       where: { userId, productId, status: 'pending' },
     });
-    return (
-      open ??
-      db.userProduct.create({
-        data: {
-          userId,
-          productId,
-          trackSlug: trackSlug ?? null,
-          status: 'pending',
-          validUntil: new Date(),
-          provider: 'manual',
-        },
-      })
-    );
+    if (open)
+      return db.userProduct.update({
+        where: { id: open.id },
+        data: { pricePaid: q.price, promoCode: q.promoCode },
+      });
+    return db.userProduct.create({
+      data: {
+        userId,
+        productId,
+        trackSlug: trackSlug ?? null,
+        status: 'pending',
+        validUntil: new Date(),
+        provider: 'manual',
+        pricePaid: q.price,
+        promoCode: q.promoCode,
+      },
+    });
   }
-  return grant(userId, product, trackSlug ?? null);
+  return grant(userId, product, trackSlug ?? null, q);
 }
 
-/** Gives a product for one period (or extends the active one) and updates the AI tier. */
+/**
+ * Gives a product for one period (or extends the active one) and updates the AI tier. A paid period also
+ * uses up the promo code, adds the student's bonus days, and — on an invited friend's first paid plan —
+ * gives the inviter their free days (once per friend).
+ */
 async function grant(
   userId: string,
-  product: { id: string; lessonsPerPeriod: number },
+  product: { id: string; lessonsPerPeriod: number; price: number },
   trackSlug: string | null,
+  paid: { price: number; promoCode: string | null } = { price: product.price, promoCode: null },
 ) {
   const productId = product.id;
   const now = new Date();
   return db.$transaction(async (tx) => {
+    const firstPaid = product.price > 0 && !(await hadPaidPlan(userId, tx));
     const existing = await tx.userProduct.findFirst({
       where: { userId, productId, status: 'active', validUntil: { gt: now } },
     });
+    const profile = await tx.profile.findUnique({
+      where: { userId },
+      select: { bonusDays: true, referredById: true },
+    });
+    const bonus = product.price > 0 ? (profile?.bonusDays ?? 0) : 0;
     const period = renew(existing?.validUntil ?? now, now, product.lessonsPerPeriod);
+    const until = (d: Date) => new Date(d.getTime() + bonus * 86_400_000);
     const up = existing
       ? await tx.userProduct.update({
           where: { id: existing.id },
           data: {
-            validUntil: period.validUntil,
+            validUntil: until(period.validUntil),
             lessonsLeft: existing.lessonsLeft + product.lessonsPerPeriod,
+            pricePaid: paid.price,
+            promoCode: paid.promoCode,
           },
         })
       : await tx.userProduct.create({
@@ -111,13 +192,56 @@ async function grant(
             productId,
             trackSlug: trackSlug ?? null,
             periodStart: now,
-            validUntil: new Date(now.getTime() + PERIOD_DAYS * 86_400_000),
+            validUntil: until(new Date(now.getTime() + PERIOD_DAYS * 86_400_000)),
             lessonsLeft: product.lessonsPerPeriod,
+            pricePaid: paid.price,
+            promoCode: paid.promoCode,
           },
         });
+    if (bonus) await tx.profile.update({ where: { userId }, data: { bonusDays: 0 } });
+    if (paid.promoCode && paid.promoCode !== INVITE_CODE)
+      await tx.promoCode.updateMany({
+        where: { code: paid.promoCode },
+        data: { uses: { increment: 1 } },
+      });
+    if (firstPaid && profile?.referredById)
+      await rewardInviter(tx, profile.referredById, userId, now);
     await syncTier(userId, tx);
     return up;
   });
+}
+
+/** The inviter's free days: added to their active paid plan, or kept for their next one. */
+async function rewardInviter(
+  tx: Prisma.TransactionClient,
+  inviterId: string,
+  friendId: string,
+  now: Date,
+) {
+  const done = await tx.referralReward.findUnique({ where: { referredId: friendId } });
+  if (done) return;
+  await tx.referralReward.create({
+    data: { referrerId: inviterId, referredId: friendId, days: REFERRAL_DAYS },
+  });
+  const plan = await tx.userProduct.findFirst({
+    where: {
+      userId: inviterId,
+      status: 'active',
+      validUntil: { gt: now },
+      product: { price: { gt: 0 } },
+    },
+    orderBy: { validUntil: 'desc' },
+  });
+  if (plan)
+    await tx.userProduct.update({
+      where: { id: plan.id },
+      data: { validUntil: new Date(plan.validUntil.getTime() + REFERRAL_DAYS * 86_400_000) },
+    });
+  else
+    await tx.profile.update({
+      where: { userId: inviterId },
+      data: { bonusDays: { increment: REFERRAL_DAYS } },
+    });
 }
 
 /** Plan requests waiting for payment confirmation (admin). */
@@ -140,7 +264,10 @@ export async function confirmPurchase(id: string) {
     include: { product: true },
   });
   await db.userProduct.delete({ where: { id } });
-  return grant(req.userId, req.product, req.trackSlug);
+  return grant(req.userId, req.product, req.trackSlug, {
+    price: req.pricePaid ?? req.product.price,
+    promoCode: req.promoCode,
+  });
 }
 
 export async function rejectPurchase(id: string) {

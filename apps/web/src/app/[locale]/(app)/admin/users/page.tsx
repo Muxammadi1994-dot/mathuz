@@ -75,7 +75,9 @@ export default async function AdminUsers({
               >
                 <span className="mr-auto">
                   <b>{p.user.profile?.displayName}</b> ({p.user.email ?? p.user.username}) —{' '}
-                  {loc(p.product.title, locale)}, {money.format(p.product.price)} so&apos;m
+                  {loc(p.product.title, locale)}, {money.format(p.pricePaid ?? p.product.price)}{' '}
+                  so&apos;m
+                  {p.promoCode && <span className="text-muted-foreground"> ({p.promoCode})</span>}
                 </span>
                 <form action={confirmPurchaseAction.bind(null, p.id)}>
                   <Button size="sm" type="submit" data-testid="confirm-purchase">

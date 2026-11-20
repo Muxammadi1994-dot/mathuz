@@ -63,7 +63,8 @@
     "proofs": "Proofs",
     "teachers": "Teachers",
     "earnings": "Earnings",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "promo": "Promo codes"
   },
   "roles": {
     "student": "Student",
@@ -145,7 +146,8 @@
     "confirmPassword": "Repeat the new password",
     "resetSave": "Save the password and sign in",
     "mismatch": "The passwords do not match",
-    "linkExpired": "This link has expired or was already used. Ask for a new one."
+    "linkExpired": "This link has expired or was already used. Ask for a new one.",
+    "invited": "A friend invited you — your first paid plan has a discount."
   },
   "onboarding": {
     "title": "Let's get to know you",
@@ -581,7 +583,10 @@
       "student": "A daily reminder, new homework and live lesson reminders come to Telegram.",
       "parent": "Every Sunday your child's weekly summary comes to Telegram.",
       "teacher": "A reminder an hour before each lesson and about unmarked attendance comes to Telegram."
-    }
+    },
+    "inviteTitle": "Invite a friend",
+    "inviteText": "Send the link to a friend: they get {percent}% off their first paid plan, and once their payment is confirmed you get {days} free days.",
+    "inviteStats": "Came by your invitation: {invited}, paid: {paid}. Bonus days for your next plan: {days}."
   },
   "geo": {
     "toolbar": "Geometry tools",
@@ -899,7 +904,17 @@
     "pendingTitle": "Waiting for payment confirmation",
     "pendingHint": "Your request was received. The plan turns on as soon as the payment is confirmed — an administrator will contact you.",
     "waiting": "Awaiting confirmation",
-    "manualNote": "Online payment (Payme / Click) is coming soon. For now you send a plan request; it turns on once the payment is confirmed."
+    "manualNote": "Online payment (Payme / Click) is coming soon. For now you send a plan request; it turns on once the payment is confirmed.",
+    "promo": "Promo code (optional)",
+    "inviteDiscount": "Invite discount: −{n}% (first paid plan)",
+    "toPay": "to pay: {price} UZS",
+    "promoErrors": {
+      "unknown": "No such promo code",
+      "inactive": "This promo code is switched off",
+      "expired": "This promo code has expired",
+      "used_up": "This promo code has been used up",
+      "not_for_product": "This promo code is for another plan"
+    }
   },
   "schedule": {
     "title": "Lesson schedule",
@@ -1510,5 +1525,31 @@
       "confused": "unclear",
       "missed": "mistake"
     }
+  },
+  "promo": {
+    "title": "Promo codes",
+    "intro": "Discount codes for campaigns, partner schools and learning centres. A student types the code when choosing a plan; it counts once, on a confirmed payment.",
+    "new": "New promo code",
+    "code": "Code",
+    "percent": "Discount, %",
+    "maxUses": "How many times (empty — unlimited)",
+    "validUntil": "Valid until (end of that day)",
+    "note": "Note (e.g. which partner)",
+    "products": "For which plans (none ticked — every paid plan)",
+    "create": "Create",
+    "none": "No promo codes yet.",
+    "used": "Used",
+    "allPlans": "all plans",
+    "on": "on",
+    "off": "off",
+    "errors": {
+      "invalid": "Invalid data: the code needs 3+ characters, the discount 1–100%.",
+      "exists": "This code already exists."
+    },
+    "inviteTitle": "Invite a friend",
+    "inviteRules": "Every student has an invite link in their profile. A friend who signs up with it gets {percent}% off their first paid plan; when that payment is confirmed, the inviter gets {days} free days.",
+    "invited": "Came by invitation: {n}",
+    "inviteSales": "Paid with the discount: {n}",
+    "rewarded": "Inviters rewarded: {n}"
   }
 }

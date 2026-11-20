@@ -1,3 +1,6 @@
+import { inviteUrl, referralCode, referralStats } from '@/lib/services/referral';
+import { INVITE_PERCENT, REFERRAL_DAYS } from '@/lib/pricing';
+import { CopyButton } from '@/components/ui/copy-button';
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -17,6 +20,13 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
+  const invite =
+    user.role === 'student'
+      ? {
+          url: inviteUrl(locale, await referralCode(user.id)),
+          stats: await referralStats(user.id),
+        }
+      : null;
   const t = await getTranslations();
   const [sub, account, tg] = await Promise.all([
     db.subscription.findUnique({ where: { userId: user.id } }),
@@ -59,6 +69,35 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
           <Link href="/plans" className="text-sm text-primary underline underline-offset-2">
             {t('profile.allPlans')} →
           </Link>
+        </Card>
+      )}
+      {user.role === 'student' && invite && (
+        <Card className="space-y-2" data-testid="invite-card">
+          <CardTitle className="text-base">{t('profile.inviteTitle')}</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            {t('profile.inviteText', { percent: INVITE_PERCENT, days: REFERRAL_DAYS })}
+          </p>
+          <div className="flex items-center gap-2">
+            <input
+              readOnly
+              value={invite.url}
+              aria-label={t('profile.inviteTitle')}
+              className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-muted px-2 text-sm"
+              data-testid="invite-link"
+            />
+            <CopyButton
+              text={invite.url}
+              label={t('teacher.copyLink')}
+              done={t('teacher.copied')}
+            />
+          </div>
+          <p className="text-xs text-muted-foreground" data-testid="invite-stats">
+            {t('profile.inviteStats', {
+              invited: invite.stats.invited,
+              paid: invite.stats.rewarded,
+              days: invite.stats.bonusDays,
+            })}
+          </p>
         </Card>
       )}
       {botConfigured() && (

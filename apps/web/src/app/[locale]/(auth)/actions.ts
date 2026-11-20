@@ -5,6 +5,7 @@ import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { AuthError, createAccount, signIn, signOut } from '@/lib/auth/session';
 import { requestResetByTelegram, resetPassword } from '@/lib/services/password-reset';
+import { attachReferral } from '@/lib/services/referral';
 import { headers } from 'next/headers';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 import {
@@ -47,7 +48,8 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
   if (!rateLimit(`register:${clientIp(await headers())}`, 60, 3_600_000))
     return { error: 'tooMany' };
   try {
-    await createAccount({ ...d, locale }, { startSession: true });
+    const u = await createAccount({ ...d, locale }, { startSession: true });
+    await attachReferral(u.id, String(form.get('ref') ?? ''));
   } catch (e) {
     if (e instanceof AuthError) return { error: e.code === 'exists' ? 'exists' : 'invalid' };
     throw e;

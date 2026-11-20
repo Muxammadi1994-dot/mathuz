@@ -98,7 +98,7 @@ export async function analytics(days: number, now = new Date()) {
     from c`;
 
   const sales = await db.$queryRaw<{ slug: string; title: unknown; count: bigint; sum: bigint }[]>`
-    select pr.slug, pr.title, count(*) as count, coalesce(sum(pr.price), 0) as sum
+    select pr.slug, pr.title, count(*) as count, coalesce(sum(coalesce(up.price_paid, pr.price)), 0) as sum
     from user_products up join products pr on pr.id = up.product_id
     where up.status in ${PAID_STATUSES} and pr.price > 0 and up.created_at >= ${from}
     group by pr.slug, pr.title order by sum desc`;

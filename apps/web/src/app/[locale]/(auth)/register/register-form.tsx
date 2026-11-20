@@ -8,12 +8,13 @@ import { registerAction, type FormState } from '../actions';
 
 const roles = ['student', 'parent', 'teacher', 'center_admin'] as const;
 
-export function RegisterForm() {
+export function RegisterForm({ refCode = '' }: { refCode?: string }) {
   const t = useTranslations();
   const [role, setRole] = useState<string>('student');
   const [state, action, pending] = useActionState<FormState, FormData>(registerAction, {});
   return (
     <form action={action} className="space-y-4">
+      <input type="hidden" name="ref" value={refCode} />
       <div>
         <Label htmlFor="role">{t('auth.role')}</Label>
         <Select id="role" name="role" value={role} onChange={(e) => setRole(e.target.value)}>

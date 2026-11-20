@@ -109,8 +109,15 @@ model Profile {
   streak       Int       @default(0)
   lastActiveOn DateTime? @map("last_active_on") @db.Date
   onboarded    Boolean   @default(false)
+  /// the student's own invite code (made when they first open the invite card)
+  referralCode String?   @unique @map("referral_code")
+  /// who invited this user (their invite link was used to sign up)
+  referredById String?   @map("referred_by_id")
+  /// free days earned by inviting friends, added to the next paid period
+  bonusDays    Int       @default(0) @map("bonus_days")
   updatedAt    DateTime  @updatedAt @map("updated_at")
 
+  @@index([referredById])
   @@map("profiles")
 }
 
@@ -847,6 +854,10 @@ model UserProduct {
   /// live lessons left in the current period
   lessonsLeft Int       @default(0) @map("lessons_left")
   provider    String    @default("stub")
+  /// what this period costs the student (product price minus a promo / invite discount), UZS
+  pricePaid   Int?      @map("price_paid")
+  /// the promo code used ("INVITE" for the invited-friend discount)
+  promoCode   String?   @map("promo_code")
   createdAt   DateTime  @default(now()) @map("created_at")
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   product     Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
@@ -1071,4 +1082,35 @@ model PasswordReset {
 
   @@index([userId])
   @@map("password_resets")
+}
+
+/// A discount code for plans (admin-made): a percentage, optionally limited in uses, time and products.
+model PromoCode {
+  id         String    @id @default(cuid())
+  /// upper case, e.g. "MAKTAB20"
+  code       String    @unique
+  percent    Int
+  maxUses    Int?      @map("max_uses")
+  /// confirmed purchases that used it
+  uses       Int       @default(0)
+  validUntil DateTime? @map("valid_until")
+  /// product slugs it applies to; empty = every paid plan
+  products   String[]  @default([])
+  active     Boolean   @default(true)
+  note       String?
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@map("promo_codes")
+}
+
+/// A friend invited by a student made their first paid purchase: the inviter got bonus days (once per friend).
+model ReferralReward {
+  id         String   @id @default(cuid())
+  referrerId String   @map("referrer_id")
+  referredId String   @unique @map("referred_id")
+  days       Int
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([referrerId])
+  @@map("referral_rewards")
 }

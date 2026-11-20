@@ -257,7 +257,7 @@ $P(x) = (x - a)Q(x) + R$ tenglikda $x = a$ deb olamiz: $P(a) = 0 \cdot Q(a) + R 
 \begin{property}[Natijalar]
 \begin{enumerate}
 \item $a$ son $P(x)$ ning ildizi $\iff$ $P(x)$ ko'phad $x - a$ ga qoldiqsiz bo'linadi.
-\item Butun koeffitsiyentli $P(x) = x^n + \dots + c_1 x + c_0$ ning butun ildizi ozod had $c_0$ ning bo'luvchisi bo'ladi: $P(a) = 0$ dan $c_0 = -a\,(a^{n-1} + \dots + c_1)$.
+\item Butun koeffitsiyentli $P(x) = c_n x^n + \dots + c_1 x + c_0$ ning butun ildizi ozod had $c_0$ ning bo'luvchisi bo'ladi: $P(a) = 0$ dan $c_0 = -a\,(c_n a^{n-1} + \dots + c_1)$.
 \end{enumerate}
 \end{property}`,
       steps: [
@@ -279,13 +279,13 @@ $P(x) = (x - a)Q(x) + R$ tenglikda $x = a$ deb olamiz: $P(a) = 0 \cdot Q(a) + R 
           ],
         },
         {
-          say: r`Ikki muhim natija. Birinchisi: a ildiz bo'lsa, P a nol, demak qoldiq nol — ko'phad iks ayiruv a ga bo'linadi. Va aksincha. Ikkinchisi: ildizni qayerdan izlaymiz? Butun koeffitsiyentli, bosh koeffitsiyenti bir bo'lgan ko'phadning butun ildizi ozod hadni bo'ladi. Nega? P a nol tengligida ozod haddan boshqa hamma hadlarda a ko'paytuvchi bor — demak, ozod had ham a ga karrali.`,
+          say: r`Ikki muhim natija. Birinchisi: a ildiz bo'lsa, P a nol, demak qoldiq nol — ko'phad iks ayiruv a ga bo'linadi. Va aksincha. Ikkinchisi: ildizni qayerdan izlaymiz? Butun koeffitsiyentli ko'phadning butun ildizi ozod hadni bo'ladi. Nega? P a nol tengligida ozod haddan boshqa hamma hadlarda a ko'paytuvchi bor — demak, ozod had ham a ga karrali.`,
           board: [
             { type: 'write', text: r`1) $P(a) = 0 \iff P(x) \ \vdots\ (x - a)$`, color: GREEN },
             { type: 'write', text: r`2) Butun ildiz — ozod hadning bo'luvchisi`, color: GREEN },
             {
               type: 'formula',
-              latex: r`a^n + \dots + c_1 a + c_0 = 0 \ \Rightarrow\ c_0 = -a\,(a^{n-1} + \dots + c_1)`,
+              latex: r`c_n a^n + \dots + c_1 a + c_0 = 0 \ \Rightarrow\ c_0 = -a\,(c_n a^{n-1} + \dots + c_1)`,
             },
           ],
         },
