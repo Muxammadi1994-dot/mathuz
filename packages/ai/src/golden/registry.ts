@@ -37,28 +37,40 @@ import { lesson as l_concept_g3_times_table_uz } from './lessons/concept-g3-time
 import { lesson as l_concept_g3_units_en } from './lessons/concept-g3-units.en';
 import { lesson as l_concept_g3_units_ru } from './lessons/concept-g3-units.ru';
 import { lesson as l_concept_g3_units_uz } from './lessons/concept-g3-units.uz';
+import { lesson as l_concept_g4_angles_en } from './lessons/concept-g4-angles.en';
 import { lesson as l_concept_g4_angles_ru } from './lessons/concept-g4-angles.ru';
 import { lesson as l_concept_g4_angles_uz } from './lessons/concept-g4-angles.uz';
+import { lesson as l_concept_g4_circle_en } from './lessons/concept-g4-circle.en';
 import { lesson as l_concept_g4_circle_ru } from './lessons/concept-g4-circle.ru';
 import { lesson as l_concept_g4_circle_uz } from './lessons/concept-g4-circle.uz';
+import { lesson as l_concept_g4_data_mean_en } from './lessons/concept-g4-data-mean.en';
 import { lesson as l_concept_g4_data_mean_ru } from './lessons/concept-g4-data-mean.ru';
 import { lesson as l_concept_g4_data_mean_uz } from './lessons/concept-g4-data-mean.uz';
+import { lesson as l_concept_g4_fraction_of_en } from './lessons/concept-g4-fraction-of.en';
 import { lesson as l_concept_g4_fraction_of_ru } from './lessons/concept-g4-fraction-of.ru';
 import { lesson as l_concept_g4_fraction_of_uz } from './lessons/concept-g4-fraction-of.uz';
+import { lesson as l_concept_g4_fractions_compare_en } from './lessons/concept-g4-fractions-compare.en';
 import { lesson as l_concept_g4_fractions_compare_ru } from './lessons/concept-g4-fractions-compare.ru';
 import { lesson as l_concept_g4_fractions_compare_uz } from './lessons/concept-g4-fractions-compare.uz';
+import { lesson as l_concept_g4_long_mult_div_en } from './lessons/concept-g4-long-mult-div.en';
 import { lesson as l_concept_g4_long_mult_div_ru } from './lessons/concept-g4-long-mult-div.ru';
 import { lesson as l_concept_g4_long_mult_div_uz } from './lessons/concept-g4-long-mult-div.uz';
+import { lesson as l_concept_g4_multi_digit_en } from './lessons/concept-g4-multi-digit.en';
 import { lesson as l_concept_g4_multi_digit_ru } from './lessons/concept-g4-multi-digit.ru';
 import { lesson as l_concept_g4_multi_digit_uz } from './lessons/concept-g4-multi-digit.uz';
+import { lesson as l_concept_g4_simple_equations_en } from './lessons/concept-g4-simple-equations.en';
 import { lesson as l_concept_g4_simple_equations_ru } from './lessons/concept-g4-simple-equations.ru';
 import { lesson as l_concept_g4_simple_equations_uz } from './lessons/concept-g4-simple-equations.uz';
+import { lesson as l_concept_g4_speed_en } from './lessons/concept-g4-speed.en';
 import { lesson as l_concept_g4_speed_ru } from './lessons/concept-g4-speed.ru';
 import { lesson as l_concept_g4_speed_uz } from './lessons/concept-g4-speed.uz';
+import { lesson as l_concept_g4_triangles_en } from './lessons/concept-g4-triangles.en';
 import { lesson as l_concept_g4_triangles_ru } from './lessons/concept-g4-triangles.ru';
 import { lesson as l_concept_g4_triangles_uz } from './lessons/concept-g4-triangles.uz';
+import { lesson as l_concept_g4_unit_conversion_en } from './lessons/concept-g4-unit-conversion.en';
 import { lesson as l_concept_g4_unit_conversion_ru } from './lessons/concept-g4-unit-conversion.ru';
 import { lesson as l_concept_g4_unit_conversion_uz } from './lessons/concept-g4-unit-conversion.uz';
+import { lesson as l_concept_g4_whole_from_part_en } from './lessons/concept-g4-whole-from-part.en';
 import { lesson as l_concept_g4_whole_from_part_ru } from './lessons/concept-g4-whole-from-part.ru';
 import { lesson as l_concept_g4_whole_from_part_uz } from './lessons/concept-g4-whole-from-part.uz';
 import { lesson as l_concept_g5_decimal_ops_en } from './lessons/concept-g5-decimal-ops.en';
@@ -495,28 +507,40 @@ export const GOLDEN_REGISTRY: GoldenLesson[] = [
   l_concept_g3_units_en,
   l_concept_g3_units_ru,
   l_concept_g3_units_uz,
+  l_concept_g4_angles_en,
   l_concept_g4_angles_ru,
   l_concept_g4_angles_uz,
+  l_concept_g4_circle_en,
   l_concept_g4_circle_ru,
   l_concept_g4_circle_uz,
+  l_concept_g4_data_mean_en,
   l_concept_g4_data_mean_ru,
   l_concept_g4_data_mean_uz,
+  l_concept_g4_fraction_of_en,
   l_concept_g4_fraction_of_ru,
   l_concept_g4_fraction_of_uz,
+  l_concept_g4_fractions_compare_en,
   l_concept_g4_fractions_compare_ru,
   l_concept_g4_fractions_compare_uz,
+  l_concept_g4_long_mult_div_en,
   l_concept_g4_long_mult_div_ru,
   l_concept_g4_long_mult_div_uz,
+  l_concept_g4_multi_digit_en,
   l_concept_g4_multi_digit_ru,
   l_concept_g4_multi_digit_uz,
+  l_concept_g4_simple_equations_en,
   l_concept_g4_simple_equations_ru,
   l_concept_g4_simple_equations_uz,
+  l_concept_g4_speed_en,
   l_concept_g4_speed_ru,
   l_concept_g4_speed_uz,
+  l_concept_g4_triangles_en,
   l_concept_g4_triangles_ru,
   l_concept_g4_triangles_uz,
+  l_concept_g4_unit_conversion_en,
   l_concept_g4_unit_conversion_ru,
   l_concept_g4_unit_conversion_uz,
+  l_concept_g4_whole_from_part_en,
   l_concept_g4_whole_from_part_ru,
   l_concept_g4_whole_from_part_uz,
   l_concept_g5_decimal_ops_en,

@@ -485,7 +485,7 @@ Maxrajlarni ham qo'shish: $\frac{2}{9} + \frac{5}{9} = \frac{7}{18}$ — \emph{n
 \end{remark}`,
       steps: [
         {
-          say: r`Endi tez-tez uchraydigan xatolar. Birinchisi — maxrajlarni ham qo'shib yuborish: to'qqizdan ikki qo'shuv to'qqizdan besh — o'n sakkizdan yetti, deyishadi. Lekin maxraj — bo'lakning nomi. Uchta olma qo'shuv beshta olma — sakkizta olma, ikkita olma emas! To'g'risi: to'qqizdan yetti.`,
+          say: r`Endi tez-tez uchraydigan xatolar. Birinchisi — maxrajlarni ham qo'shib yuborish: to'qqizdan ikki qo'shuv to'qqizdan besh — o'n sakkizdan yetti, deyishadi. Lekin maxraj — bo'lakning nomi. Uchta olma qo'shuv beshta olma — sakkizta olma: olma olmaligicha qoladi, nomi o'zgarmaydi! To'g'risi: to'qqizdan yetti.`,
           board: [
             { type: 'newPage' },
             { type: 'write', text: r`$\frac{2}{9} + \frac{5}{9} = \frac{7}{18}$ ✗`, color: RED },
