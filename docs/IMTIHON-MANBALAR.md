@@ -41,7 +41,9 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
    - Uslub: Skanavi (A/B/V guruhlar), Lidskiy, Sharygin, Prasolov, Gmurman.
    - Ikki marta **so'zma-so'z isbot (A)**:
      - attestatsiya 27.04.2026 dagi 2sin³x − cos2x − sin x = 0 va «Два туриста…» masalasi «▸ Задача 2. … ◂»
-       formatidagi rus yechimli qo'llanmasidan olingan;
+       formatidagi rus yechimli qo'llanmasidan olingan. Turistlar masalasi **so'zma-so'z MGU «Malyy mexmat»
+       9-sinf to'garagi varag'ida** bor (Dorofeev I. A., 2005/06, «Текстовые задачи», №4) — ya'ni manba MGU
+       kirish imtihonlari an'anasidagi rus qo'llanmasi; kitob nomi hali aniq emas;
      - 2025-yilda Gmurmanning №91, №101 va №42 masalalari tushgan.
 3. **Turk soru bankalari uslubi** (TYT/AYT, 3D, Karekök, Puza): attestatsiyada ~20–30 %, MSda ~7–15 %.
    - Isbot (A): kuzgi 2025 attestatsiyadagi «y = 6 − x² ostidagi silindr» savoli turkcha
@@ -49,8 +51,10 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 4. **Rossiya EGE (FIPI banki, Yashchenko uslubi)** MSning doimiy qismi (~10–20 %). Isbotlar (A):
    - (x − 8)e^(x−7) ning eng katta qiymati — FIPI 12-topshiriq bankidan (mart 2026);
    - «tetraedr qirralari o'rtalari» ko'pyog'i — FIPI 14-turidan (noyabr 2026).
-5. **YANGI tendensiya: MSga AQSh tanlov masalalari kirdi**, oktabr–noyabr 2026 (A):
+5. **MSga AQSh tanlov masalalari kirgan** — birinchi marta dekabr 2025 da, kuz 2026 da kuchaygan (A):
+   - 30.12.2025: (52+6√43)^(3/2) − (52−6√43)^(3/2) — **AIME 1990 #2**, so'zma-so'z;
    - √(31·30·29·28 + 1) — AIME 1989 #1, so'zma-so'z;
+   - okt 2026 teng burchakli oltiburchak (4, 6, 10, 2) — 2018 AIME I #8 konfiguratsiyasi, savol o'zgargan (B/D);
    - AHSME «teng tomonli uchburchak va aylana, 2 / 13 / 1 / 7» — sonlari ham bir xil;
    - AMC 10/12 #21 «teng burchakli oltiburchakdagi kvadrat».
 
@@ -63,11 +67,15 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 7. **Kontekstli «yeni nesil» / PISA savollari:** attestatsiyada ~15 % (telefon paroli, arg'imchoq, voleybol,
    orol–mehmonxona yoqilg'isi). MSda kamroq (~5–10 %).
 8. **MSda ankor (takroriy) savollar albatta qaytadi** (B + A). Dalillar:
-   - 28.02.2026 1-smenada 28.12.2025 dagi 4 ta savol qaytgan;
+   - 28.02.2026 1-smenada 28.12.2025 dagi 4 ta savol qaytgan (ikkitasi rasmda so'zma-so'z tasdiqlandi:
+     a₃ = a₁ + a₂, a₁a₂a₃ = 384, S₁₀ va √(666666²/123456654321));
+   - dekabr 2025 ichida 16 ta takror: 30.12 kitobi 27–28.12 savollarini qaytargan («yangi savol tuzishmadi»);
    - bahor 2026 smenalari orasida 3 ta savol aynan takrorlangan;
    - 03.10.2026 da «oldingi yillar savollari takror tushmoqda» deb yozilgan.
 9. **MS tuzilmasi «slotlarga» qat'iy bog'langan.** Har bir raqamdagi savol turi smenadan smenaga o'zgarmaydi
-   (pastdagi 2.2-jadval). Bu OnlineMath generatori uchun eng qimmatli topilma.
+   (pastdagi 2.2-jadval). **May 2025 dan noyabr 2026 gacha 7 ta sessiyada tasdiqlandi** (44 — ichki jism,
+   45 — tunuka/amaliy optimallash, 40 — integral bilan yuza/hajm, 37 — trig a/b, 31 — to'plamlar).
+   Bu OnlineMath generatori uchun eng qimmatli topilma.
 10. **Attestatsiyada repetitorlarning mock testlari «sonlari o'zgarib» tushmoqda.** Bu mock tuzuvchilar va
     savol tuzuvchilar bir xil manba oilalaridan foydalanishini ko'rsatadi: Fayziev mock 22/24/27/29,
     Saidxonov RASH mock (C).
@@ -135,35 +143,46 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 
 ### 2.3. Sessiyalar bo'yicha manba ulushlari (D, savollar bo'yicha hisob)
 
-| Manba oilasi | Bahor 2026 (~112 savol) | Okt 2026 (~77) | Noy 2026 (~57) |
-|---|---|---|---|
-| Rus to'plamlari (Skanavi, Sharygin, Prasolov) va olimpiada klassikasi | 30–35 % | 35–40 % (EGE bilan birga) | **~45 %** |
-| Eski DTM / maktab darajasi | 25–30 % | 30–35 % | 32 % |
-| EGE profil (FIPI, Yashchenko) | 15–20 % | EGE 12, 15, 17, 18-topshiriqlar formatida (yuqoridagiga kiritilgan) | 9 % |
-| Turk AYT / soru bankası | ~15 % | 10–15 % | 7 % |
-| AQSh tanlovlari (AIME, AMC, AHSME) va AQSh kalkulus darsligi | — | 5–8 % | **7 %** |
-| Kontekstli | ~5 % | 5–10 % | kam |
+| Manba oilasi | May 2025 (~95) | Okt–dek 2025 (~130) | Bahor 2026 (~112) | Okt 2026 (~77) | Noy 2026 (~57) |
+|---|---|---|---|---|---|
+| Rus to'plamlari (Skanavi, Sharygin, Prasolov) va olimpiada klassikasi | ~20 % | 30–35 % | 30–35 % | 35–40 % (EGE bilan birga) | **~45 %** |
+| Eski DTM / maktab darajasi | **~40 %** | 35–40 % | 25–30 % | 30–35 % | 32 % |
+| EGE profil (FIPI, Yashchenko) | ~10 % | 8–10 % | 15–20 % | EGE 12, 15, 17, 18-topshiriqlar formatida (yuqoridagiga kiritilgan) | 9 % |
+| Turk AYT / soru bankası | ~20 % | 12–15 % | ~15 % | 10–15 % | 7 % |
+| AQSh tanlovlari (AIME, AMC, AHSME) va AQSh kalkulus darsligi | ~3 % (kalkulus) | ~1 % (AIME 1990 #2) | — | 5–8 % | **7 %** |
+| Kontekstli | kam | kam | ~5 % | 5–10 % | kam |
+
+**Trend (2025 → 2026):** DTM/maktab ulushi 40 % → 30 % ga tushdi; rus to'plamlari 20 % → 45 % ga ko'tarildi;
+turk chizmalari 20 % → 7 % ga kamaydi; AQSh tanlovlari 0 → 7 %. Ya'ni MS «DTM + turk» dan «rus + olimpiada +
+AQSh» tomonga siljimoqda. Batafsil: `docs/imtihon-tahlil/ms_may25.md`, `ms_late25.md`, `aops_match.md`.
 
 ### 2.4. A darajadagi isbotlar (MS)
 
 | Sessiya | Savol | Asl manba |
 |---|---|---|
 | 28.04.2024 | Parametrli sistema | FIPI EGE 2024 profil demo (Saidxonov 2845/2846) |
-| 28.02.2026 1-smena | 4 ta savol | 28.12.2025 sessiyasidan takror (ankor) |
+| 28.12.2025 → 30.12.2025 | x³−(x+1)²=2001; irratsional tengsizlik; 2x²+(a−10)x+6 | bir hafta ichida takror (27.12 dan) |
+| 30.12.2025 1-smena, #6 | (52+6√43)^(3/2) − (52−6√43)^(3/2) = 828 | **AIME 1990 #2** |
+| 23.11.2025 #24 | 6 yo'lli park, ikki piyoda, P(≥ 6 km) | FIPI «geologlar» prototipi (8 yo'l, 8 km) |
+| 28.02.2026 1-smena | 4 ta savol | 28.12.2025 sessiyasidan takror (ankor); 2 tasi rasmda tasdiqlangan |
 | 28.02.2026 2-smena | (x−8)e^(x−7), [5; 9] dagi eng katta qiymat | FIPI 12-topshiriq bankida aynan shu funksiya [6; 8] oraliqda |
 | 02.03 va 07.03.2026 | (√(7+4√3))^x + (√(7−4√3))^x = 14 | smenalararo takror (Skanavi B klassikasi) |
 | 03.10.2026 | √(31·30·29·28 + 1) | **AIME 1989 #1** |
 | 29.11.2026 1-smena | Aylana teng tomonli uchburchak tomonlarini 6 nuqtada kesadi, 2 / 13 / 1 / 7 → 2√22 | **AHSME** (repetitor asl inglizcha matnni ko'rsatgan) |
 | 29.11.2026 2-smena | Teng burchakli oltiburchakka ichki kvadrat, AB = 40, EF = 41(√3−1) | **AMC 10/12 #21** (ochiq a/b ga aylantirilgan) |
 | 29.11.2026 2-smena | Tetraedr qirralari o'rtalaridagi oktaedr | **FIPI** «Площадь поверхности тетраэдра равна 12…» |
+| 03.10.2026 | Teng burchakli oltiburchak AB=4, BC=6, CD=10, EF=2 | 2018 AIME I #8 konfiguratsiyasi (B: sonlar va savol o'zgargan) |
 
 ### 2.5. MS prognoz (fevral–mart 2027)
 
 1. **Slot jadvali saqlanadi** (2.2) — ehtimol 90 %+. U 3 sessiya davomida o'zgarmadi.
 2. **Ankor savollar** oktabr va noyabr 2026 smenalaridan qaytadi; bahor 2026 savollari ham qaytishi mumkin.
    → Ularning **turlari** bo'yicha mashq beriladi.
-3. **AQSh tanlovlari ulushi saqlanadi yoki oshadi.** Kutiladigan manbalar: AMC 10/12 va AIME (1980–2000-yillar),
-   asosan geometriya va algebra hiylalari.
+3. **AQSh tanlovlari ulushi saqlanadi yoki oshadi.** Kutiladigan manbalar: AIME (1989, 1990, 2001, 2018 kabi
+   yillar) va AMC 10/12/AHSME geometriyasi. Ikki usul: (a) sonlar so'zma-so'z (AIME 1989 #1, 1990 #2),
+   (b) chizma saqlanadi, sonlar yoki savol o'zgaradi (2018 AIME I #8). Asosan ildiz hiylalari va geometriya.
+6. **Ankor manbasi — oxirgi dekabr/noyabr sessiyasi.** Naqsh: 28.12.2025 → 28.02.2026. Demak fevral–mart
+   2027 uchun eng ehtimoliy ankorlar — **28–30.11.2026** savollari turlari.
 4. **Ochiq qismda EGE formatlari saqlanadi:** 37 — trigonometrik tenglama a/b; 36 — parametr; 44 — ichki
    jism.
 5. **Yil sonlari 2026/2027** bilan DTM hiylalari (mod, faktorial, repunit) yopiq qismda albatta bo'ladi.
@@ -194,7 +213,7 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 | **26.04.2024** | Maktab darajasi: to'g'ri/noto'g'ri, moslashtirish (1·2·…·55 nechta nol bilan tugaydi), kasrli hisob; grafikdan integral yuzasi; y′ = 2√y kabi differensial tenglamalar | — |
 | **Bahor 2025** (159 savol) | Algebra ~38, planimetriya ~28, analiz ~18, sonlar nazariyasi ~16, stereometriya ~15, kombinatorika ~14, ehtimollik ~11 | **Gmurman №91, №101 so'zma-so'z; №42 soatlari o'zgargan.** Fayziev: «geometriya Turk 3D kitobidan tushdi» (C) |
 | **Kuz 2025** (10–11 noy, ~57) | Rus to'plami ~35 % (Skanavi, Gmurman Bernulli); **turk AYT ~30 %** (chizmadan x = ?, yuza nisbati, siljigan argumentli integral, urinmadan hosila, EBOB–EKOK raqamlar); kontekstli ~15 %; DTM/MS formatlari ~10 %; maktab ~10 % | **Turkcha «y = 9 − x² … dik silindir» → imtihonda y = 6 − x².** Bahor 2025 dagi trapetsiya savoli takror tushgan |
-| **Bahor 2026** (27–29 apr, ~62) | Rus to'plami ~35 %; turk chizmasi ~20 %; **CSAT analiz ~15 %** (uzluksizlik/differensiallanuvchanlik + integral); kontekstli ~15 % (parol chati, telefon tugmalari, voleybol, quvlashmachoq Markov zanjiri); maktab/DTM ~15 % | **Rus «▸ Задача 2» qo'llanmasi:** 2sin³x − cos2x − sin x = 0 (27-aprel, 2-savol) va «Два туриста…» (27-aprel, 18:00). Kitob nomi ko'rinmaydi — **ochiq vazifa**. Kuz 2025 dagi telefon kodi savoli takror tushgan |
+| **Bahor 2026** (27–29 apr, ~62) | Rus to'plami ~35 %; turk chizmasi ~20 %; **CSAT analiz ~15 %** (uzluksizlik/differensiallanuvchanlik + integral); kontekstli ~15 % (parol chati, telefon tugmalari, voleybol, quvlashmachoq Markov zanjiri); maktab/DTM ~15 % | **Rus «▸ Задача 2» qo'llanmasi:** 2sin³x − cos2x − sin x = 0 (27-aprel, 2-savol) va «Два туриста…» (27-aprel, 18:00). Turistlar matni so'zma-so'z MGU «Malyy mexmat» 9-sinf varag'ida (2005/06, №4; javob 10 km) — MGU kirish imtihoni an'anasi. Kitob nomi hali aniq emas. Kuz 2025 dagi telefon kodi savoli takror tushgan |
 | **Kuz 2026** (9–10 noy, ~63) | Skanavi/Lidskiy matnli masalalar va tenglamalar; **EGE-14 stereometriya** (kub kesimlari, masofa, shar–piramida); Sharygin/Prasolov planimetriya; turk «x = ?» chizmalar va panjara bo'ylab yo'llar; kontekstli (arqon, arg'imchoq, futbol saflanishi, shaxmat); CSAT differensiallanuvchanlik | Kitob sahifasi ko'rsatilmagan. Smenalar orasida shablonlar takrorlangan: GP 26/364, panjara, parabola ishoralari |
 
 ### 3.3. Attestatsiya — manba oilalari reytingi (2025–2026 bo'yicha)
@@ -263,12 +282,21 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 
 ## 6. Ochiq vazifalar
 
-- «▸ Задача N … ◂» formatidagi rus qo'llanmasining nomini aniqlash. Nomzodlar:
-  - Vavilov–Mel'nikov–Olexnik–Pasichenko «Задачи по математике»;
-  - Shabunin yoki Tkachuk qo'llanmalari.
+- «▸ Задача N … ◂» formatidagi rus qo'llanmasining nomini aniqlash. Hozirgacha aniqlangan:
+  - turistlar masalasi so'zma-so'z mmmf.msu.ru (Malyy mexmat MGU, 9-sinf, 2005/06, «Текстовые задачи» №4);
+    boshqa saytlardagi Skanavi-uslubidagi variant boshqacha so'zlangan («Пройдя 20% расстояния…»);
+  - tekshirilib, mos kelmagani: I. V. Yakovlev (mathus.ru, «Тригонометрические уравнения 2»),
+    MFTI ZFTSh trigonometrik tenglamalar maqolasi;
+  - qolgan nomzodlar: Dorofeev–Potapov–Rozov «Пособие по математике для поступающих в вузы»
+    (MMMF rahbari I. A. Dorofeev bilan bog'liq bo'lishi mumkin), Vavilov–Mel'nikov–Olexnik–Pasichenko,
+    Shabunin, Tkachuk. moyamatem.ru da shu masala va adabiyot ro'yxati bor, lekin sayt sertifikati muddati
+    o'tgan — ochilmadi.
 
   PDF topilsa, attestatsiya 2026 savollarini u bilan avtomatik solishtirish mumkin.
 - Israilov–Pashayev (rasmiy ro'yxatda) va turk 3D/Karekök/Puza kitoblarini savollar bilan matnma-matn solishtirish.
-- AMC/AIME arxividan MS 2026 kuzgi geometriya savollarini to'liq qidirish (artofproblemsolving.com).
+- AMC/AIME arxividan qolgan savollarni to'liq matn bilan solishtirish (Σ1/(2√k+1), deltoid 13/13/15/15,
+  4/4/9 aylanalar, ABCDE beshburchak, kvadrat ichidagi E). AoPS parallel so'rovlardan keyin sessiyani
+  bloklagan; keyingi safar sahifalarni bittadan olish kerak.
+- Fevral 2025 MS savollari kanalda faqat PDF shaklida (3343–3361) — yuklab bo'lmadi, tahlil qilinmagan.
 - Rasmiy MS spetsifikatsiyasi: uzbmb.uz dan yuklab bo'lmadi, ulanish uzildi.
 - Har sessiyadan keyin shu tahlilni takrorlash (skriptlar tayyor: kanal yig'ish → rasm → katalog).
