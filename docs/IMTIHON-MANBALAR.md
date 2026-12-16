@@ -289,9 +289,10 @@ AQSh» tomonga siljimoqda. Batafsil: `docs/imtihon-tahlil/ms_feb25.md`, `ms_may2
     boshqa saytlardagi Skanavi-uslubidagi variant boshqacha so'zlangan («Пройдя 20% расстояния…»);
   - tekshirilib, mos kelmagani: I. V. Yakovlev (mathus.ru, «Тригонометрические уравнения 2»),
     MFTI ZFTSh trigonometrik tenglamalar maqolasi;
-  - qolgan nomzodlar: Dorofeev–Potapov–Rozov «Пособие по математике для поступающих в вузы»
-    (MMMF rahbari I. A. Dorofeev bilan bog'liq bo'lishi mumkin), Vavilov–Mel'nikov–Olexnik–Pasichenko,
-    Shabunin, Tkachuk. moyamatem.ru da shu masala va adabiyot ro'yxati bor, lekin sayt sertifikati muddati
+  - **chiqarildi:** Dorofeev–Potapov–Rozov «Пособие…» (1976, 5-nashr) — «Текстовые задачи» (126–166-b.) va
+    trigonometrik tenglamalar (285–318-b.) bo'limlari OCR qilinib tekshirildi: ikkala masala ham yo'q; kitob
+    «Пример N» va «(Мехмат, 1955)» uslubida, «▸ Задача N … ◂» emas;
+  - qolgan nomzodlar: Vavilov–Mel'nikov–Olexnik–Pasichenko, Shabunin, Tkachuk, Sharygin «Факультативный курс». moyamatem.ru da shu masala va adabiyot ro'yxati bor, lekin sayt sertifikati muddati
     o'tgan — ochilmadi.
 
   PDF topilsa, attestatsiya 2026 savollarini u bilan avtomatik solishtirish mumkin.
