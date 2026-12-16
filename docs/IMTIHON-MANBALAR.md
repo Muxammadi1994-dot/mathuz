@@ -73,7 +73,8 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
    - bahor 2026 smenalari orasida 3 ta savol aynan takrorlangan;
    - 03.10.2026 da «oldingi yillar savollari takror tushmoqda» deb yozilgan.
 9. **MS tuzilmasi «slotlarga» qat'iy bog'langan.** Har bir raqamdagi savol turi smenadan smenaga o'zgarmaydi
-   (pastdagi 2.2-jadval). **May 2025 dan noyabr 2026 gacha 7 ta sessiyada tasdiqlandi** (44 — ichki jism,
+   (pastdagi 2.2-jadval). **Fevral 2025 dan noyabr 2026 gacha 8 ta sessiyada tasdiqlandi** (fevral 2025 ning
+   haqiqiy 1-smena varianti 1–45 tartibida: ~40 slot mos) (44 — ichki jism,
    45 — tunuka/amaliy optimallash, 40 — integral bilan yuza/hajm, 37 — trig a/b, 31 — to'plamlar).
    Bu OnlineMath generatori uchun eng qimmatli topilma.
 10. **Attestatsiyada repetitorlarning mock testlari «sonlari o'zgarib» tushmoqda.** Bu mock tuzuvchilar va
@@ -143,24 +144,25 @@ Savollar to'plamlardan **ko'chirilmaydi** (mualliflik huquqi): shu uslubda **ori
 
 ### 2.3. Sessiyalar bo'yicha manba ulushlari (D, savollar bo'yicha hisob)
 
-| Manba oilasi | May 2025 (~95) | Okt–dek 2025 (~130) | Bahor 2026 (~112) | Okt 2026 (~77) | Noy 2026 (~57) |
-|---|---|---|---|---|---|
-| Rus to'plamlari (Skanavi, Sharygin, Prasolov) va olimpiada klassikasi | ~20 % | 30–35 % | 30–35 % | 35–40 % (EGE bilan birga) | **~45 %** |
-| Eski DTM / maktab darajasi | **~40 %** | 35–40 % | 25–30 % | 30–35 % | 32 % |
-| EGE profil (FIPI, Yashchenko) | ~10 % | 8–10 % | 15–20 % | EGE 12, 15, 17, 18-topshiriqlar formatida (yuqoridagiga kiritilgan) | 9 % |
-| Turk AYT / soru bankası | ~20 % | 12–15 % | ~15 % | 10–15 % | 7 % |
-| AQSh tanlovlari (AIME, AMC, AHSME) va AQSh kalkulus darsligi | ~3 % (kalkulus) | ~1 % (AIME 1990 #2) | — | 5–8 % | **7 %** |
-| Kontekstli | kam | kam | ~5 % | 5–10 % | kam |
+| Manba oilasi | Fev 2025 (45, haqiqiy variant) | May 2025 (~95) | Okt–dek 2025 (~130) | Bahor 2026 (~112) | Okt 2026 (~77) | Noy 2026 (~57) |
+|---|---|---|---|---|---|---|
+| Rus to'plamlari (Skanavi, Sharygin, Prasolov) va olimpiada klassikasi | ~35 % | ~20 % | 30–35 % | 30–35 % | 35–40 % (EGE bilan birga) | **~45 %** |
+| Eski DTM / maktab darajasi | ~40 % | **~40 %** | 35–40 % | 25–30 % | 30–35 % | 32 % |
+| EGE profil (FIPI, Yashchenko) | ~9 % (amaliy) | ~10 % | 8–10 % | 15–20 % | EGE 12, 15, 17, 18-topshiriqlar formatida (yuqoridagiga kiritilgan) | 9 % |
+| Turk AYT / soru bankası | ~13 % | ~20 % | 12–15 % | ~15 % | 10–15 % | 7 % |
+| AQSh tanlovlari (AIME, AMC, AHSME) va AQSh kalkulus darsligi | 0 | ~3 % (kalkulus) | ~1 % (AIME 1990 #2) | — | 5–8 % | **7 %** |
+| Kontekstli | kam | kam | kam | ~5 % | 5–10 % | kam |
 
 **Trend (2025 → 2026):** DTM/maktab ulushi 40 % → 30 % ga tushdi; rus to'plamlari 20 % → 45 % ga ko'tarildi;
 turk chizmalari 20 % → 7 % ga kamaydi; AQSh tanlovlari 0 → 7 %. Ya'ni MS «DTM + turk» dan «rus + olimpiada +
-AQSh» tomonga siljimoqda. Batafsil: `docs/imtihon-tahlil/ms_may25.md`, `ms_late25.md`, `aops_match.md`.
+AQSh» tomonga siljimoqda. Batafsil: `docs/imtihon-tahlil/ms_feb25.md`, `ms_may25.md`, `ms_late25.md`, `aops_match.md`.
 
 ### 2.4. A darajadagi isbotlar (MS)
 
 | Sessiya | Savol | Asl manba |
 |---|---|---|
 | 28.04.2024 | Parametrli sistema | FIPI EGE 2024 profil demo (Saidxonov 2845/2846) |
+| 23.02.2025 → 23.11.2025 | GP: yig'indi 14, kvadratlar 84, S₆; (x²−5x+64)/(x²−10x+24) ≤ 10/(4−x); ∫₂⁴ 3/(5−4x−x²) dx | **9 oydan keyin so'zma-so'z takror** (Namangan smenasi); tengsizlik fevralning ikkala smenasida ham bor edi — jami 3 marta |
 | 28.12.2025 → 30.12.2025 | x³−(x+1)²=2001; irratsional tengsizlik; 2x²+(a−10)x+6 | bir hafta ichida takror (27.12 dan) |
 | 30.12.2025 1-smena, #6 | (52+6√43)^(3/2) − (52−6√43)^(3/2) = 828 | **AIME 1990 #2** |
 | 23.11.2025 #24 | 6 yo'lli park, ikki piyoda, P(≥ 6 km) | FIPI «geologlar» prototipi (8 yo'l, 8 km) |
@@ -297,6 +299,7 @@ AQSh» tomonga siljimoqda. Batafsil: `docs/imtihon-tahlil/ms_may25.md`, `ms_late
 - AMC/AIME arxividan qolgan savollarni to'liq matn bilan solishtirish (Σ1/(2√k+1), deltoid 13/13/15/15,
   4/4/9 aylanalar, ABCDE beshburchak, kvadrat ichidagi E). AoPS parallel so'rovlardan keyin sessiyani
   bloklagan; keyingi safar sahifalarni bittadan olish kerak.
-- Fevral 2025 MS savollari kanalda faqat PDF shaklida (3343–3361) — yuklab bo'lmadi, tahlil qilinmagan.
+- Fevral 2025: foydalanuvchi PDF larni yubordi va tahlil qilindi (`ms_feb25.md`). Ochiq qoldi: may 2025 bilan
+  3 ta ehtimoliy takror (log_{cos x} sin x hosilasi, SA ⊥ ABCD 6/9/7, 1+4+…+301) — may rasmlarida topilmadi.
 - Rasmiy MS spetsifikatsiyasi: uzbmb.uz dan yuklab bo'lmadi, ulanish uzildi.
 - Har sessiyadan keyin shu tahlilni takrorlash (skriptlar tayyor: kanal yig'ish → rasm → katalog).
