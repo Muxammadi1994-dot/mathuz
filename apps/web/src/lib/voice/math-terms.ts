@@ -77,6 +77,7 @@ const ALIASES: Record<string, string> = {
   L: 'l',
   га: 'gektar',
   ha: 'gektar',
+  s: 'sek',
   sec: 'sek',
   с: 'sek',
   сек: 'sek',

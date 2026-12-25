@@ -1108,7 +1108,8 @@
     "allKinds": "All",
     "filter": "Filter",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "speakAll": "Voice the lessons ({locale})"
   },
   "navGroup": {
     "learn": "Learn",
@@ -1325,7 +1326,8 @@
       "title": "Frequently asked questions",
       "metaTitle": "FAQ — OnlineMath",
       "metaDescription": "About OnlineMath: grades and exams, languages, starting for free, how your level is found, reports for parents and payment."
-    }
+    },
+    "voiceCredit": "Uzbek voice: Gapiring by Gapi"
   },
   "staffAdmin": {
     "title": "Teachers",

@@ -73,7 +73,7 @@ export default async function ConceptStage({
             practiceSkillId={skillId}
             lesson={lesson}
             locale={locale}
-            voice={voiceProvider()}
+            voice={voiceProvider(locale)}
             startStep={Math.min(
               Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,
               lesson.steps.length - 1,

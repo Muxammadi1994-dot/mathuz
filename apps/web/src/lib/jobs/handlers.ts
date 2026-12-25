@@ -24,7 +24,8 @@ import {
   runCourseLessonJob,
   runTopicLessonJob,
 } from '../services/lesson-engine';
-import { enqueue, enqueueAndStart, registerHandler } from './queue';
+import { VOICE_JOB, runVoiceJob, startVoiceJob } from '../services/lesson-voice';
+import { enqueue, enqueueAndStart, registerHandler, type Handler } from './queue';
 
 const L3 = (uz: string, ru: string, en: string) => ({ uz, ru, en });
 
@@ -297,6 +298,22 @@ registerHandler('book.solve', async (p, job) => {
 
 /** Writes a board lesson (plan → segments → check) and stores it for every student. */
 registerHandler(LESSON_JOB, async (p, job) => {
+  const result = await writeLesson(p, job);
+  // the new lesson is spoken in advance (own voice only); a voice problem must not fail the written lesson
+  await startVoiceJob(p.locale as Locale, job.createdBy ?? undefined).catch(() => {});
+  return result;
+});
+
+/** Speaks the stored lessons in advance; long work goes on in the next job. */
+registerHandler(VOICE_JOB, async (p, job) => {
+  const locale = p.locale as Locale;
+  const r = await runVoiceJob(locale);
+  if ('continues' in r && r.continues)
+    await startVoiceJob(locale, job.createdBy ?? undefined, job.dedupeKey);
+  return r;
+});
+
+const writeLesson: Handler = async (p, job) => {
   await assertBudget();
   if (typeof p.skillId === 'string') {
     const { runConceptLessonJob } = await import('../services/concept-lessons');
@@ -314,4 +331,4 @@ registerHandler(LESSON_JOB, async (p, job) => {
     p as { topicId: string; locale: 'uz' | 'ru' | 'en'; depth: 'full' | 'deep'; userId?: string },
     job.id,
   );
-});
+};

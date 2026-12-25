@@ -10,6 +10,7 @@ Bitta Linux server (Ubuntu 22.04/24.04) va domen yetarli. Hammasi Docker Compose
 | `migrate` | Bir martalik: migratsiyalar + seed (har ishga tushganda, xavfsiz)        |
 | `db`      | PostgreSQL 16 (ma'lumotlar `pgdata` hajmida)                              |
 | `verifier`| SymPy javob tekshiruvchi                                                  |
+| `voice`   | (ixtiyoriy, `COMPOSE_PROFILES=voice`) o'zbekcha ovoz, CPU'da (Gapiring)   |
 | `tts`     | (ixtiyoriy, `--profile gpu`) o'z GPU'ngizda ovoz                          |
 
 ## 1. Server tayyorlash
@@ -40,6 +41,8 @@ cd /opt/mathuz && cp deploy/.env.example deploy/.env
 ```bash
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile caddy up -d --build
 ```
+
+O'zbekcha ovoz (oddiy protsessorda, bepul): yangilashdan keyin `bash deploy/enable-voice.sh` — [SERVER.md](SERVER.md).
 
 GPU ovoz bilan (`TTS_PROVIDER=local` qiling):
 

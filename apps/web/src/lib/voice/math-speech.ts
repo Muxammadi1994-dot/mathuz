@@ -228,6 +228,42 @@ const LEX: Record<SpeechLocale, Lexicon> = {
   },
 };
 
+/**
+ * Numbers written the LaTeX way become plain ones: "1\,000\,000" → "1000000", "3{,}14" → "3.14"
+ * (in English "1{,}000" groups thousands). Without this "3{,}14" was read "three, fourteen".
+ */
+function plainNumbers(s: string, locale: SpeechLocale): string {
+  let t = s.replace(/(\d)(?:\\[,;: ]|~)(?=\d{3}(?!\d))/g, '$1');
+  if (locale === 'en') t = t.replace(/(\d)\{,\}(?=\d{3}(?!\d))/g, '$1');
+  return t.replace(/(\d)\{,\}(?=\d)/g, '$1.');
+}
+
+const UZ_FORMULA_SUFFIX = 'ni|ga|ka|qa|da|dan|ning|gacha|dagi|li|lik|mi|ta';
+/** Marks where a word part is joined to the spoken formula: "$x$ ni" → "iksni", "$n$-had" → "eninchi had". */
+const JOIN = '\uE000';
+const ORDINAL = '\uE001';
+
+/** Uzbek endings after formulas, units and abbreviations, as they are spoken. */
+function joinUzbekEndings(t: string): string {
+  return (
+    t
+      .replace(/(\S+)\s*\uE001/g, (_, w: string) => `${w}${/[aeiou]$/.test(w) ? 'nchi' : 'inchi'} `)
+      .replace(/\s*\uE000\s*/g, '')
+      // "10 % ini" → "o'n foizini", "150° li" → "yuz ellik gradusli"
+      .replace(
+        /(foiz|gradus)\s+(i|ini|iga|idan|ining|ni|ga|da|dan|ning|gacha|li|lik)(?![\p{L}'’ʻ])/gu,
+        '$1$2',
+      )
+      // "EKUK ini" → "karralisini"
+      .replace(/(karrali|bo'luvchi)\s*-?(i|ini|iga|idan|ining)(?![\p{L}'’ʻ])/gu, '$1s$2')
+      // qirq + ga → "qirqqa", ellik + ga → "ellikka"
+      .replace(
+        /([kq])ga(cha)?(?![\p{L}'’ʻ])/gu,
+        (_, c: string, cha: string | undefined) => `${c}${c}a${cha ?? ''}`,
+      )
+  );
+}
+
 /** Reads a balanced {...} group starting at s[i] === '{'. Returns [content, nextIndex]. */
 function readGroup(s: string, i: number): [string, number] {
   if (s[i] !== '{') {
@@ -257,7 +293,7 @@ function speakLetter(ch: string, L: Lexicon): string {
 export function latexToSpeech(tex: string, locale: SpeechLocale): string {
   const L = LEX[locale];
   const out: string[] = [];
-  const s = tex
+  const s = plainNumbers(tex, locale)
     .replace(/\\left|\\right|\\,|\\;|\\!|\\quad|\\displaystyle/g, ' ')
     .replace(/\|([^|]+)\|/g, '\\abs{$1}');
   let i = 0;
@@ -286,9 +322,15 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
         case 'frac':
         case 'dfrac':
         case 'tfrac': {
+          const mixed = /\d\s*\\[dt]?frac$/.test(s.slice(0, i));
           const [n, i1] = readGroup(s, i);
           const [d, i2] = readGroup(s, i1);
           i = i2;
+          // mixed numbers: 4\frac{1}{3} → "to'rt butun uchdan bir", "4 and 1 over 3"
+          if (mixed && /^\d+$/.test(n.trim()) && /^\d+$/.test(d.trim())) {
+            if (locale === 'uz') pushWord('butun');
+            else if (locale === 'en') pushWord('and');
+          }
           // numeric fractions are read the short way even when the numbers are long: "yuzdan yigirma besh"
           if (locale === 'uz' && /^\d+$/.test(n.trim()) && /^\d+$/.test(d.trim()))
             pushWord(`${uzInteger(d.trim())}dan ${uzInteger(n.trim())}`);
@@ -329,8 +371,9 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
           if (unit) {
             if (pw && raw.endsWith(pw[1]!)) i += pw[0].length;
             pushWord(unit);
-          } else if (cmd === 'operatorname' && COMMANDS[locale][raw] !== undefined)
-            pushWord(COMMANDS[locale][raw]!);
+          } else if (cmd === 'operatorname' && COMMANDS[locale][x.trim()] !== undefined)
+            // the power of \operatorname{tg}^2 is read next
+            pushWord(COMMANDS[locale][x.trim()]!);
           else pushWord(x);
           break;
         }
@@ -418,7 +461,7 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
           pushWord(L.trig[cmd] ?? cmd);
           break;
         case 'sim':
-          pushWord('~');
+          pushWord({ uz: "o'xshash", ru: 'подобен', en: 'is similar to' }[locale]);
           break;
         case 'triangle':
           pushWord(locale === 'ru' ? 'треугольник' : locale === 'uz' ? 'uchburchak' : 'triangle');
@@ -488,7 +531,7 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
       '|': '',
     };
     if (ch in sym) pushWord(sym[ch]!);
-    else if (ch === ',') pushWord(',');
+    else if (ch === ',' || ch === ';') pushWord(',');
     i++;
   }
   return out.join(' ').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
@@ -496,23 +539,33 @@ export function latexToSpeech(tex: string, locale: SpeechLocale): string {
 
 /** Converts mixed text with $...$ formulas into speakable text. */
 export function toSpeech(text: string, locale: SpeechLocale): string {
-  return (
-    text
-      // "$4$ sm": a bare number in a formula followed by a unit is read as one quantity
-      .replace(/\$\s*(-?\d+(?:(?:[.,]|\{,\})\d+)?)\s*\$(?=\s?(?:[^\s$]))/g, (_, n: string) =>
-        n.replace('{,}', ','),
-      )
-      .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
-      .map((part) => {
-        if (part.startsWith('$$')) return latexToSpeech(part.slice(2, -2), locale);
-        if (part.startsWith('$') && part.endsWith('$') && part.length > 1)
-          return latexToSpeech(part.slice(1, -1), locale);
-        return proseToSpeech(part.replace(/[*_#`]/g, ''), locale);
-      })
-      .join('')
-      .replace(/\s+/g, ' ')
-      .trim()
+  let src = plainNumbers(text, locale).replace(
+    UNIT_AFTER_FORMULA,
+    (all, f: string, unit: string) => {
+      const word = speakUnitWord(unit, locale, /[\d.]+$/.exec(f)?.[0]);
+      return word ? `$${f}$ ${word}` : all;
+    },
   );
+  if (locale === 'uz')
+    src = src
+      .replace(FORMULA_ENDING, (_, f: string, suffix: string) => `$${f}$${JOIN}${suffix}`)
+      .replace(/\$([a-z])\$-(?=\p{L})/gu, (_, f: string) => `$${f}$${ORDINAL}`);
+  const spoken = src
+    // "$4$ sm": a bare number in a formula followed by a unit is read as one quantity
+    .replace(/\$\s*(-?\d+(?:(?:[.,]|\{,\})\d+)?)\s*\$(?=\s?(?:[^\s$]))/g, (_, n: string) =>
+      n.replace('{,}', ','),
+    )
+    .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g)
+    .map((part) => {
+      if (part.startsWith('$$')) return latexToSpeech(part.slice(2, -2), locale);
+      if (part.startsWith('$') && part.endsWith('$') && part.length > 1)
+        return latexToSpeech(part.slice(1, -1), locale);
+      return proseToSpeech(part.replace(/[*_#`]/g, ''), locale);
+    })
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return locale === 'uz' ? joinUzbekEndings(spoken).replace(/\s+/g, ' ').trim() : spoken;
 }
 
 /** Unicode math in ordinary text (x², √, ≤ …) and, for Uzbek, numbers written with digits. */
@@ -526,6 +579,15 @@ const STANDALONE_UNIT = new RegExp(
   `(?<![\\p{L}'’ʻ/])(mm|sm|dm|km|kg|mg|ml|cm|мм|см|дм|км|кг|мг|мл|km\\/soat|км\\/ч|km\\/h|m\\/s|м\\/с)(?![\\p{L}'’ʻ/])`,
   'gu',
 );
+/** "$1$ soat $=60$ min": a formula that ends with a number (a bare number is read as one quantity) + a unit */
+const UNIT_AFTER_FORMULA = new RegExp(
+  `\\$([^$]*[^$\\d\\s.,-][^$]*?\\d|[^$\\d\\s.,-]\\d)\\s*\\$\\s?((?:${UNIT_RE})[²³]?)(?![\\p{L}\\d'’ʻ/²³])`,
+  'gu',
+);
+const FORMULA_ENDING = new RegExp(
+  `\\$([^$]+)\\$(?:\\s+|-)(${UZ_FORMULA_SUFFIX})(?![\\p{L}'’ʻ])`,
+  'gu',
+);
 const CELSIUS = { uz: 'gradus Selsiy', ru: 'градусов Цельсия', en: 'degrees Celsius' };
 
 /** Abbreviations and quantities with units, read in full ("5 km" → "besh kilometr"). */
@@ -534,13 +596,33 @@ const CAPS_WORDS = new Set(['SAT', 'GRE', 'GMAT', 'PIN', 'OK', 'IT', 'PDF', 'TV'
 
 function termsToSpeech(text: string, locale: SpeechLocale): string {
   let t = text;
+  if (locale === 'uz')
+    t = t
+      // "EKUB(12; 18)": a space, or the voice glues the two words together
+      .replace(/\b(EKUB|EKUK)\(/g, '$1 (')
+      // "15 000 so'm" is one number
+      .replace(/(?<![\d.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)/g, (n) => n.replace(/\D/g, ''));
   for (const [re, w] of ABBREVIATIONS[locale]) t = t.replace(re, w);
+  if (locale !== 'en')
+    t = t
+      // functions in prose: "tg x", "sin 30°" ("sin" alone is also an Uzbek word)
+      .replace(
+        /(?<![\p{L}'’ʻ])(arctg|arcsin|arccos|ctg|tg|lg)(?![\p{L}'’ʻ])/gu,
+        (_, f: string) => COMMANDS[locale][f]!,
+      )
+      .replace(
+        /(?<![\p{L}'’ʻ])(sin|cos|ln)(?=\s?(?:[\d²³(]|[a-zα-ω](?![\p{L}'’ʻ])))/gu,
+        (_, f: string) => `${LEX[locale].trig[f]!} `,
+      )
+      // indexed names in prose: "a14", "S28", "x1" → the letter and the number apart
+      .replace(/(?<![\p{L}\d'’ʻ])([A-Za-z])(\d+)(?![\p{L}\d])/gu, '$1 $2');
   t = t.replace(/(-?\d+(?:[.,]\d+)?)\s?°\s?C\b/g, (_, n: string) =>
     `${locale === 'uz' ? uzNumber(n.replace('-', '')) : n} ${CELSIUS[locale]}`.replace(
       /^/,
       n.startsWith('-') && locale === 'uz' ? 'minus ' : '',
     ),
   );
+  t = t.replace(/°\s?C(?!\p{L})/gu, ` ${CELSIUS[locale]}`);
   t = t.replace(QUANTITY, (all, n: string, unit: string) => {
     const neg = n.startsWith('-');
     const abs = neg ? n.slice(1) : n;
@@ -601,7 +683,14 @@ export function proseToSpeech(text: string, locale: SpeechLocale): string {
       .replace(/(\d)\.(\d)/g, (_, a: string, b: string) => `${a}${L.decimalSep}${b}`)
       .replace(/\s{2,}/g, ' ');
   const num = '\\d+(?:[.,]\\d+)?';
+  const letter = `(?:${Object.values(LETTERS.uz).join('|')})`;
   t = t
+    // "k/x" → "ka bo'lingan iks", "teng masofa / vaqt"; other slashes ("va/yoki") are not division
+    .replace(
+      new RegExp(`(?<![\\p{L}'’ʻ])(${letter})\\s?/\\s?(?=${letter}(?![\\p{L}'’ʻ]))`, 'gu'),
+      `$1 ${L.divide} `,
+    )
+    .replace(/( teng [^.,;/]{1,40}) \/ /g, `$1 ${L.divide} `)
     // ordinal ranges 3–6-betlar → "uchinchidan oltinchi betlar"
     .replace(
       /(\d+)\s*[–—]\s*(\d+)-(?=[A-Za-zʻ'’])/g,
@@ -628,6 +717,11 @@ export function proseToSpeech(text: string, locale: SpeechLocale): string {
       new RegExp(`(${num})\\s+(ni|ga|ka|da|dan|ning|gacha|ta)(?=[\\s.,;:!?)]|$)`, 'g'),
       '$1$2',
     )
-    .replace(new RegExp(num, 'g'), (n) => uzNumber(n));
+    .replace(new RegExp(num, 'g'), (n) => uzNumber(n))
+    // a sign left between words or in quotes: "maxraj + surat", «−» belgisi
+    .replace(/\s?\+\s?/g, ` ${L.plus} `)
+    .replace(/\s?−\s?/g, ` ${L.minus} `)
+    .replace(/([«“(])\s+/g, '$1')
+    .replace(/\s+([»”)])/g, '$1');
   return t.replace(/\s{2,}/g, ' ');
 }

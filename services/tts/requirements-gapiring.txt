@@ -1,0 +1,4 @@
+# Gapiring v2 — Uzbek voice on a CPU (code MIT, model CC BY 4.0: credit "Gapiring by Gapi", see README)
+gapiring==0.2.1
+# gapiring 0.2.1 calls Tokenizer.encode, which tokenizers 1.0 no longer has
+tokenizers>=0.20,<0.23

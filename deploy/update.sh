@@ -42,6 +42,9 @@ fi
 
 # a value from deploy/.env (the file is only read, never executed)
 envval() { sed -n "s/^[[:space:]]*$1=//p" deploy/.env 2>/dev/null | tail -n 1 | sed -e "s/^[\"']//" -e "s/[\"']\$//"; }
+# the app images of this server; the Uzbek voice only when it is switched on (COMPOSE_PROFILES=voice)
+IMAGES="web verifier"
+case ",${COMPOSE_PROFILES:-$(envval COMPOSE_PROFILES)}," in *,voice,*) IMAGES="$IMAGES voice" ;; esac
 port="${WEB_PORT:-$(envval WEB_PORT)}"
 health() { curl -fsS --max-time 10 "http://localhost:${port:-3000}/api/health"; }
 fail() {
@@ -60,7 +63,7 @@ elif health >/dev/null 2>&1; then
     echo "saved $(date '+%F %T')"
     echo "commit ${MATHUZ_PREV_COMMIT:-unknown}"
   } > "$tmp"
-  for svc in web verifier; do
+  for svc in $IMAGES; do
     cid="$($C ps -q "$svc" 2>/dev/null | head -n 1)"
     [ -n "$cid" ] || continue
     id="$(docker inspect -f '{{.Image}}' "$cid")"
@@ -107,6 +110,16 @@ for attempt in 1 2 3 4 5; do
   sleep $((attempt * 15))
 done
 [ "$ok" = 1 ] || fail "could not get the new images; the site keeps running the previous version"
+# the voice is optional: without its new image the site is still updated (an older voice keeps running, or the
+# browser reads the lessons). It is always downloaded, never built here.
+case "$IMAGES" in *voice*)
+  if ! $C pull --quiet voice && ! $C pull --quiet voice; then
+    echo "== WARNING: could not download the voice image (mathuz-tts); going on without updating the voice"
+    COMPOSE_PROFILES="$(echo "${COMPOSE_PROFILES:-$(envval COMPOSE_PROFILES)}" | tr ',' '\n' | grep -v -x voice | paste -sd, - || true)"
+    export COMPOSE_PROFILES="${COMPOSE_PROFILES:-none}" # not empty: an empty value would fall back to deploy/.env
+  fi
+  ;;
+esac
 
 # 3. database backup before the new version migrates it
 if [ "${SKIP_BACKUP:-}" = 1 ]; then

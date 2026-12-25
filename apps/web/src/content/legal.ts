@@ -59,9 +59,14 @@ export const PRIVACY: LegalSection[] = [
         en: 'For the AI teacher, your questions, notebook photos and proof texts are sent to the AI provider (Anthropic, USA) to get an answer. Notebook photos are not stored by us. Names and e-mails are not sent.',
       },
       {
-        uz: 'Ovozli o‘qish uchun dars matni ovoz xizmatiga (Microsoft Azure) yuboriladi; ovozli savol berilganda yozuv matnga aylantirish uchun yuboriladi va saqlanmaydi.',
-        ru: 'Для озвучки текст урока отправляется в голосовой сервис (Microsoft Azure); голосовой вопрос отправляется для распознавания и не сохраняется.',
-        en: 'For read-aloud, lesson text is sent to the voice service (Microsoft Azure); a spoken question is sent for recognition and not stored.',
+        uz: 'O‘zbekcha ovoz o‘z serverimizda yaratiladi, boshqa tillarda dars matni ovoz xizmatiga (Microsoft Azure) yuborilishi mumkin; ovozli savol berilganda yozuv matnga aylantirish uchun yuboriladi va saqlanmaydi.',
+        ru: 'Узбекский голос создаётся на нашем сервере, на других языках текст урока может отправляться в голосовой сервис (Microsoft Azure); голосовой вопрос отправляется для распознавания и не сохраняется.',
+        en: 'The Uzbek voice is made on our own server; in other languages lesson text may be sent to a voice service (Microsoft Azure); a spoken question is sent for recognition and not stored.',
+      },
+      {
+        uz: 'O‘zbekcha ovoz: Gapiring by Gapi (https://gapi.uz), Kyutai Pocket TTS (https://huggingface.co/kyutai/pocket-tts) asosida, CC BY 4.0.',
+        ru: 'Узбекский голос: Gapiring by Gapi (https://gapi.uz), на основе Kyutai Pocket TTS (https://huggingface.co/kyutai/pocket-tts), CC BY 4.0.',
+        en: 'Uzbek voice: Gapiring by Gapi (https://gapi.uz), an adaptation of Kyutai Pocket TTS (https://huggingface.co/kyutai/pocket-tts), CC BY 4.0.',
       },
     ],
   },

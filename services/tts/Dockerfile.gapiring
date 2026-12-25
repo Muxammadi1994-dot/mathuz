@@ -1,0 +1,29 @@
+# Small CPU image: only Gapiring (Uzbek), no PyTorch, no GPU. The model is baked in, so the server never downloads it.
+#   docker build -f Dockerfile.gapiring [--build-arg GAPIRING_MODEL=large] -t mathuz-tts .
+# Model and voices: "Gapiring by Gapi (https://gapi.uz), an adaptation of Kyutai Pocket TTS
+# (https://huggingface.co/kyutai/pocket-tts), CC BY 4.0".
+FROM python:3.12-slim
+WORKDIR /app
+ARG GAPIRING_MODEL=edge
+ARG GAPIRING_REVISION=6d66dbee4024c3a04b0ef7c74f035ff06251d758
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TTS_DATA_DIR=/data TTS_ROUTES=uz=gapiring \
+  GAPIRING_MODEL=${GAPIRING_MODEL} GAPIRING_PATH=/models/gapiring
+COPY requirements.txt requirements-gapiring.txt ./
+# optional proxy CA: docker build --secret id=ca,src=/path/to/ca.crt
+RUN --mount=type=secret,id=ca,required=false \
+  if [ -f /run/secrets/ca ]; then export PIP_CERT=/run/secrets/ca; fi; \
+  pip install --no-cache-dir -r requirements.txt -r requirements-gapiring.txt
+RUN --mount=type=secret,id=ca,required=false \
+  if [ -f /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca; fi; \
+  HF_HUB_DISABLE_XET=1 HF_HOME=/tmp/hf python -c "import os; from huggingface_hub import snapshot_download as d; \
+m = os.environ['GAPIRING_MODEL']; \
+d('islomov/gapi-uz-gapiring-v2', revision='${GAPIRING_REVISION}', local_dir='/models/gapiring', \
+allow_patterns=['LICENSE', f'{m}/*_int8.onnx', f'{m}/bundle.json', f'{m}/tokenizer.json', f'{m}/voices/*.npy'])" \
+  && rm -rf /tmp/hf /models/gapiring/.cache
+COPY app ./app
+RUN useradd -m tts && mkdir -p /data && chown tts /data
+USER tts
+EXPOSE 8002
+HEALTHCHECK --interval=60s --timeout=10s --start-period=30s \
+  CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8002/health')"
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8002"]

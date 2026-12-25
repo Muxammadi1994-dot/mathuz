@@ -1108,7 +1108,8 @@
     "allKinds": "Hammasi",
     "filter": "Filtrlash",
     "prev": "Oldingi",
-    "next": "Keyingi"
+    "next": "Keyingi",
+    "speakAll": "Darslarni ovozlashtirish ({locale})"
   },
   "navGroup": {
     "learn": "O'qish",
@@ -1325,7 +1326,8 @@
       "title": "Ko'p so'raladigan savollar",
       "metaTitle": "Savol-javob — OnlineMath",
       "metaDescription": "OnlineMath haqida: qaysi sinflar va imtihonlar, tillar, bepul boshlash, daraja aniqlash, ota-ona hisoboti va to'lov."
-    }
+    },
+    "voiceCredit": "O‘zbekcha ovoz: Gapiring by Gapi"
   },
   "staffAdmin": {
     "title": "Ustozlar",

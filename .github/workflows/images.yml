@@ -1,6 +1,7 @@
 name: Images
 
-# Builds the server images on GitHub (small servers only pull them): ghcr.io/<owner>/mathuz-web, mathuz-verifier.
+# Builds the server images on GitHub (small servers only pull them): ghcr.io/<owner>/mathuz-web, mathuz-verifier,
+# mathuz-tts (Uzbek voice, used only with COMPOSE_PROFILES=voice).
 # Started by ci.yml as its last job, only after every CI job passed — so a server never pulls an untested build.
 # (A reusable workflow and not `workflow_run`: workflow_run only fires from the default branch's copy of this
 # file, so builds of claude/** deploy branches would silently stop.)
@@ -26,6 +27,9 @@ jobs:
           - name: mathuz-verifier
             context: services/verifier
             file: services/verifier/Dockerfile
+          - name: mathuz-tts
+            context: services/tts
+            file: services/tts/Dockerfile.gapiring
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3

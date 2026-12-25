@@ -117,7 +117,7 @@ export default async function LearnPage({
         topicId={topicId}
         locale={locale}
         practiceSkillId={skills[0]?.id}
-        voice={voiceProvider()}
+        voice={voiceProvider(locale)}
       />
     </div>
   );

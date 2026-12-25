@@ -40,6 +40,35 @@ async function store(key: string, bytes: Buffer, format: Format): Promise<string
   return `/api/audio/${key}`;
 }
 
+/** Cache key of a text in the current voice of a provider. */
+function keyOf(text: string, locale: SpeechLocale, provider: ServerVoice): string {
+  const e = env();
+  const voice = {
+    azure: () => `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${e.AZURE_TTS_RATE ?? '0'}`,
+    local: () =>
+      `${e.LOCAL_TTS_VOICE || 'default'}:${locale}${e.LOCAL_TTS_REVISION ? `:${e.LOCAL_TTS_REVISION}` : ''}`,
+    gemini: () => `${geminiModel()}:${geminiVoice()}:s${GEMINI_STYLE_VERSION}:${locale}`,
+    elevenlabs: () => `${e.ELEVENLABS_MODEL}:${e.ELEVENLABS_VOICE_ID}:${locale}`,
+  }[provider]();
+  return clipKey(provider, voice, text);
+}
+
+/** The texts that have no clip yet in the provider's current voice (each once). */
+export async function missingClips(
+  texts: string[],
+  locale: SpeechLocale,
+  provider: ServerVoice,
+): Promise<string[]> {
+  const byKey = new Map(texts.map((t) => [keyOf(t, locale, provider), t]));
+  if (!byKey.size) return [];
+  const have = await db.audioClip.findMany({
+    where: { key: { in: [...byKey.keys()] } },
+    select: { key: true },
+  });
+  for (const h of have) byKey.delete(h.key);
+  return [...byKey.values()];
+}
+
 /** Synthesizes once per (provider, voice, text) and caches the clip (SPEC 5.5). */
 export async function getOrCreateClip(
   text: string,
@@ -48,20 +77,13 @@ export async function getOrCreateClip(
   /** called before a NEW clip is synthesized (paid); returning false refuses it */
   allowNew?: () => Promise<boolean> | boolean,
 ): Promise<{ url: string; cached: boolean } | null> {
-  const e = env();
-  const voice = {
-    azure: () => `${azureVoice(locale)}:v${AZURE_SSML_VERSION}:${e.AZURE_TTS_RATE ?? '0'}`,
-    local: () => `${e.LOCAL_TTS_VOICE || 'default'}:${locale}`,
-    gemini: () => `${geminiModel()}:${geminiVoice()}:s${GEMINI_STYLE_VERSION}:${locale}`,
-    elevenlabs: () => `${e.ELEVENLABS_MODEL}:${e.ELEVENLABS_VOICE_ID}:${locale}`,
-  }[provider]();
-  const key = clipKey(provider, voice, text);
+  const key = keyOf(text, locale, provider);
   const hit = await db.audioClip.findUnique({ where: { key } });
   if (hit) return { url: hit.url, cached: true };
   if (allowNew && !(await allowNew())) return null;
   const synth: Record<ServerVoice, () => Promise<[Buffer, Format]>> = {
     azure: async () => [await azureSynthesize(text, locale), 'mp3'],
-    local: async () => [await localSynthesize(text, locale), 'wav'],
+    local: () => localSynthesize(text, locale),
     gemini: async () => [await geminiSynthesize(text, locale), 'wav'],
     elevenlabs: async () => [await elevenSynthesize(text, locale), 'mp3'],
   };

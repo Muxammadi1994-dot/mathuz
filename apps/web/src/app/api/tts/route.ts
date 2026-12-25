@@ -12,14 +12,14 @@ const schema = z.object({ text: z.string().min(1).max(2000), locale: z.enum(['uz
 const NEW_PER_MINUTE = 40;
 const NEW_PER_DAY = 800;
 
-/** Returns a cached server-side TTS clip URL (Azure or the local GPU service) for speakable text. */
+/** Returns a cached server-side TTS clip URL (our own voice service, Azure, …) for speakable text. */
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  const provider = voiceProvider();
+  const parsed = schema.safeParse(await req.json().catch(() => null));
+  const provider = voiceProvider(parsed.data?.locale);
   if (!(SERVER_VOICES as readonly string[]).includes(provider))
     return NextResponse.json({ error: 'server_tts_not_configured' }, { status: 400 });
-  const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
   try {
     const clip = await getOrCreateClip(

@@ -565,3 +565,19 @@ Barcha rollar sahifalari (30 ta) skrinshot bilan ko'rib chiqildi; topilganlar tu
 - Abituriyent testi: noto'g'ri javob uchun ball ayirilmaydi (tasdiqlangan) — darslarda «taxmin qilish foydali» deyiladi.
 - EGE bazaviy darajada topshiriq raqamlari ko'rsatilmaydi (FIPI raqamlashni tez-tez o'zgartiradi) — bloklar mavzu
   nomi bilan ataladi. EGE profil ikkinchi qism raqamlari (13, 16, 18, 19) barqaror, ular qoldirildi.
+
+## O'zbekcha ovoz: Gapiring v2
+
+- **Tanlov.** Gapiring v2 (gapi.uz; kod MIT, model va ovozlar CC BY 4.0) — bepul, tijoratga ruxsat bor, GPU'siz
+  ishlaydi. MMS/XTTS (notijorat) va Azure (pullik) o'rniga o'zbekcha uchun asosiy ovoz. Shart — manbani ko'rsatish:
+  ochiq sahifalar footer'ida va maxfiylik sahifasida turadi, olib tashlanmaydi.
+- **Joylash.** Alohida yengil image `mathuz-tts` (`services/tts/Dockerfile.gapiring`, model ichida), compose'da
+  `voice` profili, 1 yadro va 700 MB bilan cheklangan (server MindTown bilan umumiy). `edge` modeli: ~280 MB
+  xotira, 1 yadroda real vaqtdan ~2,7 marta tez. `large` tozaroq, lekin ~750 MB — alohida server bo'lganda.
+- **Til bo'yicha.** `LOCAL_TTS_LANGS=uz`: rus va ingliz Azure'da (kalit bo'lsa), aks holda brauzer ovozida.
+- **Oldindan ovozlashtirish.** `voice.pregenerate` ishi saqlangan darslarni 5 daqiqalik bo'laklarda ovozlashtiradi;
+  faqat o'z ovozimiz uchun — pullik provayder ommaviy chaqirilmaydi. Audio MP3 (WAV'dan bir necha marta yengil).
+- **Matn.** Model formula o'qiy olmaydi, hammasi `math-speech.ts` da so'zga aylanadi. 25 mingta matn tekshirilib
+  tuzatildi: `3{,}14`, `1\,000\,000`, aralash sonlar, qo'shimchalar («iks ni» → «iksni», «EKUK ini» →
+  «karralisini»), formuladan keyingi birliklar, nasrdagi `tg`, `lg`, `a14`.
+- `gapiring` 0.2.1 `tokenizers` 1.0 bilan ishlamaydi — `requirements-gapiring.txt` da `<0.23` qilib mahkamlangan.

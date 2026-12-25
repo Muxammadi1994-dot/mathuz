@@ -10,7 +10,7 @@
 | O'quv yadrosi (dars, mashq, diagnostika, doska, AI dars, kurslar, kitoblar) | ✅ tayyor | 3 900 savol uch tilda, 467 oltin dars, ~3 100 test |
 | To'lov | ❌ stub | Payme/Click yo'q; admin qo'lda tasdiqlaydi; faqat UZS |
 | Tashqi servislar (Claude, Azure TTS, LiveKit) | ⚠️ kod bor, haqiqiy kalit bilan sinalmagan | |
-| O'zbekcha ovoz | ⚠️ litsenziya muammosi | MMS va XTTS — tijoratda ishlatib bo'lmaydi (NC) |
+| O'zbekcha ovoz | ✅ Gapiring ulandi (CC BY 4.0, tijoratga ruxsat) | serverda yoqish qoldi: `deploy/enable-voice.sh` |
 | Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 moslashtirish yo'q; attestatsiya treki umuman yo'q |
 | Savol turlari | ⚠️ 4 tur | moslashtirish A–F, to'g'ri/noto'g'ri jadval, tartiblash, chizmali savol yo'q |
 | Kontent hajmi | ⚠️ notekis | maktab 1–11 va MS yaxshi; SAT 285, DTM 135, EGE 60, OGE/GRE/GMAT 15 |
@@ -48,7 +48,8 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 ### 1.3. Haqiqiy servislar bilan sinov
 - [ ] Claude kaliti bilan smoke test: dars, Sokrat yordamchisi, kontent generatsiyasi; xarajat chegarasi va
       ogohlantirish (Telegram).
-- [ ] O'zbekcha ovozni tanlash: Azure `uz-UZ` (tijorat uchun ruxsat) yoki o'z yozuvlaringizda Piper.
+- [x] O'zbekcha ovoz: Gapiring v2 (bepul, tijoratga ruxsat, o'z serverimizda). Keyin: o'z ustozimiz ovozi (~1 soat
+      yozuv), rus/ingliz ovozi.
       MMS/XTTS ni ishlab chiqarishdan olib tashlash.
 - [ ] AI yo'llariga IP bo'yicha cheklov (rate limit).
 

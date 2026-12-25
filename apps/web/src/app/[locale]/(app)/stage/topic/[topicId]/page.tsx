@@ -36,7 +36,7 @@ export default async function TopicStage({
         source={{ kind: 'topic', id: topicId }}
         lesson={lesson}
         locale={row.locale}
-        voice={voiceProvider()}
+        voice={voiceProvider(locale)}
         startStep={
           Number.isInteger(askedStep) && askedStep >= 0
             ? Math.min(askedStep, lesson.steps.length - 1)
@@ -72,7 +72,7 @@ export default async function TopicStage({
           source={{ kind: 'topic', id: topicId }}
           lesson={lesson}
           locale={locale}
-          voice={voiceProvider()}
+          voice={voiceProvider(locale)}
           practiceSkillId={firstSkill}
           startStep={Math.min(
             Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,

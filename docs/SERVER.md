@@ -38,6 +38,26 @@ cd ~/mathuz && git log --oneline -1 && curl -s "http://localhost:$(grep ^WEB_POR
 - GitHub'ga yangi o'zgarish yuborilgandan keyin taxminan 20 daqiqa kuting (CI tekshiradi va image quradi),
   keyin yangilang.
 
+## O'zbekcha ovozni yoqish (Gapiring, bepul)
+
+Bir marta, odatdagi yangilashdan (2–3-qadam, `UPDATE OK`) keyin qilinadi. Ovoz shu serverning o'zida, protsessorda yaratiladi (~300 MB xotira, ko'pi bilan 1 yadro).
+Bo'sh xotira 600 MB dan kam bo'lsa yoki image yuklanmasa, skript hech narsani o'zgartirmaydi.
+
+```bash
+cd ~/mathuz && bash deploy/enable-voice.sh
+```
+
+Erkak ovozi kerak bo'lsa oxiriga `m1` qo'shing. `the Uzbek voice (f1) is on` chiqqach, **Admin → AI ustoz
+darslari → «Darslarni ovozlashtirish (UZ)»** ni bir marta bosing: worker barcha tayyor darslarni oldindan
+ovozlashtiradi (145 ta dars, ~3 650 qadam: 1 yadroda ~6 soat, ~350 MB disk). Yangi yozilgan darslar o'zi
+ovozlashtiriladi. Borishi — **Admin → Ishlar** sahifasida.
+
+O'chirish:
+
+```bash
+cd ~/mathuz && bash deploy/enable-voice.sh off
+```
+
 ## GitHub image qura olmasa (CI ishlamayotgan bo'lsa)
 
 **Image'ni bu serverda qurmang.** Qurish ~4,5 GB xotira oladi; bu server MindTown bilan umumiy va xotirasi kichik —

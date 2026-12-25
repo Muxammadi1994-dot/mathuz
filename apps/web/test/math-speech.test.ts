@@ -35,7 +35,7 @@ describe('formula reading', () => {
   });
   it('mixes prose and formulas, and skips tables', () => {
     expect(toSpeech("Agar $x^2 = 9$ bo'lsa, $x$ ni toping.", 'uz')).toBe(
-      "Agar iks kvadrat teng to'qqiz bo'lsa, iks ni toping.",
+      "Agar iks kvadrat teng to'qqiz bo'lsa, iksni toping.",
     );
     expect(toSpeech('Data: $\\begin{array}{c|c} 1 & 2 \\end{array}$', 'en')).toBe('Data: table');
   });
@@ -122,7 +122,7 @@ describe('mathematical terminology', () => {
   });
   it('expands abbreviations', () => {
     expect(toSpeech('EKUB(12; 18) = 6', 'uz')).toBe(
-      "eng katta umumiy bo'luvchi(o'n ikki; o'n sakkiz) teng olti",
+      "eng katta umumiy bo'luvchi (o'n ikki; o'n sakkiz) teng olti",
     );
     expect(toSpeech('т.е. НОК', 'ru')).toBe('то есть наименьшее общее кратное');
     expect(toSpeech('the GCD, i.e. 6', 'en')).toBe('the greatest common divisor, that is 6');
@@ -138,6 +138,56 @@ describe('names and units around formulas', () => {
     expect(toSpeech("Bo'yi enidan $4$ sm uzun", 'uz')).toBe("Bo'yi enidan to'rt santimetr uzun");
     expect(toSpeech('Отрезок AB равен 5 см', 'ru')).toBe('Отрезок а бэ равен 5 сантиметров');
     expect(toSpeech('SAT va PIN', 'uz')).toBe('SAT va PIN');
+  });
+});
+
+describe('numbers and endings around formulas', () => {
+  it('reads LaTeX decimals and grouped thousands as one number', () => {
+    expect(toSpeech('$\\pi \\approx 3{,}14$', 'uz')).toBe(
+      "pi taxminan teng uch butun yuzdan o'n to'rt",
+    );
+    expect(toSpeech('$\\pi \\approx 3{,}14$', 'ru')).toBe('пи приблизительно равно 3,14');
+    expect(toSpeech("$1\\,000\\,000$ so'm va 15 000 so'm", 'uz')).toBe(
+      "bir million so'm va o'n besh ming so'm",
+    );
+    expect(toSpeech('$1{,}000{,}000$ people', 'en')).toBe('1000000 people');
+    expect(toSpeech('$8{,}9;\\ 9{,}6$', 'uz')).toBe(
+      "sakkiz butun o'ndan to'qqiz, to'qqiz butun o'ndan olti",
+    );
+  });
+  it('reads mixed numbers', () => {
+    expect(latexToSpeech('4\\frac{1}{3}', 'uz')).toBe("to'rt butun uchdan bir");
+    expect(latexToSpeech('4\\frac{1}{3}', 'en')).toBe('4 and 1 over 3');
+    expect(latexToSpeech('2\\frac{x}{3}', 'uz')).toBe('ikki uchdan iks');
+  });
+  it('joins Uzbek endings to what they belong to', () => {
+    expect(toSpeech('$x^2$ ni 40 ga bo‘ling', 'uz')).toBe('iks kvadratni qirqqa bo‘ling');
+    expect(toSpeech('$n$-hadi va $k$-hadi', 'uz')).toBe('eninchi hadi va kanchi hadi');
+    expect(toSpeech('10 % ini, $150^\\circ$ li yoy', 'uz')).toBe(
+      "o'n foizini, yuz ellik gradusli yoy",
+    );
+    expect(toSpeech('6 va 8 ning EKUK ini toping', 'uz')).toBe(
+      'olti va sakkizning eng kichik umumiy karralisini toping',
+    );
+  });
+  it('reads units after a formula and indexed names in prose', () => {
+    expect(toSpeech('$1$ min $=60$ s, $1$ km $=1000$ m', 'uz')).toBe(
+      'bir minut teng oltmish sekund, bir kilometr teng ming metr',
+    );
+    expect(toSpeech('$t=60$ мин', 'ru')).toBe('тэ равно 60 минут');
+    expect(toSpeech('a14 = 20 va S28 = 600', 'uz')).toBe(
+      "a o'n to'rt teng yigirma va es yigirma sakkiz teng olti yuz",
+    );
+  });
+  it('reads functions, similarity and signs left in prose', () => {
+    expect(toSpeech('tg x va sin 30°', 'uz')).toBe("tangens iks va sinus o'ttiz gradus");
+    expect(latexToSpeech('\\operatorname{tg}^2 x', 'uz')).toBe('tangens kvadrat iks');
+    expect(latexToSpeech('\\triangle ABC \\sim \\triangle DEF', 'uz')).toBe(
+      "uchburchak a be se o'xshash uchburchak de e ef",
+    );
+    expect(toSpeech('butun × maxraj + surat, y = k/x, va/yoki', 'uz')).toBe(
+      "butun ko'paytirilgan maxraj plyus surat, igrek teng ka bo'lingan iks, va/yoki",
+    );
   });
 });
 

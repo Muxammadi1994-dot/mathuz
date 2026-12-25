@@ -94,7 +94,7 @@ export default async function CourseLessonPage({
             source={{ kind: 'course', id: lesson.id }}
             lesson={content}
             locale={locale}
-            voice={voiceProvider()}
+            voice={voiceProvider(locale)}
             startStep={asked === null ? resume : Math.min(asked, content.steps.length - 1)}
           />
         )}

@@ -12,6 +12,10 @@ const schema = z.object({
   LOCAL_TTS_URL: z.string().optional(),
   LOCAL_TTS_TOKEN: z.string().optional(),
   LOCAL_TTS_VOICE: z.string().optional(),
+  /** languages the local service speaks (Gapiring: uz only); the others use Azure when configured, else the browser */
+  LOCAL_TTS_LANGS: z.string().default('uz,ru,en'),
+  /** change it (any text) after switching the local model or manner: every clip is then spoken anew */
+  LOCAL_TTS_REVISION: z.string().optional(),
   AZURE_SPEECH_KEY: z.string().optional(),
   AZURE_SPEECH_REGION: z.string().optional(),
   /** override the neural voice per language, e.g. uz-UZ-SardorNeural (male) */

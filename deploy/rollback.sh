@@ -18,6 +18,7 @@ fi
 echo "== going back to the version from $(sed -n 's/^saved //p' "$LAST") (commit $(sed -n 's/^commit //p' "$LAST"))"
 
 n=0
+voice=
 while read -r kind svc id ref; do
   [ "$kind" = image ] || continue
   if ! docker image inspect "$id" > /dev/null 2>&1; then
@@ -26,6 +27,7 @@ while read -r kind svc id ref; do
   fi
   docker tag "$id" "$ref"
   echo "== $svc: $ref -> $id"
+  [ "$svc" != voice ] || voice=voice
   n=$((n + 1))
 done < "$LAST"
 [ "$n" -gt 0 ] || {
@@ -34,7 +36,8 @@ done < "$LAST"
 }
 
 # --no-deps: no migrate/seed run — the database is already up to date
-$C up -d --no-build --no-deps web worker verifier
+# shellcheck disable=SC2086 # empty when the voice was not running
+$C up -d --no-build --no-deps web worker verifier $voice
 echo "== waiting for the app to start"
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
   sleep 10

@@ -2,10 +2,14 @@
 
 | engine | languages        | voice cloning           | hardware      | licence (weights)        |
 |--------|------------------|-------------------------|---------------|--------------------------|
+| gapiring | uz             | fine-tune on recordings | CPU, realtime | MIT code; CC BY 4.0 model|
 | piper  | ru, en (+ own uz)| fine-tune on recordings | CPU, realtime | MIT code; per-voice      |
 | xtts   | ru, en, tr, …    | zero-shot (6–30 s)      | GPU (≥6 GB)   | Coqui CPML: non-commercial|
 | mms    | uz (Latin), ru, en| no                     | CPU/GPU       | CC-BY-NC 4.0             |
 | dummy  | any              | no                      | none          | tests only               |
+
+Gapiring must be credited wherever its speech is used: "Gapiring by Gapi (https://gapi.uz), an adaptation of Kyutai
+Pocket TTS, CC BY 4.0" (the web app shows it in the footer and on the privacy page).
 """
 
 from __future__ import annotations
@@ -14,6 +18,7 @@ import io
 import math
 import os
 import struct
+import threading
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -45,6 +50,16 @@ def pcm16_to_wav(samples: list[float] | bytes, sample_rate: int) -> bytes:
         w.setframerate(sample_rate)
         w.writeframes(bytes(samples))
     return buf.getvalue()
+
+
+def wav_to_mp3(wav: bytes) -> bytes:
+    """Mono speech as MP3: about ten times smaller than WAV, which matters on a phone connection."""
+    import soundfile as sf
+
+    data, rate = sf.read(io.BytesIO(wav), dtype="float32")
+    out = io.BytesIO()
+    sf.write(out, data, rate, format="MP3", subtype="MPEG_LAYER_III")
+    return out.getvalue()
 
 
 class DummyEngine:
@@ -88,6 +103,59 @@ class PiperEngine:
         with wave.open(buf, "wb") as w:
             v.synthesize_wav(text, w)  # piper-tts >= 1.3
         return Audio(buf.getvalue(), v.config.sample_rate)  # type: ignore[attr-defined]
+
+
+class GapiringEngine:
+    """Gapiring v2 (gapi.uz): natural Uzbek voices f1 (female) and m1 (male) on a CPU, no PyTorch.
+
+    GAPIRING_MODEL edge (117 MB, ~300 MB RAM, fast) | large (346 MB, ~750 MB RAM, cleaner sound)
+    GAPIRING_PATH  folder with the model files (baked into Dockerfile.cpu); empty = download from Hugging Face once
+    GAPIRING_VOICE / GAPIRING_ROLE / GAPIRING_MANNER  how the teacher speaks; GAPIRING_THREADS  CPU threads
+    The text should already have its formulas in words (apps/web math-speech.ts): the model cannot read x² or √.
+    """
+
+    name = "gapiring"
+
+    def __init__(self) -> None:
+        self._tts = None
+        # one utterance at a time: parallel requests would multiply memory and CPU on a small server
+        self._lock = threading.Lock()
+
+    def available(self) -> bool:
+        try:
+            import gapiring  # noqa: F401
+        except ImportError:
+            return False
+        return True
+
+    def _model(self):
+        if self._tts is None:
+            from gapiring import Gapiring  # type: ignore[import-not-found]
+
+            self._tts = Gapiring(
+                os.environ.get("GAPIRING_MODEL") or "edge",
+                path=os.environ.get("GAPIRING_PATH") or None,
+                threads=int(os.environ.get("GAPIRING_THREADS") or 2),
+            )
+        return self._tts
+
+    def synthesize(self, text: str, language: str, voice: str | None) -> Audio:
+        if language != "uz":
+            raise ValueError(f"gapiring does not support {language}")
+        with self._lock:
+            tts = self._model()
+            # LOCAL_TTS_VOICE may name another engine's voice (an XTTS recording): the default is used then
+            name = voice if voice in tts.voices else os.environ.get("GAPIRING_VOICE") or "f1"
+            samples = tts.speak(
+                text,
+                voice=name,
+                role=os.environ.get("GAPIRING_ROLE") or "narrator",
+                manner=os.environ.get("GAPIRING_MANNER") or "article",
+            )
+        if not len(samples):
+            raise ValueError("nothing to say in this text")
+        pcm = (samples.clip(-1, 1) * 32767).astype("<i2").tobytes()
+        return Audio(pcm16_to_wav(pcm, tts.sample_rate), tts.sample_rate)
 
 
 class XttsEngine:

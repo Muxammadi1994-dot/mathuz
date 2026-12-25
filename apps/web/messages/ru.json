@@ -1108,7 +1108,8 @@
     "allKinds": "Все",
     "filter": "Фильтр",
     "prev": "Назад",
-    "next": "Дальше"
+    "next": "Дальше",
+    "speakAll": "Озвучить уроки ({locale})"
   },
   "navGroup": {
     "learn": "Учёба",
@@ -1325,7 +1326,8 @@
       "title": "Частые вопросы",
       "metaTitle": "Вопросы и ответы — OnlineMath",
       "metaDescription": "Об OnlineMath: какие классы и экзамены, языки, бесплатный старт, определение уровня, отчёты для родителей и оплата."
-    }
+    },
+    "voiceCredit": "Узбекский голос: Gapiring by Gapi"
   },
   "staffAdmin": {
     "title": "Учителя",

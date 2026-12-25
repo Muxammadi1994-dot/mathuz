@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { voiceProvider } from '@/lib/voice/provider';
 
 /** Links between the open pages (landing, programmes, pricing, FAQ, legal) — also how search engines find them. */
 export async function PublicFooter() {
@@ -28,6 +29,12 @@ export async function PublicFooter() {
           {l.label}
         </Link>
       ))}
+      {/* the licence of the Uzbek voice (CC BY 4.0) asks for this credit */}
+      {voiceProvider('uz') === 'local' && (
+        <a href="https://gapi.uz" rel="noopener" className="hover:text-primary">
+          {t('voiceCredit')}
+        </a>
+      )}
     </footer>
   );
 }

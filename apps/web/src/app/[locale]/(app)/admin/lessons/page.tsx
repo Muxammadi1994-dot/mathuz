@@ -9,7 +9,13 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, Td, Th } from '@/components/ui/table';
-import { deleteLessonAction, rewriteLessonAction, toggleShowcaseAction } from './actions';
+import { voiceProvider } from '@/lib/voice/provider';
+import {
+  deleteLessonAction,
+  rewriteLessonAction,
+  speakLessonsAction,
+  toggleShowcaseAction,
+} from './actions';
 
 interface Row {
   id: string;
@@ -80,6 +86,17 @@ export default async function AdminLessons({
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       <p className="text-sm text-muted-foreground">{t('hint')}</p>
+      <div className="flex flex-wrap items-center gap-2 empty:hidden">
+        {(['uz', 'ru', 'en'] as const)
+          .filter((l) => voiceProvider(l) === 'local')
+          .map((l) => (
+            <form key={l} action={speakLessonsAction.bind(null, l)}>
+              <Button size="sm" variant="outline" type="submit" data-testid={`speak-${l}`}>
+                {t('speakAll', { locale: l.toUpperCase() })}
+              </Button>
+            </form>
+          ))}
+      </div>
       <form className="flex flex-wrap items-end gap-2" data-testid="lessons-filter">
         <input
           name="q"
