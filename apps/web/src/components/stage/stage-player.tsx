@@ -56,6 +56,7 @@ export function StagePlayer({
   lesson,
   locale,
   voice,
+  mic,
   startStep = 0,
   practiceSkillId,
 }: {
@@ -63,6 +64,8 @@ export function StagePlayer({
   lesson: StageLesson;
   locale: string;
   voice: VoiceProviderId;
+  /** speech recognition for spoken questions */
+  mic: VoiceProviderId;
   startStep?: number;
   /** the concept practised after the lesson in three levels (A / B / C) */
   practiceSkillId?: string;
@@ -632,7 +635,7 @@ export function StagePlayer({
                   url: '/api/stage/ask',
                   body: (question) => ({ source, step, question, locale }),
                 }}
-                extra={(set) => <MicButton locale={locale} provider={voice} onText={set} />}
+                extra={(set) => <MicButton locale={locale} provider={mic} onText={set} />}
               />
             </Card>
           )}

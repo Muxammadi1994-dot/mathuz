@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
 import { rateLimit } from '@/lib/rate-limit';
 import { azureRecognize } from '@/lib/voice/azure-speech';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider } from '@/lib/voice/provider';
 
 /** Speech-to-text via Azure for browsers without the Web Speech recognition API. Body: raw audio (≤1 MB). */
 export async function POST(req: NextRequest) {
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     !rateLimit(`stt-day:${user.id}`, 300, 86_400_000)
   )
     return NextResponse.json({ error: 'limit' }, { status: 429 });
-  if (voiceProvider() !== 'azure')
+  if (sttProvider() !== 'azure')
     return NextResponse.json({ error: 'azure_not_configured' }, { status: 400 });
   const locale = req.nextUrl.searchParams.get('locale');
   if (locale !== 'uz' && locale !== 'ru' && locale !== 'en')

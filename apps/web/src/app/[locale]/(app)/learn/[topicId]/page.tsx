@@ -12,7 +12,7 @@ import { markMilestone } from '@/lib/services/onboarding';
 import { db } from '@/lib/db';
 import { topicSkills } from '@/lib/services/curriculum';
 import { LessonPlayer } from '@/components/lesson/lesson-player';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider, voiceProvider } from '@/lib/voice/provider';
 
 export default async function LearnPage({
   params,
@@ -118,6 +118,7 @@ export default async function LearnPage({
         locale={locale}
         practiceSkillId={skills[0]?.id}
         voice={voiceProvider(locale)}
+        mic={sttProvider()}
       />
     </div>
   );

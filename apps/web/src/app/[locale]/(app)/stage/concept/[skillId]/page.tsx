@@ -8,7 +8,7 @@ import { db } from '@/lib/db';
 import { resolveConceptStage } from '@/lib/services/concept-lessons';
 import { topicSkills } from '@/lib/services/curriculum';
 import '@/lib/jobs/handlers';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider, voiceProvider } from '@/lib/voice/provider';
 import { loc } from '@/lib/utils';
 import { StageAccess } from '@/components/stage/stage-access';
 import { StagePlayerClient as StagePlayer } from '@/components/stage/stage-loader';
@@ -74,6 +74,7 @@ export default async function ConceptStage({
             lesson={lesson}
             locale={locale}
             voice={voiceProvider(locale)}
+            mic={sttProvider()}
             startStep={Math.min(
               Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,
               lesson.steps.length - 1,

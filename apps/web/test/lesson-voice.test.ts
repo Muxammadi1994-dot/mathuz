@@ -20,7 +20,7 @@ vi.mock('node:fs/promises', () => ({
 
 import { resetEnvCache } from '@/lib/env';
 import { lessonSpeech, runVoiceJob, startVoiceJob } from '@/lib/services/lesson-voice';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider, voiceProvider } from '@/lib/voice/provider';
 
 const lesson = (...say: string[]) => ({ contentJson: { steps: say.map((s) => ({ say: s })) } });
 const clips = new Set<string>();
@@ -61,6 +61,19 @@ describe('voice per language', () => {
     resetEnvCache();
     expect(voiceProvider('ru')).toBe('azure');
     expect(voiceProvider('uz')).toBe('local');
+  });
+});
+
+describe('spoken questions', () => {
+  it('are recognized by Azure even when our own voice reads the lessons', () => {
+    expect(sttProvider()).toBe('web');
+    vi.stubEnv('AZURE_SPEECH_KEY', 'k');
+    vi.stubEnv('AZURE_SPEECH_REGION', 'r');
+    resetEnvCache();
+    expect(sttProvider()).toBe('azure');
+    vi.stubEnv('TTS_PROVIDER', 'web');
+    resetEnvCache();
+    expect(sttProvider()).toBe('web');
   });
 });
 

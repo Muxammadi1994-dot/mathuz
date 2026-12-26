@@ -547,7 +547,7 @@ export function toSpeech(text: string, locale: SpeechLocale): string {
     },
   );
   if (locale === 'uz')
-    src = src
+    src = romanToUzbek(src)
       .replace(FORMULA_ENDING, (_, f: string, suffix: string) => `$${f}$${JOIN}${suffix}`)
       .replace(/\$([a-z])\$-(?=\p{L})/gu, (_, f: string) => `$${f}$${ORDINAL}`);
   const spoken = src
@@ -588,6 +588,29 @@ const FORMULA_ENDING = new RegExp(
   `\\$([^$]+)\\$(?:\\s+|-)(${UZ_FORMULA_SUFFIX})(?![\\p{L}'’ʻ])`,
   'gu',
 );
+const ROMAN = /(?<![\p{L}\d'’ʻ])(I|II|III|IV|VI|VII|VIII|IX)(?:(-)(?=\p{Ll})|(?![\p{L}'’ʻ]))/gu;
+const ROMAN_UZ: Record<string, string> = Object.fromEntries(
+  ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'].map((r, i) => [
+    r,
+    uzOrdinal(String(i + 1)),
+  ]),
+);
+/** "II chorak" → "ikkinchi chorak"; a single "I" only next to other Roman numerals ("I, II, III"). */
+function romanToUzbek(text: string): string {
+  const parts = text.split(/(\$[^$]+\$)/g);
+  const several = parts.some(
+    (p) => !p.startsWith('$') && /(?<![\p{L}'’ʻ])(II|III|IV)(?![\p{L}'’ʻ])/u.test(p),
+  );
+  return parts
+    .map((p) =>
+      p.startsWith('$')
+        ? p
+        : p.replace(ROMAN, (all, r: string, hyphen?: string) =>
+            r === 'I' && !several ? all : `${ROMAN_UZ[r]}${hyphen ? ' ' : ''}`,
+          ),
+    )
+    .join('');
+}
 const CELSIUS = { uz: 'gradus Selsiy', ru: 'градусов Цельсия', en: 'degrees Celsius' };
 
 /** Abbreviations and quantities with units, read in full ("5 km" → "besh kilometr"). */
@@ -600,18 +623,23 @@ function termsToSpeech(text: string, locale: SpeechLocale): string {
     t = t
       // "EKUB(12; 18)": a space, or the voice glues the two words together
       .replace(/\b(EKUB|EKUK)\(/g, '$1 (')
+      // school classes: "3V sinf", "5-A sinf" → "uchinchi ve sinf", "beshinchi a sinf"
+      .replace(
+        /(?<![\d.,])(\d{1,2})-?([A-Z])(?=\s+sinf)/g,
+        (_, n: string, l: string) => `${uzOrdinal(n)} ${l}`,
+      )
       // "15 000 so'm" is one number
       .replace(/(?<![\d.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)/g, (n) => n.replace(/\D/g, ''));
   for (const [re, w] of ABBREVIATIONS[locale]) t = t.replace(re, w);
   if (locale !== 'en')
     t = t
-      // functions in prose: "tg x", "sin 30°" ("sin" alone is also an Uzbek word)
+      // functions in prose: "tg x", "sin 30°" (never inside a word: "sinf" is a school class)
       .replace(
         /(?<![\p{L}'’ʻ])(arctg|arcsin|arccos|ctg|tg|lg)(?![\p{L}'’ʻ])/gu,
         (_, f: string) => COMMANDS[locale][f]!,
       )
       .replace(
-        /(?<![\p{L}'’ʻ])(sin|cos|ln)(?=\s?(?:[\d²³(]|[a-zα-ω](?![\p{L}'’ʻ])))/gu,
+        /(?<![\p{L}'’ʻ])(sin|cos|ln)(?=\s?[\d²³(]|(?:\s[a-z]|\s?[xα-ω])(?![\p{L}'’ʻ]))/gu,
         (_, f: string) => `${LEX[locale].trig[f]!} `,
       )
       // indexed names in prose: "a14", "S28", "x1" → the letter and the number apart

@@ -88,7 +88,6 @@ const ALIASES: Record<string, string> = {
   час: 'soat',
   "so'm": "so'm",
   'so‘m': "so'm",
-  "so'mlik": "so'm",
   сум: "so'm",
   руб: 'rubl',
   'руб.': 'rubl',

@@ -7,7 +7,7 @@ import { db } from '@/lib/db';
 import { resolveTopicStage, weakPrerequisites } from '@/lib/services/lesson-engine';
 import { topicSkills } from '@/lib/services/curriculum';
 import '@/lib/jobs/handlers';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider, voiceProvider } from '@/lib/voice/provider';
 import { StageAccess } from '@/components/stage/stage-access';
 import { openNotes } from '@/lib/services/review';
 import { ReviewNotes } from '@/components/review/review-notes';
@@ -37,6 +37,7 @@ export default async function TopicStage({
         lesson={lesson}
         locale={row.locale}
         voice={voiceProvider(locale)}
+        mic={sttProvider()}
         startStep={
           Number.isInteger(askedStep) && askedStep >= 0
             ? Math.min(askedStep, lesson.steps.length - 1)
@@ -73,6 +74,7 @@ export default async function TopicStage({
           lesson={lesson}
           locale={locale}
           voice={voiceProvider(locale)}
+          mic={sttProvider()}
           practiceSkillId={firstSkill}
           startStep={Math.min(
             Number.isInteger(askedStep) && askedStep >= 0 ? askedStep : resume,

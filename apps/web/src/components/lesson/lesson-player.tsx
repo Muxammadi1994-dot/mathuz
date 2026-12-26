@@ -24,11 +24,14 @@ export function LessonPlayer({
   locale,
   practiceSkillId,
   voice,
+  mic,
 }: {
   topicId: string;
   locale: string;
   practiceSkillId?: string;
   voice: VoiceProviderId;
+  /** speech recognition for spoken questions */
+  mic: VoiceProviderId;
 }) {
   const t = useTranslations('lesson');
   const ts = useTranslations('stage');
@@ -167,7 +170,7 @@ export function LessonPlayer({
           topicId={topicId}
           locale={locale}
           variant={variant}
-          extra={(set) => <MicButton locale={locale} provider={voice} onText={set} />}
+          extra={(set) => <MicButton locale={locale} provider={mic} onText={set} />}
         />
       </Card>
     </div>

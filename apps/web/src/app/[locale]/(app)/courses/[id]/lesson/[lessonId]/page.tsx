@@ -11,7 +11,7 @@ import '@/lib/jobs/handlers';
 import { StageAccess } from '@/components/stage/stage-access';
 import { openNotes } from '@/lib/services/review';
 import { ReviewNotes } from '@/components/review/review-notes';
-import { voiceProvider } from '@/lib/voice/provider';
+import { sttProvider, voiceProvider } from '@/lib/voice/provider';
 import { StagePlayerClient } from '@/components/stage/stage-loader';
 import { courseLessonProblems } from '@/lib/services/book-problems';
 
@@ -95,6 +95,7 @@ export default async function CourseLessonPage({
             lesson={content}
             locale={locale}
             voice={voiceProvider(locale)}
+            mic={sttProvider()}
             startStep={asked === null ? resume : Math.min(asked, content.steps.length - 1)}
           />
         )}

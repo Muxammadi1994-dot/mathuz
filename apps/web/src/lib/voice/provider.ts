@@ -29,3 +29,13 @@ export function voiceProvider(locale?: string): VoiceProviderId {
   if (p === 'elevenlabs' && elevenConfigured()) return 'elevenlabs';
   return 'web';
 }
+
+/**
+ * Who turns a spoken question into text. Separate from the reading voice: our own voice service only speaks, so with
+ * TTS_PROVIDER=local questions are still recognized by Azure when its key is set.
+ */
+export function sttProvider(): VoiceProviderId {
+  const p = env().TTS_PROVIDER;
+  if (p === 'mock') return 'mock';
+  return (p === 'azure' || p === 'local') && azureConfigured() ? 'azure' : 'web';
+}

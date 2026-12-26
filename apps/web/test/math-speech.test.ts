@@ -179,6 +179,22 @@ describe('numbers and endings around formulas', () => {
       "a o'n to'rt teng yigirma va es yigirma sakkiz teng olti yuz",
     );
   });
+  it('leaves ordinary words alone', () => {
+    expect(toSpeech("5-sinf o'quvchisi, 1–4-sinflar, sinf xonasi, Sinf.", 'uz')).toBe(
+      "beshinchi sinf o'quvchisi, birinchidan to'rtinchi sinflar, sinf xonasi, Sinf.",
+    );
+    expect(toSpeech('3V sinf va 5-A sinfda', 'uz')).toBe('uchinchi ve sinf va beshinchi a sinfda');
+    expect(toSpeech("1000 so'mlik tanga", 'uz')).toBe("ming so'mlik tanga");
+    expect(toSpeech('sinx, sin x, cos α', 'uz')).toBe('sinus iks, sinus iks, kosinus α');
+  });
+  it('reads Roman numerals as ordinals', () => {
+    expect(toSpeech('I, II va III chorak', 'uz')).toBe('birinchi, ikkinchi va uchinchi chorak');
+    expect(toSpeech('I ($x>0$) va II ($x<0$)', 'uz')).toBe(
+      'birinchi (iks katta nol) va ikkinchi (iks kichik nol)',
+    );
+    expect(toSpeech('II-usul', 'uz')).toBe('ikkinchi usul');
+    expect(toSpeech('I nuqta', 'uz')).toBe('i nuqta');
+  });
   it('reads functions, similarity and signs left in prose', () => {
     expect(toSpeech('tg x va sin 30°', 'uz')).toBe("tangens iks va sinus o'ttiz gradus");
     expect(latexToSpeech('\\operatorname{tg}^2 x', 'uz')).toBe('tangens kvadrat iks');
