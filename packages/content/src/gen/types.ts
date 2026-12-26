@@ -22,6 +22,14 @@ export interface Draft {
   partB?: Draft;
   /** Paired task: the whole statement "condition a) … b) …" (worked examples show it). */
   pairStem?: Localized;
+  /**
+   * Matching task (Milliy sertifikat 33–35): the other questions about the same condition. All of them
+   * list the same options (each with its own correct one first). The builder stores the members as
+   * `<id>-1`, `<id>-2`, … tagged `set:<id>` and `item:1`, `item:2`, … with one common option order.
+   */
+  set?: Draft[];
+  /** Matching task: the condition with all its questions (worked examples show it). */
+  setStem?: Localized;
 }
 
 export type Template = (rng: Rng, level: Level) => Draft;

@@ -70,6 +70,10 @@ const PAIR_TAG = /^pair:/;
  * `pair:<id>` + `part:a` / `part:b` — so b) continues a) with the same condition; the a) question is
  * taken from the task's pool when possible, else from any paired skill. Without a pair, both tasks
  * fall back to independent picks. Tasks without such a/b numbering (EGE, OGE, …) are unaffected.
+ *
+ * Matching tasks (`task.set`, Milliy sertifikat 33–35) get the items of ONE set — tags `set:<id>` +
+ * `item:1`, `item:2`, … — in order: one solid, three questions, one list of answers A–F. Set items are
+ * never given to ordinary tasks while there is anything else.
  */
 export function pickExamTasks(
   format: ExamFormat,
@@ -85,6 +89,18 @@ export function pickExamTasks(
       const pair = q.tags.find((t) => PAIR_TAG.test(t));
       if (pair) partB.set(pair, q);
     }
+  const setOf = (q: ExamBankQuestion) => q.tags.find((t) => t.startsWith('set:'));
+  const itemNo = (q: ExamBankQuestion) =>
+    Number(q.tags.find((t) => t.startsWith('item:'))?.slice(5) ?? 0);
+  const sets = new Map<string, ExamBankQuestion[]>();
+  for (const q of bank) {
+    const s = setOf(q);
+    if (s)
+      sets.set(
+        s,
+        [...(sets.get(s) ?? []), q].sort((a, b) => itemNo(a) - itemNo(b)),
+      );
+  }
   const pairOf = (q: ExamBankQuestion) => q.tags.find((t) => PAIR_TAG.test(t));
   return format.parts.map((part) => {
     const tasks: ExamSection['tasks'] = [];
@@ -96,6 +112,7 @@ export function pickExamTasks(
       const score = (q: ExamBankQuestion, difficulty = task.difficulty ?? 3) =>
         (pool.has(q.skillId) ? 0 : 100) +
         (TYPE_MATCH[task.type].includes(q.type) ? 0 : 20) +
+        (setOf(q) && !task.set ? 1000 : 0) +
         Math.abs(q.difficulty - difficulty) * 5 +
         random() * 4;
       const best = (qs: ExamBankQuestion[], difficulty?: number) =>
@@ -111,6 +128,22 @@ export function pickExamTasks(
       if (pre) {
         tasks.push({ no: task.no, points: task.points, questionId: pre });
         continue;
+      }
+      if (task.set) {
+        const group = part.tasks.filter((t) => t.set === task.set && !reserved.has(t.no));
+        const first = best(
+          [...sets.values()]
+            .filter((qs) => qs.length >= group.length && qs.every((q) => !used.has(q.id)))
+            .map((qs) => qs[0]!),
+        );
+        if (first) {
+          sets.get(setOf(first)!)!.forEach((q, i) => {
+            used.add(q.id);
+            if (group[i]) reserved.set(group[i].no, q.id);
+          });
+          tasks.push({ no: task.no, points: task.points, questionId: first.id });
+          continue;
+        }
       }
       const m = /^(\d+)a$/.exec(task.no);
       const bTask = m ? byNo.get(`${m[1]}b`) : undefined;

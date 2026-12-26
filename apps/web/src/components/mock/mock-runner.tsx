@@ -7,6 +7,7 @@ import { Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { QuestionView } from '@/components/practice/question-view';
+import { MatchingSet } from '@/components/mock/matching-set';
 import { cn, taskLabel } from '@/lib/utils';
 import type { PublicQuestion } from '@/lib/services/practice';
 import { saveMockAnswerAction, submitMockModuleAction } from '@/app/[locale]/(app)/mock/actions';
@@ -52,6 +53,14 @@ export function MockRunner({
   const [pending, start] = useTransition();
   const submitted = useRef(false);
   const q = questions[i]!;
+  // a matching task (Milliy sertifikat 33–35) is answered on one screen: [from, to] of its questions
+  let from = i;
+  let to = i;
+  if (q.set) {
+    while (from > 0 && questions[from - 1]!.set === q.set) from--;
+    while (to < questions.length - 1 && questions[to + 1]!.set === q.set) to++;
+  }
+  const label = (n: number) => (taskLabels?.[n] ? taskLabel(taskLabels[n]) : String(n + 1));
 
   const save = useCallback(
     (qid: string, v: string) => void saveAction(resultId, qid, v).catch(() => {}),
@@ -77,9 +86,9 @@ export function MockRunner({
     return () => clearInterval(id);
   }, [deadline, submit]);
 
-  const setAnswer = (v: string) => {
-    setResponses((r) => ({ ...r, [q.id]: v }));
-    if (q.type === 'multiple_choice') save(q.id, v);
+  const setAnswer = (v: string, target: PublicQuestion = q) => {
+    setResponses((r) => ({ ...r, [target.id]: v }));
+    if (target.type === 'multiple_choice') save(target.id, v);
   };
   const go = (n: number) => {
     if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
@@ -106,40 +115,51 @@ export function MockRunner({
           <button
             key={x.id}
             onClick={() => go(n)}
-            aria-label={t('question', { n: n + 1 })}
+            aria-label={t('question', { n: label(n) })}
             aria-current={n === i ? 'step' : undefined}
             className={cn(
               'h-8 min-w-8 rounded-md border px-1 text-xs',
-              n === i
+              n >= from && n <= to
                 ? 'border-primary bg-primary text-primary-foreground'
                 : (responses[x.id] ?? '').trim()
                   ? 'border-primary/40 bg-accent'
                   : 'border-border',
             )}
           >
-            {taskLabels?.[n] ? taskLabel(taskLabels[n]) : n + 1}
+            {label(n)}
           </button>
         ))}
       </nav>
       <Card className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          {t('question', { n: taskLabels?.[i] ? taskLabel(taskLabels[i]) : i + 1 })}
+          {t('question', { n: to > from ? `${label(from)}–${label(to)}` : label(i) })}
         </p>
-        <QuestionView
-          key={q.id}
-          q={q}
-          value={responses[q.id] ?? ''}
-          onChange={setAnswer}
-          disabled={pending}
-        />
+        {to > from ? (
+          <MatchingSet
+            key={q.set}
+            questions={questions.slice(from, to + 1)}
+            labels={questions.slice(from, to + 1).map((_, k) => label(from + k))}
+            responses={responses}
+            onChange={(x, v) => setAnswer(v, x)}
+            disabled={pending}
+          />
+        ) : (
+          <QuestionView
+            key={q.id}
+            q={q}
+            value={responses[q.id] ?? ''}
+            onChange={(v) => setAnswer(v)}
+            disabled={pending}
+          />
+        )}
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => go(Math.max(0, i - 1))} disabled={i === 0}>
+          <Button variant="outline" onClick={() => go(Math.max(0, from - 1))} disabled={from === 0}>
             ←
           </Button>
           <Button
             variant="outline"
-            onClick={() => go(Math.min(questions.length - 1, i + 1))}
-            disabled={i === questions.length - 1}
+            onClick={() => go(Math.min(questions.length - 1, to + 1))}
+            disabled={to === questions.length - 1}
             data-testid="mock-next"
           >
             →

@@ -29,6 +29,8 @@ export interface ExamTask {
   /** concept ids (or "grade:a-b" / "area:x" selectors) the task draws from */
   pool: string[];
   difficulty?: number;
+  /** matching tasks with the same `set` take the questions of one set (`set:` tag) in order */
+  set?: string;
 }
 
 export interface ExamPart {
@@ -294,6 +296,15 @@ export const PROGRAMS: ProgramDef[] = [
                 11,
                 ['ms-exp-log', 'ms-trigonometry', 'ms-functions-derivative', 'ms-stereometry'],
               ],
+              [
+                'ms-solid-sets',
+                'Moslashtirish (33–35): bitta jism, uch savol, A–F javoblar',
+                'Соответствие (33–35): одно тело, три вопроса, ответы A–F',
+                'Matching (33–35): one solid, three questions, answers A–F',
+                'geometry',
+                11,
+                ['ms-stereometry'],
+              ],
             ],
           },
         ],
@@ -305,12 +316,28 @@ export const PROGRAMS: ProgramDef[] = [
         {
           id: 'p1',
           title: ['Yopiq topshiriqlar', 'Закрытые задания', 'Closed tasks'],
-          tasks: rep(35, (i) => ({
+          tasks: rep(32, (i) => ({
             no: String(i + 1),
             points: 1,
             type: 'mc',
             pool: [i < 12 ? 'grade:5-7' : i < 26 ? 'grade:7-9' : 'grade:10-11'],
             difficulty: i < 12 ? 2 : i < 26 ? 3 : 4,
+          })),
+        },
+        {
+          id: 'pm',
+          title: [
+            'Moslashtirish: bitta jism, uch savol (A–F)',
+            'Соответствие: одно тело, три вопроса (A–F)',
+            'Matching: one solid, three questions (A–F)',
+          ],
+          tasks: rep(3, (i) => ({
+            no: String(33 + i),
+            points: 1,
+            type: 'mc',
+            pool: ['ms-solid-sets'],
+            difficulty: 4,
+            set: '33-35',
           })),
         },
         {

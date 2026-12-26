@@ -91,7 +91,11 @@ for (const f of files) {
           if (!q.solutionSteps[l].length) errors.push(`${q.id}: steps.${l}`);
         if (q.type === 'multiple_choice') {
           const t = q.choices!.map((c) => JSON.stringify(c.text));
-          if (new Set(t).size !== 4) errors.push(`${q.id}: options not distinct`);
+          if (
+            t.length !== (q.tags.some((x) => x.startsWith('set:')) ? 6 : 4) ||
+            new Set(t).size !== t.length
+          )
+            errors.push(`${q.id}: options not distinct`);
         }
         errors.push(...lintQuestion(q));
         const text = JSON.stringify([q.stem, q.solutionSteps, q.hints, q.choices ?? []]);

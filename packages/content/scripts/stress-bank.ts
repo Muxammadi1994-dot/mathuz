@@ -37,7 +37,10 @@ for (const f of args) {
             if (!checkAnswer(q.answerCheck, q.answer).correct) errors.push(`${id}: self-check`);
             if (q.type === 'multiple_choice') {
               const t = q.choices!.map((c) => JSON.stringify(c.text));
-              if (new Set(t).size !== 4)
+              if (
+                t.length !== (q.tags.some((x) => x.startsWith('set:')) ? 6 : 4) ||
+                new Set(t).size !== t.length
+              )
                 errors.push(`${id}: options not distinct ${t.join(' | ')}`);
             }
             for (const e of lintQuestion(q))

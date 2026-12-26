@@ -5,7 +5,7 @@ import { LEVEL_DIFFICULTY, type Draft, type Level, type SkillDef, type UnitDef }
 
 export const LEVELS: Level[] = ['easy', 'medium', 'hard'];
 export const QUESTIONS_PER_LEVEL = 5;
-const LETTERS = ['A', 'B', 'C', 'D'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export interface GeneratedQuestion extends Question {
   /** Independent SymPy expression used by the verifier to re-compute the answer (not stored in DB). */
@@ -27,12 +27,16 @@ export function draftToQuestion(
   level: Level,
   idx: number,
   rng: Rng,
+  /** Matching task: the option order shared by its questions. */
+  shared?: string[],
 ): GeneratedQuestion {
   let choices: Question['choices'];
   let answer = d.answer;
   let check = d.check;
   if (d.type === 'multiple_choice' && d.options) {
-    const order = rng.shuffle(d.options.map((_, i) => i));
+    const order = shared
+      ? shared.map((o) => d.options!.indexOf(o))
+      : rng.shuffle(d.options.map((_, i) => i));
     choices = order.map((oi, pos) => ({
       id: LETTERS[pos] as string,
       text: localizeOption(parseOption(d.options![oi] as string)),
@@ -63,7 +67,7 @@ export function draftToQuestion(
 /**
  * A draft as stored questions: one question, or two for a paired task (`partB`): ids `<id>a` /
  * `<id>b`, tags `pair:<id>` + `part:a` / `part:b`, so the exam builder can give task "Nb" the partner
- * of "Na".
+ * of "Na". A matching task (`set`) becomes one question per item with a common option order.
  */
 export function draftToQuestions(
   d: Draft & { verify?: string; verifyTarget?: string },
@@ -72,6 +76,13 @@ export function draftToQuestions(
   idx: number,
   rng: Rng,
 ): GeneratedQuestion[] {
+  if (d.set) {
+    const shared = rng.shuffle(d.options ?? []);
+    return [d, ...d.set].map((m, i) => {
+      const q = draftToQuestion(m, skillId, level, idx, rng, shared);
+      return { ...q, id: `${q.id}-${i + 1}`, tags: [...q.tags, `set:${q.id}`, `item:${i + 1}`] };
+    });
+  }
   const q = draftToQuestion(d, skillId, level, idx, rng);
   if (!d.partB) return [q];
   const b = draftToQuestion(d.partB, skillId, level, idx, rng);
@@ -139,6 +150,7 @@ function rawWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[]
       const d = skill.templates[level](new Rng(`${skill.id}:example:${level}:${i}`), level);
       if (avoid.has(d.stem.en)) continue;
       if (d.partB) return pairExample(d, d.partB);
+      if (d.set) return setExample(d, new Rng(`${skill.id}:example-order:${level}`));
       let answer = d.answer;
       let problem = d.stem;
       if (d.type === 'multiple_choice' && d.options) {
@@ -189,6 +201,33 @@ function pairExample(a: Draft, b: Draft): WorkedExample {
     answer: ans.en,
     // per-language labels and decimal comma (localizeExample localizes the numbers)
     answerLocalized: ans,
+  };
+}
+
+/** A matching task as one worked example: the condition, its questions, the options A–F, "1 — C, …". */
+function setExample(d: Draft, rng: Rng): WorkedExample {
+  const members = [d, ...(d.set ?? [])];
+  const options = rng.shuffle(d.options ?? []);
+  const list = (l: keyof Localized) =>
+    options
+      .map((o, i) => {
+        const v = parseOption(o);
+        return `(${LETTERS[i]}) ${typeof v === 'string' ? v : v[l]}`;
+      })
+      .join('  ');
+  const stem = d.setStem ?? d.stem;
+  const steps = (l: keyof Localized) =>
+    members.flatMap((m, k) => m.steps[l].map((s, i) => (i === 0 ? `${k + 1}) ${s}` : s)));
+  return {
+    problem: {
+      uz: `${stem.uz} ${list('uz')}`,
+      ru: `${stem.ru} ${list('ru')}`,
+      en: `${stem.en} ${list('en')}`,
+    },
+    steps: { uz: steps('uz'), ru: steps('ru'), en: steps('en') },
+    answer: members
+      .map((m, k) => `${k + 1} — ${LETTERS[options.indexOf(m.options![0]!)]}`)
+      .join(', '),
   };
 }
 

@@ -22,6 +22,8 @@ export interface PublicQuestion {
   difficulty: number;
   stem: string;
   choices?: { id: string; text: string }[];
+  /** matching task (exam format 33–35): questions with the same set share a condition and the answers */
+  set?: string;
 }
 
 export function toPublic(q: Question, locale: string): PublicQuestion {
@@ -33,6 +35,7 @@ export function toPublic(q: Question, locale: string): PublicQuestion {
     difficulty: q.difficulty,
     stem: loc(q.stem, locale),
     choices: choices?.map((c) => ({ id: c.id, text: loc(c.text, locale) })),
+    set: q.tags.find((x) => x.startsWith('set:')),
   };
 }
 
