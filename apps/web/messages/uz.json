@@ -1680,5 +1680,16 @@
     "saved": "Saqlandi",
     "missing": "Rekvizitlar saqlandi, lekin oferta e’lon qilinmadi. Avval bularni to‘ldiring: {fields}.",
     "error": "Saqlanmadi. «{field}» noto‘g‘ri yozilgan: STIR — 9 raqam, JShShIR — 14, hisob raqami — 20, MFO — 5 ta raqam."
+  },
+  "renewal": {
+    "soon": "«{plan}» obunasi {date} da tugaydi",
+    "soonChild": "{name}: «{plan}» obunasi {date} da tugaydi",
+    "ended": "«{plan}» obunasi tugadi ({date})",
+    "endedChild": "{name}: «{plan}» obunasi tugadi ({date})",
+    "hint": "Hozir uzaytirsangiz, yangi 30 kun qolgan kunlarga qo'shiladi.",
+    "endedHint": "Natijalar va o'quv yo'li saqlangan — uzaytirsangiz, kelgan joydan davom etadi.",
+    "extend": "Uzaytirish",
+    "pay": "To'lash",
+    "choose": "Tarif tanlash"
   }
 }

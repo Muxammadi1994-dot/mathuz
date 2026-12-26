@@ -6,6 +6,7 @@ import { loc } from '../utils';
 import { PROVIDER_NAMES, manualOffered, type OnlineProvider } from '../payments';
 import { PAID } from '../payments/order';
 import { paymentContact } from '../settings';
+import { DAY_MS, endingPlans } from '../services/renewals';
 import { weeklyReport } from '../services/family';
 import { sendMessage, TelegramError } from './api';
 
@@ -116,6 +117,23 @@ const TXT = {
     ru: (n: string) => `Новый учитель ждёт подтверждения: ${n}.`,
     en: (n: string) => `A new teacher is waiting for approval: ${n}.`,
   },
+  planSoon: {
+    uz: (plan: string, date: string, child: string) =>
+      `${child ? `${child}: ` : ''}«${plan}» obunasi ${date} da tugaydi. Hozir uzaytirsangiz, yangi 30 kun qolgan kunlarga qo'shiladi.`,
+    ru: (plan: string, date: string, child: string) =>
+      `${child ? `${child}: подписка` : 'Подписка'} «${plan}» заканчивается ${date}. Если продлить сейчас, новые 30 дней прибавятся к оставшимся.`,
+    en: (plan: string, date: string, child: string) =>
+      `${child ? `${child}: the` : 'The'} “${plan}” plan ends on ${date}. If you extend now, the new 30 days are added to the days left.`,
+  },
+  planEnded: {
+    uz: (plan: string, _date: string, child: string) =>
+      `${child ? `${child}: ` : ''}«${plan}» obunasi tugadi. Natijalar va o'quv yo'li saqlangan — uzaytirsangiz, kelgan joydan davom etadi.`,
+    ru: (plan: string, _date: string, child: string) =>
+      `${child ? `${child}: подписка` : 'Подписка'} «${plan}» закончилась. Результаты и учебный путь сохранены — после продления можно продолжить с того же места.`,
+    en: (plan: string, _date: string, child: string) =>
+      `${child ? `${child}: the` : 'The'} “${plan}” plan has ended. Results and the study path are kept — extend it and carry on from the same place.`,
+  },
+  planBtn: { uz: 'Uzaytirish', ru: 'Продлить', en: 'Extend' },
   adminBtn: { uz: 'Ochish', ru: 'Открыть', en: 'Open' },
   scheduleBtn: { uz: 'Jadval', ru: 'Расписание', en: 'Schedule' },
   unmarked: {
@@ -430,6 +448,61 @@ async function adminRequests(now: Date) {
   return n;
 }
 
+/**
+ * Paid plans that end soon (3 days and 1 day before) or have just ended: the student and their parents are told
+ * once per stage, in the daytime. The keys carry the end date, so an extended plan starts afresh.
+ */
+async function planEnding(now: Date) {
+  const c = schoolClock(now);
+  if (c.hour < 10 || c.hour >= 20) return 0;
+  const linked = new Map((await linkedUsers(['student', 'parent'])).map((p) => [p.userId, p]));
+  if (!linked.size) return 0;
+  const parentIds = [...linked.values()].filter((p) => p.role === 'parent').map((p) => p.userId);
+  const kids = parentIds.length
+    ? await db.parentChild.findMany({ where: { parentId: { in: parentIds } } })
+    : [];
+  const students = [...linked.values()].filter((p) => p.role === 'student').map((p) => p.userId);
+  const plans = await endingPlans([...new Set([...students, ...kids.map((k) => k.childId)])], now);
+  if (!plans.length) return 0;
+  const names = new Map(
+    (
+      await db.profile.findMany({
+        where: { userId: { in: plans.map((p) => p.userId) } },
+        select: { userId: true, displayName: true },
+      })
+    ).map((p) => [p.userId, p.displayName]),
+  );
+  let n = 0;
+  for (const x of plans) {
+    const left = x.validUntil.getTime() - now.getTime();
+    // an old end date (the bot was off, or the chat was linked later) is not news any more
+    if (x.ended && left < -2 * DAY_MS) continue;
+    const stage = x.ended ? 'end' : left <= DAY_MS ? '1' : '3';
+    const to = [x.userId, ...kids.filter((k) => k.childId === x.userId).map((k) => k.parentId)];
+    for (const id of to) {
+      const p = linked.get(id);
+      if (!p) continue;
+      const l = lang(p.locale);
+      const child = p.role === 'parent' ? (names.get(x.userId) ?? '') : '';
+      const text = TXT[x.ended ? 'planEnded' : 'planSoon'][l](
+        loc(x.product.title, l),
+        formatDate(x.validUntil, l),
+        child,
+      );
+      if (
+        await once(`planend:${x.id}:${x.validUntil.toISOString()}:${stage}:${id}`, p.chatId, () =>
+          sendMessage(p.chatId, text, {
+            text: TXT.planBtn[l],
+            url: url(l, `/plans${child ? `?child=${x.userId}` : ''}`),
+          }),
+        )
+      )
+        n++;
+    }
+  }
+  return n;
+}
+
 /** One round of Telegram notifications (the worker runs it every few minutes). */
 export async function runNotifications(now = new Date()) {
   return {
@@ -439,6 +512,7 @@ export async function runNotifications(now = new Date()) {
     monthly: await monthlyParents(now),
     lessonsSoon: await lessonsSoon(now),
     unmarked: await unmarkedAttendance(now),
+    planEnding: await planEnding(now),
     admin: await adminRequests(now),
   };
 }

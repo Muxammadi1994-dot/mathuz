@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/dates';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { AddChildForm } from '@/components/parent/add-child-form';
+import { RenewalNotice } from '@/components/plans/renewal-notice';
 import { pageTitle } from '@/lib/page-title';
 import { ChildPasswordForm } from '@/components/account/child-password-form';
 
@@ -24,6 +25,10 @@ export default async function ParentHome({ params }: { params: Promise<{ locale:
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('parent.title')}</h1>
+      <RenewalNotice
+        students={children.map((c) => ({ id: c.id, name: c.profile?.displayName }))}
+        locale={locale}
+      />
       {children.length === 0 && <p className="text-muted-foreground">{t('parent.none')}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         {children.map((c, i) => {

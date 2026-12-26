@@ -18,6 +18,11 @@ vi.mock('../src/lib/services/family', () => ({
     return { name: 'Aziz', questions: 40, accuracy: 0.8, activeDays: 12 };
   }),
 }));
+let ending: unknown[] = [];
+vi.mock('../src/lib/services/renewals', () => ({
+  DAY_MS: 86_400_000,
+  endingPlans: vi.fn(async () => ending),
+}));
 vi.mock('../src/lib/env', () => ({
   env: () => ({ NEXT_PUBLIC_APP_URL: 'https://onlinemath.uz' }),
 }));
@@ -42,7 +47,7 @@ vi.mock('../src/lib/db', () => ({
     profile: {
       findMany: vi.fn(async ({ where }: { where: { role?: { in: string[] } } }) => {
         const role = where.role;
-        if (!role) return newStaff;
+        if (!role) return 'userId' in where ? [{ userId: 's1', displayName: 'Jasur' }] : newStaff;
         return [
           { userId: 't1', role: 'teacher', locale: 'uz', displayName: 'T', onboarded: true },
           { userId: 's1', role: 'student', locale: 'en', displayName: 'S', onboarded: true },
@@ -55,7 +60,7 @@ vi.mock('../src/lib/db', () => ({
     payment: { findMany: vi.fn(async () => payments) },
     appSetting: { findUnique: vi.fn(async () => null) },
     assignment: { findMany: vi.fn(async () => []) },
-    parentChild: { findMany: vi.fn(async () => [{ childId: 'c1' }]) },
+    parentChild: { findMany: vi.fn(async () => [{ parentId: 'p1', childId: 's1' }]) },
     teacherSlot: {
       findMany: vi.fn(async ({ where }: { where: { startsAt?: unknown; endsAt?: unknown } }) =>
         (slots as { kind: string }[]).filter((s) =>
@@ -71,6 +76,7 @@ import { runNotifications } from '../src/lib/telegram/notify';
 beforeEach(() => {
   requests = [];
   payments = [];
+  ending = [];
   newStaff = [];
   sent.length = 0;
   keys.clear();
@@ -165,5 +171,37 @@ describe('administrator', () => {
     expect((await runNotifications(now)).admin).toBe(1);
     expect(sent.at(-1)!.text).toMatch(/Payme.*Jasur.*Mustaqil/);
     expect((await runNotifications(now)).admin).toBe(0);
+  });
+});
+
+describe('a paid plan about to end', () => {
+  const plan = (iso: string, ended = false) => ({
+    id: 'up1',
+    userId: 's1',
+    validUntil: new Date(iso),
+    ended,
+    product: { title: { uz: 'Mustaqil', ru: 'Самостоятельно', en: 'Self-study' } },
+  });
+  it('the student and the parent hear once at each stage, in the daytime', async () => {
+    slots = [];
+    ending = [plan('2026-11-23T09:00:00Z')];
+    expect((await runNotifications(new Date('2026-11-20T18:30:00Z'))).planEnding).toBe(0); // 23:30
+    const day3 = new Date('2026-11-20T10:00:00Z');
+    expect((await runNotifications(day3)).planEnding).toBe(2);
+    expect(sent.find((m) => m.chatId === 'S')!.text).toMatch(/^the “Self-study” plan ends on/i);
+    expect(sent.find((m) => m.chatId === 'P')!.text).toMatch(/^Jasur: подписка «Самостоятельно»/);
+    expect((await runNotifications(new Date('2026-11-21T10:00:00Z'))).planEnding).toBe(0);
+    expect((await runNotifications(new Date('2026-11-22T10:00:00Z'))).planEnding).toBe(2);
+    ending = [plan('2026-11-23T09:00:00Z', true)];
+    expect((await runNotifications(new Date('2026-11-23T10:00:00Z'))).planEnding).toBe(2);
+    expect(sent.at(-1)!.text).toContain('закончилась');
+    // extended: the new end date starts afresh
+    ending = [plan('2026-12-23T09:00:00Z')];
+    expect((await runNotifications(new Date('2026-12-21T10:00:00Z'))).planEnding).toBe(2);
+  });
+  it('an end long past is not news', async () => {
+    slots = [];
+    ending = [plan('2026-11-15T09:00:00Z', true)];
+    expect((await runNotifications(new Date('2026-11-20T10:00:00Z'))).planEnding).toBe(0);
   });
 });

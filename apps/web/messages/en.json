@@ -1680,5 +1680,16 @@
     "saved": "Saved",
     "missing": "The details are saved, but the offer is not published. Fill these in first: {fields}.",
     "error": "Not saved. “{field}” is not valid: STIR has 9 digits, JShShIR 14, the account 20, the MFO 5."
+  },
+  "renewal": {
+    "soon": "The “{plan}” plan ends on {date}",
+    "soonChild": "{name}: the “{plan}” plan ends on {date}",
+    "ended": "The “{plan}” plan has ended ({date})",
+    "endedChild": "{name}: the “{plan}” plan has ended ({date})",
+    "hint": "If you extend now, the new 30 days are added to the days left.",
+    "endedHint": "Results and the study path are kept — extend the plan and carry on from the same place.",
+    "extend": "Extend",
+    "pay": "Pay",
+    "choose": "Choose a plan"
   }
 }

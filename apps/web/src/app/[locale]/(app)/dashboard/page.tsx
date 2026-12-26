@@ -1,3 +1,4 @@
+import { RenewalNotice } from '@/components/plans/renewal-notice';
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
@@ -94,6 +95,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('dashboard.hello', { name: user.displayName })}</h1>
+      {user.role === 'student' && <RenewalNotice students={[{ id: user.id }]} locale={locale} />}
       {resume && (
         <Link
           href={`/stage/topic/${resume.topicId}`}
