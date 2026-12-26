@@ -65,7 +65,8 @@
     "earnings": "Hisobim",
     "analytics": "Analitika",
     "promo": "Promokodlar",
-    "payments": "To'lovlar"
+    "payments": "To'lovlar",
+    "legal": "Oferta va rekvizitlar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -350,7 +351,8 @@
     },
     "confirmUnanswered": "{n} ta savolga hali javob berilmagan. Baribir yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
     "confirmAll": "Barcha savollarga javob berdingiz. Yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
-    "keepWorking": "Davom etish"
+    "keepWorking": "Davom etish",
+    "matching": "Har bir savolga A–F javoblardan mosini tanlang. Uchta javob ortiqcha."
   },
   "plan": {
     "title": "Bugun: {minutes} daqiqa, {count} mavzu",
@@ -1311,7 +1313,23 @@
     "terms": "Foydalanish shartlari",
     "updated": "Oxirgi yangilanish: {date}",
     "operator": "Xizmat egasi",
-    "contact": "Murojaat uchun"
+    "contact": "Murojaat uchun",
+    "offer": "Ommaviy oferta",
+    "refund": "Pul qaytarish qoidalari",
+    "inForce": "{date} dan amal qiladi",
+    "draft": "Qoralama: bu sahifani hozircha faqat administrator ko‘radi.",
+    "openAdmin": "Rekvizitlar va e’lon qilish",
+    "accept": "To‘lov qilish bilan siz <offer>ommaviy oferta</offer> va <refund>pul qaytarish qoidalari</refund>ni qabul qilasiz.",
+    "fields": {
+      "name": "Tashkilot yoki tadbirkor nomi",
+      "inn": "STIR yoki JShShIR",
+      "address": "Manzil",
+      "phone": "Telefon",
+      "email": "E-pochta",
+      "account": "Hisob raqami",
+      "bank": "Bank",
+      "mfo": "MFO"
+    }
   },
   "pending": {
     "title": "Hisobingiz tasdiqlanishi kutilmoqda",
@@ -1649,5 +1667,18 @@
     "refundHint": "Payme'da pul qaytarilsa, obuna o'zi o'chadi. Click'da avval Click kabinetida pulni qaytaring, keyin shu yerda «Pul qaytarildi»ni bosing — obunaning shu to'lovga tegishli 30 kuni olib tashlanadi.",
     "deleted": "o'chirilgan hisob",
     "refundAsk": "Click kabinetida pul qaytarildimi? Obunaning shu to'lovga tegishli 30 kuni olib tashlanadi."
+  },
+  "adminLegal": {
+    "title": "Oferta va rekvizitlar",
+    "texts": "Oferta va pul qaytarish qoidalari",
+    "live": "E’lon qilingan",
+    "draft": "Qoralama",
+    "textsHint": "Matnlar qoralama: e’lon qilishdan oldin yuristga ko‘rsating. E’lon qilinmaguncha ularni faqat siz ko‘rasiz. E’lon qilingach, havola saytning pastida, profilda va to‘lov sahifasida chiqadi.",
+    "operator": "Xizmat egasining rekvizitlari",
+    "publish": "Matnlar yurist bilan tekshirildi — hammaga e’lon qilinsin",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "missing": "Rekvizitlar saqlandi, lekin oferta e’lon qilinmadi. Avval bularni to‘ldiring: {fields}.",
+    "error": "Saqlanmadi. «{field}» noto‘g‘ri yozilgan: STIR — 9 raqam, JShShIR — 14, hisob raqami — 20, MFO — 5 ta raqam."
   }
 }

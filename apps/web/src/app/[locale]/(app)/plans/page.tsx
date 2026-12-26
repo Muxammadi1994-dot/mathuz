@@ -17,6 +17,7 @@ import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import { loc } from '@/lib/utils';
 import { listChildren } from '@/lib/services/family';
+import { OfferNote } from '@/components/legal/offer-links';
 import { PaymentDetails } from '@/components/plans/payment-details';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -191,6 +192,7 @@ export default async function PlansPage({
             })}
           </ul>
           {online && <p className="text-sm text-muted-foreground">{t('payHint')}</p>}
+          <OfferNote />
           {manual && (
             <>
               {online && <p className="text-sm font-medium">{t('orTransfer')}</p>}

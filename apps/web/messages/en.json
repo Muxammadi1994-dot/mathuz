@@ -65,7 +65,8 @@
     "earnings": "Earnings",
     "analytics": "Analytics",
     "promo": "Promo codes",
-    "payments": "Payments"
+    "payments": "Payments",
+    "legal": "Offer and details"
   },
   "roles": {
     "student": "Student",
@@ -350,7 +351,8 @@
     },
     "confirmUnanswered": "{n} questions are still unanswered. Finish anyway? You cannot change your answers afterwards.",
     "confirmAll": "You answered every question. Finish? You cannot change your answers afterwards.",
-    "keepWorking": "Keep working"
+    "keepWorking": "Keep working",
+    "matching": "Choose the matching answer A–F for each question. Three answers are extra."
   },
   "plan": {
     "title": "Today: {minutes} min, {count} topics",
@@ -1311,7 +1313,23 @@
     "terms": "Terms of use",
     "updated": "Last updated: {date}",
     "operator": "Operator",
-    "contact": "Contact"
+    "contact": "Contact",
+    "offer": "Public offer",
+    "refund": "Refund rules",
+    "inForce": "In force from {date}",
+    "draft": "Draft: only the administrator can see this page for now.",
+    "openAdmin": "Details and publishing",
+    "accept": "By paying you accept the <offer>public offer</offer> and the <refund>refund rules</refund>.",
+    "fields": {
+      "name": "Company or entrepreneur",
+      "inn": "Tax number (STIR or JShShIR)",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "E-mail",
+      "account": "Bank account",
+      "bank": "Bank",
+      "mfo": "Bank code (MFO)"
+    }
   },
   "pending": {
     "title": "Your account is waiting for approval",
@@ -1649,5 +1667,18 @@
     "refundHint": "A refund in Payme turns the plan off by itself. For Click, first return the money in the Click account, then press “Money returned” here — the 30 days of this payment are taken back.",
     "deleted": "deleted account",
     "refundAsk": "Has the money been returned in the Click account? The 30 days of this payment will be taken back."
+  },
+  "adminLegal": {
+    "title": "Offer and details",
+    "texts": "Offer and refund rules",
+    "live": "Published",
+    "draft": "Draft",
+    "textsHint": "These are drafts: show them to a lawyer before publishing. Until then only you can see them. Once published, links appear in the site footer, the profile and the payment page.",
+    "operator": "Details of the service owner",
+    "publish": "The texts were checked with a lawyer — publish them for everyone",
+    "save": "Save",
+    "saved": "Saved",
+    "missing": "The details are saved, but the offer is not published. Fill these in first: {fields}.",
+    "error": "Not saved. “{field}” is not valid: STIR has 9 digits, JShShIR 14, the account 20, the MFO 5."
   }
 }

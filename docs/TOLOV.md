@@ -73,3 +73,14 @@ ssh vm-user@77.83.192.50 "cd ~/mathuz && docker compose -f deploy/docker-compose
 Kod `apps/web/src/lib/payments/` da: Payme'ning rasmiy PHP namunasi va Click'ning rasmiy PHP kutubxonasi asosida.
 Testlar `e2e/payments.spec.ts` da ikkala tizim rolini o'ynaydi. Click'da takroriy Complete'ga rasmiy kutubxonadagidek
 `-4 Already paid` qaytadi; ulanish sinovida Click boshqa javob kutsa, `click.ts` dagi `complete` o'zgartiriladi.
+
+## Oferta va pul qaytarish qoidalari
+
+Payme va Click shartnoma paytida saytda ommaviy oferta va rekvizitlar bo'lishini so'rashi mumkin. Matnlarning
+qoralamasi tayyor (uch tilda, `/offer` va `/refund`).
+
+1. Admin → **Oferta va rekvizitlar** sahifasida tashkilot nomi, STIR, manzil, telefon (va hisob raqami, bank, MFO)
+   ni to'ldiring.
+2. Matnlarni yuristga ko'rsating. Ayniqsa qarang: 3 kunlik to'liq qaytarish, qisman qaytarish hisobi, 10 ish kuni.
+3. «E'lon qilinsin» ni belgilab saqlang. Shundan keyin havolalar saytning pastida, profilda va to'lov tugmalari
+   yonida chiqadi. Belgini olib tashlasangiz, sahifalar yana yopiladi.

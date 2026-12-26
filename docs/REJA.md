@@ -59,7 +59,7 @@ Uchta mustaqil tekshiruv natijasi (UX, metodika, texnik). Ularning asosida tuzil
 ### 5-bosqich. Huquqiy va bolalar xavfsizligi
 - [x] Maxfiylik siyosati va foydalanish shartlari (loyiha), ro'yxatdan o'tishda rozilik, hisobni o'chirish
 - [x] Ustozlarni tasdiqlash (yangi ustoz admin tasdiqlaguncha bolalar bilan ishlay olmaydi)
-- [ ] Yurist ko'rib chiqishi (ZRU-547, ma'lumotlar lokalizatsiyasi); `SUPPORT_EMAIL`, `LEGAL_OPERATOR` ni to'ldirish
+- [ ] Yurist ko'rib chiqishi (ZRU-547, ma'lumotlar lokalizatsiyasi, oferta va pul qaytarish qoidalari); rekvizitlarni Admin → «Oferta va rekvizitlar» da to'ldirish
 - [x] Butun sayt uchun Content-Security-Policy; skriptlar faqat har so'rovga yangi nonce bilan (`'strict-dynamic'`), kiritilgan inline skript va ishlovchilar bloklanadi
 
 ### 6-bosqich. Ishga tushirish

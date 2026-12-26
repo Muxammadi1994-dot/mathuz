@@ -11,6 +11,7 @@ import { aiLimitFor, effectiveTier } from '@/lib/plans';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ChangePasswordForm } from './change-password-form';
+import { OfferLinks } from '@/components/legal/offer-links';
 import { DeleteAccountForm } from './delete-account-form';
 import { Button } from '@/components/ui/button';
 import { botConfigured } from '@/lib/telegram/api';
@@ -149,6 +150,7 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
           <Link href="/terms" className="text-primary underline underline-offset-2">
             {t('legal.terms')}
           </Link>
+          <OfferLinks before=" · " />
         </p>
         <DeleteAccountForm hasPassword={!!account.passwordHash} />
       </Card>

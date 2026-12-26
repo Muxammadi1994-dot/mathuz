@@ -81,6 +81,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/admin/usage', key: 'usage', icon: 'wallet' },
             { href: '/admin/products', key: 'products', icon: 'tags' },
             { href: '/admin/payments', key: 'payments', icon: 'wallet' },
+            { href: '/admin/legal', key: 'legal', icon: 'file' },
             { href: '/admin/promo', key: 'promo', icon: 'tags' },
             { href: '/admin/users', key: 'users', icon: 'userCog', primary: true },
             { href: '/admin/teachers', key: 'teachers', icon: 'users' },

@@ -11,7 +11,7 @@
 | To'lov | ❌ stub | Payme/Click yo'q; admin qo'lda tasdiqlaydi; faqat UZS |
 | Tashqi servislar (Claude, Azure TTS, LiveKit) | ⚠️ kod bor, haqiqiy kalit bilan sinalmagan | |
 | O'zbekcha ovoz | ✅ Gapiring ulandi (CC BY 4.0, tijoratga ruxsat) | serverda yoqish qoldi: `deploy/enable-voice.sh` |
-| Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 moslashtirish yo'q; attestatsiya treki umuman yo'q |
+| Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 tayyor; attestatsiya treki umuman yo'q |
 | Savol turlari | ⚠️ 4 tur | moslashtirish A–F, to'g'ri/noto'g'ri jadval, tartiblash, chizmali savol yo'q |
 | Kontent hajmi | ⚠️ notekis | maktab 1–11 va MS yaxshi; SAT 285, DTM 135, EGE 60, OGE/GRE/GMAT 15 |
 | Xatolarni kuzatish va analitika | ❌ | Sentry yo'q, mahsulot analitikasi yo'q |
@@ -35,7 +35,8 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 - [ ] Payme va Click merchant integratsiyasi + webhook, `payment_transactions` jadvali, chek/kvitansiya.
 - [ ] Avtomatik obuna yangilanishi (yoki eslatma + bir bosishda uzaytirish).
 - [ ] Qaytarish (refund) jarayoni admin panelda.
-- [ ] Ommaviy oferta, qaytarish siyosati, operator rekvizitlari (`LEGAL_OPERATOR`, `SUPPORT_EMAIL`).
+- [ ] Ommaviy oferta va qaytarish qoidalari: qoralamasi tayyor (uz/ru/en, `/offer`, `/refund`); yurist ko'rigi va
+      rekvizitlar qoldi — Admin → «Oferta va rekvizitlar» (e'lon qilinmaguncha faqat admin ko'radi).
 - [ ] Fiskal chek (OFD) talabini aniqlash.
 - **Sizdan:** MChJ/YaTT rekvizitlari, Payme/Click merchant shartnomasi, yurist ko'rigi.
 
@@ -61,7 +62,7 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 
 ### 1.5. MS — aynan imtihon formati (raqobat ustunligi)
 - [ ] Yangi savol turlari: **moslashtirish A–F**, **3 mulohazali to'g'ri/noto'g'ri**, tartiblash, chizmali (SVG).
-- [ ] MS mock'ni to'g'rilash: 1–32 A–D, **33–35 bitta 3D shart + A–F**, 36–45 a/b.
+- [x] MS mock'ni to'g'rilash: 1–32 A–D, **33–35 bitta 3D shart + A–F** (`ms-solid-sets`, 60 to'plam), 36–45 a/b.
 - [ ] 45 slot bo'yicha shablon-generator (`IMTIHON-MANBALAR.md` §2.2): har slotga 20+ original variant.
 - [ ] «Ankor» bo'limi: 2025–2026 sessiyalarida takrorlangan savol turlari (fevral 2025 → noyabr 2025 kabi).
 - [ ] Natija hisoboti: taxminiy Rasch balli va daraja (A+, A, B+…).

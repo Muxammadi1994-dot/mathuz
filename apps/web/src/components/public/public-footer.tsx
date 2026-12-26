@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SupportContacts } from '@/components/plans/payment-details';
+import { offerPublished } from '@/lib/legal';
 import { voiceProvider } from '@/lib/voice/provider';
 
 /** Links between the open pages (landing, programmes, pricing, FAQ, legal) — also how search engines find them. */
@@ -14,6 +15,12 @@ export async function PublicFooter() {
     { href: '/faq', label: t('nav.faq') },
     { href: '/privacy', label: tl('privacy') },
     { href: '/terms', label: tl('terms') },
+    ...((await offerPublished())
+      ? [
+          { href: '/offer', label: tl('offer') },
+          { href: '/refund', label: tl('refund') },
+        ]
+      : []),
   ];
   return (
     <footer
