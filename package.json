@@ -36,6 +36,9 @@
       "dompurify@<3.4.17": "^3.4.17",
       "sharp@<0.35.5": "^0.35.5",
       "nanoid@>=4.0.0 <5.1.16": "^5.1.16"
+    },
+    "patchedDependencies": {
+      "next@15.5.29": "patches/next@15.5.29.patch"
     }
   }
 }

@@ -12,6 +12,7 @@ WORKDIR /app
 # dependencies (cached until a package.json / the lockfile / the Prisma schema changes)
 FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches patches
 COPY apps/web/package.json apps/web/
 COPY apps/web/prisma apps/web/prisma
 COPY apps/web/scripts/copy-assets.mjs apps/web/scripts/
