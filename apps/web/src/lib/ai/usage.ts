@@ -1,7 +1,9 @@
 import 'server-only';
 import { costUsd, type AiUsage } from '@mathuz/ai';
+import { headers } from 'next/headers';
 import { db } from '../db';
 import { planPolicy, effectiveTier } from '../plans';
+import { clientIp, rateLimit } from '../rate-limit';
 import { monthlyBudgetUsd } from '../settings';
 import { todayUtc } from '../utils';
 
@@ -9,9 +11,10 @@ import { todayUtc } from '../utils';
  * Why an AI call was refused:
  * plan — the tariff has no such feature (free plan: no live AI, no new lessons)
  * daily — today's request count is used up · monthly — the student's monthly AI allowance is used up
+ * busy — too many requests in a short time (per person or per address)
  * budget — the platform's monthly AI budget is spent (protects the API key, which has no limit of its own)
  */
-export type AiLimitReason = 'plan' | 'daily' | 'monthly' | 'budget';
+export type AiLimitReason = 'plan' | 'daily' | 'monthly' | 'budget' | 'busy';
 
 export class AiLimitError extends Error {
   constructor(
@@ -83,6 +86,19 @@ export async function assertBudget() {
   if (spent >= budget) throw new AiLimitError(budget, 'budget');
 }
 
+/** Live AI requests in a short time: one person / everybody behind one address (a whole class shares one). */
+const LIVE_PER_MINUTE = 12;
+const LIVE_PER_IP_HOUR = 600;
+
+/** A script with a stolen or shared account cannot burn the allowance in seconds. */
+async function assertNotTooFast(userId: string) {
+  if (!rateLimit(`ai-user:${userId}`, LIVE_PER_MINUTE, 60_000))
+    throw new AiLimitError(LIVE_PER_MINUTE, 'busy');
+  const h = await headers().catch(() => null); // no request: background job
+  if (h && !rateLimit(`ai-ip:${clientIp(h)}`, LIVE_PER_IP_HOUR, 3_600_000))
+    throw new AiLimitError(LIVE_PER_IP_HOUR, 'busy');
+}
+
 /**
  * Checks a student's plan before an AI call. `live` = answering this student (questions, tutor, board help);
  * `generate` = writing a lesson that does not exist yet (it is then cached for everyone).
@@ -104,6 +120,7 @@ export async function assertWithinLimit(userId: string, kind: 'live' | 'generate
     return;
   }
   if (p.aiRequestsPerDay === 0) throw new AiLimitError(0, 'plan');
+  await assertNotTooFast(userId);
   if ((await usedToday(userId)) >= p.aiRequestsPerDay)
     throw new AiLimitError(p.aiRequestsPerDay, 'daily');
   const r = await db.aiUsage.aggregate({

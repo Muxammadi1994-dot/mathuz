@@ -1,3 +1,4 @@
+import { redact, redactMessages } from '../redact';
 import { z } from 'zod';
 import type { AiMessage, AiProvider, AiResult, Locale, StreamEvent } from '../types';
 
@@ -221,14 +222,14 @@ NEVER state the correct final answer or the full solution — the student only s
     tier: 'fast',
     system: tutorSystemPrompt(input.locale, extra),
     messages: [
-      ...input.history,
+      ...redactMessages(input.history),
       {
         role: 'user',
         content: JSON.stringify({
           question: input.stem,
           correctAnswer_SECRET: input.correctAnswer,
           solutionSteps_SECRET: input.solutionSteps,
-          studentAnswer: input.studentAnswer,
+          studentAnswer: redact(input.studentAnswer),
           attempt: input.attemptNo,
         }),
       },
@@ -271,7 +272,7 @@ export function lessonChat(
       input.locale,
       `The student is in a lesson on "${input.topicTitle}" and asks a question. Answer in the context of this lesson, in at most 120 words, and end by checking understanding with a short question.\nLesson content:\n${input.lessonContext}`,
     ),
-    messages: [...input.history, { role: 'user', content: input.question }],
+    messages: redactMessages([...input.history, { role: 'user', content: input.question }]),
     maxTokens: 2048,
     mock: () => ASK[input.locale](input.topicTitle),
   });

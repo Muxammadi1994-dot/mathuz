@@ -66,7 +66,8 @@
     "analytics": "Analytics",
     "promo": "Promo codes",
     "payments": "Payments",
-    "legal": "Offer and details"
+    "legal": "Offer and details",
+    "errors": "Errors"
   },
   "roles": {
     "student": "Student",
@@ -1083,7 +1084,8 @@
     "cta": "See plans",
     "basicTitle": "Basic level",
     "basic": "This is the basic lesson for the topic: theory, examples and questions. The full board lesson with the AI teacher comes with the “AI lessons” plan.",
-    "basicCta": "See plans"
+    "basicCta": "See plans",
+    "busy": "Too many requests in a row — try again in a minute."
   },
   "lessonLocked": {
     "title": "The full board lesson for this topic is not prepared yet",
@@ -1691,5 +1693,24 @@
     "extend": "Extend",
     "pay": "Pay",
     "choose": "Choose a plan"
+  },
+  "adminErrors": {
+    "title": "Site errors",
+    "hint": "The same error is one row with a counter. New server and background errors, and browser errors after {n} times, are sent to Telegram (if connected in your profile). An error not seen for {days} days is deleted.",
+    "openTab": "Open",
+    "resolvedTab": "Resolved",
+    "none": "No errors here.",
+    "times": "{n} times",
+    "last": "last: {date}",
+    "resolve": "Resolved",
+    "all": "Close all",
+    "allQuestion": "Mark all open errors as resolved?",
+    "details": "Technical details",
+    "test": "Test error",
+    "source": {
+      "server": "Server",
+      "worker": "Background",
+      "client": "Browser"
+    }
   }
 }

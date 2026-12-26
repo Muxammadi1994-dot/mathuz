@@ -4,6 +4,7 @@
  * proof for the student. The rubric and the model proof come from the bank, so grading does not depend on the
  * AI inventing the proof itself.
  */
+import { redact } from '../redact';
 import { z } from 'zod';
 import type { AiContentPart, AiProvider, AiResult, Locale } from '../types';
 import { tutorSystemPrompt } from './tutor';
@@ -63,7 +64,7 @@ export function gradeProof(
       figure: input.figure,
       rubric: input.rubric.map((r, i) => ({ index: i, criterion: r.criterion, points: r.points })),
       modelProof: input.modelProof,
-      studentProof: input.text ?? '(see the photo)',
+      studentProof: input.text ? redact(input.text) : '(see the photo)',
     }),
   });
   return ai.structured({

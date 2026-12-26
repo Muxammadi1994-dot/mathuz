@@ -66,7 +66,8 @@
     "analytics": "Analitika",
     "promo": "Promokodlar",
     "payments": "To'lovlar",
-    "legal": "Oferta va rekvizitlar"
+    "legal": "Oferta va rekvizitlar",
+    "errors": "Xatolar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -1083,7 +1084,8 @@
     "cta": "Tariflarni ko'rish",
     "basicTitle": "Asosiy daraja",
     "basic": "Bu mavzuning asosiy darsi: nazariya, misollar va savollar. AI ustoz doskada o'tadigan to'liq dars — «AI darslar» obunasida.",
-    "basicCta": "Obunalarni ko'rish"
+    "basicCta": "Obunalarni ko'rish",
+    "busy": "Savollar juda tez yuborilyapti — bir daqiqadan keyin yana urinib ko'ring."
   },
   "lessonLocked": {
     "title": "Bu mavzuning doskadagi to'liq darsi hali tayyorlanmagan",
@@ -1691,5 +1693,24 @@
     "extend": "Uzaytirish",
     "pay": "To'lash",
     "choose": "Tarif tanlash"
+  },
+  "adminErrors": {
+    "title": "Sayt xatolari",
+    "hint": "Bir xil xato bitta qatorda, soni bilan ko'rinadi. Server va fon ishlaridagi yangi xatolar, brauzerdagilar esa {n} martadan keyin Telegramga keladi (profilda Telegram ulangan bo'lsa). {days} kun takrorlanmagan xato o'chadi.",
+    "openTab": "Ochiq",
+    "resolvedTab": "Hal qilingan",
+    "none": "Bu yerda xato yo'q.",
+    "times": "{n} marta",
+    "last": "oxirgisi: {date}",
+    "resolve": "Hal qilindi",
+    "all": "Hammasini yopish",
+    "allQuestion": "Barcha ochiq xatolar «hal qilingan» deb belgilansinmi?",
+    "details": "Texnik tafsilot",
+    "test": "Sinov xatosi",
+    "source": {
+      "server": "Server",
+      "worker": "Fon ishlari",
+      "client": "Brauzer"
+    }
   }
 }

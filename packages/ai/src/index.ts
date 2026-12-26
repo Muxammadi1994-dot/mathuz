@@ -1,5 +1,6 @@
 export * from './config';
 export * from './types';
+export * from './redact';
 export * from './provider';
 export { MockProvider } from './mock-provider';
 export { AiRefusalError, sanitizeSchema } from './claude-provider';
