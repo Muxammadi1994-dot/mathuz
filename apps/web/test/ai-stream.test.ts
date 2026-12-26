@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AiUsage, StreamEvent } from '@mathuz/ai';
+const recordError = vi.hoisted(() => vi.fn(async () => {}));
+vi.mock('@/lib/errors', () => ({ recordError }));
 import { meteredText, textStream } from '@/lib/ai/stream';
 
 const usage = (outputTokens: number): AiUsage => ({
@@ -86,5 +88,22 @@ describe('textStream', () => {
     ac.abort();
     await vi.waitFor(() => expect(state.closed).toBe(true));
     expect(onUsage).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a failed AI answer, but not a reader who left', async () => {
+    recordError.mockClear();
+    async function* fails(): AsyncGenerator<string> {
+      yield 'a';
+      throw new Error('overloaded');
+    }
+    await expect(textStream(fails()).text()).rejects.toThrow('overloaded');
+    expect(recordError).toHaveBeenCalledTimes(1);
+    const left = new AbortController();
+    left.abort();
+    const reader = textStream(fails(), left.signal).body!.getReader();
+    void reader.read().catch(() => {});
+    await reader.cancel();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(recordError).toHaveBeenCalledTimes(1);
   });
 });

@@ -14,7 +14,7 @@
 | Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 tayyor; attestatsiya treki umuman yo'q |
 | Savol turlari | ⚠️ 4 tur | moslashtirish A–F, to'g'ri/noto'g'ri jadval, tartiblash, chizmali savol yo'q |
 | Kontent hajmi | ⚠️ notekis | maktab 1–11 va MS yaxshi; SAT 285, DTM 135, EGE 60, OGE/GRE/GMAT 15 |
-| Xatolarni kuzatish va analitika | ❌ | Sentry yo'q, mahsulot analitikasi yo'q |
+| Xatolarni kuzatish va analitika | ⚠️ | xatolar: Admin → «Xatolar» + Telegram; mahsulot analitikasi yo'q |
 | Huquqiy | ⚠️ qoralama | oferta, qaytarish siyosati, operator rekvizitlari, yurist ko'rigi yo'q |
 | Ma'lumotlarni O'zbekistonda saqlash (ZRU-547) | ❓ tekshirilmagan | server joylashuvi va chet elga uzatish (Anthropic, Azure) |
 | Auth | ⚠️ qisman | email yo'q, SMS/OTP yo'q, Google/Telegram login yo'q, admin 2FA yo'q |
@@ -32,8 +32,8 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 **Natija:** foydalanuvchi o'zi to'laydi, mahsulot barqaror ishlaydi, MS ga aynan formatda tayyorlaydi.
 
 ### 1.1. To'lov va hujjatlar (blokerlar)
-- [ ] Payme va Click merchant integratsiyasi + webhook, `payment_transactions` jadvali, chek/kvitansiya.
-- [ ] Avtomatik obuna yangilanishi (yoki eslatma + bir bosishda uzaytirish).
+- [x] Payme va Click integratsiyasi (kod tayyor, [TOLOV.md](TOLOV.md)); shartnoma va kalitlar egadan.
+- [x] Obuna tugashi: saytda va Telegramda eslatma (3 kun, 1 kun, tugaganda) + bir bosishda uzaytirish.
 - [ ] Qaytarish (refund) jarayoni admin panelda.
 - [ ] Ommaviy oferta va qaytarish qoidalari: qoralamasi tayyor (uz/ru/en, `/offer`, `/refund`); yurist ko'rigi va
       rekvizitlar qoldi — Admin → «Oferta va rekvizitlar» (e'lon qilinmaguncha faqat admin ko'radi).
@@ -43,7 +43,8 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 ### 1.2. Huquqiy moslik (ZRU-547)
 - [ ] Serverning jismoniy joylashuvini aniqlash; kerak bo'lsa shaxsiy ma'lumotlar bazasini O'zbekistondagi
       hostingga ko'chirish (UZ data-centr VPS).
-- [ ] Chet elga uzatiladigan ma'lumotlarni minimallashtirish: AI ga ism/telefon yubormaslik (anonim ID).
+- [x] AI ga ism/telefon yuborilmaydi: dastur ularni qo'shmaydi, o'quvchi matnidagi telefon, pochta va karta
+      raqami yashiriladi (`packages/ai/src/redact.ts`). Daftar suratidagi yozuv yashirilmaydi.
 - [ ] Ota-ona roziligi oqimini hujjatlashtirish; cookie-ogohlantirish.
 
 ### 1.3. Haqiqiy servislar bilan sinov
@@ -52,10 +53,11 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 - [x] O'zbekcha ovoz: Gapiring v2 (bepul, tijoratga ruxsat, o'z serverimizda). Keyin: o'z ustozimiz ovozi (~1 soat
       yozuv), rus/ingliz ovozi.
       MMS/XTTS ni ishlab chiqarishdan olib tashlash.
-- [ ] AI yo'llariga IP bo'yicha cheklov (rate limit).
+- [x] AI yo'llariga tezlik va IP bo'yicha cheklov (12/daqiqa bir kishiga, 600/soat bir manzilga).
 
 ### 1.4. Ishonchlilik
-- [ ] Sentry (xatolar), tashqi uptime monitoring, majburiy off-site zaxira + oyiga bir marta tiklash sinovi.
+- [x] Xatolarni kuzatish (o'zimizniki, tashqi xizmatsiz): Admin → «Xatolar», jiddiylari Telegramga.
+- [ ] Tashqi uptime monitoring, majburiy off-site zaxira + oyiga bir marta tiklash sinovi.
 - [ ] Staging muhiti (alohida kichik VPS yoki shu serverda alohida konteyner).
 - [ ] OnlineMath ni MindTown dan ajratish: alohida VPS (kamida 4–8 GB) — tavsiya.
 - [ ] Cloudflare proksi (CDN + DDoS himoyasi).
@@ -129,7 +131,7 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 1. Payme/Click + oferta + qaytarish siyosati.
 2. Ma'lumotlarni saqlash joyi (ZRU-547) va yurist ko'rigi.
 3. Claude va o'zbekcha ovozni haqiqiy kalit bilan ishga tushirish; tijoratga ruxsat etilgan ovoz.
-4. Sentry, uptime, off-site zaxira, staging.
+4. Uptime, off-site zaxira, staging.
 5. Yangi savol turlari (A–F moslashtirish, to'g'ri/noto'g'ri jadval).
 6. MS mock'ni haqiqiy formatga keltirish + 45 slot generatori + ankor bo'limi.
 7. Pilot 20–50 o'quvchi bilan.

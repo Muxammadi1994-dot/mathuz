@@ -107,6 +107,8 @@ test('admin approves a generated question from the review queue', async ({ page 
   const first = page.getByTestId('queue-item').first();
   const id = await first.locator('span').first().innerText();
   await first.getByTestId('approve').click();
+  // leaving the page at once would cancel the request
+  await expect(page.getByTestId('queue-item').filter({ hasText: id })).toHaveCount(0);
   await page.goto('/en/admin?status=approved');
   await expect(page.getByTestId('queue-item').filter({ hasText: id }).first()).toBeVisible();
 });

@@ -15,14 +15,21 @@ function closeOnAbort(gen: AsyncGenerator<unknown>, signal?: AbortSignal) {
 
 export function ndjsonStream(gen: AsyncGenerator<unknown>, signal?: AbortSignal): Response {
   const enc = new TextEncoder();
-  const close = closeOnAbort(gen, signal);
+  let gone = false;
+  const abort = closeOnAbort(gen, signal);
+  const close = () => {
+    gone = true; // the reader left: nothing more to send and nothing to report
+    abort();
+  };
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         const { value, done } = await gen.next();
+        if (gone) return;
         if (done) controller.close();
         else controller.enqueue(enc.encode(JSON.stringify(value) + '\n'));
       } catch (e) {
+        if (gone || signal?.aborted) return;
         await recordError({ source: 'server', error: e, path: 'ai stream' });
         controller.enqueue(
           enc.encode(
@@ -42,14 +49,21 @@ export function ndjsonStream(gen: AsyncGenerator<unknown>, signal?: AbortSignal)
 
 export function textStream(gen: AsyncGenerator<string>, signal?: AbortSignal): Response {
   const enc = new TextEncoder();
-  const close = closeOnAbort(gen, signal);
+  let gone = false;
+  const abort = closeOnAbort(gen, signal);
+  const close = () => {
+    gone = true; // the reader left: nothing more to send and nothing to report
+    abort();
+  };
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         const { value, done } = await gen.next();
+        if (gone) return;
         if (done) controller.close();
         else controller.enqueue(enc.encode(value));
       } catch (e) {
+        if (gone || signal?.aborted) return;
         // the response has already started, so Next.js does not report this one
         await recordError({ source: 'server', error: e, path: 'ai stream' });
         throw e;
