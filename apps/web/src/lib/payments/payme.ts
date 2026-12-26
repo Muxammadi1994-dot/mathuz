@@ -1,3 +1,4 @@
+import { recordError } from '../errors';
 import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { Payment, Prisma } from '@prisma/client';
@@ -299,7 +300,10 @@ export async function handlePayme(raw: string, auth: string | null, now = new Da
     if (!method) throw new RpcError(-32601, same('Method not found'), body.method);
     return { jsonrpc: '2.0', id, result: await method(body.params as Params, now) };
   } catch (e) {
-    if (!(e instanceof RpcError)) console.error('payme callback failed', e);
+    if (!(e instanceof RpcError)) {
+      console.error('payme callback failed', e);
+      await recordError({ source: 'server', error: e, path: '/api/payments/payme' });
+    }
     const err = e instanceof RpcError ? e : new RpcError(-32400, same('Internal error'));
     return {
       jsonrpc: '2.0',

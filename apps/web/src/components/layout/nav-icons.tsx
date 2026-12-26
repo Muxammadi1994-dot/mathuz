@@ -19,6 +19,7 @@ import {
   Tags,
   Target,
   Timer,
+  TriangleAlert,
   User,
   UserCog,
   Users,
@@ -51,4 +52,5 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   tags: Tags,
   userCog: UserCog,
   chart: BarChart3,
+  alert: TriangleAlert,
 };

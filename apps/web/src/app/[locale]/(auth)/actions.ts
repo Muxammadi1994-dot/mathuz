@@ -1,5 +1,6 @@
 'use server';
 
+import { recordError } from '@/lib/errors';
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
@@ -106,6 +107,7 @@ export async function forgotAction(_prev: ForgotState, form: FormData): Promise<
   } catch (e) {
     // Telegram down / chat gone: the same answer, details in the log
     console.error('[forgot]', e instanceof Error ? e.message : e);
+    await recordError({ source: 'server', error: e, path: '/forgot' });
   }
   return { sent: true };
 }

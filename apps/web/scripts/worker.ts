@@ -15,6 +15,7 @@ import {
 import { botConfigured } from '../src/lib/telegram/api';
 import { runBot } from '../src/lib/telegram/bot';
 import { runNotifications } from '../src/lib/telegram/notify';
+import { cleanupErrors, recordError } from '../src/lib/errors';
 import { calibrateDifficulty } from '../src/lib/services/calibration';
 
 const IDLE_MS = Number(process.env.WORKER_IDLE_MS ?? 2000);
@@ -42,6 +43,7 @@ async function safely<T>(name: string, fn: () => Promise<T>): Promise<T | undefi
     return await fn();
   } catch (e) {
     console.error(`[worker] ${name} failed:`, e instanceof Error ? e.message : e);
+    await recordError({ source: 'worker', error: e, path: name });
   }
 }
 
@@ -73,6 +75,7 @@ async function main() {
       lastCleanup = Date.now();
       const n = await safely('cleanupDoneJobs', () => cleanupDoneJobs(30));
       if (n) console.log(`[worker] deleted ${n} done job(s) older than 30 days`);
+      await safely('cleanupErrors', () => cleanupErrors());
     }
     if (bot && Date.now() - lastNotify > 5 * 60_000) {
       lastNotify = Date.now();

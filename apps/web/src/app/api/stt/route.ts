@@ -1,3 +1,4 @@
+import { recordError } from '@/lib/errors';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
 import { rateLimit } from '@/lib/rate-limit';
@@ -28,7 +29,8 @@ export async function POST(req: NextRequest) {
       locale,
     );
     return NextResponse.json({ text });
-  } catch {
+  } catch (e) {
+    await recordError({ source: 'server', error: e, path: '/api/stt' });
     return NextResponse.json({ error: 'stt_failed' }, { status: 502 });
   }
 }

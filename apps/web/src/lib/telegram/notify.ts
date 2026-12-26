@@ -6,6 +6,7 @@ import { loc } from '../utils';
 import { PROVIDER_NAMES, manualOffered, type OnlineProvider } from '../payments';
 import { PAID } from '../payments/order';
 import { paymentContact } from '../settings';
+import { markAnnounced, unannouncedErrors } from '../errors';
 import { DAY_MS, endingPlans } from '../services/renewals';
 import { weeklyReport } from '../services/family';
 import { sendMessage, TelegramError } from './api';
@@ -132,6 +133,11 @@ const TXT = {
       `${child ? `${child}: подписка` : 'Подписка'} «${plan}» закончилась. Результаты и учебный путь сохранены — после продления можно продолжить с того же места.`,
     en: (plan: string, _date: string, child: string) =>
       `${child ? `${child}: the` : 'The'} “${plan}” plan has ended. Results and the study path are kept — extend it and carry on from the same place.`,
+  },
+  siteErrors: {
+    uz: (n: number) => `⚠️ Saytda yangi xatolar: ${n}`,
+    ru: (n: number) => `⚠️ Новые ошибки на сайте: ${n}`,
+    en: (n: number) => `⚠️ New errors on the site: ${n}`,
   },
   planBtn: { uz: 'Uzaytirish', ru: 'Продлить', en: 'Extend' },
   adminBtn: { uz: 'Ochish', ru: 'Открыть', en: 'Open' },
@@ -448,6 +454,34 @@ async function adminRequests(now: Date) {
   return n;
 }
 
+/** Serious new faults of the site (lib/errors.ts), at most one message an hour. */
+async function siteErrors(now: Date) {
+  const rows = await unannouncedErrors(now);
+  if (!rows.length) return 0;
+  const hour = now.toISOString().slice(0, 13);
+  let n = 0;
+  for (const p of await linkedUsers(['admin'])) {
+    const l = lang(p.locale);
+    const list = rows
+      .slice(0, 5)
+      .map((e) => `• ${e.message.slice(0, 160)}${e.path ? ` (${e.path})` : ''} ×${e.count}`)
+      .join('\n');
+    const text = `${TXT.siteErrors[l](rows.length)}\n${list}`;
+    if (
+      await once(`errors:${hour}:${p.userId}`, p.chatId, () =>
+        sendMessage(p.chatId, text, { text: TXT.adminBtn[l], url: url(l, '/admin/errors') }),
+      )
+    )
+      n++;
+  }
+  if (n)
+    await markAnnounced(
+      rows.map((e) => e.id),
+      now,
+    );
+  return n;
+}
+
 /**
  * Paid plans that end soon (3 days and 1 day before) or have just ended: the student and their parents are told
  * once per stage, in the daytime. The keys carry the end date, so an extended plan starts afresh.
@@ -512,6 +546,7 @@ export async function runNotifications(now = new Date()) {
     monthly: await monthlyParents(now),
     lessonsSoon: await lessonsSoon(now),
     unmarked: await unmarkedAttendance(now),
+    errors: await siteErrors(now),
     planEnding: await planEnding(now),
     admin: await adminRequests(now),
   };

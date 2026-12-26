@@ -23,6 +23,13 @@ vi.mock('../src/lib/services/renewals', () => ({
   DAY_MS: 86_400_000,
   endingPlans: vi.fn(async () => ending),
 }));
+let faults: { id: string; message: string; path: string; count: number }[] = [];
+vi.mock('../src/lib/errors', () => ({
+  unannouncedErrors: vi.fn(async () => faults),
+  markAnnounced: vi.fn(async (ids: string[]) => {
+    faults = faults.filter((f) => !ids.includes(f.id));
+  }),
+}));
 vi.mock('../src/lib/env', () => ({
   env: () => ({ NEXT_PUBLIC_APP_URL: 'https://onlinemath.uz' }),
 }));
@@ -77,6 +84,7 @@ beforeEach(() => {
   requests = [];
   payments = [];
   ending = [];
+  faults = [];
   newStaff = [];
   sent.length = 0;
   keys.clear();
@@ -171,6 +179,22 @@ describe('administrator', () => {
     expect((await runNotifications(now)).admin).toBe(1);
     expect(sent.at(-1)!.text).toMatch(/Payme.*Jasur.*Mustaqil/);
     expect((await runNotifications(now)).admin).toBe(0);
+  });
+});
+
+describe('errors of the site', () => {
+  it('the administrator hears about new ones, at most once an hour', async () => {
+    slots = [];
+    const fault = (id: string) => ({ id, message: `Boom ${id}`, path: '/uz/map', count: 3 });
+    faults = [fault('e1'), fault('e2')];
+    expect((await runNotifications(new Date('2026-11-20T09:00:00Z'))).errors).toBe(1);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ chatId: 'A' });
+    expect(sent[0]!.text).toMatch(/xatolar: 2\n• Boom e1 \(\/uz\/map\) ×3\n• Boom e2/);
+    faults = [fault('e3')];
+    expect((await runNotifications(new Date('2026-11-20T09:30:00Z'))).errors).toBe(0);
+    expect((await runNotifications(new Date('2026-11-20T10:00:00Z'))).errors).toBe(1);
+    expect(sent.at(-1)!.text).toContain('Boom e3');
   });
 });
 

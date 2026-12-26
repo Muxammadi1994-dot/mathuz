@@ -10,6 +10,7 @@ import { navGroupsFor } from '@/components/layout/nav-user';
 import { getCurrentUser } from '@/lib/auth/session';
 import { themeInitScript } from '@/components/layout/theme-toggle';
 import { readAiConfig } from '@mathuz/ai';
+import { clientErrorScript } from '@/lib/client-errors';
 import { publicOrigin } from '@/lib/origin';
 import '../globals.css';
 
@@ -73,6 +74,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {/* first, so it also sees errors of the scripts after it (→ /admin/errors) */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: clientErrorScript }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Excalidraw reads its font location when its module loads: self-hosted fonts, never the esm.sh CDN */}
         <script

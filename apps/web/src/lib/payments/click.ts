@@ -1,3 +1,4 @@
+import { recordError } from '../errors';
 import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { db } from '../db';
@@ -142,6 +143,7 @@ export async function handleClick(f: ClickForm) {
     return answer(await (prepareStep ? prepare(f) : complete(f)));
   } catch (err) {
     console.error('click callback failed', err);
+    await recordError({ source: 'server', error: err, path: '/api/payments/click' });
     return answer({ code: -7 });
   }
 }

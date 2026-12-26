@@ -1,6 +1,6 @@
 /**
  * Content-Security-Policy with a fresh nonce per request (set by the middleware). Scripts run only if they carry
- * the nonce — Next.js adds it to its own scripts, the layout to its two inline scripts — or if a nonce'd script
+ * the nonce — Next.js adds it to its own scripts, the layout to its inline scripts — or if a nonce'd script
  * loaded them ('strict-dynamic': Next.js chunks, Excalidraw, MathLive). An injected <script> or inline handler is
  * blocked even if some HTML escaped sanitising. Styles stay 'unsafe-inline' (KaTeX, Excalidraw, MathLive set
  * style attributes). Media/connect allow https/wss for the voice clips and LiveKit video.

@@ -1068,6 +1068,26 @@ model NotificationLog {
   @@map("notification_log")
 }
 
+/// An error seen by the site, the worker or a visitor's browser; the same error is one row with a counter (lib/errors.ts).
+model ErrorEvent {
+  id          String    @id @default(cuid())
+  fingerprint String    @unique
+  /// server | worker | client
+  source      String
+  message     String
+  stack       String    @default("")
+  /// page or job, without query strings and ids
+  path        String    @default("")
+  count       Int       @default(1)
+  firstAt     DateTime  @default(now()) @map("first_at")
+  lastAt      DateTime  @default(now()) @map("last_at")
+  resolvedAt  DateTime? @map("resolved_at")
+  notifiedAt  DateTime? @map("notified_at")
+
+  @@index([lastAt])
+  @@map("error_events")
+}
+
 /// What a teacher (platform staff) earns per held lesson, UZS: a base per lesson type + per attending student.
 model TeacherRate {
   teacherId   String   @id @map("teacher_id")

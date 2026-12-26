@@ -1,3 +1,4 @@
+import { recordError } from '../errors';
 import { estimateTokens, type AiUsage, type StreamEvent } from '@mathuz/ai';
 
 /**
@@ -22,6 +23,7 @@ export function ndjsonStream(gen: AsyncGenerator<unknown>, signal?: AbortSignal)
         if (done) controller.close();
         else controller.enqueue(enc.encode(JSON.stringify(value) + '\n'));
       } catch (e) {
+        await recordError({ source: 'server', error: e, path: 'ai stream' });
         controller.enqueue(
           enc.encode(
             JSON.stringify({ type: 'error', message: e instanceof Error ? e.message : 'error' }) +
@@ -43,9 +45,15 @@ export function textStream(gen: AsyncGenerator<string>, signal?: AbortSignal): R
   const close = closeOnAbort(gen, signal);
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
-      const { value, done } = await gen.next();
-      if (done) controller.close();
-      else controller.enqueue(enc.encode(value));
+      try {
+        const { value, done } = await gen.next();
+        if (done) controller.close();
+        else controller.enqueue(enc.encode(value));
+      } catch (e) {
+        // the response has already started, so Next.js does not report this one
+        await recordError({ source: 'server', error: e, path: 'ai stream' });
+        throw e;
+      }
     },
     cancel: close,
   });

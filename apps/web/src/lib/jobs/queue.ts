@@ -1,6 +1,7 @@
 import 'server-only';
 import type { Job, Prisma } from '@prisma/client';
 import { db } from '../db';
+import { recordError } from '../errors';
 
 /** Postgres-backed job queue (SPEC-3 §5). Safe with several workers: rows are claimed with FOR UPDATE SKIP LOCKED. */
 export type Handler = (payload: Record<string, unknown>, job: Job) => Promise<unknown>;
@@ -136,6 +137,7 @@ export async function runJob(job: Job): Promise<'done' | 'failed' | 'retry'> {
         ? { status: 'queued', error, runAt: new Date(Date.now() + 2 ** job.attempts * 30_000) }
         : { status: 'failed', error, endedAt: new Date() },
     });
+    if (!retry) await recordError({ source: 'worker', error: e, path: `job:${job.type}` });
     return retry ? 'retry' : 'failed';
   } finally {
     clearInterval(beat);

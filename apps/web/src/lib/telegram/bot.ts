@@ -1,3 +1,4 @@
+import { recordError } from '../errors';
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { db } from '../db';
@@ -106,9 +107,10 @@ export async function runBot(stopped: () => boolean) {
     try {
       for (const u of await getUpdates(offset)) {
         offset = u.update_id + 1;
-        await handleUpdate(u).catch((e) =>
-          console.error('[bot] update failed:', e instanceof Error ? e.message : e),
-        );
+        await handleUpdate(u).catch(async (e) => {
+          console.error('[bot] update failed:', e instanceof Error ? e.message : e);
+          await recordError({ source: 'worker', error: e, path: 'telegram bot' });
+        });
       }
     } catch (e) {
       // 409 = another getUpdates/webhook is active; network errors: wait and retry
