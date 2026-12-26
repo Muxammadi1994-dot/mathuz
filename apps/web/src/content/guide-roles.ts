@@ -356,19 +356,19 @@ const PARENT: GuideSection[] = [
       [
         '«Tariflar» sahifasida tariflarni va har birida dars darajasini solishtiring.',
         "Farzandingizni tanlang va kerakli tarifda «Obuna bo'lish»ni bosing.",
-        "Sahifadagi ko'rsatma bo'yicha to'lang va chekni administratorga yuboring — to'lov tekshirilgach obuna yoqiladi.",
+        "Payme yoki Click tugmasi bo'lsa, o'sha orqali to'lang — obuna darhol yoqiladi. Kartaga o'tkazsangiz, chekni administratorga yuboring — tekshirilgach yoqiladi.",
         "Obuna holati va qolgan darslar shu sahifada ko'rinadi; jonli darslarni farzandingiz jadvaldan band qiladi.",
       ],
       [
         'На странице «Тарифы» сравните тарифы и уровень уроков в каждом.',
         'Выберите ребёнка и нажмите «Подписаться» на нужном тарифе.',
-        'Оплатите по инструкции на странице и отправьте чек администратору — после проверки подписка включится.',
+        'Если есть кнопка Payme или Click, оплатите через неё — подписка включится сразу. При переводе на карту отправьте чек администратору — подписка включится после проверки.',
         'Статус подписки и оставшиеся уроки видны на этой же странице; живые уроки ребёнок бронирует в расписании.',
       ],
       [
         'On the “Plans” page compare plans and the lesson level in each.',
         'Choose the child and press “Subscribe” on the plan you need.',
-        'Pay as the page explains and send the receipt to the administrator — the plan turns on once the payment is checked.',
+        'If there is a Payme or Click button, pay with it — the plan turns on at once. For a card transfer, send the receipt to the administrator — the plan turns on once it is checked.',
         'Subscription status and remaining lessons are shown on the same page; your child books live lessons in the schedule.',
       ],
     ),
@@ -541,6 +541,7 @@ const ADMIN: GuideSection[] = [
       [
         "«Tariflar» → «To'lov va aloqa ma'lumotlari»: karta raqami, Telegram va telefonni kiriting — obuna so'raganlarga shu ko'rsatiladi.",
         "Yangi to'lov so'rovlari bosh sahifada va «Foydalanuvchilar» yonidagi raqamda ko'rinadi; pul tushgach «Tasdiqlash»ni bosing. Profilda Telegramni ulasangiz, xabar botdan ham keladi.",
+        "«To'lovlar»: Payme va Click orqali kelgan to'lovlar, ularning holati va ulanish manzillari. Onlayn to'lovda obuna o'zi yoqiladi.",
         '«Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».',
         "«Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.",
         "«O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.",
@@ -548,6 +549,7 @@ const ADMIN: GuideSection[] = [
       [
         '«Тарифы» → «Реквизиты и контакты»: укажите карту, Telegram и телефон — их увидят те, кто запросил подписку.',
         'Новые заявки видны на главной странице и в числе рядом с «Пользователи»; когда деньги поступили, нажмите «Подтвердить». Если подключить Telegram в профиле, бот тоже пришлёт сообщение.',
+        '«Платежи»: оплаты через Payme и Click, их статус и адреса для подключения. При онлайн-оплате подписка включается сама.',
         '«Тарифы» → «Новый тариф» или правка существующего → «Сохранить».',
         '«Пользователи»: найдите, выберите роль (ученик, учитель, центр, админ) и тариф.',
         'Через меню «Вид ученика» (Карта, Программы, Курсы) проверьте систему глазами ученика.',
@@ -555,6 +557,7 @@ const ADMIN: GuideSection[] = [
       [
         '“Products” → “Payment details and contacts”: enter the card, Telegram and phone — people who ask for a plan see them.',
         'New requests show on the home page and as a number next to “Users”; press “Confirm” once the money arrives. Connect Telegram in your profile and the bot tells you too.',
+        '“Payments”: payments made with Payme and Click, their status and the connection addresses. With online payment the plan turns on by itself.',
         '“Plans” → “New plan” or edit an existing one → “Save”.',
         '“Users”: search, choose a role (student, teacher, centre, admin) and plan.',
         'Use the “Student view” menu (Map, Programs, Courses) to check the system as a student sees it.',

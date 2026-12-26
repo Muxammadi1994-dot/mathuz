@@ -64,7 +64,8 @@
     "teachers": "Teachers",
     "earnings": "Earnings",
     "analytics": "Analytics",
-    "promo": "Promo codes"
+    "promo": "Promo codes",
+    "payments": "Payments"
   },
   "roles": {
     "student": "Student",
@@ -911,7 +912,7 @@
     "cancel": "Cancel",
     "program": "Program",
     "anyProgram": "All programs",
-    "stub": "Payments are in test mode for now (real payments once Payme/Click keys are connected).",
+    "stub": "Test mode: no payment is taken, the plan turns on at once.",
     "modes": {
       "self": "Self-study",
       "ai": "AI lessons",
@@ -921,7 +922,7 @@
     },
     "pendingTitle": "Waiting for payment confirmation",
     "waiting": "Awaiting confirmation",
-    "manualNote": "Online payment (Payme / Click) is coming soon. For now you send a plan request; it turns on once the payment is confirmed.",
+    "manualNote": "You send a plan request; it turns on once the payment is confirmed.",
     "promo": "Promo code (optional)",
     "inviteDiscount": "Invite discount: −{n}% (first paid plan)",
     "toPay": "to pay: {price} UZS",
@@ -934,7 +935,18 @@
     },
     "forChild": "Which child is the plan for?",
     "noChild": "A plan belongs to your child's account. Add your child first.",
-    "addChild": "Add a child"
+    "addChild": "Add a child",
+    "payTitle": "Ready to pay",
+    "payWith": "Pay with {name}",
+    "payHint": "The plan turns on by itself as soon as the payment goes through.",
+    "orTransfer": "Or transfer to the card:",
+    "orderNo": "Order No. {n}",
+    "withdraw": "Withdraw",
+    "waitingPay": "Awaiting payment",
+    "paid": "Payment received, the plan is on. Thank you!",
+    "checking": "Checking the payment…",
+    "checkingHint": "This usually takes a few seconds and the page updates itself. If you have not paid, try again with the button below.",
+    "onlineNote": "With Payme or Click the plan turns on at once. Every plan lasts 30 days and does not renew by itself."
   },
   "schedule": {
     "title": "Lesson schedule",
@@ -1612,5 +1624,30 @@
     "staff": "Teachers waiting for approval: {n}",
     "noCard": "No payment card is set — students do not know where to send the money",
     "open": "Open"
+  },
+  "adminPayments": {
+    "title": "Online payments",
+    "on": "connected",
+    "off": "not connected",
+    "test": "test mode",
+    "endpoint": "Address for the {name} account",
+    "offHint": "Keys are entered on the server with deploy/enable-payments.sh.",
+    "month": "Received this month",
+    "when": "Time",
+    "who": "Who",
+    "plan": "Plan",
+    "amount": "Amount",
+    "provider": "System",
+    "status": "Status",
+    "id": "Transaction",
+    "none": "No online payments yet.",
+    "s1": "started",
+    "s2": "paid",
+    "c1": "cancelled",
+    "c2": "refunded",
+    "refund": "Money returned",
+    "refundHint": "A refund in Payme turns the plan off by itself. For Click, first return the money in the Click account, then press “Money returned” here — the 30 days of this payment are taken back.",
+    "deleted": "deleted account",
+    "refundAsk": "Has the money been returned in the Click account? The 30 days of this payment will be taken back."
   }
 }

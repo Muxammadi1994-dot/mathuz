@@ -43,17 +43,30 @@ const schema = z.object({
   LIVEKIT_API_SECRET: z.string().optional(),
   /** default monthly AI budget (USD) for the whole platform; the admin can change it */
   AI_MONTHLY_BUDGET_USD: z.coerce.number().min(0).default(40),
-  /**
-   * stub — plans are activated instantly (development/tests only; in production it needs ALLOW_STUB_PAYMENTS=true);
-   * manual — a plan request waits until an admin confirms the payment (until Payme/Click are connected)
-   */
   /** the students'/parents' Telegram bot (reminders, homework, weekly reports); not the operator alert bot */
   TELEGRAM_APP_BOT_TOKEN: z.string().optional(),
   TELEGRAM_APP_BOT_USERNAME: z.string().optional(),
   /** shown on the privacy policy / terms pages */
   SUPPORT_EMAIL: z.string().optional(),
   LEGAL_OPERATOR: z.string().optional(),
+  /**
+   * stub — plans are activated instantly (development/tests only; in production it needs ALLOW_STUB_PAYMENTS=true);
+   * manual — a plan is an order: Payme / Click (with keys below) or an admin's confirmation switches it on
+   */
   PAYMENT_PROVIDER: z.enum(['stub', 'manual', 'payme', 'click']).default('stub'),
+  /** Payme (Merchant API): the cash desk's id and key; online payment is on once both are set */
+  PAYME_MERCHANT_ID: z.string().optional(),
+  PAYME_KEY: z.string().optional(),
+  /** 'true' = Payme's sandbox (use the test key) */
+  PAYME_TEST: z.enum(['true', 'false']).optional(),
+  /** tax receipt: the service's IKPU code, package code and VAT rate */
+  PAYME_IKPU: z.string().optional(),
+  PAYME_PACKAGE_CODE: z.string().optional(),
+  PAYME_VAT_PERCENT: z.coerce.number().min(0).max(100).default(0),
+  /** Click (SHOP API): service id, merchant id and secret key; on once all three are set */
+  CLICK_SERVICE_ID: z.string().optional(),
+  CLICK_MERCHANT_ID: z.string().optional(),
+  CLICK_SECRET_KEY: z.string().optional(),
   ALLOW_STUB_PAYMENTS: z.enum(['true', 'false']).optional(),
   /**
    * teachers are platform staff: a student joins a teacher's group only with an active plan that includes a

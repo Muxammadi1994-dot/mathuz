@@ -44,7 +44,7 @@ export function toEntitlement(
 }
 
 /** The AI tier follows the best active product (so limits match what the student pays for). */
-async function syncTier(userId: string, tx: Prisma.TransactionClient = db) {
+export async function syncTier(userId: string, tx: Prisma.TransactionClient = db) {
   const ents = await tx.userProduct.findMany({
     where: { userId, status: 'active', validUntil: { gt: new Date() } },
     include: { product: true },
@@ -112,8 +112,8 @@ export async function quote(
 }
 
 /**
- * Subscribes (payment stub: activated immediately — Payme/Click plug in here once merchant keys exist).
- * Subscribing again to the same product extends it by a period. `promo` is the code the student typed.
+ * Subscribes: an order waiting for payment (lib/payments), or — with the development stub — an active plan at
+ * once. Subscribing again to the same product extends it by a period. `promo` is the code the student typed.
  */
 export async function subscribe(
   userId: string,
@@ -148,7 +148,9 @@ export async function subscribe(
       },
     });
   }
-  return grant(userId, product, trackSlug ?? null, q);
+  return db.$transaction((tx) =>
+    grantIn(tx, userId, product, trackSlug ?? null, { ...q, provider: 'stub' }),
+  );
 }
 
 /**
@@ -156,59 +158,60 @@ export async function subscribe(
  * uses up the promo code, adds the student's bonus days, and — on an invited friend's first paid plan —
  * gives the inviter their free days (once per friend).
  */
-async function grant(
+export async function grantIn(
+  tx: Prisma.TransactionClient,
   userId: string,
   product: { id: string; lessonsPerPeriod: number; price: number },
   trackSlug: string | null,
-  paid: { price: number; promoCode: string | null } = { price: product.price, promoCode: null },
+  paid: { price: number; promoCode: string | null; provider: string },
 ) {
   const productId = product.id;
   const now = new Date();
-  return db.$transaction(async (tx) => {
-    const firstPaid = product.price > 0 && !(await hadPaidPlan(userId, tx));
-    const existing = await tx.userProduct.findFirst({
-      where: { userId, productId, status: 'active', validUntil: { gt: now } },
-    });
-    const profile = await tx.profile.findUnique({
-      where: { userId },
-      select: { bonusDays: true, referredById: true },
-    });
-    const bonus = product.price > 0 ? (profile?.bonusDays ?? 0) : 0;
-    const period = renew(existing?.validUntil ?? now, now, product.lessonsPerPeriod);
-    const until = (d: Date) => new Date(d.getTime() + bonus * 86_400_000);
-    const up = existing
-      ? await tx.userProduct.update({
-          where: { id: existing.id },
-          data: {
-            validUntil: until(period.validUntil),
-            lessonsLeft: existing.lessonsLeft + product.lessonsPerPeriod,
-            pricePaid: paid.price,
-            promoCode: paid.promoCode,
-          },
-        })
-      : await tx.userProduct.create({
-          data: {
-            userId,
-            productId,
-            trackSlug: trackSlug ?? null,
-            periodStart: now,
-            validUntil: until(new Date(now.getTime() + PERIOD_DAYS * 86_400_000)),
-            lessonsLeft: product.lessonsPerPeriod,
-            pricePaid: paid.price,
-            promoCode: paid.promoCode,
-          },
-        });
-    if (bonus) await tx.profile.update({ where: { userId }, data: { bonusDays: 0 } });
-    if (paid.promoCode && paid.promoCode !== INVITE_CODE)
-      await tx.promoCode.updateMany({
-        where: { code: paid.promoCode },
-        data: { uses: { increment: 1 } },
-      });
-    if (firstPaid && profile?.referredById)
-      await rewardInviter(tx, profile.referredById, userId, now);
-    await syncTier(userId, tx);
-    return up;
+  const firstPaid = product.price > 0 && !(await hadPaidPlan(userId, tx));
+  const existing = await tx.userProduct.findFirst({
+    where: { userId, productId, status: 'active', validUntil: { gt: now } },
   });
+  const profile = await tx.profile.findUnique({
+    where: { userId },
+    select: { bonusDays: true, referredById: true },
+  });
+  const bonus = product.price > 0 ? (profile?.bonusDays ?? 0) : 0;
+  const period = renew(existing?.validUntil ?? now, now, product.lessonsPerPeriod);
+  const until = (d: Date) => new Date(d.getTime() + bonus * 86_400_000);
+  const up = existing
+    ? await tx.userProduct.update({
+        where: { id: existing.id },
+        data: {
+          validUntil: until(period.validUntil),
+          lessonsLeft: existing.lessonsLeft + product.lessonsPerPeriod,
+          pricePaid: paid.price,
+          promoCode: paid.promoCode,
+          provider: paid.provider,
+        },
+      })
+    : await tx.userProduct.create({
+        data: {
+          userId,
+          productId,
+          trackSlug: trackSlug ?? null,
+          periodStart: now,
+          validUntil: until(new Date(now.getTime() + PERIOD_DAYS * 86_400_000)),
+          lessonsLeft: product.lessonsPerPeriod,
+          pricePaid: paid.price,
+          promoCode: paid.promoCode,
+          provider: paid.provider,
+        },
+      });
+  if (bonus) await tx.profile.update({ where: { userId }, data: { bonusDays: 0 } });
+  if (paid.promoCode && paid.promoCode !== INVITE_CODE)
+    await tx.promoCode.updateMany({
+      where: { code: paid.promoCode },
+      data: { uses: { increment: 1 } },
+    });
+  if (firstPaid && profile?.referredById)
+    await rewardInviter(tx, profile.referredById, userId, now);
+  await syncTier(userId, tx);
+  return up;
 }
 
 /** The inviter's free days: added to their active paid plan, or kept for their next one. */
@@ -259,14 +262,27 @@ export function pendingPurchases() {
 
 /** Admin confirmed the payment: the request becomes an active period (extending an active one). */
 export async function confirmPurchase(id: string) {
-  const req = await db.userProduct.findFirstOrThrow({
-    where: { id, status: 'pending' },
-    include: { product: true },
+  return db.$transaction(async (tx) => {
+    const req = await tx.userProduct.findFirst({
+      where: { id, status: 'pending' },
+      include: { product: true },
+    });
+    // paid online or confirmed by someone else a moment ago: nothing to do twice
+    if (!req || !(await tx.userProduct.deleteMany({ where: { id, status: 'pending' } })).count)
+      return null;
+    return grantIn(tx, req.userId, req.product, req.trackSlug, {
+      price: req.pricePaid ?? req.product.price,
+      promoCode: req.promoCode,
+      provider: 'manual',
+    });
   });
-  await db.userProduct.delete({ where: { id } });
-  return grant(req.userId, req.product, req.trackSlug, {
-    price: req.pricePaid ?? req.product.price,
-    promoCode: req.promoCode,
+}
+
+/** The buyer changes their mind about an unpaid order (or wants to enter a promo code). */
+export async function withdrawRequest(userId: string, id: string) {
+  await db.userProduct.updateMany({
+    where: { id, userId, status: 'pending' },
+    data: { status: 'rejected' },
   });
 }
 
@@ -287,7 +303,7 @@ export function myPendingPurchases(userId: string) {
 
 export async function cancelSubscription(userId: string, userProductId: string) {
   await db.userProduct.updateMany({
-    where: { id: userProductId, userId },
+    where: { id: userProductId, userId, status: 'active' },
     data: { status: 'cancelled' },
   });
   await syncTier(userId);

@@ -3,6 +3,9 @@ import { db } from '../db';
 import { env } from '../env';
 import { SCHOOL_TZ, formatDate } from '../dates';
 import { loc } from '../utils';
+import { PROVIDER_NAMES, manualOffered, type OnlineProvider } from '../payments';
+import { PAID } from '../payments/order';
+import { paymentContact } from '../settings';
 import { weeklyReport } from '../services/family';
 import { sendMessage, TelegramError } from './api';
 
@@ -99,6 +102,14 @@ const TXT = {
       `Новая заявка на подписку: ${n} — «${plan}», ${price} сум. Проверьте оплату и подтвердите.`,
     en: (n: string, plan: string, price: string) =>
       `New plan request: ${n} — “${plan}”, ${price} UZS. Check the payment and confirm.`,
+  },
+  paidOnline: {
+    uz: (n: string, plan: string, price: string, by: string) =>
+      `To'lov keldi (${by}): ${n} — «${plan}», ${price} so'm. Obuna yoqildi.`,
+    ru: (n: string, plan: string, price: string, by: string) =>
+      `Поступила оплата (${by}): ${n} — «${plan}», ${price} сум. Подписка включена.`,
+    en: (n: string, plan: string, price: string, by: string) =>
+      `Payment received (${by}): ${n} — “${plan}”, ${price} UZS. The plan is on.`,
   },
   staffRequest: {
     uz: (n: string) => `Yangi ustoz tasdiqlashni kutmoqda: ${n}.`,
@@ -363,14 +374,23 @@ async function monthlyParents(now: Date) {
   return n;
 }
 
-/** Administrators with a linked chat hear about every plan request and every teacher waiting for approval once. */
+/** Administrators with a linked chat hear once about every plan request, online payment and waiting teacher. */
 async function adminRequests(now: Date) {
   const since = new Date(now.getTime() - 3 * 86_400_000);
-  const [requests, staff] = await Promise.all([
+  const manual = manualOffered((await paymentContact()).card);
+  const [requests, paid, staff] = await Promise.all([
     db.userProduct.findMany({
-      where: { status: 'pending', createdAt: { gte: since } },
+      // with online payment only, an unpaid order needs nothing from the administrator
+      where: { status: 'pending', createdAt: { gte: since }, ...(manual ? {} : { id: '' }) },
       include: {
         product: { select: { title: true, price: true } },
+        user: { select: { profile: { select: { displayName: true } } } },
+      },
+    }),
+    db.payment.findMany({
+      where: { state: PAID, performedAt: { gte: since } },
+      include: {
+        product: { select: { title: true } },
         user: { select: { profile: { select: { displayName: true } } } },
       },
     }),
@@ -379,7 +399,7 @@ async function adminRequests(now: Date) {
       select: { userId: true, displayName: true },
     }),
   ]);
-  if (!requests.length && !staff.length) return 0;
+  if (!requests.length && !paid.length && !staff.length) return 0;
   let n = 0;
   for (const p of await linkedUsers(['admin'])) {
     const l = lang(p.locale);
@@ -394,6 +414,15 @@ async function adminRequests(now: Date) {
         price,
       );
       if (await send(`plan:${r.id}`, text)) n++;
+    }
+    for (const x of paid) {
+      const text = TXT.paidOnline[l](
+        x.user?.profile?.displayName ?? '',
+        loc(x.product.title, l),
+        x.amount.toLocaleString('ru-RU'),
+        PROVIDER_NAMES[x.provider as OnlineProvider],
+      );
+      if (await send(`paid:${x.id}`, text)) n++;
     }
     for (const s of staff)
       if (await send(`staff:${s.userId}`, TXT.staffRequest[l](s.displayName))) n++;

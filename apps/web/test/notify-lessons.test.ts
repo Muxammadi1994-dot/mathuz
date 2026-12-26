@@ -4,6 +4,7 @@ const sent: { chatId: string; text: string }[] = [];
 const keys = new Set<string>();
 let slots: unknown[] = [];
 let requests: unknown[] = [];
+let payments: unknown[] = [];
 let newStaff: unknown[] = [];
 
 vi.mock('../src/lib/telegram/api', () => ({
@@ -51,6 +52,8 @@ vi.mock('../src/lib/db', () => ({
       }),
     },
     userProduct: { findMany: vi.fn(async () => requests) },
+    payment: { findMany: vi.fn(async () => payments) },
+    appSetting: { findUnique: vi.fn(async () => null) },
     assignment: { findMany: vi.fn(async () => []) },
     parentChild: { findMany: vi.fn(async () => [{ childId: 'c1' }]) },
     teacherSlot: {
@@ -67,6 +70,7 @@ import { runNotifications } from '../src/lib/telegram/notify';
 
 beforeEach(() => {
   requests = [];
+  payments = [];
   newStaff = [];
   sent.length = 0;
   keys.clear();
@@ -143,6 +147,23 @@ describe('administrator', () => {
     expect(texts[0]).toContain("AI o'qituvchi");
     expect(texts[1]).toContain('Olim');
     expect(sent.every((m) => m.chatId === 'A')).toBe(true);
+    expect((await runNotifications(now)).admin).toBe(0);
+  });
+
+  it('hears about an online payment once', async () => {
+    slots = [];
+    payments = [
+      {
+        id: 'p1',
+        provider: 'payme',
+        amount: 49000,
+        product: { title: { uz: 'Mustaqil' } },
+        user: { profile: { displayName: 'Jasur' } },
+      },
+    ];
+    const now = new Date('2026-11-20T09:00:00Z');
+    expect((await runNotifications(now)).admin).toBe(1);
+    expect(sent.at(-1)!.text).toMatch(/Payme.*Jasur.*Mustaqil/);
     expect((await runNotifications(now)).admin).toBe(0);
   });
 });

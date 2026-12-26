@@ -478,7 +478,7 @@ Bepul tarifda bazadagi nazariya, misollar, mashqlar va «namuna» darslar ochiq.
 
 1. «Tariflar» sahifasida tariflarni va har birida dars darajasini solishtiring.
 2. Farzandingizni tanlang va kerakli tarifda «Obuna bo'lish»ni bosing.
-3. Sahifadagi ko'rsatma bo'yicha to'lang va chekni administratorga yuboring — to'lov tekshirilgach obuna yoqiladi.
+3. Payme yoki Click tugmasi bo'lsa, o'sha orqali to'lang — obuna darhol yoqiladi. Kartaga o'tkazsangiz, chekni administratorga yuboring — tekshirilgach yoqiladi.
 4. Obuna holati va qolgan darslar shu sahifada ko'rinadi; jonli darslarni farzandingiz jadvaldan band qiladi.
 
 Sahifa: `/plans`
@@ -567,9 +567,10 @@ Tariflar: nom va tavsif (3 tilda), turi, AI darajasi, dasturlar, davrdagi darsla
 
 1. «Tariflar» → «To'lov va aloqa ma'lumotlari»: karta raqami, Telegram va telefonni kiriting — obuna so'raganlarga shu ko'rsatiladi.
 2. Yangi to'lov so'rovlari bosh sahifada va «Foydalanuvchilar» yonidagi raqamda ko'rinadi; pul tushgach «Tasdiqlash»ni bosing. Profilda Telegramni ulasangiz, xabar botdan ham keladi.
-3. «Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».
-4. «Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.
-5. «O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.
+3. «To'lovlar»: Payme va Click orqali kelgan to'lovlar, ularning holati va ulanish manzillari. Onlayn to'lovda obuna o'zi yoqiladi.
+4. «Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».
+5. «Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.
+6. «O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.
 
 Sahifa: `/admin/products`
 

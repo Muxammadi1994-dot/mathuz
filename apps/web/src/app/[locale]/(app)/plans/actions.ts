@@ -6,7 +6,13 @@ import { requireUser } from '@/lib/auth/guard';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/db';
 import { isParentOf } from '@/lib/services/family';
-import { PromoError, cancelSubscription, subscribe } from '@/lib/services/subscriptions';
+import { paymentMode } from '@/lib/payments';
+import {
+  PromoError,
+  cancelSubscription,
+  subscribe,
+  withdrawRequest,
+} from '@/lib/services/subscriptions';
 
 /** The student a plan is for: the signed-in student, or a child of the signed-in parent. */
 async function planOwner(studentId: string) {
@@ -39,6 +45,15 @@ export async function subscribeAction(productId: string, studentId: string, form
     redirect(`/${locale}/plans?${q}`);
   }
   revalidatePath(`/${locale}/plans`);
+  // an order: straight to its payment buttons
+  if (paymentMode() !== 'instant')
+    redirect(`/${locale}/plans${owner.parent ? `?child=${owner.id}` : ''}#pay`);
+}
+
+export async function withdrawRequestAction(userProductId: string, studentId: string) {
+  const owner = await planOwner(studentId);
+  await withdrawRequest(owner.id, userProductId);
+  revalidatePath(`/${await getLocale()}/plans`);
 }
 
 export async function cancelSubscriptionAction(userProductId: string, studentId: string) {

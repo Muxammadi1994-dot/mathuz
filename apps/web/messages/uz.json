@@ -64,7 +64,8 @@
     "teachers": "Ustozlar",
     "earnings": "Hisobim",
     "analytics": "Analitika",
-    "promo": "Promokodlar"
+    "promo": "Promokodlar",
+    "payments": "To'lovlar"
   },
   "roles": {
     "student": "O'quvchi",
@@ -911,7 +912,7 @@
     "cancel": "Bekor qilish",
     "program": "Dastur",
     "anyProgram": "Barcha dasturlar",
-    "stub": "To'lov hozircha sinov rejimida (Payme/Click kalitlari ulanganda haqiqiy to'lov).",
+    "stub": "Sinov rejimi: to'lov olinmaydi, obuna darhol yoqiladi.",
     "modes": {
       "self": "Mustaqil",
       "ai": "AI darslar",
@@ -921,7 +922,7 @@
     },
     "pendingTitle": "To'lov tasdiqlanishi kutilmoqda",
     "waiting": "Tasdiqlash kutilmoqda",
-    "manualNote": "Onlayn to'lov (Payme / Click) tez orada. Hozircha tarif so'rovini yuborasiz, to'lov tasdiqlangach u yoqiladi.",
+    "manualNote": "Tarif tanlab so'rov yuborasiz, to'lov tasdiqlangach u yoqiladi.",
     "promo": "Promokod (ixtiyoriy)",
     "inviteDiscount": "Taklif chegirmasi: −{n}% (birinchi pullik obuna)",
     "toPay": "to'lov: {price} so'm",
@@ -934,7 +935,18 @@
     },
     "forChild": "Obuna qaysi farzandingiz uchun?",
     "noChild": "Obuna farzandingiz hisobiga yoziladi. Avval farzandingizni qo'shing.",
-    "addChild": "Farzand qo'shish"
+    "addChild": "Farzand qo'shish",
+    "payTitle": "To'lash uchun tayyor",
+    "payWith": "{name} orqali to'lash",
+    "payHint": "To'lov o'tishi bilan obuna o'zi yoqiladi.",
+    "orTransfer": "Yoki kartaga o'tkazing:",
+    "orderNo": "Buyurtma №{n}",
+    "withdraw": "Voz kechish",
+    "waitingPay": "To'lov kutilmoqda",
+    "paid": "To'lov qabul qilindi, obuna yoqildi. Rahmat!",
+    "checking": "To'lov tekshirilmoqda…",
+    "checkingHint": "Odatda bir necha soniya ketadi, sahifa o'zi yangilanadi. To'lamagan bo'lsangiz, quyidagi tugma orqali qayta urinib ko'ring.",
+    "onlineNote": "Payme yoki Click orqali to'lasangiz, obuna darhol yoqiladi. Har bir obuna 30 kunga, avtomatik uzaytirilmaydi."
   },
   "schedule": {
     "title": "Dars jadvali",
@@ -1612,5 +1624,30 @@
     "staff": "Tasdiqlash kutayotgan ustozlar: {n}",
     "noCard": "To'lov kartasi kiritilmagan — o'quvchilar pulni qayerga o'tkazishni bilmaydi",
     "open": "Ochish"
+  },
+  "adminPayments": {
+    "title": "Onlayn to'lovlar",
+    "on": "ulangan",
+    "off": "ulanmagan",
+    "test": "sinov rejimi",
+    "endpoint": "{name} kabinetiga yoziladigan manzil",
+    "offHint": "Kalitlar serverda deploy/enable-payments.sh orqali kiritiladi.",
+    "month": "Shu oyda tushdi",
+    "when": "Vaqt",
+    "who": "Kim",
+    "plan": "Tarif",
+    "amount": "Summa",
+    "provider": "Tizim",
+    "status": "Holat",
+    "id": "Tranzaksiya",
+    "none": "Hali onlayn to'lov yo'q.",
+    "s1": "boshlangan",
+    "s2": "to'langan",
+    "c1": "bekor qilingan",
+    "c2": "qaytarilgan",
+    "refund": "Pul qaytarildi",
+    "refundHint": "Payme'da pul qaytarilsa, obuna o'zi o'chadi. Click'da avval Click kabinetida pulni qaytaring, keyin shu yerda «Pul qaytarildi»ni bosing — obunaning shu to'lovga tegishli 30 kuni olib tashlanadi.",
+    "deleted": "o'chirilgan hisob",
+    "refundAsk": "Click kabinetida pul qaytarildimi? Obunaning shu to'lovga tegishli 30 kuni olib tashlanadi."
   }
 }

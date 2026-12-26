@@ -30,9 +30,9 @@ export const PRIVACY: LegalSection[] = [
         en: 'Learning: answers, results, lesson progress, homework, exams, “I don’t get it” marks, board drawings, questions to the AI teacher and proofs.',
       },
       {
-        uz: 'To‘lov: tanlangan tarif va to‘lov holati (karta ma’lumotlari bizda saqlanmaydi).',
-        ru: 'Оплата: выбранный тариф и статус оплаты (данные карт у нас не хранятся).',
-        en: 'Payments: the chosen plan and payment status (card details are never stored by us).',
+        uz: 'To‘lov: tanlangan tarif va to‘lov holati. Onlayn to‘lov Payme yoki Click sahifasida amalga oshiriladi: ularga buyurtma raqami va summa uzatiladi, karta ma’lumotlari bizga kelmaydi va saqlanmaydi.',
+        ru: 'Оплата: выбранный тариф и статус оплаты. Онлайн-оплата проходит на странице Payme или Click: им передаются номер заказа и сумма, данные карты к нам не поступают и не хранятся.',
+        en: 'Payments: the chosen plan and payment status. Online payment happens on the Payme or Click page: they receive the order number and the amount; card details never reach us and are never stored by us.',
       },
     ],
   },

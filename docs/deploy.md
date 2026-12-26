@@ -55,7 +55,7 @@ bilan kiring, **Profil → Parolni o'zgartirish** orqali parolni darhol o'zgarti
 bazada `profiles.role = 'admin'` qiling), keyin `SEED_DEMO_USERS=false` (demo hisoblar faqat `true` da yaratiladi
 va login sahifasida faqat shunda ko'rsatiladi).
 
-To'lov: Payme/Click ulanguncha tarif so'rovlari «to'lov kutilmoqda» bo'lib turadi; to'lovni olgach
+To'lov: Payme va Click'ni ulash — [TOLOV.md](TOLOV.md). Ulanguncha tarif so'rovlari «to'lov kutilmoqda» bo'lib turadi; to'lovni olgach
 **Admin → Foydalanuvchilar** sahifasida «Tasdiqlash» bosiladi (tarif 30 kunga yoqiladi). Karta raqami, administrator
 Telegrami va telefoni **Admin → Tariflar → To'lov va aloqa ma'lumotlari** da kiritiladi (`.env` kerak emas): ular
 obuna so'ragan o'quvchi va ota-onaga ko'rsatiladi. Admin profilida Telegram ulansa, yangi so'rovlar botga ham keladi.

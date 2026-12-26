@@ -4,8 +4,7 @@ import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { requireUser } from '@/lib/auth/guard';
-import { env } from '@/lib/env';
-import { paymentMode, paymentProvider } from '@/lib/payments';
+import { activateStubTier, paymentMode } from '@/lib/payments';
 
 export async function choosePlanAction(form: FormData) {
   const user = await requireUser();
@@ -13,16 +12,8 @@ export async function choosePlanAction(form: FormData) {
   const locale = await getLocale();
   // paid plans are chosen (and paid) on the plans page
   if (paymentMode() !== 'instant') redirect(`/${locale}/plans`);
-  const { redirectUrl } = await paymentProvider().createCheckout(
-    user.id,
-    tier,
-    `${env().NEXT_PUBLIC_APP_URL}/${locale}/profile`,
-  );
-  redirect(
-    redirectUrl.startsWith(env().NEXT_PUBLIC_APP_URL)
-      ? redirectUrl.slice(env().NEXT_PUBLIC_APP_URL.length)
-      : redirectUrl,
-  );
+  await activateStubTier(user.id, tier);
+  redirect(`/${locale}/profile`);
 }
 
 /** Changes the password; every other device is signed out. */

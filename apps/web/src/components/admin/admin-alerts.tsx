@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { adminAlerts } from '@/lib/services/admin-alerts';
 import { paymentContact } from '@/lib/settings';
-import { paymentMode } from '@/lib/payments';
+import { manualOffered, paymentMode } from '@/lib/payments';
 import { Card } from '@/components/ui/card';
 
 /** Top of the admin's home page: what needs a person today. Empty when nothing waits. */
@@ -12,7 +12,7 @@ export async function AdminAlerts() {
     adminAlerts(),
     paymentContact(),
   ]);
-  const noCard = paymentMode() === 'manual' && !c.card;
+  const noCard = paymentMode() === 'manual' && manualOffered(c.card) && !c.card;
   const rows = [
     a.payments > 0 && { href: '/admin/users', text: t('payments', { n: a.payments }) },
     a.staff > 0 && { href: '/admin/users', text: t('staff', { n: a.staff }) },

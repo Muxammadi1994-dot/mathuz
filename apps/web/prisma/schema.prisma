@@ -83,6 +83,7 @@ model User {
   diagnostics         DiagnosticSession[]
   enrollments         ProgramEnrollment[]
   products            UserProduct[]
+  payments            Payment[]
   teacherSlots        TeacherSlot[]
   bookings            Booking[]
   milestones          UserMilestone[]
@@ -837,13 +838,16 @@ model Product {
   active           Boolean       @default(true)
   createdAt        DateTime      @default(now()) @map("created_at")
   purchases        UserProduct[]
+  payments         Payment[]
 
   @@map("products")
 }
 
-/// A student's subscription to a product (entitlement). Payment provider is a stub until Payme/Click keys exist.
+/// A student's subscription to a product (entitlement). `pending` = an order waiting for payment (online or by hand).
 model UserProduct {
   id          String    @id @default(cuid())
+  /// the order number people and payment providers see
+  orderNo     Int       @unique @default(autoincrement()) @map("order_no")
   userId      String    @map("user_id")
   productId   String    @map("product_id")
   /// chosen program within the product's scope
@@ -865,6 +869,45 @@ model UserProduct {
 
   @@index([userId, status])
   @@map("user_products")
+}
+
+/// A Payme / Click transaction for an order. Kept for accounting when the order, plan or account is gone.
+model Payment {
+  id           String    @id @default(cuid())
+  /// our number of the transaction (Click needs an integer merchant_prepare_id)
+  no           Int       @unique @default(autoincrement())
+  /// payme | click
+  provider     String
+  /// the provider's transaction id
+  externalId   String    @map("external_id")
+  orderNo      Int       @map("order_no")
+  userId       String?   @map("user_id")
+  productId    String    @map("product_id")
+  trackSlug    String?   @map("track_slug")
+  promoCode    String?   @map("promo_code")
+  /// UZS
+  amount       Int
+  /// 1 created, 2 paid, -1 cancelled before payment, -2 refunded (Payme's numbers)
+  state        Int       @default(1)
+  /// the provider's reason for a cancellation
+  reason       Int?
+  /// the provider's own time of the transaction, ms
+  providerTime BigInt    @default(0) @map("provider_time")
+  /// the user_products row this payment switched on or extended
+  grantedId    String?   @map("granted_id")
+  /// tax receipts Payme sent: { PERFORM: {...}, CANCEL: {...} }
+  fiscal       Json?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  performedAt  DateTime? @map("performed_at")
+  cancelledAt  DateTime? @map("cancelled_at")
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  product      Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, externalId])
+  @@index([orderNo])
+  @@index([userId])
+  @@index([state, performedAt])
+  @@map("payments")
 }
 
 /// A scheduled live lesson: a teacher's open slot (individual / small group) or a group class.

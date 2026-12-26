@@ -117,9 +117,9 @@ export const FAQ: { q: T; a: T }[] = [
       en: 'How do I pay?',
     },
     a: {
-      uz: "Hozircha tarif tanlanganda so'rov yuboriladi, administrator to'lovni qabul qilib tarifni yoqadi. Payme va Click orqali onlayn to'lov tez orada qo'shiladi. Har bir tarif 30 kunga.",
-      ru: 'Пока при выборе тарифа отправляется заявка: администратор принимает оплату и включает тариф. Онлайн-оплата через Payme и Click появится в ближайшее время. Каждый тариф действует 30 дней.',
-      en: 'For now, choosing a plan sends a request: an administrator takes the payment and switches the plan on. Online payment with Payme and Click is coming soon. Each plan runs for 30 days.',
+      uz: "Tarifni tanlaysiz va «Obuna» sahifasida ko'rsatilgan usulda to'laysiz. Onlayn to'lovda obuna darhol yoqiladi, kartaga o'tkazmada — administrator tekshirgach. Har bir tarif 30 kunga, avtomatik uzaytirilmaydi.",
+      ru: 'Вы выбираете тариф и платите способом, указанным на странице «Подписка». При онлайн-оплате подписка включается сразу, при переводе на карту — после проверки администратором. Каждый тариф действует 30 дней и сам не продлевается.',
+      en: 'You choose a plan and pay the way shown on the Plans page. With online payment the plan turns on at once; with a card transfer, after an administrator checks it. Each plan runs for 30 days and does not renew by itself.',
     },
   },
 ];

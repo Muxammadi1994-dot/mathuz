@@ -7,7 +7,12 @@ import {
   myPendingPurchases,
   quote,
 } from '@/lib/services/subscriptions';
-import { paymentMode } from '@/lib/payments';
+import { PROVIDER_NAMES, manualOffered, onlineProviders, paymentMode } from '@/lib/payments';
+import { orderStatus, parseNo, payLinks } from '@/lib/payments/order';
+import { paymentContact } from '@/lib/settings';
+import { env } from '@/lib/env';
+import { AutoRefresh } from '@/components/ui/auto-refresh';
+import { buttonVariants } from '@/components/ui/button';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import { loc } from '@/lib/utils';
@@ -17,7 +22,7 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { pageTitle } from '@/lib/page-title';
-import { cancelSubscriptionAction, subscribeAction } from './actions';
+import { cancelSubscriptionAction, subscribeAction, withdrawRequestAction } from './actions';
 
 export const generateMetadata = pageTitle('plans.title');
 
@@ -26,7 +31,7 @@ export default async function PlansPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ promoError?: string; promoFor?: string; child?: string }>;
+  searchParams: Promise<{ promoError?: string; promoFor?: string; child?: string; order?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -43,7 +48,7 @@ export default async function PlansPage({
         ? { id: child.id, login: child.username ?? child.email ?? '' }
         : null;
   const buyer = student?.id ?? user.id;
-  const [products, mine, pending, showcase] = await Promise.all([
+  const [products, mine, pending, showcase, contact, returned] = await Promise.all([
     listProducts(),
     activeEntitlements(buyer),
     myPendingPurchases(buyer),
@@ -53,7 +58,14 @@ export default async function PlansPage({
       take: 6,
       orderBy: { createdAt: 'desc' },
     }),
+    paymentContact(),
+    orderStatus(buyer, parseNo(sp.order)),
   ]);
+  const online = onlineProviders().length > 0;
+  const manual = manualOffered(contact.card);
+  /** the provider's page sends the buyer back here */
+  const returnUrl = (orderNo: number) =>
+    `${env().NEXT_PUBLIC_APP_URL.replace(/\/$/, '')}/${locale}/plans/order/${orderNo}${user.role === 'parent' ? `/${buyer}` : ''}`;
   const tl = await getTranslations('lessonLevels');
   // the invite discount on a first paid plan, shown on each price
   const quotes = new Map(
@@ -93,6 +105,19 @@ export default async function PlansPage({
           )}
         </Card>
       )}
+      {returned && (
+        <Card
+          role="status"
+          className={returned === 'paid' ? 'border-success/50' : 'border-warning/50'}
+          data-testid="order-status"
+        >
+          <p className="font-medium">{t(returned === 'paid' ? 'paid' : 'checking')}</p>
+          {returned === 'waiting' && (
+            <p className="text-sm text-muted-foreground">{t('checkingHint')}</p>
+          )}
+          <AutoRefresh active={returned === 'waiting'} ms={5000} />
+        </Card>
+      )}
       {mine.length > 0 && (
         <Card className="space-y-2" data-testid="my-subscriptions">
           <CardTitle className="text-base">{t('active')}</CardTitle>
@@ -115,18 +140,63 @@ export default async function PlansPage({
         </Card>
       )}
       {pending.length > 0 && (
-        <Card className="space-y-3 border-warning/50" data-testid="pending-subscriptions">
-          <CardTitle className="text-base">{t('pendingTitle')}</CardTitle>
-          <ul className="text-sm">
-            {pending.map((p) => (
-              <li key={p.id}>
-                • {loc(p.product.title, locale)} —{' '}
-                {t('toPay', { price: money.format(p.pricePaid ?? p.product.price) })}
-                {p.promoCode && <span className="text-muted-foreground"> ({p.promoCode})</span>}
-              </li>
-            ))}
+        <Card
+          id="pay"
+          className="scroll-mt-20 space-y-3 border-warning/50"
+          data-testid="pending-subscriptions"
+        >
+          <CardTitle className="text-base">{t(online ? 'payTitle' : 'pendingTitle')}</CardTitle>
+          <ul className="space-y-3 text-sm">
+            {pending.map((p) => {
+              const amount = p.pricePaid ?? p.product.price;
+              return (
+                <li key={p.id} className="space-y-2" data-testid={`order-${p.product.slug}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-auto">
+                      <b>{loc(p.product.title, locale)}</b> —{' '}
+                      {t('toPay', { price: money.format(amount) })}
+                      {p.promoCode && (
+                        <span className="text-muted-foreground"> ({p.promoCode})</span>
+                      )}
+                      <span className="block text-xs text-muted-foreground">
+                        {t('orderNo', { n: p.orderNo })}
+                      </span>
+                    </span>
+                    {student && (
+                      <form action={withdrawRequestAction.bind(null, p.id, student.id)}>
+                        <Button type="submit" size="sm" variant="ghost">
+                          {t('withdraw')}
+                        </Button>
+                      </form>
+                    )}
+                  </div>
+                  {student && (
+                    <div className="flex flex-wrap gap-2 empty:hidden">
+                      {payLinks({ orderNo: p.orderNo, amount }, locale, returnUrl(p.orderNo)).map(
+                        (l) => (
+                          <a
+                            key={l.provider}
+                            href={l.href}
+                            className={buttonVariants()}
+                            data-testid={`pay-${l.provider}`}
+                          >
+                            {t('payWith', { name: PROVIDER_NAMES[l.provider] })}
+                          </a>
+                        ),
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-          <PaymentDetails login={student?.login ?? ''} />
+          {online && <p className="text-sm text-muted-foreground">{t('payHint')}</p>}
+          {manual && (
+            <>
+              {online && <p className="text-sm font-medium">{t('orTransfer')}</p>}
+              <PaymentDetails login={student?.login ?? ''} />
+            </>
+          )}
         </Card>
       )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -181,7 +251,11 @@ export default async function PlansPage({
                     disabled={waiting}
                     data-testid={`subscribe-${p.slug}`}
                   >
-                    {waiting ? t('waiting') : has ? t('extend') : t('subscribe')}
+                    {waiting
+                      ? t(online ? 'waitingPay' : 'waiting')
+                      : has
+                        ? t('extend')
+                        : t('subscribe')}
                   </Button>
                 </form>
               )}
@@ -219,7 +293,7 @@ export default async function PlansPage({
         )}
       </section>
       <p className="text-xs text-muted-foreground">
-        {paymentMode() === 'manual' ? t('manualNote') : t('stub')}
+        {paymentMode() === 'instant' ? t('stub') : t(online ? 'onlineNote' : 'manualNote')}
       </p>
     </div>
   );

@@ -29,6 +29,12 @@ export default defineConfig({
           TTS_PROVIDER: 'mock',
           ALLOW_STUB_PAYMENTS: 'true',
           SEED_DEMO_USERS: 'true',
+          // e2e/payments.spec.ts plays the providers
+          PAYME_MERCHANT_ID: 'e2e-merchant',
+          PAYME_KEY: 'e2e-payme-key',
+          CLICK_SERVICE_ID: '1001',
+          CLICK_MERCHANT_ID: '2002',
+          CLICK_SECRET_KEY: 'e2e-click-secret',
         },
       },
 });
