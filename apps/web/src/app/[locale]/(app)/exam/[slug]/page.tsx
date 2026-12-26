@@ -26,7 +26,7 @@ export default async function ExamIntro({
   const li = ['uz', 'ru', 'en'].indexOf(locale);
   return (
     <Card className="mx-auto max-w-xl space-y-3">
-      <CardTitle>{loc(track.title, locale)}</CardTitle>
+      <CardTitle as="h1">{loc(track.title, locale)}</CardTitle>
       <p className="font-medium">{t('intro')}</p>
       <ul className="list-disc pl-5 text-sm" data-testid="exam-format">
         <li>{t('minutes', { n: f.minutes })}</li>

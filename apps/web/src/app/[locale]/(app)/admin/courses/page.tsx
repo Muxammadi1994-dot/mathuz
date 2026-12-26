@@ -6,7 +6,10 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input, Label, Textarea } from '@/components/ui/input';
+import { pageTitle } from '@/lib/page-title';
 import { createCourseAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.courses');
 
 export default async function AdminCourses({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

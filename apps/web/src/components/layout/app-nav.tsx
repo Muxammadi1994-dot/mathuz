@@ -24,6 +24,20 @@ function useActiveHref(groups: NavGroup[]) {
   return all.sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 
+function NavBadge({ n, className }: { n: number; className?: string }) {
+  return (
+    <span
+      className={cn(
+        'min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-semibold leading-4 text-white',
+        className,
+      )}
+      data-testid="nav-badge"
+    >
+      {n > 99 ? '99+' : n}
+    </span>
+  );
+}
+
 function Item({
   item,
   active,
@@ -53,6 +67,7 @@ function Item({
     >
       <Icon className="h-5 w-5 shrink-0" aria-hidden />
       {!collapsed && <span className="truncate">{t(item.key as never)}</span>}
+      {!!item.badge && !collapsed && <NavBadge n={item.badge} className="ml-auto" />}
     </Link>
   );
 }
@@ -246,7 +261,10 @@ export function BottomBar({ groups }: { groups: NavGroup[] }) {
                   on ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
-                <Icon className="h-5 w-5" aria-hidden />
+                <span className="relative">
+                  <Icon className="h-5 w-5" aria-hidden />
+                  {!!it.badge && <NavBadge n={it.badge} className="absolute -right-3 -top-1.5" />}
+                </span>
                 <span className="max-w-full truncate px-1">{t(it.key as never)}</span>
               </Link>
             </li>

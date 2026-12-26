@@ -14,7 +14,10 @@ import { ChangePasswordForm } from './change-password-form';
 import { DeleteAccountForm } from './delete-account-form';
 import { Button } from '@/components/ui/button';
 import { botConfigured } from '@/lib/telegram/api';
+import { pageTitle } from '@/lib/page-title';
 import { connectTelegramAction, disconnectTelegramAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.profile');
 
 export default async function Profile({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -108,7 +111,7 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
               <Badge tone="success">{t('profile.tgLinked')}</Badge>
               <span className="text-muted-foreground">
                 {t(
-                  `profile.tgWhat.${user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
+                  `profile.tgWhat.${user.role === 'admin' ? 'admin' : user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
                 )}
               </span>
               <form action={disconnectTelegramAction}>
@@ -121,7 +124,7 @@ export default async function Profile({ params }: { params: Promise<{ locale: st
             <form action={connectTelegramAction} className="space-y-2">
               <p className="text-sm text-muted-foreground">
                 {t(
-                  `profile.tgWhat.${user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
+                  `profile.tgWhat.${user.role === 'admin' ? 'admin' : user.role === 'parent' ? 'parent' : user.role === 'teacher' || user.role === 'center_admin' ? 'teacher' : 'student'}`,
                 )}
               </p>
               <Button size="sm" type="submit" data-testid="telegram-connect">

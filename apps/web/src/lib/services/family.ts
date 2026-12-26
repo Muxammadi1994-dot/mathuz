@@ -1,6 +1,7 @@
 import 'server-only';
 import { db } from '../db';
 import { createAccount } from '../auth/session';
+import { enroll } from './path';
 import { MASTERY_THRESHOLD } from '../mastery';
 
 /** Parent (or teacher) creates a child account: no email, username + password, linked to the parent. */
@@ -33,6 +34,8 @@ export async function createChildAccount(
     data: { trackSlug: input.trackSlug, goal: input.trackSlug, onboarded: true },
   });
   await db.parentChild.create({ data: { parentId, childId: child.id } });
+  // the programme the parent chose is the child's goal (no "choose your goal" step left to do)
+  await enroll(child.id, input.trackSlug, { grade: input.grade });
   return child;
 }
 

@@ -3,6 +3,7 @@
 import { useActionState, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Input, Label, Select } from '@/components/ui/input';
 import { registerAction, type FormState } from '../actions';
 
@@ -50,14 +51,17 @@ export function RegisterForm({ refCode = '' }: { refCode?: string }) {
       </div>
       <div>
         <Label htmlFor="password">{t('auth.password')}</Label>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           minLength={8}
+          aria-describedby="password-hint"
           required
         />
+        <p id="password-hint" className="mt-1 text-xs text-muted-foreground">
+          {t('auth.passwordHint')}
+        </p>
       </div>
       <label className="flex items-start gap-2 text-sm">
         <input id="accept" name="accept" type="checkbox" required className="mt-1" />

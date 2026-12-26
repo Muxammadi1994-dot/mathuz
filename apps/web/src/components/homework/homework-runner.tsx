@@ -18,6 +18,9 @@ export function HomeworkRunner({
   const t = useTranslations('homework');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [pending, start] = useTransition();
+  const [confirm, setConfirm] = useState(false);
+  const empty = questions.filter((q) => !(answers[q.id] ?? '').trim()).length;
+  const submit = () => start(() => submitAssignmentAction(assignmentId, answers));
   return (
     <div className="space-y-3">
       {questions.map((q, i) => (
@@ -31,13 +34,27 @@ export function HomeworkRunner({
           />
         </Card>
       ))}
-      <Button
-        onClick={() => start(() => submitAssignmentAction(assignmentId, answers))}
-        disabled={pending}
-        data-testid="hw-submit"
-      >
-        {t('submit')}
-      </Button>
+      {confirm && empty > 0 ? (
+        <Card className="space-y-3 border-warning/50" role="alert">
+          <p className="text-sm">{t('emptyWarning', { n: empty })}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={submit} disabled={pending} data-testid="hw-confirm">
+              {t('submitAnyway')}
+            </Button>
+            <Button variant="outline" onClick={() => setConfirm(false)} disabled={pending}>
+              {t('keepSolving')}
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        <Button
+          onClick={() => (empty > 0 ? setConfirm(true) : submit())}
+          disabled={pending}
+          data-testid="hw-submit"
+        >
+          {t('submit')}
+        </Button>
+      )}
     </div>
   );
 }

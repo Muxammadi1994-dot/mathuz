@@ -1,5 +1,6 @@
 import 'server-only';
 import { db } from '../db';
+import { STUDY_CONTEXTS } from './plan';
 
 export const START_HIDDEN_COOKIE = 'om_start_hidden';
 
@@ -10,7 +11,8 @@ export async function startChecklist(userId: string) {
   const [enrolled, diag, attempts, stage, mock] = await Promise.all([
     db.programEnrollment.count({ where: { userId } }),
     db.diagnosticSession.count({ where: { userId, completedAt: { not: null } } }),
-    db.attempt.count({ where: { userId } }),
+    // answers in the diagnostic or an exam are not practice
+    db.attempt.count({ where: { userId, context: { in: STUDY_CONTEXTS } } }),
     db.userMilestone.count({ where: { userId, key: 'lesson' } }),
     db.mockTestResult.count({ where: { userId } }),
   ]);

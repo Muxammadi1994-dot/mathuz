@@ -5,28 +5,44 @@ import { getLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/db';
+import { isParentOf } from '@/lib/services/family';
 import { PromoError, cancelSubscription, subscribe } from '@/lib/services/subscriptions';
 
-export async function subscribeAction(productId: string, form: FormData) {
-  const user = await requireUser(['student']);
+/** The student a plan is for: the signed-in student, or a child of the signed-in parent. */
+async function planOwner(studentId: string) {
+  const user = await requireUser(['student', 'parent']);
+  const allowed =
+    user.role === 'student' ? studentId === user.id : await isParentOf(user.id, studentId);
+  if (!allowed) throw new Error('forbidden');
+  const profile = await db.profile.findUnique({
+    where: { userId: studentId },
+    select: { trackSlug: true },
+  });
+  return { id: studentId, trackSlug: profile?.trackSlug ?? null, parent: user.role === 'parent' };
+}
+
+export async function subscribeAction(productId: string, studentId: string, form: FormData) {
+  const owner = await planOwner(studentId);
   const locale = await getLocale();
   try {
     await subscribe(
-      user.id,
+      owner.id,
       productId,
-      String(form.get('trackSlug') || '') || user.trackSlug,
+      String(form.get('trackSlug') || '') || owner.trackSlug,
       String(form.get('promo') ?? '').slice(0, 64),
     );
   } catch (e) {
     if (!(e instanceof PromoError)) throw e;
     const p = await db.product.findUnique({ where: { id: productId }, select: { slug: true } });
-    redirect(`/${locale}/plans?promoError=${e.code}&promoFor=${encodeURIComponent(p?.slug ?? '')}`);
+    const q = new URLSearchParams({ promoError: e.code, promoFor: p?.slug ?? '' });
+    if (owner.parent) q.set('child', owner.id);
+    redirect(`/${locale}/plans?${q}`);
   }
   revalidatePath(`/${locale}/plans`);
 }
 
-export async function cancelSubscriptionAction(userProductId: string) {
-  const user = await requireUser(['student']);
-  await cancelSubscription(user.id, userProductId);
+export async function cancelSubscriptionAction(userProductId: string, studentId: string) {
+  const owner = await planOwner(studentId);
+  await cancelSubscription(owner.id, userProductId);
   revalidatePath(`/${await getLocale()}/plans`);
 }

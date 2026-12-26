@@ -147,7 +147,10 @@
     "resetSave": "Save the password and sign in",
     "mismatch": "The passwords do not match",
     "linkExpired": "This link has expired or was already used. Ask for a new one.",
-    "invited": "A friend invited you — your first paid plan has a discount."
+    "invited": "A friend invited you — your first paid plan has a discount.",
+    "passwordHint": "At least 8 characters.",
+    "showPassword": "Show characters",
+    "hidePassword": "Hide characters"
   },
   "onboarding": {
     "title": "Let's get to know you",
@@ -182,7 +185,8 @@
     "resume": "Continue your lesson",
     "resumeCta": "Continue",
     "pendingHomework": "Homework to do",
-    "hwCount": "{n} problems"
+    "hwCount": "{n} problems",
+    "noWeakest": "No weak topics found yet. They appear here as you practise."
   },
   "map": {
     "title": "Topic map",
@@ -314,7 +318,7 @@
     "weak": "Needs work",
     "strong": "Strong",
     "toPlan": "Go to my plan",
-    "skip": "Skip"
+    "skip": "I don't know"
   },
   "mock": {
     "title": "Mock tests",
@@ -357,7 +361,8 @@
     "domainProgress": "Progress by domain",
     "xpTotal": "Total XP",
     "retake": "Retake the diagnostic",
-    "mockCta": "Mock exam"
+    "mockCta": "Mock exam",
+    "foundation": "Foundation (topics from earlier grades)"
   },
   "board": {
     "title": "Whiteboard",
@@ -448,7 +453,11 @@
     "watchFirst": "Your teacher recommends watching the AI-teacher lesson on this topic first.",
     "openLesson": "Open the lesson",
     "needsPlan": "To join “{name}” you need a plan with a teacher (group, small group or one-to-one).",
-    "choosePlan": "Choose a plan"
+    "choosePlan": "Choose a plan",
+    "emptyWarning": "Problems without an answer: {n}. You cannot change answers after handing in.",
+    "submitAnyway": "Hand in anyway",
+    "keepSolving": "Keep solving",
+    "rightAnswer": "Correct answer"
   },
   "parent": {
     "title": "My children",
@@ -498,7 +507,8 @@
     "spanMonth": "Month",
     "print": "Print / PDF",
     "monthGood": "{name} practised on {days} days in the last 30 days and solved {questions} problems. Great work!",
-    "monthLow": "{name} practised little last month. 15 minutes a day makes a big difference in a month."
+    "monthLow": "{name} practised little last month. 15 minutes a day makes a big difference in a month.",
+    "invalid": "Check the details: username — 3–30 Latin letters or digits without spaces, password — at least 6 characters."
   },
   "adminq": {
     "queue": "Content review queue",
@@ -536,7 +546,7 @@
     "record": "Record",
     "stopRecord": "Stop recording",
     "recording": "Recording",
-    "videoOff": "LiveKit is not configured for video/audio (LIVEKIT_* env). The shared whiteboard still works.",
+    "videoOff": "This lesson has no video or audio. The shared whiteboard works.",
     "join": "Join the live lesson",
     "active": "Live lesson in progress: {title}",
     "assistant": "AI assistant",
@@ -589,7 +599,8 @@
     "tgWhat": {
       "student": "A daily reminder, new homework and live lesson reminders come to Telegram.",
       "parent": "Every Sunday your child's weekly summary comes to Telegram.",
-      "teacher": "A reminder an hour before each lesson and about unmarked attendance comes to Telegram."
+      "teacher": "A reminder an hour before each lesson and about unmarked attendance comes to Telegram.",
+      "admin": "You hear at once about new plan requests and teachers waiting for approval."
     },
     "inviteTitle": "Invite a friend",
     "inviteText": "Send the link to a friend: they get {percent}% off their first paid plan, and once their payment is confirmed you get {days} free days.",
@@ -909,7 +920,6 @@
       "individual": "Individual"
     },
     "pendingTitle": "Waiting for payment confirmation",
-    "pendingHint": "Your request was received. The plan turns on as soon as the payment is confirmed — an administrator will contact you.",
     "waiting": "Awaiting confirmation",
     "manualNote": "Online payment (Payme / Click) is coming soon. For now you send a plan request; it turns on once the payment is confirmed.",
     "promo": "Promo code (optional)",
@@ -921,7 +931,10 @@
       "expired": "This promo code has expired",
       "used_up": "This promo code has been used up",
       "not_for_product": "This promo code is for another plan"
-    }
+    },
+    "forChild": "Which child is the plan for?",
+    "noChild": "A plan belongs to your child's account. Add your child first.",
+    "addChild": "Add a child"
   },
   "schedule": {
     "title": "Lesson schedule",
@@ -994,7 +1007,17 @@
     "active": "Active",
     "save": "Save",
     "subscribers": "Active subscribers: {n}",
-    "editSummary": "Edit — {price} UZS, active: {active}"
+    "editSummary": "Edit — {price} UZS, active: {active}",
+    "contactTitle": "Payment details and contacts",
+    "contactHint": "Shown to students and parents who asked for a plan. Telegram and phone also appear in the site footer.",
+    "contactSaved": "Saved",
+    "contactError": "Not saved. Card: 16 digits, Telegram: @username, phone: like +998 …",
+    "contact": {
+      "card": "Card number",
+      "holder": "Card holder",
+      "telegram": "Administrator's Telegram",
+      "phone": "Phone"
+    }
   },
   "guide": {
     "contents": "Contents",
@@ -1574,5 +1597,20 @@
     "trackIntro": "{n} problems chosen from the start to the end of the programme. Solve it yourself first, then open the solution.",
     "showSolution": "Show the solution",
     "answer": "Answer"
+  },
+  "payDetails": {
+    "transfer": "Transfer the payment to this card:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "receipt": "Send the receipt to the administrator with your login: {login}",
+    "activated": "Once the payment is checked, the plan turns on and appears on this page.",
+    "write": "To pay, write to the administrator and give your login: {login}. The plan turns on once the payment is confirmed.",
+    "wait": "The administrator has your request. The plan turns on once the payment is confirmed."
+  },
+  "adminAlerts": {
+    "payments": "Payments waiting for confirmation: {n}",
+    "staff": "Teachers waiting for approval: {n}",
+    "noCard": "No payment card is set — students do not know where to send the money",
+    "open": "Open"
   }
 }

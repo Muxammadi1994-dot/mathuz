@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { resolveTopicStage } from '@/lib/services/lesson-engine';
 import { renderLatexMaterial, type MaterialLocale } from '@/lib/latex/render';
 import { loc } from '@/lib/utils';
+import { MathText } from '@/components/math/math-text';
 import { PrintButton } from '@/components/ui/print-button';
 
 /** The lesson's material as a printable handout ("Save as PDF" in the print dialog). */
@@ -39,7 +40,7 @@ export default async function PrintLesson({
           <p className="font-semibold">{t('objectives')}</p>
           <ul className="list-disc pl-5">
             {objectives.map((o) => (
-              <li key={o}>{o}</li>
+              <MathText key={o} as="li" text={o} />
             ))}
           </ul>
         </section>
@@ -54,7 +55,7 @@ export default async function PrintLesson({
       {r.lesson.summary && (
         <section className="rounded-lg bg-muted p-3 text-sm">
           <p className="font-semibold">{t('summary')}</p>
-          <p>{r.lesson.summary}</p>
+          <MathText as="p" text={r.lesson.summary} />
         </section>
       )}
     </article>

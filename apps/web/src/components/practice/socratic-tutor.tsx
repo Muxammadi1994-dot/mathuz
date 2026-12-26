@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AiLimitNotice } from '@/components/plans/ai-limit-notice';
 import { MathText } from '@/components/math/math-text';
 import { socraticAction } from '@/app/[locale]/(app)/practice/actions';
 import type { TutorSlotProps } from './practice-session';
@@ -11,7 +12,7 @@ import type { TutorSlotProps } from './practice-session';
 /** "Ask the AI tutor" after a wrong answer: a guiding question, never the answer itself. */
 export function SocraticTutor({ question, lastResponse, attemptNo }: TutorSlotProps) {
   const t = useTranslations('practice');
-  const ta = useTranslations('aiLimit');
+  const [limit, setLimit] = useState<string | null>(null);
   const [msgs, setMsgs] = useState<{ attempt: number; text: string }[]>([]);
   const [pending, start] = useTransition();
   const asked = msgs.some((m) => m.attempt === attemptNo);
@@ -27,7 +28,8 @@ export function SocraticTutor({ question, lastResponse, attemptNo }: TutorSlotPr
           <MathText text={m.text} />
         </div>
       ))}
-      {!asked && (
+      {limit && <AiLimitNotice reason={limit} />}
+      {!asked && !limit && (
         <Button
           variant="outline"
           size="sm"
@@ -36,16 +38,8 @@ export function SocraticTutor({ question, lastResponse, attemptNo }: TutorSlotPr
           onClick={() =>
             start(async () => {
               const r = await socraticAction(question.id, lastResponse);
-              setMsgs((p) => [
-                ...p,
-                {
-                  attempt: attemptNo,
-                  text:
-                    'error' in r
-                      ? `${ta((['plan', 'daily', 'monthly', 'budget'].includes(r.reason ?? '') ? r.reason : 'daily') as 'plan', { limit: '' })}`
-                      : r.message,
-                },
-              ]);
+              if ('error' in r) setLimit(r.reason ?? 'daily');
+              else setMsgs((p) => [...p, { attempt: attemptNo, text: r.message }]);
             })
           }
         >

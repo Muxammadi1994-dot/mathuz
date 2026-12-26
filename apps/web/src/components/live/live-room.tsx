@@ -7,6 +7,7 @@ import { Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Select } from '@/components/ui/input';
+import { mathAnswer } from '@/lib/math-answer';
 import { MathText } from '@/components/math/math-text';
 import type { QuickExample } from '@mathuz/ai';
 import type { LiveBoardHandle } from './live-board';
@@ -84,7 +85,7 @@ export function LiveRoomClient({
                 ))}
               </ol>
               <p>
-                → <MathText text={example.answer} />
+                → <MathText text={mathAnswer(example.answer)} />
               </p>
               <Button
                 size="sm"

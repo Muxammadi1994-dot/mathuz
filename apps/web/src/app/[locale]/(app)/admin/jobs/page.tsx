@@ -6,9 +6,12 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, Td, Th } from '@/components/ui/table';
+import { pageTitle } from '@/lib/page-title';
 import { processNowAction, retryJobAction } from './actions';
 
 const TONE = { queued: 'muted', running: 'warning', done: 'success', failed: 'danger' } as const;
+
+export const generateMetadata = pageTitle('nav.jobs');
 
 export default async function Jobs({
   params,

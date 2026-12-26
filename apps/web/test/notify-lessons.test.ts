@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const sent: { chatId: string; text: string }[] = [];
 const keys = new Set<string>();
 let slots: unknown[] = [];
+let requests: unknown[] = [];
+let newStaff: unknown[] = [];
 
 vi.mock('../src/lib/telegram/api', () => ({
   sendMessage: vi.fn(async (chatId: string, text: string) => void sent.push({ chatId, text })),
@@ -32,18 +34,23 @@ vi.mock('../src/lib/db', () => ({
         { userId: 't1', chatId: 'T' },
         { userId: 's1', chatId: 'S' },
         { userId: 'p1', chatId: 'P' },
+        { userId: 'a1', chatId: 'A' },
       ]),
       deleteMany: vi.fn(),
     },
     profile: {
-      findMany: vi.fn(async ({ where }: { where: { role: { in: string[] } } }) =>
-        [
+      findMany: vi.fn(async ({ where }: { where: { role?: { in: string[] } } }) => {
+        const role = where.role;
+        if (!role) return newStaff;
+        return [
           { userId: 't1', role: 'teacher', locale: 'uz', displayName: 'T', onboarded: true },
           { userId: 's1', role: 'student', locale: 'en', displayName: 'S', onboarded: true },
           { userId: 'p1', role: 'parent', locale: 'ru', displayName: 'P', onboarded: true },
-        ].filter((p) => where.role.in.includes(p.role)),
-      ),
+          { userId: 'a1', role: 'admin', locale: 'uz', displayName: 'A', onboarded: true },
+        ].filter((p) => role.in.includes(p.role));
+      }),
     },
+    userProduct: { findMany: vi.fn(async () => requests) },
     assignment: { findMany: vi.fn(async () => []) },
     parentChild: { findMany: vi.fn(async () => [{ childId: 'c1' }]) },
     teacherSlot: {
@@ -59,6 +66,8 @@ vi.mock('../src/lib/db', () => ({
 import { runNotifications } from '../src/lib/telegram/notify';
 
 beforeEach(() => {
+  requests = [];
+  newStaff = [];
   sent.length = 0;
   keys.clear();
 });
@@ -112,5 +121,28 @@ describe('monthly report to parents', () => {
     expect(sent.find((m) => m.chatId === 'P')!.text).toContain('за 30 дней');
     expect((await runNotifications(new Date('2026-12-01T13:40:00Z'))).monthly).toBe(0);
     expect((await runNotifications(new Date('2026-12-02T13:30:00Z'))).monthly).toBe(0);
+  });
+});
+
+describe('administrator', () => {
+  it('hears about a plan request and a new teacher once', async () => {
+    slots = [];
+    requests = [
+      {
+        id: 'r1',
+        pricePaid: 99000,
+        product: { title: { uz: "AI o'qituvchi" }, price: 99000 },
+        user: { profile: { displayName: 'Jasur' } },
+      },
+    ];
+    newStaff = [{ userId: 't9', displayName: 'Olim' }];
+    const now = new Date('2026-11-20T09:00:00Z');
+    expect((await runNotifications(now)).admin).toBe(2);
+    const texts = sent.filter((m) => m.chatId === 'A').map((m) => m.text);
+    expect(texts[0]).toContain('Jasur');
+    expect(texts[0]).toContain("AI o'qituvchi");
+    expect(texts[1]).toContain('Olim');
+    expect(sent.every((m) => m.chatId === 'A')).toBe(true);
+    expect((await runNotifications(now)).admin).toBe(0);
   });
 });

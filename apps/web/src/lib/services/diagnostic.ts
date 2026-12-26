@@ -5,6 +5,7 @@ import { verifyAnswer } from '../verifier';
 import { PUBLISHED, touchActivity, updateMastery } from './practice';
 import { getTodayPlan } from './plan';
 import { trackSkillsOrdered } from './curriculum';
+import { spread } from '../spread';
 
 export const DIAGNOSTIC_MIN = 20;
 export const DIAGNOSTIC_MAX = 25;
@@ -12,17 +13,22 @@ export const DIAGNOSTIC_MAX = 25;
 /** One medium question per skill of the track, topped up with easy/hard questions to 20–25 (SPEC 5.3). */
 /** `focus` limits the test to some concepts (placement: verify what the path assumes is known). */
 export async function startDiagnostic(userId: string, trackSlug: string, focus?: string[]) {
+  const ordered = focus?.length
+    ? focus
+    : (await trackSkillsOrdered(trackSlug)).map((x) => x.skill.id);
   const qs = await db.question.findMany({
-    where: {
-      reviewStatus: { in: [...PUBLISHED] },
-      skillId: {
-        in: focus?.length ? focus : (await trackSkillsOrdered(trackSlug)).map((x) => x.skill.id),
-      },
-    },
+    where: { reviewStatus: { in: [...PUBLISHED] }, skillId: { in: ordered } },
     select: { id: true, skillId: true, difficulty: true },
   });
-  const bySkill = new Map<string, typeof qs>();
-  for (const q of qs) bySkill.set(q.skillId, [...(bySkill.get(q.skillId) ?? []), q]);
+  const all = new Map<string, typeof qs>();
+  for (const q of qs) all.set(q.skillId, [...(all.get(q.skillId) ?? []), q]);
+  // more concepts than questions: take them evenly along the whole programme, not only its first part
+  const bySkill = new Map(
+    spread(
+      ordered.filter((id) => all.has(id)),
+      DIAGNOSTIC_MAX,
+    ).map((id) => [id, all.get(id)!]),
+  );
   const pick = (list: typeof qs, d: number) => {
     const c = list.filter((q) => q.difficulty === d);
     return c.length
@@ -60,19 +66,22 @@ export async function answerDiagnostic(
   });
   if (already) return;
   const q = await db.question.findUniqueOrThrow({ where: { id: questionId } });
-  const r = await verifyAnswer(q.answerCheck as unknown as AnswerCheck, response);
+  // "I don't know" (an empty answer) is evidence too: the plan must start from what is not known
+  const correct =
+    !!response.trim() &&
+    (await verifyAnswer(q.answerCheck as unknown as AnswerCheck, response)).correct;
   await db.attempt.create({
     data: {
       userId,
       questionId,
       response: response.slice(0, 300),
-      correct: r.correct,
+      correct,
       context: 'diagnostic',
       contextId: sessionId,
     },
   });
   await updateMastery(userId, q.skillId, {
-    correct: r.correct,
+    correct,
     firstAttempt: true,
     mc: q.type === 'multiple_choice',
   });

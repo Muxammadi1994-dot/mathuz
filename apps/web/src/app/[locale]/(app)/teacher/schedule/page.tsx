@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { LocalTime, TzOffsetField } from '@/components/ui/local-time';
+import { pageTitle } from '@/lib/page-title';
 import {
   attendanceAction,
   cancelSlotAction,
@@ -19,6 +20,8 @@ import {
 } from './actions';
 
 const sel = 'h-10 w-full rounded-lg border border-border bg-card px-3 text-sm';
+
+export const generateMetadata = pageTitle('nav.schedule');
 
 export default async function TeacherSchedule({
   params,

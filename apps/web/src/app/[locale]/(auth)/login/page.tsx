@@ -2,7 +2,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Card, CardTitle } from '@/components/ui/card';
 import { LoginForm } from './login-form';
+import { pageTitle } from '@/lib/page-title';
 import { env } from '@/lib/env';
+
+export const generateMetadata = pageTitle('auth.loginTitle');
 
 export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -11,7 +14,7 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="mx-auto max-w-sm space-y-4">
       <Card className="space-y-4">
-        <CardTitle>{t('loginTitle')}</CardTitle>
+        <CardTitle as="h1">{t('loginTitle')}</CardTitle>
         <LoginForm />
         <Link
           href="/forgot"

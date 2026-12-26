@@ -23,6 +23,7 @@ import { GUIDE_ROLES, ROLE_GUIDES, guideRoleFor, type GuideRole } from '@/conten
 import { NAV_ICONS } from '@/components/layout/nav-icons';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
+import { pageTitle } from '@/lib/page-title';
 import { Button } from '@/components/ui/button';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -41,6 +42,8 @@ const ICONS: Record<string, LucideIcon> = {
   card: CreditCard,
   user: User,
 };
+
+export const generateMetadata = pageTitle('nav.guide');
 
 export default async function GuidePage({
   params,

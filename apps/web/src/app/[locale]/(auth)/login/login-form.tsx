@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Input, Label } from '@/components/ui/input';
 import { loginAction, type FormState } from '../actions';
 
@@ -17,13 +18,7 @@ export function LoginForm() {
       </div>
       <div>
         <Label htmlFor="password">{t('password')}</Label>
-        <Input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-        />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
       </div>
       {state.error && (
         <p role="alert" className="text-sm text-danger">

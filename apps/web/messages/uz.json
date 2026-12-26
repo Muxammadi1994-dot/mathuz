@@ -147,7 +147,10 @@
     "resetSave": "Parolni saqlash va kirish",
     "mismatch": "Parollar bir xil emas",
     "linkExpired": "Bu havola eskirgan yoki allaqachon ishlatilgan. Yangisini so'rang.",
-    "invited": "Do'stingiz sizni taklif qildi — birinchi pullik obunangizga chegirma bor."
+    "invited": "Do'stingiz sizni taklif qildi — birinchi pullik obunangizga chegirma bor.",
+    "passwordHint": "Kamida 8 belgi.",
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish"
   },
   "onboarding": {
     "title": "Keling, tanishamiz",
@@ -182,7 +185,8 @@
     "resume": "Darsni davom ettirish",
     "resumeCta": "Davom etish",
     "pendingHomework": "Bajarilmagan uy vazifalari",
-    "hwCount": "{n} ta masala"
+    "hwCount": "{n} ta masala",
+    "noWeakest": "Hozircha zaif mavzu topilmadi. Mashq qilganingiz sari bu yerda ko'rinadi."
   },
   "map": {
     "title": "Mavzular xaritasi",
@@ -314,7 +318,7 @@
     "weak": "Ustida ishlash kerak",
     "strong": "Yaxshi biladi",
     "toPlan": "Shaxsiy rejaga o'tish",
-    "skip": "O'tkazib yuborish"
+    "skip": "Bilmayman"
   },
   "mock": {
     "title": "Mock testlar",
@@ -357,7 +361,8 @@
     "domainProgress": "Bo'limlar bo'yicha progress",
     "xpTotal": "Jami XP",
     "retake": "Diagnostikani qayta topshirish",
-    "mockCta": "Mock test (imtihon formatida)"
+    "mockCta": "Mock test (imtihon formatida)",
+    "foundation": "Poydevor (oldingi sinf mavzulari)"
   },
   "board": {
     "title": "Elektron doska",
@@ -448,7 +453,11 @@
     "watchFirst": "O'qituvchi avval shu mavzu bo'yicha AI darsini ko'rishni tavsiya qildi.",
     "openLesson": "Darsni ochish",
     "needsPlan": "«{name}» guruhiga qo'shilish uchun ustoz bilan darslar kiradigan obuna kerak (guruh, kichik guruh yoki individual).",
-    "choosePlan": "Obunani tanlash"
+    "choosePlan": "Obunani tanlash",
+    "emptyWarning": "{n} ta masalaga javob yozilmagan. Topshirgandan keyin javoblarni o'zgartirib bo'lmaydi.",
+    "submitAnyway": "Baribir topshirish",
+    "keepSolving": "Yechishda davom etish",
+    "rightAnswer": "To'g'ri javob"
   },
   "parent": {
     "title": "Farzandlarim",
@@ -498,7 +507,8 @@
     "spanMonth": "Oy",
     "print": "Chop etish / PDF",
     "monthGood": "{name} so'nggi 30 kunda {days} kun shug'ullandi va {questions} ta savol yechdi. Ajoyib natija!",
-    "monthLow": "{name} so'nggi oyda kam shug'ullandi. Har kuni 15 daqiqa — bir oyda katta o'zgarish."
+    "monthLow": "{name} so'nggi oyda kam shug'ullandi. Har kuni 15 daqiqa — bir oyda katta o'zgarish.",
+    "invalid": "Ma'lumotlarni tekshiring: login — 3–30 ta lotin harfi yoki raqam (bo'sh joysiz), parol — kamida 6 belgi."
   },
   "adminq": {
     "queue": "Kontent tasdiqlash navbati",
@@ -536,7 +546,7 @@
     "record": "Yozib olish",
     "stopRecord": "Yozishni to'xtatish",
     "recording": "Yozilmoqda",
-    "videoOff": "Video/audio uchun LiveKit sozlanmagan (LIVEKIT_* env). Umumiy doska ishlayveradi.",
+    "videoOff": "Bu darsda video va ovoz ulanmagan. Umumiy doska ishlayveradi.",
     "join": "Jonli darsga qo'shilish",
     "active": "Jonli dars davom etmoqda: {title}",
     "assistant": "AI yordamchi",
@@ -589,7 +599,8 @@
     "tgWhat": {
       "student": "Kunlik eslatma, yangi uy vazifalari va jonli dars eslatmalari Telegram'ga keladi.",
       "parent": "Har yakshanba farzandingizning haftalik natijasi Telegram'ga keladi.",
-      "teacher": "Dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma Telegram'ga keladi."
+      "teacher": "Dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma Telegram'ga keladi.",
+      "admin": "Yangi obuna so'rovlari va tasdiqlash kutayotgan ustozlar haqida darhol xabar olasiz."
     },
     "inviteTitle": "Do'stingizni taklif qiling",
     "inviteText": "Havolani do'stingizga yuboring: u birinchi pullik obunasiga {percent}% chegirma oladi, to'lovi tasdiqlangach sizga {days} kun bepul qo'shiladi.",
@@ -909,7 +920,6 @@
       "individual": "Individual"
     },
     "pendingTitle": "To'lov tasdiqlanishi kutilmoqda",
-    "pendingHint": "So'rovingiz qabul qilindi. To'lov tasdiqlangach tarif darhol yoqiladi — administrator siz bilan bog'lanadi.",
     "waiting": "Tasdiqlash kutilmoqda",
     "manualNote": "Onlayn to'lov (Payme / Click) tez orada. Hozircha tarif so'rovini yuborasiz, to'lov tasdiqlangach u yoqiladi.",
     "promo": "Promokod (ixtiyoriy)",
@@ -921,7 +931,10 @@
       "expired": "Promokod muddati tugagan",
       "used_up": "Promokod limiti tugagan",
       "not_for_product": "Bu promokod boshqa tarif uchun"
-    }
+    },
+    "forChild": "Obuna qaysi farzandingiz uchun?",
+    "noChild": "Obuna farzandingiz hisobiga yoziladi. Avval farzandingizni qo'shing.",
+    "addChild": "Farzand qo'shish"
   },
   "schedule": {
     "title": "Dars jadvali",
@@ -994,7 +1007,17 @@
     "active": "Faol",
     "save": "Saqlash",
     "subscribers": "Faol obunachilar: {n}",
-    "editSummary": "Tahrirlash — {price} so'm, faol: {active}"
+    "editSummary": "Tahrirlash — {price} so'm, faol: {active}",
+    "contactTitle": "To'lov va aloqa ma'lumotlari",
+    "contactHint": "Obuna so'ragan o'quvchi va ota-onaga ko'rsatiladi. Telegram va telefon saytning pastki qismida ham chiqadi.",
+    "contactSaved": "Saqlandi",
+    "contactError": "Saqlanmadi. Karta — 16 ta raqam, Telegram — @username, telefon — +998 … ko'rinishida bo'lsin.",
+    "contact": {
+      "card": "Karta raqami",
+      "holder": "Karta egasi",
+      "telegram": "Administrator Telegrami",
+      "phone": "Telefon"
+    }
   },
   "guide": {
     "contents": "Mundarija",
@@ -1574,5 +1597,20 @@
     "trackIntro": "Dasturning boshidan oxirigacha tanlangan {n} ta masala. Avval o'zingiz yeching, keyin yechimni oching.",
     "showSolution": "Yechimni ko'rsatish",
     "answer": "Javob"
+  },
+  "payDetails": {
+    "transfer": "Shu kartaga to'lovni o'tkazing:",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "receipt": "Chekni administratorga yuboring va loginingizni yozing: {login}",
+    "activated": "To'lov tekshirilgach obuna yoqiladi va shu sahifada ko'rinadi.",
+    "write": "To'lov uchun administratorga yozing va loginingizni ko'rsating: {login}. To'lov tasdiqlangach obuna yoqiladi.",
+    "wait": "So'rovingiz administratorga yetib bordi. To'lov tasdiqlangach obuna yoqiladi."
+  },
+  "adminAlerts": {
+    "payments": "Tasdiqlash kutayotgan to'lovlar: {n}",
+    "staff": "Tasdiqlash kutayotgan ustozlar: {n}",
+    "noCard": "To'lov kartasi kiritilmagan — o'quvchilar pulni qayerga o'tkazishni bilmaydi",
+    "open": "Ochish"
   }
 }

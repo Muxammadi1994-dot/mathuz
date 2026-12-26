@@ -2,6 +2,7 @@ import 'server-only';
 import { db } from '../db';
 import { env } from '../env';
 import { SCHOOL_TZ, formatDate } from '../dates';
+import { loc } from '../utils';
 import { weeklyReport } from '../services/family';
 import { sendMessage, TelegramError } from './api';
 
@@ -91,6 +92,20 @@ const TXT = {
     en: (when: string, what: string) =>
       `Reminder: you have a live lesson at ${when}${what ? ` (“${what}”)` : ''}. Be on time!`,
   },
+  planRequest: {
+    uz: (n: string, plan: string, price: string) =>
+      `Yangi obuna so'rovi: ${n} — «${plan}», ${price} so'm. To'lovni tekshirib, tasdiqlang.`,
+    ru: (n: string, plan: string, price: string) =>
+      `Новая заявка на подписку: ${n} — «${plan}», ${price} сум. Проверьте оплату и подтвердите.`,
+    en: (n: string, plan: string, price: string) =>
+      `New plan request: ${n} — “${plan}”, ${price} UZS. Check the payment and confirm.`,
+  },
+  staffRequest: {
+    uz: (n: string) => `Yangi ustoz tasdiqlashni kutmoqda: ${n}.`,
+    ru: (n: string) => `Новый учитель ждёт подтверждения: ${n}.`,
+    en: (n: string) => `A new teacher is waiting for approval: ${n}.`,
+  },
+  adminBtn: { uz: 'Ochish', ru: 'Открыть', en: 'Open' },
   scheduleBtn: { uz: 'Jadval', ru: 'Расписание', en: 'Schedule' },
   unmarked: {
     uz: (when: string, what: string) =>
@@ -348,6 +363,44 @@ async function monthlyParents(now: Date) {
   return n;
 }
 
+/** Administrators with a linked chat hear about every plan request and every teacher waiting for approval once. */
+async function adminRequests(now: Date) {
+  const since = new Date(now.getTime() - 3 * 86_400_000);
+  const [requests, staff] = await Promise.all([
+    db.userProduct.findMany({
+      where: { status: 'pending', createdAt: { gte: since } },
+      include: {
+        product: { select: { title: true, price: true } },
+        user: { select: { profile: { select: { displayName: true } } } },
+      },
+    }),
+    db.profile.findMany({
+      where: { approved: false, user: { createdAt: { gte: since } } },
+      select: { userId: true, displayName: true },
+    }),
+  ]);
+  if (!requests.length && !staff.length) return 0;
+  let n = 0;
+  for (const p of await linkedUsers(['admin'])) {
+    const l = lang(p.locale);
+    const button = { text: TXT.adminBtn[l], url: url(l, '/admin/users') };
+    const send = (key: string, text: string) =>
+      once(`${key}:${p.userId}`, p.chatId, () => sendMessage(p.chatId, text, button));
+    for (const r of requests) {
+      const price = (r.pricePaid ?? r.product.price).toLocaleString('ru-RU');
+      const text = TXT.planRequest[l](
+        r.user.profile?.displayName ?? '',
+        loc(r.product.title, l),
+        price,
+      );
+      if (await send(`plan:${r.id}`, text)) n++;
+    }
+    for (const s of staff)
+      if (await send(`staff:${s.userId}`, TXT.staffRequest[l](s.displayName))) n++;
+  }
+  return n;
+}
+
 /** One round of Telegram notifications (the worker runs it every few minutes). */
 export async function runNotifications(now = new Date()) {
   return {
@@ -357,5 +410,6 @@ export async function runNotifications(now = new Date()) {
     monthly: await monthlyParents(now),
     lessonsSoon: await lessonsSoon(now),
     unmarked: await unmarkedAttendance(now),
+    admin: await adminRequests(now),
   };
 }

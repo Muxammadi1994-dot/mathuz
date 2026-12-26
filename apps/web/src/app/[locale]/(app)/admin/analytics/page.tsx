@@ -4,9 +4,12 @@ import { Link } from '@/i18n/navigation';
 import { analytics, pct } from '@/lib/services/analytics';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
+import { pageTitle } from '@/lib/page-title';
 import { Table, Td, Th } from '@/components/ui/table';
 
 const RANGES = [7, 30, 90] as const;
+
+export const generateMetadata = pageTitle('nav.analytics');
 
 /** Admin → Analytics: is the school growing? Sign-up funnel, daily active students, return, money, reach. */
 export default async function AdminAnalytics({

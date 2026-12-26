@@ -22,6 +22,9 @@ export function locList(value: unknown, locale: string): string[] {
   return v[locale as Locale] ?? v.uz ?? v.en ?? [];
 }
 
+/** Programme assumed until the student or teacher chooses one. */
+export const DEFAULT_TRACK = 'milliy-sertifikat';
+
 export function todayUtc(d = new Date()): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
 }

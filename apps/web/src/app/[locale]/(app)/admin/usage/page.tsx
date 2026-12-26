@@ -4,9 +4,12 @@ import { requireUser } from '@/lib/auth/guard';
 import { usageReport } from '@/lib/services/usage-report';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Table, Td, Th } from '@/components/ui/table';
+import { pageTitle } from '@/lib/page-title';
 import { BudgetCard } from '@/components/admin/budget-card';
 
 const PERIODS = { '1': 'today', '7': 'days7', '30': 'days30' } as const;
+
+export const generateMetadata = pageTitle('nav.usage');
 
 export default async function UsagePage({
   params,

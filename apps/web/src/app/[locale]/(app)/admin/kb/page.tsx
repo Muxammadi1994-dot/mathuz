@@ -9,7 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { Input, Select } from '@/components/ui/input';
 import { Table, Td, Th } from '@/components/ui/table';
 import { db } from '@/lib/db';
+import { pageTitle } from '@/lib/page-title';
 import { fillTrackAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.kb');
 
 export default async function KbList({
   params,

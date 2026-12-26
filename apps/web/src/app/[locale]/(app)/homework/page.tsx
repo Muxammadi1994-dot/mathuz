@@ -10,7 +10,10 @@ import { Badge } from '@/components/ui/badge';
 import { joinGroupAction } from './actions';
 import { activeRoomsForStudent } from '@/lib/services/live';
 import { openNotes, studentAssignmentWhere } from '@/lib/services/review';
+import { pageTitle } from '@/lib/page-title';
 import { ReviewNotes } from '@/components/review/review-notes';
+
+export const generateMetadata = pageTitle('homework.title');
 
 export default async function Homework({
   params,

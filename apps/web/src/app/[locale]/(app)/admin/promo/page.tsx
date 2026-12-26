@@ -10,7 +10,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, Td, Th } from '@/components/ui/table';
+import { pageTitle } from '@/lib/page-title';
 import { createPromoAction, togglePromoAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.promo');
 
 /** Admin → Promo codes: discounts for campaigns and partner centres, and how the invite programme works. */
 export default async function AdminPromo({

@@ -4,7 +4,10 @@ import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { pageTitle } from '@/lib/page-title';
 import { BookUpload } from '@/components/admin/book-upload';
+
+export const generateMetadata = pageTitle('nav.books');
 
 export default async function Books({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

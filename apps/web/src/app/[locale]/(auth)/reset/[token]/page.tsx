@@ -24,7 +24,7 @@ export default async function ResetPage({
   return (
     <div className="mx-auto max-w-sm space-y-4">
       <Card className="space-y-4">
-        <CardTitle>{t('resetTitle')}</CardTitle>
+        <CardTitle as="h1">{t('resetTitle')}</CardTitle>
         {ok ? (
           <ResetForm token={token} />
         ) : (

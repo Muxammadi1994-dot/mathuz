@@ -56,7 +56,9 @@ bazada `profiles.role = 'admin'` qiling), keyin `SEED_DEMO_USERS=false` (demo hi
 va login sahifasida faqat shunda ko'rsatiladi).
 
 To'lov: Payme/Click ulanguncha tarif so'rovlari «to'lov kutilmoqda» bo'lib turadi; to'lovni olgach
-**Admin → Foydalanuvchilar** sahifasida «Tasdiqlash» bosiladi (tarif 30 kunga yoqiladi).
+**Admin → Foydalanuvchilar** sahifasida «Tasdiqlash» bosiladi (tarif 30 kunga yoqiladi). Karta raqami, administrator
+Telegrami va telefoni **Admin → Tariflar → To'lov va aloqa ma'lumotlari** da kiritiladi (`.env` kerak emas): ular
+obuna so'ragan o'quvchi va ota-onaga ko'rsatiladi. Admin profilida Telegram ulansa, yangi so'rovlar botga ham keladi.
 
 ### Domensiz yoki serverda boshqa proksi (80/443 band) bo'lsa
 

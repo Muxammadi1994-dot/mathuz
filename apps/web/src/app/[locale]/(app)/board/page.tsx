@@ -6,7 +6,10 @@ import { listBoards } from '@/lib/services/whiteboard';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { pageTitle } from '@/lib/page-title';
 import { createBoardAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.board');
 
 export default async function Boards({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

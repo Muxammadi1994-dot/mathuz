@@ -40,7 +40,8 @@ export default function StageBoard({
         ) : (
           <PenLine className="h-3.5 w-3.5" aria-hidden />
         )}
-        {draw ? t('watch') : t('draw')}
+        {/* a phone shows the icon only: the label covered the board's title */}
+        <span className="sr-only sm:not-sr-only">{draw ? t('watch') : t('draw')}</span>
       </button>
       <Excalidraw
         excalidrawAPI={onApi}

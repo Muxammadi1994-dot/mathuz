@@ -4,9 +4,10 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { getMasteryMap, getTrackTree, getTracks } from '@/lib/services/curriculum';
 import { masteryLevel } from '@/lib/mastery';
-import { loc } from '@/lib/utils';
+import { DEFAULT_TRACK, loc } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { pageTitle } from '@/lib/page-title';
 import { Progress } from '@/components/ui/progress';
 
 const tone = {
@@ -15,6 +16,8 @@ const tone = {
   practiced: 'default',
   mastered: 'success',
 } as const;
+
+export const generateMetadata = pageTitle('nav.map');
 
 /**
  * The programme as chapters: a chapter card has its board lesson once, each concept is a compact row with its
@@ -33,7 +36,7 @@ export default async function MapPage({
   const t = await getTranslations();
   const sp = await searchParams;
   const tracks = await getTracks();
-  const slug = sp.track ?? user.trackSlug ?? 'sat';
+  const slug = sp.track ?? user.trackSlug ?? DEFAULT_TRACK;
   const tree = await getTrackTree(slug);
   const mastery = await getMasteryMap(user.id);
   const q = (sp.q ?? '').trim().toLowerCase();

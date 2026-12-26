@@ -5,7 +5,7 @@ import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import { formatDate } from '@/lib/dates';
 import { masteryLevel } from '@/lib/mastery';
-import { loc } from '@/lib/utils';
+import { DEFAULT_TRACK, loc } from '@/lib/utils';
 import { getTeacherGroup } from '@/lib/services/groups';
 import { getMasteryMap, trackSkillsOrdered } from '@/lib/services/curriculum';
 import { weeklyReport } from '@/lib/services/family';
@@ -43,7 +43,7 @@ export default async function GroupStudent({
   const [week, mastery, ordered, notes, assignments, lessons] = await Promise.all([
     weeklyReport(userId),
     getMasteryMap(userId),
-    trackSkillsOrdered(group.trackSlug ?? 'sat'),
+    trackSkillsOrdered(group.trackSlug ?? DEFAULT_TRACK),
     openNotes(userId, locale, { limit: 10 }),
     db.assignment.findMany({
       where: { groupId: group.id },

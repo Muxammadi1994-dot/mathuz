@@ -16,6 +16,8 @@ export default async function MockResult({
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const { result, state } = await loadMock(user.id, resultId);
+  // an old link to a programme exam: its results are on another page
+  if (result.mockTestId.startsWith('exam-')) redirect(`/${locale}/exam/result/${resultId}`);
   if (state.module !== 'done') redirect(`/${locale}/mock/run/${resultId}`);
   const t = await getTranslations('mock');
   return (

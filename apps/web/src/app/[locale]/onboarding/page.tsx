@@ -2,10 +2,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { programOptions } from '@/lib/services/curriculum';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
+import { DEFAULT_TRACK } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Select } from '@/components/ui/input';
+import { pageTitle } from '@/lib/page-title';
 import { completeOnboarding } from './actions';
+
+export const generateMetadata = pageTitle('onboarding.title');
 
 export default async function Onboarding({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,7 +26,7 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
     : undefined;
   return (
     <Card className="mx-auto max-w-md space-y-4">
-      <CardTitle>{t('onboarding.title')}</CardTitle>
+      <CardTitle as="h1">{t('onboarding.title')}</CardTitle>
       <form action={completeOnboarding} className="space-y-4">
         <div>
           <Label htmlFor="locale">{t('onboarding.language')}</Label>
@@ -34,11 +38,7 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
         </div>
         <div>
           <Label htmlFor="trackSlug">{t('onboarding.track')}</Label>
-          <Select
-            id="trackSlug"
-            name="trackSlug"
-            defaultValue={user.trackSlug ?? 'milliy-sertifikat'}
-          >
+          <Select id="trackSlug" name="trackSlug" defaultValue={user.trackSlug ?? DEFAULT_TRACK}>
             {(await programOptions(locale)).map((p) => (
               <option key={p.slug} value={p.slug}>
                 {p.label}
@@ -61,7 +61,7 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
           </div>
           <div>
             <Label htmlFor="target">{t('onboarding.target')}</Label>
-            <Input id="target" name="target" placeholder="750" />
+            <Input id="target" name="target" maxLength={20} />
           </div>
         </div>
         <Button type="submit" className="w-full">

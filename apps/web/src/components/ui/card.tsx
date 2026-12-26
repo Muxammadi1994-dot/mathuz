@@ -10,8 +10,13 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   );
 }
 
-export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn('text-lg font-semibold tracking-tight', className)} {...props} />;
+/** `as="h1"` when the card is the whole page (login, diagnostic intro …). */
+export function CardTitle({
+  className,
+  as: Tag = 'h2',
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' }) {
+  return <Tag className={cn('text-lg font-semibold tracking-tight', className)} {...props} />;
 }
 
 export function CardDescription({

@@ -15,7 +15,10 @@ import {
 import { db } from '@/lib/db';
 import { pendingPurchases } from '@/lib/services/subscriptions';
 import { loc } from '@/lib/utils';
+import { pageTitle } from '@/lib/page-title';
 import { ResetLinkButton } from '@/components/account/reset-link-button';
+
+export const generateMetadata = pageTitle('nav.users');
 
 export default async function AdminUsers({
   params,

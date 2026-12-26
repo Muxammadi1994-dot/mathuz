@@ -5,7 +5,7 @@ import { requireUser } from '@/lib/auth/guard';
 import { trackSkillsOrdered } from '@/lib/services/curriculum';
 import { getRoomForUser } from '@/lib/services/live';
 import { livekitConfigured } from '@/lib/live/livekit';
-import { loc } from '@/lib/utils';
+import { DEFAULT_TRACK, loc } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LiveRoomClient } from '@/components/live/live-room';
 import { endLiveRoomAction, toggleRecordingAction, toggleStudentsDrawAction } from '../actions';
@@ -30,7 +30,7 @@ export default async function LivePage({
     );
   const skills = isHost
     ? (
-        await trackSkillsOrdered(room.group?.trackSlug ?? room.slot?.trackSlug ?? 'sat', {
+        await trackSkillsOrdered(room.group?.trackSlug ?? room.slot?.trackSlug ?? DEFAULT_TRACK, {
           withQuestions: true,
         })
       ).map((x) => x.skill)

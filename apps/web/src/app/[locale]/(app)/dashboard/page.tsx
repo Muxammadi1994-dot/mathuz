@@ -13,9 +13,9 @@ import {
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
-import { getTodayPlan, skillInfos } from '@/lib/services/plan';
+import { STUDY_CONTEXTS, getTodayPlan, skillInfos } from '@/lib/services/plan';
 import { MASTERY_THRESHOLD } from '@/lib/mastery';
-import { loc } from '@/lib/utils';
+import { DEFAULT_TRACK, loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -23,9 +23,12 @@ import { cookies } from 'next/headers';
 import { GettingStarted } from '@/components/dashboard/getting-started';
 import { START_HIDDEN_COOKIE, startChecklist } from '@/lib/services/onboarding';
 import { openNotes, studentAssignmentWhere } from '@/lib/services/review';
+import { pageTitle } from '@/lib/page-title';
 import { ReviewNotes } from '@/components/review/review-notes';
 
 const icons = { lesson: BookOpen, practice: Dumbbell, review: RotateCcw } as const;
+
+export const generateMetadata = pageTitle('nav.dashboard');
 
 export default async function Dashboard({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -33,7 +36,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const user = await requireUser(['student']);
   if (!user.onboarded) redirect(`/${locale}/onboarding`);
   const t = await getTranslations();
-  const track = user.trackSlug ?? 'sat';
+  const track = user.trackSlug ?? DEFAULT_TRACK;
   const hidden = (await cookies()).get(START_HIDDEN_COOKIE)?.value === '1';
   const last = await db.stageProgress.findFirst({
     where: { userId: user.id, completed: false, step: { gt: 0 } },
@@ -64,6 +67,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
       await db.attempt.findMany({
         where: {
           userId: user.id,
+          context: { in: STUDY_CONTEXTS },
           createdAt: { gte: new Date(new Date().setUTCHours(0, 0, 0, 0)) },
         },
         select: { question: { select: { skillId: true } } },
@@ -175,7 +179,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         <ul className="space-y-2">
           {plan.items.map((it) => {
             const Icon = icons[it.kind];
-            const href = it.kind === 'lesson' ? `/learn/${it.topicId}` : `/practice/${it.skillId}`;
+            const href = it.kind === 'lesson' ? `/skill/${it.skillId}` : `/practice/${it.skillId}`;
             return (
               <li key={`${it.kind}-${it.skillId}`}>
                 <Link
@@ -212,7 +216,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
           {[...domains.values()].map((d) => (
             <div key={JSON.stringify(d.title)} className="space-y-1">
               <div className="flex justify-between text-sm">
-                <span>{loc(d.title, locale)}</span>
+                <span>{d.title ? loc(d.title, locale) : t('plan.foundation')}</span>
                 <span className="tabular-nums">{Math.round((d.sum / d.n) * 100)}%</span>
               </div>
               <Progress value={d.sum / d.n} />
@@ -221,7 +225,9 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         </Card>
         <Card className="space-y-3">
           <CardTitle className="text-base">{t('dashboard.weakest')}</CardTitle>
-          {weakest.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
+          {weakest.length === 0 && (
+            <p className="text-sm text-muted-foreground">{t('dashboard.noWeakest')}</p>
+          )}
           {weakest.map((s) => (
             <Link
               key={s.skillId}

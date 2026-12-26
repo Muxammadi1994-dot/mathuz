@@ -70,7 +70,7 @@ export default async function DiagnosticSession({
   );
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <CardTitle>{t('title')}</CardTitle>
+      <CardTitle as="h1">{t('title')}</CardTitle>
       <DiagnosticRunner
         sessionId={s.id}
         questions={questions.map((q) => toPublic(q, locale))}

@@ -8,7 +8,7 @@ import { publicOrigin } from '@/lib/origin';
 import { CopyButton } from '@/components/ui/copy-button';
 import { getTeacherGroup, groupAnalytics, withTeacherPlan } from '@/lib/services/groups';
 import { groupOpenNotes } from '@/lib/services/review';
-import { loc } from '@/lib/utils';
+import { DEFAULT_TRACK, loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -35,7 +35,9 @@ export default async function GroupPage({
   // students whose plan with a teacher has run out (teachers are platform staff: the admin sees this too)
   const paid = await withTeacherPlan(members.map((m) => m.userId));
   const activeLive = await db.liveRoom.findFirst({ where: { groupId: group.id, endedAt: null } });
-  const ordered = await trackSkillsOrdered(group.trackSlug ?? 'sat', { withQuestions: true });
+  const ordered = await trackSkillsOrdered(group.trackSlug ?? DEFAULT_TRACK, {
+    withQuestions: true,
+  });
   // the homework picker groups concepts by topic (one long list was hard to use)
   const byTopic: { title: unknown; skills: (typeof ordered)[number]['skill'][] }[] = [];
   for (const x of ordered) {

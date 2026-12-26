@@ -7,7 +7,10 @@ import { teachersOverview } from '@/lib/services/staff';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, Td, Th } from '@/components/ui/table';
+import { pageTitle } from '@/lib/page-title';
 import { MonthNav } from '@/components/staff/lesson-table';
+
+export const generateMetadata = pageTitle('nav.teachers');
 
 /** Admin → Teachers: every teacher's month at a glance — lessons, attendance, homework, warnings and pay. */
 export default async function AdminTeachers({

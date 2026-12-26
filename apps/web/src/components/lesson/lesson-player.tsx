@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { mathAnswer } from '@/lib/math-answer';
 import { MathText } from '@/components/math/math-text';
 import { cn } from '@/lib/utils';
 import { useLessonStream } from './use-lesson-stream';
@@ -113,7 +114,7 @@ export function LessonPlayer({
                 ))}
               </ol>
               <p className="text-sm">
-                → <MathText text={e.answer} />
+                → <MathText text={mathAnswer(e.answer)} />
               </p>
             </div>
           ))}

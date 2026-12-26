@@ -11,26 +11,42 @@ import { paymentMode } from '@/lib/payments';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import { loc } from '@/lib/utils';
+import { listChildren } from '@/lib/services/family';
+import { PaymentDetails } from '@/components/plans/payment-details';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { pageTitle } from '@/lib/page-title';
 import { cancelSubscriptionAction, subscribeAction } from './actions';
+
+export const generateMetadata = pageTitle('plans.title');
 
 export default async function PlansPage({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ promoError?: string; promoFor?: string }>;
+  searchParams: Promise<{ promoError?: string; promoFor?: string; child?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
   const t = await getTranslations('plans');
+  const sp = await searchParams;
+  // a parent buys for one of their children; everything below is about that child
+  const children = user.role === 'parent' ? await listChildren(user.id) : [];
+  const child = children.find((c) => c.id === sp.child) ?? children[0];
+  const student =
+    user.role === 'student'
+      ? { id: user.id, login: user.email ?? user.displayName }
+      : child
+        ? { id: child.id, login: child.username ?? child.email ?? '' }
+        : null;
+  const buyer = student?.id ?? user.id;
   const [products, mine, pending, showcase] = await Promise.all([
     listProducts(),
-    activeEntitlements(user.id),
-    myPendingPurchases(user.id),
+    activeEntitlements(buyer),
+    myPendingPurchases(buyer),
     db.lesson.findMany({
       where: { showcase: true, locale, level: { startsWith: 'board-' } },
       include: { topic: { select: { title: true } } },
@@ -39,10 +55,9 @@ export default async function PlansPage({
     }),
   ]);
   const tl = await getTranslations('lessonLevels');
-  const sp = await searchParams;
   // the invite discount on a first paid plan, shown on each price
   const quotes = new Map(
-    await Promise.all(products.map(async (p) => [p.id, await quote(user.id, p)] as const)),
+    await Promise.all(products.map(async (p) => [p.id, await quote(buyer, p)] as const)),
   );
   const fmt = { format: (d: Date) => formatDate(d, locale) };
   const money = new Intl.NumberFormat(locale);
@@ -50,6 +65,34 @@ export default async function PlansPage({
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       <p className="text-muted-foreground">{t('subtitle')}</p>
+      {user.role === 'parent' && (
+        <Card className="space-y-2" data-testid="plans-child">
+          {child ? (
+            <>
+              <p className="text-sm font-medium">{t('forChild')}</p>
+              <div className="flex flex-wrap gap-2">
+                {children.map((c) => (
+                  <Link
+                    key={c.id}
+                    href={{ pathname: '/plans', query: { child: c.id } }}
+                    aria-current={c.id === child.id ? 'true' : undefined}
+                    className={`rounded-full border px-3 py-1 text-sm ${c.id === child.id ? 'border-primary bg-accent text-primary' : 'border-border'}`}
+                  >
+                    {c.profile?.displayName ?? c.username}
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p className="text-sm">
+              {t('noChild')}{' '}
+              <Link href="/parent" className="text-primary underline underline-offset-2">
+                {t('addChild')}
+              </Link>
+            </p>
+          )}
+        </Card>
+      )}
       {mine.length > 0 && (
         <Card className="space-y-2" data-testid="my-subscriptions">
           <CardTitle className="text-base">{t('active')}</CardTitle>
@@ -60,8 +103,8 @@ export default async function PlansPage({
                 {t('until', { date: fmt.format(m.validUntil) })}
               </span>
               {m.product.lessonsPerPeriod > 0 && <Badge>{t('left', { n: m.lessonsLeft })}</Badge>}
-              {user.role === 'student' && (
-                <form action={cancelSubscriptionAction.bind(null, m.id)}>
+              {student && (
+                <form action={cancelSubscriptionAction.bind(null, m.id, student.id)}>
                   <Button type="submit" size="sm" variant="ghost">
                     {t('cancel')}
                   </Button>
@@ -72,9 +115,8 @@ export default async function PlansPage({
         </Card>
       )}
       {pending.length > 0 && (
-        <Card className="space-y-1 border-warning/50" data-testid="pending-subscriptions">
+        <Card className="space-y-3 border-warning/50" data-testid="pending-subscriptions">
           <CardTitle className="text-base">{t('pendingTitle')}</CardTitle>
-          <p className="text-sm text-muted-foreground">{t('pendingHint')}</p>
           <ul className="text-sm">
             {pending.map((p) => (
               <li key={p.id}>
@@ -84,6 +126,7 @@ export default async function PlansPage({
               </li>
             ))}
           </ul>
+          <PaymentDetails login={student?.login ?? ''} />
         </Card>
       )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -117,8 +160,8 @@ export default async function PlansPage({
               {p.lessonsPerPeriod > 0 && (
                 <p className="text-sm">{t('lessons', { n: p.lessonsPerPeriod })}</p>
               )}
-              {user.role === 'student' && p.price > 0 && (
-                <form action={subscribeAction.bind(null, p.id)} className="space-y-1.5">
+              {student && p.price > 0 && (
+                <form action={subscribeAction.bind(null, p.id, student.id)} className="space-y-1.5">
                   <input
                     name="promo"
                     maxLength={32}

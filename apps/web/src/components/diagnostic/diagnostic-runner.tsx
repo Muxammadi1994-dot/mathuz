@@ -30,7 +30,7 @@ export function DiagnosticRunner({
 
   const advance = (answer: string) =>
     start(async () => {
-      if (q && answer.trim()) await answerDiagnosticAction(sessionId, q.id, answer);
+      if (q) await answerDiagnosticAction(sessionId, q.id, answer);
       if (last) await finishDiagnosticAction(sessionId);
       else {
         setI(i + 1);

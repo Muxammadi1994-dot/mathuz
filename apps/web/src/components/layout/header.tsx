@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { LocaleSwitcher } from './locale-switcher';
 import { ThemeToggle } from './theme-toggle';
 import { MobileMenu } from './app-nav';
-import { navGroupsForRole } from './nav-items';
+import { navGroupsFor } from './nav-user';
 
 /**
  * Top bar. Signed in: menu button (phones), language, theme, streak, log out — the sections live in the sidebar.
@@ -20,7 +20,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-30 border-b print:hidden border-border bg-background/85 backdrop-blur">
       <div className="flex h-14 items-center gap-2 px-4">
-        {user && <MobileMenu groups={navGroupsForRole(user.role)} appName={appName} />}
+        {user && <MobileMenu groups={await navGroupsFor(user.role)} appName={appName} />}
         <Link
           href="/"
           className={`flex items-center gap-1.5 font-bold text-primary ${user ? 'lg:hidden' : ''}`}

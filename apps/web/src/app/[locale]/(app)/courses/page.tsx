@@ -3,7 +3,10 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { Card } from '@/components/ui/card';
+import { pageTitle } from '@/lib/page-title';
 import { Progress } from '@/components/ui/progress';
+
+export const generateMetadata = pageTitle('nav.courses');
 
 export default async function Courses({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

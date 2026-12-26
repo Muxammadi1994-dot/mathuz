@@ -18,7 +18,7 @@ export async function LessonPreparing({
   return (
     <Card className="mx-auto max-w-xl space-y-3 text-center" data-testid="lesson-preparing">
       <AutoRefresh active ms={3000} />
-      <p className="text-lg font-semibold">{t('title')}</p>
+      <h1 className="text-lg font-semibold">{t('title')}</h1>
       <Progress value={share} />
       <p className="text-sm text-muted-foreground">
         {!progress || progress.phase === 'plan'

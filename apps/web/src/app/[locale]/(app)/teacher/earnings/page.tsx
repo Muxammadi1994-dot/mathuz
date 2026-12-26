@@ -4,7 +4,10 @@ import { formatDate } from '@/lib/dates';
 import { isPeriod, nextPeriod, periodOf, previousPeriod } from '@/lib/payroll';
 import { teacherPayouts, teacherStatement } from '@/lib/services/staff';
 import { Card, CardTitle } from '@/components/ui/card';
+import { pageTitle } from '@/lib/page-title';
 import { LessonTable, MonthNav } from '@/components/staff/lesson-table';
+
+export const generateMetadata = pageTitle('nav.earnings');
 
 /** The teacher's own view of the month: lessons counted, warnings to fix, pay and payments received. */
 export default async function Earnings({

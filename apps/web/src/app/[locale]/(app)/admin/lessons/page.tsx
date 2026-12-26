@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, Td, Th } from '@/components/ui/table';
 import { voiceProvider } from '@/lib/voice/provider';
+import { pageTitle } from '@/lib/page-title';
 import {
   deleteLessonAction,
   rewriteLessonAction,
@@ -34,6 +35,8 @@ interface Row {
 const PAGE = 60;
 const arrLen = (path: string) =>
   `CASE WHEN jsonb_typeof(l.content_json->'${path}') = 'array' THEN jsonb_array_length(l.content_json->'${path}') ELSE 0 END`;
+
+export const generateMetadata = pageTitle('nav.lessons');
 
 /** Board lessons written by the AI teacher: review, mark as showcase (open to every plan), rewrite or delete. */
 export default async function AdminLessons({

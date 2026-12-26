@@ -9,6 +9,7 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { pageTitle } from '@/lib/page-title';
 import { placementAction, savePathSettingsAction } from './actions';
 
 const TONE = {
@@ -18,6 +19,8 @@ const TONE = {
   learning: 'warning',
   todo: 'default',
 } as const;
+
+export const generateMetadata = pageTitle('nav.path');
 
 export default async function PathPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -91,7 +94,7 @@ export default async function PathPage({ params }: { params: Promise<{ locale: s
                 min={1}
                 max={11}
                 defaultValue={enrollment?.startGrade ?? user.grade ?? ''}
-                className="w-full rounded-md border bg-background px-2 py-1"
+                className="h-9 w-full min-w-0 rounded-lg border border-border bg-card px-2"
                 data-testid="path-grade"
               />
             </label>
@@ -101,7 +104,7 @@ export default async function PathPage({ params }: { params: Promise<{ locale: s
                 name="examDate"
                 type="date"
                 defaultValue={enrollment?.examDate?.toISOString().slice(0, 10) ?? ''}
-                className="w-full rounded-md border bg-background px-2 py-1"
+                className="h-9 w-full min-w-0 rounded-lg border border-border bg-card px-2"
                 data-testid="path-exam-date"
               />
             </label>
@@ -114,7 +117,7 @@ export default async function PathPage({ params }: { params: Promise<{ locale: s
                 max={1200}
                 step={10}
                 defaultValue={enrollment?.weeklyMinutes ?? 150}
-                className="w-full rounded-md border bg-background px-2 py-1"
+                className="h-9 w-full min-w-0 rounded-lg border border-border bg-card px-2"
                 data-testid="path-weekly"
               />
             </label>
@@ -139,16 +142,19 @@ export default async function PathPage({ params }: { params: Promise<{ locale: s
             {p.next.map((id, i) => {
               const s = p.steps.find((x) => x.id === id)!;
               return (
-                <li key={id} className="flex flex-wrap items-center gap-2">
-                  <span className="w-5 text-muted-foreground">{i + 1}.</span>
-                  <span className="flex-1">{title(id)}</span>
+                <li
+                  key={id}
+                  className="flex flex-wrap items-center gap-2 border-b border-border pb-2 last:border-0 last:pb-0"
+                >
+                  <span className="flex w-full gap-2 sm:w-auto sm:flex-1">
+                    <span className="w-5 shrink-0 text-muted-foreground">{i + 1}.</span>
+                    {title(id)}
+                  </span>
                   {s.foundation && <Badge tone="muted">{t('foundation')}</Badge>}
                   <Badge tone={TONE[s.status]}>{t(`status.${s.status}`)}</Badge>
-                  {info.get(id)?.topicId && (
-                    <Button asChild size="sm" variant="ghost">
-                      <Link href={`/learn/${info.get(id)!.topicId}`}>{t('learn')}</Link>
-                    </Button>
-                  )}
+                  <Button asChild size="sm" variant="ghost" className="ml-auto sm:ml-0">
+                    <Link href={`/skill/${id}`}>{t('learn')}</Link>
+                  </Button>
                   <Button asChild size="sm" variant="outline">
                     <Link href={`/practice/${id}`}>{t('practice')}</Link>
                   </Button>

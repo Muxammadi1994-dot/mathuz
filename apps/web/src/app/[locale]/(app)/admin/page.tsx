@@ -8,10 +8,14 @@ import { loc, locList } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { AdminAlerts } from '@/components/admin/admin-alerts';
 import { MathText } from '@/components/math/math-text';
+import { pageTitle } from '@/lib/page-title';
 import { approveAllVerifiedAction, bulkReviewAction, reviewAction } from './actions';
 
 const STATUSES: ReviewStatus[] = ['auto_verified', 'draft', 'approved', 'rejected'];
+
+export const generateMetadata = pageTitle('nav.content');
 
 export default async function AdminQueue({
   params,
@@ -32,6 +36,7 @@ export default async function AdminQueue({
   const { items, total, counts } = await reviewQueue(status, 20, page * 20);
   return (
     <div className="space-y-4">
+      <AdminAlerts />
       <h1 className="text-2xl font-bold">{t('queue')}</h1>
       <nav className="flex flex-wrap gap-2">
         {STATUSES.map((s) => (

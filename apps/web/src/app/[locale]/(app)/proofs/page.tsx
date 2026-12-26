@@ -5,7 +5,10 @@ import { db } from '@/lib/db';
 import { bestProofScores, proofView } from '@/lib/services/proofs';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { pageTitle } from '@/lib/page-title';
 import { MathText } from '@/components/math/math-text';
+
+export const generateMetadata = pageTitle('nav.proofs');
 
 /** All "prove that…" tasks, by grade (the student's grade first). */
 export default async function ProofsList({

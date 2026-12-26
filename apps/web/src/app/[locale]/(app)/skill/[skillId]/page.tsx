@@ -6,6 +6,7 @@ import { getSkill } from '@/lib/services/curriculum';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { mathAnswer } from '@/lib/math-answer';
 import { MathText } from '@/components/math/math-text';
 
 interface Example {
@@ -53,7 +54,11 @@ export default async function SkillPage({
               </ol>
               <p className="text-sm">
                 <span className="font-medium">{t('answer')}: </span>
-                <MathText text={ex.answerLocalized ? loc(ex.answerLocalized, locale) : ex.answer} />
+                <MathText
+                  text={mathAnswer(
+                    ex.answerLocalized ? loc(ex.answerLocalized, locale) : ex.answer,
+                  )}
+                />
               </p>
             </Card>
           ))}
@@ -64,7 +69,7 @@ export default async function SkillPage({
           <Link href={`/practice/${skill.id}`}>{t('practice')}</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href={`/learn/${skill.topicId}`}>{t('lesson')}</Link>
+          <Link href={`/stage/concept/${skill.id}`}>{t('lesson')}</Link>
         </Button>
       </div>
     </article>

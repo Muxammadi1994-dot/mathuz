@@ -6,6 +6,8 @@ export interface NavItem {
   icon: string;
   /** shown in the phone's bottom bar */
   primary?: boolean;
+  /** things waiting there (shown as a small number) */
+  badge?: number;
 }
 
 export interface NavGroup {
@@ -57,7 +59,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
           key: 'content',
           items: [
             { href: '/admin', key: 'content', icon: 'file', primary: true },
-            { href: '/admin/kb', key: 'kb', icon: 'network', primary: true },
+            { href: '/admin/kb', key: 'kb', icon: 'network' },
             { href: '/admin/lessons', key: 'lessons', icon: 'presentation', primary: true },
             { href: '/admin/courses', key: 'courses', icon: 'library' },
             { href: '/admin/books', key: 'books', icon: 'book' },
@@ -79,9 +81,10 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/admin/usage', key: 'usage', icon: 'wallet' },
             { href: '/admin/products', key: 'products', icon: 'tags' },
             { href: '/admin/promo', key: 'promo', icon: 'tags' },
-            { href: '/admin/users', key: 'users', icon: 'userCog' },
-            { href: '/admin/teachers', key: 'teachers', icon: 'users', primary: true },
+            { href: '/admin/users', key: 'users', icon: 'userCog', primary: true },
+            { href: '/admin/teachers', key: 'teachers', icon: 'users' },
             { href: '/guide', key: 'guide', icon: 'help' },
+            { href: '/profile', key: 'profile', icon: 'user' },
           ],
         },
       ];

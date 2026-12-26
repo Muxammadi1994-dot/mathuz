@@ -1,11 +1,14 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { z } from 'zod';
 import { requireUser } from '@/lib/auth/guard';
 import { MODES } from '@/lib/booking';
 import { saveProduct } from '@/lib/services/subscriptions';
+import { contactSchema } from '@/lib/payment-contact';
+import { savePaymentContact } from '@/lib/settings';
 
 const s = z.string().trim().min(1).max(300);
 const schema = z.object({
@@ -59,4 +62,17 @@ export async function saveProductAction(id: string | null, form: FormData) {
     active: d.active,
   });
   revalidatePath(`/${await getLocale()}/admin/products`);
+}
+
+/** Card, name and contacts shown to students and parents who asked for a paid plan. */
+export async function savePaymentContactAction(form: FormData) {
+  await requireUser(['admin']);
+  const locale = await getLocale();
+  const d = contactSchema.safeParse(
+    Object.fromEntries(
+      ['card', 'holder', 'telegram', 'phone'].map((k) => [k, String(form.get(k) ?? '')]),
+    ),
+  );
+  if (d.success) await savePaymentContact(d.data);
+  redirect(`/${locale}/admin/products?contact=${d.success ? 'saved' : 'error'}`);
 }

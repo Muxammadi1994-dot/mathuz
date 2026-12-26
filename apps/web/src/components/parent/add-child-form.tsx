@@ -56,7 +56,7 @@ export function AddChildForm({ tracks }: { tracks: { slug: string; label: string
       </div>
       {state.error && (
         <p role="alert" className="text-sm text-danger sm:col-span-2">
-          {state.error === 'exists' ? t('exists') : '⚠'}
+          {t(state.error === 'exists' ? 'exists' : 'invalid')}
         </p>
       )}
       <div className="sm:col-span-2">

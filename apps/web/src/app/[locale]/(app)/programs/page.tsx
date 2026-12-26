@@ -6,9 +6,12 @@ import { loc } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { pageTitle } from '@/lib/page-title';
 import { chooseProgramAction } from '../exam/actions';
 
 const KINDS = ['school', 'exam', 'international'] as const;
+
+export const generateMetadata = pageTitle('nav.programs');
 
 export default async function Programs({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

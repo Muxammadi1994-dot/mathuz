@@ -3,12 +3,16 @@ import { programOptions } from '@/lib/services/curriculum';
 import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
+import { DEFAULT_TRACK } from '@/lib/utils';
 import { teacherGroupFilter } from '@/lib/services/groups';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Select } from '@/components/ui/input';
 import { createGroupAction, createOrgAction } from './actions';
+import { pageTitle } from '@/lib/page-title';
 import { LocalTime } from '@/components/ui/local-time';
+
+export const generateMetadata = pageTitle('nav.groups');
 
 export default async function TeacherHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -93,7 +97,7 @@ export default async function TeacherHome({ params }: { params: Promise<{ locale
           </div>
           <div>
             <Label htmlFor="g-track">{t('teacher.track')}</Label>
-            <Select id="g-track" name="trackSlug" defaultValue="sat">
+            <Select id="g-track" name="trackSlug" defaultValue={DEFAULT_TRACK}>
               {programs.map((p) => (
                 <option key={p.slug} value={p.slug}>
                   {p.label}

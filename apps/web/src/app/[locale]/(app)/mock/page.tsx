@@ -5,7 +5,10 @@ import { requireUser } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { pageTitle } from '@/lib/page-title';
 import { startMockAction } from './actions';
+
+export const generateMetadata = pageTitle('nav.mock');
 
 export default async function MockList({
   params,
@@ -18,6 +21,7 @@ export default async function MockList({
   setRequestLocale(locale);
   const user = await requireUser(['student']);
   const t = await getTranslations('mock');
+  const tr = await getTranslations('diagnostic');
   const sp = await searchParams;
   // a student of an exam program (Milliy sertifikat, abituriyent, EGE…) gets that program's own mock exam
   if (!sp.all && user.trackSlug && user.trackSlug !== 'sat') {
@@ -77,8 +81,12 @@ export default async function MockList({
                 <span>
                   {r.mockTest.title} · {formatDate(r.finishedAt!, locale)}
                 </span>
-                <Link href={`/mock/result/${r.id}`} className="font-semibold text-primary">
-                  {r.scaledScore}
+                <Link
+                  href={`/${r.mockTestId.startsWith('exam-') ? 'exam' : 'mock'}/result/${r.id}`}
+                  className="font-semibold text-primary"
+                >
+                  {/* exams without a point scale have only the primary score */}
+                  {r.scaledScore ?? `${tr('resultTitle')}: ${r.rawScore ?? 0}`}
                 </Link>
               </Card>
             ))}

@@ -2,12 +2,13 @@
 
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
+import { DEFAULT_TRACK } from '@/lib/utils';
 import { requireUser } from '@/lib/auth/guard';
 import { answerDiagnostic, finishDiagnostic, startDiagnostic } from '@/lib/services/diagnostic';
 
 export async function startDiagnosticAction() {
   const user = await requireUser(['student']);
-  const s = await startDiagnostic(user.id, user.trackSlug ?? 'sat');
+  const s = await startDiagnostic(user.id, user.trackSlug ?? DEFAULT_TRACK);
   redirect(`/${await getLocale()}/diagnostic/${s.id}`);
 }
 

@@ -5,6 +5,9 @@ import { buildDailyPlan, type DailyPlan, type SkillInfo } from '../study-plan';
 import { todayUtc } from '../utils';
 import { studentPath } from './path';
 
+/** Attempts that are studying — not measuring (diagnostic, mock exams). */
+export const STUDY_CONTEXTS = ['practice', 'assignment', 'review'];
+
 /**
  * The concepts the daily plan may use, in the student's path order (SPEC-3 §5): only learnable ones (with
  * questions); earlier-grade concepts assumed known are left out until practice or placement shows otherwise.

@@ -33,6 +33,8 @@ test('end of a lesson gives a personal homework; mistakes come back before the n
   await page.waitForURL(/\/homework\//);
   await expect(page.getByTestId('hw-question')).toHaveCount(6);
   await page.getByTestId('hw-submit').click();
+  // unanswered problems: asked once before handing in
+  await page.getByTestId('hw-confirm').click();
   await expect(page.getByTestId('hw-score')).toContainText('0%');
   await expect(page.getByRole('link', { name: 'Back to the lesson' })).toBeVisible();
 

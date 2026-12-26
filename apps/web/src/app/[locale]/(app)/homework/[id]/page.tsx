@@ -69,7 +69,9 @@ export default async function HomeworkPage({
                 <p className="text-sm">{t('yourAnswer', { a: r?.response || '—' })}</p>
                 {!r?.correct && (
                   <div className="text-sm text-muted-foreground">
-                    <MathText text={displayAnswer(q, locale)} />
+                    <p className="text-foreground">
+                      {t('rightAnswer')}: <MathText text={displayAnswer(q, locale)} />
+                    </p>
                     <ol className="list-decimal pl-5">
                       {locList(q.solutionSteps, locale).map((s, k) => (
                         <MathText key={k} as="li" text={s} />

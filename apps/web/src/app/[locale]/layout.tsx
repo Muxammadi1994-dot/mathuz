@@ -6,7 +6,7 @@ import { routing } from '@/i18n/routing';
 import { cookies, headers } from 'next/headers';
 import { Header } from '@/components/layout/header';
 import { BottomBar, SIDEBAR_COOKIE, Sidebar } from '@/components/layout/app-nav';
-import { navGroupsForRole } from '@/components/layout/nav-items';
+import { navGroupsFor } from '@/components/layout/nav-user';
 import { getCurrentUser } from '@/lib/auth/session';
 import { themeInitScript } from '@/components/layout/theme-toggle';
 import { readAiConfig } from '@mathuz/ai';
@@ -66,7 +66,7 @@ export default async function LocaleLayout({
   const t = await getTranslations('common');
   const mock = readAiConfig().mock;
   const user = await getCurrentUser();
-  const groups = user ? navGroupsForRole(user.role) : [];
+  const groups = user ? await navGroupsFor(user.role) : [];
   const collapsed = (await cookies()).get(SIDEBAR_COOKIE)?.value === '1';
   // the middleware's per-request CSP nonce: inline scripts without it are blocked
   const nonce = (await headers()).get('x-nonce') ?? undefined;

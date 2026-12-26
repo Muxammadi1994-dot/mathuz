@@ -44,6 +44,8 @@ test('teacher creates a group and homework, student joins and submits, teacher s
   // the teacher attached the AI lesson of the topic
   await expect(student.getByTestId('hw-lesson')).toBeVisible();
   await student.getByTestId('hw-submit').click();
+  // unanswered problems: asked once before handing in
+  await student.getByTestId('hw-confirm').click();
   await expect(student.getByTestId('hw-score')).toContainText('%');
 
   await teacher.reload();
@@ -75,7 +77,11 @@ test('parent adds a child account; the child logs in with username; weekly repor
   await parent.locator('#c-by').fill(String(new Date().getFullYear() - 8));
   await parent.getByTestId('add-child').click();
   await expect(parent.getByTestId('child-card').filter({ hasText: childName })).toBeVisible();
-  await parent.getByTestId('child-card').filter({ hasText: childName }).getByRole('link').click();
+  await parent
+    .getByTestId('child-card')
+    .filter({ hasText: childName })
+    .getByRole('link', { name: 'Haftalik hisobot' })
+    .click();
   await expect(parent.getByTestId('report-title')).toContainText('haftalik hisobot');
   await parent.getByRole('link', { name: 'RU' }).click();
   await expect(parent.getByTestId('report-title')).toContainText('недельный отчёт');
