@@ -2,11 +2,11 @@
 
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { MockLimitError, saveMockAnswer, startMock, submitMockModule } from '@/lib/services/mock';
 
 export async function startMockAction(mockTestId: string) {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const locale = await getLocale();
   let id: string;
   try {
@@ -19,12 +19,12 @@ export async function startMockAction(mockTestId: string) {
 }
 
 export async function saveMockAnswerAction(resultId: string, questionId: string, response: string) {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   await saveMockAnswer(user.id, resultId, questionId, response);
 }
 
 export async function submitMockModuleAction(resultId: string) {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const s = await submitMockModule(user.id, resultId);
   return s.module;
 }

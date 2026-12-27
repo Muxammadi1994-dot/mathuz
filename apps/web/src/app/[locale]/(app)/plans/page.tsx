@@ -1,6 +1,7 @@
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
+import { isLearner } from '@/lib/auth/roles';
 import {
   activeEntitlements,
   listProducts,
@@ -42,12 +43,11 @@ export default async function PlansPage({
   // a parent buys for one of their children; everything below is about that child
   const children = user.role === 'parent' ? await listChildren(user.id) : [];
   const child = children.find((c) => c.id === sp.child) ?? children[0];
-  const student =
-    user.role === 'student'
-      ? { id: user.id, login: user.email ?? user.displayName }
-      : child
-        ? { id: child.id, login: child.username ?? child.email ?? '' }
-        : null;
+  const student = isLearner(user.role)
+    ? { id: user.id, login: user.email ?? user.displayName }
+    : child
+      ? { id: child.id, login: child.username ?? child.email ?? '' }
+      : null;
   const buyer = student?.id ?? user.id;
   const [products, mine, pending, showcase, contact, returned] = await Promise.all([
     listProducts(),

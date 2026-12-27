@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { loadExam } from '@/lib/services/exam';
 import { toPublic } from '@/lib/services/practice';
@@ -15,7 +15,7 @@ export default async function ExamRun({
 }) {
   const { locale, resultId } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const { state, sections, deadline, track } = await loadExam(user.id, resultId);
   if (state.done) redirect(`/${locale}/exam/result/${resultId}`);
   const t = await getTranslations('exam');

@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { type ExamFormat, examMaxPoints } from '@mathuz/content';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { loc } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
@@ -15,7 +15,7 @@ export default async function ExamIntro({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  await requireUser(['student']);
+  await requireLearner();
   const track = await db.track.findUnique({ where: { slug } });
   if (!track?.examFormat) notFound();
   const f = track.examFormat as unknown as ExamFormat;

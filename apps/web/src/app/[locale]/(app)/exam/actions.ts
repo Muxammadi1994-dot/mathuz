@@ -2,13 +2,13 @@
 
 import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner, requireUser } from '@/lib/auth/guard';
 import { enroll } from '@/lib/services/path';
 import { MockLimitError } from '@/lib/services/mock';
 import { saveExamAnswer, startExam, submitExam } from '@/lib/services/exam';
 
 export async function startExamAction(slug: string) {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const locale = await getLocale();
   let id: string;
   try {
@@ -21,12 +21,12 @@ export async function startExamAction(slug: string) {
 }
 
 export async function saveExamAnswerAction(resultId: string, questionId: string, response: string) {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   await saveExamAnswer(user.id, resultId, questionId, response);
 }
 
 export async function submitExamAction(resultId: string): Promise<string> {
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   await submitExam(user.id, resultId);
   return 'done';
 }

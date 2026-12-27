@@ -67,7 +67,9 @@
     "promo": "Promokodlar",
     "payments": "To'lovlar",
     "legal": "Oferta va rekvizitlar",
-    "errors": "Xatolar"
+    "errors": "Xatolar",
+    "attestation": "Attestatsiya",
+    "sat": "SAT"
   },
   "roles": {
     "student": "O'quvchi",
@@ -1158,7 +1160,8 @@
     "teach": "O'qitish",
     "content": "Kontent",
     "system": "Tizim",
-    "preview": "O'quvchi ko'rinishi"
+    "preview": "O'quvchi ko'rinishi",
+    "growth": "O'z malakam"
   },
   "latexEditor": {
     "title": "Dars materiali",

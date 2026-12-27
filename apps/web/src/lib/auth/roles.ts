@@ -36,5 +36,9 @@ export function homePathForRole(role: string): string {
   }
 }
 
+/** Who studies here for themselves: students, and teachers preparing for attestation or SAT. */
+export const LEARNER_ROLES: AppRole[] = ['student', 'teacher', 'center_admin'];
+export const isLearner = (role: string) => (LEARNER_ROLES as string[]).includes(role);
+
 export const STAFF_ROLES: AppRole[] = ['teacher', 'center_admin', 'admin'];
 export const isStaff = (role: string) => (STAFF_ROLES as string[]).includes(role);

@@ -8,6 +8,7 @@ import { loc, locList } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 import { HomeworkRunner } from '@/components/homework/homework-runner';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
@@ -65,7 +66,7 @@ export default async function HomeworkPage({
                     {r?.correct ? t('correct') : t('wrong')}
                   </Badge>
                 </div>
-                <MathText as="p" text={loc(q.stem, locale)} />
+                <QuestionStem text={loc(q.stem, locale)} figure={q.figure} locale={locale} />
                 <p className="text-sm">{t('yourAnswer', { a: r?.response || '—' })}</p>
                 {!r?.correct && (
                   <div className="text-sm text-muted-foreground">

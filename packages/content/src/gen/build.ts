@@ -59,6 +59,7 @@ export function draftToQuestion(
     tags: [level, ...(d.tags ?? [])],
     source: 'generated',
     reviewStatus: 'auto_verified',
+    ...(d.figure ? { figure: d.figure } : {}),
     ...(d.verify ? { verify: d.verify } : {}),
     ...(d.verifyTarget ? { verifyTarget: d.verifyTarget } : {}),
   };

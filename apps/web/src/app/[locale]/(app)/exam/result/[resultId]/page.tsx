@@ -1,12 +1,13 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { loadExam } from '@/lib/services/exam';
 import { loc, locList, taskLabel } from '@/lib/utils';
 import { displayAnswer } from '@/lib/services/practice';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
@@ -17,7 +18,7 @@ export default async function ExamResult({
 }) {
   const { locale, resultId } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const { state, track, format } = await loadExam(user.id, resultId);
   if (!state.done) redirect(`/${locale}/exam/run/${resultId}`);
   const t = await getTranslations('exam');
@@ -93,7 +94,7 @@ export default async function ExamResult({
                   <span className="text-muted-foreground">{t(`status.${st}`)}</span>
                 </summary>
                 <div className="mt-2 space-y-1">
-                  <MathText as="div" text={loc(q.stem, locale)} />
+                  <QuestionStem text={loc(q.stem, locale)} figure={q.figure} locale={locale} />
                   {st === 'wrong' && (
                     <p>
                       {t('yourAnswer')}:{' '}

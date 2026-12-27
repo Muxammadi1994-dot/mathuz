@@ -10,7 +10,7 @@ import {
 import { db } from '../db';
 import { assertWithinLimit, recordUsage } from '../ai/usage';
 import { loc, locList } from '../utils';
-import { attemptsSoFar, displayAnswer } from './practice';
+import { attemptsSoFar, displayAnswer, stemWithFigure } from './practice';
 
 /** Socratic guidance after a wrong answer (SPEC 5.2). Conversation is stored per question. */
 export async function socraticHelp(opts: {
@@ -41,7 +41,7 @@ export async function socraticHelp(opts: {
   }));
   const input = {
     locale: opts.locale,
-    stem: loc(q.stem, opts.locale),
+    stem: stemWithFigure(q, opts.locale),
     correctAnswer: displayAnswer(q, opts.locale),
     solutionSteps: locList(q.solutionSteps, opts.locale),
     hints: ((q.hints as unknown[]) ?? []).map((h) => loc(h, opts.locale)),

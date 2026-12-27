@@ -1,4 +1,5 @@
 import {
+  Award,
   BarChart3,
   BookOpen,
   ScrollText,
@@ -6,6 +7,7 @@ import {
   ClipboardList,
   CreditCard,
   FileText,
+  Globe,
   Home,
   Library,
   LifeBuoy,
@@ -53,4 +55,6 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   userCog: UserCog,
   chart: BarChart3,
   alert: TriangleAlert,
+  award: Award,
+  globe: Globe,
 };

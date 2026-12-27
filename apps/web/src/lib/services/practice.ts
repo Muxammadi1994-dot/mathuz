@@ -2,6 +2,7 @@ import 'server-only';
 import { displayNumber } from '@mathuz/content';
 import type { Question } from '@prisma/client';
 import type { AnswerCheck } from '@mathuz/content';
+import type { Figure } from '@mathuz/content/figure';
 import { db } from '../db';
 import { bktUpdate, DEFAULT_BKT, MC_BKT, targetDifficulty } from '../mastery';
 import { nextStreak, xpForAnswer } from '../gamification';
@@ -22,6 +23,8 @@ export interface PublicQuestion {
   difficulty: number;
   stem: string;
   choices?: { id: string; text: string }[];
+  /** drawing under the stem */
+  figure?: Figure;
   /** matching task (exam format 33–35): questions with the same set share a condition and the answers */
   set?: string;
 }
@@ -35,8 +38,15 @@ export function toPublic(q: Question, locale: string): PublicQuestion {
     difficulty: q.difficulty,
     stem: loc(q.stem, locale),
     choices: choices?.map((c) => ({ id: c.id, text: loc(c.text, locale) })),
+    figure: (q.figure as Figure | null) ?? undefined,
     set: q.tags.find((x) => x.startsWith('set:')),
   };
+}
+
+/** The condition as plain text for the AI: the figure is described in words. */
+export function stemWithFigure(q: Pick<Question, 'stem' | 'figure'>, locale: string): string {
+  const alt = (q.figure as Figure | null)?.alt;
+  return loc(q.stem, locale) + (alt ? ` [${loc(alt, locale)}]` : '');
 }
 
 /** Adaptive pick: target difficulty from mastery, prefer unseen, then previously wrong questions. */

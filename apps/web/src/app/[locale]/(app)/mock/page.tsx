@@ -1,7 +1,7 @@
 import { formatDate } from '@/lib/dates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ export default async function MockList({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const t = await getTranslations('mock');
   const tr = await getTranslations('diagnostic');
   const sp = await searchParams;

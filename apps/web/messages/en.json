@@ -67,7 +67,9 @@
     "promo": "Promo codes",
     "payments": "Payments",
     "legal": "Offer and details",
-    "errors": "Errors"
+    "errors": "Errors",
+    "attestation": "Attestation",
+    "sat": "SAT"
   },
   "roles": {
     "student": "Student",
@@ -1158,7 +1160,8 @@
     "teach": "Teaching",
     "content": "Content",
     "system": "System",
-    "preview": "Student view"
+    "preview": "Student view",
+    "growth": "My qualification"
   },
   "latexEditor": {
     "title": "Lesson material",

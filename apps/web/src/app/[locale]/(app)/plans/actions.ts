@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { requireUser } from '@/lib/auth/guard';
+import { isLearner } from '@/lib/auth/roles';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/db';
 import { isParentOf } from '@/lib/services/family';
@@ -14,11 +15,12 @@ import {
   withdrawRequest,
 } from '@/lib/services/subscriptions';
 
-/** The student a plan is for: the signed-in student, or a child of the signed-in parent. */
+/** Who a plan is for: the signed-in student or teacher themselves, or a child of the signed-in parent. */
 async function planOwner(studentId: string) {
-  const user = await requireUser(['student', 'parent']);
-  const allowed =
-    user.role === 'student' ? studentId === user.id : await isParentOf(user.id, studentId);
+  const user = await requireUser();
+  const allowed = isLearner(user.role)
+    ? studentId === user.id
+    : await isParentOf(user.id, studentId);
   if (!allowed) throw new Error('forbidden');
   const profile = await db.profile.findUnique({
     where: { userId: studentId },

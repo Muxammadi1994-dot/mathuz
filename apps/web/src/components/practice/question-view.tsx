@@ -1,7 +1,9 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import type { Figure } from '@mathuz/content/figure';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 import { MathInput } from '@/components/math/math-input';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -10,6 +12,7 @@ export interface QuestionLike {
   id: string;
   type: 'multiple_choice' | 'numeric' | 'expression' | 'stepwise';
   stem: string;
+  figure?: Figure;
   choices?: { id: string; text: string }[];
 }
 
@@ -28,11 +31,13 @@ export function QuestionView({
   onSubmit?: () => void;
 }) {
   const t = useTranslations('practice');
+  const locale = useLocale();
   return (
     <div className="space-y-4">
-      <MathText
-        as="div"
+      <QuestionStem
         text={q.stem}
+        figure={q.figure}
+        locale={locale}
         className="text-base sm:text-lg"
         data-testid="question-stem"
       />

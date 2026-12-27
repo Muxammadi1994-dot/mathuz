@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { loadMock } from '@/lib/services/mock';
 import { toPublic } from '@/lib/services/practice';
@@ -13,7 +13,7 @@ export default async function MockRun({
 }) {
   const { locale, resultId } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const { state, section, deadline } = await loadMock(user.id, resultId);
   if (state.module === 'done' || !section) redirect(`/${locale}/mock/result/${resultId}`);
   const qs = await db.question.findMany({ where: { id: { in: section.questionIds } } });

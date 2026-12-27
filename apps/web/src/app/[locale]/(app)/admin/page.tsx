@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { AdminAlerts } from '@/components/admin/admin-alerts';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 import { pageTitle } from '@/lib/page-title';
 import { approveAllVerifiedAction, bulkReviewAction, reviewAction } from './actions';
 
@@ -77,7 +78,7 @@ export default async function AdminQueue({
             <Badge tone="muted">D{q.difficulty}</Badge>
             {q.tags.includes('ai') && <Badge tone="warning">AI</Badge>}
           </div>
-          <MathText as="p" text={loc(q.stem, locale)} />
+          <QuestionStem text={loc(q.stem, locale)} figure={q.figure} locale={locale} />
           {Array.isArray(q.choices) && (
             <ul className="text-sm">
               {(q.choices as { id: string; text: unknown }[]).map((c) => (

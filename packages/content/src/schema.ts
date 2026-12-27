@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { figureSchema } from './figure';
 
 export const LOCALES = ['uz', 'ru', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -56,6 +57,8 @@ export const questionSchema = z.object({
   }),
   hints: z.array(localized).length(3, 'exactly three hints, increasingly explicit'),
   tags: z.array(z.string()).default([]),
+  /** drawing shown under the stem */
+  figure: figureSchema.optional(),
   source: z.enum(['generated', 'manual']),
   reviewStatus: z.enum(['draft', 'auto_verified', 'approved', 'rejected']),
 });

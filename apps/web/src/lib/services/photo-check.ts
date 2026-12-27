@@ -2,8 +2,8 @@ import 'server-only';
 import { AiRefusalError, getAiProvider, reviewWorkPhoto, type WorkPhotoReview } from '@mathuz/ai';
 import { db } from '../db';
 import { AiLimitError, assertWithinLimit, recordUsage } from '../ai/usage';
-import { loc, locList } from '../utils';
-import { displayAnswer, inOpenExam } from './practice';
+import { locList } from '../utils';
+import { displayAnswer, inOpenExam, stemWithFigure } from './practice';
 
 export type PhotoRef = { kind: 'question'; id: string } | { kind: 'book'; id: string };
 export type PhotoMedia = 'image/png' | 'image/jpeg' | 'image/webp';
@@ -20,7 +20,7 @@ async function problemOf(ref: PhotoRef, locale: string) {
     const q = await db.question.findUnique({ where: { id: ref.id } });
     if (!q) return null;
     return {
-      problem: loc(q.stem, locale),
+      problem: stemWithFigure(q, locale),
       answer: displayAnswer(q, locale),
       solution: locList(q.solutionSteps, locale),
     };

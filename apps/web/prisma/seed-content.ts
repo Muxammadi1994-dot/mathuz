@@ -22,6 +22,7 @@ export function questionData(q: Question) {
     answerCheck: json(q.answerCheck),
     solutionSteps: json(q.solutionSteps),
     hints: json(q.hints),
+    figure: q.figure ? json(q.figure) : undefined,
     tags: q.tags,
     source: q.source,
   };

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { loc, locList } from '@/lib/utils';
 import { sampleProblems, sampleTracks } from '@/lib/services/samples';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 import { PublicCta, PublicFooter, publicAlternates } from '@/components/public/public-footer';
 
 export const dynamic = 'force-dynamic';
@@ -71,7 +72,7 @@ export default async function SampleTrack({
               <p className="text-xs text-muted-foreground">
                 {i + 1}. {loc(topicTitle, locale)} · {loc(skillTitle, locale)}
               </p>
-              <MathText as="div" text={loc(q.stem, locale)} />
+              <QuestionStem text={loc(q.stem, locale)} figure={q.figure} locale={locale} />
               {choices.length > 0 && (
                 <ul className="grid gap-1 text-sm sm:grid-cols-2">
                   {choices.map((c, k) => (

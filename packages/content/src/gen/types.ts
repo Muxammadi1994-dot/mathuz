@@ -1,3 +1,4 @@
+import type { Figure } from '../figure';
 import type { AnswerCheck, Localized, QuestionType } from '../schema';
 import type { Rng } from './rng';
 import type { LocalizedSteps } from './text';
@@ -15,6 +16,8 @@ export interface Draft {
   steps: LocalizedSteps;
   hints: [Localized, Localized, Localized];
   tags?: string[];
+  /** drawing shown under the stem */
+  figure?: Figure;
   /**
    * Paired open task (Milliy sertifikat 36–45 a/b): part b) with the same condition. The builder
    * stores the draft as two questions `<id>a` / `<id>b` tagged `pair:<id>` and `part:a` / `part:b`.

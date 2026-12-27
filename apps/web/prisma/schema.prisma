@@ -383,6 +383,8 @@ model Question {
   answerCheck   Json           @map("answer_check")
   solutionSteps Json           @map("solution_steps")
   hints         Json
+  /// drawing under the stem (packages/content/src/figure.ts)
+  figure        Json?
   tags          String[]
   source        QuestionSource
   reviewStatus  ReviewStatus   @map("review_status")

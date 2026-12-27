@@ -46,6 +46,16 @@ export function navGroupsForRole(role: string): NavGroup[] {
           ],
         },
         {
+          // the teacher as a learner: their own attestation and SAT certificate
+          key: 'growth',
+          items: [
+            { href: '/attestatsiya', key: 'attestation', icon: 'award' },
+            { href: '/sat', key: 'sat', icon: 'globe' },
+            { href: '/mock', key: 'mock', icon: 'timer' },
+            { href: '/plans', key: 'plans', icon: 'card' },
+          ],
+        },
+        {
           key: 'account',
           items: [
             { href: '/guide', key: 'guide', icon: 'help' },

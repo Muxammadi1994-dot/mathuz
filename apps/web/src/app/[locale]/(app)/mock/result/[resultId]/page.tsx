@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { requireUser } from '@/lib/auth/guard';
+import { requireLearner } from '@/lib/auth/guard';
 import { loadMock } from '@/lib/services/mock';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -14,7 +14,7 @@ export default async function MockResult({
 }) {
   const { locale, resultId } = await params;
   setRequestLocale(locale);
-  const user = await requireUser(['student']);
+  const user = await requireLearner();
   const { result, state } = await loadMock(user.id, resultId);
   // an old link to a programme exam: its results are on another page
   if (result.mockTestId.startsWith('exam-')) redirect(`/${locale}/exam/result/${resultId}`);
