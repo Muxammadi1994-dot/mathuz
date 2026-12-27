@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import {
   generateLesson,
   getAiProvider,
@@ -36,6 +36,8 @@ async function buildInput(topicId: string, locale: Locale, level: string, varian
       type: 'multiple_choice',
       reviewStatus: { in: [...PUBLISHED] },
       difficulty: { lte: 3 },
+      // a check has no place for a drawing
+      figure: { equals: Prisma.AnyNull },
     },
     take: 3,
     orderBy: { difficulty: 'asc' },
@@ -46,6 +48,7 @@ async function buildInput(topicId: string, locale: Locale, level: string, varian
       type: 'numeric',
       reviewStatus: { in: [...PUBLISHED] },
       difficulty: 2,
+      figure: { equals: Prisma.AnyNull },
     },
     take: 3,
   });
