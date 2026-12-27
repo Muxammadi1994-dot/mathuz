@@ -11,7 +11,7 @@
 | To'lov | ❌ stub | Payme/Click yo'q; admin qo'lda tasdiqlaydi; faqat UZS |
 | Tashqi servislar (Claude, Azure TTS, LiveKit) | ⚠️ kod bor, haqiqiy kalit bilan sinalmagan | |
 | O'zbekcha ovoz | ✅ Gapiring ulandi (CC BY 4.0, tijoratga ruxsat) | serverda yoqish qoldi: `deploy/enable-voice.sh` |
-| Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 tayyor; attestatsiya treki umuman yo'q |
+| Imtihon formatlari | ⚠️ noto'g'ri yoki yo'q | MS 33–35 tayyor; attestatsiya treki tayyor (27.12.2026) |
 | Savol turlari | ⚠️ 4 tur | moslashtirish A–F, to'g'ri/noto'g'ri jadval, tartiblash, chizmali savol yo'q |
 | Kontent hajmi | ⚠️ notekis | maktab 1–11 va MS yaxshi; SAT 285, DTM 135, EGE 60, OGE/GRE/GMAT 15 |
 | Xatolarni kuzatish va analitika | ⚠️ | xatolar: Admin → «Xatolar» + Telegram; mahsulot analitikasi yo'q |
@@ -81,7 +81,7 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 
 ## 2-bosqich — O'qituvchilar va markazlar (B2B), 6–8 hafta, maqsad: aprel 2027 attestatsiyasi
 
-- [ ] **Attestatsiya treki:** 35 fan + 5 kasb standarti + 10 pedagogika; manba ulushlari bo'yicha
+- [x] **Attestatsiya treki:** 35 fan + 5 kasb standarti + 10 pedagogika; manba ulushlari bo'yicha
       (rus ~35 %, turk ~20 %, CSAT analiz ~15 %, kontekstli ~15 %, maktab ~15 %); 300+ savol.
 - [ ] Pedagogika va kasb standarti savollari (rasmiy adabiyotlar ro'yxati bo'yicha).
 - [ ] O'qituvchilar uchun SAT bo'limi (50 % ustama — tayyor talab).

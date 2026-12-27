@@ -1769,7 +1769,10 @@
       "right": "Correct",
       "wrong": "Not right. Try again or open the solution.",
       "restored": "Condition restored",
-      "restoredHint": "The condition or options were incomplete in the source and were restored by us"
+      "restoredHint": "The condition or options were incomplete in the source and were restored by us",
+      "repeat": "Repeated from another session",
+      "unsure": "Not confirmed",
+      "unsureHint": "The source suggests the question was in the exam but does not confirm its exact text"
     },
     "topics": {
       "title": "Topic analysis",

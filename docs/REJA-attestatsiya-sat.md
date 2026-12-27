@@ -7,8 +7,9 @@ Boshlandi: 27.12.2026, 16:20 (Toshkent). Ikki yo'nalish parallel bajariladi.
 - **Attestatsiya:** Pedagogik mahorat markazining rasmiy 2026 spetsifikatsiyasi. 50 savol, 120 daqiqa, har savol
   2 ball, jami 100 ball: 1–35 matematika, 36–40 kasb standarti, 41–47 umumiy pedagogika, 48–50 matematika
   o'qitish metodikasi. Savol turlari: Y1 (bitta javob), Y2 (moslashtirish), Y3 (ketma-ketlik).
-- **Toifa ballari:** 60+ ikkinchi, 70+ birinchi, 80+ oliy, 55–59 mutaxassis; 86+ — 70 % ustama (yangilik
-  saytlari va kanallar bo'yicha; rasmiy qaror matni bilan solishtirish kerak).
+- **Toifa ballari:** 60+ ikkinchi, 70+ birinchi, 80+ oliy (talimxabarlari.uz/78583). Kanallarda aytilgan
+  «55–59 mutaxassis» va «86+ — 70 % ustama» tasdiqlanmadi, shuning uchun saytda yo'q.
+- **Bahor 2027 hujjatlari:** 1-yanvardan 1-martgacha (yuz.uz, prezidentning 16.09.2025 qarori asosida).
 - **SAT:** 50 % ustama uchun matematika qismidan **750** ball (2026-yil 3-iyundan; undan oldin 700 edi). Ingliz
   tili qismi hisobga olinmaydi, shuning uchun «inglizchasiz SAT» kurslari ko'paygan. 750 ball 44 savoldan
   2–3 tadan ko'p xato qilmaslikni bildiradi, ya'ni maqsad — xatosiz va tez ishlash.
@@ -31,6 +32,19 @@ Boshlandi: 27.12.2026, 16:20 (Toshkent). Ikki yo'nalish parallel bajariladi.
 | A5 | `attestatsiya` dasturi: 50 savollik mock, 120 daqiqa, toifa bo'yicha natija | `base/programs.ts` |
 | A6 | `/attestatsiya` sahifasi: toifa kalkulyatori, sessiyalar arxivi, mavzu tahlili, tayyorgarlik rejasi | `apps/web` |
 | A7 | Testlar, ko'z bilan tekshirish, hujjat, push | |
+
+### Bajarildi (A)
+
+- **Arxiv:** kuz 2026, bahor 2026, kuz 2025, bahor 2025 va 2024 (to'liq emas). Har savolda o'z yechimimiz va
+  3 maslahat, kerak joyda chizma. Javoblar SymPy bilan qayta hisoblanadi (`packages/content/scripts/check-past.ts`),
+  formulali «to'g'ri yoki noto'g'ri» savollari qo'lda tekshirilgan.
+- **Sharti tiklangan savollar:** manbada shart yoki variantlar noto'liq bo'lsa, savol tiklanib, saytda
+  «Sharti tiklangan» belgisi qo'yilgan (`past/index.ts` dagi `restored`).
+- **21 mavzu:** nazariya, yechilgan misollar va yangi savollar; 36–50-savollar uchun 82 tushuncha, vaziyatlar,
+  moslashtirish va ketma-ketlik savollari.
+- **Sahifa:** `/attestatsiya` (taxminiy ball, kalkulyator, tahlil, reja) va `/attestatsiya/arxiv`.
+- **Topilmadi:** 2022–2023 savollari. idum.uz'dagi 2022 to'plamlari Google Drive'da 10 MB dan katta PDF, bu
+  muhitdan yuklab bo'lmadi; 2024 to'liq to'plamlari Telegram'da faqat kirgan foydalanuvchiga ochiladi.
 
 ## B. SAT (alohida agent)
 

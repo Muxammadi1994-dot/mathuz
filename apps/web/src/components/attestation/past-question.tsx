@@ -17,12 +17,14 @@ export function PastQuestion({
   topic,
   sessions,
   restored,
+  unsure,
 }: {
   q: QuestionLike;
   label: string;
   topic: string;
   sessions: string[];
   restored: boolean;
+  unsure: boolean;
 }) {
   const t = useTranslations('attestation.q');
   const [value, setValue] = useState('');
@@ -48,6 +50,11 @@ export function PastQuestion({
         {restored && (
           <Badge tone="warning" title={t('restoredHint')}>
             {t('restored')}
+          </Badge>
+        )}
+        {unsure && (
+          <Badge tone="warning" title={t('unsureHint')}>
+            {t('unsure')}
           </Badge>
         )}
       </div>

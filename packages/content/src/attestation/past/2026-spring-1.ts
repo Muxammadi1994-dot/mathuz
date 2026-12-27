@@ -40,7 +40,6 @@ const ell = (rx: number, ry: number, from: number, to: number): Pt[] =>
     const d = ((from + ((to - from) * i) / 24) * Math.PI) / 180;
     return [r3(rx * Math.cos(d)), r3(ry * Math.sin(d))];
   });
-
 export const spring2026a: PastItem[] = [
   past(
     1,
@@ -828,6 +827,7 @@ export const spring2026a: PastItem[] = [
       '(lambda m, r: 24*sqrt(m**2 - r**2)/3)(2*24/cos(pi/3)/24, 2*Rational(24, 24))',
       '16*sqrt(3)',
     ),
+    { also: ['2025-spring'] },
   ),
   past(
     19,
@@ -1026,7 +1026,7 @@ export const spring2026a: PastItem[] = [
           tx(4.2, -3.4, 'C', 's'),
           tx(0, 16, 'A₁', 'nw'),
           tx(9.24, 16, 'B₁', 'ne'),
-          tx(4.2, 12.6, 'C₁', 'n'),
+          tx(4.3, 12.2, 'C₁', 'se'),
           tx(9.24, 6, 'P', 'e'),
           poly([
             [0, 16],

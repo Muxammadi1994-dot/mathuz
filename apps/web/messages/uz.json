@@ -1769,7 +1769,10 @@
       "right": "To'g'ri",
       "wrong": "Noto'g'ri. Yana urinib ko'ring yoki yechimni oching.",
       "restored": "Sharti tiklangan",
-      "restoredHint": "Manbada shart yoki javoblar to'liq emas edi, biz uni tikladik"
+      "restoredHint": "Manbada shart yoki javoblar to'liq emas edi, biz uni tikladik",
+      "repeat": "Boshqa sessiyadan takror",
+      "unsure": "Tushgani aniq emas",
+      "unsureHint": "Manba bu savol imtihonda bo'lganini taxmin qiladi, lekin aniq matnini tasdiqlamaydi"
     },
     "topics": {
       "title": "Mavzular tahlili",

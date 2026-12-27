@@ -21,15 +21,28 @@ import { spring2025h } from './2025-spring-8';
 import { autumn2026a } from './2026-autumn-1';
 import { autumn2026b } from './2026-autumn-2';
 import { autumn2026c } from './2026-autumn-3';
+import { spring2026a } from './2026-spring-1';
+import { spring2026b } from './2026-spring-2';
+import { spring2026c } from './2026-spring-3';
 
 interface Session {
   items: PastItem[];
   /** numbers whose condition was incomplete or contradictory in the source and was restored by us */
   restored: number[];
+  /** the source only suggests that the question was in the exam in this form */
+  unsure?: number[];
 }
 
 export const PAST: Record<string, Session> = {
-  '2026-autumn': { items: [...autumn2026a, ...autumn2026b, ...autumn2026c], restored: [] },
+  '2026-autumn': {
+    items: [...autumn2026a, ...autumn2026b, ...autumn2026c],
+    restored: [3, 34, 45, 46],
+  },
+  '2026-spring': {
+    items: [...spring2026a, ...spring2026b, ...spring2026c],
+    restored: [18, 35, 37, 39, 41, 50, 57],
+    unsure: [38, 40, 42, 43, 48, 49],
+  },
   '2025-autumn': {
     items: [...autumn2025p1, ...autumn2025p2, ...autumn2025p3],
     restored: [6, 7, 9, 13, 24, 27, 30, 33, 44, 47],
@@ -59,8 +72,17 @@ export function buildPast(): GeneratedQuestion[] {
     const x = PAST[id];
     if (!x) return [];
     const restored = new Set(x.restored);
-    return pastQuestions(id, x.items).map((q, i) =>
-      restored.has(x.items[i]!.no) ? { ...q, tags: [...q.tags, 'restored'] } : q,
-    );
+    const unsure = new Set(x.unsure);
+    return pastQuestions(id, x.items).map((q, i) => {
+      const no = x.items[i]!.no;
+      return {
+        ...q,
+        tags: [
+          ...q.tags,
+          ...(restored.has(no) ? ['restored'] : []),
+          ...(unsure.has(no) ? ['unsure'] : []),
+        ],
+      };
+    });
   });
 }

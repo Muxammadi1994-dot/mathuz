@@ -14,6 +14,9 @@ const sessionsOf = (tags: string[]) =>
 export const questionNo = (tags: string[]) =>
   Number(tags.find((t) => t.startsWith('no:'))?.slice(3) ?? 0);
 
+/** The question belongs to this session's own paper (its number is a number of that paper). */
+export const isHome = (id: string, session: string) => id.startsWith(`att-${session}-`);
+
 const pastWhere = {
   id: { startsWith: 'att-' },
   source: 'manual',
@@ -76,9 +79,12 @@ export async function archivePage(opts: { session?: string; skillId?: string; pa
     })
   ).filter((q) => sessionsOf(q.tags).length);
   const rank = new Map(ATT_SESSIONS.map((s, i) => [s.id, i]));
-  const key = (tags: string[]) =>
-    (rank.get(opts.session ?? sessionsOf(tags)[0]!) ?? 99) * 1000 + questionNo(tags);
-  all.sort((a, b) => key(a.tags) - key(b.tags) || a.id.localeCompare(b.id));
+  // the paper's own questions first, then those of other sessions that were repeated in it
+  const key = (q: { id: string; tags: string[] }) =>
+    (rank.get(opts.session ?? sessionsOf(q.tags)[0]!) ?? 99) * 10_000 +
+    (opts.session && !isHome(q.id, opts.session) ? 1000 : 0) +
+    questionNo(q.tags);
+  all.sort((a, b) => key(a) - key(b) || a.id.localeCompare(b.id));
   const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
   const page = Math.min(Math.max(1, opts.page), pages);
   const ids = all.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((q) => q.id);

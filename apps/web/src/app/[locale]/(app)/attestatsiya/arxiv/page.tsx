@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { requireLearner } from '@/lib/auth/guard';
 import { pageTitle } from '@/lib/page-title';
 import { cn } from '@/lib/utils';
-import { archivePage, questionNo } from '@/lib/services/attestation';
+import { archivePage, isHome, questionNo } from '@/lib/services/attestation';
 import { toPublic } from '@/lib/services/practice';
 import { PastQuestion } from '@/components/attestation/past-question';
 
@@ -99,10 +99,15 @@ export default async function AttestationArchive({
           <PastQuestion
             key={q.id}
             q={toPublic(q, locale)}
-            label={t('q.no', { n: questionNo(q.tags) })}
+            label={
+              session && !isHome(q.id, session.id)
+                ? t('q.repeat')
+                : t('q.no', { n: questionNo(q.tags) })
+            }
             topic={skillTitle[q.skillId] ?? ''}
             sessions={from.map((s) => sessionTitle[s] ?? s)}
             restored={q.tags.includes('restored')}
+            unsure={q.tags.includes('unsure')}
           />
         );
       })}
