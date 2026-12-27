@@ -10,6 +10,8 @@ import { addDays, qualityFor, sm2 } from '../spaced-repetition';
 import { MASTERY_THRESHOLD } from '../mastery';
 import { verifyAnswer } from '../verifier';
 import { loc, locList, todayUtc } from '../utils';
+import type { ReadingHelp } from '../sat-help';
+import { isSatSkill, readingHelp } from './sat';
 
 export const PUBLISHED = ['auto_verified', 'approved'] as const;
 const ATTEMPT_WINDOW_MS = 6 * 60 * 60 * 1000;
@@ -27,9 +29,24 @@ export interface PublicQuestion {
   figure?: Figure;
   /** matching task (exam format 33–35): questions with the same set share a condition and the answers */
   set?: string;
+  /** SAT: the text is in English, as on the exam, whatever the language of the interface */
+  lang?: 'en';
+  /** SAT: translation and words, shown on request */
+  help?: ReadingHelp;
 }
 
-export function toPublic(q: Question, locale: string): PublicQuestion {
+export function toPublic(
+  q: Question,
+  locale: string,
+  opts: { exam?: boolean } = {},
+): PublicQuestion {
+  if (isSatSkill(q.skillId) && locale !== 'en')
+    return {
+      ...toPublic(q, 'en'),
+      lang: 'en',
+      // in a mock test nothing is translated: the review shows it afterwards
+      ...(opts.exam ? {} : { help: readingHelp(q, locale) }),
+    };
   const choices = (q.choices as { id: string; text: unknown }[] | null) ?? undefined;
   return {
     id: q.id,
@@ -176,7 +193,7 @@ export async function submitAnswer(opts: {
 export function displayAnswer(q: Question, locale: string): string {
   if (q.type === 'multiple_choice') {
     const c = (q.choices as { id: string; text: unknown }[] | null)?.find((x) => x.id === q.answer);
-    return c ? `${c.id}) ${loc(c.text, locale)}` : q.answer;
+    return c ? `${c.id}) ${loc(c.text, isSatSkill(q.skillId) ? 'en' : locale)}` : q.answer;
   }
   // numbers as the stem writes them: decimal comma in uz/ru, a/b as a fraction
   return q.type === 'expression' ? `$${q.answer}$` : displayNumber(q.answer, locale);

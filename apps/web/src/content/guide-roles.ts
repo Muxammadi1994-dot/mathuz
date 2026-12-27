@@ -278,6 +278,46 @@ const TEACHER: GuideSection[] = [
       '“Mock from past questions” builds the mathematics part from past sessions only: use it in the last month.',
     ),
   },
+  {
+    id: 't-sat',
+    icon: 'globe',
+    href: '/sat',
+    title: s(
+      'SAT Math: ustama uchun sertifikat',
+      'SAT Math: сертификат для надбавки',
+      'SAT Math: a certificate for the salary supplement',
+    ),
+    what: s(
+      "Ustama uchun Digital SAT matematika bo'limidan 750 ball kerak. «SAT» sahifasi ingliz tilini kam biladigan ustozga ham mo'ljallangan: savol inglizcha turadi, notanish atamani bossangiz ma'nosi chiqadi.",
+      'Для надбавки нужно 750 баллов в разделе математики Digital SAT. Страница «SAT» рассчитана и на тех, кто почти не знает английского: вопрос на английском, а незнакомый термин открывается нажатием.',
+      'The supplement needs 750 points in the Digital SAT maths section. The “SAT” page also suits teachers with little English: the question stays in English and a tap shows what a term means.',
+    ),
+    steps: list(
+      [
+        'Maqsad ball, imtihon sanasi va kunlik vaqtingizni kiriting: tizim kunma-kun reja tuzadi.',
+        "Har kuni «SAT lug'ati»dan takrorlang va «Savolni o'qish» mashqini bajaring.",
+        "Zaif mavzularni mashq qiling. Tarjima tugmasidan borgan sari kamroq foydalaning: imtihonda u bo'lmaydi.",
+        "Haftada bir marta to'liq mock topshiring va xatolar sababini ko'rib chiqing.",
+      ],
+      [
+        'Укажите целевой балл, дату экзамена и время в день: система составит план по дням.',
+        'Каждый день повторяйте «Словарь SAT» и делайте упражнение «Чтение условия».',
+        'Тренируйте слабые темы. Кнопкой перевода пользуйтесь всё реже: на экзамене её не будет.',
+        'Раз в неделю проходите полный пробный тест и разбирайте причины ошибок.',
+      ],
+      [
+        'Enter your target score, exam date and minutes per day: the system builds a day-by-day plan.',
+        'Every day review the “SAT vocabulary” and do “Reading the question”.',
+        'Practise weak topics. Use the translation button less and less: the exam does not have it.',
+        'Take a full mock once a week and go through the causes of your mistakes.',
+      ],
+    ),
+    tip: s(
+      "750 ball 44 savoldan taxminan 2 tadan ko'p xato qilmaslikni bildiradi. Tezlikdan oldin xatosizlikni o'rganing.",
+      '750 баллов означают примерно не больше 2 ошибок в 44 вопросах. Сначала учитесь решать без ошибок, потом быстро.',
+      'A score of 750 means about 2 mistakes at most in 44 questions. Learn accuracy before speed.',
+    ),
+  },
 ];
 
 const CENTER: GuideSection[] = [

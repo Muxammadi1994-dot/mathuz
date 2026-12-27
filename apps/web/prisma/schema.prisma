@@ -88,6 +88,8 @@ model User {
   bookings            Booking[]
   milestones          UserMilestone[]
   stageProgress       StageProgress[]
+  satGoal             SatGoal?
+  lexiconCards        LexiconCard[]
 
   @@map("users")
 }
@@ -1178,4 +1180,34 @@ model ReferralReward {
 
   @@index([referrerId])
   @@map("referral_rewards")
+}
+
+/// SAT preparation: the learner's target and exam date (the day-by-day plan on /sat is built from it)
+model SatGoal {
+  userId        String   @id @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  target        Int      @default(750)
+  examOn        DateTime @map("exam_on") @db.Date
+  minutesPerDay Int      @default(60) @map("minutes_per_day")
+  startedOn     DateTime @map("started_on") @db.Date
+  /// skill id -> pKnown when the plan was made (so that the days of the plan do not move while learning)
+  mastery       Json     @default("{}")
+
+  @@map("sat_goals")
+}
+
+/// Spaced repetition (SM-2) of one SAT word or phrase; termId = LexEntry.id in packages/content/src/sat/lexicon.ts
+model LexiconCard {
+  userId       String   @map("user_id")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  termId       String   @map("term_id")
+  easiness     Float    @default(2.5)
+  intervalDays Int      @default(0) @map("interval_days")
+  repetitions  Int      @default(0)
+  dueOn        DateTime @map("due_on") @db.Date
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@id([userId, termId])
+  @@index([userId, dueOn])
+  @@map("lexicon_cards")
 }

@@ -1,3 +1,5 @@
+import { DATA_EXTRA } from './bank-data';
+import { withExtra } from './kit';
 import { choice, m, numeric } from '../gen/helpers';
 import { L, fmt, frac, fracPlain, steps, pN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
@@ -60,9 +62,9 @@ export const ratios: SkillDef = {
       const v = r.int(2, 12) * 5;
       return numeric(
         L(
-          `Velosipedchi ${v} m/s tezlikda harakatlanmoqda. Bu necha km/soat?`,
-          `Велосипедист едет со скоростью ${v} м/с. Сколько это км/ч?`,
-          `A cyclist moves at ${v} meters per second. What is this speed in kilometers per hour?`,
+          `Poyezd ${v} m/s tezlikda harakatlanmoqda. Bu necha km/soat?`,
+          `Поезд едет со скоростью ${v} м/с. Сколько это км/ч?`,
+          `A train moves at ${v} meters per second. What is this speed in kilometers per hour?`,
         ),
         v * 3.6,
         steps(
@@ -79,9 +81,9 @@ export const ratios: SkillDef = {
         ),
         [
           L(
-            `Velosipedchi har sekundda ${v} m yuradi; 1 soatda $3600$ sekund bor — avval 1 soatdagi masofani metrda toping.`,
-            `Велосипедист проезжает ${v} м каждую секунду; в часе $3600$ секунд — сначала найдите путь за час в метрах.`,
-            `The cyclist covers ${v} m every second, and an hour has $3600$ seconds — first find the distance per hour in meters.`,
+            `Poyezd har sekundda ${v} m yuradi; 1 soatda $3600$ sekund bor — avval 1 soatdagi masofani metrda toping.`,
+            `Поезд проезжает ${v} м каждую секунду; в часе $3600$ секунд — сначала найдите путь за час в метрах.`,
+            `The train covers ${v} m every second, and an hour has $3600$ seconds — first find the distance per hour in meters.`,
           ),
           L(
             `1 soatda: ${m(`${v}\\cdot 3600`)} m.`,
@@ -1239,12 +1241,7 @@ export const evaluatingClaims: SkillDef = {
   },
 };
 
-export const dataSkills = [
-  ratios,
-  percentages,
-  oneVarData,
-  twoVarData,
-  probability,
-  inference,
-  evaluatingClaims,
-];
+export const dataSkills = withExtra(
+  [ratios, percentages, oneVarData, twoVarData, probability, inference, evaluatingClaims],
+  DATA_EXTRA,
+);

@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
-import { Clock } from 'lucide-react';
+import { Clock, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { QuestionView } from '@/components/practice/question-view';
 import { MatchingSet } from '@/components/mock/matching-set';
 import { cn, taskLabel } from '@/lib/utils';
+import { ReferenceSheet } from '@/components/sat/reference-sheet';
 import type { PublicQuestion } from '@/lib/services/practice';
 import { saveMockAnswerAction, submitMockModuleAction } from '@/app/[locale]/(app)/mock/actions';
 
@@ -28,6 +29,7 @@ export function MockRunner({
   submitAction = submitMockModuleAction,
   resultPath = `/mock/result/${resultId}`,
   taskLabels,
+  sat = false,
 }: {
   resultId: string;
   moduleNo: 1 | 2;
@@ -37,11 +39,18 @@ export function MockRunner({
   /** Header text (defaults to "Module N"). */
   heading?: string;
   /** Server actions — default to the SAT mock test; program exams pass their own. */
-  saveAction?: (resultId: string, questionId: string, response: string) => Promise<void>;
+  saveAction?: (
+    resultId: string,
+    questionId: string,
+    response: string,
+    ms?: number,
+  ) => Promise<void>;
   submitAction?: (resultId: string) => Promise<string>;
   resultPath?: string;
   /** Official task numbers (e.g. EGE "13", Milliy sertifikat "36a" → "36 a)") shown instead of 1..n. */
   taskLabels?: string[];
+  /** SAT: time per question, "mark for review" and the reference sheet */
+  sat?: boolean;
 }) {
   const t = useTranslations('mock');
   const [confirming, setConfirming] = useState(false);
@@ -52,6 +61,14 @@ export function MockRunner({
   const [left, setLeft] = useState(deadline - Date.now());
   const [pending, start] = useTransition();
   const submitted = useRef(false);
+  const [marked, setMarked] = useState<Record<string, boolean>>({});
+  /** when the current question was opened (or its time last saved) */
+  const openedAt = useRef(Date.now());
+  const spent = () => {
+    const ms = Date.now() - openedAt.current;
+    openedAt.current = Date.now();
+    return ms;
+  };
   const q = questions[i]!;
   // a matching task (Milliy sertifikat 33–35) is answered on one screen: [from, to] of its questions
   let from = i;
@@ -63,19 +80,28 @@ export function MockRunner({
   const label = (n: number) => (taskLabels?.[n] ? taskLabel(taskLabels[n]) : String(n + 1));
 
   const save = useCallback(
-    (qid: string, v: string) => void saveAction(resultId, qid, v).catch(() => {}),
-    [resultId, saveAction],
+    (qid: string, v: string) =>
+      void saveAction(resultId, qid, v, sat ? spent() : undefined).catch(() => {}),
+    [resultId, saveAction, sat],
   );
+
+  // a typed answer that has not been saved yet must not be lost when the time runs out
+  const typed = useRef<{ id: string; v: string } | null>(null);
+  useEffect(() => {
+    typed.current =
+      responses[q.id] !== undefined || sat ? { id: q.id, v: responses[q.id] ?? '' } : null;
+  }, [q.id, responses, sat]);
 
   const submit = useCallback(() => {
     if (submitted.current) return;
     submitted.current = true;
+    if (typed.current) save(typed.current.id, typed.current.v);
     start(async () => {
       const mod = await submitAction(resultId);
       if (mod === 'done') router.push(resultPath);
       else router.refresh();
     });
-  }, [resultId, router, submitAction, resultPath]);
+  }, [resultId, router, submitAction, resultPath, save]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -91,7 +117,8 @@ export function MockRunner({
     if (target.type === 'multiple_choice') save(target.id, v);
   };
   const go = (n: number) => {
-    if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
+    // SAT: the time of a skipped question is kept too
+    if (responses[q.id] !== undefined || sat) save(q.id, responses[q.id] ?? '');
     setI(n);
   };
   const answered = questions.filter((x) => (responses[x.id] ?? '').trim()).length;
@@ -118,7 +145,7 @@ export function MockRunner({
             aria-label={t('question', { n: label(n) })}
             aria-current={n === i ? 'step' : undefined}
             className={cn(
-              'h-8 min-w-8 rounded-md border px-1 text-xs',
+              'relative h-8 min-w-8 rounded-md border px-1 text-xs',
               n >= from && n <= to
                 ? 'border-primary bg-primary text-primary-foreground'
                 : (responses[x.id] ?? '').trim()
@@ -127,13 +154,37 @@ export function MockRunner({
             )}
           >
             {label(n)}
+            {marked[x.id] && (
+              <span
+                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-warning"
+                aria-hidden
+              />
+            )}
           </button>
         ))}
       </nav>
+      {sat && <ReferenceSheet />}
       <Card className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          {t('question', { n: to > from ? `${label(from)}–${label(to)}` : label(i) })}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground">
+            {t('question', { n: to > from ? `${label(from)}–${label(to)}` : label(i) })}
+          </p>
+          {sat && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-pressed={!!marked[q.id]}
+              onClick={() => setMarked((m) => ({ ...m, [q.id]: !m[q.id] }))}
+              data-testid="mock-mark"
+            >
+              <Flag
+                className={cn('h-4 w-4', marked[q.id] && 'fill-warning text-warning')}
+                aria-hidden
+              />
+              {t('mark')}
+            </Button>
+          )}
+        </div>
         {to > from ? (
           <MatchingSet
             key={q.set}
@@ -175,7 +226,6 @@ export function MockRunner({
               <div className="flex flex-wrap gap-2">
                 <Button
                   onClick={() => {
-                    if (responses[q.id] !== undefined) save(q.id, responses[q.id]!);
                     setConfirming(false);
                     submit();
                   }}

@@ -22,10 +22,12 @@ export function MathText({
   className,
   as: Tag = 'span',
   ...rest
-}: { text: string; className?: string; as?: 'span' | 'p' | 'div' | 'li' } & Record<
-  `data-${string}`,
-  string
->) {
+}: {
+  text: string;
+  className?: string;
+  as?: 'span' | 'p' | 'div' | 'li';
+  lang?: string;
+} & Record<`data-${string}`, string>) {
   return (
     <Tag
       {...rest}

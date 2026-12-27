@@ -32,7 +32,8 @@ begin
     'users','profiles','parent_children','organizations','organization_members','groups','group_members',
     'tracks','units','topics','skills','lessons','questions','attempts','skill_mastery','diagnostic_sessions',
     'study_plans','assignments','assignment_submissions','mock_tests','mock_test_results','whiteboards',
-    'ai_conversations','ai_messages','ai_usage','subscriptions','payments','live_rooms','audio_clips']
+    'ai_conversations','ai_messages','ai_usage','subscriptions','payments','live_rooms','audio_clips',
+    'sat_goals','lexicon_cards']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;

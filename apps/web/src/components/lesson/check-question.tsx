@@ -44,6 +44,8 @@ export function CheckQuestion({
               picked === i && i !== check.answerIndex && 'border-danger bg-danger/10',
             )}
           >
+            {/* a name even when the option is one large formula (a system, a table) */}
+            <span className="sr-only">{String.fromCharCode(65 + i)}) </span>
             <MathText text={c.replace(/\\frac/g, '\\dfrac')} />
           </button>
         ))}

@@ -1,3 +1,5 @@
+import { ALGEBRA_EXTRA } from './bank-algebra';
+import { withExtra } from './kit';
 import { choice, m, numeric } from '../gen/helpers';
 import { L, frac, fracPlain, poly, steps, pN, sN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
@@ -795,4 +797,7 @@ export const inequalities: SkillDef = {
   },
 };
 
-export const algebraSkills = [linearOneVar, linearFunctions, linearTwoVar, systems, inequalities];
+export const algebraSkills = withExtra(
+  [linearOneVar, linearFunctions, linearTwoVar, systems, inequalities],
+  ALGEBRA_EXTRA,
+);

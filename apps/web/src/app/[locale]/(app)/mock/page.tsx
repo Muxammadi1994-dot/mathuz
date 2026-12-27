@@ -40,7 +40,7 @@ export default async function MockList({
     db.mockTestResult.findMany({
       where: { userId: user.id },
       orderBy: { startedAt: 'desc' },
-      take: 10,
+      take: 30,
       include: { mockTest: true },
     }),
   ]);
@@ -48,14 +48,25 @@ export default async function MockList({
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       <p className="text-muted-foreground">{t('desc')}</p>
+      <p className="text-sm">
+        {t('englishOnly')}{' '}
+        <Link href="/sat" className="text-primary underline underline-offset-2">
+          {t('satPage')}
+        </Link>
+      </p>
       {sp.limit && <p className="text-warning">{t('limit')}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         {tests.map((m) => {
           const open = results.find((r) => r.mockTestId === m.id && !r.finishedAt);
+          const best = Math.max(
+            0,
+            ...results.filter((r) => r.mockTestId === m.id).map((r) => r.scaledScore ?? 0),
+          );
           return (
             <Card key={m.id} className="space-y-3">
               <CardTitle>{m.title}</CardTitle>
               <CardDescription>2 × 22 · 2 × 35 min</CardDescription>
+              {best > 0 && <p className="text-sm">{t('best', { score: best })}</p>}
               {open ? (
                 <Button asChild>
                   <Link href={`/mock/run/${open.id}`}>{t('continue')}</Link>

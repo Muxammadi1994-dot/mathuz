@@ -1,3 +1,5 @@
+import { GEOMETRY_EXTRA } from './bank-geometry';
+import { withExtra } from './kit';
 import { m, numeric } from '../gen/helpers';
 import { L, frac, fracPlain, steps, pN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
@@ -540,4 +542,7 @@ export const circles: SkillDef = {
   },
 };
 
-export const geometrySkills = [areaVolume, linesAngles, rightTriangles, circles];
+export const geometrySkills = withExtra(
+  [areaVolume, linesAngles, rightTriangles, circles],
+  GEOMETRY_EXTRA,
+);

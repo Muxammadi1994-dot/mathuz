@@ -45,6 +45,11 @@ export interface SkillDef {
   templates: Record<Level, Template>;
   /** Practice questions stored per level (default QUESTIONS_PER_LEVEL); larger for exam banks. */
   perLevel?: number;
+  /**
+   * More task kinds per level, stored after the base questions (`<skill>-e6`, `-e7`, …), so the ids and the
+   * content of the first ones never change. Every kind is stored EXTRA_PER_KIND[level] times.
+   */
+  extra?: Partial<Record<Level, Template[]>>;
 }
 
 export interface TopicDef {

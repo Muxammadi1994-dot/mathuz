@@ -25,7 +25,8 @@ export default async function MockRun({
         key={section.id}
         resultId={resultId}
         moduleNo={state.module === 'm1' ? 1 : 2}
-        questions={qs.map((q) => toPublic(q, locale))}
+        questions={qs.map((q) => toPublic(q, locale, { exam: true }))}
+        sat
         initialResponses={state.responses}
         deadline={deadline}
       />

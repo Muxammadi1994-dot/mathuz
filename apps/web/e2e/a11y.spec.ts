@@ -34,6 +34,9 @@ test('student pages have no serious accessibility violations', async ({ page }) 
     '/en/practice/sat-alg-systems',
     '/en/learn/sat-alg-systems-t',
     '/en/mock',
+    '/uz/sat',
+    '/uz/sat/lexicon',
+    '/uz/practice/sat-alg-systems',
     '/en/profile',
   ])
     await audit(page, p);

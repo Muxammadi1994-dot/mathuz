@@ -5,6 +5,8 @@ import { LEVEL_DIFFICULTY, type Draft, type Level, type SkillDef, type UnitDef }
 
 export const LEVELS: Level[] = ['easy', 'medium', 'hard'];
 export const QUESTIONS_PER_LEVEL = 5;
+/** Stored questions per additional task kind (`SkillDef.extra`): more where the exam is hard. */
+export const EXTRA_PER_KIND: Record<Level, number> = { easy: 3, medium: 4, hard: 5 };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export interface GeneratedQuestion extends Question {
@@ -137,7 +139,26 @@ export function generateSkillQuestions(skill: SkillDef): GeneratedQuestion[] {
       made++;
     }
   }
-  return out;
+  if (!skill.extra) return out;
+  // additional kinds: same skill, ids continue after the base questions of the level
+  for (const level of LEVELS) {
+    let idx = perLevel;
+    (skill.extra[level] ?? []).forEach((template, k) => {
+      let made = 0;
+      for (let attempt = 0; made < EXTRA_PER_KIND[level]; attempt++) {
+        if (attempt > 400)
+          throw new Error(`could not generate unique ${level} kind ${k + 1} for ${skill.id}`);
+        const rng = new Rng(`${skill.id}:${level}:kind${k + 1}:${attempt}`);
+        const draft = template(rng, level);
+        if (seen.has(draft.stem.en)) continue;
+        seen.add(draft.stem.en);
+        const tagged = { ...draft, tags: [...(draft.tags ?? []), `kind:${level[0]}${k + 1}`] };
+        out.push(...draftToQuestions(tagged, skill.id, level, idx++, rng));
+        made++;
+      }
+    });
+  }
+  return LEVELS.flatMap((l) => out.filter((q) => q.tags[0] === l));
 }
 
 /** Three worked examples (one per level) that do not repeat practice stems. */

@@ -17,3 +17,5 @@ export {
   type AttSection,
   type AttSkill,
 } from './attestation/meta';
+export * from './sat/lexicon';
+export * from './sat/stem-reading';

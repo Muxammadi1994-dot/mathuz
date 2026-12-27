@@ -33,7 +33,8 @@ export function freshTemplateQuestions(
   const seen = new Set<string>();
   for (let i = 0; out.length < count && i < count * 20; i++) {
     const rng = new Rng(`${seed}:${i}`);
-    const d = skill.templates[level](rng, level);
+    const kinds = [skill.templates[level], ...(skill.extra?.[level] ?? [])];
+    const d = (kinds.length > 1 ? rng.pick(kinds) : kinds[0]!)(rng, level);
     if (seen.has(d.stem.en)) continue;
     seen.add(d.stem.en);
     const q = draftToQuestion(d, skillId, level, out.length, rng);

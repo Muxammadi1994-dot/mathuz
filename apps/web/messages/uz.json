@@ -248,7 +248,9 @@
       "a": "A daraja — asosiy (minimum)",
       "b": "B daraja — standart",
       "c": "C daraja — imtihon darajasi"
-    }
+    },
+    "showTranslation": "O'zbekcha ko'rsatish",
+    "hideTranslation": "Tarjimani yopish"
   },
   "lesson": {
     "title": "AI dars",
@@ -327,7 +329,7 @@
   },
   "mock": {
     "title": "Mock testlar",
-    "desc": "Rasmiy formatga mos: 2 modul × 22 savol, har biri 35 daqiqa. 2-modul qiyinligi 1-modul natijasiga bog'liq.",
+    "desc": "Rasmiy formatga mos: 2 modul × 22 savol, har biri 35 daqiqa, savollarning choragida javobni o'zingiz yozasiz. 2-modul qiyinligi 1-modul natijasiga bog'liq.",
     "start": "Boshlash",
     "continue": "Davom ettirish",
     "module": "{n}-modul",
@@ -342,7 +344,7 @@
     "breakdown": "Bo'limlar bo'yicha",
     "history": "Oldingi natijalar",
     "limit": "Bu oy uchun mock test limiti tugadi.",
-    "estimateNote": "Ball taxminiy — rasmiy SAT shkalasi emas.",
+    "estimateNote": "Ball taxminiy: College Board raqamli testning aniq jadvalini e'lon qilmaydi. Oraliq rasmiy qog'oz amaliy testlar jadvali asosida hisoblangan.",
     "answered": "{n} / {total} javob berildi",
     "question": "{n}-savol",
     "view": "Natijani ko'rish",
@@ -355,7 +357,12 @@
     "confirmUnanswered": "{n} ta savolga hali javob berilmagan. Baribir yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
     "confirmAll": "Barcha savollarga javob berdingiz. Yakunlaysizmi? Keyin javoblarni o'zgartirib bo'lmaydi.",
     "keepWorking": "Davom etish",
-    "matching": "Har bir savolga A–F javoblardan mosini tanlang. Uchta javob ortiqcha."
+    "matching": "Har bir savolga A–F javoblardan mosini tanlang. Uchta javob ortiqcha.",
+    "mark": "Keyinroq qaytaman",
+    "englishOnly": "SAT mock testida savollar faqat inglizcha, haqiqiy imtihondagidek. Tarjima va yechimlar test tugagach ochiladi.",
+    "satPage": "SAT tayyorgarlik rejasi",
+    "best": "Eng yaxshi natija: {score}",
+    "allMocks": "Barcha mock testlar"
   },
   "plan": {
     "title": "Bugun: {minutes} daqiqa, {count} mavzu",
@@ -1806,6 +1813,146 @@
       "context": "Hayotiy vaziyatli sanash masalalari: telefon kodi, parol, saf.",
       "word": "Ish, quvur, qotishma va harakatga oid matnli masalalar: har sessiyada 3–5 ta.",
       "formulas": "Formulalar bo'yicha \"to'g'ri yoki noto'g'ri\" savollari va ifodani soddalashtirish."
+    }
+  },
+  "sat": {
+    "title": "SAT Math tayyorgarligi",
+    "lead": "Ingliz tilini bilmasangiz ham boshlashingiz mumkin: avval SAT savollarida uchraydigan so'zlar, keyin mavzular, keyin to'liq mock testlar.",
+    "forTeacher": "O'qituvchilar uchun: 50 foizgacha ustama uchun SATning matematika bo'limidan 750 va undan yuqori ball talab qilinadi. Bu ma'lumot matbuotdan olingan, pastdagi qoidalarni o'qing.",
+    "goal": {
+      "title": "Maqsad va imtihon sanasi",
+      "target": "Maqsad ball",
+      "exam": "Imtihon sanasi",
+      "official": "{date} (ro'yxatdan o'tish {by} gacha)",
+      "other": "Boshqa sana",
+      "minutes": "Kuniga vaqt",
+      "minutesValue": "{n} daqiqa",
+      "save": "Reja tuzish",
+      "update": "Rejani yangilash",
+      "badDate": "Sana bugundan keyin va bir yil ichida bo'lishi kerak.",
+      "errors": "{target} ball uchun 44 savoldan taxminan {need} tasi to'g'ri bo'lishi kerak: {errors, plural, =0 {xatosiz} other {ko'pi bilan # ta xato}}."
+    },
+    "now": {
+      "title": "Hozir qayerdasiz",
+      "none": "Hali SAT mock topshirmagansiz. Birinchi mock boshlang'ich darajangizni ko'rsatadi.",
+      "last": "Oxirgi mock (taxminiy)",
+      "range": "oraliq {low}–{high}",
+      "missing": "{target} ballga ishonchli yetish uchun yana {n, plural, other {# ta to'g'ri javob}} kerak.",
+      "reached": "Bu natija {target} ball chegarasida yoki undan yuqori. Yana ikki mockda takrorlab ko'ring.",
+      "easyRoute": "Ikkinchi modul oson variantda edi. {target} ball uchun avval 1-modulda kamida 14 ta to'g'ri javob kerak.",
+      "weak": "Eng ko'p ball beradigan bo'sh mavzular",
+      "openMock": "Boshlangan mockni davom ettirish"
+    },
+    "plan": {
+      "title": "Kunlik reja",
+      "summary": "{weeks} haftalik reja · imtihongacha {days, plural, other {# kun}}",
+      "none": "Imtihon sanasini tanlang: imtihongacha bo'lgan kunlik reja tuziladi (ko'pi bilan 12 hafta).",
+      "tight": "Uch haftadan kam vaqt qoldi. Noldan 750 ga yetish qiyin: eng ko'p ball beradigan mavzular va mocklarga e'tibor bering yoki keyingi sanani tanlang.",
+      "past": "Imtihon sanasi o'tdi. Natijangiz qanday bo'ldi? Yangi sana tanlasangiz, reja qayta tuziladi.",
+      "today": "Bugun, {n}-kun",
+      "week": "{n}-hafta",
+      "words": "{n, plural, other {# ta yangi so'z}}",
+      "questions": "{n} ta savol",
+      "mock": "{n}-mock: 70 daqiqa, tanaffussiz",
+      "fix": "Mockdagi har bir xatoni tahlil qiling va o'sha mavzulardan mashq bajaring",
+      "light": "Yengil takrorlash: so'zlar, formulalar, oson savollar. Yangi mavzu yo'q",
+      "mockLimit": "Tarifingizda oyiga {n, plural, other {# ta mock}} bor. Mock kuni limit tugagan bo'lsa, 22 ta aralash savolni 35 daqiqada yeching."
+    },
+    "tools": {
+      "title": "Nima bilan shug'ullanish mumkin",
+      "lexicon": "SAT lug'ati",
+      "lexiconDesc": "{total} ta atama va savol iborasi. Takrorlashga: {due}, yodlangan: {learned}. Bepul.",
+      "reading": "Savolni o'qish",
+      "readingDesc": "Inglizcha savolni o'qiysiz va undan nima so'ralayotganini topasiz. Hisoblash yo'q.",
+      "mock": "To'liq mock testlar",
+      "mockDesc": "{n} ta test: 2 × 22 savol, faqat inglizcha, 2-modul natijaga qarab.",
+      "desmos": "Desmos bilan 10 usul",
+      "desmosDesc": "Imtihondagi grafik kalkulyator qaysi savolda vaqt tejaydi, qaysida yo'qotadi."
+    },
+    "topics": {
+      "title": "19 mavzu bo'yicha mashq",
+      "note": "Savollar inglizcha. Tagiga chizilgan so'zni bossangiz ma'nosi, tugmani bossangiz tarjimasi chiqadi."
+    },
+    "rules": {
+      "title": "Qoidalar va muhim sanalar",
+      "r1": "Ustama uchun faqat matematika bo'limining bali hisoblanadi: 750 va undan yuqori (oldin 700 edi). Manba: gazeta.uz, 2026-yil 4-iyun. Qarorning to'liq matnini topa olmadik.",
+      "r2": "Ustama miqdori \"50 foizgacha\" deb yozilgan. Necha yil to'lanishi haqida rasmiy hujjat topmadik. Hujjat topshirishdan oldin maktab yoki tuman bo'limidan aniqlang.",
+      "r3": "Matbuotga ko'ra, xalqaro sertifikat ustamasi boshlang'ich sinf o'qituvchilariga berilmaydi.",
+      "r4": "Imtihonda ingliz tili bo'limi (64 daqiqa) ham topshiriladi va matematikadan oldin keladi. Uning bali ustamaga ta'sir qilmaydi, lekin kuchni tejash kerak.",
+      "r5": "Matematika savollari inglizcha, lekin qisqa: ko'pi 50 so'zdan oshmaydi. Imtihonda tarjimon ishlatib bo'lmaydi, shuning uchun so'zlarni oldindan o'rganamiz.",
+      "r6": "Ball kafolatlanmaydi. 750 uchun qariyb xatosiz ishlash kerak, 4 haftada bunga odatda matematikani yaxshi biladiganlar yetadi.",
+      "r7": "\"Haqiqiy savollar\" sotadigan kanallardan foydalanmang: College Board bunday holda natijani bekor qiladi. Bizdagi savollarning hammasi o'zimizniki.",
+      "dates": "Yaqin sanalar",
+      "datesNote": "Sanalar College Board saytidan, 2026-yil dekabr holatiga. Natija odatda 2 hafta ichida chiqadi. Joy va to'lovni ro'yxatdan o'tishda tekshiring."
+    },
+    "tapTerm": "Tagiga chizilgan so'zni bosing: ma'nosi chiqadi.",
+    "reference": "Formulalar varag'i (imtihonda ham bor)",
+    "back": "SAT sahifasi",
+    "lex": {
+      "title": "SAT lug'ati",
+      "desc": "So'zni ko'ring, ma'nosini eslang, keyin tekshiring. Tizim bilganingizni kamroq, unutganingizni tezroq qaytaradi.",
+      "progress": "{learned} / {total} yodlandi",
+      "left": "Qoldi: {n}",
+      "fresh": "yangi",
+      "phrase": "savol iborasi",
+      "show": "Ma'nosini ko'rsatish",
+      "again": "Bilmadim",
+      "hard": "Qiyin bo'ldi",
+      "good": "Bildim",
+      "example": "Misol",
+      "done": "Bugungi so'zlar tugadi",
+      "doneDesc": "{n} ta so'z ko'rildi. Ertaga takrorlash vaqti kelganlari shu yerda chiqadi.",
+      "more": "Yana 10 ta yangi so'z",
+      "all": "Barcha so'zlar",
+      "search": "So'z qidirish",
+      "general": "Umumiy",
+      "nothing": "Topilmadi",
+      "error": "Saqlanmadi. Internetni tekshirib, qayta bosing."
+    },
+    "read": {
+      "title": "Savolni o'qish",
+      "desc": "Yechish shart emas. Inglizcha savolni o'qing va undan aynan nima so'ralayotganini tanlang.",
+      "count": "{n} / {total}",
+      "right": "To'g'ri",
+      "wrong": "Diqqat bilan qayta o'qing",
+      "next": "Keyingisi",
+      "finish": "{total} tadan {n} tasi to'g'ri tushunildi",
+      "again": "Yana 10 ta"
+    },
+    "rev": {
+      "title": "Savollar tahlili",
+      "desc": "Har bir xatoning sababini belgilang: tizim taxmin qilgan, siz tuzating. Shunda nimani mashq qilish kerakligi ko'rinadi.",
+      "onlyWrong": "Faqat xatolar",
+      "showAll": "Hamma savollar",
+      "item": "{m}-modul, {n}-savol",
+      "your": "Sizning javobingiz: {a}",
+      "right": "To'g'ri javob: {a}",
+      "blank": "javob berilmagan",
+      "practice": "Shu mavzudan mashq",
+      "why": "Xato sababi",
+      "language": "Matnni tushunmadim",
+      "concept": "Mavzuni bilmadim",
+      "calc": "Hisobda adashdim",
+      "time": "Vaqt yetmadi",
+      "languageTip": "Lug'atdan har kuni 15 ta so'z va \"Savolni o'qish\" mashqi.",
+      "conceptTip": "Shu mavzulardan 10 tadan savol, maslahatlar bilan.",
+      "calcTip": "Javobni Desmosda yoki o'rniga qo'yib tekshirishni odat qiling.",
+      "timeTip": "90 soniyada yo'l topilmasa, belgilab o'tib keting. Bo'sh qoldirmang: xato uchun ball olinmaydi.",
+      "types": "Xatolar sababi bo'yicha",
+      "avgTime": "Bir savolga o'rtacha {s} soniya (imtihonda {norm} soniya to'g'ri keladi)",
+      "slow": "Eng ko'p vaqt olganlar",
+      "sec": "{s} s",
+      "distance": "{target} ballgacha"
+    },
+    "des": {
+      "title": "Desmos bilan 10 usul",
+      "desc": "Imtihon dasturida Desmos grafik kalkulyatori doim ochiq. Quyidagi usullarni o'z kompyuteringizda desmos.com/calculator sahifasida sinab ko'ring.",
+      "type": "Yozasiz",
+      "example": "Savol",
+      "fast": "Qachon tez",
+      "careful": "Ehtiyot bo'ling",
+      "practice": "Mashq",
+      "slowTitle": "Desmos vaqt yo'qotadigan savollar"
     }
   }
 }
