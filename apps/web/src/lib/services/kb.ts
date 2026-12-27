@@ -15,6 +15,7 @@ export const AREAS = [
   'combinatorics',
   'logic',
   'sets',
+  'pedagogy',
 ] as const;
 
 export interface ConceptFilter {

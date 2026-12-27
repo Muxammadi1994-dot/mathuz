@@ -10,3 +10,10 @@ export * from './templates';
 export * from './base/meta';
 export * from './base/programs';
 export * from './proofs';
+export {
+  ATT_SECTIONS,
+  ATT_SESSIONS,
+  ATT_SKILLS,
+  type AttSection,
+  type AttSkill,
+} from './attestation/meta';

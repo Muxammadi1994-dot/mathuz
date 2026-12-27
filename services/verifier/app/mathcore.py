@@ -312,11 +312,10 @@ def compute(expression: str) -> Any:
 
 
 def parse_value(s: str) -> Any:
-    """Parses an expected answer such as "5", "-2.5" or "3/4"."""
+    """Parses an expected answer such as "5", "-2.5", "3/4" or "sqrt(3)/8"."""
     s = s.strip()
-    if "/" in s:
-        num, den = s.split("/", 1)
-        return sp.Rational(int(num), int(den))
+    if m := re.fullmatch(r"([+-]?\d+)\s*/\s*(\d+)", s):
+        return sp.Rational(int(m[1]), int(m[2]))
     return compute(s)
 
 

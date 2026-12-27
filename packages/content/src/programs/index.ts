@@ -1,4 +1,5 @@
 import type { SkillDef } from '../gen/types';
+import { attestationSkills } from '../attestation/skills';
 import { abituriyentSkills } from './abituriyent';
 import { egeSkills } from './ege';
 import { examSkills } from './exam';
@@ -24,4 +25,5 @@ export const programSkills: SkillDef[] = [
   ...nationalPairSkills,
   ...nationalSolidSkills,
   ...abituriyentSkills,
+  ...attestationSkills,
 ];

@@ -172,11 +172,17 @@ function rawWorkedExamples(skill: SkillDef, avoid: Set<string>): WorkedExample[]
           en: `${d.stem.en} ${list('en')}`,
         };
         if (typeof correct !== 'string') {
-          return { problem, steps: d.steps, answer: `(A) ${correct.en}`, answerLocalized: correct };
+          return {
+            problem,
+            steps: d.steps,
+            answer: `(A) ${correct.en}`,
+            answerLocalized: correct,
+            ...(d.figure ? { figure: d.figure } : {}),
+          };
         }
         answer = `(A) ${answer}`;
       }
-      return { problem, steps: d.steps, answer };
+      return { problem, steps: d.steps, answer, ...(d.figure ? { figure: d.figure } : {}) };
     }
     throw new Error(`no unique example for ${skill.id}`);
   });

@@ -1,3 +1,4 @@
+import { buildPast } from '../attestation/past';
 import { buildUnits, toTrackTree, type GeneratedQuestion } from '../gen/build';
 import { L } from '../gen/text';
 import { localizeL } from '../gen/locale';
@@ -202,7 +203,7 @@ export function buildCurriculum(): Curriculum {
         { theory: localizeL(s.theory), examples: prog.examples[s.id] ?? [] },
       ]),
     ),
-    questions: prog.questions,
+    questions: [...prog.questions, ...buildPast()],
   };
   return {
     tracks,

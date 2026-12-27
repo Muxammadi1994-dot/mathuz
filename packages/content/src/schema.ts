@@ -69,6 +69,7 @@ export const workedExampleSchema = z.object({
   steps: z.object({ uz: z.array(z.string()), ru: z.array(z.string()), en: z.array(z.string()) }),
   answer: z.string(),
   answerLocalized: localized.optional(),
+  figure: figureSchema.optional(),
 });
 export type WorkedExample = z.infer<typeof workedExampleSchema>;
 

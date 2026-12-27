@@ -8,12 +8,14 @@ import { Card, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { mathAnswer } from '@/lib/math-answer';
 import { MathText } from '@/components/math/math-text';
+import { QuestionStem } from '@/components/math/question-stem';
 
 interface Example {
   problem: Record<string, string>;
   steps: Record<string, string[]>;
   answer: string;
   answerLocalized?: Record<string, string>;
+  figure?: unknown;
 }
 
 export default async function SkillPage({
@@ -37,7 +39,7 @@ export default async function SkillPage({
       {skill.theory != null && (
         <Card>
           <CardTitle className="mb-2">{t('theory')}</CardTitle>
-          <MathText as="p" text={loc(skill.theory, locale)} />
+          <MathText as="p" className="whitespace-pre-line" text={loc(skill.theory, locale)} />
         </Card>
       )}
       {examples.length > 0 && (
@@ -46,7 +48,7 @@ export default async function SkillPage({
           {examples.map((ex, i) => (
             <Card key={i} className="space-y-2">
               <p className="text-sm font-medium text-primary">{t('example', { n: i + 1 })}</p>
-              <MathText as="p" text={loc(ex.problem, locale)} />
+              <QuestionStem text={loc(ex.problem, locale)} figure={ex.figure} locale={locale} />
               <ol className="list-decimal space-y-1 pl-5 text-sm">
                 {(ex.steps[locale] ?? ex.steps.uz ?? []).map((s, k) => (
                   <MathText key={k} as="li" text={s} />

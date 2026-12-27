@@ -3,6 +3,8 @@
  * (a) reuses base concepts selected by grade/area or id, and (b) adds its own program-layer concepts (exam task
  * types, strategies). Exam formats are DEFAULTS that admins can edit (official specs change yearly).
  */
+import { ATT_SECTIONS } from '../attestation/meta';
+
 type T3 = [string, string, string];
 
 export interface ProgramTopic {
@@ -73,6 +75,86 @@ const NOTE: T3 = [
   'Формат приближен к официальной спецификации; балл примерный. Администратор обновляет его ежегодно.',
   'The format approximates the official specification; the score is an estimate. Admins update it yearly.',
 ];
+
+/** One question of the teachers' attestation: every question gives 2 points. */
+const attTask = (no: number, pool: string[], difficulty: number): ExamTask => ({
+  no: String(no),
+  points: 2,
+  type: 'mc',
+  pool,
+  difficulty,
+});
+
+/** Questions 1–35 in the order of the official 2026 specification: [skills, difficulty]. */
+const ATT_MATH: [string[], number][] = [
+  [['att-numbers'], 2],
+  [['att-numbers'], 3],
+  [['att-numbers'], 3],
+  [['att-expressions'], 2],
+  [['att-expressions'], 3],
+  [['att-expressions'], 4],
+  [['att-word-problems'], 3],
+  [['att-word-problems'], 4],
+  [['att-progressions'], 3],
+  [['att-equations'], 3],
+  [['att-equations'], 3],
+  [['att-trigonometry'], 3],
+  [['att-equations', 'att-trigonometry'], 4],
+  [['att-parameters'], 4],
+  [['att-combinatorics'], 3],
+  [['att-probability'], 3],
+  [['att-binomial'], 3],
+  [['att-derivative'], 2],
+  [['att-derivative'], 3],
+  [['att-integral'], 3],
+  [['att-integral'], 4],
+  [['att-triangles'], 2],
+  [['att-triangles'], 3],
+  [['att-triangles'], 3],
+  [['att-triangles'], 4],
+  [['att-quadrilaterals'], 3],
+  [['att-quadrilaterals'], 3],
+  [['att-circles'], 3],
+  [['att-circles'], 4],
+  [['att-vectors'], 2],
+  [['att-vectors'], 3],
+  [['att-polyhedra'], 3],
+  [['att-polyhedra'], 4],
+  [['att-round-solids'], 3],
+  [['att-round-solids'], 4],
+];
+
+function attestationStages(): ProgramStage[] {
+  const topic = (id: string): ProgramTopic => {
+    const sec = ATT_SECTIONS.find((x) => x.id === id)!;
+    return {
+      id: `${id}-topic`,
+      title: sec.title,
+      own: sec.skills.map((k) => [k.id, ...k.title, k.area, k.grade, k.pre]),
+    };
+  };
+  return [
+    {
+      id: 'att-s1',
+      title: ['Algebra va analiz (1–21)', 'Алгебра и анализ (1–21)', 'Algebra and calculus (1–21)'],
+      topics: [topic('att-algebra'), topic('att-chance'), topic('att-calculus')],
+    },
+    {
+      id: 'att-s2',
+      title: ['Geometriya (22–35)', 'Геометрия (22–35)', 'Geometry (22–35)'],
+      topics: [topic('att-geometry')],
+    },
+    {
+      id: 'att-s3',
+      title: [
+        'Pedagogika va metodika (36–50)',
+        'Педагогика и методика (36–50)',
+        'Pedagogy and methods (36–50)',
+      ],
+      topics: [topic('att-profession')],
+    },
+  ];
+}
 
 export const PROGRAMS: ProgramDef[] = [
   {
@@ -915,6 +997,63 @@ export const PROGRAMS: ProgramDef[] = [
         ],
       },
       note: NOTE,
+    },
+  },
+  {
+    slug: 'attestatsiya',
+    order: 6,
+    kind: 'exam',
+    title: [
+      "O'qituvchilar attestatsiyasi (matematika)",
+      'Аттестация учителей (математика)',
+      "Teachers' attestation (mathematics)",
+    ],
+    description: [
+      "Matematika o'qituvchilarining malaka sinoviga tayyorgarlik: 50 savol, 120 daqiqa, 100 ball; o'tgan yillar savollari yechimi bilan",
+      'Подготовка к квалификационному испытанию учителей математики: 50 вопросов, 120 минут, 100 баллов; вопросы прошлых лет с решениями',
+      'Preparation for the qualification test of maths teachers: 50 questions, 120 minutes, 100 points; past questions with solutions',
+    ],
+    startGrade: 11,
+    endGrade: 11,
+    stages: attestationStages(),
+    exam: {
+      minutes: 120,
+      parts: [
+        {
+          id: 'math',
+          title: ['Matematika (1–35)', 'Математика (1–35)', 'Mathematics (1–35)'],
+          tasks: ATT_MATH.map(([pool, difficulty], i) => attTask(i + 1, pool, difficulty)),
+        },
+        {
+          id: 'standard',
+          title: [
+            'Kasb standarti (36–40)',
+            'Профстандарт (36–40)',
+            'Professional standard (36–40)',
+          ],
+          tasks: rep(5, (i) => attTask(36 + i, ['att-standards'], 2 + (i % 3))),
+        },
+        {
+          id: 'pedagogy',
+          title: [
+            'Umumiy pedagogika (41–47)',
+            'Общая педагогика (41–47)',
+            'General pedagogy (41–47)',
+          ],
+          tasks: rep(7, (i) => attTask(41 + i, ['att-pedagogy'], 2 + (i % 3))),
+        },
+        {
+          id: 'methodics',
+          title: ['Metodika (48–50)', 'Методика (48–50)', 'Methods (48–50)'],
+          tasks: rep(3, (i) => attTask(48 + i, ['att-methodics'], 2 + i)),
+        },
+      ],
+      scoring: { kind: 'linear', label: 'ball', multiplier: 1 },
+      note: [
+        'Tuzilishi 2026-yilgi rasmiy spetsifikatsiyaga mos: 50 savol, har biri 2 ball. Toifa ballari /attestatsiya sahifasida.',
+        'Структура по официальной спецификации 2026 года: 50 вопросов по 2 балла. Баллы категорий — на странице аттестации.',
+        'Built on the official 2026 specification: 50 questions, 2 points each. Category scores are on the attestation page.',
+      ],
     },
   },
 ];
