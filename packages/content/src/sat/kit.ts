@@ -1,18 +1,87 @@
 /** Helpers of the extended SAT bank (bank-*.ts): figures and tables as data, options as short texts. */
 import type { Figure, FigureItem, Pt } from '../figure';
 import type { Rng } from '../gen/rng';
-import type { Draft, SkillDef } from '../gen/types';
+import type { Draft, SkillDef, Template } from '../gen/types';
 import type { Localized } from '../schema';
-import { opt, TL } from '../programs/bank-kit';
+import { mc as mcBase, mcf, nOpt, opt, pickD, TL } from '../programs/bank-kit';
 
 export * from '../programs/bank-kit';
 export { cv, pN, poly, sN } from '../gen/text';
 export type { Draft, Rng, Pt, FigureItem };
 
 export type Extra = NonNullable<SkillDef['extra']>;
+/**
+ * Three quarters of the real test is multiple choice, so most numeric tasks get four options. The wrong ones
+ * are values met on the way (a student who stops one step early finds them), the opposite sign and near misses.
+ */
+export function toChoice(d: Draft & { verify?: string }): Draft {
+  if (d.type !== 'numeric') return d;
+  const [n = 0, q = 1] = d.answer.split('/').map(Number);
+  const steps = d.steps.en.join(' ').replace(/(\d)\{,\}(\d)/g, '$1.$2');
+  if (q !== 1) {
+    const inSteps = [...steps.matchAll(/(-?)\\frac\{(\d+)\}\{(\d+)\}/g)].map(
+      (m): [number, number] => [Number(`${m[1]}${m[2]}`), Number(m[3])],
+    );
+    const { options, answer, check, type } = mcf(
+      d.stem,
+      [n, q],
+      [[q, n], ...inSteps.reverse().filter((f) => f[1] <= 4 * q && f[0] !== 0), [-n, q]],
+      [],
+      d.hints,
+      '',
+    );
+    return { ...d, options, answer, check, type, ...{ verifyTarget: d.answer } } as Draft;
+  }
+  const seen = [...steps.matchAll(/(?<![\d.])-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).reverse();
+  const near = seen.filter(
+    (v) =>
+      Math.abs(v) > 1 &&
+      (n === 0 || (Math.abs(v) <= 5 * Math.abs(n) && Math.abs(v) >= Math.abs(n) / 5)) &&
+      (n < 0 || v > 0 || steps.includes('= -')),
+  );
+  const step = Math.abs(n) >= 100 ? 10 : 1;
+  const ds = pickD(n, [...near, ...(n < 0 ? [-n] : [])], {
+    step,
+    ...(n > 0 && !steps.includes('= -') ? { pos: true } : {}),
+  });
+  return {
+    ...d,
+    type: 'multiple_choice',
+    options: [n, ...ds].map(nOpt),
+    answer: 'A',
+    check: { kind: 'choice', value: 'A' },
+    ...{ verifyTarget: d.answer },
+  } as Draft;
+}
+
+const mixed =
+  (t: Template): Template =>
+  (r, level) => {
+    const d = t(r, level);
+    return r.next() < 0.72 ? toChoice(d) : d;
+  };
+
 /** Attaches the additional kinds of a bank file to the skills of a domain. */
 export const withExtra = (skills: SkillDef[], extra: Record<string, Extra>): SkillDef[] =>
-  skills.map((s) => (extra[s.id] ? { ...s, extra: extra[s.id] } : s));
+  skills.map((s) => {
+    const e = extra[s.id];
+    if (!e) return s;
+    const kinds = Object.entries(e).map(([l, list]) => [l, list.map(mixed)]);
+    return { ...s, extra: Object.fromEntries(kinds) as Extra };
+  });
+
+type Opt = string | Localized;
+const asOpt = (o: Opt) => (typeof o === 'string' ? o : opt(o.uz, o.ru, o.en));
+/** `mc` of the bank kit that also takes options as Localized objects. */
+export const mc = (
+  stem: Localized,
+  correct: Opt,
+  distractors: Opt[],
+  st: Localized[],
+  h: [Localized, Localized, Localized],
+  verify: string,
+  target: string,
+): Draft => mcBase(stem, asOpt(correct), distractors.map(asOpt), st, h, verify, target);
 
 /** Localized options (first one correct). */
 export const O = (...rows: [string, string, string][]) => rows.map((r) => opt(...r));
@@ -97,8 +166,18 @@ export function chart(o: {
     if (v > o.y[0]) frame.push(seg([0, py], [W, py], { dash: true }));
     frame.push(txt([0, py], num(v), 'w'));
   }
-  frame.push(txt([W / 2, -1.2], o.xl), txt([0, H + 0.3], o.yl, 'n'));
+  // the blank text keeps room for the numbers on the left
+  frame.push(txt([W / 2, -1.2], o.xl), txt([-0.6, H + 0.7], o.yl, 'e'), txt([-0.7, 0], '\u00a0'));
   return { at, frame };
 }
 
 export const M = (s: string | number) => `$${s}$`;
+
+/** A question about a concept (study design, interpretation): there is no number for SymPy to re-compute. */
+export const concept = (
+  stem: Localized,
+  correct: Opt,
+  distractors: Opt[],
+  st: Localized[],
+  h: [Localized, Localized, Localized],
+): Draft => ({ ...mc(stem, correct, distractors, st, h, '', ''), tags: ['concept'] });

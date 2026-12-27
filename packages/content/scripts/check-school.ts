@@ -112,7 +112,8 @@ for (const f of files) {
           });
       }
       const ver = qs.filter((q) => q.verify).length;
-      if (ver < 10) errors.push(`${s.id}: only ${ver}/15 questions have a verify expression`);
+      if (ver < 10 && !qs.some((q) => q.tags.includes('concept')))
+        errors.push(`${s.id}: only ${ver}/15 questions have a verify expression`);
     } catch (e) {
       errors.push(`${s.id}: ${(e as Error).message}`);
     }

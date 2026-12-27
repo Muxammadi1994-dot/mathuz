@@ -1812,7 +1812,7 @@ function yCoords(r: Rng): Draft {
       `Which of the following consists of the $y$-coordinates of all the points that satisfy the given system of inequalities? ${sys(`y > ${lin(m, b)}`, `${p}x > ${c}`)}`,
     ),
     `$y > ${v}$`,
-    [`$y > ${x0}$`, `$y > ${b}$`, `$y > ${m * c + b}$`, `$y > ${c}$`],
+    [`$y > ${x0}$`, `$y > ${b}$`, `$y > ${m * c + b}$`, `$y > ${c}$`, `$y > ${v + m}$`],
     [
       S(`$${p}x > ${c} \\Rightarrow x > ${x0}$`),
       T(

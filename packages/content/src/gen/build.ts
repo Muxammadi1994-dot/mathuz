@@ -6,7 +6,7 @@ import { LEVEL_DIFFICULTY, type Draft, type Level, type SkillDef, type UnitDef }
 export const LEVELS: Level[] = ['easy', 'medium', 'hard'];
 export const QUESTIONS_PER_LEVEL = 5;
 /** Stored questions per additional task kind (`SkillDef.extra`): more where the exam is hard. */
-export const EXTRA_PER_KIND: Record<Level, number> = { easy: 2, medium: 3, hard: 4 };
+export const EXTRA_PER_KIND: Record<Level, number> = { easy: 3, medium: 4, hard: 5 };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export interface GeneratedQuestion extends Question {

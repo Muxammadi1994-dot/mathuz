@@ -53,8 +53,11 @@ for (const f of args) {
               errors.push(`${id}: bad text ${q.stem.en}`);
             for (const l of ['uz', 'ru', 'en'] as const)
               for (const st of q.solutionSteps[l]) if (!st.trim()) errors.push(`${id}: empty step`);
-            // older SAT base templates are conceptual; the additional kinds must all be verifiable
-            if (!q.verify) (s.extra && !kind ? warnings : errors).push(`${id}: no verify`);
+            // older SAT base templates are conceptual, like the drafts tagged 'concept'; every other one must be verifiable
+            if (!q.verify)
+              ((s.extra && !kind) || d.tags?.includes('concept') ? warnings : errors).push(
+                `${id}: no verify`,
+              );
             else
               ver.push({
                 id: `${id} [${q.stem.en.slice(0, 70)}]`,

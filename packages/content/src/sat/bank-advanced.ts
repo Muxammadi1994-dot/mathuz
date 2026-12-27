@@ -703,13 +703,39 @@ const FORMULAS: {
     ver: 'max(solve(12*pi - Rational(1, 3)*pi*x**2*4, x))',
     val: '3',
   },
+  {
+    f: 'F = \\frac{9}{5}C + 32',
+    v: 'C',
+    ok: 'C = \\frac{5}{9}(F - 32)',
+    bad: ['C = \\frac{5}{9}F - 32', 'C = \\frac{9}{5}(F - 32)', 'C = \\frac{5}{9}(F + 32)'],
+    what: [
+      'Farengeyt shkalasidagi harorat $F$ va Selsiy shkalasidagi harorat $C$',
+      'температуру $F$ по Фаренгейту и $C$ по Цельсию',
+      'a temperature $F$ in degrees Fahrenheit and the same temperature $C$ in degrees Celsius',
+    ],
+    ver: 'solve(212 - Rational(9, 5)*c - 32, c)[0]',
+    val: '100',
+  },
+  {
+    f: 'S = \\frac{n(a + b)}{2}',
+    v: 'a',
+    ok: 'a = \\frac{2S}{n} - b',
+    bad: ['a = \\frac{2S - b}{n}', 'a = \\frac{S}{2n} - b', 'a = \\frac{2S}{n} + b'],
+    what: [
+      "arifmetik progressiya hadlari yig'indisi $S$, hadlar soni $n$, birinchi had $a$ va oxirgi had $b$",
+      'сумму $S$ арифметической прогрессии, число членов $n$, первый член $a$ и последний член $b$',
+      'the sum $S$ of an arithmetic sequence, the number of terms $n$, the first term $a$, and the last term $b$',
+    ],
+    ver: 'solve(30 - 4*(a + 11)/2, a)[0]',
+    val: '4',
+  },
 ];
 
 function solveFormula(r: Rng): Draft {
   const F = r.pick(FORMULAS);
   return mc(
     T(
-      `$${F.f}$ formula ${F.what[0]}ni bog'laydi, barcha miqdorlar musbat. Qaysi tenglama $${F.v}$ ni qolgan o'zgaruvchilar orqali to'g'ri ifodalaydi?`,
+      `$${F.f}$ formula ${F.what[0]}ni bog'laydi, barcha o'zgaruvchilar musbat. Qaysi tenglama $${F.v}$ ni qolgan o'zgaruvchilar orqali to'g'ri ifodalaydi?`,
       `Формула $${F.f}$ связывает ${F.what[1]}; все величины положительны. Какое равенство верно выражает $${F.v}$ через остальные переменные?`,
       `The formula $${F.f}$ relates ${F.what[2]}, where all quantities are positive. Which equation correctly expresses $${F.v}$ in terms of the other variables?`,
     ),
