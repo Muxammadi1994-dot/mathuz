@@ -10,3 +10,5 @@ export * from './templates';
 export * from './base/meta';
 export * from './base/programs';
 export * from './proofs';
+export * from './sat/lexicon';
+export * from './sat/stem-reading';
