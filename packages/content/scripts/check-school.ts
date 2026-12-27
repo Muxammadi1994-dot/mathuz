@@ -16,6 +16,7 @@ import { checkAnswer } from '../src/check';
 import { questionSchema } from '../src/schema';
 import { SCHOOL } from '../src/base/school';
 import { PROGRAMS } from '../src/base/programs';
+import { allSatSkills } from '../src/sat';
 import type { SkillDef } from '../src/gen/types';
 import { lintQuestion } from './lint-text';
 
@@ -57,6 +58,7 @@ const files = args.length
     ];
 const known = new Set([
   ...Object.values(SCHOOL).flatMap((secs) => secs.flatMap((s) => s.concepts.map((c) => c[0]))),
+  ...allSatSkills.map((s) => s.id),
   ...PROGRAMS.flatMap((p) =>
     p.stages.flatMap((st) => st.topics.flatMap((t) => (t.own ?? []).map((o) => o[0]))),
   ),

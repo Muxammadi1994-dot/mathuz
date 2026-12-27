@@ -1,3 +1,5 @@
+import { ADVANCED_EXTRA } from './bank-advanced';
+import { withExtra } from './kit';
 import { choice, expression, m, numeric } from '../gen/helpers';
 import { L, poly, steps, term, pN, sN, cv } from '../gen/text';
 import type { SkillDef } from '../gen/types';
@@ -452,4 +454,7 @@ export const nonlinearFunctions: SkillDef = {
   },
 };
 
-export const advancedSkills = [equivalentExpressions, nonlinearEquations, nonlinearFunctions];
+export const advancedSkills = withExtra(
+  [equivalentExpressions, nonlinearEquations, nonlinearFunctions],
+  ADVANCED_EXTRA,
+);

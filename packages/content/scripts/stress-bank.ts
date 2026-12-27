@@ -25,13 +25,15 @@ for (const f of args) {
   const mod = (await import(`../src/${f}.ts`)) as Record<string, SkillDef[]>;
   const skills = Object.values(mod).find(Array.isArray) ?? [];
   for (const s of skills)
-    for (const level of LEVELS) {
+    for (const [level, template, kind] of LEVELS.flatMap((l) =>
+      [s.templates[l], ...(s.extra?.[l] ?? [])].map((t, k) => [l, t, k] as const),
+    )) {
       const stems = new Set<string>();
       for (let i = 0; i < N; i++) {
-        const id = `${s.id}:${level}:${i}`;
+        const id = `${s.id}:${level}${kind || ''}:${i}`;
         try {
           const rng = new Rng(`stress:${id}`);
-          const d = s.templates[level](rng, level);
+          const d = template(rng, level);
           stems.add(d.stem.en);
           for (const q of draftToQuestions(d, s.id, level, i, rng)) {
             if (!checkAnswer(q.answerCheck, q.answer).correct) errors.push(`${id}: self-check`);
@@ -51,7 +53,8 @@ for (const f of args) {
               errors.push(`${id}: bad text ${q.stem.en}`);
             for (const l of ['uz', 'ru', 'en'] as const)
               for (const st of q.solutionSteps[l]) if (!st.trim()) errors.push(`${id}: empty step`);
-            if (!q.verify) errors.push(`${id}: no verify`);
+            // older SAT base templates are conceptual; the additional kinds must all be verifiable
+            if (!q.verify) (s.extra && !kind ? warnings : errors).push(`${id}: no verify`);
             else
               ver.push({
                 id: `${id} [${q.stem.en.slice(0, 70)}]`,
@@ -67,8 +70,9 @@ for (const f of args) {
           errors.push(`${id}: ${(e as Error).message}`);
         }
       }
-      if (stems.size < 8) errors.push(`${s.id}:${level}: only ${stems.size} distinct stems`);
-      console.log(`${s.id} ${level}: ${stems.size} distinct stems / ${N}`);
+      if (stems.size < 8)
+        errors.push(`${s.id}:${level}${kind || ''}: only ${stems.size} distinct stems`);
+      console.log(`${s.id} ${level}${kind || ''}: ${stems.size} distinct stems / ${N}`);
     }
 }
 const dir = mkdtempSync(join(tmpdir(), 'bank-'));
@@ -95,7 +99,9 @@ errors.push(
 console.log(`${ver.length} verified answers`);
 if (warnings.length) {
   console.log(warnings.slice(0, 10).join('\n'));
-  console.log(`${warnings.length} warning(s): a hint 1–2 shows a number equal to the answer`);
+  console.log(
+    `${warnings.length} warning(s): a hint 1–2 shows a number equal to the answer, or no verify`,
+  );
 }
 if (errors.length) {
   console.log(errors.slice(0, 40).join('\n'));
