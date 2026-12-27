@@ -1716,5 +1716,93 @@
       "worker": "Fon ishlari",
       "client": "Brauzer"
     }
+  },
+  "attestation": {
+    "title": "O'qituvchilar attestatsiyasi: matematika",
+    "desc": "Malaka sinovi: 50 savol, 120 daqiqa, 100 ball. Bu yerda o'tgan yillarda tushgan savollar yechimi bilan, rasmiy spetsifikatsiya bo'yicha mashqlar va sinov imtihoni bor.",
+    "limit": "Tarifingizdagi oylik sinov imtihonlari tugadi.",
+    "plans": "Tariflarni ko'rish",
+    "mock": "Sinov imtihonini boshlash",
+    "mockPast": "Tushgan savollardan sinov",
+    "mockHint": "Ikkinchi tugma matematika qismini o'tgan yillarda tushgan savollardan tuzadi. Pedagogika savollari ikkala holatda ham bizning bankdan.",
+    "forecast": {
+      "title": "Hozirgi taxminiy ballingiz",
+      "score": "{n} ball",
+      "partial": "{total} mavzudan {n} tasi bo'yicha mashq qilgansiz. Qolgan mavzularda javob tasodifiy tanlanadi deb hisoblandi.",
+      "full": "Barcha mavzulardagi natijalaringiz asosida hisoblandi."
+    },
+    "category": {
+      "none": "toifa balliga yetmaydi",
+      "second": "Ikkinchi toifa",
+      "first": "Birinchi toifa",
+      "highest": "Oliy toifa"
+    },
+    "calc": {
+      "title": "Toifa kalkulyatori",
+      "right": "To'g'ri javoblar: {n} / 50",
+      "score": "{n} ball",
+      "need": "{score} ball: {n} ta to'g'ri javob",
+      "next": "{category} uchun yana {n} ta to'g'ri javob kerak.",
+      "note": "Bu ballar toifa olish uchun. Amaldagi toifani saqlab qolish ballari past bo'lishi mumkin: aniq tartibni pedagog.uzedu.uz saytidan tekshiring."
+    },
+    "archive": {
+      "title": "Tushgan savollar arxivi",
+      "desc": "{n} ta savol, har biri yechimi bilan. Avval o'zingiz yeching, keyin yechimni oching.",
+      "count": "{n} ta savol",
+      "solved": "Yechilgan savollar",
+      "solvedN": "{total} tadan {n} tasi yechilgan",
+      "open": "Savollarni ochish",
+      "note": "Rasmiy savollar e'lon qilinmaydi. Arxiv imtihon qatnashchilari eslab qolgan savollardan tiklangan: sonlar va shart saqlangan, matn, chizma va yechimlar o'zimizniki. Manbada noaniq bo'lgan savollar belgilangan.",
+      "all": "Barcha sessiyalar",
+      "bySession": "Sessiya bo'yicha",
+      "byTopic": "Mavzu bo'yicha tanlash",
+      "allTopics": "Barcha mavzular",
+      "theory": "Mavzu nazariyasi va mashqlari",
+      "pages": "Sahifalar",
+      "empty": "Bu tanlov bo'yicha savol yo'q."
+    },
+    "q": {
+      "no": "{n}-savol",
+      "check": "Tekshirish",
+      "solution": "Yechimni ko'rish",
+      "answer": "Javob",
+      "right": "To'g'ri",
+      "wrong": "Noto'g'ri. Yana urinib ko'ring yoki yechimni oching.",
+      "restored": "Sharti tiklangan",
+      "restoredHint": "Manbada shart yoki javoblar to'liq emas edi, biz uni tikladik"
+    },
+    "topics": {
+      "title": "Mavzular tahlili",
+      "desc": "Har bir mavzu imtihonda necha ball beradi, o'tgan sessiyalarda necha marta tushgan va sizning darajangiz qanday.",
+      "topic": "Mavzu",
+      "no": "Savol",
+      "points": "Ball",
+      "level": "Darajangiz",
+      "open": "Mashqni ochish",
+      "practice": "Mashq"
+    },
+    "plan": {
+      "title": "Shaxsiy tayyorgarlik rejasi",
+      "wave": {
+        "spring": "Eng yaqin sinov taxminan {year}-yil aprel oxirida, {weeks} hafta qoldi. Hujjat topshirish odatda 1-yanvardan 1-martgacha.",
+        "autumn": "Eng yaqin sinov taxminan {year}-yil oktabr oxirida, {weeks} hafta qoldi. Hujjat topshirish muddatini pedagog.uzedu.uz saytidan tekshiring."
+      },
+      "week": "{n}-hafta",
+      "weeks": "{from}–{to}-hafta",
+      "mock": "Haftasiga 2 marta to'liq sinov imtihoni va xatolar ustida ishlash",
+      "note": "Reja sizga eng ko'p ball qo'shadigan mavzulardan boshlanadi va mashq qilganingiz sari o'zgaradi."
+    },
+    "tips": {
+      "title": "Keyingi sinovda nima kutiladi",
+      "desc": "So'nggi sessiyalar tahliliga asoslangan taxmin, kafolat emas.",
+      "open": "Savollarni ko'rish",
+      "probability": "To'la ehtimollik, Bayes va Bernulli formulalari har sessiyada uchraydi.",
+      "calculus": "Bo'lakli funksiyaning uzluksizligi va hosilasi: uch sessiya ketma-ket ko'paygan tur.",
+      "solids": "Kub va piramida kesimlari, nuqtadan tekislikkacha masofa.",
+      "drawings": "Chizmadan burchak topish va yuzalar nisbati.",
+      "context": "Hayotiy vaziyatli sanash masalalari: telefon kodi, parol, saf.",
+      "word": "Ish, quvur, qotishma va harakatga oid matnli masalalar: har sessiyada 3–5 ta.",
+      "formulas": "Formulalar bo'yicha \"to'g'ri yoki noto'g'ri\" savollari va ifodani soddalashtirish."
+    }
   }
 }

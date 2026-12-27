@@ -1716,5 +1716,93 @@
       "worker": "Background",
       "client": "Browser"
     }
+  },
+  "attestation": {
+    "title": "Teachers' attestation: mathematics",
+    "desc": "The qualification test: 50 questions, 120 minutes, 100 points. Here you find past questions with solutions, practice by the official specification and a mock exam.",
+    "limit": "You have used this month's mock exams of your plan.",
+    "plans": "See plans",
+    "mock": "Start a mock exam",
+    "mockPast": "Mock from past questions",
+    "mockHint": "The second button builds the mathematics part from past questions. The pedagogy questions always come from our own bank.",
+    "forecast": {
+      "title": "Your estimated score now",
+      "score": "{n, plural, one {# point} other {# points}}",
+      "partial": "You have practised {n} of {total} topics. For the rest we assume a random guess.",
+      "full": "Based on your results in all topics."
+    },
+    "category": {
+      "none": "below a category score",
+      "second": "Second category",
+      "first": "First category",
+      "highest": "Highest category"
+    },
+    "calc": {
+      "title": "Category calculator",
+      "right": "Right answers: {n} / 50",
+      "score": "{n, plural, one {# point} other {# points}}",
+      "need": "{score} points: {n} right answers",
+      "next": "{category}: {n} more right answers needed.",
+      "note": "These scores are for obtaining a category. Keeping your present category may need fewer points: check the exact rules at pedagog.uzedu.uz."
+    },
+    "archive": {
+      "title": "Archive of past questions",
+      "desc": "{n} questions, each with a solution. Try it yourself first, then open the solution.",
+      "count": "{n, plural, one {# question} other {# questions}}",
+      "solved": "Solved questions",
+      "solvedN": "{n} of {total} solved",
+      "open": "Open questions",
+      "note": "The questions are not published officially. The archive was restored from what participants remembered: numbers and conditions are kept, the wording, figures and solutions are ours. Questions that were unclear in the source are marked.",
+      "all": "All sessions",
+      "bySession": "By session",
+      "byTopic": "Choose a topic",
+      "allTopics": "All topics",
+      "theory": "Theory and practice of the topic",
+      "pages": "Pages",
+      "empty": "No questions for this choice."
+    },
+    "q": {
+      "no": "Question {n}",
+      "check": "Check",
+      "solution": "Show solution",
+      "answer": "Answer",
+      "right": "Correct",
+      "wrong": "Not right. Try again or open the solution.",
+      "restored": "Condition restored",
+      "restoredHint": "The condition or options were incomplete in the source and were restored by us"
+    },
+    "topics": {
+      "title": "Topic analysis",
+      "desc": "How many points each topic gives, how often it came up in past sessions and your own level.",
+      "topic": "Topic",
+      "no": "Questions",
+      "points": "Points",
+      "level": "Your level",
+      "open": "Open practice",
+      "practice": "Practice"
+    },
+    "plan": {
+      "title": "Your study plan",
+      "wave": {
+        "spring": "The next test is expected in late April {year}, {weeks} weeks from now. Applications are usually taken from 1 January to 1 March.",
+        "autumn": "The next test is expected in late October {year}, {weeks} weeks from now. Check the application dates at pedagog.uzedu.uz."
+      },
+      "week": "Week {n}",
+      "weeks": "Weeks {from}–{to}",
+      "mock": "Two full mock exams a week and work on mistakes",
+      "note": "The plan starts with the topics that can add the most points and changes as you practise."
+    },
+    "tips": {
+      "title": "What to expect next time",
+      "desc": "A forecast from the analysis of recent sessions, not a guarantee.",
+      "open": "See questions",
+      "probability": "Total probability, Bayes and Bernoulli appear in every session.",
+      "calculus": "Continuity and derivatives of piecewise functions: growing for three sessions in a row.",
+      "solids": "Sections of cubes and pyramids, distance from a point to a plane.",
+      "drawings": "Finding an angle from a drawing and ratios of areas.",
+      "context": "Counting in real situations: phone codes, passwords, line-ups.",
+      "word": "Word problems on work, pipes, alloys and motion: 3–5 in every session.",
+      "formulas": "True-or-false questions on formulas and simplifying expressions."
+    }
   }
 }

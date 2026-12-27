@@ -339782,7 +339782,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:5"
+     "no:5",
+     "past:2025-spring"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -339859,7 +339860,8 @@
     "tags": [
      "easy",
      "past:2025-autumn",
-     "no:6"
+     "no:6",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -339939,7 +339941,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:7"
+     "no:7",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -340315,7 +340318,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:9"
+     "no:9",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -341007,7 +341011,8 @@
     "tags": [
      "hard",
      "past:2025-autumn",
-     "no:13"
+     "no:13",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -341138,7 +341143,7 @@
     "type": "multiple_choice",
     "stem": {
      "uz": "$5$ nafar ayol bir ishni $20$ kunda, $5$ nafar erkak esa shu ishni $30$ kunda bajaradi. $2$ nafar ayol va $2$ nafar erkak birga shu ishni necha kunda tugatadi?",
-     "ru": "$5$ работниц выполняют работу за $20$ дней, а $5$ рабочих-мужчин — за $30$ дней. За сколько дней выполнят эту работу $2$ женщины и $2$ мужчины вместе?",
+     "ru": "$5$ женщин выполняют работу за $20$ дней, а $5$ мужчин — за $30$ дней. За сколько дней выполнят эту работу $2$ женщины и $2$ мужчины вместе?",
      "en": "$5$ women do a job in $20$ days, and $5$ men do the same job in $30$ days. In how many days will $2$ women and $2$ men together do it?"
     },
     "choices": [
@@ -341201,7 +341206,8 @@
     "tags": [
      "easy",
      "past:2025-autumn",
-     "no:14"
+     "no:14",
+     "past:2025-spring"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -342722,7 +342728,8 @@
     "tags": [
      "hard",
      "past:2025-autumn",
-     "no:24"
+     "no:24",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -342799,7 +342806,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:25"
+     "no:25",
+     "past:2026-spring"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -342879,7 +342887,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:26"
+     "no:26",
+     "past:2025-spring"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -342959,7 +342968,8 @@
     "tags": [
      "easy",
      "past:2025-autumn",
-     "no:27"
+     "no:27",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -343196,7 +343206,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:30"
+     "no:30",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -343730,7 +343741,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:33"
+     "no:33",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -344710,7 +344722,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:38"
+     "no:38",
+     "past:2025-spring"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -345698,7 +345711,8 @@
     "tags": [
      "medium",
      "past:2025-autumn",
-     "no:44"
+     "no:44",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -346404,7 +346418,8 @@
     "tags": [
      "hard",
      "past:2025-autumn",
-     "no:47"
+     "no:47",
+     "restored"
     ],
     "source": "manual",
     "reviewStatus": "auto_verified",
@@ -369253,6 +369268,5190 @@
     },
     "verify": "(lambda f: f.subs(x,solve(f.diff(x),x)[0]))(2*x*((18-2*x)-x))",
     "verifyTarget": "54"
+   },
+   {
+    "id": "att-2024-001",
+    "skillId": "att-equations",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Mulohazalarning to'g'ri yoki noto'g'riligini aniqlang:\n1) $a>b$ va $c>0$ bo'lsa, $ac-bc>0$;\n2) $a>b$ va $c>d$ bo'lsa, $a+c>b+d$;\n3) $a>b>0$ bo'lsa, $\\frac{1}{a}-\\frac{1}{b}>0$.",
+     "ru": "Определите, верны ли утверждения:\n1) если $a>b$ и $c>0$, то $ac-bc>0$;\n2) если $a>b$ и $c>d$, то $a+c>b+d$;\n3) если $a>b>0$, то $\\frac{1}{a}-\\frac{1}{b}>0$.",
+     "en": "Decide whether each statement is true:\n1) if $a>b$ and $c>0$, then $ac-bc>0$;\n2) if $a>b$ and $c>d$, then $a+c>b+d$;\n3) if $a>b>0$, then $\\frac{1}{a}-\\frac{1}{b}>0$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — to'g'ri, 3 — noto'g'ri",
+       "ru": "1 — верно, 2 — верно, 3 — неверно",
+       "en": "1 — true, 2 — true, 3 — false"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "1 — noto'g'ri, 2 — to'g'ri, 3 — to'g'ri",
+       "ru": "1 — неверно, 2 — верно, 3 — верно",
+       "en": "1 — false, 2 — true, 3 — true"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — noto'g'ri, 3 — noto'g'ri",
+       "ru": "1 — верно, 2 — неверно, 3 — неверно",
+       "en": "1 — true, 2 — false, 3 — false"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — to'g'ri, 3 — to'g'ri",
+       "ru": "1 — верно, 2 — верно, 3 — верно",
+       "en": "1 — true, 2 — true, 3 — true"
+      }
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "1) $ac-bc=c(a-b)$ — ikki musbat sonning ko'paytmasi, demak musbat. To'g'ri.",
+      "2) $(a+c)-(b+d)=(a-b)+(c-d)$ — ikki musbat sonning yig'indisi. To'g'ri.",
+      "3) $\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}<0$, chunki $b-a<0$, $ab>0$. Noto'g'ri."
+     ],
+     "ru": [
+      "1) $ac-bc=c(a-b)$ — произведение двух положительных чисел, оно положительно. Верно.",
+      "2) $(a+c)-(b+d)=(a-b)+(c-d)$ — сумма двух положительных чисел. Верно.",
+      "3) $\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}<0$, так как $b-a<0$, $ab>0$. Неверно."
+     ],
+     "en": [
+      "1) $ac-bc=c(a-b)$ is a product of two positive numbers, so it is positive. True.",
+      "2) $(a+c)-(b+d)=(a-b)+(c-d)$ is a sum of two positive numbers. True.",
+      "3) $\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}<0$ because $b-a<0$ and $ab>0$. False."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Har bir mulohazada ayirmaning ishorasini tekshiring.",
+      "ru": "В каждом утверждении проверьте знак разности.",
+      "en": "In each statement check the sign of the difference."
+     },
+     {
+      "uz": "Ayirmani ko'paytuvchilarga ajrating yoki umumiy maxrajga keltiring.",
+      "ru": "Разложите разность на множители или приведите к общему знаменателю.",
+      "en": "Factor the difference or bring it to a common denominator."
+     },
+     {
+      "uz": "$\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}$",
+      "ru": "$\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}$",
+      "en": "$\\frac{1}{a}-\\frac{1}{b}=\\frac{b-a}{ab}$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:1",
+     "past:2025-spring"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified"
+   },
+   {
+    "id": "att-2024-002",
+    "skillId": "att-numbers",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Hisoblang: $\\left(23{,}76:5{,}4+2\\frac{2}{3}:\\frac{8}{15}\\right):5\\frac{2}{9}$.",
+     "ru": "Вычислите: $\\left(23{,}76:5{,}4+2\\frac{2}{3}:\\frac{8}{15}\\right):5\\frac{2}{9}$.",
+     "en": "Compute $\\left(23.76:5.4+2\\frac{2}{3}:\\frac{8}{15}\\right):5\\frac{2}{9}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "$1{,}6$",
+       "ru": "$1{,}6$",
+       "en": "$1.6$"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$0{,}9$",
+       "ru": "$0{,}9$",
+       "en": "$0.9$"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$1{,}8$",
+       "ru": "$1{,}8$",
+       "en": "$1.8$"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "$2{,}4$",
+       "ru": "$2{,}4$",
+       "en": "$2.4$"
+      }
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$23{,}76:5{,}4=237{,}6:54=4{,}4$",
+      "$2\\frac{2}{3}:\\frac{8}{15}=\\frac{8}{3}\\cdot\\frac{15}{8}=5$",
+      "$4{,}4+5=9{,}4=\\frac{47}{5}$",
+      "$\\frac{47}{5}:5\\frac{2}{9}=\\frac{47}{5}\\cdot\\frac{9}{47}=\\frac{9}{5}=1{,}8$"
+     ],
+     "ru": [
+      "$23{,}76:5{,}4=237{,}6:54=4{,}4$",
+      "$2\\frac{2}{3}:\\frac{8}{15}=\\frac{8}{3}\\cdot\\frac{15}{8}=5$",
+      "$4{,}4+5=9{,}4=\\frac{47}{5}$",
+      "$\\frac{47}{5}:5\\frac{2}{9}=\\frac{47}{5}\\cdot\\frac{9}{47}=\\frac{9}{5}=1{,}8$"
+     ],
+     "en": [
+      "$23.76:5.4=237.6:54=4.4$",
+      "$2\\frac{2}{3}:\\frac{8}{15}=\\frac{8}{3}\\cdot\\frac{15}{8}=5$",
+      "$4.4+5=9.4=\\frac{47}{5}$",
+      "$\\frac{47}{5}:5\\frac{2}{9}=\\frac{47}{5}\\cdot\\frac{9}{47}=\\frac{9}{5}=1.8$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Qavs ichida avval ikkala bo'lishni bajaring.",
+      "ru": "В скобках сначала выполните оба деления.",
+      "en": "Inside the brackets do both divisions first."
+     },
+     {
+      "uz": "Kasrga bo'lish — teskari kasrga ko'paytirish; aralash sonlarni noto'g'ri kasrga aylantiring.",
+      "ru": "Деление на дробь — умножение на обратную; смешанные числа переведите в неправильные дроби.",
+      "en": "Dividing by a fraction is multiplying by its reciprocal; turn mixed numbers into improper fractions."
+     },
+     {
+      "uz": "$(4{,}4+5)\\cdot\\frac{9}{47}$",
+      "ru": "$(4{,}4+5)\\cdot\\frac{9}{47}$",
+      "en": "$(4.4+5)\\cdot\\frac{9}{47}$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:2"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(Rational(2376,540)+Rational(8,3)/Rational(8,15))/(5+Rational(2,9))",
+    "verifyTarget": "1.8"
+   },
+   {
+    "id": "att-2024-003",
+    "skillId": "att-parameters",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$f(x)=mx+2$ va $g(x)=4x+m$ funksiyalar berilgan. $g^{-1}(f(2))=3$ bo'lsa, $m$ ni toping.",
+     "ru": "Даны функции $f(x)=mx+2$ и $g(x)=4x+m$. Найдите $m$, если $g^{-1}(f(2))=3$.",
+     "en": "Given $f(x)=mx+2$ and $g(x)=4x+m$ with $g^{-1}(f(2))=3$, find $m$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$10$"
+     },
+     {
+      "id": "B",
+      "text": "$8$"
+     },
+     {
+      "id": "C",
+      "text": "$5$"
+     },
+     {
+      "id": "D",
+      "text": "$14$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Teskari funksiya ta'rifi: $g^{-1}(f(2))=3$ bo'lsa, $f(2)=g(3)$.",
+      "$f(2)=2m+2,\\quad g(3)=12+m$",
+      "$2m+2=12+m,\\quad m=10$"
+     ],
+     "ru": [
+      "По определению обратной функции: если $g^{-1}(f(2))=3$, то $f(2)=g(3)$.",
+      "$f(2)=2m+2,\\quad g(3)=12+m$",
+      "$2m+2=12+m,\\quad m=10$"
+     ],
+     "en": [
+      "By the definition of an inverse function, $g^{-1}(f(2))=3$ means $f(2)=g(3)$.",
+      "$f(2)=2m+2,\\quad g(3)=12+m$",
+      "$2m+2=12+m,\\quad m=10$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$g^{-1}(y)=x$ yozuvi $g(x)=y$ ni bildiradi.",
+      "ru": "Запись $g^{-1}(y)=x$ означает $g(x)=y$.",
+      "en": "The notation $g^{-1}(y)=x$ means $g(x)=y$."
+     },
+     {
+      "uz": "Teskari funksiyani topmasdan, tenglikning ikkala tomoniga $g$ ni qo'llang.",
+      "ru": "Не находя обратной функции, примените $g$ к обеим частям равенства.",
+      "en": "Without finding the inverse, apply $g$ to both sides."
+     },
+     {
+      "uz": "$f(2)=g(3)$",
+      "ru": "$f(2)=g(3)$",
+      "en": "$f(2)=g(3)$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:3"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "solve(Eq((2*m+2-m)/4,3),m)[0]",
+    "verifyTarget": "10"
+   },
+   {
+    "id": "att-2024-004",
+    "skillId": "att-quadrilaterals",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$ABCD$ trapetsiyada $BC\\parallel AD$, $AB=BC=CD$ va $\\angle ACD=120^\\circ$. Trapetsiyaning burchaklarini toping.",
+     "ru": "В трапеции $ABCD$ $BC\\parallel AD$, $AB=BC=CD$ и $\\angle ACD=120^\\circ$. Найдите углы трапеции.",
+     "en": "In trapezoid $ABCD$ we have $BC\\parallel AD$, $AB=BC=CD$ and $\\angle ACD=120^\\circ$. Find the angles of the trapezoid."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "$45^\\circ$ va $135^\\circ$ (ikkitadan)",
+       "ru": "$45^\\circ$ и $135^\\circ$ (по два)",
+       "en": "$45^\\circ$ and $135^\\circ$ (two of each)"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$30^\\circ$ va $150^\\circ$ (ikkitadan)",
+       "ru": "$30^\\circ$ и $150^\\circ$ (по два)",
+       "en": "$30^\\circ$ and $150^\\circ$ (two of each)"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$60^\\circ$ va $120^\\circ$ (ikkitadan)",
+       "ru": "$60^\\circ$ и $120^\\circ$ (по два)",
+       "en": "$60^\\circ$ and $120^\\circ$ (two of each)"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "$40^\\circ$ va $140^\\circ$ (ikkitadan)",
+       "ru": "$40^\\circ$ и $140^\\circ$ (по два)",
+       "en": "$40^\\circ$ and $140^\\circ$ (two of each)"
+      }
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$AB=BC$ bo'lgani uchun $\\angle BAC=\\angle BCA=\\alpha$. $BC\\parallel AD$ dan $\\angle CAD=\\angle BCA=\\alpha$.",
+      "Trapetsiya teng yonli ($AB=CD$), demak $\\angle D=\\angle A=2\\alpha$.",
+      "$\\triangle ACD:\\ \\alpha+120^\\circ+2\\alpha=180^\\circ,\\quad\\alpha=20^\\circ$",
+      "Katta asosdagi burchaklar $2\\alpha=40^\\circ$, kichik asosdagilari $180^\\circ-40^\\circ=140^\\circ$."
+     ],
+     "ru": [
+      "Так как $AB=BC$, $\\angle BAC=\\angle BCA=\\alpha$. Из $BC\\parallel AD$ следует $\\angle CAD=\\angle BCA=\\alpha$.",
+      "Трапеция равнобедренная ($AB=CD$), поэтому $\\angle D=\\angle A=2\\alpha$.",
+      "$\\triangle ACD:\\ \\alpha+120^\\circ+2\\alpha=180^\\circ,\\quad\\alpha=20^\\circ$",
+      "Углы при большем основании $2\\alpha=40^\\circ$, при меньшем $180^\\circ-40^\\circ=140^\\circ$."
+     ],
+     "en": [
+      "Since $AB=BC$, $\\angle BAC=\\angle BCA=\\alpha$. From $BC\\parallel AD$ we get $\\angle CAD=\\angle BCA=\\alpha$.",
+      "The trapezoid is isosceles ($AB=CD$), so $\\angle D=\\angle A=2\\alpha$.",
+      "$\\triangle ACD:\\ \\alpha+120^\\circ+2\\alpha=180^\\circ,\\quad\\alpha=20^\\circ$",
+      "The angles at the longer base are $2\\alpha=40^\\circ$, at the shorter base $180^\\circ-40^\\circ=140^\\circ$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$ABC$ teng yonli uchburchak — uning asosidagi burchaklarni belgilang.",
+      "ru": "Треугольник $ABC$ равнобедренный — обозначьте углы при его основании.",
+      "en": "Triangle $ABC$ is isosceles — denote its base angles."
+     },
+     {
+      "uz": "$AC$ diagonal $A$ burchakni teng ikkiga bo'ladi. Buni parallellikdan tekshiring.",
+      "ru": "Диагональ $AC$ делит угол $A$ пополам. Проверьте это через параллельность.",
+      "en": "The diagonal $AC$ bisects the angle $A$. Check it using the parallel sides."
+     },
+     {
+      "uz": "$\\alpha+120^\\circ+2\\alpha=180^\\circ$",
+      "ru": "$\\alpha+120^\\circ+2\\alpha=180^\\circ$",
+      "en": "$\\alpha+120^\\circ+2\\alpha=180^\\circ$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:4"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "ABCD trapetsiya, AB = BC = CD, AC diagonal, ACD burchak 120°",
+      "ru": "Трапеция ABCD, AB = BC = CD, диагональ AC, угол ACD равен 120°",
+      "en": "Trapezoid ABCD with AB = BC = CD, diagonal AC and angle ACD of 120°"
+     },
+     "items": [
+      {
+       "t": "poly",
+       "p": [
+        [
+         0,
+         0
+        ],
+        [
+         3.064,
+         2.571
+        ],
+        [
+         7.064,
+         2.571
+        ],
+        [
+         10.128,
+         0
+        ]
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        7.064,
+        2.571
+       ]
+      },
+      {
+       "t": "tick",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        3.064,
+        2.571
+       ],
+       "n": 1
+      },
+      {
+       "t": "tick",
+       "a": [
+        3.064,
+        2.571
+       ],
+       "b": [
+        7.064,
+        2.571
+       ],
+       "n": 1
+      },
+      {
+       "t": "tick",
+       "a": [
+        7.064,
+        2.571
+       ],
+       "b": [
+        10.128,
+        0
+       ],
+       "n": 1
+      },
+      {
+       "t": "angle",
+       "v": [
+        7.064,
+        2.571
+       ],
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        10.128,
+        0
+       ],
+       "s": "120°"
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        0
+       ],
+       "s": "A",
+       "pos": "sw"
+      },
+      {
+       "t": "text",
+       "at": [
+        3.064,
+        2.571
+       ],
+       "s": "B",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        7.064,
+        2.571
+       ],
+       "s": "C",
+       "pos": "ne"
+      },
+      {
+       "t": "text",
+       "at": [
+        10.128,
+        0
+       ],
+       "s": "D",
+       "pos": "se"
+      }
+     ],
+     "w": 300
+    },
+    "verify": "solve(Eq(d/2+120+d,180),d)[0]",
+    "verifyTarget": "40"
+   },
+   {
+    "id": "att-2024-005",
+    "skillId": "att-numbers",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Hisoblang: $\\frac{(5\\sqrt{3}+\\sqrt{50})(5-\\sqrt{24})}{\\sqrt{75}-5\\sqrt{2}}$.",
+     "ru": "Вычислите: $\\frac{(5\\sqrt{3}+\\sqrt{50})(5-\\sqrt{24})}{\\sqrt{75}-5\\sqrt{2}}$.",
+     "en": "Compute $\\frac{(5\\sqrt{3}+\\sqrt{50})(5-\\sqrt{24})}{\\sqrt{75}-5\\sqrt{2}}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$1$"
+     },
+     {
+      "id": "B",
+      "text": "$25$"
+     },
+     {
+      "id": "C",
+      "text": "$2$"
+     },
+     {
+      "id": "D",
+      "text": "$5$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$\\sqrt{50}=5\\sqrt{2},\\quad\\sqrt{75}=5\\sqrt{3},\\quad\\sqrt{24}=2\\sqrt{6}$",
+      "$\\frac{5(\\sqrt{3}+\\sqrt{2})}{5(\\sqrt{3}-\\sqrt{2})}=\\frac{(\\sqrt{3}+\\sqrt{2})^2}{3-2}=5+2\\sqrt{6}$",
+      "$(5+2\\sqrt{6})(5-2\\sqrt{6})=25-24=1$"
+     ],
+     "ru": [
+      "$\\sqrt{50}=5\\sqrt{2},\\quad\\sqrt{75}=5\\sqrt{3},\\quad\\sqrt{24}=2\\sqrt{6}$",
+      "$\\frac{5(\\sqrt{3}+\\sqrt{2})}{5(\\sqrt{3}-\\sqrt{2})}=\\frac{(\\sqrt{3}+\\sqrt{2})^2}{3-2}=5+2\\sqrt{6}$",
+      "$(5+2\\sqrt{6})(5-2\\sqrt{6})=25-24=1$"
+     ],
+     "en": [
+      "$\\sqrt{50}=5\\sqrt{2},\\quad\\sqrt{75}=5\\sqrt{3},\\quad\\sqrt{24}=2\\sqrt{6}$",
+      "$\\frac{5(\\sqrt{3}+\\sqrt{2})}{5(\\sqrt{3}-\\sqrt{2})}=\\frac{(\\sqrt{3}+\\sqrt{2})^2}{3-2}=5+2\\sqrt{6}$",
+      "$(5+2\\sqrt{6})(5-2\\sqrt{6})=25-24=1$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Ildizlardan to'la kvadratlarni chiqaring.",
+      "ru": "Вынесите полные квадраты из-под корней.",
+      "en": "Take the perfect squares out of the roots."
+     },
+     {
+      "uz": "Kasrning surat va maxrajini $\\sqrt{3}+\\sqrt{2}$ ga ko'paytiring.",
+      "ru": "Умножьте числитель и знаменатель дроби на $\\sqrt{3}+\\sqrt{2}$.",
+      "en": "Multiply the numerator and the denominator by $\\sqrt{3}+\\sqrt{2}$."
+     },
+     {
+      "uz": "$(5+2\\sqrt{6})(5-2\\sqrt{6})$",
+      "ru": "$(5+2\\sqrt{6})(5-2\\sqrt{6})$",
+      "en": "$(5+2\\sqrt{6})(5-2\\sqrt{6})$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:5"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(5*sqrt(3)+sqrt(50))*(5-sqrt(24))/(sqrt(75)-5*sqrt(2))",
+    "verifyTarget": "1"
+   },
+   {
+    "id": "att-2024-006",
+    "skillId": "att-derivative",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$y=f(x)$ funksiya grafigiga $x_0=3$ nuqtada o'tkazilgan urinma koordinata o'qlarini $(1; 0)$ va $(0; -2)$ nuqtalarda kesadi. $g(x)=x\\cdot f^2(x)$ bo'lsa, $g'(3)$ ni toping.",
+     "ru": "Касательная к графику $y=f(x)$ в точке $x_0=3$ пересекает оси координат в точках $(1; 0)$ и $(0; -2)$. Найдите $g'(3)$, если $g(x)=x\\cdot f^2(x)$.",
+     "en": "The tangent to the graph of $y=f(x)$ at $x_0=3$ meets the axes at $(1, 0)$ and $(0, -2)$. If $g(x)=x\\cdot f^2(x)$, find $g'(3)$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$48$"
+     },
+     {
+      "id": "B",
+      "text": "$24$"
+     },
+     {
+      "id": "C",
+      "text": "$64$"
+     },
+     {
+      "id": "D",
+      "text": "$40$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Urinma: $y=2x-2$ (burchak koeffitsiyenti $\\frac{0+2}{1-0}=2$). Demak $f'(3)=2$, $f(3)=2\\cdot 3-2=4$.",
+      "$g'(x)=f^2(x)+x\\cdot 2f(x)f'(x)$",
+      "$g'(3)=4^2+3\\cdot 2\\cdot 4\\cdot 2=16+48=64$"
+     ],
+     "ru": [
+      "Касательная: $y=2x-2$ (угловой коэффициент $\\frac{0+2}{1-0}=2$). Значит, $f'(3)=2$, $f(3)=2\\cdot 3-2=4$.",
+      "$g'(x)=f^2(x)+x\\cdot 2f(x)f'(x)$",
+      "$g'(3)=4^2+3\\cdot 2\\cdot 4\\cdot 2=16+48=64$"
+     ],
+     "en": [
+      "The tangent is $y=2x-2$ (its slope is $\\frac{0+2}{1-0}=2$). Hence $f'(3)=2$ and $f(3)=2\\cdot 3-2=4$.",
+      "$g'(x)=f^2(x)+x\\cdot 2f(x)f'(x)$",
+      "$g'(3)=4^2+3\\cdot 2\\cdot 4\\cdot 2=16+48=64$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Urinma tenglamasini tuzib, $f(3)$ va $f'(3)$ ni toping.",
+      "ru": "Составьте уравнение касательной и найдите $f(3)$ и $f'(3)$.",
+      "en": "Write the equation of the tangent and find $f(3)$ and $f'(3)$."
+     },
+     {
+      "uz": "$g$ ni ko'paytma va murakkab funksiya sifatida differensiallang.",
+      "ru": "Дифференцируйте $g$ как произведение и сложную функцию.",
+      "en": "Differentiate $g$ using the product rule and the chain rule."
+     },
+     {
+      "uz": "$g'(3)=f^2(3)+2\\cdot 3\\cdot f(3)f'(3)$",
+      "ru": "$g'(3)=f^2(3)+2\\cdot 3\\cdot f(3)f'(3)$",
+      "en": "$g'(3)=f^2(3)+2\\cdot 3\\cdot f(3)f'(3)$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:6"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "y = f(x) grafigi va x = 3 dagi urinma; urinma Ox ni 1 da, Oy ni −2 da kesadi",
+      "ru": "График y = f(x) и касательная в точке x = 3; она пересекает Ox в 1, а Oy в −2",
+      "en": "Graph y = f(x) with its tangent at x = 3; the tangent meets the x-axis at 1 and the y-axis at −2"
+     },
+     "items": [
+      {
+       "t": "axes",
+       "x": [
+        -2.5,
+        6
+       ],
+       "y": [
+        -4.2,
+        9
+       ]
+      },
+      {
+       "t": "curve",
+       "p": [
+        [
+         -1.9,
+         6.205
+        ],
+        [
+         -1.633,
+         5.467
+        ],
+        [
+         -1.367,
+         4.801
+        ],
+        [
+         -1.1,
+         4.205
+        ],
+        [
+         -0.833,
+         3.681
+        ],
+        [
+         -0.567,
+         3.227
+        ],
+        [
+         -0.3,
+         2.845
+        ],
+        [
+         -0.033,
+         2.534
+        ],
+        [
+         0.233,
+         2.294
+        ],
+        [
+         0.5,
+         2.125
+        ],
+        [
+         0.767,
+         2.027
+        ],
+        [
+         1.033,
+         2.001
+        ],
+        [
+         1.3,
+         2.045
+        ],
+        [
+         1.567,
+         2.161
+        ],
+        [
+         1.833,
+         2.347
+        ],
+        [
+         2.1,
+         2.605
+        ],
+        [
+         2.367,
+         2.934
+        ],
+        [
+         2.633,
+         3.334
+        ],
+        [
+         2.9,
+         3.805
+        ],
+        [
+         3.167,
+         4.347
+        ],
+        [
+         3.433,
+         4.961
+        ],
+        [
+         3.7,
+         5.645
+        ],
+        [
+         3.967,
+         6.401
+        ],
+        [
+         4.233,
+         7.227
+        ],
+        [
+         4.5,
+         8.125
+        ]
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        -0.9,
+        -3.8
+       ],
+       "b": [
+        5,
+        8
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        3,
+        0
+       ],
+       "b": [
+        3,
+        4
+       ],
+       "dash": true
+      },
+      {
+       "t": "dot",
+       "at": [
+        3,
+        4
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        1,
+        0
+       ],
+       "s": "1",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        3,
+        0
+       ],
+       "s": "3",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        -2
+       ],
+       "s": "−2",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        -1.3,
+        6.9
+       ],
+       "s": "y = f(x)",
+       "pos": "n"
+      }
+     ],
+     "w": 230
+    },
+    "verify": "(x*(2*x-2)**2).diff(x).subs(x,3)",
+    "verifyTarget": "64"
+   },
+   {
+    "id": "att-2024-007",
+    "skillId": "att-round-solids",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Silindr o'q kesimining diagonali $20\\sqrt{3}$ ga teng va asos tekisligi bilan $60^\\circ$ li burchak tashkil qiladi. Silindr asosining radiusini toping.",
+     "ru": "Диагональ осевого сечения цилиндра равна $20\\sqrt{3}$ и образует с плоскостью основания угол $60^\\circ$. Найдите радиус основания цилиндра.",
+     "en": "The diagonal of the axial section of a cylinder is $20\\sqrt{3}$ and makes an angle of $60^\\circ$ with the base plane. Find the base radius."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$\\frac{15}{2}$"
+     },
+     {
+      "id": "B",
+      "text": "$5\\sqrt{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$15$"
+     },
+     {
+      "id": "D",
+      "text": "$10\\sqrt{3}$"
+     }
+    ],
+    "answer": "B",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "solutionSteps": {
+     "uz": [
+      "O'q kesimi — tomonlari $2R$ va $H$ bo'lgan to'g'ri to'rtburchak. Diagonal va $2R$ orasidagi burchak $60^\\circ$.",
+      "$2R=20\\sqrt{3}\\cos 60^\\circ=10\\sqrt{3}$",
+      "$R=5\\sqrt{3}$"
+     ],
+     "ru": [
+      "Осевое сечение — прямоугольник со сторонами $2R$ и $H$. Угол между диагональю и $2R$ равен $60^\\circ$.",
+      "$2R=20\\sqrt{3}\\cos 60^\\circ=10\\sqrt{3}$",
+      "$R=5\\sqrt{3}$"
+     ],
+     "en": [
+      "The axial section is a rectangle with sides $2R$ and $H$. The angle between the diagonal and $2R$ is $60^\\circ$.",
+      "$2R=20\\sqrt{3}\\cos 60^\\circ=10\\sqrt{3}$",
+      "$R=5\\sqrt{3}$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "O'q kesimidagi to'g'ri burchakli uchburchakni qarang.",
+      "ru": "Рассмотрите прямоугольный треугольник в осевом сечении.",
+      "en": "Look at the right triangle in the axial section."
+     },
+     {
+      "uz": "Asos diametri — $60^\\circ$ li burchakka yopishgan katet.",
+      "ru": "Диаметр основания — катет, прилежащий к углу $60^\\circ$.",
+      "en": "The diameter of the base is the leg adjacent to the $60^\\circ$ angle."
+     },
+     {
+      "uz": "$2R=20\\sqrt{3}\\cos 60^\\circ$",
+      "ru": "$2R=20\\sqrt{3}\\cos 60^\\circ$",
+      "en": "$2R=20\\sqrt{3}\\cos 60^\\circ$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:7"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "Silindr va o'q kesimining diagonali: 20√3, asos bilan 60°",
+      "ru": "Цилиндр и диагональ осевого сечения: 20√3, угол с основанием 60°",
+      "en": "Cylinder with the diagonal of its axial section: 20√3, at 60° to the base"
+     },
+     "items": [
+      {
+       "t": "arc",
+       "c": [
+        0,
+        3.464
+       ],
+       "rx": 1,
+       "ry": 0.28
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        0
+       ],
+       "rx": 1,
+       "ry": 0.28,
+       "from": 180,
+       "to": 360
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        0
+       ],
+       "rx": 1,
+       "ry": 0.28,
+       "from": 0,
+       "to": 180,
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1,
+        0
+       ],
+       "b": [
+        -1,
+        3.464
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        1,
+        0
+       ],
+       "b": [
+        1,
+        3.464
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1,
+        0
+       ],
+       "b": [
+        1,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1,
+        3.464
+       ],
+       "b": [
+        1,
+        3.464
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1,
+        0
+       ],
+       "b": [
+        1,
+        3.464
+       ],
+       "dash": true
+      },
+      {
+       "t": "angle",
+       "v": [
+        -1,
+        0
+       ],
+       "a": [
+        1,
+        0
+       ],
+       "b": [
+        1,
+        3.464
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        -0.25,
+        0.52
+       ],
+       "s": "60°"
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        1.732
+       ],
+       "s": "20√3",
+       "pos": "nw"
+      }
+     ],
+     "w": 180
+    },
+    "verify": "sqrt((20*sqrt(3))**2-(20*sqrt(3)*sin(pi/3))**2)/2",
+    "verifyTarget": "5*sqrt(3)"
+   },
+   {
+    "id": "att-2024-008",
+    "skillId": "att-triangles",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Burchak tomonlarini ikkita parallel to'g'ri chiziq kesadi. Ular burchakning bir tomonida uchidan boshlab $4$ va $2$ ga teng kesmalar ajratadi. Parallel to'g'ri chiziqlarning burchak ichidagi kesmalari $3$ va $x$. $x$ ni toping.",
+     "ru": "Стороны угла пересечены двумя параллельными прямыми. На одной стороне угла они отсекают, считая от вершины, отрезки $4$ и $2$. Отрезки параллельных прямых внутри угла равны $3$ и $x$. Найдите $x$.",
+     "en": "Two parallel lines cross the sides of an angle. On one side they cut off, counting from the vertex, segments $4$ and $2$. The parts of the parallel lines inside the angle are $3$ and $x$. Find $x$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$5$"
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$1{,}5$",
+       "ru": "$1{,}5$",
+       "en": "$1.5$"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$4{,}5$",
+       "ru": "$4{,}5$",
+       "en": "$4.5$"
+      }
+     },
+     {
+      "id": "D",
+      "text": "$6$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Parallel to'g'ri chiziqlar ikkita o'xshash uchburchak hosil qiladi; ularning burchak uchidan chiqqan mos tomonlari $4$ va $4+2=6$.",
+      "$\\frac{x}{3}=\\frac{6}{4}$",
+      "$x=3\\cdot\\frac{3}{2}=4{,}5$"
+     ],
+     "ru": [
+      "Параллельные прямые отсекают два подобных треугольника; их соответственные стороны от вершины угла равны $4$ и $4+2=6$.",
+      "$\\frac{x}{3}=\\frac{6}{4}$",
+      "$x=3\\cdot\\frac{3}{2}=4{,}5$"
+     ],
+     "en": [
+      "The parallel lines cut off two similar triangles; their corresponding sides from the vertex are $4$ and $4+2=6$.",
+      "$\\frac{x}{3}=\\frac{6}{4}$",
+      "$x=3\\cdot\\frac{3}{2}=4.5$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Chizmadagi ikki o'xshash uchburchakni toping.",
+      "ru": "Найдите на рисунке два подобных треугольника.",
+      "en": "Find two similar triangles in the figure."
+     },
+     {
+      "uz": "Katta uchburchakning tomoni $2$ emas, balki ikki kesmaning yig'indisi.",
+      "ru": "Сторона большего треугольника — не $2$, а сумма двух отрезков.",
+      "en": "The side of the larger triangle is not $2$ but the sum of both segments."
+     },
+     {
+      "uz": "$\\frac{x}{3}=\\frac{4+2}{4}$",
+      "ru": "$\\frac{x}{3}=\\frac{4+2}{4}$",
+      "en": "$\\frac{x}{3}=\\frac{4+2}{4}$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:8"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "Burchak va uni kesuvchi ikki parallel to'g'ri chiziq: 4 va 2 kesmalar, 3 va x kesmalar",
+      "ru": "Угол и две параллельные прямые: отрезки 4 и 2 на стороне, отрезки 3 и x на прямых",
+      "en": "An angle crossed by two parallel lines: segments 4 and 2 on a side, 3 and x on the lines"
+     },
+     "items": [
+      {
+       "t": "seg",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        6.8,
+        2.209
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        6.8,
+        -3.153
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        3.804,
+        1.9
+       ],
+       "b": [
+        3.804,
+        -2.4
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        5.706,
+        2.5
+       ],
+       "b": [
+        5.706,
+        -3.3
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        1.9,
+        0.62
+       ],
+       "s": "4",
+       "pos": "n"
+      },
+      {
+       "t": "text",
+       "at": [
+        4.75,
+        1.54
+       ],
+       "s": "2",
+       "pos": "n"
+      },
+      {
+       "t": "text",
+       "at": [
+        3.804,
+        -0.2
+       ],
+       "s": "3",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        5.706,
+        -0.4
+       ],
+       "s": "x",
+       "pos": "w"
+      }
+     ],
+     "w": 240
+    },
+    "verify": "solve(Eq(4*x,3*(4+2)),x)[0]",
+    "verifyTarget": "4.5"
+   },
+   {
+    "id": "att-2024-009",
+    "skillId": "att-triangles",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Ikki kesma $O$ nuqtada kesishadi va ikki uchburchak hosil qiladi. Birinchisi to'g'ri burchakli: gipotenuzasi $6$, $O$ ning qarshisidagi kateti $2\\sqrt{5}$. Ikkinchisining $O$ uchidan chiqqan tomonlari $6$ va $3$, uchinchi tomoni $x$. $x$ ni toping.",
+     "ru": "Два отрезка пересекаются в точке $O$ и образуют два треугольника. Первый прямоугольный: гипотенуза $6$, катет против угла $O$ равен $2\\sqrt{5}$. Во втором стороны, выходящие из $O$, равны $6$ и $3$, третья сторона $x$. Найдите $x$.",
+     "en": "Two segments meet at $O$ and form two triangles. The first is right-angled with hypotenuse $6$ and the leg opposite $O$ equal to $2\\sqrt{5}$. In the second the sides from $O$ are $6$ and $3$ and the third side is $x$. Find $x$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$\\sqrt{21}$"
+     },
+     {
+      "id": "B",
+      "text": "$3\\sqrt{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$3\\sqrt{5}$"
+     },
+     {
+      "id": "D",
+      "text": "$\\sqrt{69}$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Birinchi uchburchakning ikkinchi kateti: $\\sqrt{6^2-(2\\sqrt{5})^2}=\\sqrt{36-20}=4$, demak $\\cos O=\\frac{4}{6}=\\frac{2}{3}$.",
+      "Ikkinchi uchburchakning $O$ burchagi vertikal burchak, shuning uchun unga teng.",
+      "Kosinuslar teoremasi: $x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cdot\\frac{2}{3}=45-24=21$, $x=\\sqrt{21}$."
+     ],
+     "ru": [
+      "Второй катет первого треугольника: $\\sqrt{6^2-(2\\sqrt{5})^2}=\\sqrt{36-20}=4$, значит, $\\cos O=\\frac{4}{6}=\\frac{2}{3}$.",
+      "Угол $O$ второго треугольника вертикальный, поэтому он такой же.",
+      "Теорема косинусов: $x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cdot\\frac{2}{3}=45-24=21$, $x=\\sqrt{21}$."
+     ],
+     "en": [
+      "The other leg of the first triangle is $\\sqrt{6^2-(2\\sqrt{5})^2}=\\sqrt{36-20}=4$, so $\\cos O=\\frac{4}{6}=\\frac{2}{3}$.",
+      "The angle at $O$ in the second triangle is vertical to it, so it is equal.",
+      "By the cosine rule $x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cdot\\frac{2}{3}=45-24=21$, so $x=\\sqrt{21}$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Kesishuvchi kesmalar hosil qilgan vertikal burchaklar teng.",
+      "ru": "Вертикальные углы при пересечении отрезков равны.",
+      "en": "Vertical angles formed by the segments are equal."
+     },
+     {
+      "uz": "To'g'ri burchakli uchburchakdan burchak kosinusini toping, keyin kosinuslar teoremasini qo'llang.",
+      "ru": "Найдите косинус угла из прямоугольного треугольника, затем примените теорему косинусов.",
+      "en": "Find the cosine from the right triangle, then use the cosine rule."
+     },
+     {
+      "uz": "$x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cos O$",
+      "ru": "$x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cos O$",
+      "en": "$x^2=6^2+3^2-2\\cdot 6\\cdot 3\\cos O$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:9"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "O nuqtada kesishgan ikki kesma: o'ngda to'g'ri burchakli uchburchak (6 va 2√5), chapda tomonlari 6, 3 va x bo'lgan uchburchak",
+      "ru": "Два отрезка, пересекающиеся в O: справа прямоугольный треугольник (6 и 2√5), слева треугольник со сторонами 6, 3 и x",
+      "en": "Two segments meeting at O: a right triangle (6 and 2√5) on the right and a triangle with sides 6, 3 and x on the left"
+     },
+     "items": [
+      {
+       "t": "seg",
+       "a": [
+        -6,
+        0
+       ],
+       "b": [
+        4,
+        0
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        4,
+        4.472
+       ],
+       "b": [
+        -2,
+        -2.236
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        4,
+        0
+       ],
+       "b": [
+        4,
+        4.472
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        -6,
+        0
+       ],
+       "b": [
+        -2,
+        -2.236
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        4,
+        0
+       ],
+       "a": [
+        4,
+        4.472
+       ],
+       "b": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        0
+       ],
+       "s": "O",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        2,
+        2.236
+       ],
+       "s": "6",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        4,
+        1.7
+       ],
+       "s": "2√5",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        -3,
+        0
+       ],
+       "s": "6",
+       "pos": "n"
+      },
+      {
+       "t": "text",
+       "at": [
+        -1,
+        -1.118
+       ],
+       "s": "3",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        -4,
+        -1.118
+       ],
+       "s": "x",
+       "pos": "sw"
+      }
+     ],
+     "w": 280
+    },
+    "verify": "sqrt((-6+2)**2+(sqrt(5))**2)",
+    "verifyTarget": "sqrt(21)"
+   },
+   {
+    "id": "att-2024-010",
+    "skillId": "att-round-solids",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Kesik konusning balandligi $63$, yasovchisi $65$, yon sirtining yuzi $2600\\pi$. Katta va kichik asoslarining radiuslari $R$ va $r$ ni toping.",
+     "ru": "Высота усечённого конуса $63$, образующая $65$, площадь боковой поверхности $2600\\pi$. Найдите радиусы большего и меньшего оснований $R$ и $r$.",
+     "en": "A truncated cone has height $63$, slant height $65$ and lateral area $2600\\pi$. Find the radii $R$ and $r$ of the larger and the smaller base."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$R=28,\\ r=12$"
+     },
+     {
+      "id": "B",
+      "text": "$R=26,\\ r=14$"
+     },
+     {
+      "id": "C",
+      "text": "$R=30,\\ r=14$"
+     },
+     {
+      "id": "D",
+      "text": "$R=24,\\ r=16$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "O'q kesimidagi to'g'ri burchakli uchburchakdan: $R-r=\\sqrt{65^2-63^2}=\\sqrt{256}=16$.",
+      "Yon sirt: $\\pi(R+r)l=2600\\pi$, demak $R+r=\\frac{2600}{65}=40$.",
+      "$R=\\frac{40+16}{2}=28,\\quad r=\\frac{40-16}{2}=12$"
+     ],
+     "ru": [
+      "Из прямоугольного треугольника в осевом сечении: $R-r=\\sqrt{65^2-63^2}=\\sqrt{256}=16$.",
+      "Боковая поверхность: $\\pi(R+r)l=2600\\pi$, значит, $R+r=\\frac{2600}{65}=40$.",
+      "$R=\\frac{40+16}{2}=28,\\quad r=\\frac{40-16}{2}=12$"
+     ],
+     "en": [
+      "From the right triangle in the axial section $R-r=\\sqrt{65^2-63^2}=\\sqrt{256}=16$.",
+      "The lateral area is $\\pi(R+r)l=2600\\pi$, so $R+r=\\frac{2600}{65}=40$.",
+      "$R=\\frac{40+16}{2}=28,\\quad r=\\frac{40-16}{2}=12$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$R-r$ va $R+r$ ni alohida toping.",
+      "ru": "Найдите отдельно $R-r$ и $R+r$.",
+      "en": "Find $R-r$ and $R+r$ separately."
+     },
+     {
+      "uz": "Yon sirt formulasi: $S=\\pi(R+r)l$; balandlik, yasovchi va $R-r$ Pifagor teoremasi bilan bog'langan.",
+      "ru": "Формула боковой поверхности: $S=\\pi(R+r)l$; высота, образующая и $R-r$ связаны теоремой Пифагора.",
+      "en": "Lateral area: $S=\\pi(R+r)l$; the height, the slant height and $R-r$ are linked by the Pythagorean theorem."
+     },
+     {
+      "uz": "$R-r=\\sqrt{65^2-63^2},\\quad R+r=2600:65$",
+      "ru": "$R-r=\\sqrt{65^2-63^2},\\quad R+r=2600:65$",
+      "en": "$R-r=\\sqrt{65^2-63^2},\\quad R+r=2600:65$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:10",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "Kesik konus: balandligi 63, yasovchisi 65",
+      "ru": "Усечённый конус: высота 63, образующая 65",
+      "en": "Truncated cone with height 63 and slant height 65"
+     },
+     "items": [
+      {
+       "t": "arc",
+       "c": [
+        0,
+        0
+       ],
+       "rx": 2.8,
+       "ry": 0.6,
+       "from": 180,
+       "to": 360
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        0
+       ],
+       "rx": 2.8,
+       "ry": 0.6,
+       "from": 0,
+       "to": 180,
+       "dash": true
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        6.3
+       ],
+       "rx": 1.2,
+       "ry": 0.26
+      },
+      {
+       "t": "seg",
+       "a": [
+        -2.8,
+        0
+       ],
+       "b": [
+        -1.2,
+        6.3
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        2.8,
+        0
+       ],
+       "b": [
+        1.2,
+        6.3
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        1.2,
+        6.3
+       ],
+       "b": [
+        1.2,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        2.8,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        6.3
+       ],
+       "b": [
+        1.2,
+        6.3
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        1.2,
+        0
+       ],
+       "a": [
+        1.2,
+        6.3
+       ],
+       "b": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        1.2,
+        3.1
+       ],
+       "s": "63",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        2,
+        3.15
+       ],
+       "s": "65",
+       "pos": "e"
+      },
+      {
+       "t": "text",
+       "at": [
+        1.9,
+        -0.55
+       ],
+       "s": "R",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        0.6,
+        6.5
+       ],
+       "s": "r",
+       "pos": "n"
+      }
+     ],
+     "w": 190
+    },
+    "verify": "(lambda r: 100*(r+16)+r)(solve(Eq((2*r+sqrt(65**2-63**2))*65,2600),r)[0])",
+    "verifyTarget": "2812"
+   },
+   {
+    "id": "att-2024-011",
+    "skillId": "att-equations",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Tenglamalar sistemasini yeching: $\\begin{cases}3x+2y=720\\\\ 2x+2y=600\\end{cases}$",
+     "ru": "Решите систему уравнений: $\\begin{cases}3x+2y=720\\\\ 2x+2y=600\\end{cases}$",
+     "en": "Solve the system of equations $\\begin{cases}3x+2y=720\\\\ 2x+2y=600\\end{cases}$"
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "$(180; 120)$",
+       "ru": "$(180; 120)$",
+       "en": "$(180, 120)$"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$(120; 180)$",
+       "ru": "$(120; 180)$",
+       "en": "$(120, 180)$"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$(140; 160)$",
+       "ru": "$(140; 160)$",
+       "en": "$(140, 160)$"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "$(100; 200)$",
+       "ru": "$(100; 200)$",
+       "en": "$(100, 200)$"
+      }
+     }
+    ],
+    "answer": "B",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Birinchi tenglamadan ikkinchisini ayiramiz: $x=720-600=120$.",
+      "$2\\cdot 120+2y=600,\\quad 2y=360,\\quad y=180$",
+      "Tekshirish: $3\\cdot 120+2\\cdot 180=360+360=720$. Javob: $(120; 180)$."
+     ],
+     "ru": [
+      "Вычтем из первого уравнения второе: $x=720-600=120$.",
+      "$2\\cdot 120+2y=600,\\quad 2y=360,\\quad y=180$",
+      "Проверка: $3\\cdot 120+2\\cdot 180=360+360=720$. Ответ: $(120; 180)$."
+     ],
+     "en": [
+      "Subtract the second equation from the first: $x=720-600=120$.",
+      "$2\\cdot 120+2y=600,\\quad 2y=360,\\quad y=180$",
+      "Check: $3\\cdot 120+2\\cdot 180=360+360=720$. Answer: $(120, 180)$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Ikkala tenglamada $2y$ bor — undan foydalaning.",
+      "ru": "В обоих уравнениях есть $2y$ — воспользуйтесь этим.",
+      "en": "Both equations contain $2y$ — use this."
+     },
+     {
+      "uz": "Bir tenglamadan ikkinchisini ayiring.",
+      "ru": "Вычтите одно уравнение из другого.",
+      "en": "Subtract one equation from the other."
+     },
+     {
+      "uz": "$x=720-600,\\quad y=300-x$",
+      "ru": "$x=720-600,\\quad y=300-x$",
+      "en": "$x=720-600,\\quad y=300-x$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:11"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "1000*((720*2-600*2)/Integer(3*2-2*2))+(3*600-2*720)/Integer(2)",
+    "verifyTarget": "120180"
+   },
+   {
+    "id": "att-2024-012",
+    "skillId": "att-triangles",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$ABC$ uchburchakda $AB=8\\sqrt{2}$, $BC=10$, $\\angle A=45^\\circ$ va $C$ burchak o'tmas. Uchburchakning yuzini toping.",
+     "ru": "В треугольнике $ABC$ $AB=8\\sqrt{2}$, $BC=10$, $\\angle A=45^\\circ$, угол $C$ тупой. Найдите площадь треугольника.",
+     "en": "In triangle $ABC$ we have $AB=8\\sqrt{2}$, $BC=10$, $\\angle A=45^\\circ$ and the angle $C$ is obtuse. Find the area of the triangle."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$56$"
+     },
+     {
+      "id": "B",
+      "text": "$16$"
+     },
+     {
+      "id": "C",
+      "text": "$8$"
+     },
+     {
+      "id": "D",
+      "text": "$24$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$B$ dan $AC$ to'g'ri chiziqqa $BH$ balandlik tushiramiz. $\\angle A=45^\\circ$, demak $BH=AH=8\\sqrt{2}\\sin 45^\\circ=8$.",
+      "$CH=\\sqrt{BC^2-BH^2}=\\sqrt{100-64}=6$",
+      "$C$ burchak o'tmas, shuning uchun $H$ nuqta $AC$ ning davomida: $AC=AH-CH=8-6=2$.",
+      "$S=\\frac{1}{2}AC\\cdot BH=\\frac{1}{2}\\cdot 2\\cdot 8=8$"
+     ],
+     "ru": [
+      "Опустим из $B$ высоту $BH$ на прямую $AC$. $\\angle A=45^\\circ$, поэтому $BH=AH=8\\sqrt{2}\\sin 45^\\circ=8$.",
+      "$CH=\\sqrt{BC^2-BH^2}=\\sqrt{100-64}=6$",
+      "Угол $C$ тупой, поэтому $H$ лежит на продолжении $AC$: $AC=AH-CH=8-6=2$.",
+      "$S=\\frac{1}{2}AC\\cdot BH=\\frac{1}{2}\\cdot 2\\cdot 8=8$"
+     ],
+     "en": [
+      "Drop the height $BH$ from $B$ to the line $AC$. As $\\angle A=45^\\circ$, $BH=AH=8\\sqrt{2}\\sin 45^\\circ=8$.",
+      "$CH=\\sqrt{BC^2-BH^2}=\\sqrt{100-64}=6$",
+      "The angle $C$ is obtuse, so $H$ lies on the extension of $AC$: $AC=AH-CH=8-6=2$.",
+      "$S=\\frac{1}{2}AC\\cdot BH=\\frac{1}{2}\\cdot 2\\cdot 8=8$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$B$ uchdan balandlik tushiring. $C$ burchak o'tmas bo'lsa, u qayerga tushadi?",
+      "ru": "Проведите высоту из $B$. Куда она попадает, если угол $C$ тупой?",
+      "en": "Draw the height from $B$. Where does it fall if the angle $C$ is obtuse?"
+     },
+     {
+      "uz": "$45^\\circ$ li burchakdan balandlikni, Pifagor teoremasidan $CH$ ni toping.",
+      "ru": "Высоту найдите из угла $45^\\circ$, а $CH$ — по теореме Пифагора.",
+      "en": "Find the height from the $45^\\circ$ angle and $CH$ from the Pythagorean theorem."
+     },
+     {
+      "uz": "$AC=AH-CH,\\quad S=\\frac{1}{2}AC\\cdot BH$",
+      "ru": "$AC=AH-CH,\\quad S=\\frac{1}{2}AC\\cdot BH$",
+      "en": "$AC=AH-CH,\\quad S=\\frac{1}{2}AC\\cdot BH$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:12",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "ABC uchburchak: AB = 8√2, BC = 10, A burchak 45°, C burchak o'tmas",
+      "ru": "Треугольник ABC: AB = 8√2, BC = 10, угол A равен 45°, угол C тупой",
+      "en": "Triangle ABC with AB = 8√2, BC = 10, angle A of 45° and obtuse angle C"
+     },
+     "items": [
+      {
+       "t": "poly",
+       "p": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         8
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "t": "angle",
+       "v": [
+        0,
+        0
+       ],
+       "a": [
+        2,
+        0
+       ],
+       "b": [
+        8,
+        8
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        0
+       ],
+       "s": "A",
+       "pos": "sw"
+      },
+      {
+       "t": "text",
+       "at": [
+        8,
+        8
+       ],
+       "s": "B",
+       "pos": "ne"
+      },
+      {
+       "t": "text",
+       "at": [
+        2,
+        0
+       ],
+       "s": "C",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        4,
+        4
+       ],
+       "s": "8√2",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        5,
+        4
+       ],
+       "s": "10",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        1.4,
+        0.5
+       ],
+       "s": "45°"
+      }
+     ],
+     "w": 230
+    },
+    "verify": "min(solve(c**2-16*c+128-100,c))*8*sqrt(2)*sin(pi/4)/2",
+    "verifyTarget": "8"
+   },
+   {
+    "id": "att-2024-013",
+    "skillId": "att-quadrilaterals",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Mulohazalarning to'g'ri yoki noto'g'riligini aniqlang:\n1) o'xshash ko'pburchaklar perimetrlarining nisbati mos tomonlar nisbatiga teng: $\\frac{P_1}{P_2}=\\frac{a_1}{a_2}$;\n2) muntazam piramidaning yon sirti $S=p\\cdot l$, bunda $p$ — asosning yarim perimetri, $l$ — yon qirra;\n3) tomoni $a$ bo'lgan muntazam $n$ burchakka ichki chizilgan aylana radiusi $r=\\frac{a}{2\\operatorname{tg}\\frac{360^\\circ}{n}}$.",
+     "ru": "Определите, верны ли утверждения:\n1) отношение периметров подобных многоугольников равно отношению соответственных сторон: $\\frac{P_1}{P_2}=\\frac{a_1}{a_2}$;\n2) боковая поверхность правильной пирамиды $S=p\\cdot l$, где $p$ — полупериметр основания, $l$ — боковое ребро;\n3) радиус окружности, вписанной в правильный $n$-угольник со стороной $a$, равен $r=\\frac{a}{2\\operatorname{tg}\\frac{360^\\circ}{n}}$.",
+     "en": "Decide whether each statement is true:\n1) the ratio of the perimeters of similar polygons equals the ratio of corresponding sides: $\\frac{P_1}{P_2}=\\frac{a_1}{a_2}$;\n2) the lateral area of a regular pyramid is $S=p\\cdot l$, where $p$ is the semiperimeter of the base and $l$ is the lateral edge;\n3) the inradius of a regular $n$-gon with side $a$ is $r=\\frac{a}{2\\tan\\frac{360^\\circ}{n}}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — noto'g'ri, 3 — to'g'ri",
+       "ru": "1 — верно, 2 — неверно, 3 — верно",
+       "en": "1 — true, 2 — false, 3 — true"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — to'g'ri, 3 — to'g'ri",
+       "ru": "1 — верно, 2 — верно, 3 — верно",
+       "en": "1 — true, 2 — true, 3 — true"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — noto'g'ri, 3 — noto'g'ri",
+       "ru": "1 — верно, 2 — неверно, 3 — неверно",
+       "en": "1 — true, 2 — false, 3 — false"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — to'g'ri, 3 — noto'g'ri",
+       "ru": "1 — верно, 2 — верно, 3 — неверно",
+       "en": "1 — true, 2 — true, 3 — false"
+      }
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "1) O'xshash ko'pburchaklarda har bir tomon $k$ marta o'zgaradi, demak perimetr ham $k$ marta o'zgaradi. To'g'ri.",
+      "2) Yon yoqning yuzi $\\frac{1}{2}ah$, bunda $h$ — apofema. $S=p\\cdot h$ bo'ladi, yon qirra apofemadan uzun. Noto'g'ri.",
+      "3) Markazdan tomonga tushirilgan perpendikulyar va radius orasidagi burchak $\\frac{180^\\circ}{n}$, demak $r=\\frac{a}{2\\operatorname{tg}\\frac{180^\\circ}{n}}$. Noto'g'ri."
+     ],
+     "ru": [
+      "1) В подобных многоугольниках каждая сторона изменяется в $k$ раз, значит, и периметр — в $k$ раз. Верно.",
+      "2) Площадь боковой грани $\\frac{1}{2}ah$, где $h$ — апофема. Поэтому $S=p\\cdot h$, а боковое ребро длиннее апофемы. Неверно.",
+      "3) Угол между перпендикуляром из центра к стороне и радиусом равен $\\frac{180^\\circ}{n}$, поэтому $r=\\frac{a}{2\\operatorname{tg}\\frac{180^\\circ}{n}}$. Неверно."
+     ],
+     "en": [
+      "1) In similar polygons every side changes by the factor $k$, so the perimeter does too. True.",
+      "2) The area of a lateral face is $\\frac{1}{2}ah$, where $h$ is the slant height of the face. So $S=p\\cdot h$, and the lateral edge is longer than $h$. False.",
+      "3) The angle between the perpendicular from the centre to a side and the radius is $\\frac{180^\\circ}{n}$, so $r=\\frac{a}{2\\tan\\frac{180^\\circ}{n}}$. False."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Formuladagi har bir belgi nimani bildirishiga e'tibor bering.",
+      "ru": "Обратите внимание, что означает каждая буква в формуле.",
+      "en": "Pay attention to what each letter in the formulas means."
+     },
+     {
+      "uz": "3-formulani kvadratda ($n=4$, $r=\\frac{a}{2}$) sinab ko'ring.",
+      "ru": "Проверьте формулу 3 на квадрате ($n=4$, $r=\\frac{a}{2}$).",
+      "en": "Test formula 3 on a square ($n=4$, $r=\\frac{a}{2}$)."
+     },
+     {
+      "uz": "Muntazam piramida: yon sirt = yarim perimetr × apofema; $n$ burchak: $r=\\frac{a}{2\\operatorname{tg}(180^\\circ:n)}$.",
+      "ru": "Правильная пирамида: боковая поверхность = полупериметр × апофема; $n$-угольник: $r=\\frac{a}{2\\operatorname{tg}(180^\\circ:n)}$.",
+      "en": "Regular pyramid: lateral area = semiperimeter × slant height of a face; $n$-gon: $r=\\frac{a}{2\\tan(180^\\circ:n)}$."
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:13"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified"
+   },
+   {
+    "id": "att-2024-014",
+    "skillId": "att-integral",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Chizmada $[-2; 2]$ kesmada $y=f(x)$ grafigi va $Ox$ o'qi bilan chegaralangan sohalar yuzlari belgilangan: $S_1=6$, $S_3=5$, $S_4=1$. $\\int_0^2 x\\cdot f(x^2-2)dx=9$ bo'lsa, $S_2$ ni toping.",
+     "ru": "На рисунке обозначены площади областей между графиком $y=f(x)$ и осью $Ox$ на отрезке $[-2; 2]$: $S_1=6$, $S_3=5$, $S_4=1$. Найдите $S_2$, если $\\int_0^2 x\\cdot f(x^2-2)dx=9$.",
+     "en": "The figure shows the areas of the regions between the graph of $y=f(x)$ and the $x$-axis on $[-2, 2]$: $S_1=6$, $S_3=5$, $S_4=1$. If $\\int_0^2 x\\cdot f(x^2-2)dx=9$, find $S_2$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$6$"
+     },
+     {
+      "id": "B",
+      "text": "$10$"
+     },
+     {
+      "id": "C",
+      "text": "$7$"
+     },
+     {
+      "id": "D",
+      "text": "$8$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$t=x^2-2$, $dt=2x\\,dx$; $x=0$ da $t=-2$, $x=2$ da $t=2$: $\\int_0^2 x f(x^2-2)dx=\\frac{1}{2}\\int_{-2}^{2}f(t)dt$.",
+      "$\\int_{-2}^{2}f(t)dt=2\\cdot 9=18$",
+      "$Ox$ dan yuqoridagi yuzlar musbat, pastdagisi manfiy ishora bilan kiradi: $S_1+S_2+S_3-S_4=18$.",
+      "$6+S_2+5-1=18,\\quad S_2=8$"
+     ],
+     "ru": [
+      "$t=x^2-2$, $dt=2x\\,dx$; при $x=0$ $t=-2$, при $x=2$ $t=2$: $\\int_0^2 x f(x^2-2)dx=\\frac{1}{2}\\int_{-2}^{2}f(t)dt$.",
+      "$\\int_{-2}^{2}f(t)dt=2\\cdot 9=18$",
+      "Площади выше $Ox$ входят со знаком плюс, ниже — со знаком минус: $S_1+S_2+S_3-S_4=18$.",
+      "$6+S_2+5-1=18,\\quad S_2=8$"
+     ],
+     "en": [
+      "$t=x^2-2$, $dt=2x\\,dx$; $x=0$ gives $t=-2$ and $x=2$ gives $t=2$: $\\int_0^2 x f(x^2-2)dx=\\frac{1}{2}\\int_{-2}^{2}f(t)dt$.",
+      "$\\int_{-2}^{2}f(t)dt=2\\cdot 9=18$",
+      "Areas above the axis enter with a plus sign and the one below with a minus sign: $S_1+S_2+S_3-S_4=18$.",
+      "$6+S_2+5-1=18,\\quad S_2=8$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Integralda $x^2-2$ ni yangi o'zgaruvchi bilan almashtiring.",
+      "ru": "Замените в интеграле $x^2-2$ новой переменной.",
+      "en": "Replace $x^2-2$ in the integral by a new variable."
+     },
+     {
+      "uz": "$Ox$ o'qidan pastdagi soha integralga qanday ishora bilan kiradi?",
+      "ru": "С каким знаком входит в интеграл область ниже оси $Ox$?",
+      "en": "With what sign does the region below the axis enter the integral?"
+     },
+     {
+      "uz": "$\\frac{1}{2}(S_1+S_2+S_3-S_4)=9$",
+      "ru": "$\\frac{1}{2}(S_1+S_2+S_3-S_4)=9$",
+      "en": "$\\frac{1}{2}(S_1+S_2+S_3-S_4)=9$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:14"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "y = f(x) grafigi −2 dan 2 gacha: S₁, S₂, S₃ sohalar o'qdan yuqorida, S₄ soha 1 va 2 orasida pastda",
+      "ru": "График y = f(x) от −2 до 2: области S₁, S₂, S₃ выше оси, S₄ — ниже оси между 1 и 2",
+      "en": "Graph y = f(x) from −2 to 2: regions S₁, S₂, S₃ above the axis and S₄ below it between 1 and 2"
+     },
+     "items": [
+      {
+       "t": "curve",
+       "p": [
+        [
+         -2,
+         0
+        ],
+        [
+         -1.9,
+         0.509
+        ],
+        [
+         -1.8,
+         0.958
+        ],
+        [
+         -1.7,
+         1.349
+        ],
+        [
+         -1.6,
+         1.685
+        ],
+        [
+         -1.5,
+         1.969
+        ],
+        [
+         -1.4,
+         2.203
+        ],
+        [
+         -1.3,
+         2.391
+        ],
+        [
+         -1.2,
+         2.534
+        ],
+        [
+         -1.1,
+         2.637
+        ],
+        [
+         -1,
+         2.7
+        ],
+        [
+         -0.9,
+         2.727
+        ],
+        [
+         -0.8,
+         2.722
+        ],
+        [
+         -0.7,
+         2.685
+        ],
+        [
+         -0.6,
+         2.621
+        ],
+        [
+         -0.5,
+         2.531
+        ],
+        [
+         -0.4,
+         2.419
+        ],
+        [
+         -0.3,
+         2.287
+        ],
+        [
+         -0.2,
+         2.138
+        ],
+        [
+         -0.1,
+         1.975
+        ],
+        [
+         0,
+         1.8
+        ],
+        [
+         0.1,
+         1.616
+        ],
+        [
+         0.2,
+         1.426
+        ],
+        [
+         0.3,
+         1.232
+        ],
+        [
+         0.4,
+         1.037
+        ],
+        [
+         0.5,
+         0.844
+        ],
+        [
+         0.6,
+         0.655
+        ],
+        [
+         0.7,
+         0.474
+        ],
+        [
+         0.8,
+         0.302
+        ],
+        [
+         0.9,
+         0.144
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1.1,
+         -0.126
+        ],
+        [
+         1.2,
+         -0.23
+        ],
+        [
+         1.3,
+         -0.312
+        ],
+        [
+         1.4,
+         -0.367
+        ],
+        [
+         1.5,
+         -0.394
+        ],
+        [
+         1.6,
+         -0.389
+        ],
+        [
+         1.7,
+         -0.35
+        ],
+        [
+         1.8,
+         -0.274
+        ],
+        [
+         1.9,
+         -0.158
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "shade": true
+      },
+      {
+       "t": "axes",
+       "x": [
+        -2.6,
+        2.8
+       ],
+       "y": [
+        -1,
+        3.6
+       ]
+      },
+      {
+       "t": "curve",
+       "p": [
+        [
+         -2,
+         0
+        ],
+        [
+         -1.9,
+         0.509
+        ],
+        [
+         -1.8,
+         0.958
+        ],
+        [
+         -1.7,
+         1.349
+        ],
+        [
+         -1.6,
+         1.685
+        ],
+        [
+         -1.5,
+         1.969
+        ],
+        [
+         -1.4,
+         2.203
+        ],
+        [
+         -1.3,
+         2.391
+        ],
+        [
+         -1.2,
+         2.534
+        ],
+        [
+         -1.1,
+         2.637
+        ],
+        [
+         -1,
+         2.7
+        ],
+        [
+         -0.9,
+         2.727
+        ],
+        [
+         -0.8,
+         2.722
+        ],
+        [
+         -0.7,
+         2.685
+        ],
+        [
+         -0.6,
+         2.621
+        ],
+        [
+         -0.5,
+         2.531
+        ],
+        [
+         -0.4,
+         2.419
+        ],
+        [
+         -0.3,
+         2.287
+        ],
+        [
+         -0.2,
+         2.138
+        ],
+        [
+         -0.1,
+         1.975
+        ],
+        [
+         0,
+         1.8
+        ],
+        [
+         0.1,
+         1.616
+        ],
+        [
+         0.2,
+         1.426
+        ],
+        [
+         0.3,
+         1.232
+        ],
+        [
+         0.4,
+         1.037
+        ],
+        [
+         0.5,
+         0.844
+        ],
+        [
+         0.6,
+         0.655
+        ],
+        [
+         0.7,
+         0.474
+        ],
+        [
+         0.8,
+         0.302
+        ],
+        [
+         0.9,
+         0.144
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1.1,
+         -0.126
+        ],
+        [
+         1.2,
+         -0.23
+        ],
+        [
+         1.3,
+         -0.312
+        ],
+        [
+         1.4,
+         -0.367
+        ],
+        [
+         1.5,
+         -0.394
+        ],
+        [
+         1.6,
+         -0.389
+        ],
+        [
+         1.7,
+         -0.35
+        ],
+        [
+         1.8,
+         -0.274
+        ],
+        [
+         1.9,
+         -0.158
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1,
+        0
+       ],
+       "b": [
+        -1,
+        2.7
+       ],
+       "dash": true
+      },
+      {
+       "t": "text",
+       "at": [
+        -2,
+        0
+       ],
+       "s": "−2",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        1,
+        0
+       ],
+       "s": "1",
+       "pos": "sw"
+      },
+      {
+       "t": "text",
+       "at": [
+        2,
+        0
+       ],
+       "s": "2",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        -1.35,
+        0.85
+       ],
+       "s": "S₁"
+      },
+      {
+       "t": "text",
+       "at": [
+        -0.5,
+        1.1
+       ],
+       "s": "S₂"
+      },
+      {
+       "t": "text",
+       "at": [
+        0.35,
+        0.6
+       ],
+       "s": "S₃"
+      },
+      {
+       "t": "text",
+       "at": [
+        1.55,
+        -0.45
+       ],
+       "s": "S₄",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        0.1,
+        2.4
+       ],
+       "s": "y = f(x)",
+       "pos": "ne"
+      }
+     ],
+     "w": 300
+    },
+    "verify": "solve(Eq(Rational(1,2)*(6+s+5-1),9),s)[0]",
+    "verifyTarget": "8"
+   },
+   {
+    "id": "att-2024-015",
+    "skillId": "att-integral",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$y'=2\\sqrt{y}$ differensial tenglamaning $y(1)=4$ boshlang'ich shartni qanoatlantiruvchi yechimini toping ($x\\ge -1$).",
+     "ru": "Найдите решение дифференциального уравнения $y'=2\\sqrt{y}$, удовлетворяющее условию $y(1)=4$ ($x\\ge -1$).",
+     "en": "Find the solution of the differential equation $y'=2\\sqrt{y}$ that satisfies $y(1)=4$ ($x\\ge -1$)."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$y=x^2+3$"
+     },
+     {
+      "id": "B",
+      "text": "$y=4x^2$"
+     },
+     {
+      "id": "C",
+      "text": "$y=(x+3)^2$"
+     },
+     {
+      "id": "D",
+      "text": "$y=(x+1)^2$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "O'zgaruvchilarni ajratamiz: $\\frac{dy}{2\\sqrt{y}}=dx$.",
+      "Integrallaymiz: $\\sqrt{y}=x+C$.",
+      "Shartdan: $\\sqrt{4}=1+C$, $C=1$. Demak $y=(x+1)^2$.",
+      "Tekshirish: $y'=2(x+1)=2\\sqrt{y}$ ($x\\ge -1$)."
+     ],
+     "ru": [
+      "Разделяем переменные: $\\frac{dy}{2\\sqrt{y}}=dx$.",
+      "Интегрируем: $\\sqrt{y}=x+C$.",
+      "Из условия: $\\sqrt{4}=1+C$, $C=1$. Значит, $y=(x+1)^2$.",
+      "Проверка: $y'=2(x+1)=2\\sqrt{y}$ ($x\\ge -1$)."
+     ],
+     "en": [
+      "Separate the variables: $\\frac{dy}{2\\sqrt{y}}=dx$.",
+      "Integrate: $\\sqrt{y}=x+C$.",
+      "From the condition $\\sqrt{4}=1+C$, so $C=1$ and $y=(x+1)^2$.",
+      "Check: $y'=2(x+1)=2\\sqrt{y}$ for $x\\ge -1$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$y$ li ifodalarni bir tomonga, $x$ li ifodalarni ikkinchi tomonga o'tkazing.",
+      "ru": "Соберите всё с $y$ в одной части, с $x$ — в другой.",
+      "en": "Collect everything with $y$ on one side and with $x$ on the other."
+     },
+     {
+      "uz": "$(\\sqrt{y})'=\\frac{1}{2\\sqrt{y}}$ ekanidan foydalaning.",
+      "ru": "Используйте $(\\sqrt{y})'=\\frac{1}{2\\sqrt{y}}$.",
+      "en": "Use $(\\sqrt{y})'=\\frac{1}{2\\sqrt{y}}$."
+     },
+     {
+      "uz": "$\\sqrt{y}=x+C,\\quad\\sqrt{4}=1+C$",
+      "ru": "$\\sqrt{y}=x+C,\\quad\\sqrt{4}=1+C$",
+      "en": "$\\sqrt{y}=x+C,\\quad\\sqrt{4}=1+C$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:15"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "((x+[c for c in solve((1+c)**2-4,c) if 1+c>0][0])**2).subs(x,2)",
+    "verifyTarget": "9"
+   },
+   {
+    "id": "att-2024-016",
+    "skillId": "att-numbers",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$x$ va $y$ natural sonlar uchun $x+y=150$ va $\\text{EKUB}(x; y)=30$. $xy$ ning eng katta qiymatini toping.",
+     "ru": "Для натуральных чисел $x$ и $y$ верно $x+y=150$ и $\\text{НОД}(x; y)=30$. Найдите наибольшее значение $xy$.",
+     "en": "Natural numbers $x$ and $y$ satisfy $x+y=150$ and $\\gcd(x, y)=30$. Find the greatest value of $xy$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$3600$"
+     },
+     {
+      "id": "B",
+      "text": "$4500$"
+     },
+     {
+      "id": "C",
+      "text": "$5400$"
+     },
+     {
+      "id": "D",
+      "text": "$5625$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$x=30m$, $y=30n$, bunda $m$ va $n$ o'zaro tub. $30(m+n)=150$, $m+n=5$.",
+      "Juftliklar: $(1; 4)$ — $xy=30\\cdot 120=3600$; $(2; 3)$ — $xy=60\\cdot 90=5400$.",
+      "Eng katta qiymat $5400$."
+     ],
+     "ru": [
+      "$x=30m$, $y=30n$, где $m$ и $n$ взаимно просты. $30(m+n)=150$, $m+n=5$.",
+      "Пары: $(1; 4)$ — $xy=30\\cdot 120=3600$; $(2; 3)$ — $xy=60\\cdot 90=5400$.",
+      "Наибольшее значение $5400$."
+     ],
+     "en": [
+      "$x=30m$, $y=30n$ with $m$, $n$ coprime. $30(m+n)=150$, so $m+n=5$.",
+      "The pairs are $(1, 4)$ with $xy=30\\cdot 120=3600$ and $(2, 3)$ with $xy=60\\cdot 90=5400$.",
+      "The greatest value is $5400$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Ikkala son ham $30$ ga bo'linadi: ularni $30m$ va $30n$ deb yozing.",
+      "ru": "Оба числа делятся на $30$: запишите их как $30m$ и $30n$.",
+      "en": "Both numbers are divisible by $30$: write them as $30m$ and $30n$."
+     },
+     {
+      "uz": "$m+n$ ni toping va o'zaro tub juftliklarni ko'rib chiqing.",
+      "ru": "Найдите $m+n$ и переберите взаимно простые пары.",
+      "en": "Find $m+n$ and go through the coprime pairs."
+     },
+     {
+      "uz": "$xy=900mn,\\quad m+n=5$",
+      "ru": "$xy=900mn,\\quad m+n=5$",
+      "en": "$xy=900mn,\\quad m+n=5$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:16"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "max([x*(150-x) for x in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75] if Integer(x).gcd(150-x)==30])",
+    "verifyTarget": "5400"
+   },
+   {
+    "id": "att-2024-017",
+    "skillId": "att-polyhedra",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Muntazam uchburchakli piramidaga konus ichki chizilgan: konus asosi piramida asosiga ichki chizilgan doira, uchi piramida uchi bilan ustma-ust. Konus asosining radiusi $3$, o'q kesimining uchidagi burchagi $60^\\circ$. Piramida hajmini toping.",
+     "ru": "В правильную треугольную пирамиду вписан конус: его основание — круг, вписанный в основание пирамиды, а вершина совпадает с вершиной пирамиды. Радиус основания конуса $3$, угол при вершине осевого сечения $60^\\circ$. Найдите объём пирамиды.",
+     "en": "A cone is inscribed in a regular triangular pyramid: its base is the circle inscribed in the base of the pyramid and the vertices coincide. The base radius of the cone is $3$ and the apex angle of its axial section is $60^\\circ$. Find the volume of the pyramid."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$81$"
+     },
+     {
+      "id": "B",
+      "text": "$54$"
+     },
+     {
+      "id": "C",
+      "text": "$27$"
+     },
+     {
+      "id": "D",
+      "text": "$243$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Konusning o'q kesimi — burchagi $60^\\circ$ bo'lgan teng yonli uchburchak, yarim burchagi $30^\\circ$: $H=3\\operatorname{ctg} 30^\\circ=3\\sqrt{3}$.",
+      "Asos — ichki chizilgan aylana radiusi $r=\\frac{a\\sqrt{3}}{6}=3$ bo'lgan muntazam uchburchak: $a=6\\sqrt{3}$.",
+      "$S=\\frac{a^2\\sqrt{3}}{4}=\\frac{108\\sqrt{3}}{4}=27\\sqrt{3}$",
+      "$V=\\frac{1}{3}SH=\\frac{1}{3}\\cdot 27\\sqrt{3}\\cdot 3\\sqrt{3}=81$"
+     ],
+     "ru": [
+      "Осевое сечение конуса — равнобедренный треугольник с углом $60^\\circ$, половина угла $30^\\circ$: $H=3\\operatorname{ctg} 30^\\circ=3\\sqrt{3}$.",
+      "Основание — правильный треугольник, радиус вписанной окружности которого $r=\\frac{a\\sqrt{3}}{6}=3$: $a=6\\sqrt{3}$.",
+      "$S=\\frac{a^2\\sqrt{3}}{4}=\\frac{108\\sqrt{3}}{4}=27\\sqrt{3}$",
+      "$V=\\frac{1}{3}SH=\\frac{1}{3}\\cdot 27\\sqrt{3}\\cdot 3\\sqrt{3}=81$"
+     ],
+     "en": [
+      "The axial section of the cone is an isosceles triangle with apex angle $60^\\circ$, half of it is $30^\\circ$: $H=3\\cot 30^\\circ=3\\sqrt{3}$.",
+      "The base is an equilateral triangle with inradius $r=\\frac{a\\sqrt{3}}{6}=3$, so $a=6\\sqrt{3}$.",
+      "$S=\\frac{a^2\\sqrt{3}}{4}=\\frac{108\\sqrt{3}}{4}=27\\sqrt{3}$",
+      "$V=\\frac{1}{3}SH=\\frac{1}{3}\\cdot 27\\sqrt{3}\\cdot 3\\sqrt{3}=81$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Piramida va konusning balandligi umumiy.",
+      "ru": "Высота у пирамиды и конуса общая.",
+      "en": "The pyramid and the cone have the same height."
+     },
+     {
+      "uz": "Muntazam uchburchak tomonini ichki chizilgan aylana radiusi orqali toping: $r=\\frac{a\\sqrt{3}}{6}$.",
+      "ru": "Найдите сторону правильного треугольника через радиус вписанной окружности: $r=\\frac{a\\sqrt{3}}{6}$.",
+      "en": "Find the side of the equilateral triangle from its inradius: $r=\\frac{a\\sqrt{3}}{6}$."
+     },
+     {
+      "uz": "$V=\\frac{1}{3}\\cdot\\frac{a^2\\sqrt{3}}{4}\\cdot H,\\quad a=6\\sqrt{3},\\ H=3\\operatorname{ctg} 30^\\circ$",
+      "ru": "$V=\\frac{1}{3}\\cdot\\frac{a^2\\sqrt{3}}{4}\\cdot H,\\quad a=6\\sqrt{3},\\ H=3\\operatorname{ctg} 30^\\circ$",
+      "en": "$V=\\frac{1}{3}\\cdot\\frac{a^2\\sqrt{3}}{4}\\cdot H,\\quad a=6\\sqrt{3},\\ H=3\\cot 30^\\circ$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:17",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "Uchburchakli piramida va unga ichki chizilgan konus: radius 3, uchidagi burchak 60°",
+      "ru": "Треугольная пирамида и вписанный в неё конус: радиус 3, угол при вершине 60°",
+      "en": "Triangular pyramid with an inscribed cone: radius 3, apex angle 60°"
+     },
+     "items": [
+      {
+       "t": "seg",
+       "a": [
+        -5.796,
+        0.621
+       ],
+       "b": [
+        4.243,
+        1.697
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -5.796,
+        0.621
+       ],
+       "b": [
+        1.553,
+        -2.318
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        1.553,
+        -2.318
+       ],
+       "b": [
+        4.243,
+        1.697
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        5.196
+       ],
+       "b": [
+        -5.796,
+        0.621
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        5.196
+       ],
+       "b": [
+        1.553,
+        -2.318
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        5.196
+       ],
+       "b": [
+        4.243,
+        1.697
+       ]
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        0
+       ],
+       "rx": 3,
+       "ry": 1.2,
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        5.196
+       ],
+       "b": [
+        -3,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        5.196
+       ],
+       "b": [
+        3,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        -3,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "dot",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": "angle",
+       "v": [
+        0,
+        5.196
+       ],
+       "a": [
+        -3,
+        0
+       ],
+       "b": [
+        3,
+        0
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        -1.5,
+        0
+       ],
+       "s": "3",
+       "pos": "n"
+      },
+      {
+       "t": "text",
+       "at": [
+        0.6,
+        5.3
+       ],
+       "s": "60°",
+       "pos": "e"
+      }
+     ],
+     "w": 270
+    },
+    "verify": "3*sqrt(3)*3**2*(3/tan(pi/6))/3",
+    "verifyTarget": "81"
+   },
+   {
+    "id": "att-2024-018",
+    "skillId": "att-integral",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$2x\\sqrt{1-y^2}=y'(x^2+1)$ differensial tenglamaning umumiy yechimini toping ($|y|<1$).",
+     "ru": "Найдите общее решение дифференциального уравнения $2x\\sqrt{1-y^2}=y'(x^2+1)$ ($|y|<1$).",
+     "en": "Find the general solution of the differential equation $2x\\sqrt{1-y^2}=y'(x^2+1)$ ($|y|<1$)."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$y=\\sin(x^2+1)+C$"
+     },
+     {
+      "id": "B",
+      "text": "$y=\\arcsin(\\ln(x^2+1)+C)$"
+     },
+     {
+      "id": "C",
+      "text": "$y=\\ln(\\sin(x^2+1))+C$"
+     },
+     {
+      "id": "D",
+      "text": "$y=\\sin(\\ln(x^2+1)+C)$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "O'zgaruvchilarni ajratamiz: $\\frac{dy}{\\sqrt{1-y^2}}=\\frac{2x\\,dx}{x^2+1}$.",
+      "Chap tomon integrali $\\arcsin y$. O'ngda surat maxrajning hosilasi: $\\ln(x^2+1)$.",
+      "$\\arcsin y=\\ln(x^2+1)+C$",
+      "$y=\\sin(\\ln(x^2+1)+C)$"
+     ],
+     "ru": [
+      "Разделяем переменные: $\\frac{dy}{\\sqrt{1-y^2}}=\\frac{2x\\,dx}{x^2+1}$.",
+      "Интеграл левой части $\\arcsin y$. Справа числитель — производная знаменателя: $\\ln(x^2+1)$.",
+      "$\\arcsin y=\\ln(x^2+1)+C$",
+      "$y=\\sin(\\ln(x^2+1)+C)$"
+     ],
+     "en": [
+      "Separate the variables: $\\frac{dy}{\\sqrt{1-y^2}}=\\frac{2x\\,dx}{x^2+1}$.",
+      "The left side integrates to $\\arcsin y$. On the right the numerator is the derivative of the denominator: $\\ln(x^2+1)$.",
+      "$\\arcsin y=\\ln(x^2+1)+C$",
+      "$y=\\sin(\\ln(x^2+1)+C)$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$y'=\\frac{dy}{dx}$ deb yozib, o'zgaruvchilarni ajrating.",
+      "ru": "Запишите $y'=\\frac{dy}{dx}$ и разделите переменные.",
+      "en": "Write $y'=\\frac{dy}{dx}$ and separate the variables."
+     },
+     {
+      "uz": "$\\int\\frac{dy}{\\sqrt{1-y^2}}$ — jadval integrali; $\\int\\frac{u'}{u}dx=\\ln|u|+C$.",
+      "ru": "$\\int\\frac{dy}{\\sqrt{1-y^2}}$ — табличный интеграл; $\\int\\frac{u'}{u}dx=\\ln|u|+C$.",
+      "en": "$\\int\\frac{dy}{\\sqrt{1-y^2}}$ is a standard integral; $\\int\\frac{u'}{u}dx=\\ln|u|+C$."
+     },
+     {
+      "uz": "$\\arcsin y=\\ln(x^2+1)+C$",
+      "ru": "$\\arcsin y=\\ln(x^2+1)+C$",
+      "en": "$\\arcsin y=\\ln(x^2+1)+C$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:18"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "sin(log(x**2+1)).diff(x).subs(x,1)*(1+1)",
+    "verifyTarget": "2*sqrt(1-sin(log(2))**2)"
+   },
+   {
+    "id": "att-2024-019",
+    "skillId": "att-circles",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "To'g'ri burchakli trapetsiyaga aylana ichki chizilgan. Aylana asoslarga perpendikulyar yon tomonga uning uchidan $15$ masofada, katta asosga esa o'tkir burchak uchidan $25$ masofada urinadi. Trapetsiyaning yuzini toping.",
+     "ru": "В прямоугольную трапецию вписана окружность. Она касается боковой стороны, перпендикулярной основаниям, на расстоянии $15$ от её конца, а большего основания — на расстоянии $25$ от вершины острого угла. Найдите площадь трапеции.",
+     "en": "A circle is inscribed in a right trapezoid. It touches the leg perpendicular to the bases at distance $15$ from its endpoint and the longer base at distance $25$ from the vertex of the acute angle. Find the area of the trapezoid."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$900$"
+     },
+     {
+      "id": "B",
+      "text": "$1200$"
+     },
+     {
+      "id": "C",
+      "text": "$960$"
+     },
+     {
+      "id": "D",
+      "text": "$480$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "To'g'ri burchak uchidan urinish nuqtasigacha masofa radiusga teng, demak $r=15$ va balandlik $h=2r=30$.",
+      "Og'ma yon tomonning uchlaridan markazga o'tkazilgan kesmalar perpendikulyar (bissektrisalar), $r$ — to'g'ri burchak uchidan tushirilgan balandlik: $r^2=25e$, $e=\\frac{225}{25}=9$.",
+      "Asoslar: $15+25=40$ va $15+9=24$.",
+      "$S=\\frac{40+24}{2}\\cdot 30=960$"
+     ],
+     "ru": [
+      "Расстояние от вершины прямого угла до точки касания равно радиусу, значит, $r=15$, высота $h=2r=30$.",
+      "Отрезки из концов наклонной стороны к центру перпендикулярны (биссектрисы), $r$ — высота из прямого угла: $r^2=25e$, $e=\\frac{225}{25}=9$.",
+      "Основания: $15+25=40$ и $15+9=24$.",
+      "$S=\\frac{40+24}{2}\\cdot 30=960$"
+     ],
+     "en": [
+      "The distance from the vertex of a right angle to the point of tangency equals the radius, so $r=15$ and the height is $h=2r=30$.",
+      "The segments from the ends of the slanted leg to the centre are perpendicular (bisectors), and $r$ is the altitude to the hypotenuse: $r^2=25e$, $e=\\frac{225}{25}=9$.",
+      "The bases are $15+25=40$ and $15+9=24$.",
+      "$S=\\frac{40+24}{2}\\cdot 30=960$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Bir nuqtadan aylanaga o'tkazilgan urinma kesmalari teng. To'g'ri burchak yonidagi kesma nimaga teng?",
+      "ru": "Отрезки касательных из одной точки равны. Чему равен отрезок у прямого угла?",
+      "en": "Tangent segments from one point are equal. What is the segment at a right angle equal to?"
+     },
+     {
+      "uz": "Og'ma yon tomon urinish nuqtasida $25$ va $e$ kesmalarga bo'linadi, $r^2=25e$.",
+      "ru": "Наклонная сторона делится точкой касания на отрезки $25$ и $e$, $r^2=25e$.",
+      "en": "The point of tangency splits the slanted leg into segments $25$ and $e$ with $r^2=25e$."
+     },
+     {
+      "uz": "$S=\\frac{(r+25)+(r+e)}{2}\\cdot 2r$",
+      "ru": "$S=\\frac{(r+25)+(r+e)}{2}\\cdot 2r$",
+      "en": "$S=\\frac{(r+25)+(r+e)}{2}\\cdot 2r$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:19"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "To'g'ri burchakli trapetsiyaga ichki chizilgan aylana, urinish nuqtalari belgilangan, 15 va 25 kesmalar",
+      "ru": "Окружность, вписанная в прямоугольную трапецию; отмечены точки касания и отрезки 15 и 25",
+      "en": "Circle inscribed in a right trapezoid; the points of tangency and the segments 15 and 25 are marked"
+     },
+     "items": [
+      {
+       "t": "poly",
+       "p": [
+        [
+         0,
+         0
+        ],
+        [
+         40,
+         0
+        ],
+        [
+         24,
+         30
+        ],
+        [
+         0,
+         30
+        ]
+       ]
+      },
+      {
+       "t": "circle",
+       "c": [
+        15,
+        15
+       ],
+       "r": 15
+      },
+      {
+       "t": "dot",
+       "at": [
+        0,
+        15
+       ]
+      },
+      {
+       "t": "dot",
+       "at": [
+        15,
+        0
+       ]
+      },
+      {
+       "t": "dot",
+       "at": [
+        15,
+        30
+       ]
+      },
+      {
+       "t": "dot",
+       "at": [
+        28.235,
+        22.059
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        0,
+        0
+       ],
+       "a": [
+        0,
+        30
+       ],
+       "b": [
+        40,
+        0
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        0,
+        30
+       ],
+       "a": [
+        0,
+        0
+       ],
+       "b": [
+        24,
+        30
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        22.5
+       ],
+       "s": "15",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        27.5,
+        0
+       ],
+       "s": "25",
+       "pos": "s"
+      }
+     ],
+     "w": 250
+    },
+    "verify": "(lambda e: (15+25+15+e)/2*30)(solve(Eq((25+e)**2,900+(25-e)**2),e)[0])",
+    "verifyTarget": "960"
+   },
+   {
+    "id": "att-2024-020",
+    "skillId": "att-trigonometry",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$\\sqrt{3}\\sin x+\\cos x=2$ tenglamaning $[-2\\pi; 2\\pi]$ kesmadagi ildizlari yig'indisini toping.",
+     "ru": "Найдите сумму корней уравнения $\\sqrt{3}\\sin x+\\cos x=2$ на отрезке $[-2\\pi; 2\\pi]$.",
+     "en": "Find the sum of the roots of $\\sqrt{3}\\sin x+\\cos x=2$ on the interval $[-2\\pi, 2\\pi]$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$-\\frac{4\\pi}{3}$"
+     },
+     {
+      "id": "B",
+      "text": "$-\\frac{5\\pi}{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$\\frac{2\\pi}{3}$"
+     },
+     {
+      "id": "D",
+      "text": "$\\frac{\\pi}{3}$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Ikkala tomonni $2$ ga bo'lamiz: $\\frac{\\sqrt{3}}{2}\\sin x+\\frac{1}{2}\\cos x=1$.",
+      "$\\sin\\left(x+\\frac{\\pi}{6}\\right)=1,\\quad x=\\frac{\\pi}{3}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "Kesmaga $k=0$: $x=\\frac{\\pi}{3}$ va $k=-1$: $x=-\\frac{5\\pi}{3}$ tushadi.",
+      "$\\frac{\\pi}{3}-\\frac{5\\pi}{3}=-\\frac{4\\pi}{3}$"
+     ],
+     "ru": [
+      "Делим обе части на $2$: $\\frac{\\sqrt{3}}{2}\\sin x+\\frac{1}{2}\\cos x=1$.",
+      "$\\sin\\left(x+\\frac{\\pi}{6}\\right)=1,\\quad x=\\frac{\\pi}{3}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "В отрезок попадают $k=0$: $x=\\frac{\\pi}{3}$ и $k=-1$: $x=-\\frac{5\\pi}{3}$.",
+      "$\\frac{\\pi}{3}-\\frac{5\\pi}{3}=-\\frac{4\\pi}{3}$"
+     ],
+     "en": [
+      "Divide both sides by $2$: $\\frac{\\sqrt{3}}{2}\\sin x+\\frac{1}{2}\\cos x=1$.",
+      "$\\sin\\left(x+\\frac{\\pi}{6}\\right)=1,\\quad x=\\frac{\\pi}{3}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "The interval contains $x=\\frac{\\pi}{3}$ ($k=0$) and $x=-\\frac{5\\pi}{3}$ ($k=-1$).",
+      "$\\frac{\\pi}{3}-\\frac{5\\pi}{3}=-\\frac{4\\pi}{3}$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Yordamchi burchak kiriting: chap tomonni bitta sinusga keltiring.",
+      "ru": "Введите вспомогательный угол: сведите левую часть к одному синусу.",
+      "en": "Introduce an auxiliary angle: turn the left side into a single sine."
+     },
+     {
+      "uz": "$\\sqrt{(\\sqrt{3})^2+1^2}=2$ ga bo'ling va qo'shish formulasini qo'llang.",
+      "ru": "Разделите на $\\sqrt{(\\sqrt{3})^2+1^2}=2$ и примените формулу сложения.",
+      "en": "Divide by $\\sqrt{(\\sqrt{3})^2+1^2}=2$ and use the addition formula."
+     },
+     {
+      "uz": "$x+\\frac{\\pi}{6}=\\frac{\\pi}{2}+2\\pi k$",
+      "ru": "$x+\\frac{\\pi}{6}=\\frac{\\pi}{2}+2\\pi k$",
+      "en": "$x+\\frac{\\pi}{6}=\\frac{\\pi}{2}+2\\pi k$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:20"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(lambda t: t[0] + t[1])([pi*k/6 for k in [-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12] if sqrt(3)*sin(pi*k/6)+cos(pi*k/6)==2] + [0, 0])",
+    "verifyTarget": "-4*pi/3"
+   },
+   {
+    "id": "att-2024-021",
+    "skillId": "att-polyhedra",
+    "difficulty": 5,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$SABCD$ muntazam piramidaning asosi — tomoni $12$ bo'lgan $ABCD$ kvadrat, balandligi $8$. $K$ va $L$ — $AB$ va $CD$ tomonlarning, $M$ va $N$ — $SA$ va $SD$ qirralarning o'rtalari. $KLNM$ kesimning yuzini toping.",
+     "ru": "Основание правильной пирамиды $SABCD$ — квадрат $ABCD$ со стороной $12$, высота равна $8$. $K$ и $L$ — середины сторон $AB$ и $CD$, $M$ и $N$ — середины рёбер $SA$ и $SD$. Найдите площадь сечения $KLNM$.",
+     "en": "The base of the regular pyramid $SABCD$ is the square $ABCD$ with side $12$; its height is $8$. $K$ and $L$ are the midpoints of $AB$ and $CD$, and $M$ and $N$ are the midpoints of the edges $SA$ and $SD$. Find the area of the section $KLNM$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$45$"
+     },
+     {
+      "id": "B",
+      "text": "$90$"
+     },
+     {
+      "id": "C",
+      "text": "$54$"
+     },
+     {
+      "id": "D",
+      "text": "$36$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$KL\\parallel AD$, $KL=12$. $MN$ — $SAD$ uchburchakning o'rta chizig'i: $MN\\parallel AD$, $MN=6$. Demak $KLNM$ — trapetsiya.",
+      "$O$ — asos markazi ($KL$ ning o'rtasi), $P$ — $MN$ ning o'rtasi, $Q$ — $AD$ ning o'rtasi. $P$ nuqta $SQ$ ning o'rtasi.",
+      "$SOQ$ to'g'ri burchakli uchburchakda $SQ=\\sqrt{8^2+6^2}=10$, gipotenuzaga tushirilgan mediana $OP=5$. Teng yonli trapetsiyada $OP$ — balandlik.",
+      "$S=\\frac{12+6}{2}\\cdot 5=45$"
+     ],
+     "ru": [
+      "$KL\\parallel AD$, $KL=12$. $MN$ — средняя линия треугольника $SAD$: $MN\\parallel AD$, $MN=6$. Значит, $KLNM$ — трапеция.",
+      "$O$ — центр основания (середина $KL$), $P$ — середина $MN$, $Q$ — середина $AD$. Точка $P$ — середина $SQ$.",
+      "В прямоугольном треугольнике $SOQ$ $SQ=\\sqrt{8^2+6^2}=10$, медиана к гипотенузе $OP=5$. В равнобедренной трапеции $OP$ — высота.",
+      "$S=\\frac{12+6}{2}\\cdot 5=45$"
+     ],
+     "en": [
+      "$KL\\parallel AD$ and $KL=12$. $MN$ is a midline of triangle $SAD$: $MN\\parallel AD$, $MN=6$. So $KLNM$ is a trapezoid.",
+      "Let $O$ be the centre of the base (the midpoint of $KL$), $P$ the midpoint of $MN$ and $Q$ the midpoint of $AD$. Then $P$ is the midpoint of $SQ$.",
+      "In the right triangle $SOQ$ we have $SQ=\\sqrt{8^2+6^2}=10$ and the median to the hypotenuse is $OP=5$. In the isosceles trapezoid $OP$ is the height.",
+      "$S=\\frac{12+6}{2}\\cdot 5=45$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Kesim qanday to'rtburchak? $KL$ va $MN$ ning $AD$ ga nisbatan joylashuvini qarang.",
+      "ru": "Каким четырёхугольником является сечение? Сравните положение $KL$ и $MN$ относительно $AD$.",
+      "en": "What quadrilateral is the section? Compare $KL$ and $MN$ with $AD$."
+     },
+     {
+      "uz": "Trapetsiya balandligini asos markazi va $SAD$ yoqning apofemasi orqali toping.",
+      "ru": "Высоту трапеции найдите через центр основания и апофему грани $SAD$.",
+      "en": "Find the height of the trapezoid from the centre of the base and the slant height of the face $SAD$."
+     },
+     {
+      "uz": "$S=\\frac{KL+MN}{2}\\cdot OP,\\quad OP=\\frac{1}{2}\\sqrt{8^2+6^2}$",
+      "ru": "$S=\\frac{KL+MN}{2}\\cdot OP,\\quad OP=\\frac{1}{2}\\sqrt{8^2+6^2}$",
+      "en": "$S=\\frac{KL+MN}{2}\\cdot OP,\\quad OP=\\frac{1}{2}\\sqrt{8^2+6^2}$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:21",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "SABCD piramida va KLNM trapetsiya kesim: K, L — AB va CD ning, M, N — SA va SD ning o'rtalari",
+      "ru": "Пирамида SABCD и сечение — трапеция KLNM: K, L — середины AB и CD, M, N — середины SA и SD",
+      "en": "Pyramid SABCD with the trapezoidal section KLNM: K, L are midpoints of AB and CD, M, N of SA and SD"
+     },
+     "items": [
+      {
+       "t": "poly",
+       "p": [
+        [
+         -2.7,
+         -2.1
+        ],
+        [
+         2.7,
+         2.1
+        ],
+        [
+         -1.65,
+         4.65
+        ],
+        [
+         -4.35,
+         2.55
+        ]
+       ],
+       "shade": true,
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -8.7,
+        -2.1
+       ],
+       "b": [
+        3.3,
+        -2.1
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        3.3,
+        -2.1
+       ],
+       "b": [
+        8.7,
+        2.1
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        8.7,
+        2.1
+       ],
+       "b": [
+        -3.3,
+        2.1
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -3.3,
+        2.1
+       ],
+       "b": [
+        -8.7,
+        -2.1
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        7.2
+       ],
+       "b": [
+        -8.7,
+        -2.1
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        7.2
+       ],
+       "b": [
+        3.3,
+        -2.1
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        7.2
+       ],
+       "b": [
+        8.7,
+        2.1
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        7.2
+       ],
+       "b": [
+        -3.3,
+        2.1
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        0,
+        7.2
+       ],
+       "b": [
+        0,
+        0
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -2.7,
+        -2.1
+       ],
+       "b": [
+        -4.35,
+        2.55
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        7.2
+       ],
+       "s": "S",
+       "pos": "n"
+      },
+      {
+       "t": "text",
+       "at": [
+        -8.7,
+        -2.1
+       ],
+       "s": "A",
+       "pos": "sw"
+      },
+      {
+       "t": "text",
+       "at": [
+        3.3,
+        -2.1
+       ],
+       "s": "B",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        8.7,
+        2.1
+       ],
+       "s": "C",
+       "pos": "e"
+      },
+      {
+       "t": "text",
+       "at": [
+        -3.3,
+        2.1
+       ],
+       "s": "D",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        -2.7,
+        -2.1
+       ],
+       "s": "K",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        2.7,
+        2.1
+       ],
+       "s": "L",
+       "pos": "ne"
+      },
+      {
+       "t": "text",
+       "at": [
+        -4.35,
+        2.55
+       ],
+       "s": "M",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        -1.65,
+        4.65
+       ],
+       "s": "N",
+       "pos": "e"
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        0
+       ],
+       "s": "O",
+       "pos": "se"
+      }
+     ],
+     "w": 320
+    },
+    "verify": "(12+6)/Integer(2)*sqrt((-3-0)**2+(4-0)**2)",
+    "verifyTarget": "45"
+   },
+   {
+    "id": "att-2024-022",
+    "skillId": "att-polyhedra",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Prizmaning $36$ ta qirrasi bor. Uning nechta yog'i bor?",
+     "ru": "У призмы $36$ рёбер. Сколько у неё граней?",
+     "en": "A prism has $36$ edges. How many faces does it have?"
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$24$"
+     },
+     {
+      "id": "B",
+      "text": "$14$"
+     },
+     {
+      "id": "C",
+      "text": "$12$"
+     },
+     {
+      "id": "D",
+      "text": "$18$"
+     }
+    ],
+    "answer": "B",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "B"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$n$ burchakli prizmada $n$ tadan asos qirralari (ikki asos) va $n$ ta yon qirra: jami $3n$.",
+      "$3n=36,\\quad n=12$",
+      "Yoqlar: $12$ ta yon yoq va $2$ ta asos, jami $12+2=14$."
+     ],
+     "ru": [
+      "У $n$-угольной призмы по $n$ рёбер в двух основаниях и $n$ боковых рёбер: всего $3n$.",
+      "$3n=36,\\quad n=12$",
+      "Грани: $12$ боковых и $2$ основания, всего $12+2=14$."
+     ],
+     "en": [
+      "A prism with an $n$-gonal base has $n$ edges in each of the two bases and $n$ lateral edges: $3n$ in total.",
+      "$3n=36,\\quad n=12$",
+      "The faces are $12$ lateral faces and $2$ bases: $12+2=14$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Asosi $n$ burchak bo'lgan prizmaning qirralarini sanang.",
+      "ru": "Посчитайте рёбра призмы с $n$-угольным основанием.",
+      "en": "Count the edges of a prism with an $n$-gonal base."
+     },
+     {
+      "uz": "Yon yoqlar soni $n$ ga teng; asoslarni ham unutmang.",
+      "ru": "Число боковых граней равно $n$; не забудьте основания.",
+      "en": "There are $n$ lateral faces; do not forget the bases."
+     },
+     {
+      "uz": "$3n=36,\\quad n+2$",
+      "ru": "$3n=36,\\quad n+2$",
+      "en": "$3n=36,\\quad n+2$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:22"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "36-2*36/3+2",
+    "verifyTarget": "14"
+   },
+   {
+    "id": "att-2024-023",
+    "skillId": "att-derivative",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$f(x)=\\frac{\\sqrt{x}+1}{\\sqrt{x}-1}$ bo'lsa, $f'(x)$ ni toping.",
+     "ru": "Найдите $f'(x)$, если $f(x)=\\frac{\\sqrt{x}+1}{\\sqrt{x}-1}$.",
+     "en": "Find $f'(x)$ if $f(x)=\\frac{\\sqrt{x}+1}{\\sqrt{x}-1}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$\\frac{1}{\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     },
+     {
+      "id": "B",
+      "text": "$-\\frac{1}{2\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     },
+     {
+      "id": "C",
+      "text": "$-\\frac{2}{(\\sqrt{x}-1)^2}$"
+     },
+     {
+      "id": "D",
+      "text": "$-\\frac{1}{\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Kasrni ajratamiz: $f(x)=\\frac{(\\sqrt{x}-1)+2}{\\sqrt{x}-1}=1+\\frac{2}{\\sqrt{x}-1}$.",
+      "$\\left(\\frac{2}{u}\\right)'=-\\frac{2u'}{u^2},\\quad u=\\sqrt{x}-1,\\quad u'=\\frac{1}{2\\sqrt{x}}$",
+      "$f'(x)=-\\frac{2}{(\\sqrt{x}-1)^2}\\cdot\\frac{1}{2\\sqrt{x}}=-\\frac{1}{\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     ],
+     "ru": [
+      "Выделим целую часть: $f(x)=\\frac{(\\sqrt{x}-1)+2}{\\sqrt{x}-1}=1+\\frac{2}{\\sqrt{x}-1}$.",
+      "$\\left(\\frac{2}{u}\\right)'=-\\frac{2u'}{u^2},\\quad u=\\sqrt{x}-1,\\quad u'=\\frac{1}{2\\sqrt{x}}$",
+      "$f'(x)=-\\frac{2}{(\\sqrt{x}-1)^2}\\cdot\\frac{1}{2\\sqrt{x}}=-\\frac{1}{\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     ],
+     "en": [
+      "Split the fraction: $f(x)=\\frac{(\\sqrt{x}-1)+2}{\\sqrt{x}-1}=1+\\frac{2}{\\sqrt{x}-1}$.",
+      "$\\left(\\frac{2}{u}\\right)'=-\\frac{2u'}{u^2},\\quad u=\\sqrt{x}-1,\\quad u'=\\frac{1}{2\\sqrt{x}}$",
+      "$f'(x)=-\\frac{2}{(\\sqrt{x}-1)^2}\\cdot\\frac{1}{2\\sqrt{x}}=-\\frac{1}{\\sqrt{x}(\\sqrt{x}-1)^2}$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Kasrning butun qismini ajrating — hosila osonlashadi.",
+      "ru": "Выделите целую часть дроби — дифференцировать станет легче.",
+      "en": "Separate the integer part of the fraction — the derivative becomes easier."
+     },
+     {
+      "uz": "$u=\\sqrt{x}-1$ deb olib, murakkab funksiya hosilasidan foydalaning.",
+      "ru": "Обозначьте $u=\\sqrt{x}-1$ и используйте производную сложной функции.",
+      "en": "Let $u=\\sqrt{x}-1$ and use the chain rule."
+     },
+     {
+      "uz": "$f'(x)=-\\frac{2u'}{u^2},\\quad u'=\\frac{1}{2\\sqrt{x}}$",
+      "ru": "$f'(x)=-\\frac{2u'}{u^2},\\quad u'=\\frac{1}{2\\sqrt{x}}$",
+      "en": "$f'(x)=-\\frac{2u'}{u^2},\\quad u'=\\frac{1}{2\\sqrt{x}}$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:23"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "((sqrt(x)+1)/(sqrt(x)-1)).diff(x).subs(x,4)",
+    "verifyTarget": "-1/(sqrt(4)*(sqrt(4)-1)**2)"
+   },
+   {
+    "id": "att-2024-024",
+    "skillId": "att-parameters",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$(k-1)x^2-(k+4)x+k+7=0$ kvadrat tenglama $k=k_1$ va $k=k_2$ da ikkita teng ildizga ega. $k_1+k_2$ ni toping.",
+     "ru": "Квадратное уравнение $(k-1)x^2-(k+4)x+k+7=0$ имеет равные корни при $k=k_1$ и $k=k_2$. Найдите $k_1+k_2$.",
+     "en": "The quadratic equation $(k-1)x^2-(k+4)x+k+7=0$ has equal roots for $k=k_1$ and $k=k_2$. Find $k_1+k_2$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$-\\frac{8}{3}$"
+     },
+     {
+      "id": "B",
+      "text": "$\\frac{16}{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$-\\frac{16}{3}$"
+     },
+     {
+      "id": "D",
+      "text": "$-\\frac{22}{3}$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Ildizlar teng bo'lishi uchun $k\\ne 1$ va $D=0$: $(k+4)^2-4(k-1)(k+7)=0$.",
+      "$k^2+8k+16-4k^2-24k+28=0,\\quad 3k^2+16k-44=0$",
+      "Viyet teoremasi: $k_1+k_2=-\\frac{16}{3}$ ($k_1=2$, $k_2=-\\frac{22}{3}$, ikkalasi ham $1$ emas)."
+     ],
+     "ru": [
+      "Корни равны, если $k\\ne 1$ и $D=0$: $(k+4)^2-4(k-1)(k+7)=0$.",
+      "$k^2+8k+16-4k^2-24k+28=0,\\quad 3k^2+16k-44=0$",
+      "По теореме Виета $k_1+k_2=-\\frac{16}{3}$ ($k_1=2$, $k_2=-\\frac{22}{3}$, оба не равны $1$)."
+     ],
+     "en": [
+      "The roots are equal when $k\\ne 1$ and $D=0$: $(k+4)^2-4(k-1)(k+7)=0$.",
+      "$k^2+8k+16-4k^2-24k+28=0,\\quad 3k^2+16k-44=0$",
+      "By Vieta $k_1+k_2=-\\frac{16}{3}$ ($k_1=2$, $k_2=-\\frac{22}{3}$, neither equals $1$)."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Kvadrat tenglamaning ildizlari qachon teng bo'ladi?",
+      "ru": "Когда корни квадратного уравнения равны?",
+      "en": "When are the roots of a quadratic equation equal?"
+     },
+     {
+      "uz": "$D=0$ dan $k$ ga nisbatan kvadrat tenglama tuzing va Viyet teoremasini qo'llang.",
+      "ru": "Из $D=0$ составьте квадратное уравнение относительно $k$ и примените теорему Виета.",
+      "en": "From $D=0$ get a quadratic equation in $k$ and use Vieta's theorem."
+     },
+     {
+      "uz": "$3k^2+16k-44=0$",
+      "ru": "$3k^2+16k-44=0$",
+      "en": "$3k^2+16k-44=0$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:24"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(lambda t: t[0] + t[1])(solve((k+4)**2-4*(k-1)*(k+7),k) + [0, 0])",
+    "verifyTarget": "-16/3"
+   },
+   {
+    "id": "att-2024-025",
+    "skillId": "att-equations",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$\\left(\\frac{1}{5}\\right)^{\\frac{x^2+8}{x^2-4}}>25$ tengsizlikning nechta butun yechimi bor?",
+     "ru": "Сколько целых решений имеет неравенство $\\left(\\frac{1}{5}\\right)^{\\frac{x^2+8}{x^2-4}}>25$?",
+     "en": "How many integer solutions does the inequality $\\left(\\frac{1}{5}\\right)^{\\frac{x^2+8}{x^2-4}}>25$ have?"
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$2$"
+     },
+     {
+      "id": "B",
+      "text": "$3$"
+     },
+     {
+      "id": "C",
+      "text": "$4$"
+     },
+     {
+      "id": "D",
+      "text": "$1$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$25=\\left(\\frac{1}{5}\\right)^{-2}$, asos $\\frac{1}{5}<1$, shuning uchun $\\frac{x^2+8}{x^2-4}<-2$.",
+      "$\\frac{x^2+8+2(x^2-4)}{x^2-4}<0,\\quad\\frac{3x^2}{x^2-4}<0$",
+      "$3x^2\\ge 0$, demak $x\\ne 0$ va $x^2-4<0$: $-2<x<2$, $x\\ne 0$.",
+      "Butun yechimlar: $-1$ va $1$ — ikkita."
+     ],
+     "ru": [
+      "$25=\\left(\\frac{1}{5}\\right)^{-2}$, основание $\\frac{1}{5}<1$, поэтому $\\frac{x^2+8}{x^2-4}<-2$.",
+      "$\\frac{x^2+8+2(x^2-4)}{x^2-4}<0,\\quad\\frac{3x^2}{x^2-4}<0$",
+      "$3x^2\\ge 0$, значит, $x\\ne 0$ и $x^2-4<0$: $-2<x<2$, $x\\ne 0$.",
+      "Целые решения: $-1$ и $1$ — их два."
+     ],
+     "en": [
+      "$25=\\left(\\frac{1}{5}\\right)^{-2}$ and the base $\\frac{1}{5}<1$, so $\\frac{x^2+8}{x^2-4}<-2$.",
+      "$\\frac{x^2+8+2(x^2-4)}{x^2-4}<0,\\quad\\frac{3x^2}{x^2-4}<0$",
+      "$3x^2\\ge 0$, so $x\\ne 0$ and $x^2-4<0$: $-2<x<2$, $x\\ne 0$.",
+      "The integer solutions are $-1$ and $1$, two of them."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$25$ ni asosi $\\frac{1}{5}$ bo'lgan daraja ko'rinishida yozing.",
+      "ru": "Запишите $25$ как степень с основанием $\\frac{1}{5}$.",
+      "en": "Write $25$ as a power with base $\\frac{1}{5}$."
+     },
+     {
+      "uz": "Asos birdan kichik: tengsizlik belgisi o'zgaradi. Maxrajga ko'paytirmang, bir tomonga yig'ing.",
+      "ru": "Основание меньше единицы: знак неравенства меняется. Не умножайте на знаменатель, соберите всё в одной части.",
+      "en": "The base is less than one, so the sign is reversed. Do not multiply by the denominator; collect everything on one side."
+     },
+     {
+      "uz": "$\\frac{3x^2}{x^2-4}<0$",
+      "ru": "$\\frac{3x^2}{x^2-4}<0$",
+      "en": "$\\frac{3x^2}{x^2-4}<0$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:25"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "[1 for v in [-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12] if v*v!=4 and (Integer(v*v+8)/(v*v-4))<-2].count(1)",
+    "verifyTarget": "2"
+   },
+   {
+    "id": "att-2024-026",
+    "skillId": "att-derivative",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Sharga ichki chizilgan silindr o'q kesimining diagonali $2\\sqrt{3}$ ga teng. Silindrning hajmi eng katta bo'lishi uchun balandligi $H$ nechaga teng bo'lishi kerak?",
+     "ru": "Диагональ осевого сечения цилиндра, вписанного в шар, равна $2\\sqrt{3}$. При какой высоте $H$ объём цилиндра наибольший?",
+     "en": "The diagonal of the axial section of a cylinder inscribed in a ball is $2\\sqrt{3}$. For what height $H$ is the volume of the cylinder greatest?"
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$4$"
+     },
+     {
+      "id": "B",
+      "text": "$3$"
+     },
+     {
+      "id": "C",
+      "text": "$1$"
+     },
+     {
+      "id": "D",
+      "text": "$2$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "O'q kesimi — tomonlari $2r$ va $H$ bo'lgan to'g'ri to'rtburchak: $4r^2+H^2=12$, $r^2=3-\\frac{H^2}{4}$.",
+      "$V(H)=\\pi r^2H=\\pi\\left(3H-\\frac{H^3}{4}\\right)$",
+      "$V'(H)=\\pi\\left(3-\\frac{3H^2}{4}\\right)=0,\\quad H^2=4,\\quad H=2$",
+      "$H<2$ da $V'>0$, $H>2$ da $V'<0$ — bu maksimum nuqtasi."
+     ],
+     "ru": [
+      "Осевое сечение — прямоугольник $2r\\times H$: $4r^2+H^2=12$, $r^2=3-\\frac{H^2}{4}$.",
+      "$V(H)=\\pi r^2H=\\pi\\left(3H-\\frac{H^3}{4}\\right)$",
+      "$V'(H)=\\pi\\left(3-\\frac{3H^2}{4}\\right)=0,\\quad H^2=4,\\quad H=2$",
+      "При $H<2$ $V'>0$, при $H>2$ $V'<0$ — это точка максимума."
+     ],
+     "en": [
+      "The axial section is a rectangle with sides $2r$ and $H$: $4r^2+H^2=12$, $r^2=3-\\frac{H^2}{4}$.",
+      "$V(H)=\\pi r^2H=\\pi\\left(3H-\\frac{H^3}{4}\\right)$",
+      "$V'(H)=\\pi\\left(3-\\frac{3H^2}{4}\\right)=0,\\quad H^2=4,\\quad H=2$",
+      "For $H<2$ we have $V'>0$ and for $H>2$ $V'<0$, so it is a maximum."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$r$, $H$ va diagonalni Pifagor teoremasi bilan bog'lang.",
+      "ru": "Свяжите $r$, $H$ и диагональ теоремой Пифагора.",
+      "en": "Relate $r$, $H$ and the diagonal by the Pythagorean theorem."
+     },
+     {
+      "uz": "Hajmni faqat $H$ orqali yozib, hosilasini nolga tenglang.",
+      "ru": "Выразите объём только через $H$ и приравняйте производную к нулю.",
+      "en": "Write the volume through $H$ only and set the derivative equal to zero."
+     },
+     {
+      "uz": "$V(H)=\\pi\\left(3H-\\frac{H^3}{4}\\right),\\quad V'(H)=0$",
+      "ru": "$V(H)=\\pi\\left(3H-\\frac{H^3}{4}\\right),\\quad V'(H)=0$",
+      "en": "$V(H)=\\pi\\left(3H-\\frac{H^3}{4}\\right),\\quad V'(H)=0$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:26",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "Sharga ichki chizilgan silindr, o'q kesimining diagonali 2√3, balandligi H",
+      "ru": "Цилиндр, вписанный в шар; диагональ осевого сечения 2√3, высота H",
+      "en": "Cylinder inscribed in a ball; the diagonal of its axial section is 2√3 and its height is H"
+     },
+     "items": [
+      {
+       "t": "circle",
+       "c": [
+        0,
+        0
+       ],
+       "r": 1.732
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        1.3
+       ],
+       "rx": 1.145,
+       "ry": 0.24
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        -1.3
+       ],
+       "rx": 1.145,
+       "ry": 0.24,
+       "from": 180,
+       "to": 360
+      },
+      {
+       "t": "arc",
+       "c": [
+        0,
+        -1.3
+       ],
+       "rx": 1.145,
+       "ry": 0.24,
+       "from": 0,
+       "to": 180,
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1.145,
+        -1.3
+       ],
+       "b": [
+        -1.145,
+        1.3
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        1.145,
+        -1.3
+       ],
+       "b": [
+        1.145,
+        1.3
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1.145,
+        -1.3
+       ],
+       "b": [
+        1.145,
+        -1.3
+       ],
+       "dash": true
+      },
+      {
+       "t": "seg",
+       "a": [
+        -1.145,
+        -1.3
+       ],
+       "b": [
+        1.145,
+        1.3
+       ],
+       "dash": true
+      },
+      {
+       "t": "dot",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "t": "text",
+       "at": [
+        -0.15,
+        0.1
+       ],
+       "s": "2√3",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        1.145,
+        0.1
+       ],
+       "s": "H",
+       "pos": "w"
+      }
+     ],
+     "w": 220
+    },
+    "verify": "sqrt(12-4*max(solve((t**2*(12-4*t)).diff(t),t)))",
+    "verifyTarget": "2"
+   },
+   {
+    "id": "att-2024-027",
+    "skillId": "att-quadrilaterals",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Parallelogramm tomonlarining nisbati $2:3$, ular orasidagi burchak $30^\\circ$, perimetri $60$. Parallelogrammning yuzini toping.",
+     "ru": "Стороны параллелограмма относятся как $2:3$, угол между ними $30^\\circ$, периметр равен $60$. Найдите площадь параллелограмма.",
+     "en": "The sides of a parallelogram are in the ratio $2:3$, the angle between them is $30^\\circ$ and the perimeter is $60$. Find the area."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$108$"
+     },
+     {
+      "id": "B",
+      "text": "$432$"
+     },
+     {
+      "id": "C",
+      "text": "$216$"
+     },
+     {
+      "id": "D",
+      "text": "$54$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Tomonlar $2x$ va $3x$: $2(2x+3x)=60$, $x=6$. Tomonlar $12$ va $18$.",
+      "$S=ab\\sin 30^\\circ=12\\cdot 18\\cdot\\frac{1}{2}=108$"
+     ],
+     "ru": [
+      "Стороны $2x$ и $3x$: $2(2x+3x)=60$, $x=6$. Стороны равны $12$ и $18$.",
+      "$S=ab\\sin 30^\\circ=12\\cdot 18\\cdot\\frac{1}{2}=108$"
+     ],
+     "en": [
+      "Let the sides be $2x$ and $3x$: $2(2x+3x)=60$, $x=6$. The sides are $12$ and $18$.",
+      "$S=ab\\sin 30^\\circ=12\\cdot 18\\cdot\\frac{1}{2}=108$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Avval perimetrdan tomonlarni toping.",
+      "ru": "Сначала найдите стороны из периметра.",
+      "en": "First find the sides from the perimeter."
+     },
+     {
+      "uz": "Yuza formulasi: $S=ab\\sin\\alpha$.",
+      "ru": "Формула площади: $S=ab\\sin\\alpha$.",
+      "en": "Area formula: $S=ab\\sin\\alpha$."
+     },
+     {
+      "uz": "$S=12\\cdot 18\\cdot\\sin 30^\\circ$",
+      "ru": "$S=12\\cdot 18\\cdot\\sin 30^\\circ$",
+      "en": "$S=12\\cdot 18\\cdot\\sin 30^\\circ$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:27"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(lambda t: 3*t*(2*t*sin(pi/6)))(solve(Eq(10*x,60),x)[0])",
+    "verifyTarget": "108"
+   },
+   {
+    "id": "att-2024-028",
+    "skillId": "att-combinatorics",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Yozuvida $2$ raqami ham, $3$ raqami ham qatnashmaydigan nechta to'rt xonali natural son bor?",
+     "ru": "Сколько существует четырёхзначных натуральных чисел, в записи которых нет ни цифры $2$, ни цифры $3$?",
+     "en": "How many four-digit natural numbers contain neither the digit $2$ nor the digit $3$?"
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$3584$"
+     },
+     {
+      "id": "B",
+      "text": "$4096$"
+     },
+     {
+      "id": "C",
+      "text": "$1470$"
+     },
+     {
+      "id": "D",
+      "text": "$3072$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Foydalanish mumkin bo'lgan raqamlar: $0, 1, 4, 5, 6, 7, 8, 9$ — $8$ ta.",
+      "Birinchi raqam nol emas: $7$ ta imkoniyat. Qolgan uch xonaning har biri uchun $8$ ta imkoniyat (raqamlar takrorlanishi mumkin).",
+      "$7\\cdot 8^3=7\\cdot 512=3584$"
+     ],
+     "ru": [
+      "Можно использовать цифры $0, 1, 4, 5, 6, 7, 8, 9$ — всего $8$.",
+      "Первая цифра не ноль: $7$ вариантов. Для каждой из трёх остальных — $8$ (цифры могут повторяться).",
+      "$7\\cdot 8^3=7\\cdot 512=3584$"
+     ],
+     "en": [
+      "The allowed digits are $0, 1, 4, 5, 6, 7, 8, 9$ — eight of them.",
+      "The first digit is not zero: $7$ choices. Each of the other three has $8$ choices (digits may repeat).",
+      "$7\\cdot 8^3=7\\cdot 512=3584$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Nechta raqamdan foydalanish mumkin?",
+      "ru": "Сколько цифр можно использовать?",
+      "en": "How many digits may be used?"
+     },
+     {
+      "uz": "Birinchi xonada nol turishi mumkin emas; ko'paytirish qoidasini qo'llang.",
+      "ru": "Первой цифрой не может быть ноль; примените правило умножения.",
+      "en": "The first digit cannot be zero; use the multiplication rule."
+     },
+     {
+      "uz": "$7\\cdot 8\\cdot 8\\cdot 8$",
+      "ru": "$7\\cdot 8\\cdot 8\\cdot 8$",
+      "en": "$7\\cdot 8\\cdot 8\\cdot 8$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:28"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "8**4-8**3",
+    "verifyTarget": "3584"
+   },
+   {
+    "id": "att-2024-029",
+    "skillId": "att-quadrilaterals",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Parallelogrammning o'tmas burchagi uchidan tushirilgan balandliklari $8$ va $9$, ular orasidagi burchak $60^\\circ$. Parallelogrammning yuzini toping.",
+     "ru": "Высоты параллелограмма, проведённые из вершины тупого угла, равны $8$ и $9$, угол между ними $60^\\circ$. Найдите площадь параллелограмма.",
+     "en": "The heights of a parallelogram drawn from the vertex of an obtuse angle are $8$ and $9$, and the angle between them is $60^\\circ$. Find the area."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$48\\sqrt{3}$"
+     },
+     {
+      "id": "B",
+      "text": "$36\\sqrt{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$72\\sqrt{3}$"
+     },
+     {
+      "id": "D",
+      "text": "$144$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$B$ uchdan $AD$ ga $BE=8$, $CD$ ga $BF=9$ balandliklar tushirilgan. $BE\\perp AD$ va $BF\\perp CD$, shuning uchun $BEDF$ to'rtburchakda $\\angle D=180^\\circ-60^\\circ=120^\\circ$, demak $\\angle A=60^\\circ$.",
+      "$AB=\\frac{BE}{\\sin 60^\\circ}=\\frac{16}{\\sqrt{3}},\\quad CD=AB$",
+      "$S=CD\\cdot BF=\\frac{16}{\\sqrt{3}}\\cdot 9=\\frac{144}{\\sqrt{3}}=48\\sqrt{3}$"
+     ],
+     "ru": [
+      "Из $B$ проведены высоты $BE=8$ к $AD$ и $BF=9$ к $CD$. $BE\\perp AD$, $BF\\perp CD$, поэтому в четырёхугольнике $BEDF$ $\\angle D=180^\\circ-60^\\circ=120^\\circ$, значит, $\\angle A=60^\\circ$.",
+      "$AB=\\frac{BE}{\\sin 60^\\circ}=\\frac{16}{\\sqrt{3}},\\quad CD=AB$",
+      "$S=CD\\cdot BF=\\frac{16}{\\sqrt{3}}\\cdot 9=\\frac{144}{\\sqrt{3}}=48\\sqrt{3}$"
+     ],
+     "en": [
+      "From $B$ the heights $BE=8$ to $AD$ and $BF=9$ to $CD$ are drawn. As $BE\\perp AD$ and $BF\\perp CD$, in the quadrilateral $BEDF$ we get $\\angle D=180^\\circ-60^\\circ=120^\\circ$, so $\\angle A=60^\\circ$.",
+      "$AB=\\frac{BE}{\\sin 60^\\circ}=\\frac{16}{\\sqrt{3}},\\quad CD=AB$",
+      "$S=CD\\cdot BF=\\frac{16}{\\sqrt{3}}\\cdot 9=\\frac{144}{\\sqrt{3}}=48\\sqrt{3}$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Balandliklar orasidagi burchak parallelogrammning o'tkir burchagiga teng — nega?",
+      "ru": "Угол между высотами равен острому углу параллелограмма — почему?",
+      "en": "The angle between the heights equals the acute angle of the parallelogram — why?"
+     },
+     {
+      "uz": "To'g'ri burchakli uchburchakdan bir tomonni toping, keyin yuzani shu tomon va unga tushirilgan balandlik orqali yozing.",
+      "ru": "Из прямоугольного треугольника найдите сторону, затем площадь — через эту сторону и высоту к ней.",
+      "en": "Find a side from a right triangle, then the area from this side and its height."
+     },
+     {
+      "uz": "$S=\\frac{8\\cdot 9}{\\sin 60^\\circ}$",
+      "ru": "$S=\\frac{8\\cdot 9}{\\sin 60^\\circ}$",
+      "en": "$S=\\frac{8\\cdot 9}{\\sin 60^\\circ}$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:29",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "figure": {
+     "alt": {
+      "uz": "ABCD parallelogramm, B uchdan BE = 8 va BF = 9 balandliklar, ular orasida 60°",
+      "ru": "Параллелограмм ABCD, из вершины B проведены высоты BE = 8 и BF = 9, угол между ними 60°",
+      "en": "Parallelogram ABCD with heights BE = 8 and BF = 9 from B and an angle of 60° between them"
+     },
+     "items": [
+      {
+       "t": "poly",
+       "p": [
+        [
+         0,
+         0
+        ],
+        [
+         4.619,
+         8
+        ],
+        [
+         15.011,
+         8
+        ],
+        [
+         10.392,
+         0
+        ]
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        4.619,
+        8
+       ],
+       "b": [
+        4.619,
+        0
+       ]
+      },
+      {
+       "t": "seg",
+       "a": [
+        4.619,
+        8
+       ],
+       "b": [
+        12.413,
+        3.5
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        4.619,
+        0
+       ],
+       "a": [
+        4.619,
+        8
+       ],
+       "b": [
+        10.392,
+        0
+       ]
+      },
+      {
+       "t": "right",
+       "v": [
+        12.413,
+        3.5
+       ],
+       "a": [
+        4.619,
+        8
+       ],
+       "b": [
+        10.392,
+        0
+       ]
+      },
+      {
+       "t": "angle",
+       "v": [
+        4.619,
+        8
+       ],
+       "a": [
+        4.619,
+        0
+       ],
+       "b": [
+        12.413,
+        3.5
+       ],
+       "s": "60°"
+      },
+      {
+       "t": "text",
+       "at": [
+        0,
+        0
+       ],
+       "s": "A",
+       "pos": "sw"
+      },
+      {
+       "t": "text",
+       "at": [
+        4.619,
+        8
+       ],
+       "s": "B",
+       "pos": "nw"
+      },
+      {
+       "t": "text",
+       "at": [
+        15.011,
+        8
+       ],
+       "s": "C",
+       "pos": "ne"
+      },
+      {
+       "t": "text",
+       "at": [
+        10.392,
+        0
+       ],
+       "s": "D",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        4.619,
+        0
+       ],
+       "s": "E",
+       "pos": "s"
+      },
+      {
+       "t": "text",
+       "at": [
+        12.413,
+        3.5
+       ],
+       "s": "F",
+       "pos": "se"
+      },
+      {
+       "t": "text",
+       "at": [
+        4.619,
+        3.4
+       ],
+       "s": "8",
+       "pos": "w"
+      },
+      {
+       "t": "text",
+       "at": [
+        9.4,
+        5.4
+       ],
+       "s": "9",
+       "pos": "ne"
+      }
+     ],
+     "w": 290
+    },
+    "verify": "(9/sin(pi/3))*(8/sin(pi/3))*sin(pi/3)",
+    "verifyTarget": "48*sqrt(3)"
+   },
+   {
+    "id": "att-2024-030",
+    "skillId": "att-probability",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Bir-biriga bog'liqmas ikki hodisaning ehtimollari $p_1=0{,}15$ va $p_2=0{,}2$. Ulardan kamida bittasi ro'y berishi ehtimolini toping.",
+     "ru": "Вероятности двух независимых событий равны $p_1=0{,}15$ и $p_2=0{,}2$. Найдите вероятность того, что произойдёт хотя бы одно из них.",
+     "en": "Two independent events have probabilities $p_1=0.15$ and $p_2=0.2$. Find the probability that at least one of them occurs."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "$0{,}32$",
+       "ru": "$0{,}32$",
+       "en": "$0.32$"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$0{,}29$",
+       "ru": "$0{,}29$",
+       "en": "$0.29$"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$0{,}03$",
+       "ru": "$0{,}03$",
+       "en": "$0.03$"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "$0{,}35$",
+       "ru": "$0{,}35$",
+       "en": "$0.35$"
+      }
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Qarama-qarshi hodisa: ikkalasi ham ro'y bermaydi. Ehtimoli $(1-0{,}15)(1-0{,}2)=0{,}85\\cdot 0{,}8=0{,}68$.",
+      "$P=1-0{,}68=0{,}32$"
+     ],
+     "ru": [
+      "Противоположное событие: не произойдёт ни одно. Его вероятность $(1-0{,}15)(1-0{,}2)=0{,}85\\cdot 0{,}8=0{,}68$.",
+      "$P=1-0{,}68=0{,}32$"
+     ],
+     "en": [
+      "The complementary event is that neither occurs; its probability is $(1-0.15)(1-0.2)=0.85\\cdot 0.8=0.68$.",
+      "$P=1-0.68=0.32$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "«Kamida bittasi» uchun qarama-qarshi hodisani qarang.",
+      "ru": "Для «хотя бы одно» рассмотрите противоположное событие.",
+      "en": "For “at least one” consider the complementary event."
+     },
+     {
+      "uz": "Bog'liqmas hodisalarning ehtimollari ko'paytiriladi.",
+      "ru": "Вероятности независимых событий перемножаются.",
+      "en": "Probabilities of independent events are multiplied."
+     },
+     {
+      "uz": "$P=1-(1-p_1)(1-p_2)$",
+      "ru": "$P=1-(1-p_1)(1-p_2)$",
+      "en": "$P=1-(1-p_1)(1-p_2)$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:30",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(lambda a, b: a*(1-b)+(1-a)*b+a*b)(Rational(15,100),Rational(2,10))",
+    "verifyTarget": "0.32"
+   },
+   {
+    "id": "att-2024-031",
+    "skillId": "att-word-problems",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$11300$ ning $60\\%$ i bilan $9000$ ning $40\\%$ i yig'indisini toping.",
+     "ru": "Найдите сумму $60\\%$ от числа $11300$ и $40\\%$ от числа $9000$.",
+     "en": "Find the sum of $60\\%$ of $11300$ and $40\\%$ of $9000$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$10360$"
+     },
+     {
+      "id": "B",
+      "text": "$10180$"
+     },
+     {
+      "id": "C",
+      "text": "$10380$"
+     },
+     {
+      "id": "D",
+      "text": "$9920$"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$11300\\cdot 0{,}6=6780$",
+      "$9000\\cdot 0{,}4=3600$",
+      "$6780+3600=10380$"
+     ],
+     "ru": [
+      "$11300\\cdot 0{,}6=6780$",
+      "$9000\\cdot 0{,}4=3600$",
+      "$6780+3600=10380$"
+     ],
+     "en": [
+      "$11300\\cdot 0.6=6780$",
+      "$9000\\cdot 0.4=3600$",
+      "$6780+3600=10380$"
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Har bir foizni alohida toping.",
+      "ru": "Найдите каждый процент отдельно.",
+      "en": "Find each percentage separately."
+     },
+     {
+      "uz": "$p\\%$ ni topish uchun sonni $\\frac{p}{100}$ ga ko'paytiring.",
+      "ru": "Чтобы найти $p\\%$, умножьте число на $\\frac{p}{100}$.",
+      "en": "To find $p\\%$, multiply the number by $\\frac{p}{100}$."
+     },
+     {
+      "uz": "$11300\\cdot 0{,}6+9000\\cdot 0{,}4$",
+      "ru": "$11300\\cdot 0{,}6+9000\\cdot 0{,}4$",
+      "en": "$11300\\cdot 0.6+9000\\cdot 0.4$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:31"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "113*60+90*40",
+    "verifyTarget": "10380"
+   },
+   {
+    "id": "att-2024-032",
+    "skillId": "att-numbers",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$6^{100}$ sonining oxirgi ikki raqami hosil qilgan sonni toping.",
+     "ru": "Найдите число, образованное двумя последними цифрами числа $6^{100}$.",
+     "en": "Find the number formed by the last two digits of $6^{100}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$36$"
+     },
+     {
+      "id": "B",
+      "text": "$56$"
+     },
+     {
+      "id": "C",
+      "text": "$16$"
+     },
+     {
+      "id": "D",
+      "text": "$76$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "Oxirgi ikki raqamni ketma-ket yozamiz: $6^2\\to 36$, $6^3\\to 16$, $6^4\\to 96$, $6^5\\to 76$, $6^6\\to 56$, $6^7\\to 36$.",
+      "$n\\ge 2$ dan boshlab oxirgi ikki raqam $5$ davr bilan takrorlanadi.",
+      "$100$ son $5$ ga bo'linadi, demak $6^{100}$ ning oxirgi ikki raqami $6^5=7776$ niki bilan bir xil: $76$."
+     ],
+     "ru": [
+      "Выпишем последние две цифры: $6^2\\to 36$, $6^3\\to 16$, $6^4\\to 96$, $6^5\\to 76$, $6^6\\to 56$, $6^7\\to 36$.",
+      "Начиная с $n=2$ последние две цифры повторяются с периодом $5$.",
+      "$100$ делится на $5$, значит, две последние цифры $6^{100}$ те же, что у $6^5=7776$: $76$."
+     ],
+     "en": [
+      "List the last two digits: $6^2\\to 36$, $6^3\\to 16$, $6^4\\to 96$, $6^5\\to 76$, $6^6\\to 56$, $6^7\\to 36$.",
+      "From $n=2$ on, the last two digits repeat with period $5$.",
+      "$100$ is divisible by $5$, so $6^{100}$ ends in the same two digits as $6^5=7776$: $76$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$6$ ning bir nechta darajasini yozib, oxirgi ikki raqamni kuzating.",
+      "ru": "Выпишите несколько степеней $6$ и следите за двумя последними цифрами.",
+      "en": "Write several powers of $6$ and watch the last two digits."
+     },
+     {
+      "uz": "Davr uzunligini toping va $100$ ni unga bo'ling.",
+      "ru": "Найдите длину периода и разделите на неё $100$.",
+      "en": "Find the length of the period and divide $100$ by it."
+     },
+     {
+      "uz": "$6^{100}=(6^5)^{20},\\quad 6^5=7776$",
+      "ru": "$6^{100}=(6^5)^{20},\\quad 6^5=7776$",
+      "en": "$6^{100}=(6^5)^{20},\\quad 6^5=7776$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:32"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(6**100) - 100*((6**100)//100)",
+    "verifyTarget": "76"
+   },
+   {
+    "id": "att-2024-033",
+    "skillId": "att-vectors",
+    "difficulty": 2,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$M(4; -1)$, $N(-2; 3)$ va $Q(5; 7)$ nuqtalar berilgan. $\\overrightarrow{MN}=4\\overrightarrow{PQ}$ bo'lsa, $P$ nuqtaning koordinatalarini toping.",
+     "ru": "Даны точки $M(4; -1)$, $N(-2; 3)$ и $Q(5; 7)$. Найдите координаты точки $P$, если $\\overrightarrow{MN}=4\\overrightarrow{PQ}$.",
+     "en": "Given the points $M(4, -1)$, $N(-2, 3)$ and $Q(5, 7)$, find the coordinates of $P$ if $\\overrightarrow{MN}=4\\overrightarrow{PQ}$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "$P(6{,}5; 8)$",
+       "ru": "$P(6{,}5; 8)$",
+       "en": "$P(6.5, 8)$"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "$P(3{,}5; 8)$",
+       "ru": "$P(3{,}5; 8)$",
+       "en": "$P(3.5, 8)$"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "$P(6; 6{,}5)$",
+       "ru": "$P(6; 6{,}5)$",
+       "en": "$P(6, 6.5)$"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "$P(6{,}5; 6)$",
+       "ru": "$P(6{,}5; 6)$",
+       "en": "$P(6.5, 6)$"
+      }
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$\\overrightarrow{MN}=(-2-4, 3+1)=(-6; 4)$",
+      "$\\overrightarrow{PQ}=\\frac{1}{4}\\overrightarrow{MN}=(-1{,}5; 1)$",
+      "$P(x; y)$: $5-x=-1{,}5$, $7-y=1$, demak $x=6{,}5$, $y=6$."
+     ],
+     "ru": [
+      "$\\overrightarrow{MN}=(-2-4, 3+1)=(-6; 4)$",
+      "$\\overrightarrow{PQ}=\\frac{1}{4}\\overrightarrow{MN}=(-1{,}5; 1)$",
+      "$P(x; y)$: $5-x=-1{,}5$, $7-y=1$, значит, $x=6{,}5$, $y=6$."
+     ],
+     "en": [
+      "$\\overrightarrow{MN}=(-2-4, 3+1)=(-6, 4)$",
+      "$\\overrightarrow{PQ}=\\frac{1}{4}\\overrightarrow{MN}=(-1.5, 1)$",
+      "$P(x, y)$: $5-x=-1.5$ and $7-y=1$, so $x=6.5$, $y=6$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Vektor koordinatalari — oxiri koordinatalaridan boshi koordinatalarini ayirish.",
+      "ru": "Координаты вектора — координаты конца минус координаты начала.",
+      "en": "The coordinates of a vector are those of its end minus those of its beginning."
+     },
+     {
+      "uz": "Mos koordinatalarni tenglashtiring.",
+      "ru": "Приравняйте соответственные координаты.",
+      "en": "Equate the corresponding coordinates."
+     },
+     {
+      "uz": "$4(5-x)=-6,\\quad 4(7-y)=4$",
+      "ru": "$4(5-x)=-6,\\quad 4(7-y)=4$",
+      "en": "$4(5-x)=-6,\\quad 4(7-y)=4$"
+     }
+    ],
+    "tags": [
+     "easy",
+     "past:2024",
+     "no:33"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "10*solve(Eq(4*(5-x),-2-4),x)[0]+solve(Eq(4*(7-y),3+1),y)[0]",
+    "verifyTarget": "71"
+   },
+   {
+    "id": "att-2024-034",
+    "skillId": "att-round-solids",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Formulalarning to'g'ri yoki noto'g'riligini aniqlang:\n1) radiusi $R$, markaziy burchagi $\\alpha^\\circ$ bo'lgan doiraviy sektorning yuzi $S=\\frac{\\pi R^2}{360}\\cdot\\alpha$;\n2) radiusi $R$ bo'lgan sharning sektori hajmi $V=\\frac{2}{3}\\pi R^2H$, bunda $H$ — mos shar segmentining balandligi;\n3) asos radiusi $R$, balandligi $H$ bo'lgan silindr yon sirtining yuzi $S=2\\pi RH$.",
+     "ru": "Определите, верны ли формулы:\n1) площадь кругового сектора радиуса $R$ с центральным углом $\\alpha^\\circ$: $S=\\frac{\\pi R^2}{360}\\cdot\\alpha$;\n2) объём шарового сектора шара радиуса $R$: $V=\\frac{2}{3}\\pi R^2H$, где $H$ — высота соответствующего шарового сегмента;\n3) площадь боковой поверхности цилиндра с радиусом основания $R$ и высотой $H$: $S=2\\pi RH$.",
+     "en": "Decide whether each formula is true:\n1) the area of a circular sector of radius $R$ with central angle $\\alpha^\\circ$ is $S=\\frac{\\pi R^2}{360}\\cdot\\alpha$;\n2) the volume of a spherical sector of a ball of radius $R$ is $V=\\frac{2}{3}\\pi R^2H$, where $H$ is the height of the corresponding spherical cap;\n3) the lateral area of a cylinder with base radius $R$ and height $H$ is $S=2\\pi RH$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": {
+       "uz": "1 — noto'g'ri, 2 — noto'g'ri, 3 — to'g'ri",
+       "ru": "1 — неверно, 2 — неверно, 3 — верно",
+       "en": "1 — false, 2 — false, 3 — true"
+      }
+     },
+     {
+      "id": "B",
+      "text": {
+       "uz": "1 — noto'g'ri, 2 — to'g'ri, 3 — noto'g'ri",
+       "ru": "1 — неверно, 2 — верно, 3 — неверно",
+       "en": "1 — false, 2 — true, 3 — false"
+      }
+     },
+     {
+      "id": "C",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — noto'g'ri, 3 — to'g'ri",
+       "ru": "1 — верно, 2 — неверно, 3 — верно",
+       "en": "1 — true, 2 — false, 3 — true"
+      }
+     },
+     {
+      "id": "D",
+      "text": {
+       "uz": "1 — to'g'ri, 2 — to'g'ri, 3 — to'g'ri",
+       "ru": "1 — верно, 2 — верно, 3 — верно",
+       "en": "1 — true, 2 — true, 3 — true"
+      }
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "1) To'la doira $360^\\circ$ ga mos, $1^\\circ$ li sektorning yuzi $\\frac{\\pi R^2}{360}$. $\\alpha^\\circ$ uchun $\\alpha$ marta katta. To'g'ri.",
+      "2) Shar sektorining hajmi $V=\\frac{1}{3}R\\cdot S$, bunda $S=2\\pi RH$ — segment sirti: $V=\\frac{2}{3}\\pi R^2H$. Tekshirish: $H=2R$ da $\\frac{4}{3}\\pi R^3$ — butun shar. To'g'ri.",
+      "3) Yon sirt yoyilmasi — tomonlari $2\\pi R$ va $H$ bo'lgan to'g'ri to'rtburchak: $S=2\\pi RH$. To'g'ri."
+     ],
+     "ru": [
+      "1) Весь круг соответствует $360^\\circ$, сектор в $1^\\circ$ имеет площадь $\\frac{\\pi R^2}{360}$, а в $\\alpha^\\circ$ — в $\\alpha$ раз больше. Верно.",
+      "2) Объём шарового сектора $V=\\frac{1}{3}R\\cdot S$, где $S=2\\pi RH$ — поверхность сегмента: $V=\\frac{2}{3}\\pi R^2H$. Проверка: при $H=2R$ получаем $\\frac{4}{3}\\pi R^3$ — весь шар. Верно.",
+      "3) Развёртка боковой поверхности — прямоугольник со сторонами $2\\pi R$ и $H$: $S=2\\pi RH$. Верно."
+     ],
+     "en": [
+      "1) The full disc corresponds to $360^\\circ$, a sector of $1^\\circ$ has area $\\frac{\\pi R^2}{360}$, and one of $\\alpha^\\circ$ is $\\alpha$ times larger. True.",
+      "2) The volume of a spherical sector is $V=\\frac{1}{3}R\\cdot S$, where $S=2\\pi RH$ is the area of the cap: $V=\\frac{2}{3}\\pi R^2H$. Check: $H=2R$ gives $\\frac{4}{3}\\pi R^3$, the whole ball. True.",
+      "3) The lateral surface unrolls into a rectangle with sides $2\\pi R$ and $H$: $S=2\\pi RH$. True."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Har bir formulani chegaraviy holatda sinab ko'ring.",
+      "ru": "Проверьте каждую формулу в крайнем случае.",
+      "en": "Test each formula in an extreme case."
+     },
+     {
+      "uz": "$\\alpha=360$ da birinchi formula, $H=2R$ da ikkinchi formula nimani beradi?",
+      "ru": "Что даёт первая формула при $\\alpha=360$, а вторая — при $H=2R$?",
+      "en": "What does the first formula give for $\\alpha=360$ and the second for $H=2R$?"
+     },
+     {
+      "uz": "Shar sektori: $V=\\frac{1}{3}R\\cdot 2\\pi RH$; silindr yoyilmasi: $2\\pi R\\times H$.",
+      "ru": "Шаровой сектор: $V=\\frac{1}{3}R\\cdot 2\\pi RH$; развёртка цилиндра: $2\\pi R\\times H$.",
+      "en": "Spherical sector: $V=\\frac{1}{3}R\\cdot 2\\pi RH$; unrolled cylinder: $2\\pi R\\times H$."
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:34",
+     "restored"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified"
+   },
+   {
+    "id": "att-2024-035",
+    "skillId": "att-numbers",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "Har bir savolga mos javobni toping:\n1) $55!$ soni nechta nol bilan tugaydi?\n2) $125^6\\cdot 15^4\\cdot 2048^2$ son nechta raqamli?\n3) $a$ ni $5$ ga bo'lganda $1$, $b$ ni $5$ ga bo'lganda $3$ qoldiq qoladi. $a^2+b^2$ ni $5$ ga bo'lgandagi qoldiq nechaga teng?\nJavoblar: a) $22$; b) $1$; c) $24$; d) $13$; e) $14$; f) $0$.",
+     "ru": "Подберите ответ к каждому вопросу:\n1) сколькими нулями оканчивается число $55!$?\n2) сколько цифр в числе $125^6\\cdot 15^4\\cdot 2048^2$?\n3) при делении на $5$ число $a$ даёт остаток $1$, а число $b$ — остаток $3$. Какой остаток даёт $a^2+b^2$ при делении на $5$?\nОтветы: a) $22$; b) $1$; c) $24$; d) $13$; e) $14$; f) $0$.",
+     "en": "Match each question with its answer:\n1) how many zeros does $55!$ end with?\n2) how many digits does $125^6\\cdot 15^4\\cdot 2048^2$ have?\n3) $a$ leaves remainder $1$ and $b$ leaves remainder $3$ on division by $5$. What remainder does $a^2+b^2$ leave on division by $5$?\nAnswers: a) $22$; b) $1$; c) $24$; d) $13$; e) $14$; f) $0$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "1 — e, 2 — a, 3 — b"
+     },
+     {
+      "id": "B",
+      "text": "1 — d, 2 — a, 3 — b"
+     },
+     {
+      "id": "C",
+      "text": "1 — d, 2 — c, 3 — f"
+     },
+     {
+      "id": "D",
+      "text": "1 — e, 2 — c, 3 — f"
+     }
+    ],
+    "answer": "C",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "C"
+    },
+    "solutionSteps": {
+     "uz": [
+      "1) Nollar soni $55!$ dagi $5$ ko'paytuvchilar soniga teng: $\\left[\\frac{55}{5}\\right]+\\left[\\frac{55}{25}\\right]=11+2=13$ — d.",
+      "2) $125^6\\cdot 15^4\\cdot 2048^2=5^{18}\\cdot 3^4\\cdot 5^4\\cdot 2^{22}=81\\cdot 10^{22}$: $2+22=24$ ta raqam — c.",
+      "3) $a^2+b^2$ ning qoldig'i $1^2+3^2=10$ ning qoldig'iga teng: $0$ — f."
+     ],
+     "ru": [
+      "1) Число нулей равно числу множителей $5$ в $55!$: $\\left[\\frac{55}{5}\\right]+\\left[\\frac{55}{25}\\right]=11+2=13$ — d.",
+      "2) $125^6\\cdot 15^4\\cdot 2048^2=5^{18}\\cdot 3^4\\cdot 5^4\\cdot 2^{22}=81\\cdot 10^{22}$: $2+22=24$ цифры — c.",
+      "3) Остаток $a^2+b^2$ такой же, как у $1^2+3^2=10$: $0$ — f."
+     ],
+     "en": [
+      "1) The number of zeros equals the number of factors $5$ in $55!$: $\\left[\\frac{55}{5}\\right]+\\left[\\frac{55}{25}\\right]=11+2=13$ — d.",
+      "2) $125^6\\cdot 15^4\\cdot 2048^2=5^{18}\\cdot 3^4\\cdot 5^4\\cdot 2^{22}=81\\cdot 10^{22}$ has $2+22=24$ digits — c.",
+      "3) $a^2+b^2$ leaves the same remainder as $1^2+3^2=10$: $0$ — f."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "Uchta savolni alohida yeching.",
+      "ru": "Решите три вопроса по отдельности.",
+      "en": "Solve the three questions separately."
+     },
+     {
+      "uz": "Nol $2\\cdot 5$ dan hosil bo'ladi; ikkinchi sonni $10$ ning darajasi orqali yozing.",
+      "ru": "Ноль даёт произведение $2\\cdot 5$; второе число запишите через степень $10$.",
+      "en": "A zero comes from $2\\cdot 5$; write the second number through a power of $10$."
+     },
+     {
+      "uz": "$125=5^3,\\quad 2048=2^{11},\\quad 5^{22}\\cdot 2^{22}=10^{22}$",
+      "ru": "$125=5^3,\\quad 2048=2^{11},\\quad 5^{22}\\cdot 2^{22}=10^{22}$",
+      "en": "$125=5^3,\\quad 2048=2^{11},\\quad 5^{22}\\cdot 2^{22}=10^{22}$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:35"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "10000*(55//5+55//25)+100*[k for k in [20,21,22,23,24,25,26,27] if 10**(k-1)<=125**6*15**4*2048**2<10**k][0]+((6**2+13**2) - 5*((6**2+13**2)//5))",
+    "verifyTarget": "132400"
+   },
+   {
+    "id": "att-2024-036",
+    "skillId": "att-trigonometry",
+    "difficulty": 4,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$\\sin x\\cos x-6(\\sin x-\\cos x)-6=0$ tenglamaning $[0; \\pi]$ kesmadagi yechimini toping.",
+     "ru": "Найдите решение уравнения $\\sin x\\cos x-6(\\sin x-\\cos x)-6=0$ на отрезке $[0; \\pi]$.",
+     "en": "Find the solution of $\\sin x\\cos x-6(\\sin x-\\cos x)-6=0$ on the interval $[0, \\pi]$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$\\frac{\\pi}{4}$"
+     },
+     {
+      "id": "B",
+      "text": "$\\pi$"
+     },
+     {
+      "id": "C",
+      "text": "$\\frac{\\pi}{2}$"
+     },
+     {
+      "id": "D",
+      "text": "$0$"
+     }
+    ],
+    "answer": "D",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "D"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$t=\\sin x-\\cos x$ bo'lsin. $t^2=1-2\\sin x\\cos x$, demak $\\sin x\\cos x=\\frac{1-t^2}{2}$.",
+      "$\\frac{1-t^2}{2}-6t-6=0,\\quad t^2+12t+11=0,\\quad t=-1\\ \\text{;}\\ t=-11$",
+      "$|t|\\le\\sqrt{2}$, shuning uchun $t=-1$: $\\sin x-\\cos x=-1$, ya'ni $\\sin\\left(x-\\frac{\\pi}{4}\\right)=-\\frac{\\sqrt{2}}{2}$.",
+      "$x=2\\pi k$ yoki $x=\\frac{3\\pi}{2}+2\\pi k$. $[0; \\pi]$ da faqat $x=0$."
+     ],
+     "ru": [
+      "Пусть $t=\\sin x-\\cos x$. $t^2=1-2\\sin x\\cos x$, поэтому $\\sin x\\cos x=\\frac{1-t^2}{2}$.",
+      "$\\frac{1-t^2}{2}-6t-6=0,\\quad t^2+12t+11=0,\\quad t=-1\\ \\text{;}\\ t=-11$",
+      "$|t|\\le\\sqrt{2}$, поэтому $t=-1$: $\\sin x-\\cos x=-1$, то есть $\\sin\\left(x-\\frac{\\pi}{4}\\right)=-\\frac{\\sqrt{2}}{2}$.",
+      "$x=2\\pi k$ или $x=\\frac{3\\pi}{2}+2\\pi k$. На $[0; \\pi]$ только $x=0$."
+     ],
+     "en": [
+      "Let $t=\\sin x-\\cos x$. Then $t^2=1-2\\sin x\\cos x$, so $\\sin x\\cos x=\\frac{1-t^2}{2}$.",
+      "$\\frac{1-t^2}{2}-6t-6=0,\\quad t^2+12t+11=0,\\quad t=-1\\ \\text{;}\\ t=-11$",
+      "$|t|\\le\\sqrt{2}$, so $t=-1$: $\\sin x-\\cos x=-1$, that is $\\sin\\left(x-\\frac{\\pi}{4}\\right)=-\\frac{\\sqrt{2}}{2}$.",
+      "$x=2\\pi k$ or $x=\\frac{3\\pi}{2}+2\\pi k$. On $[0, \\pi]$ only $x=0$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$\\sin x-\\cos x$ ni yangi o'zgaruvchi deb oling.",
+      "ru": "Примите $\\sin x-\\cos x$ за новую переменную.",
+      "en": "Take $\\sin x-\\cos x$ as a new variable."
+     },
+     {
+      "uz": "$(\\sin x-\\cos x)^2=1-2\\sin x\\cos x$ dan ko'paytmani toping; $t$ ning chegaralarini unutmang.",
+      "ru": "Из $(\\sin x-\\cos x)^2=1-2\\sin x\\cos x$ выразите произведение; помните об ограничениях на $t$.",
+      "en": "Express the product from $(\\sin x-\\cos x)^2=1-2\\sin x\\cos x$; remember the bounds for $t$."
+     },
+     {
+      "uz": "$t^2+12t+11=0,\\quad |t|\\le\\sqrt{2}$",
+      "ru": "$t^2+12t+11=0,\\quad |t|\\le\\sqrt{2}$",
+      "en": "$t^2+12t+11=0,\\quad |t|\\le\\sqrt{2}$"
+     }
+    ],
+    "tags": [
+     "hard",
+     "past:2024",
+     "no:36"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "[pi*k/12 for k in [0,1,2,3,4,5,6,7,8,9,10,11,12] if abs((sin(pi*k/12)*cos(pi*k/12)-6*(sin(pi*k/12)-cos(pi*k/12))-6).evalf())<0.000001][0]",
+    "verifyTarget": "0"
+   },
+   {
+    "id": "att-2024-037",
+    "skillId": "att-trigonometry",
+    "difficulty": 3,
+    "type": "multiple_choice",
+    "stem": {
+     "uz": "$\\cos 4x+2\\cos^2 x=1$ tenglamaning $(0; \\pi)$ oraliqdagi ildizlari yig'indisini toping.",
+     "ru": "Найдите сумму корней уравнения $\\cos 4x+2\\cos^2 x=1$ на интервале $(0; \\pi)$.",
+     "en": "Find the sum of the roots of $\\cos 4x+2\\cos^2 x=1$ on the interval $(0, \\pi)$."
+    },
+    "choices": [
+     {
+      "id": "A",
+      "text": "$\\frac{3\\pi}{2}$"
+     },
+     {
+      "id": "B",
+      "text": "$\\frac{4\\pi}{3}$"
+     },
+     {
+      "id": "C",
+      "text": "$\\pi$"
+     },
+     {
+      "id": "D",
+      "text": "$2\\pi$"
+     }
+    ],
+    "answer": "A",
+    "answerCheck": {
+     "kind": "choice",
+     "value": "A"
+    },
+    "solutionSteps": {
+     "uz": [
+      "$2\\cos^2 x-1=\\cos 2x$, demak $\\cos 4x+\\cos 2x=0$.",
+      "$2\\cos 3x\\cos x=0$",
+      "$\\cos x=0$: $x=\\frac{\\pi}{2}$. $\\cos 3x=0$: $x=\\frac{\\pi}{6}+\\frac{\\pi k}{3}$, ya'ni $\\frac{\\pi}{6}, \\frac{\\pi}{2}, \\frac{5\\pi}{6}$.",
+      "Har xil ildizlar uchta: $\\frac{\\pi}{6}+\\frac{\\pi}{2}+\\frac{5\\pi}{6}=\\frac{3\\pi}{2}$."
+     ],
+     "ru": [
+      "$2\\cos^2 x-1=\\cos 2x$, поэтому $\\cos 4x+\\cos 2x=0$.",
+      "$2\\cos 3x\\cos x=0$",
+      "$\\cos x=0$: $x=\\frac{\\pi}{2}$. $\\cos 3x=0$: $x=\\frac{\\pi}{6}+\\frac{\\pi k}{3}$, то есть $\\frac{\\pi}{6}, \\frac{\\pi}{2}, \\frac{5\\pi}{6}$.",
+      "Различных корней три: $\\frac{\\pi}{6}+\\frac{\\pi}{2}+\\frac{5\\pi}{6}=\\frac{3\\pi}{2}$."
+     ],
+     "en": [
+      "$2\\cos^2 x-1=\\cos 2x$, so $\\cos 4x+\\cos 2x=0$.",
+      "$2\\cos 3x\\cos x=0$",
+      "$\\cos x=0$: $x=\\frac{\\pi}{2}$. $\\cos 3x=0$: $x=\\frac{\\pi}{6}+\\frac{\\pi k}{3}$, that is $\\frac{\\pi}{6}, \\frac{\\pi}{2}, \\frac{5\\pi}{6}$.",
+      "There are three distinct roots: $\\frac{\\pi}{6}+\\frac{\\pi}{2}+\\frac{5\\pi}{6}=\\frac{3\\pi}{2}$."
+     ]
+    },
+    "hints": [
+     {
+      "uz": "$2\\cos^2 x-1$ nimaga teng?",
+      "ru": "Чему равно $2\\cos^2 x-1$?",
+      "en": "What is $2\\cos^2 x-1$ equal to?"
+     },
+     {
+      "uz": "Kosinuslar yig'indisini ko'paytmaga aylantiring; umumiy ildizni ikki marta sanamang.",
+      "ru": "Преобразуйте сумму косинусов в произведение; общий корень не считайте дважды.",
+      "en": "Turn the sum of cosines into a product; do not count a common root twice."
+     },
+     {
+      "uz": "$2\\cos 3x\\cos x=0,\\quad x\\in(0; \\pi)$",
+      "ru": "$2\\cos 3x\\cos x=0,\\quad x\\in(0; \\pi)$",
+      "en": "$2\\cos 3x\\cos x=0,\\quad x\\in(0; \\pi)$"
+     }
+    ],
+    "tags": [
+     "medium",
+     "past:2024",
+     "no:37"
+    ],
+    "source": "manual",
+    "reviewStatus": "auto_verified",
+    "verify": "(lambda t: t[0]+t[1]+t[2])([pi*k/12 for k in [1,2,3,4,5,6,7,8,9,10,11] if abs((cos(pi*k/3)+2*cos(pi*k/12)**2-1).evalf())<0.000001])",
+    "verifyTarget": "3*pi/2"
    }
   ]
  }

@@ -286,6 +286,7 @@ export const autumn2025p1: PastItem[] = [
       '(lambda s: s*(7*8*9/(4*s))*sqrt(3)/3)(sqrt(12*5*4*3))',
       '42*sqrt(3)',
     ),
+    { also: ['2025-spring'] },
   ),
   past(
     6,
@@ -805,7 +806,7 @@ export const autumn2025p1: PastItem[] = [
     mcn(
       T(
         '$5$ nafar ayol bir ishni $20$ kunda, $5$ nafar erkak esa shu ishni $30$ kunda bajaradi. $2$ nafar ayol va $2$ nafar erkak birga shu ishni necha kunda tugatadi?',
-        '$5$ работниц выполняют работу за $20$ дней, а $5$ рабочих-мужчин — за $30$ дней. За сколько дней выполнят эту работу $2$ женщины и $2$ мужчины вместе?',
+        '$5$ женщин выполняют работу за $20$ дней, а $5$ мужчин — за $30$ дней. За сколько дней выполнят эту работу $2$ женщины и $2$ мужчины вместе?',
         '$5$ women do a job in $20$ days, and $5$ men do the same job in $30$ days. In how many days will $2$ women and $2$ men together do it?',
       ),
       30,
@@ -842,6 +843,7 @@ export const autumn2025p1: PastItem[] = [
       ),
       '1/(2/(Integer(5)*20)+2/(Integer(5)*30))',
     ),
+    { also: ['2025-spring'] },
   ),
   past(
     15,

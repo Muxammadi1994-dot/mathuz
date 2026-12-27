@@ -80,6 +80,8 @@ export function pickExamTasks(
   skills: { id: string; gradeFrom: number | null; area: string | null }[],
   bank: ExamBankQuestion[],
   random: () => number = Math.random,
+  /** prefer questions with a tag that starts so ("past:" = past exam questions) within the task's own pool */
+  preferTag?: string,
 ): ExamSection[] {
   const used = new Set<string>();
   // pair id -> its b) question
@@ -113,6 +115,7 @@ export function pickExamTasks(
         (pool.has(q.skillId) ? 0 : 100) +
         (TYPE_MATCH[task.type].includes(q.type) ? 0 : 20) +
         (setOf(q) && !task.set ? 1000 : 0) +
+        (preferTag && !q.tags.some((x) => x.startsWith(preferTag)) ? 50 : 0) +
         Math.abs(q.difficulty - difficulty) * 5 +
         random() * 4;
       const best = (qs: ExamBankQuestion[], difficulty?: number) =>
@@ -182,7 +185,7 @@ export function pickExamTasks(
 }
 
 /** Builds a fresh mock exam from the program's format and the question bank (no repeats within an attempt). */
-export async function buildExam(slug: string) {
+export async function buildExam(slug: string, opts: { preferTag?: string } = {}) {
   const track = await db.track.findUniqueOrThrow({ where: { slug } });
   const format = track.examFormat as unknown as ExamFormat | null;
   if (!format) throw new Error('no exam format');
@@ -195,18 +198,18 @@ export async function buildExam(slug: string) {
     where: { skillId: { in: skills.map((s) => s.id) }, reviewStatus: { in: [...PUBLISHED] } },
     select: { id: true, skillId: true, type: true, difficulty: true, tags: true },
   });
-  const sections = pickExamTasks(format, skills, bank);
+  const sections = pickExamTasks(format, skills, bank, Math.random, opts.preferTag);
   return { track, format, sections };
 }
 
-export async function startExam(userId: string, slug: string) {
+export async function startExam(userId: string, slug: string, opts: { preferTag?: string } = {}) {
   const sub = await db.subscription.findUnique({ where: { userId } });
   const profile = await db.profile.findUnique({ where: { userId }, select: { role: true } });
   const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
   const used = await db.mockTestResult.count({ where: { userId, startedAt: { gte: monthStart } } });
   if (profile?.role !== 'admin' && used >= PLAN_LIMITS[effectiveTier(sub)].mockTestsPerMonth)
     throw new MockLimitError();
-  const { track, sections } = await buildExam(slug);
+  const { track, sections } = await buildExam(slug, opts);
   const test = await db.mockTest.create({
     data: {
       id: `exam-${slug}-${Date.now().toString(36)}`,

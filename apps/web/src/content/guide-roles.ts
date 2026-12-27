@@ -238,6 +238,46 @@ const TEACHER: GuideSection[] = [
       'Mark attendance right at the end of each lesson: after a day the lesson is flagged. Connect Telegram in your profile for a reminder an hour before each lesson and about unmarked attendance.',
     ),
   },
+  {
+    id: 't-attestation',
+    icon: 'award',
+    href: '/attestatsiya',
+    title: s(
+      "O'z attestatsiyangizga tayyorgarlik",
+      'Подготовка к своей аттестации',
+      'Preparing for your own attestation',
+    ),
+    what: s(
+      "«Attestatsiya» sahifasida matematika o'qituvchilarining malaka sinovi uchun hamma narsa bir joyda: o'tgan yillarda tushgan savollar yechimi bilan, 21 ta mavzu bo'yicha nazariya va mashqlar, 50 savollik sinov imtihoni va shaxsiy reja.",
+      'На странице «Аттестация» собрано всё для квалификационного испытания учителей математики: вопросы прошлых лет с решениями, теория и упражнения по 21 теме, пробный экзамен из 50 вопросов и личный план.',
+      'The “Attestation” page has everything for the qualification test of maths teachers: past questions with solutions, theory and practice on 21 topics, a 50-question mock exam and a personal plan.',
+    ),
+    steps: list(
+      [
+        "Avval sinov imtihonini topshiring: 50 savol, 120 daqiqa, 100 ball. Natija qaysi mavzular zaifligini ko'rsatadi.",
+        '«Mavzular tahlili» jadvalidan mavzuni oching: nazariya, yechilgan misollar, keyin «Mashq».',
+        "«Tushgan savollar arxivi»da sessiyani tanlang. Avval o'zingiz yeching, keyin yechimni oching.",
+        'Shaxsiy reja sinovgacha qolgan haftalarni taqsimlaydi va siz mashq qilganingiz sari yangilanadi.',
+      ],
+      [
+        'Сначала пройдите пробный экзамен: 50 вопросов, 120 минут, 100 баллов. Результат покажет слабые темы.',
+        'В таблице «Анализ тем» откройте тему: теория, решённые примеры, затем «Упражнения».',
+        'В «Архиве вопросов прошлых лет» выберите сессию. Сначала решите сами, потом откройте решение.',
+        'Личный план распределяет недели, оставшиеся до испытания, и обновляется по мере занятий.',
+      ],
+      [
+        'Take a mock exam first: 50 questions, 120 minutes, 100 points. The result shows your weak topics.',
+        'Open a topic from the “Topic analysis” table: theory, worked examples, then “Practice”.',
+        'Choose a session in the “Archive of past questions”. Try each question yourself before opening the solution.',
+        'The personal plan splits the weeks left before the test and updates as you practise.',
+      ],
+    ),
+    tip: s(
+      "«Tushgan savollardan sinov» matematika qismini faqat o'tgan sessiyalar savollaridan tuzadi: sinovdan bir oy oldin shundan foydalaning.",
+      '«Пробный из прошлых вопросов» собирает математическую часть только из вопросов прошлых сессий: используйте его за месяц до испытания.',
+      '“Mock from past questions” builds the mathematics part from past sessions only: use it in the last month.',
+    ),
+  },
 ];
 
 const CENTER: GuideSection[] = [

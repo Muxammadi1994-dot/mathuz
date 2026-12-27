@@ -5,6 +5,8 @@
 import type { GeneratedQuestion } from '../../gen/build';
 import { ATT_SESSIONS } from '../meta';
 import { pastQuestions, type PastItem } from './types';
+import { y2024p1 } from './2024-1';
+import { y2024p2 } from './2024-2';
 import { autumn2025p1 } from './2025-autumn-1';
 import { autumn2025p2 } from './2025-autumn-2';
 import { autumn2025p3 } from './2025-autumn-3';
@@ -28,7 +30,11 @@ interface Session {
 
 export const PAST: Record<string, Session> = {
   '2026-autumn': { items: [...autumn2026a, ...autumn2026b, ...autumn2026c], restored: [] },
-  '2025-autumn': { items: [...autumn2025p1, ...autumn2025p2, ...autumn2025p3], restored: [] },
+  '2025-autumn': {
+    items: [...autumn2025p1, ...autumn2025p2, ...autumn2025p3],
+    restored: [6, 7, 9, 13, 24, 27, 30, 33, 44, 47],
+  },
+  '2024': { items: [...y2024p1, ...y2024p2], restored: [10, 12, 17, 21, 26, 29, 30, 34] },
   '2025-spring': {
     items: [
       ...spring2025p1,

@@ -399,6 +399,7 @@ export const autumn2025p2: PastItem[] = [
       ),
       '((2*x-3*y)**7).expand().coeff(x,3).coeff(y,4)*3',
     ),
+    { also: ['2026-spring'] },
   ),
   past(
     26,
@@ -445,6 +446,7 @@ export const autumn2025p2: PastItem[] = [
       ),
       'max(solve(Eq(60/v-60/(v+12),Rational(1,6)),v))',
     ),
+    { also: ['2025-spring'] },
   ),
   past(
     27,
@@ -1107,5 +1109,6 @@ export const autumn2025p2: PastItem[] = [
       ),
       '(3*sin(pi/6)*3*cos(pi/6)/2)*(Rational(3,2)*tan(pi/3))/3',
     ),
+    { also: ['2025-spring'] },
   ),
 ];
