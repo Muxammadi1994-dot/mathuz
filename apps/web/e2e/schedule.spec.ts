@@ -81,12 +81,17 @@ test('admin edits a product price; students see it', async ({ page }) => {
   await page.getByTestId('product-edit-small-group').click();
   const form = page.getByTestId('product-form-small-group');
   await form.getByTestId('product-price').fill('459000');
-  await form.getByTestId('product-save').click();
+  // leaving the page before the save request is answered would cancel it
+  const saved = () => page.waitForResponse((r) => r.request().method() === 'POST' && r.ok());
+  await Promise.all([saved(), form.getByTestId('product-save').click()]);
   await page.goto('/en/plans');
   await expect(page.getByTestId('product-small-group')).toContainText('459,000');
   // restore
   await page.goto('/en/admin/products');
   await page.getByTestId('product-edit-small-group').click();
   await page.getByTestId('product-form-small-group').getByTestId('product-price').fill('449000');
-  await page.getByTestId('product-form-small-group').getByTestId('product-save').click();
+  await Promise.all([
+    saved(),
+    page.getByTestId('product-form-small-group').getByTestId('product-save').click(),
+  ]);
 });

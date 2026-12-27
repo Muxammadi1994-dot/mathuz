@@ -320,6 +320,36 @@ Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasi
 
 Sahifa: `/teacher/earnings`
 
+### 7. O'z attestatsiyangizga tayyorgarlik
+
+«Attestatsiya» sahifasida matematika o'qituvchilarining malaka sinovi uchun hamma narsa bir joyda: o'tgan yillarda tushgan savollar yechimi bilan, 21 ta mavzu bo'yicha nazariya va mashqlar, 50 savollik sinov imtihoni va shaxsiy reja.
+
+**Qanday qilinadi:**
+
+1. Avval sinov imtihonini topshiring: 50 savol, 120 daqiqa, 100 ball. Natija qaysi mavzular zaifligini ko'rsatadi.
+2. «Mavzular tahlili» jadvalidan mavzuni oching: nazariya, yechilgan misollar, keyin «Mashq».
+3. «Tushgan savollar arxivi»da sessiyani tanlang. Avval o'zingiz yeching, keyin yechimni oching.
+4. Shaxsiy reja sinovgacha qolgan haftalarni taqsimlaydi va siz mashq qilganingiz sari yangilanadi.
+
+> 💡 «Tushgan savollardan sinov» matematika qismini faqat o'tgan sessiyalar savollaridan tuzadi: sinovdan bir oy oldin shundan foydalaning.
+
+Sahifa: `/attestatsiya`
+
+### 8. SAT Math: ustama uchun sertifikat
+
+Ustama uchun Digital SAT matematika bo'limidan 750 ball kerak. «SAT» sahifasi ingliz tilini kam biladigan ustozga ham mo'ljallangan: savol inglizcha turadi, notanish atamani bossangiz ma'nosi chiqadi.
+
+**Qanday qilinadi:**
+
+1. Maqsad ball, imtihon sanasi va kunlik vaqtingizni kiriting: tizim kunma-kun reja tuzadi.
+2. Har kuni «SAT lug'ati»dan takrorlang va «Savolni o'qish» mashqini bajaring.
+3. Zaif mavzularni mashq qiling. Tarjima tugmasidan borgan sari kamroq foydalaning: imtihonda u bo'lmaydi.
+4. Haftada bir marta to'liq mock topshiring va xatolar sababini ko'rib chiqing.
+
+> 💡 750 ball 44 savoldan taxminan 2 tadan ko'p xato qilmaslikni bildiradi. Tezlikdan oldin xatosizlikni o'rganing.
+
+Sahifa: `/sat`
+
 <a id="center"></a>
 
 ## O'quv markazi: O'quv markazi uchun qo'llanma
@@ -429,6 +459,36 @@ Siz platformaning ustozisiz: o'tgan har bir dars uchun stavka bo'yicha haq olasi
 > 💡 Davomatni har dars oxirida darhol belgilang: bir kundan keyin dars ogohlantirish bilan ko'rinadi. Profilda Telegram'ni ulasangiz, dars boshlanishidan bir soat oldin va davomat belgilanmagan dars haqida eslatma keladi.
 
 Sahifa: `/teacher/earnings`
+
+### 8. O'z attestatsiyangizga tayyorgarlik
+
+«Attestatsiya» sahifasida matematika o'qituvchilarining malaka sinovi uchun hamma narsa bir joyda: o'tgan yillarda tushgan savollar yechimi bilan, 21 ta mavzu bo'yicha nazariya va mashqlar, 50 savollik sinov imtihoni va shaxsiy reja.
+
+**Qanday qilinadi:**
+
+1. Avval sinov imtihonini topshiring: 50 savol, 120 daqiqa, 100 ball. Natija qaysi mavzular zaifligini ko'rsatadi.
+2. «Mavzular tahlili» jadvalidan mavzuni oching: nazariya, yechilgan misollar, keyin «Mashq».
+3. «Tushgan savollar arxivi»da sessiyani tanlang. Avval o'zingiz yeching, keyin yechimni oching.
+4. Shaxsiy reja sinovgacha qolgan haftalarni taqsimlaydi va siz mashq qilganingiz sari yangilanadi.
+
+> 💡 «Tushgan savollardan sinov» matematika qismini faqat o'tgan sessiyalar savollaridan tuzadi: sinovdan bir oy oldin shundan foydalaning.
+
+Sahifa: `/attestatsiya`
+
+### 9. SAT Math: ustama uchun sertifikat
+
+Ustama uchun Digital SAT matematika bo'limidan 750 ball kerak. «SAT» sahifasi ingliz tilini kam biladigan ustozga ham mo'ljallangan: savol inglizcha turadi, notanish atamani bossangiz ma'nosi chiqadi.
+
+**Qanday qilinadi:**
+
+1. Maqsad ball, imtihon sanasi va kunlik vaqtingizni kiriting: tizim kunma-kun reja tuzadi.
+2. Har kuni «SAT lug'ati»dan takrorlang va «Savolni o'qish» mashqini bajaring.
+3. Zaif mavzularni mashq qiling. Tarjima tugmasidan borgan sari kamroq foydalaning: imtihonda u bo'lmaydi.
+4. Haftada bir marta to'liq mock topshiring va xatolar sababini ko'rib chiqing.
+
+> 💡 750 ball 44 savoldan taxminan 2 tadan ko'p xato qilmaslikni bildiradi. Tezlikdan oldin xatosizlikni o'rganing.
+
+Sahifa: `/sat`
 
 <a id="parent"></a>
 
@@ -568,9 +628,11 @@ Tariflar: nom va tavsif (3 tilda), turi, AI darajasi, dasturlar, davrdagi darsla
 1. «Tariflar» → «To'lov va aloqa ma'lumotlari»: karta raqami, Telegram va telefonni kiriting — obuna so'raganlarga shu ko'rsatiladi.
 2. Yangi to'lov so'rovlari bosh sahifada va «Foydalanuvchilar» yonidagi raqamda ko'rinadi; pul tushgach «Tasdiqlash»ni bosing. Profilda Telegramni ulasangiz, xabar botdan ham keladi.
 3. «To'lovlar»: Payme va Click orqali kelgan to'lovlar, ularning holati va ulanish manzillari. Onlayn to'lovda obuna o'zi yoqiladi.
-4. «Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».
-5. «Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.
-6. «O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.
+4. «Oferta va rekvizitlar»: tashkilot ma'lumotlarini kiriting; matnlarni yurist ko'rgach «E'lon qilinsin»ni belgilang — shungacha ularni faqat admin ko'radi.
+5. «Xatolar»: saytdagi texnik nosozliklar, soni va joyi bilan. Jiddiylari Telegramga ham keladi; tuzatilgach «Hal qilindi»ni bosing.
+6. «Tariflar» → «Yangi tarif» yoki mavjudini tahrirlang → «Saqlash».
+7. «Foydalanuvchilar»: qidiring, rol (o'quvchi, o'qituvchi, markaz, admin) va tarifni tanlang.
+8. «O'quvchi ko'rinishi» menyusidan (Xarita, Dasturlar, Kurslar) tizimni o'quvchi ko'zi bilan tekshiring.
 
 Sahifa: `/admin/products`
 
