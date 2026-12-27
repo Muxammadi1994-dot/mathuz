@@ -1754,7 +1754,7 @@
     "plan": {
       "title": "Day-by-day plan",
       "summary": "{weeks}-week plan · {days, plural, one {# day} other {# days}} to the exam",
-      "none": "Choose the exam date to get a 4, 8 or 12-week plan.",
+      "none": "Choose the exam date to get a day-by-day plan (up to 12 weeks).",
       "tight": "Less than three weeks are left. Reaching 750 from zero is hard: focus on the topics worth most and on mocks, or choose the next date.",
       "past": "The exam date has passed. Choose a new date to get a new plan.",
       "today": "Today, day {n}",

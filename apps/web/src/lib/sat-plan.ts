@@ -49,7 +49,8 @@ export interface SatDay {
 }
 
 export interface SatPlan {
-  weeks: 4 | 8 | 12;
+  /** calendar weeks covered (at most 12) */
+  weeks: number;
   days: SatDay[];
   /** days until the exam from the start of the plan */
   daysLeft: number;
@@ -76,7 +77,7 @@ export function buildSatPlan(input: {
   const daysLeft = Math.max(1, Math.round((Date.parse(input.exam) - start) / DAY));
   // an exam further away than 12 weeks: the plan covers the first 12 weeks
   const n = Math.min(84, daysLeft);
-  const weeks = n > 56 ? 12 : n > 28 ? 8 : 4;
+  const weeks = Math.ceil(n / 7);
 
   // mock tests: the first on day 1 (where am I now?), the last a few days before the exam
   const mocks = n < 3 ? 1 : mocksFor(n);

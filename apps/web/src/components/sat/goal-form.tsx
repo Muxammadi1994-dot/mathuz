@@ -23,8 +23,8 @@ export function GoalForm({
     goal ? (known ? goal.examOn : 'other') : (dates[0]?.on ?? 'other'),
   );
   return (
-    <form action={saveGoalAction} className="grid items-end gap-3 sm:grid-cols-3">
-      <label className="space-y-1 text-sm">
+    <form action={saveGoalAction} className="grid items-end gap-3 sm:grid-cols-2">
+      <label className="space-y-1 text-sm sm:col-span-2">
         <span className="font-medium">{t('goal.exam')}</span>
         <select
           name="examOn"
@@ -77,7 +77,7 @@ export function GoalForm({
       <Button
         type="submit"
         variant={goal ? 'outline' : 'default'}
-        className="sm:col-span-3 sm:justify-self-start"
+        className="sm:col-span-2 sm:justify-self-start"
         data-testid="sat-save-goal"
       >
         {goal ? t('goal.update') : t('goal.save')}

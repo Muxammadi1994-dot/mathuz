@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { requireUser } from '@/lib/auth/guard';
 import { getSkill } from '@/lib/services/curriculum';
 import { pickNextQuestion, toPublic } from '@/lib/services/practice';
+import { isSatSkill } from '@/lib/services/sat';
 import { db } from '@/lib/db';
 import { loc } from '@/lib/utils';
 import { PracticeSession } from '@/components/practice/practice-session';
@@ -23,14 +24,18 @@ export default async function PracticePage({
   const skill = await getSkill(skillId);
   if (!skill) notFound();
   const t = await getTranslations('practice');
+  const sat = isSatSkill(skillId);
   const q = await pickNextQuestion(user.id, skillId, undefined, level);
   const m = await db.skillMastery.findUnique({
     where: { userId_skillId: { userId: user.id, skillId } },
   });
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <Link href="/map" className="text-sm text-primary underline underline-offset-2">
-        ← {t('back')}
+      <Link
+        href={sat ? '/sat' : '/map'}
+        className="text-sm text-primary underline underline-offset-2"
+      >
+        ← {sat ? (await getTranslations('sat'))('back') : t('back')}
       </Link>
       <h1 className="text-xl font-bold">
         {t('title')}: {loc(skill.title, locale)}

@@ -1754,7 +1754,7 @@
     "plan": {
       "title": "Kunlik reja",
       "summary": "{weeks} haftalik reja · imtihongacha {days, plural, other {# kun}}",
-      "none": "Imtihon sanasini tanlang: 4, 8 yoki 12 haftalik kunlik reja tuziladi.",
+      "none": "Imtihon sanasini tanlang: imtihongacha bo'lgan kunlik reja tuziladi (ko'pi bilan 12 hafta).",
       "tight": "Uch haftadan kam vaqt qoldi. Noldan 750 ga yetish qiyin: eng ko'p ball beradigan mavzular va mocklarga e'tibor bering yoki keyingi sanani tanlang.",
       "past": "Imtihon sanasi o'tdi. Natijangiz qanday bo'ldi? Yangi sana tanlasangiz, reja qayta tuziladi.",
       "today": "Bugun, {n}-kun",

@@ -43,7 +43,7 @@ describe('SAT plan', () => {
       ...o,
     });
 
-  it('makes a 4, 8 or 12-week plan with one entry per day', () => {
+  it('makes a plan of 4, 8 or 12 weeks (or anything between) with one entry per day', () => {
     expect(plan('2027-02-01')).toMatchObject({ weeks: 4, daysLeft: 28, tight: false });
     expect(plan('2027-03-01').weeks).toBe(8);
     expect(plan('2027-03-29').weeks).toBe(12);
