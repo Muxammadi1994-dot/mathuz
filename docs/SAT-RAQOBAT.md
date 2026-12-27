@@ -73,11 +73,11 @@ va 11-amaliy testlarning ball jadvali (54 savol, quyi–yuqori oraliq). Beshtasi
 
 | Xato soni (44 dan) | Taxminiy oraliq | Xulosa |
 |---|---|---|
-| 0–1 | 770–800 | bemalol |
-| 2 | 740–790 | odatda yetadi |
-| 3 | 720–770 | chegara |
-| 4 | 700–750 | ko'pincha yetmaydi |
-| 5 | 680–735 | yetmaydi |
+| 0–1 | 780–800 | bemalol |
+| 2 | 760–790 | yetadi |
+| 3 | 740–780 | chegara: testning qiyinligiga bog'liq |
+| 4 | 710–770 | ko'pincha yetmaydi |
+| 5 | 690–750 | yetmaydi |
 
 Demak maqsad: **ikkala modulda jami 2 xatodan oshmaslik** va qiyin 2-modulga tushish. Qaysi savolda xato qilingani ham
 muhim: osonini yo'qotish qimmatroq. Bular taxmin, saytda ham shunday yoziladi.

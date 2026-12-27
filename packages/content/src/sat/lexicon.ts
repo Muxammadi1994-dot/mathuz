@@ -2,6 +2,7 @@ import type { Localized } from '../schema';
 import { L } from '../gen/text';
 import { PHRASES } from './lexicon-phrases';
 import { TERMS } from './lexicon-terms';
+import { TOO_SHORT, VARIANTS } from './lexicon-variants';
 
 /**
  * "SAT without English": the words and question phrases of SAT Math with Uzbek and Russian equivalents.
@@ -64,12 +65,27 @@ interface Matcher {
   byForm: Map<string, LexEntry>;
 }
 let matcher: Matcher | undefined;
-const SKIP = new Set(['if', 'is', '(1 yard = 3 feet)']);
+const SKIP = new Set(['if', 'is', '(1 yard = 3 feet)', ...TOO_SHORT]);
 
 /** One alternation of every spelling, the longest first, so "line of best fit" wins over "line". */
 function getMatcher(): Matcher {
   if (matcher) return matcher;
-  const byForm = new Map<string, LexEntry>();
+  const byForm = new Map<string, LexEntry>(
+    VARIANTS.map(([en, uz, ru]) => [
+      en,
+      {
+        id: `v-${slug(en)}`,
+        kind: 'phrase',
+        en,
+        uz,
+        ru,
+        note: L('', '', ''),
+        example: '',
+        skillId: '',
+        forms: [],
+      },
+    ]),
+  );
   for (const e of SAT_LEXICON) {
     // a phrase with a blank ("in terms of …") is searched by its fixed beginning
     const main = e.en
@@ -79,7 +95,8 @@ function getMatcher(): Matcher {
       .trim();
     // "sum" is also the English name of our currency; "if", "is" alone say nothing
     const own = main === 'sum' ? ['sum of'] : SKIP.has(main) ? [] : [main];
-    for (const f of [...own, ...e.forms]) if (f.length > 1 && !byForm.has(f)) byForm.set(f, e);
+    for (const f of [...own, ...e.forms])
+      if (f.length > 1 && !SKIP.has(f) && !byForm.has(f)) byForm.set(f, e);
   }
   const forms = [...byForm.keys()].sort((a, b) => b.length - a.length);
   matcher = {

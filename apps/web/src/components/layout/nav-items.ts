@@ -119,6 +119,7 @@ export function navGroupsForRole(role: string): NavGroup[] {
             { href: '/diagnostic', key: 'diagnostic', icon: 'stethoscope' },
             { href: '/homework', key: 'homework', icon: 'clipboard' },
             { href: '/mock', key: 'mock', icon: 'timer' },
+            { href: '/sat', key: 'sat', icon: 'globe' },
             { href: '/proofs', key: 'proofs', icon: 'scroll' },
             { href: '/board', key: 'board', icon: 'pen' },
           ],

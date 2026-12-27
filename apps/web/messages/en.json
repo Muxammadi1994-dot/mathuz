@@ -248,7 +248,9 @@
       "a": "Level A — basic (minimum)",
       "b": "Level B — standard",
       "c": "Level C — exam level"
-    }
+    },
+    "showTranslation": "Show translation",
+    "hideTranslation": "Hide translation"
   },
   "lesson": {
     "title": "AI lesson",
@@ -327,7 +329,7 @@
   },
   "mock": {
     "title": "Mock tests",
-    "desc": "Official-style format: 2 modules × 22 questions, 35 minutes each. Module 2 difficulty depends on your module 1 result.",
+    "desc": "Official-style format: 2 modules × 22 questions, 35 minutes each; in a quarter of the questions you type the answer. Module 2 difficulty depends on your module 1 result.",
     "start": "Start",
     "continue": "Continue",
     "module": "Module {n}",
@@ -342,7 +344,7 @@
     "breakdown": "By domain",
     "history": "Previous results",
     "limit": "You have used all mock tests for this month.",
-    "estimateNote": "The score is an estimate, not the official SAT scale.",
+    "estimateNote": "The score is an estimate: the College Board does not publish a table for the digital test. The range is based on the tables of its paper practice tests.",
     "answered": "{n} of {total} answered",
     "question": "Question {n}",
     "view": "View result",
@@ -355,7 +357,12 @@
     "confirmUnanswered": "{n} questions are still unanswered. Finish anyway? You cannot change your answers afterwards.",
     "confirmAll": "You answered every question. Finish? You cannot change your answers afterwards.",
     "keepWorking": "Keep working",
-    "matching": "Choose the matching answer A–F for each question. Three answers are extra."
+    "matching": "Choose the matching answer A–F for each question. Three answers are extra.",
+    "mark": "Mark for review",
+    "englishOnly": "SAT mock questions are in English only, as on the exam. Translations and solutions open after the test.",
+    "satPage": "SAT preparation plan",
+    "best": "Best result: {score}",
+    "allMocks": "All mock tests"
   },
   "plan": {
     "title": "Today: {minutes} min, {count} topics",
@@ -1714,6 +1721,146 @@
       "server": "Server",
       "worker": "Background",
       "client": "Browser"
+    }
+  },
+  "sat": {
+    "title": "SAT Math preparation",
+    "lead": "You can start without knowing English: first the words used in SAT questions, then the topics, then full mock tests.",
+    "forTeacher": "For teachers: a salary supplement of up to 50% requires 750 or more on the Math section. This comes from press reports; read the rules below.",
+    "goal": {
+      "title": "Goal and exam date",
+      "target": "Target score",
+      "exam": "Exam date",
+      "official": "{date} (register by {by})",
+      "other": "Another date",
+      "minutes": "Time per day",
+      "minutesValue": "{n} minutes",
+      "save": "Make the plan",
+      "update": "Update the plan",
+      "badDate": "Choose a date after today and within one year.",
+      "errors": "{target} points take about {need} right answers out of 44: {errors, plural, =0 {no mistakes} one {at most # mistake} other {at most # mistakes}}."
+    },
+    "now": {
+      "title": "Where you are now",
+      "none": "You have not taken a SAT mock yet. The first one shows your starting level.",
+      "last": "Last mock (estimate)",
+      "range": "range {low}–{high}",
+      "missing": "{n, plural, one {# more right answer} other {# more right answers}} to reach {target} with a margin.",
+      "reached": "This result is at or above {target}. Repeat it in two more mocks.",
+      "easyRoute": "Module 2 was the easier one. For {target} you first need at least 14 right answers in module 1.",
+      "weak": "Weak topics worth the most points",
+      "openMock": "Continue the started mock"
+    },
+    "plan": {
+      "title": "Day-by-day plan",
+      "summary": "{weeks}-week plan · {days, plural, one {# day} other {# days}} to the exam",
+      "none": "Choose the exam date to get a 4, 8 or 12-week plan.",
+      "tight": "Less than three weeks are left. Reaching 750 from zero is hard: focus on the topics worth most and on mocks, or choose the next date.",
+      "past": "The exam date has passed. Choose a new date to get a new plan.",
+      "today": "Today, day {n}",
+      "week": "Week {n}",
+      "words": "{n, plural, one {# new word} other {# new words}}",
+      "questions": "{n} questions",
+      "mock": "Mock {n}: 70 minutes without a break",
+      "fix": "Review every mistake of the mock and practise those topics",
+      "light": "Light review: words, formulas, easy questions. No new topics",
+      "mockLimit": "Your plan includes {n, plural, one {# mock} other {# mocks}} a month. If the limit is used up, solve 22 mixed questions in 35 minutes instead."
+    },
+    "tools": {
+      "title": "What to work with",
+      "lexicon": "SAT vocabulary",
+      "lexiconDesc": "{total} terms and question phrases. Due: {due}, learned: {learned}. Free.",
+      "reading": "Reading the question",
+      "readingDesc": "Read an English question and find what it asks. No calculation.",
+      "mock": "Full mock tests",
+      "mockDesc": "{n} tests: 2 × 22 questions, English only, routed module 2.",
+      "desmos": "10 Desmos methods",
+      "desmosDesc": "Where the exam graphing calculator saves time and where it costs time."
+    },
+    "topics": {
+      "title": "Practice by 19 topics",
+      "note": "Questions are in English, as on the exam."
+    },
+    "rules": {
+      "title": "Rules, dates and an honest word",
+      "r1": "Only the Math section counts for the supplement: 750 or more (it used to be 700). Source: gazeta.uz, 4 June 2026. We could not find the full text of the decree.",
+      "r2": "The amount is described as \"up to 50%\". We found no official document on how long it is paid. Ask your school or district office before you apply.",
+      "r3": "According to the press, primary-class teachers do not get the supplement for an international certificate.",
+      "r4": "The exam also has a Reading and Writing section (64 minutes) before Math. Its score does not affect the supplement, but save your energy.",
+      "r5": "Math questions are in English but short: most have fewer than 50 words. No translator is allowed, so learn the words beforehand.",
+      "r6": "No score is guaranteed. 750 takes almost no mistakes; in 4 weeks this is usually realistic only for people who already know the math well.",
+      "r7": "Do not use channels that sell \"real questions\": the College Board cancels scores for that. All our questions are our own.",
+      "dates": "Next dates",
+      "datesNote": "Dates from the College Board site as of December 2026. Scores usually come within 2 weeks. Check seats and fees when you register."
+    },
+    "tapTerm": "Tap an underlined word to see its meaning.",
+    "reference": "Reference sheet (also available on the exam)",
+    "back": "SAT page",
+    "lex": {
+      "title": "SAT vocabulary",
+      "desc": "See the word, recall the meaning, then check. Known words come back later, forgotten ones sooner.",
+      "progress": "{learned} of {total} learned",
+      "left": "Left: {n}",
+      "fresh": "new",
+      "phrase": "question phrase",
+      "show": "Show the meaning",
+      "again": "Did not know",
+      "hard": "Hard",
+      "good": "Knew it",
+      "example": "Example",
+      "done": "Done for today",
+      "doneDesc": "You reviewed {n} words. The ones due will appear here tomorrow.",
+      "more": "10 more new words",
+      "all": "All words",
+      "search": "Search a word",
+      "general": "General",
+      "nothing": "Nothing found",
+      "error": "Not saved. Check your connection and try again."
+    },
+    "read": {
+      "title": "Reading the question",
+      "desc": "You do not have to solve it. Read the question and choose what exactly it asks for.",
+      "count": "{n} / {total}",
+      "right": "Right",
+      "wrong": "Read it again carefully",
+      "next": "Next",
+      "finish": "You understood {n} of {total}",
+      "again": "10 more"
+    },
+    "rev": {
+      "title": "Question review",
+      "desc": "Mark why you lost each question: the app has guessed, you correct it. This shows what to practise.",
+      "onlyWrong": "Mistakes only",
+      "showAll": "All questions",
+      "item": "Module {m}, question {n}",
+      "your": "Your answer: {a}",
+      "right": "Right answer: {a}",
+      "blank": "no answer",
+      "practice": "Practise this topic",
+      "why": "Why it was lost",
+      "language": "Did not understand the text",
+      "concept": "Did not know the topic",
+      "calc": "Slip in the calculation",
+      "time": "Ran out of time",
+      "languageTip": "15 words a day and the \"Reading the question\" exercise.",
+      "conceptTip": "10 questions from each of these topics, with hints.",
+      "calcTip": "Check answers in Desmos or by substitution.",
+      "timeTip": "If you see no way in 90 seconds, mark it and move on. Leave nothing blank: there is no penalty.",
+      "types": "Mistakes by reason",
+      "avgTime": "{s} seconds per question on average (the exam gives {norm})",
+      "slow": "The slowest questions",
+      "sec": "{s} s",
+      "distance": "To {target}"
+    },
+    "des": {
+      "title": "10 Desmos methods",
+      "desc": "The Desmos graphing calculator is always available in the exam app. Try these methods on your own computer at desmos.com/calculator.",
+      "type": "Type",
+      "example": "Question",
+      "fast": "When it is fast",
+      "careful": "Careful",
+      "practice": "Practice",
+      "slowTitle": "Where Desmos costs time"
     }
   }
 }

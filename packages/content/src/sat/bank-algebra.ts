@@ -12,7 +12,6 @@ import {
   lineIn,
   mc,
   mcf,
-  mcn,
   num,
   poly,
   sN,
