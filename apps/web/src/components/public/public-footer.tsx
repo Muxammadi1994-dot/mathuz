@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SupportContacts } from '@/components/plans/payment-details';
@@ -11,6 +12,8 @@ export async function PublicFooter() {
   const links = [
     { href: '/catalog', label: t('nav.catalog') },
     { href: '/samples', label: t('nav.samples') },
+    { href: '/ustozlar/attestatsiya', label: t('nav.attestation') },
+    { href: '/ustozlar/sat', label: t('nav.sat') },
     { href: '/pricing', label: t('nav.pricing') },
     { href: '/faq', label: t('nav.faq') },
     { href: '/privacy', label: tl('privacy') },
@@ -58,6 +61,33 @@ export function publicAlternates(locale: string, path: string) {
       en: `/en${path}`,
       'x-default': `/uz${path}`,
     },
+  };
+}
+
+/** Title, description, addresses and link preview (Telegram, search) of an open page with its own picture. */
+export function publicMetadata(opts: {
+  locale: string;
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+}): Metadata {
+  const { locale, path, title, description } = opts;
+  const image = `/og/${opts.image}-${locale}.png`;
+  return {
+    title,
+    description,
+    alternates: publicAlternates(locale, path),
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}${path}`,
+      siteName: 'OnlineMath',
+      locale,
+      type: 'website',
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
 

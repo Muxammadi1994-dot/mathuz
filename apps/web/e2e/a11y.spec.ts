@@ -23,7 +23,14 @@ async function audit(page: Page, path: string) {
 }
 
 test('public pages have no serious accessibility violations', async ({ page }) => {
-  for (const p of ['/uz', '/ru/login', '/en/register']) await audit(page, p);
+  for (const p of [
+    '/uz',
+    '/ru/login',
+    '/en/register',
+    '/uz/ustozlar/attestatsiya',
+    '/ru/ustozlar/sat',
+  ])
+    await audit(page, p);
 });
 
 test('student pages have no serious accessibility violations', async ({ page }) => {

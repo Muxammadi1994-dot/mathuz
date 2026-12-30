@@ -71,7 +71,7 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 
 ### 1.6. Analitika va o'sish
 - [ ] Mahsulot analitikasi (PostHog yoki Yandex Metrica): ro'yxatdan o'tish → diagnostika → to'lov voronkasi.
-- [ ] Imtihon bo'yicha landing sahifalar (MS, DTM, attestatsiya, SAT) — SEO.
+- [ ] Imtihon bo'yicha landing sahifalar — SEO. Tayyor: attestatsiya, SAT (`/ustozlar/…`); qoldi: MS, DTM.
 - [ ] Telegram Mini App orqali kirish (O'zbekistonda asosiy kanal).
 - [ ] Pilot: 20–50 o'quvchi + 3–5 o'qituvchi, bepul 2 hafta → fikr-mulohaza → narxni sinash.
 
@@ -83,8 +83,8 @@ monitoring va imtihonlarga aniq moslik. Shuni yopmasdan reklama qilish xavfli.
 
 - [x] **Attestatsiya treki:** 35 fan + 5 kasb standarti + 10 pedagogika; manba ulushlari bo'yicha
       (rus ~35 %, turk ~20 %, CSAT analiz ~15 %, kontekstli ~15 %, maktab ~15 %); 300+ savol.
-- [ ] Pedagogika va kasb standarti savollari (rasmiy adabiyotlar ro'yxati bo'yicha).
-- [ ] O'qituvchilar uchun SAT bo'limi (50 % ustama — tayyor talab).
+- [x] Pedagogika va kasb standarti savollari (rasmiy adabiyotlar ro'yxati bo'yicha).
+- [x] O'qituvchilar uchun SAT bo'limi (50 % ustama — tayyor talab).
 - [ ] O'quv markazi paneli: o'qituvchi va o'quvchilarni boshqarish, o'rin (seat) litsenziyasi, markaz uchun
       hisob-kitob, CSV hisobotlar.
 - [ ] Email yuborish (Resend/SMTP) + SMS OTP (Eskiz) — kirish va parolni tiklash.

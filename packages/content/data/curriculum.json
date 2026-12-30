@@ -79190,7 +79190,7 @@
    "difficulty": 4,
    "type": "multiple_choice",
    "stem": {
-    "uz": "Bir kompaniyaning xodimlari o'rganilmoqda. Tadqiqotda 100 nafar qatnashchi bor: ular shu guruhdan tasodifiy tanlangan. Qatnashchilar tasodifiy ravishda ikki guruhga bo'lindi, faqat bittasida moslashuvchan ish vaqti qo'llandi. Ikki guruhda ishdan mamnunlik sezilarli farq qildi. Qaysi xulosa o'rinli?",
+    "uz": "Bir kompaniyaning xodimlari o'rganilmoqda. Tadqiqotda 100 nafar qatnashchi bor: ular shu guruhdan tasodifiy tanlangan. Qatnashchilar tasodifiy ravishda ikki guruhga bo'lindi, faqat bittasida moslashuvchan ish vaqti qo'llandi. Ikki guruhda ishdan mamnuniyat sezilarli farq qildi. Qaysi xulosa o'rinli?",
     "ru": "Изучаются сотрудники одной компании. В исследовании 100 участников: они случайно выбраны из этой группы. Участников случайно разделили на две группы, фактор «гибкий график» применили только в одной. Показатель «удовлетворённость работой» в двух группах заметно различался. Какой вывод обоснован?",
     "en": "A study was conducted about the employees of a company. The 100 participants were selected at random from this group. The participants were randomly assigned to one of two groups, and only one of the groups was assigned having a flexible work schedule. There was a significant difference in job satisfaction between the two groups. Which conclusion is best supported by the study?"
    },
@@ -79198,7 +79198,7 @@
     {
      "id": "A",
      "text": {
-      "uz": "Moslashuvchan ish vaqti va ishdan mamnunlik orasida bog'lanish bor va u bir kompaniyaning xodimlari uchun o'rinli, lekin sabab-oqibat haqida aytib bo'lmaydi",
+      "uz": "Moslashuvchan ish vaqti va ishdan mamnuniyat orasida bog'lanish bor va u bir kompaniyaning xodimlari uchun o'rinli, lekin sabab-oqibat haqida aytib bo'lmaydi",
       "ru": "Между фактором «гибкий график» и показателем «удовлетворённость работой» есть связь для всей группы (сотрудники одной компании), но о причине говорить нельзя",
       "en": "There is an association between having a flexible work schedule and job satisfaction for all of the employees of a company, but it is not evidence of cause and effect."
      }
@@ -79206,7 +79206,7 @@
     {
      "id": "B",
      "text": {
-      "uz": "Moslashuvchan ish vaqti ishdan mamnunlikga ta'sir qiladi va bu bir kompaniyaning xodimlari uchun o'rinli",
+      "uz": "Moslashuvchan ish vaqti ishdan mamnuniyatga ta'sir qiladi va bu bir kompaniyaning xodimlari uchun o'rinli",
       "ru": "Гибкий график влияет на удовлетворённость работой, и это верно для всей группы: сотрудники одной компании",
       "en": "There is evidence that having a flexible work schedule causes a change in job satisfaction for all of the employees of a company."
      }
@@ -79214,7 +79214,7 @@
     {
      "id": "C",
      "text": {
-      "uz": "Moslashuvchan ish vaqti ishdan mamnunlikga ta'sir qiladi, lekin faqat tadqiqot qatnashchilari uchun",
+      "uz": "Moslashuvchan ish vaqti ishdan mamnuniyatga ta'sir qiladi, lekin faqat tadqiqot qatnashchilari uchun",
       "ru": "Гибкий график влияет на удовлетворённость работой, но только у участников исследования",
       "en": "There is evidence that having a flexible work schedule causes a change in job satisfaction, but only for those who took part in the study."
      }

@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 /** Kirish talab qiladigan bo'limlar — qidiruvga kerak emas (ochiq sahifalar: bosh sahifa, maxfiylik, shartlar, kirish). */
 const PRIVATE = [
   'admin',
+  'attestatsiya',
   'board',
   'courses',
   'dashboard',
@@ -28,6 +29,7 @@ const PRIVATE = [
   'profile',
   'programs',
   'proofs',
+  'sat',
   'schedule',
   'skill',
   'stage',

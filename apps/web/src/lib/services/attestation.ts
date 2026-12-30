@@ -6,7 +6,7 @@ import type { SkillState } from '../attestation';
 import { PUBLISHED } from './practice';
 
 const PAST = /^past:(.+)$/;
-const sessionsOf = (tags: string[]) =>
+export const sessionsOf = (tags: string[]) =>
   tags.flatMap((t) => {
     const m = PAST.exec(t);
     return m ? [m[1]!] : [];
@@ -24,15 +24,29 @@ const pastWhere = {
   reviewStatus: { in: [...PUBLISHED] },
 } satisfies Prisma.QuestionWhereInput;
 
-/** Past questions per session and skill, and how many of them the user has solved. */
-export async function archiveOverview(userId: string) {
-  const rows = (
+/** Past questions of the archive and their number per session and skill. */
+export async function pastCounts() {
+  const past = (
     await db.question.findMany({
       where: pastWhere,
       select: { id: true, skillId: true, tags: true },
     })
-  ).map((q) => ({ ...q, sessions: sessionsOf(q.tags) }));
-  const past = rows.filter((q) => q.sessions.length);
+  )
+    .map((q) => ({ id: q.id, skillId: q.skillId, sessions: sessionsOf(q.tags) }))
+    .filter((q) => q.sessions.length);
+  /** skill → session → number of questions */
+  const bySkill: Record<string, Record<string, number>> = {};
+  for (const q of past)
+    for (const s of q.sessions) {
+      const row = (bySkill[q.skillId] ??= {});
+      row[s] = (row[s] ?? 0) + 1;
+    }
+  return { past, bySkill, total: past.length };
+}
+
+/** Past questions per session and skill, and how many of them the user has solved. */
+export async function archiveOverview(userId: string) {
+  const { past, bySkill, total } = await pastCounts();
   const solved = new Set(
     (
       await db.attempt.findMany({
@@ -46,14 +60,7 @@ export async function archiveOverview(userId: string) {
     const qs = past.filter((q) => q.sessions.includes(s.id));
     return { ...s, count: qs.length, solved: qs.filter((q) => solved.has(q.id)).length };
   }).filter((s) => s.count > 0);
-  /** skill → session → number of questions */
-  const bySkill: Record<string, Record<string, number>> = {};
-  for (const q of past)
-    for (const s of q.sessions) {
-      const row = (bySkill[q.skillId] ??= {});
-      row[s] = (row[s] ?? 0) + 1;
-    }
-  return { sessions, bySkill, total: past.length, solved: solved.size };
+  return { sessions, bySkill, total, solved: solved.size };
 }
 
 export async function attestationMastery(userId: string): Promise<Record<string, SkillState>> {

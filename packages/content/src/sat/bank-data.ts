@@ -2144,7 +2144,7 @@ const STUDY: {
   {
     g: ['Bir kompaniyaning xodimlari', 'сотрудники одной компании', 'the employees of a company'],
     t: ['moslashuvchan ish vaqti', 'гибкий график', 'having a flexible work schedule'],
-    e: ['ishdan mamnunlik', 'удовлетворённость работой', 'job satisfaction'],
+    e: ['ishdan mamnuniyat', 'удовлетворённость работой', 'job satisfaction'],
   },
 ];
 

@@ -9,13 +9,24 @@ import { registerAction, type FormState } from '../actions';
 
 const roles = ['student', 'parent', 'teacher', 'center_admin'] as const;
 
-export function RegisterForm({ refCode = '' }: { refCode?: string }) {
+export function RegisterForm({
+  refCode = '',
+  initialRole,
+  next = '',
+}: {
+  refCode?: string;
+  /** preselected role, from the link of an open page */
+  initialRole?: string;
+  /** section to open after signing up */
+  next?: string;
+}) {
   const t = useTranslations();
-  const [role, setRole] = useState<string>('student');
+  const [role, setRole] = useState<string>(roles.find((r) => r === initialRole) ?? 'student');
   const [state, action, pending] = useActionState<FormState, FormData>(registerAction, {});
   return (
     <form action={action} className="space-y-4">
       <input type="hidden" name="ref" value={refCode} />
+      <input type="hidden" name="next" value={next} />
       <div>
         <Label htmlFor="role">{t('auth.role')}</Label>
         <Select id="role" name="role" value={role} onChange={(e) => setRole(e.target.value)}>

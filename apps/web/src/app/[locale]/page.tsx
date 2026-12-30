@@ -185,6 +185,26 @@ export default async function Landing({ params }: { params: Promise<{ locale: st
         </Link>
       </section>
 
+      <section id="ustozlar" className="scroll-mt-20 space-y-4">
+        <h2 className="text-center text-2xl font-bold">{t('teachersTitle')}</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {(
+            [
+              ['/ustozlar/attestatsiya', 't1'],
+              ['/ustozlar/sat', 't2'],
+            ] as const
+          ).map(([href, k]) => (
+            <Link key={href} href={href} data-testid={`landing-${k}`}>
+              <Card className="h-full space-y-2 transition-colors hover:border-primary">
+                <h3 className="font-semibold">{t(k)}</h3>
+                <p className="text-sm text-muted-foreground">{t(`${k}d`)}</p>
+                <p className="text-sm text-primary">{t('more')} →</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="rounded-3xl bg-gradient-to-br from-primary to-primary/70 p-8 text-center text-primary-foreground sm:p-12">
         <h2 className="text-2xl font-bold sm:text-3xl">{t('ctaTitle')}</h2>
         <p className="mx-auto mt-2 max-w-xl opacity-90">{t('ctaText')}</p>

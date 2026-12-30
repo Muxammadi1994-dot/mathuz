@@ -7,7 +7,17 @@ import { sampleTracks } from '@/lib/services/samples';
 export const dynamic = 'force-dynamic';
 
 /** Ochiq sahifalar: har biri uch tilda, til versiyalari bir-biriga bog'langan (hreflang). */
-const PAGES = ['', '/catalog', '/samples', '/pricing', '/faq', '/privacy', '/terms'];
+const PAGES = [
+  '',
+  '/catalog',
+  '/samples',
+  '/pricing',
+  '/faq',
+  '/ustozlar/attestatsiya',
+  '/ustozlar/sat',
+  '/privacy',
+  '/terms',
+];
 
 const LEGAL = new Set(['/privacy', '/terms', '/offer', '/refund']);
 

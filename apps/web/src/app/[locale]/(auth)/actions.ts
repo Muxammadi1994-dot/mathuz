@@ -8,6 +8,7 @@ import { AuthError, createAccount, signIn, signOut } from '@/lib/auth/session';
 import { requestResetByTelegram, resetPassword } from '@/lib/services/password-reset';
 import { attachReferral } from '@/lib/services/referral';
 import { headers } from 'next/headers';
+import { AFTER_SIGN_UP, landingId } from '@/lib/landing';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 import {
   canSelfRegister,
@@ -55,7 +56,13 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
     if (e instanceof AuthError) return { error: e.code === 'exists' ? 'exists' : 'invalid' };
     throw e;
   }
-  redirect(`/${locale}${d.role === 'student' ? '/onboarding' : homePathForRole(d.role)}`);
+  // came from an open page for teachers: straight to that section
+  const next = d.role === 'teacher' ? landingId(form.get('next')) : undefined;
+  redirect(
+    `/${locale}${
+      d.role === 'student' ? '/onboarding' : next ? AFTER_SIGN_UP[next] : homePathForRole(d.role)
+    }`,
+  );
 }
 
 export async function loginAction(_prev: FormState, form: FormData): Promise<FormState> {
