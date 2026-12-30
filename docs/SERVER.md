@@ -73,3 +73,29 @@ cd ~/mathuz && bash deploy/rollback.sh
 ```
 
 Batafsil: [deploy.md](deploy.md) (zaxira, tiklash, monitoring, Telegram bot, domen).
+
+## GitHub repozitoriyni yopiq (private) qilish
+
+Tartib muhim: avval server, keyin GitHub. Sayt bu paytda to'xtamaydi.
+
+1. Odatdagi yangilashni bajaring (2–3-qadam): skript shu bilan serverga keladi.
+2. Serverda:
+
+   ```bash
+   cd ~/mathuz && bash deploy/private-repo.sh
+   ```
+
+   Birinchi marta `NOT READY` chiqadi va bitta kalit qatori ko'rsatiladi. Uni ekranda yozilgan GitHub sahifasiga
+   qo'shing («Allow write access» o'chiq qolsin) va shu buyruqni qayta ishga tushiring.
+3. `READY` chiqqach: GitHub → repozitoriy → **Settings** → **General** → pastda **Danger Zone** →
+   **Change visibility** → **Make private**.
+4. Tekshirish: odatdagi yangilashni yana bir marta ishga tushiring, `UPDATE OK` chiqishi kerak.
+
+Bilib qo'ying:
+
+- Yopiq repozitoriyda GitHub Actions bepul limiti bor (GitHub Free: oyiga 12 dollarlik, oddiy Linux mashinasida
+  taxminan 2000 daqiqa). Har bir yuborish hozir jami 25–30 daqiqa oladi, ya'ni oyiga taxminan 65 ta. Limit tugasa,
+  yangi image yig'ilmaydi, sayt esa eski versiyada ishlayveradi.
+- Asosiy image'lar (`mathuz-web`, `mathuz-verifier`) allaqachon yopiq. `mathuz-tts` ochiq, unda faqat ochiq
+  litsenziyali ovoz modeli bor.
+- Ochiq turgan davrda kimdir nusxa olgan bo'lsa, yopish uni qaytarib olmaydi (GitHub'da fork yo'q edi, 30.12.2026).
